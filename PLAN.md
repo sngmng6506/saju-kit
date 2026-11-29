@@ -33,7 +33,7 @@ sufficiency model are required for a descriptive first release.
 | F1 | Freeze strength-multiaxis-v4 as representative conditional strength policy; retain fixed strength-decision-v1 parity | Policy frozen; user confirmed targeted rerun; final clean-HEAD replay pending |
 | F2 | Freeze V10; expose conditional routes, threat-bound rescue and assistant dependencies without authority | Implemented; native verification pending |
 | F3 | Freeze five-method synthesis; preserve conditional contexts, exact conflicts and review dependencies without selection | Implemented; native verification pending |
-| F4 | Clean-HEAD native, layout, P3 audits, independent literature review for any promoted decision, and both consumer worktrees | Pending |
+| F4 | Clean-HEAD native, layout, P3 audits, independent literature review for any promoted decision, and both consumer worktrees | Static consumer surface checked; native and consumer execution pending |
 | F5 | Document supported scope, pin consumer versions after acceptance, freeze release | Pending |
 
 Release target is an ordinary-chart descriptive/conditional traditional

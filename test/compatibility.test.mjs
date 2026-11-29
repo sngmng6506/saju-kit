@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import * as publicApi from '../src/index.js';
 import { getDayPillar,getSaju,stemInfo,branchElement,elementRelation,stemCombination,branchPairRelations,branchRelation,analyzeBranchGroups,analyzeCompatibility } from '../src/index.js';
 const stems=[...'갑을병정무기경신임계'],branches=[...'자축인묘진사오미신유술해'];
 const pillars=Array.from({length:60},(_,i)=>({stem:stems[i%10],branch:branches[i%12],text:stems[i%10]+branches[i%12]}));
@@ -77,4 +78,21 @@ test('every canonical pair and group has the declared neutral classification', (
       assert.ok(!analyzeBranchGroups(group.slice(0, 2)).some(s => s.type === type));
     }
   }
+});
+
+
+// Both consumer pins predate the research APIs. Preserve their published
+// surface, including the separately versioned movement namespace.
+test('both pinned consumer API surfaces remain available',()=>{
+ const legacy=["SajuError","getSaju","getDayPillar","lunarToSolar","solarToLunar","solarTermInstant","daeunDirection","daeunSu","getDaeun","branchRelation","getSeun","getYearSignals","getYeokmaBranch","analyzeNatalStructure","tenGodForStem","findHiddenStemOccurrences","getHiddenStems","HIDDEN_STEMS_VERSION","explainYearSignals","getYearTimeline","summarizeMovementSignals","MOVEMENT_INDEX_VERSION","stemInfo","branchElement","elementRelation","stemCombination","branchPairRelations","analyzeBranchGroups","analyzeCompatibility"];
+ const movement=["getDaeun","daeunSu","daeunSuMinutes","daeunDirection","branchRelation","getSeun","getYeokmaBranch","getJisalBranch","getYearSignals","getCombinationSignals","COMBINATION_GROUPS","explainYearSignals","summarizeMovementSignals","MOVEMENT_INDEX_VERSION","MOVEMENT_SIGNAL_WEIGHTS","getYearTimeline","analyzeMovementTimeline"];
+ for(const name of legacy){
+  assert.ok(Object.hasOwn(publicApi,name),name);
+  if(!name.endsWith('_VERSION'))assert.equal(typeof publicApi[name],'function',name);
+ }
+ assert.ok(Object.hasOwn(publicApi,'movementV6'));
+ for(const name of movement){
+  assert.ok(Object.hasOwn(publicApi.movementV6,name),name);
+  if(!/^[A-Z_]+$/.test(name))assert.equal(typeof publicApi.movementV6[name],'function',name);
+ }
 });

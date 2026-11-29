@@ -73,3 +73,55 @@ Run `npm test` on the pinned checkout, including existing calendar, natal, year-
 - [Outcome efficacy screens](pattern-outcome-efficacy-v1.md) opt-in diagnostic API; no effective-force or selection decision.
 
 - [Outcome decision V10](pattern-outcome-decision-v10.md) is opt-in abstention only; seven independent axes, all unauthorized, no consumer migration.
+
+
+## F4 descriptive release candidate
+
+At f5852d9011c5be194c9d9d83c04fd6293e32016e the following consumer
+main snapshots were inspected without modifying their dependencies:
+
+| Consumer snapshot | Engine pin | Distribution |
+| --- | --- | --- |
+| saju-friends c9aaa67f636d190bfca02b914b0ca5ee75547ba1 | 4097b81451b348040421b40895f7152ca7bf9e65 | codeload tarball, lock matches |
+| rent-or-buy-kr 73fb5b4c81894784416ffb1a9121d69ba9a8b65d | 8df498cfd18d5ef364a280514ee56fdfc814be51 | 25 vendored source files |
+
+Static named re-export comparison: all 29 legacy root names remain in
+the candidate's 164 named re-exports. The additional movementV6 namespace
+and all 17 of its original named exports also remain. This checks
+source-level surface only, not dynamic import or behavioral parity. A
+native smoke assertion for both surfaces is added to the existing
+compatibility tests; actual native execution is pending.
+
+The existing verifier already checks baseline and candidate separately in
+detached worktrees. For friends it checks installed source bytes, lockfile
+integrity, tests, type checking and production build. For rent it checks
+pinned source blob integrity and native tests. No consumer dependency
+migration is performed by verification.
+
+Run from a clean saju-kit checkout at the intended candidate HEAD, with
+both consumer repositories present locally (paths are examples):
+
+```powershell
+git rev-parse HEAD
+npm run validate:pattern-outcome -- ../saju-final-validation
+npm run verify:consumers -- friends ../saju-friends HEAD
+npm run verify:consumers -- rent ../rent-or-buy-kr HEAD
+```
+
+Require the full summary's passed=true, unchanged clean HEAD, and both
+consumer PASS receipts for the same candidate SHA. Record the actual
+consumer SHAs printed by the verifier; they need not equal the inspected
+snapshots, but must be reviewed if changed. Do not replace any pin before
+acceptance. The worktree verifier needs network/dependency access for
+friends. The execution environment used for this static review could not
+resolve github.com, so no complete local clone, native suite, or actual
+consumer test/build was executed here.
+
+F2/F3 conditional interpretations are additive; final selected pattern,
+formation/breakage/rescue, assistant, useful/favorable/unfavorable
+elements and confirmed cross-method priority remain unauthorized. No new
+scientific or independent classical outcome validation is claimed.
+Independent source adjudication is mandatory before any promotion of
+these decisions, but not a precondition for releasing the explicitly
+descriptive contract. Retain the review protocol for a separate future
+authority release. No consumer UI or scoring policy is changed.
