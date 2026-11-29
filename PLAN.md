@@ -30,8 +30,8 @@ sufficiency model are required for a descriptive first release.
 
 | Gate | Scope | State |
 | --- | --- | --- |
-| F1 | Freeze strength-multiaxis-v4 as representative conditional strength policy; retain fixed strength-decision-v1 parity | Policy frozen; native replay pending |
-| F2 | Review existing V10 candidate-level pattern/formation/breakage/rescue outputs and define descriptive versus authorized decisions | Pending |
+| F1 | Freeze strength-multiaxis-v4 as representative conditional strength policy; retain fixed strength-decision-v1 parity | Policy frozen; user confirmed targeted rerun; final clean-HEAD replay pending |
+| F2 | Freeze V10; expose conditional routes, threat-bound rescue and assistant dependencies without authority | Implemented; native verification pending |
 | F3 | Review existing synthesis methods and prioritize explicit conditional alternatives and abstention; no vote or forced useful element | Pending |
 | F4 | Clean-HEAD native, layout, P3 audits, independent literature review for any promoted decision, and both consumer worktrees | Pending |
 | F5 | Document supported scope, pin consumer versions after acceptance, freeze release | Pending |

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {projectConditionalOutcome} from '../src/features/pattern/outcome-conditional-interpretation.js';
 import {observeOutcomeDecision,outcomeDecisionRelease} from '../src/features/pattern/outcome-decision-gate.js';
 import {analyzePatternOutcomeV10,analyzePatternOutcomeEfficacy,PATTERN_OUTCOME_V10_VERSION,PATTERN_OUTCOME_EFFICACY_VERSION} from '../src/index.js';
 const w=(ruleId,witnessId,kind)=>({ruleId,witnessId,kind,status:'edge-screens-met',effective:null,flags:[],unresolvedConditions:['effective-condition'],edges:[],anchorAlternatives:[]});
@@ -108,4 +109,43 @@ test('native V10 transports chart action diagnostics without granting selection 
    assert.equal(m.interactionProofs.summary.analysisStatus,'partial');
   }
  }
+});
+
+const conditionalSample=()=>{
+ const a=sample(),p=(r,w,hypothesis='supported')=>({ruleId:r,witnessId:w,hypothesis,effective:null});
+ a.efficacyReview.mechanismReview={candidates:[{candidateId:'c',joint:{candidateId:'c',status:'diagnostic',selectionAuthority:false,
+  supports:[p('s','s1')],regulation:[p('reg','g1','unresolved')],exceptions:[],
+  threats:[{threat:p('d','d1','conflicting'),alternatives:[p('r','r1')],coverage:'structural-route-observed',reviewState:'supported-rescue-hypothesis-observed'}],
+  search:{assumption:'single-partner',observed:{status:'conditional-plan-found',allocationReview:{status:'search-incomplete',exhaustive:false}},supportedOnly:{status:'missing-route-choice'}}}}]};
+ return a;
+};
+test('conditional interpretation preserves distinct routes and exact rescue threat; no authority',()=>{
+ const d=observeOutcomeDecision(conditionalSample()),before=JSON.stringify(d),r=projectConditionalOutcome(d),c=r.candidates[0];
+ assert.equal(r.status,'conditional');assert.equal(r.familyHypothesis.confirmed,false);
+ assert.equal(c.formationRoutes.length,1);assert.equal(c.regulationRoutes.length,1);
+ assert.equal(c.breakageRoutes[0].hypothesis,'conflicting');
+ assert.deepEqual(c.rescueRoutes[0].threat,{ruleId:'d',witnessId:'d1'});
+ assert.equal(c.rescueRoutes[0].alternatives[0].hypothesis,'supported');
+ assert.equal(c.rescueRoutes[0].resolutionConfirmed,null);
+ assert.ok(c.formationRoutes[0].requires.includes('support-effective-and-sufficient'));
+ assert.ok(c.breakageRoutes[0].requires.includes('damage-not-adequately-resolved'));
+ assert.ok(c.rescueRoutes[0].alternatives[0].requires.includes('exact-threat-effective'));
+ assert.equal(c.jointPlan.observed.allocationExhaustive,false);
+ assert.equal(c.assistants[0].necessityConfirmed,null);
+ for(const x of [r,c])for(const k of ['formed','broken','rescued'])assert.equal(x[k],null);
+ assert.equal(JSON.stringify(d),before);
+});
+test('conditional interpretation preserves missing coverage and blocks invalid, partial and unavailable',()=>{
+ const a=conditionalSample();a.completeHour=false;
+ assert.equal(projectConditionalOutcome(observeOutcomeDecision(a)).status,'partial');
+ assert.deepEqual(projectConditionalOutcome(observeOutcomeDecision(a)).candidates[0].formationRoutes,[]);
+ assert.equal(projectConditionalOutcome(observeOutcomeDecision({access:null,completeHour:true,reviews:[]})).status,'unavailable');
+ const b=conditionalSample();b.efficacyReview.mechanismReview.candidates[0].joint.threats[0].alternatives=[];
+ assert.equal(projectConditionalOutcome(observeOutcomeDecision(b)).status,'invalid-evidence');
+ const c=conditionalSample();c.reviews[0].rules=c.reviews[0].rules.filter(r=>r.kind!=='rescue');
+ c.efficacyReview.candidates[0].witnesses=c.efficacyReview.candidates[0].witnesses.filter(w=>w.kind!=='rescue');
+ c.efficacyReview.mechanismReview.candidates[0].joint.threats[0].alternatives=[];
+ c.efficacyReview.mechanismReview.candidates[0].joint.threats[0].reviewState='no-observed-rescue';
+ const q=projectConditionalOutcome(observeOutcomeDecision(c)).candidates[0];
+ assert.deepEqual(q.rescueRoutes[0].alternatives,[]);assert.equal(q.broken,null);
 });

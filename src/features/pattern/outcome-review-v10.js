@@ -1,6 +1,7 @@
 import {SajuError} from '../../core/error.js';
 import {buildOutcomeEfficacy,PATTERN_OUTCOME_EFFICACY_VERSION} from './outcome-efficacy-review.js';
 import {observeOutcomeDecision} from './outcome-decision-gate.js';
+import {projectConditionalOutcome} from './outcome-conditional-interpretation.js';
 export const PATTERN_OUTCOME_V10_VERSION='pattern-outcome-decision-v10';
 export function analyzePatternOutcomeV10(input){
  return buildOutcomeV10(input).result;
@@ -10,5 +11,6 @@ export function buildOutcomeV10(input,provider,birth){
  if(input.policy!==PATTERN_OUTCOME_V10_VERSION)throw new SajuError('pattern-policy','성패구응 판단 정책을 명시해야 합니다.');
  // Explicitly forward only the analysis contract; no caller-supplied approval.
  const {prior,result,climateResult}=buildOutcomeEfficacy({saju:input.saju,birthBasis:input.birthBasis,policy:PATTERN_OUTCOME_EFFICACY_VERSION},provider,birth);
- return {prior,climateResult,result:{...result,version:PATTERN_OUTCOME_V10_VERSION,scope:'ordinary-pattern-decision-abstention-only',decisionReview:observeOutcomeDecision(result)}};
+ const decisionReview=observeOutcomeDecision(result);
+ return {prior,climateResult,result:{...result,version:PATTERN_OUTCOME_V10_VERSION,scope:'ordinary-pattern-decision-abstention-only',decisionReview:{...decisionReview,conditionalInterpretation:projectConditionalOutcome(decisionReview)}}};
 }
