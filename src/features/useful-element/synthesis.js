@@ -4,6 +4,7 @@ import {buildOutcomeV10,PATTERN_OUTCOME_V10_VERSION} from '../pattern/outcome-re
 import {composeOutcomeSynthesis} from './outcome-synthesis.js';
 import {observeSynthesisPriority} from './synthesis-priority.js';
 import {observeSynthesisSelection} from './synthesis-selection.js';
+import {projectSynthesisInterpretation} from './synthesis-conditional-interpretation.js';
 import {createMethodEvidence} from '../method-evidence.js';
 import {evaluateMediationUsefulElement,MEDIATION_USEFUL_ELEMENT_VERSION} from '../mediation/review.js';
 import {evaluateRemedyEvidence,REMEDY_EVIDENCE_VERSION} from '../remedy/review.js';
@@ -33,5 +34,7 @@ export function buildSynthesis(input,{shared=true}={}){
  const monthCommandReview=usable?pattern.efficacyReview.mechanismReview.monthCommandReview:null;
  const composed={...result,status,priorityReview,supplementaryMethods,climateTiming,monthCommandReview};
  const selectionReview=observeSynthesisSelection(composed);
- return {...composed,status:selectionReview.status==='invalid-evidence'?'invalid-evidence':status,selectionReview};
+ const conditionalInterpretation=projectSynthesisInterpretation(composed,selectionReview,pattern.decisionReview.conditionalInterpretation);
+ return {...composed,status:[selectionReview,conditionalInterpretation].some(r=>r.status==='invalid-evidence')?'invalid-evidence':status,
+  selectionReview:{...selectionReview,conditionalInterpretation}};
 }
