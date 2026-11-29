@@ -21,7 +21,40 @@ The [initial plan](docs/history/initial-plan.md) is retained for history, not th
 - Passed (user-reported): layout and dead-code audits; native suite 351/352 due to unintended CLI test discovery. Renamed CLI and manifest, with a discovery naming guard.
 - Passed (user-reported 2026-11-25): all 11 native regression/audit/equivalence commands at intended checkpoint f18323b. Exact local HEAD and raw counts not supplied. Internal refactor closed; see [closure record](docs/refactor-closure.md).
 
-## Next after the regression gate
+## Finalization scope (supersedes open-ended research expansion)
+
+Freeze ordinary-chart structural research at P3-B7d-8b. Retain earlier
+policies and diagnostics for compatibility and reproducibility. No new
+strength weights, nonlocal supply theories, special patterns or numerical
+sufficiency model are required for a descriptive first release.
+
+| Gate | Scope | State |
+| --- | --- | --- |
+| F1 | Freeze strength-multiaxis-v4 as representative conditional strength policy; retain fixed strength-decision-v1 parity | Policy frozen; native replay pending |
+| F2 | Review existing V10 candidate-level pattern/formation/breakage/rescue outputs and define descriptive versus authorized decisions | Pending |
+| F3 | Review existing synthesis methods and prioritize explicit conditional alternatives and abstention; no vote or forced useful element | Pending |
+| F4 | Clean-HEAD native, layout, P3 audits, independent literature review for any promoted decision, and both consumer worktrees | Pending |
+| F5 | Document supported scope, pin consumer versions after acceptance, freeze release | Pending |
+
+Release target is an ordinary-chart descriptive/conditional traditional
+interpretation library. A final categorical outcome or useful-element
+selection is not required for this scope; if a policy lacks independent
+support, it must remain unselected. A release that claims validated final
+selection is a separate scope and remains blocked. Missing/provisional
+birth inputs and exceptional formations cannot be promoted by this plan.
+Existing API contracts and authority gates stay unchanged.
+
+F1 decision and its limitations: [separated strength decision](docs/strength-separated-decision.md).
+Native gate:
+```sh
+npm run validate:pattern-outcome -- ../saju-final-validation
+```
+Record the exact clean commit and actual summary before calling F1–F4
+verified. No audit pass alone grants authority. Consumer acceptance remains
+a separate gate. The historical notes below are retained for provenance,
+not an instruction to resume expanding the research graph.
+
+## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
 2. Use measured runtime and result size before performance optimization.

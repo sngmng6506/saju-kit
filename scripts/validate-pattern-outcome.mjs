@@ -23,6 +23,9 @@ const jobs=focused?[nativeJob,...['pattern-outcome-native-p1','pattern-outcome-m
  ['benchmark',['scripts/benchmark-outcome.mjs','3']]
 ];
 jobs.push(['pattern-strength-reference-basis',['scripts/audit-pattern-strength-reference-coverage.mjs','--basis-only']]);
+// Final-release research diagnostics: include in both profiles; a pass
+// establishes execution/contract integrity, never selection authority.
+for(const name of ["pattern-element-context-coverage","pattern-strength-source-conditions","pattern-residual-pressure","pattern-joint-residual-pressure","pattern-supply-preservation","pattern-interaction-scope","pattern-extended-supply","pattern-root-seed-sensitivity","pattern-root-independent-operation","pattern-action-purpose"])jobs.push([name,['scripts/audit-'+name+'.mjs']]);
 const runGit=args=>spawnSync('git',args,{cwd:root,encoding:'utf8',windowsHide:true,maxBuffer:16*1024*1024});
 const reportPaths=['summary.json',...jobs.flatMap(([name])=>[name+'.stdout.txt',name+'.stderr.txt'])].map(name=>resolve(out,name));
 const before=inspectValidationState(root,reportPaths,runGit);

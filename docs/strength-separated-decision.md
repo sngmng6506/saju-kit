@@ -29,3 +29,40 @@ Next freeze fresh author references enriched for peripheral roots, include both 
 `node scripts/evaluate-strength-separated-decision.mjs`
 `node --test test/strength-separated-decision.test.mjs`
 `npm test`
+
+
+## F1 finalization checkpoint
+
+Freeze `strength-multiaxis-v4` as the representative conditional strength
+policy for the first descriptive release. It is already the fixed baseline
+inside `evaluateBalanceUsefulElement`; no runtime migration is necessary.
+The public `strength-decision-v1` is retained as an equivalent separated
+evidence API, not an independent vote. The full parity test compares
+direction, status, decision and season robustness; its native receipt
+is still required. Other models remain experimental or historical.
+
+The frozen 100-case comparison reports 48 agreements, two disagreements,
+and 50 abstentions (50% coverage; 96% conditional agreement among the
+50 answered cases, not overall accuracy). Primary 71: 38/1/32.
+Peripheral authority adds one agreement on an exposed chart only.
+The separately recorded Lin v4 comparison has 1/1/4 over six cases;
+Zou v4 5/0/3 over eight. These are included in the exposed 100-case
+evaluation and must not be added as fresh independent samples.
+Preserve mismatches and abstentions; do not tune on them for closure.
+None of these comparisons establishes scientific predictive validity.
+
+Output contract: strong/weak is a directional hypothesis, not confirmed
+force, and null is a normal result when unavailable or unresolved. A
+verified birth basis and complete hour are necessary, not sufficient for
+establishing classical ordinary formation. Exceptional formation remains
+outside this release's interpretation scope; consumers must not treat
+the ordinary-chart assumption as a verified classification. No caller
+authority, no new thresholds, no automatic downstream final selection.
+Recent P3 research results remain diagnostics, not inputs that override
+the representative policy.
+
+F1 policy selection is complete, execution certification is pending.
+The full validation command includes the explicit native strength
+parity test and P3 diagnostics; independent review is still required
+before any claim of validated final decision. F2/F3 use existing
+conditional pattern and synthesis APIs, not new inference graphs.

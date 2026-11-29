@@ -105,3 +105,18 @@ This is annual/decadal conditional evidence with existing civil-year daeun bands
 ### Climate v3 and conditional temporal review
 
 Use `analyzeClimateUsefulElementV3({saju,birthBasis:'verified-chart',birth,policy:'climate-useful-element-v3'})` for 63/120 source cells, explicit unresolved alternatives, and verified solstice/equinox predicates where named in the text. Optional exact birth is needed only for the temporal predicate. `analyzeUsefulElementAuthorityV2({saju,birthBasis:'verified-chart',birth,policy:'useful-element-authority-v2'})` retains conditional alternatives outside unconditional anchors. `analyzeUsefulElementTransitV2` adds exact/other-polarity arrivals for those conditional requirements to the previous explicit daeun/seun policy. No final 용신/희신/기신 or auspiciousness score. [Contract and actual executed checks](docs/climate-v3-authority-transit.md).
+
+
+## Finalization scope
+
+The first descriptive release freezes the existing ordinary-chart
+conditional strength baseline at `strength-multiaxis-v4` (also used by
+balance candidates). `strength-decision-v1` remains an equivalent
+opt-in separated-evidence API. Strong/weak is a hypothesis; null is a
+normal unresolved/unavailable result. Pattern V10 and useful-element
+synthesis remain conditional and do not authorize final selection.
+Special formations are outside scope; no predictive accuracy claim.
+
+See [active finalization gates](PLAN.md) and the
+[F1 evidence record](docs/strength-separated-decision.md).
+Native release validation and consumer acceptance are pending.
