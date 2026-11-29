@@ -119,4 +119,47 @@ Special formations are outside scope; no predictive accuracy claim.
 
 See [active finalization gates](PLAN.md) and the
 [F1 evidence record](docs/strength-separated-decision.md).
-Native release validation and consumer acceptance are pending.
+## Frozen descriptive baseline (2026-11-29)
+
+Engine pin: [`bbc6d4fae918e2717c19a384465c39d7be555957`](https://github.com/sngmng6506/saju-kit/commit/bbc6d4fae918e2717c19a384465c39d7be555957).
+Internal package version remains 0.1.0; the exact commit, not a moving
+branch or package version, identifies the baseline. The user reported
+that final regression and consumer verification passed; the final raw
+summary and successful consumer SHA receipts were not supplied here.
+No independent rerun is claimed.
+
+Recommended explicit opt-in APIs for the frozen ordinary-chart scope:
+
+```js
+import {
+  getSaju, analyzeMultiaxisStrengthV4,
+  analyzePatternOutcomeV10, analyzeUsefulElementSynthesis
+} from 'saju-kit';
+const birth = { y: 2000, m: 2, d: 9, hh: 12, mm: 0 };
+const saju = getSaju(birth);
+const args = { saju, birthBasis: 'verified-chart' };
+const strength = analyzeMultiaxisStrengthV4({
+  ...args, policy: 'strength-multiaxis-v4'
+});
+const pattern = analyzePatternOutcomeV10({
+  ...args, policy: 'pattern-outcome-decision-v10'
+});
+const synthesis = analyzeUsefulElementSynthesis({
+  ...args, birth, policy: 'useful-element-synthesis-v1'
+});
+// pattern.decisionReview.conditionalInterpretation
+// synthesis.selectionReview.conditionalInterpretation
+```
+
+Use verified-chart only for independently confirmed chart inputs.
+Unknown time and unavailable evidence retain their restricted scope.
+Strength is conditional on ordinary formation; pattern and synthesis
+expose hypotheses, not validated selection. No forced categorical
+성패, 용신, 희신, 기신, special-pattern judgment or empirical forecast.
+
+All legacy policies remain available by explicit version. Core engine
+development is frozen; only reproducible defects or security fixes
+justify a new separately validated baseline. Consumer migration is an
+explicit integration/deployment task, not an automatic main update.
+See [consumer acceptance and pinning](docs/consumer-contract.md).
+

@@ -30,11 +30,11 @@ sufficiency model are required for a descriptive first release.
 
 | Gate | Scope | State |
 | --- | --- | --- |
-| F1 | Freeze strength-multiaxis-v4 as representative conditional strength policy; retain fixed strength-decision-v1 parity | Policy frozen; user confirmed targeted rerun; final clean-HEAD replay pending |
-| F2 | Freeze V10; expose conditional routes, threat-bound rescue and assistant dependencies without authority | Implemented; native verification pending |
-| F3 | Freeze five-method synthesis; preserve conditional contexts, exact conflicts and review dependencies without selection | Implemented; native verification pending |
-| F4 | Clean-HEAD native, layout, P3 audits, independent literature review for any promoted decision, and both consumer worktrees | Static consumer surface checked; native and consumer execution pending |
-| F5 | Document supported scope, pin consumer versions after acceptance, freeze release | Pending |
+| F1 | Freeze strength-multiaxis-v4 as representative conditional strength policy; retain fixed strength-decision-v1 parity | Frozen; final pass user-reported |
+| F2 | Freeze V10; expose conditional routes, threat-bound rescue and assistant dependencies without authority | Frozen; final pass user-reported |
+| F3 | Freeze five-method synthesis; preserve conditional contexts, exact conflicts and review dependencies without selection | Frozen; final pass user-reported |
+| F4 | Clean-HEAD native, layout, P3 audits, independent literature review for any promoted decision, and both consumer worktrees | Pass user-reported; raw final receipts not supplied |
+| F5 | Freeze engine SHA and document consumer pinning | Engine frozen; consumer deployment separate |
 
 Release target is an ordinary-chart descriptive/conditional traditional
 interpretation library. A final categorical outcome or useful-element
@@ -49,10 +49,20 @@ Native gate:
 ```sh
 npm run validate:pattern-outcome -- ../saju-final-validation
 ```
-Record the exact clean commit and actual summary before calling F1–F4
-verified. No audit pass alone grants authority. Consumer acceptance remains
-a separate gate. The historical notes below are retained for provenance,
-not an instruction to resume expanding the research graph.
+The intended final test revision was bbc6d4fae918e2717c19a384465c39d7be555957.
+The user reported all checks passed on 2026-11-29 after resolving local
+consumer checkout errors. This closes the implementation plan on
+user-reported acceptance, not an independently reproduced certification.
+The final raw full summary and successful consumer receipt SHAs are not
+in the conversation. Preserve them separately for formal reproducibility.
+
+Freeze this exact engine SHA; later documentation-only commits do not
+replace it. Do not move live consumer pins or publish an npm package
+implicitly. Consumer migration and deployment remain separately explicit
+tasks. No audit pass grants decision authority. Independent source review
+is required only for a future authority promotion. The historical notes
+below are retained for provenance, not an instruction to resume expanding
+the research graph.
 
 ## Historical next steps after the refactoring gate
 

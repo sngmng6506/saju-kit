@@ -125,3 +125,30 @@ Independent source adjudication is mandatory before any promotion of
 these decisions, but not a precondition for releasing the explicitly
 descriptive contract. Retain the review protocol for a separate future
 authority release. No consumer UI or scoring policy is changed.
+
+
+## F5 frozen engine and explicit migration
+
+The intended accepted engine SHA is
+`bbc6d4fae918e2717c19a384465c39d7be555957`, internal package version
+0.1.0. On 2026-11-29 the user reported all verification passed after
+resolving a missing friends checkout and an outdated rent checkout.
+Final successful receipts and their actual consumer SHAs were not
+provided; this is user-reported acceptance, not a reproduced build or
+an independently certified release.
+
+Existing consumer main pins were not changed by the engine freeze.
+Use the full immutable engine SHA for any later migration. For friends,
+update the exact codeload dependency and lockfile together with npm,
+then run its test/typecheck/build check. For rent, use the exact
+`git ls-tree -r <sha> src` blob manifest, versioned vendor directory
+and token replacement approach already exercised by
+`scripts/verify-consumers.mjs`; verify all blob hashes and run consumer
+tests before committing. Never copy a mutable checkout or merely replace
+the short directory name. Neither migration enables new prediction or
+selection policies or modifies UI/scoring automatically. Preserve the
+prior pins for rollback. No npm publication or automatic deployment.
+
+The supported release is the descriptive/conditional ordinary-chart
+engine. Actual efficacy, special patterns, final selection and predictive
+accuracy remain outside the accepted contract.
