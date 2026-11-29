@@ -111,3 +111,23 @@ Use `npm run test:failures` for routine local regression: file-completion progre
 - [Synthesis P1 evidence sharing, supplementary methods and timing](docs/useful-element-synthesis-p1.md): shared request graph/strength baseline, method-link source controls and native differential benchmark. No final authority.
 
 - [P1 selection readiness](docs/useful-element-synthesis-selection.md) and [independent source review](docs/pattern-outcome-independent-review.md): exact source coverage, 20 review tasks, scenario-specific decision abstention. No verified independent labels; native receipt required before force tuning.
+
+
+### F1 native receipt and validation runner follow-up
+
+The user supplied the full receipt at clean unchanged HEAD
+016173e013030709eb7a14a1339e46c6b822ce33 (Windows Node v22.20.0):
+46/47 jobs passed, including native (180 files), all recent P3 audits,
+architecture, layout, dead-code and V10. The only incomplete job was
+pattern-outcome-modeled-coverage: spawnSync ENOBUFS, null exit status,
+SIGTERM, under the prior 128 MiB capture limit. This is a runner failure,
+not evidence that the modeled-coverage assertions passed or failed.
+Do not promote the incomplete receipt to a pass.
+
+The new runner directs both child output streams to files via descriptors
+while preserving timeout, exit status, signal and errors. Linux Node
+v22.16.0 targeted regression passed (both output channels, nonzero exit,
+missing executable, file-open failure, timeout); a separate 130 MiB
+stdout stress run completed with exit 0 and 136314880 bytes on disk.
+No runtime policy or audit criterion changed. Windows full rerun and the
+previously interrupted modeled-coverage audit remain pending.

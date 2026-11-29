@@ -5,12 +5,13 @@ import {fileURLToPath} from 'node:url';
 import {performance} from 'node:perf_hooks';
 import {TEST_DOMAINS,ACTION_DIAGNOSTIC_TEST_FILES} from './lib/domain-manifest.mjs';
 import {inspectValidationState,validationPassed} from './lib/validation-provenance.mjs';
+import {runValidationJob} from './lib/validation-job.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const cli=process.argv.slice(2),focused=cli.includes('--p1-native'),positional=cli.filter(x=>x!=='--p1-native');
 if(positional.length>1||positional.some(x=>x.startsWith('--'))||cli.filter(x=>x==='--p1-native').length>1)throw Error('Usage: validate-pattern-outcome.mjs [--p1-native] [output-directory]');
 const out=resolve(positional[0]??resolve(root,focused?'outcome-validation-p1-native':'outcome-validation'));
 mkdirSync(out,{recursive:true});
-const focusedFiles=[...ACTION_DIAGNOSTIC_TEST_FILES,'test/pattern-outcome-argumentation.test.mjs','test/pattern-outcome-pressure-dependency.test.mjs','test/pattern-outcome-exposure.test.mjs','test/pattern-outcome-claim-evaluation.test.mjs','test/pattern-outcome-proof-obligations.test.mjs','test/pattern-outcome-source-effect-policy.test.mjs','test/pattern-outcome-v10.test.mjs','test/pattern-outcome-efficacy.test.mjs','test/validation-provenance.test.mjs'];
+const focusedFiles=[...ACTION_DIAGNOSTIC_TEST_FILES,'test/pattern-outcome-argumentation.test.mjs','test/pattern-outcome-pressure-dependency.test.mjs','test/pattern-outcome-exposure.test.mjs','test/pattern-outcome-claim-evaluation.test.mjs','test/pattern-outcome-proof-obligations.test.mjs','test/pattern-outcome-source-effect-policy.test.mjs','test/pattern-outcome-v10.test.mjs','test/pattern-outcome-efficacy.test.mjs','test/validation-provenance.test.mjs','test/validation-job.test.mjs'];
 const nativeFiles=focused?focusedFiles:Object.values(TEST_DOMAINS).flat();
 const nativeJob=['native',['--test','--test-reporter=./scripts/lib/failures-reporter.mjs',...nativeFiles]];
 const jobs=focused?[nativeJob,...['pattern-outcome-native-p1','pattern-outcome-modeled-consequences','pattern-outcome-modeled-coverage','pattern-outcome-v10','pattern-outcome-exposure','pattern-outcome-proof-obligations','pattern-outcome-relative-force-sensitivity','pattern-outcome-control-synthesis'].map(n=>[n,['scripts/audit-'+n+'.mjs']])]:[
@@ -32,9 +33,9 @@ const before=inspectValidationState(root,reportPaths,runGit);
 console.error('VALIDATION | HEAD: '+(before.head??'unknown')+' | native files: '+nativeFiles.length+' | clean: '+before.clean);
 const receipts=[];
 for(const [name,args] of jobs){
- const start=performance.now(),r=spawnSync(process.execPath,args,{cwd:root,encoding:'utf8',windowsHide:true,maxBuffer:128*1024*1024,timeout:600000});
  const stdout=name+'.stdout.txt',stderr=name+'.stderr.txt';
- writeFileSync(resolve(out,stdout),r.stdout??'');writeFileSync(resolve(out,stderr),r.stderr??'');
+ console.error('RUN '+name);
+ const start=performance.now(),r=runValidationJob(args,{cwd:root,stdoutPath:resolve(out,stdout),stderrPath:resolve(out,stderr)});
  const receipt={name,args,exitCode:r.status,signal:r.signal,error:r.error?.message??null,elapsedMs:performance.now()-start,stdout,stderr,passed:r.status===0&&!r.error};
  receipts.push(receipt);console.error((receipt.passed?'PASS ':'FAIL ')+name);
 }
