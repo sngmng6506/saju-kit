@@ -8,6 +8,10 @@ const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()
 // Project convention: static ESM import/re-export declarations begin a line.
 // Literal dynamic imports are also tracked. Nonliteral imports are reported
 // separately, never interpreted as evidence of dead code.
+// Shared import inventory for production and research dependency scans.
+export function importSpecifiers(body){
+ return [...body.matchAll(/^\s*(?:import|export)\s+(?:(?:[^;'"]*?\bfrom\s*)?)['"]([^'"]+)['"]/gm),...body.matchAll(/\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g)].map(m=>m[1]);
+}
 export function auditArchitecture(base=root){
  const files=walk(resolve(base,'src')).filter(p=>p.endsWith('.js'));
  const names=new Set(files.map(p=>slash(relative(base,p))));
@@ -16,7 +20,7 @@ export function auditArchitecture(base=root){
   const name=slash(relative(base,file)),body=readFileSync(file,'utf8');
   const digest=createHash('sha256').update(body).digest('hex');
   if(!hashes.has(digest))hashes.set(digest,[]);hashes.get(digest).push(name);
-  const specs=[...body.matchAll(/^\s*(?:import|export)\s+(?:(?:[^;'"]*?\bfrom\s*)?)['"]([^'"]+)['"]/gm),...body.matchAll(/\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g)].map(m=>m[1]);
+  const specs=importSpecifiers(body);
   if(/\bimport\s*\(\s*[^\s'"]/.test(body))dynamicUnknown.push(name);
   const deps=[];
   for(const spec of new Set(specs)){

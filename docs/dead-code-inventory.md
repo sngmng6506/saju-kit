@@ -21,3 +21,24 @@ npm run audit:dead-code reports dependency findings, compatibility shims, local 
 ## Pending
 
 Native full regression and all pinned equivalence verifiers remain pending after the most recent user-confirmed test run. The preceding authority correction, transit and core native reruns have not been reported. Document/test physical migration requires its own reference audit and must preserve fixture paths, script commands and history.
+
+
+## F1 native regression follow-up
+
+The user-reported native run completed 1274/1275 tests; the reachability
+assertion identified two non-shim modules unreachable from the public
+barrel. Both are intentionally referenced by research scripts:
+
+- outcome-frontier-constraints.js: pattern-joint-residual-pressure.mjs
+  and pattern-supply-preservation.mjs.
+- outcome-root-evidence-contract.js: pattern-outcome-claim-evaluation.mjs.
+
+Preserve raw unreachableNonShims, and distinguish researchReferencedNonShims
+from unclassifiedNonShims. Research classification follows actual static
+local script import declarations and their transitive src dependencies;
+test-only imports, docs and identifier mentions cannot classify an
+implementation as research. This remains a conservative ESM dependency
+inventory, not proof of execution or full AST/call-graph analysis.
+The native regression now rejects unclassified non-shims and checks both
+known research imports. No production export, source implementation,
+calculation policy or selection authority changes. Native rerun pending.

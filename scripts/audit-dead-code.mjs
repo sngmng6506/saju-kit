@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve, relative, dirname, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { auditArchitecture } from './audit-architecture.mjs';
+import { auditArchitecture, importSpecifiers } from './audit-architecture.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const slash=p=>p.split(sep).join('/');
@@ -40,6 +40,34 @@ export function scanSymbols(sources,consumers={}){
  }
  return {localCandidates,exportCandidates};
 }
+// Rooted only in actual local script imports, then traverse the runtime
+// dependency graph. Tests, docs and textual symbol mentions do not grant
+// research classification. This is static reference evidence, not proof
+// that a script or an imported function executes.
+export function classifyUnreachable({graph,unreachableFromRoot},shims,scripts){
+ const shimSet=new Set(shims),roots=new Map(),research=new Set(),visited=new Set();
+ const mark=id=>{
+  if(visited.has(id)||!Object.hasOwn(graph,id))return;
+  visited.add(id);research.add(id);
+  for(const dep of graph[id])mark(dep);
+ };
+ for(const [path,body] of Object.entries(scripts)){
+  if(!path.startsWith('scripts/')||!/\.(?:mjs|js|cjs)$/.test(path))continue;
+  for(const spec of new Set(importSpecifiers(body))){
+   if(!spec.startsWith('.'))continue;
+   const id=slash(relative('/',resolve('/',dirname(path),spec)));
+   if(!Object.hasOwn(graph,id))continue;
+   if(!roots.has(id))roots.set(id,new Set());
+   roots.get(id).add(path);mark(id);
+  }
+ }
+ const unreachableCompatibility=unreachableFromRoot.filter(id=>shimSet.has(id));
+ const unreachableNonShims=unreachableFromRoot.filter(id=>!shimSet.has(id));
+ return {totalShims:shims.length,unreachableCompatibility,unreachableNonShims,
+  researchReferencedNonShims:unreachableNonShims.filter(id=>research.has(id)),
+  unclassifiedNonShims:unreachableNonShims.filter(id=>!research.has(id)),
+  researchImportRoots:Object.fromEntries([...roots].sort(([a],[b])=>a.localeCompare(b)).map(([id,paths])=>[id,[...paths].sort()]))};
+}
 export function auditDeadCode(base=root){
  const load=files=>Object.fromEntries(files.map(p=>[slash(relative(base,p)),readFileSync(p,'utf8')]));
  const sources=load(walk(resolve(base,'src')).filter(p=>p.endsWith('.js')));
@@ -49,13 +77,13 @@ export function auditDeadCode(base=root){
  delete consumers['test/dead-code-audit.test.mjs'];
  const graph=auditArchitecture(base);
  const shims=Object.keys(sources).filter(p=>isShim(sources[p])).sort();
- const unreachableCompatibility=graph.unreachableFromRoot.filter(p=>shims.includes(p));
+ const compatibility=classifyUnreachable(graph,shims,consumers);
  return {
   scope:{runtimeFiles:Object.keys(sources).length,consumerTextFiles:Object.keys(consumers).length,method:'conservative-identifier-occurrence-scan'},
   architecture:{edges:graph.edges,missing:graph.missing,violations:graph.violations,cycles:graph.cycles,dynamicUnknown:graph.dynamicUnknown,identicalFiles:graph.identicalFiles},
-  compatibility:{totalShims:shims.length,unreachableCompatibility,unreachableNonShims:graph.unreachableFromRoot.filter(p=>!shims.includes(p))},
+  compatibility,
   ...scanSymbols(sources,consumers),
-  limitations:['No AST, lexical-scope or complete call-graph analysis.','Comments, strings, shadowed names and re-exports may conceal unused declarations.','Consumer matches are textual leads, not verified calls; external repositories are not scanned.','Candidates require manual review; no automatic deletion.']
+  limitations:['No AST, lexical-scope or complete call-graph analysis.','Comments, strings, shadowed names and re-exports may conceal unused declarations.','Consumer symbol matches are textual leads, not verified calls; research classification follows static local script imports and their runtime dependencies. External repositories are not scanned.','Candidates require manual review; no automatic deletion.']
  };
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
