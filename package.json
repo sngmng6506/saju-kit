@@ -75,7 +75,8 @@
     "audit:stem-transformation-context": "node scripts/audit-stem-transformation-context.mjs",
     "audit:six-harmony-context": "node scripts/audit-six-harmony-context.mjs",
     "audit:branch-group-context": "node scripts/audit-branch-group-context.mjs",
-    "audit:joint-transformation": "node scripts/audit-joint-transformation.mjs"
+    "audit:joint-transformation": "node scripts/audit-joint-transformation.mjs",
+    "audit:effective-element-view": "node scripts/audit-effective-element-view.mjs"
   },
   "devDependencies": {
     "manseryeok": "2.0.0"
