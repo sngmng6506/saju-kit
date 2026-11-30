@@ -1,8 +1,8 @@
 import {reviewTransformationMechanismScreens} from './mechanism-screens.mjs';
 
 // Exposure candidates only. An observed natal route is not actual injury to a transformed element.
-export function reviewTransformationThreats({saju}={}){
- const base=reviewTransformationMechanismScreens({saju});
+export function reviewTransformationThreats({saju,request}={}){
+ const base=reviewTransformationMechanismScreens({saju,request});
  const {force,relative,context:formationContext}=base;
  const reviews=base.reviews.map(r=>{
   const threats=[];
