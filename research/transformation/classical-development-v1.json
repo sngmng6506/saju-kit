@@ -1,0 +1,225 @@
+{
+  "version": "transformation-classical-development-v1",
+  "sources": {
+    "hua-xiang": {
+      "title": "滴天髓闡微 下篇第13章 化象",
+      "url": "https://www.tianyashuku.com/yijing/9642/814083.html",
+      "parallel": "https://taodial.com/zh-hans/learn/classics/di-tian-sui/read/047/"
+    },
+    "jia-hua": {
+      "title": "滴天髓闡微 下篇第15章 假化",
+      "url": "https://luckclub.cn/bazi/007/051/"
+    }
+  },
+  "notes": [
+    "Electronic transcriptions, not independently adjudicated historical charts.",
+    "False-transformation translates 假化, not absence of transformation.",
+    "F04 and F05 have no individual categorical label assigned; chapter alone is insufficient.",
+    "Motifs are reviewer annotations, not engine inputs or verified causal effects.",
+    "No empirical or predictive validation; no held-out gold."
+  ],
+  "cases": [
+    {
+      "id": "T01",
+      "pillars": [
+        "乙丑",
+        "甲申",
+        "甲辰",
+        "己巳"
+      ],
+      "target": "earth",
+      "sourceLabel": "true-transformation",
+      "candidateId": "day:hour",
+      "motifs": [
+        "off-season-literal-month",
+        "competing-stems-controlled",
+        "target-drain"
+      ],
+      "sourceId": "hua-xiang",
+      "split": "development-exposed",
+      "independentGold": false,
+      "scope": "natal-commentary-only"
+    },
+    {
+      "id": "T02",
+      "pillars": [
+        "戊辰",
+        "壬戌",
+        "甲辰",
+        "己巳"
+      ],
+      "target": "earth",
+      "sourceLabel": "true-transformation",
+      "candidateId": "day:hour",
+      "motifs": [
+        "resource-controlled",
+        "target-abundance"
+      ],
+      "sourceId": "hua-xiang",
+      "split": "development-exposed",
+      "independentGold": false,
+      "scope": "natal-commentary-only"
+    },
+    {
+      "id": "T03",
+      "pillars": [
+        "己卯",
+        "丁卯",
+        "壬午",
+        "甲辰"
+      ],
+      "target": "wood",
+      "sourceLabel": "true-transformation",
+      "candidateId": "month:day",
+      "motifs": [
+        "target-visible",
+        "target-abundance"
+      ],
+      "sourceId": "hua-xiang",
+      "split": "development-exposed",
+      "independentGold": false,
+      "scope": "natal-commentary-only"
+    },
+    {
+      "id": "T04",
+      "pillars": [
+        "己卯",
+        "丁卯",
+        "壬午",
+        "癸卯"
+      ],
+      "target": "wood",
+      "sourceLabel": "true-transformation",
+      "candidateId": "month:day",
+      "motifs": [
+        "no-chen",
+        "injury-commentary",
+        "paired-contrast-T03"
+      ],
+      "sourceId": "hua-xiang",
+      "split": "development-exposed",
+      "independentGold": false,
+      "scope": "natal-commentary-only"
+    },
+    {
+      "id": "T05",
+      "pillars": [
+        "丙戌",
+        "戊戌",
+        "癸巳",
+        "壬戌"
+      ],
+      "target": "fire",
+      "sourceLabel": "true-transformation",
+      "candidateId": "month:day",
+      "motifs": [
+        "off-season-literal-month",
+        "no-chen",
+        "injury-commentary"
+      ],
+      "sourceId": "hua-xiang",
+      "split": "development-exposed",
+      "independentGold": false,
+      "scope": "natal-commentary-only"
+    },
+    {
+      "id": "F01",
+      "pillars": [
+        "己卯",
+        "甲戌",
+        "甲子",
+        "己巳"
+      ],
+      "target": "earth",
+      "sourceLabel": "false-transformation",
+      "candidateId": "day:hour",
+      "motifs": [
+        "competing-pairs",
+        "commentary-distinguishes-pairing"
+      ],
+      "sourceId": "jia-hua",
+      "split": "development-exposed",
+      "independentGold": false,
+      "scope": "natal-commentary-only"
+    },
+    {
+      "id": "F02",
+      "pillars": [
+        "甲子",
+        "丙子",
+        "甲申",
+        "己巳"
+      ],
+      "target": "earth",
+      "sourceLabel": "false-transformation",
+      "candidateId": "day:hour",
+      "motifs": [
+        "off-season-literal-month",
+        "weak-supply"
+      ],
+      "sourceId": "jia-hua",
+      "split": "development-exposed",
+      "independentGold": false,
+      "scope": "natal-commentary-only"
+    },
+    {
+      "id": "F03",
+      "pillars": [
+        "甲寅",
+        "丁丑",
+        "甲戌",
+        "己巳"
+      ],
+      "target": "earth",
+      "sourceLabel": "false-transformation",
+      "candidateId": "day:hour",
+      "motifs": [
+        "original-root",
+        "generation"
+      ],
+      "sourceId": "jia-hua",
+      "split": "development-exposed",
+      "independentGold": false,
+      "scope": "natal-commentary-only"
+    },
+    {
+      "id": "F04",
+      "pillars": [
+        "甲寅",
+        "辛未",
+        "癸亥",
+        "戊午"
+      ],
+      "target": "fire",
+      "sourceLabel": null,
+      "candidateId": "day:hour",
+      "motifs": [
+        "textual-ambiguity"
+      ],
+      "sourceId": "jia-hua",
+      "split": "development-exposed",
+      "independentGold": false,
+      "scope": "natal-commentary-only"
+    },
+    {
+      "id": "F05",
+      "pillars": [
+        "甲辰",
+        "丁卯",
+        "壬辰",
+        "辛亥"
+      ],
+      "target": "wood",
+      "sourceLabel": null,
+      "candidateId": "month:day",
+      "motifs": [
+        "original-root",
+        "chapter-label-not-individual-verdict"
+      ],
+      "sourceId": "jia-hua",
+      "split": "development-exposed",
+      "independentGold": false,
+      "scope": "natal-commentary-only"
+    }
+  ]
+}
