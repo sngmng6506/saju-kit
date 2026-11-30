@@ -34,3 +34,17 @@ view fields remain null. H0 independent adjudication and holdout gate
 remain open. Main/frozen releases untouched. Next H2 branch-six-harmony
 contexts, then H3 group review; final decision policy requires separate
 evidence and review.
+
+## Development coverage audit
+
+Run npm run audit:stem-transformation-context. It reports each exact
+occurrence, source label, proof rules, per-label context counts and
+coexisting day-context hypotheses. In the exposed 24 stem records
+(23 distinct charts), true-context support appears for three of five
+source-labelled true cases; two remain unresolved (DT-01, DT-05).
+All four labelled false cases have a false-context review reason;
+the true and false contexts also coexist in multiple cases. These are
+coverage observations, not predicted outcomes or accuracy. In particular,
+month support is too narrow to explain all positive examples. Independent
+source review of conditional support, residual roots, climate and controls
+is still required; no rule is tuned to chart identity.

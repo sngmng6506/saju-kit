@@ -71,7 +71,8 @@
     "audit:pattern-outcome-control-synthesis": "node scripts/audit-pattern-outcome-control-synthesis.mjs",
     "check:types": "tsc -p tsconfig.types.json",
     "benchmark:library": "node scripts/benchmark-library.mjs",
-    "verify:release": "node scripts/verify-release.mjs"
+    "verify:release": "node scripts/verify-release.mjs",
+    "audit:stem-transformation-context": "node scripts/audit-stem-transformation-context.mjs"
   },
   "devDependencies": {
     "manseryeok": "2.0.0"

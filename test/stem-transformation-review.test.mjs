@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {chartFromText} from '../scripts/lib/transformation-source-audit.mjs';
+import {auditStemTransformationContexts} from '../scripts/lib/stem-transformation-context-audit.mjs';
 import {reviewStemTransformation} from '../scripts/lib/stem-transformation-review.mjs';
 const read=n=>JSON.parse(readFileSync(new URL('./fixtures/'+n,import.meta.url),'utf8'));
 const data=[...read('transformation-source-v1.json').cases,...read('transformation-source-v2.json').cases.filter(c=>c.layer==='stem')];
@@ -53,4 +54,17 @@ test('partial scope gates lack-of-evidence and caller cannot assert authority',(
  for(const x of c.candidates.filter(x=>x.scope==='day-master')){
   assert.equal(x.proof.ruleResults.find(y=>y.id==='day-target-weak-context').status,'scope-unresolved');
  }
+});
+
+test('coverage audit separates labels from diagnostics and exposes unresolved true cases',()=>{
+ const v1=read('transformation-source-v1.json'),v2=read('transformation-source-v2.json');
+ const r=auditStemTransformationContexts(v1,v2);
+ assert.equal(r.passed,true);assert.equal(r.records,24);assert.equal(r.uniqueCharts,23);
+ assert.equal(r.accuracy,null);assert.equal(r.independentValidation,false);
+ assert.equal(r.byLabel['true-transformation'].contexts['true-transformation-context'].unresolved,2);
+ assert.equal(r.byLabel['true-transformation'].contexts['true-transformation-context'].supported,3);
+ assert.equal(r.byLabel['false-transformation'].contexts['false-transformation-context'].supported,4);
+ assert.ok(r.overlappingDayContexts.includes('dt-04'));
+ const bad=auditStemTransformationContexts({...v1,cases:[...v1.cases,v1.cases[0]]},v2);
+ assert.equal(bad.passed,false);
 });

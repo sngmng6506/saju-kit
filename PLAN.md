@@ -180,3 +180,5 @@ H0 extension: expanded source labels, added research-only exact occurrence proje
 H1-B: source-scoped stem action structural argumentation implemented; see [H1-B contract](docs/transformation-h1-b.md). No effect/selection authority. H1-C transformation-specific arguments next, subject to H0 evidence limits.
 
 H1-C: scoped transformation context arguments implemented (no final classification); [contract](docs/transformation-h1-c.md). H2 branch-six-harmony evidence next.
+
+H1-C coverage audit: explicit per-label structural coverage, unresolved positive examples and overlapping true/false contexts; not a classifier accuracy measure.
