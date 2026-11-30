@@ -1,5 +1,4 @@
-import {analyzeFormationEvidence} from '../../src/core/formation-evidence.js';
-import {analyzeElementStructure} from '../../src/core/element-structure.js';
+import {transformationObservation} from './request-observation.mjs';
 import {elementRelation} from '../../src/core/elements.js';
 import {observeCompetition} from './competition.mjs';
 
@@ -8,9 +7,10 @@ const sameSlots=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
 const towards=(a,b,type)=>{const r=elementRelation(a,b);return r.type===type&&r.direction==='left-to-right';};
 
 /** Candidate-local literal facts, not sufficient classical conditions. */
-export function observeTransformationContext({saju}={}){
- const formation=analyzeFormationEvidence({saju});
- const structure=analyzeElementStructure({saju});
+export function observeTransformationContext({saju,request}={}){
+ const observation=transformationObservation(saju,request);
+ const formation=observation.formation();
+ const structure=observation.structure();
  const competition=observeCompetition(slots.map(k=>saju.pillars[k]?.stem??null));
  const candidates=competition.candidates.map(c=>{
   const matches=formation.formations.filter(f=>f.type==='stem.combine'&&sameSlots(f.positions,c.participants)&&f.target===c.target);
