@@ -1,12 +1,12 @@
 import {reviewMechanismObligations} from './mechanism-obligations.mjs';
-import {analyzeStemForceEvidence} from '../../src/core/stem-force.js';
-import {observeRelativeForce} from '../../src/core/relative-force.js';
+import {transformationObservation} from './request-observation.mjs';
 
 // Natal force profiles describe original occurrences, never a hypothetical transformed stem.
-export function reviewTransformationMechanismScreens({saju}={}){
- const base=reviewMechanismObligations({saju});
- const force=analyzeStemForceEvidence({saju});
- const relative=observeRelativeForce(force);
+export function reviewTransformationMechanismScreens({saju,request}={}){
+ const observation=transformationObservation(saju,request);
+ const base=reviewMechanismObligations({saju,request:observation});
+ const force=observation.stemForce();
+ const relative=observation.relativeForce();
  const visible=force.occurrences.filter(o=>o.layer==='visible');
  const byPosition=new Map(visible.map(o=>[o.position,o]));
  const profile=position=>{
