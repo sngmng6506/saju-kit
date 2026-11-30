@@ -84,7 +84,8 @@
     "audit:transformation-relative-readiness": "node scripts/audit-transformation-relative-readiness.mjs",
     "audit:transformation-order-validation": "node scripts/audit-transformation-order-validation.mjs",
     "audit:transformation-source-challenge": "node scripts/audit-transformation-source-challenge.mjs",
-    "audit:general-formation": "node scripts/audit-general-formation.mjs"
+    "audit:general-formation": "node scripts/audit-general-formation.mjs",
+    "audit:formation-conflicts": "node scripts/audit-formation-conflicts.mjs"
   },
   "devDependencies": {
     "manseryeok": "2.0.0"
