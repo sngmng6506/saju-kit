@@ -18,7 +18,7 @@ const clauses={
  'generic-overlap-contact':{source:null,scope:'any pair',basis:'different or unspecified target overlap requires joint review; not a priority'},
  'generic-shared-target-contact':{source:null,scope:'any pair',basis:'same target overlap shares occurrences and is not independent evidence'}
 };
-export function reviewSixHarmonyTransformation(saju){
+export function reviewSixHarmonyTransformation(saju,{includeArgumentInput=false}={}){
  const inventory=transformationInventory(saju),e=analyzeFormationEvidence({saju});
  const candidates=e.formations.filter(f=>f.type==='branch.sixHarmony').map(f=>{
   const contacts=targetContacts(inventory,f.target),ziChou=f.members.includes('자')&&f.members.includes('축');
@@ -66,8 +66,9 @@ export function reviewSixHarmonyTransformation(saju){
     rule('xu-zi-chou-water-retention',[water],context,'against');
    }
   }
-  const proof=evaluateArguments({scope:e.completeHour?'complete':'partial',propositions,evidence,rules});
-  return {id:f.id,positions:f.positions,members:f.members,target:f.target,targetStatus:f.target===null?'unspecified':'conventional-association',observations,evidence,proof,
+  const argumentInput={scope:e.completeHour?'complete':'partial',propositions,evidence,rules};
+  const proof=evaluateArguments(argumentInput);
+  return {id:f.id,positions:f.positions,members:f.members,target:f.target,targetStatus:f.target===null?'unspecified':'conventional-association',observations,evidence,proof,...(includeArgumentInput?{argumentInput}:{}),
    judgments:Object.fromEntries(proof.judgments.filter(j=>j.level==='structural-hypothesis').map(j=>[j.id,j])),
    transformation:null,combinationAction:null,originalElementRetention:null,effectiveView:null,selectionAuthority:false};
  });

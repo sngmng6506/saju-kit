@@ -22,7 +22,7 @@ const clauses={
  'non-day-local-context':{source:'XU',basis:'adjacent pair with direct month target and local substantial target roots motivates transformation review'},
  'non-day-interference':{source:'XU',basis:'intervening control or mediation motivates direct transformation obstruction review'}
 };
-export function reviewStemTransformation(saju){
+export function reviewStemTransformation(saju,{includeArgumentInput=false}={}){
  const action=reviewStemCombinationAction(saju),complete=action.completeHour;
  const inventory=transformationInventory(saju),{visible,hidden}=inventory;
  const candidates=action.candidates.map(pair=>{
@@ -77,8 +77,9 @@ export function reviewStemTransformation(saju){
    rule('non-day-local-context',[adjacent,direct,local],trans);
    rule('non-day-interference',[interference],trans,'against');
   }
-  const proof=evaluateArguments({scope:complete?'complete':'partial',propositions,evidence,rules});
-  return {id:pair.id,positions:pair.positions,target,scope:dayPair?'day-master':'non-day-pair',observations,evidence,proof,
+  const argumentInput={scope:complete?'complete':'partial',propositions,evidence,rules};
+  const proof=evaluateArguments(argumentInput);
+  return {id:pair.id,positions:pair.positions,target,scope:dayPair?'day-master':'non-day-pair',observations,evidence,proof,...(includeArgumentInput?{argumentInput}:{}),
    judgments:Object.fromEntries(proof.judgments.filter(j=>j.level==='structural-hypothesis').map(j=>[j.id,j])),
    transformation:null,originalElementRetention:null,effectiveView:null,selectionAuthority:false};
  });

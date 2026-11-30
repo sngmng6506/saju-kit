@@ -21,7 +21,7 @@ const clauses={
  'target-controller-contact':{source:null,basis:'visible control contact requires damage review; no confirmed damage'},
  'original-projection-contact':{source:null,basis:'original non-target hidden stem is visibly projected; no confirmed retention'}
 };
-export function reviewBranchGroupTransformation(saju){
+export function reviewBranchGroupTransformation(saju,{includeArgumentInput=false}={}){
  const obs=createElementObservation(saju),structure=obs.structure(),context=observeInteractionContext(obs.pillars,structure,obs.relations());
  const e=observeFormationEvidence(obs.pillars,structure,context),inventory=transformationInventory(saju);
  const groups=e.formations.filter(f=>groupTypes.has(f.type));
@@ -66,8 +66,9 @@ export function reviewBranchGroupTransformation(saju){
   rule('shared-occurrence-contact',[fact('overlap',overlaps.length>0,'overlaps')],h('joint-formation-review'));
   rule('target-controller-contact',[fact('controller',contacts.controllers.length>0,'targetContacts.controllers')],h('target-damage-review'));
   rule('original-projection-contact',[fact('original-projected',originalHidden.some(h=>h.exactProjections.length>0),'originalHidden')],h('original-retention-review'));
-  const proof=evaluateArguments({scope:e.completeHour?'complete':'partial',propositions,evidence,rules});
-  return {id:f.id,groupId:groupId(f),family:kind,category,positions:f.positions,members:f.members,target:f.target,structurallyComplete:complete,observations,evidence,proof,
+  const argumentInput={scope:e.completeHour?'complete':'partial',propositions,evidence,rules};
+  const proof=evaluateArguments(argumentInput);
+  return {id:f.id,groupId:groupId(f),family:kind,category,positions:f.positions,members:f.members,target:f.target,structurallyComplete:complete,observations,evidence,proof,...(includeArgumentInput?{argumentInput}:{}),
    judgments:Object.fromEntries(proof.judgments.filter(j=>j.level==='structural-hypothesis').map(j=>[j.id,j])),combinationAction:null,transformation:null,originalElementRetention:null,effectiveView:null,selectionAuthority:false};
  });
  const canonicalGroups=[...new Set(candidates.map(c=>c.groupId))].map(id=>{

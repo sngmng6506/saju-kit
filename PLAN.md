@@ -194,3 +194,5 @@ H5: hypothetical element overlay with explicit hidden-access mask, deltas and de
 H6: structural interpretation comparison and fixed original-chart baseline adapter; [contract](docs/transformation-h6.md). Actual overlay policy integration and native parity remain pending; no final authority.
 
 H6-C: independently enumerated hidden-access assumptions and within-allocation sensitivity; [contract](docs/transformation-h6-retention.md). No final authority or consumer change.
+
+H6-D: literal evidence survival and original signed argument replay; [contract](docs/transformation-h6-replay.md). No efficacy decision or main changes.
