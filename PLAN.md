@@ -196,3 +196,5 @@ H6: structural interpretation comparison and fixed original-chart baseline adapt
 H6-C: independently enumerated hidden-access assumptions and within-allocation sensitivity; [contract](docs/transformation-h6-retention.md). No final authority or consumer change.
 
 H6-D: literal evidence survival and original signed argument replay; [contract](docs/transformation-h6-replay.md). No efficacy decision or main changes.
+
+H6-E: scoped source-prototype policy; [contract](docs/transformation-h6-source-policy.md). Necessary/sufficient conditions not independently validated; no final authority.

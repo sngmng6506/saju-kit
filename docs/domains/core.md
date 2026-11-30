@@ -45,3 +45,5 @@ Run the native domain tests: `npm run test:domain -- core`. This catalog is navi
 - [transformation-h6-retention.md](../transformation-h6-retention.md)
 
 - [transformation-h6-replay.md](../transformation-h6-replay.md)
+
+- [transformation-h6-source-policy.md](../transformation-h6-source-policy.md)

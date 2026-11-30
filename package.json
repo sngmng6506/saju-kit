@@ -77,7 +77,8 @@
     "audit:branch-group-context": "node scripts/audit-branch-group-context.mjs",
     "audit:joint-transformation": "node scripts/audit-joint-transformation.mjs",
     "audit:effective-element-view": "node scripts/audit-effective-element-view.mjs",
-    "audit:retention-sensitivity": "node scripts/audit-retention-sensitivity.mjs"
+    "audit:retention-sensitivity": "node scripts/audit-retention-sensitivity.mjs",
+    "audit:transformation-source-policy": "node scripts/audit-transformation-source-policy.mjs"
   },
   "devDependencies": {
     "manseryeok": "2.0.0"
