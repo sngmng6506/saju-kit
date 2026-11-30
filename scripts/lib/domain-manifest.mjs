@@ -43,6 +43,7 @@ export const TEST_DOMAINS=Object.freeze(Object.fromEntries(Object.entries({
     "test/core-observation-refactor.test.mjs",
     "test/extended-natal.test.mjs",
     "test/formation-evidence.test.mjs",
+    "test/transformation-source.test.mjs",
     "test/month-command.test.mjs",
     "test/natal.test.mjs",
     "test/root-dynamics.test.mjs",

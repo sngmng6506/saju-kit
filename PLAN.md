@@ -169,3 +169,8 @@ missing executable, file-open failure, timeout); a separate 130 MiB
 stdout stress run completed with exit 0 and 136314880 bytes on disk.
 No runtime policy or audit criterion changed. Windows full rerun and the
 previously interrupted modeled-coverage audit remain pending.
+
+
+## Separate transformation research branch
+
+H0 initial source corpus and counterexamples: [research boundary](docs/transformation-h0.md). H1 policy is blocked on corpus expansion and independent adjudication. Main final release scope remains unchanged.

@@ -20,3 +20,7 @@ Run the native domain tests: `npm run test:domain -- core`. This catalog is navi
 ## Frozen input fixtures
 
 - [month-command-text-controls-v1.json](../../test/fixtures/month-command-text-controls-v1.json)
+
+
+- [transformation-h0.md](../transformation-h0.md)
+- [transformation-source-v1.json](../../test/fixtures/transformation-source-v1.json)

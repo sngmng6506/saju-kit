@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "authority": false,
+  "sources": {
+    "ZP": {
+      "work": "子平真詮",
+      "section": "論十干合而不合",
+      "layer": "base-text",
+      "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/007/",
+      "comparison": "https://www.tianyashuku.com/yijing/9643/814106.html",
+      "editionStatus": "electronic-text-comparison"
+    },
+    "XU": {
+      "work": "子平真詮評注",
+      "section": "論十干合而不合",
+      "layer": "Xu Lewu commentary",
+      "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/007/",
+      "editionStatus": "single-electronic-transcription"
+    },
+    "SM": {
+      "work": "三命通會",
+      "section": "卷二 論十干化氣",
+      "layer": "compiled classical text",
+      "url": "https://zh.wikisource.org/zh-hant/三命通會/卷二",
+      "editionStatus": "electronic-transcription-variants"
+    },
+    "DT": {
+      "work": "滴天髓闡微",
+      "section": "化象",
+      "layer": "Ren Tieqiao commentary",
+      "url": "https://taodial.com/zh-hant/learn/classics/di-tian-sui/read/047/",
+      "comparison": "https://www.deeporacle.ai/zh-TW/dianji/ditiansui-chanwei/39-shi-san-hua-xiang",
+      "editionStatus": "two-electronic-renderings-shared-transcription"
+    }
+  },
+  "cases": [
+    {
+      "id": "zp-01",
+      "source": "ZP",
+      "pillars": [
+        "경오",
+        "을유",
+        "갑자",
+        "을해"
+      ],
+      "positions": [
+        "year",
+        "month"
+      ],
+      "sourceLabels": {
+        "combination": "active",
+        "transformation": null
+      },
+      "interpretation": "separated competitor does not count as jealousy",
+      "scope": "ordinary-combination",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "xu-01",
+      "source": "XU",
+      "pillars": [
+        "갑자",
+        "정묘",
+        "기해",
+        "무진"
+      ],
+      "positions": [
+        "year",
+        "day"
+      ],
+      "sourceLabels": {
+        "combination": "blocked",
+        "transformation": null
+      },
+      "interpretation": "intervening Ding mediates rather than combines",
+      "scope": "ordinary-combination",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "xu-02",
+      "source": "XU",
+      "pillars": [
+        "계사",
+        "임술",
+        "을사",
+        "무인"
+      ],
+      "positions": [
+        "year",
+        "hour"
+      ],
+      "sourceLabels": {
+        "combination": "blocked",
+        "transformation": null
+      },
+      "interpretation": "intervening Yi; combination not used",
+      "scope": "ordinary-combination",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "xu-03",
+      "source": "XU",
+      "pillars": [
+        "정묘",
+        "병오",
+        "병자",
+        "임진"
+      ],
+      "positions": [
+        "year",
+        "hour"
+      ],
+      "sourceLabels": {
+        "combination": "weakened",
+        "transformation": null
+      },
+      "interpretation": "remote relation leaves Ren useful",
+      "scope": "ordinary-combination",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "xu-04",
+      "source": "XU",
+      "pillars": [
+        "을유",
+        "갑신",
+        "정사",
+        "경술"
+      ],
+      "positions": [
+        "year",
+        "hour"
+      ],
+      "sourceLabels": {
+        "combination": "active",
+        "transformation": null
+      },
+      "interpretation": "remote relation retained with seasonal support",
+      "scope": "ordinary-combination",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "xu-05",
+      "source": "XU",
+      "pillars": [
+        "신유",
+        "병신",
+        "경자",
+        "병술"
+      ],
+      "positions": [
+        "year",
+        "month"
+      ],
+      "sourceLabels": {
+        "combination": "active",
+        "transformation": null
+      },
+      "interpretation": "one Bing bound and another retained",
+      "scope": "ordinary-combination",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "xu-06",
+      "source": "XU",
+      "pillars": [
+        "무술",
+        "갑자",
+        "기사",
+        "무진"
+      ],
+      "positions": [
+        "month",
+        "day"
+      ],
+      "sourceLabels": {
+        "combination": "active",
+        "transformation": null
+      },
+      "interpretation": "day master combines without removing officer",
+      "scope": "ordinary-combination",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "xu-07",
+      "source": "XU",
+      "pillars": [
+        "무인",
+        "기미",
+        "갑인",
+        "을해"
+      ],
+      "positions": [
+        "month",
+        "day"
+      ],
+      "sourceLabels": {
+        "combination": "active",
+        "transformation": null
+      },
+      "interpretation": "day master combines with wealth; no removal claim",
+      "scope": "ordinary-combination",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "xu-08",
+      "source": "XU",
+      "pillars": [
+        "경신",
+        "을유",
+        "계미",
+        "을묘"
+      ],
+      "positions": [
+        "year",
+        "month"
+      ],
+      "sourceLabels": {
+        "combination": "active",
+        "transformation": null
+      },
+      "interpretation": "separated competition not harmful",
+      "scope": "ordinary-combination",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "xu-09",
+      "source": "XU",
+      "pillars": [
+        "병술",
+        "임진",
+        "정미",
+        "임인"
+      ],
+      "positions": [
+        "month",
+        "day"
+      ],
+      "sourceLabels": {
+        "combination": "contested",
+        "transformation": null
+      },
+      "interpretation": "two Ren flank Ding; competition stated",
+      "scope": "ordinary-combination",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "xu-10",
+      "source": "XU",
+      "pillars": [
+        "병오",
+        "병신",
+        "신묘",
+        "병신"
+      ],
+      "positions": [
+        "month",
+        "day"
+      ],
+      "sourceLabels": {
+        "combination": "contested",
+        "transformation": "not-transformed"
+      },
+      "interpretation": "three Bing compete for Xin; author denies transformation",
+      "scope": "day-master-transformation",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "dt-01",
+      "source": "DT",
+      "pillars": [
+        "을축",
+        "갑신",
+        "갑진",
+        "기사"
+      ],
+      "positions": [
+        "day",
+        "hour"
+      ],
+      "sourceLabels": {
+        "combination": null,
+        "transformation": "true-transformation"
+      },
+      "interpretation": "duplicate Jia and Yi controlled; autumn leakage distinguished",
+      "scope": "day-master-transformation",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "dt-02",
+      "source": "DT",
+      "pillars": [
+        "무진",
+        "임술",
+        "갑진",
+        "기사"
+      ],
+      "positions": [
+        "day",
+        "hour"
+      ],
+      "sourceLabels": {
+        "combination": null,
+        "transformation": "true-transformation"
+      },
+      "interpretation": "earth in command; Ren controlled",
+      "scope": "day-master-transformation",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "dt-03",
+      "source": "DT",
+      "pillars": [
+        "기묘",
+        "정묘",
+        "임오",
+        "갑진"
+      ],
+      "positions": [
+        "month",
+        "day"
+      ],
+      "sourceLabels": {
+        "combination": null,
+        "transformation": "true-transformation"
+      },
+      "interpretation": "spring wood and visible Jia",
+      "scope": "day-master-transformation",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "dt-04",
+      "source": "DT",
+      "pillars": [
+        "기묘",
+        "정묘",
+        "임오",
+        "계묘"
+      ],
+      "positions": [
+        "month",
+        "day"
+      ],
+      "sourceLabels": {
+        "combination": null,
+        "transformation": "true-transformation"
+      },
+      "interpretation": "stronger transformation despite Gui; downstream damage distinct",
+      "scope": "day-master-transformation",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "dt-05",
+      "source": "DT",
+      "pillars": [
+        "병술",
+        "무술",
+        "계사",
+        "임술"
+      ],
+      "positions": [
+        "month",
+        "day"
+      ],
+      "sourceLabels": {
+        "combination": null,
+        "transformation": "true-transformation"
+      },
+      "interpretation": "visible rooted Bing; autumn case despite Ren damage",
+      "scope": "day-master-transformation",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    }
+  ]
+}
