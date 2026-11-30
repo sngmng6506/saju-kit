@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {observeLiteralPredicates as observe} from './literal-predicate-observation.mjs';
+const fixture=()=>({saju:{pillars:{year:{stem:'병',branch:'진'},month:{stem:'기',branch:'축'},day:{stem:'갑',branch:'자'},hour:{stem:'정',branch:'묘'}}},competition:{conflicts:[]},candidate:{id:'month:day',includesDay:true,target:'earth',participants:['month','day']}});
+test('restricted earth reading matches',()=>{const r=observe(fixture());assert.deepEqual(r,{seasonMatch:true,solitaryPair:true,chenPresent:true,monthOrHourPartner:true,uniqueJi:true,excludedVisibleStemsAbsent:true});assert.ok(Object.isFrozen(r));});
+test('missing hour leaves only dependent predicates unknown',()=>{const f=fixture();f.saju.pillars.hour=null;assert.deepEqual(observe(f),{seasonMatch:true,solitaryPair:null,chenPresent:true,monthOrHourPartner:true,uniqueJi:null,excludedVisibleStemsAbsent:null});});
+test('known wrong month remains false with missing hour',()=>{const f=fixture();f.saju.pillars.month.branch='묘';f.saju.pillars.hour=null;assert.equal(observe(f).seasonMatch,false);});
+test('known competing pair remains false with missing hour',()=>{const f=fixture();f.saju.pillars.year.stem='기';f.saju.pillars.year.branch='축';f.saju.pillars.hour=null;f.competition.conflicts=[{candidateIds:['month:day','year:day']}];const r=observe(f);assert.equal(r.solitaryPair,false);assert.equal(r.uniqueJi,false);assert.equal(r.chenPresent,null);});
+test('known excluded stem remains false with missing hour',()=>{const f=fixture();f.saju.pillars.year.stem='임';f.saju.pillars.hour=null;assert.equal(observe(f).excludedVisibleStemsAbsent,false);});
+test('complete chart with no chen',()=>{const f=fixture();f.saju.pillars.year.branch='자';assert.equal(observe(f).chenPresent,false);});
+test('non-day candidate excluded',()=>{const f=fixture();f.candidate.includesDay=false;assert.equal(observe(f),null);});
+test('earth reading excludes ji day',()=>{const f=fixture();f.saju.pillars.day.stem='기';assert.equal(observe(f),null);});
+for(const [target,day,partner,branch] of [['metal','을','경','신'],['water','병','신','해'],['wood','정','임','인'],['fire','무','계','사']])test(target+' uses only common predicates',()=>{const f=fixture();f.candidate.target=target;f.saju.pillars.day.stem=day;f.saju.pillars.month={stem:partner,branch};assert.deepEqual(observe(f),{seasonMatch:true,solitaryPair:true,chenPresent:true});});
