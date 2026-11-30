@@ -3,8 +3,7 @@ import {evaluateObservedTransformation} from './competition-argument.mjs';
 
 // Structural composition only: observed paths never become efficacy evidence.
 export function composeResidualArguments({base,stems}){
- const threatsByCandidate=new Map(base.base.reviews.map(r=>[r.candidateId,r]));
- const source=base.base.base.base.base;
+ const threatsByCandidate=new Map(base.threatReview.map(r=>[r.candidateId,r]));
  const propositions=[], evidence=[],coverage=[], allRescues=[], residuals=[];
  const node=(id,candidateId,kind,dependencies,support=[])=>({id,candidateId,kind,dependencies,support,opposition:[]});
  const seen=new Set();
@@ -12,7 +11,7 @@ export function composeResidualArguments({base,stems}){
   if(seen.has(r.candidateId))throw Error('duplicate rescue candidate');
   seen.add(r.candidateId);
   const t=threatsByCandidate.get(r.candidateId);
-  const context=source.context.candidates.find(c=>c.candidateId===r.candidateId);
+  const context=base.context.candidates.find(c=>c.candidateId===r.candidateId);
   if(!t||!context)throw Error('missing candidate');
   const c=r.candidateId, cid=c+'/candidate',fid=c+'/formation';
   evidence.push({id:cid,candidateId:c,source:'core-formation-observation',observation:context.formationRef});
