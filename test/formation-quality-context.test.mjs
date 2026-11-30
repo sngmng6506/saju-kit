@@ -30,7 +30,7 @@ test('other formation pressure and binding are conditional and cannot share slot
  assert.equal(run([attack],[other],[],true,[{left:'focal',right:'other',allocationExclusive:true}]).conditionalInteractions.length,0);
 });
 test('competition rescue and generator pressure remain separate',()=>{
- const r=run([route('g','generator-pressure',[a],m),route('c','pressure-control',[m],a)],[],[{id:'competitor',other:'year',shared:'day',flankingAdjacent:true}]);
+ const r=run([route('g','generator-pressure',[a],m),route('c','pressure-control',[u],a)],[],[{id:'competitor',other:'year',shared:'day',flankingAdjacent:true}]);
  assert.deepEqual(r.issues.map(x=>x.kind),['generator-pressure','competition']);
  assert.ok(r.issues.every(x=>x.states['rescue-context']==='supported'));
  assert.equal(r.qualityConclusion,null);
@@ -40,4 +40,10 @@ test('missing or unscreened rescue is not proof of damage or intact quality',()=
  assert.equal(r.issues[0].proof.status,'partial');assert.equal(r.issues[0].states['rescue-context'],'unresolved');
  assert.equal(r.qualityConclusion,null);assert.equal(r.selectionAuthority,false);
  assert.equal(run().qualityConclusion,null);
+});
+
+test('counterattack by the damaged recipient is not independent rescue',()=>{
+ const r=run([attack,route('reverse','pressure-control',[t],a)]);
+ assert.deepEqual(r.issues[0].rescue,[]);
+ assert.equal(r.issues[0].states['rescue-context'],'unresolved');
 });
