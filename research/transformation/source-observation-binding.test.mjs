@@ -7,7 +7,7 @@ const fixture=(state='supported',value=false,status='diagnostic')=>{
  const candidateId='year:day',decisionAuthority=false;
  const clause={id:JSON.stringify([candidateId,sourceId,'literal-quality']),candidateId,sourceId,kind:'literal-quality',observations:{solitaryPair:value,seasonMatch:true},decisionAuthority};
  const fact={id:JSON.stringify([candidateId,kind,candidateId]),candidateId,kind,subject:candidateId,state,owner:'competition',ref:candidateId,evidenceKind:'natal-structural-observation',decisionAuthority,effective:null};
- return {contract:{status,decisionAuthority,reviews:[{candidateId,clauses:[clause],decisionAuthority}]},natalEvidence:{status,decisionAuthority,reviews:[{candidateId,facts:[fact],decisionAuthority}]}};
+ return {contract:{status,decisionAuthority,reviews:[{candidateId,clauses:[clause],decisionAuthority}]},natalEvidence:{status,decisionAuthority,reviews:[{candidateId,facts:[fact,{...fact,id:JSON.stringify([candidateId,'literal-predicate-observed','seasonMatch']),kind:'literal-predicate-observed',subject:'seasonMatch',owner:'literal-predicate-observation',state:'supported'}],decisionAuthority}]}};
 };
 for(const [state,value,status] of [['supported',false,'diagnostic'],['opposed',true,'diagnostic'],['unresolved',null,'partial'],['supported',false,'partial']])test('consistent '+state+' '+status,()=>{
  const r=review(fixture(state,value,status));
@@ -15,7 +15,8 @@ for(const [state,value,status] of [['supported',false,'diagnostic'],['opposed',t
  assert.equal(r.reviews[0].bindings[0].status,'consistent');
  assert.equal(r.reviews[0].bindings[0].independentEvidence,false);
  assert.equal(r.reviews[0].bindings[0].actualEffect,null);
- assert.deepEqual(r.reviews[0].unbound.map(x=>x.predicate),['seasonMatch']);
+ assert.deepEqual(r.reviews[0].unbound,[]);
+ assert.equal(r.reviews[0].bindings.find(b=>b.predicate==='seasonMatch').status,'consistent');
 });
 test('mismatch blocks',()=>assert.equal(review(fixture('supported',true)).reason,'source-observation-mismatch'));
 test('partial cannot prove absence',()=>assert.equal(review(fixture('opposed',true,'partial')).reason,'observation-contract'));
@@ -25,3 +26,6 @@ test('foreign observation blocked',()=>{const f=fixture();f.natalEvidence.review
 test('effect promotion blocked',()=>{const f=fixture();f.natalEvidence.reviews[0].facts[0].effective=true;assert.equal(review(f).status,'invalid-evidence');});
 test('scope mismatch blocked',()=>{const f=fixture();f.natalEvidence.status='partial';assert.equal(review(f).status,'invalid-evidence');});
 test('candidate inventory mismatch blocked',()=>{const f=fixture();f.natalEvidence.reviews=[];assert.equal(review(f).status,'invalid-evidence');});
+test('literal mismatch blocks',()=>{const f=fixture();f.natalEvidence.reviews[0].facts[1].state='opposed';assert.equal(review(f).reason,'source-observation-mismatch');});
+test('literal fact missing blocks',()=>{const f=fixture();f.natalEvidence.reviews[0].facts.pop();assert.equal(review(f).reason,'literal-binding-cardinality');});
+test('known month may be opposed in partial chart',()=>{const f=fixture('unresolved',null,'partial');f.contract.reviews[0].clauses[0].observations.seasonMatch=false;f.natalEvidence.reviews[0].facts[1].state='opposed';assert.equal(review(f).status,'partial');});
