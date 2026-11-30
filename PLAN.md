@@ -212,3 +212,5 @@ H6-J: frozen-policy new-source challenge and scope disagreement registry; [contr
 H6-K: general conditional day-pair formation policy, separate quality caveats and exposed audit; [contract](docs/transformation-h6-general-formation.md). No efficacy authority.
 
 H6-L: endpoint-resolved formation conflict and source-inspired linked branch pressure prototype; [contract](docs/transformation-h6-conflict-topology.md). No final authority.
+
+H6-M: frozen opposition structural envelope and source challenge; [contract](docs/transformation-h6-opposition-validation.md). No final authority.

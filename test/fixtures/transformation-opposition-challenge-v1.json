@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "frozenPolicyCommit": "5194b55be0ef5097f48c18116c32207c93109e83",
+  "partition": "new-source-challenge",
+  "independentAdjudication": false,
+  "sources": {
+    "QL": {
+      "work": "千里命稿",
+      "author": "韋千里",
+      "section": "格外篇·化氣格",
+      "url": "https://www.qiwentop.com/yizang/shu-shu/qian-li-ming-gao/",
+      "edition": "electronic transcription, lines 3380–3452"
+    },
+    "ZH": {
+      "work": "造化元鑰評注",
+      "author": "徐樂吾（評注）",
+      "section": "己土總論·正月",
+      "url": "https://www.golla.tw/sm/wz/85946.html",
+      "edition": "electronic transcription, lines 63–78"
+    }
+  },
+  "cases": [
+    {
+      "id": "ql-01",
+      "pillars": [
+        "갑신",
+        "계유",
+        "을축",
+        "경진"
+      ],
+      "target": "metal",
+      "occurrenceIds": [
+        "stem.combine:day-hour"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "formed",
+      "sourceQuality": "intact",
+      "source": "QL",
+      "reading": "Formation affirmed with no fire damage.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "ql-02",
+      "pillars": [
+        "갑진",
+        "병자",
+        "신축",
+        "임진"
+      ],
+      "target": "water",
+      "occurrenceIds": [
+        "stem.combine:month-day"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "formed",
+      "sourceQuality": "intact",
+      "source": "QL",
+      "reading": "Damp earth not treated as destructive.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "ql-03",
+      "pillars": [
+        "경술",
+        "무자",
+        "신미",
+        "병신"
+      ],
+      "target": "water",
+      "occurrenceIds": [
+        "stem.combine:day-hour"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "formed",
+      "sourceQuality": "damaged",
+      "source": "QL",
+      "reading": "Explicit formation, then damage by earth.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "ql-04",
+      "pillars": [
+        "갑술",
+        "정묘",
+        "임오",
+        "정미"
+      ],
+      "target": "wood",
+      "occurrenceIds": [
+        "stem.combine:month-day",
+        "stem.combine:day-hour"
+      ],
+      "labelScope": "chart-existential",
+      "sourceFormation": "not-formed",
+      "sourceQuality": "rejected",
+      "source": "QL",
+      "reading": "Competition denies transformation at chart level.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "ql-05",
+      "pillars": [
+        "임진",
+        "정미",
+        "갑자",
+        "기사"
+      ],
+      "target": "earth",
+      "occurrenceIds": [
+        "stem.combine:day-hour"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "formed",
+      "sourceQuality": "damaged",
+      "source": "QL",
+      "reading": "Formation stated; another stem pair harms target.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "ql-06",
+      "pillars": [
+        "신유",
+        "병신",
+        "을축",
+        "경진"
+      ],
+      "target": "metal",
+      "occurrenceIds": [
+        "stem.combine:day-hour"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "formed",
+      "sourceQuality": "rescued",
+      "source": "QL",
+      "reading": "Fire pressure addressed by Bing-Xin combination.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "ql-07",
+      "pillars": [
+        "갑자",
+        "무진",
+        "병신",
+        "신묘"
+      ],
+      "target": "water",
+      "occurrenceIds": [
+        "stem.combine:day-hour"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "formed",
+      "sourceQuality": "rescued",
+      "source": "QL",
+      "reading": "Earth pressure addressed by wood control.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "ql-08",
+      "pillars": [
+        "갑술",
+        "정축",
+        "갑신",
+        "기사"
+      ],
+      "target": "earth",
+      "occurrenceIds": [
+        "stem.combine:day-hour"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "formed",
+      "sourceQuality": "rescued",
+      "source": "QL",
+      "reading": "Competing wood pressure mediated by fire.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "ql-09",
+      "pillars": [
+        "임인",
+        "정미",
+        "임자",
+        "정미"
+      ],
+      "target": "wood",
+      "occurrenceIds": [
+        "stem.combine:month-day",
+        "stem.combine:day-hour"
+      ],
+      "labelScope": "chart-existential",
+      "sourceFormation": "formed",
+      "sourceQuality": "rescued",
+      "source": "QL",
+      "reading": "Two Ding and two Ren; chart-level formation, partner assignment unspecified.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "ql-10",
+      "pillars": [
+        "정축",
+        "신해",
+        "병오",
+        "신묘"
+      ],
+      "target": "water",
+      "occurrenceIds": [
+        "stem.combine:day-hour"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "formed",
+      "sourceQuality": "rescued",
+      "source": "QL",
+      "reading": "Explicit hour partner after restraint of month Xin.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "ql-11",
+      "pillars": [
+        "신해",
+        "경자",
+        "병인",
+        "임진"
+      ],
+      "target": "water",
+      "occurrenceIds": [
+        "stem.combine:year-day"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "not-formed",
+      "sourceQuality": "rejected",
+      "source": "QL",
+      "reading": "Remote year/day pairing is rejected.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "ql-12",
+      "pillars": [
+        "병오",
+        "무술",
+        "정해",
+        "임인"
+      ],
+      "target": "wood",
+      "occurrenceIds": [
+        "stem.combine:day-hour"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": null,
+      "sourceQuality": "rejected",
+      "source": "QL",
+      "reading": "Seasonal failure of pattern; wording allows hypothetical formation, no categorical label.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "zh-01",
+      "pillars": [
+        "경오",
+        "무인",
+        "기유",
+        "갑자"
+      ],
+      "target": "earth",
+      "occurrenceIds": [
+        "stem.combine:day-hour"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "not-formed",
+      "sourceQuality": null,
+      "source": "ZH",
+      "reading": "Xu explicitly rejects original passage's transformation claim; retain disagreement.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "zh-02",
+      "pillars": [
+        "갑자",
+        "병인",
+        "기축",
+        "갑자"
+      ],
+      "target": "earth",
+      "occurrenceIds": [
+        "stem.combine:year-day",
+        "stem.combine:day-hour"
+      ],
+      "labelScope": "chart-existential",
+      "sourceFormation": "not-formed",
+      "sourceQuality": null,
+      "source": "ZH",
+      "reading": "Xu explicitly rejects earth transformation at chart level.",
+      "independentAdjudication": false
+    }
+  ],
+  "excluded": [
+    {
+      "pillars": [
+        "무진",
+        "임술",
+        "갑진",
+        "기사"
+      ],
+      "reason": "Previously exposed."
+    },
+    {
+      "pillars": [
+        "을묘",
+        "정묘",
+        "임오",
+        "계묘"
+      ],
+      "reason": "Near variant of dt-04 (year stem differs); not independent."
+    },
+    {
+      "pillars": [
+        "병술",
+        "무술",
+        "계사",
+        "갑인"
+      ],
+      "reason": "Near variant of dt-05 (hour pillar differs); conservative exclusion."
+    }
+  ]
+}
