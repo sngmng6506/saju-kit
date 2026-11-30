@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {collectResearchStages} from './integration-contract.mjs';
+const row=id=>({candidateId:id,decisionAuthority:false});
+const valid={version:'v1',status:'diagnostic',decisionAuthority:false,reviews:[row('a')]};
+const run=owners=>collectResearchStages({expected:'diagnostic',candidateIds:['a'],input:{},owners});
+test('valid stage',()=>assert.equal(run({ok:()=>valid}).status,'diagnostic'));
+test('exception isolated',()=>{const r=run({bad:()=>{throw Error('failure')},ok:()=>valid});assert.equal(r.status,'blocked');assert.equal(r.issues[0].status,'execution-error');assert.deepEqual(r.stages,{ok:valid});});
+for(const [name,patch] of Object.entries({missingVersion:{version:undefined},wrongScope:{status:'partial'},authority:{decisionAuthority:true},missingCandidate:{reviews:[]},duplicate:{reviews:[row('a'),row('a')]},foreign:{reviews:[row('b')]},nullRow:{reviews:[null]},rowAuthority:{reviews:[{...row('a'),decisionAuthority:true}]}}))test(name,()=>{const r=run({bad:()=>({...valid,...patch})});assert.equal(r.status,'blocked');assert.deepEqual(r.stages,{});assert.equal(r.issues.length,1);});
+test('partial valid',()=>assert.equal(collectResearchStages({expected:'partial',candidateIds:['a'],input:{},owners:{ok:()=>({...valid,status:'partial'})}}).status,'partial'));
+test('empty candidate scope',()=>assert.equal(collectResearchStages({expected:'diagnostic',candidateIds:[],input:{},owners:{ok:()=>({...valid,reviews:[]})}}).status,'diagnostic'));
