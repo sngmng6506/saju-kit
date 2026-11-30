@@ -1,4 +1,5 @@
-const states=['supported','opposed','conflicting','unresolved'];
+import {signedStates,signedAll} from './signed-logic.mjs';
+
 const key=(...xs)=>JSON.stringify(xs);
 // Inputs are conditional claims, never evidence that transformation occurred.
 // An operating rescue is not necessarily sufficient to neutralize an injury.
@@ -27,7 +28,7 @@ export function evaluateHypotheticalResiduals({context,sourceId,premises=[]}={})
  }
  const facts=new Map();
  for(const p of premises){
-  if(!p||p.sourceId!==sourceId||!allowed.has(p.id)||facts.has(p.id)||!states.includes(p.state)||typeof p.ref!=='string'||!p.ref.trim())return empty('premise-binding');
+  if(!p||p.sourceId!==sourceId||!allowed.has(p.id)||facts.has(p.id)||!signedStates.includes(p.state)||typeof p.ref!=='string'||!p.ref.trim())return empty('premise-binding');
   facts.set(p.id,p);
  }
  const read=id=>({id,state:facts.get(id)?.state??'unresolved',ref:facts.get(id)?.ref??null});
@@ -36,9 +37,7 @@ export function evaluateHypotheticalResiduals({context,sourceId,premises=[]}={})
   const alternatives=b.alternatives.map(r=>{
    const operation=read(r.operationId),sufficiency=read(r.sufficiencyId);
    const ss=[operation.state,sufficiency.state];
-   const support=ss.every(s=>s==='supported'||s==='conflicting');
-   const opposition=ss.some(s=>s==='opposed'||s==='conflicting');
-   const reliefStatus=support?(opposition?'conflicting':'supported'):(opposition?'opposed':'unresolved');
+   const reliefStatus=signedAll(ss);
    return {...r,operation,sufficiency,reliefStatus};
   });
   const relief=alternatives.some(r=>r.reliefStatus==='supported');
