@@ -1,16 +1,14 @@
 import {reviewTransformationThreats} from './threat-context.mjs';
-import {analyzeStemForceEvidence} from '../../src/core/stem-force.js';
-import {observeRelativeForce} from '../../src/core/relative-force.js';
 
 export function reviewTransformationRescues({saju}={}){
  const base=reviewTransformationThreats({saju});
- const force=analyzeStemForceEvidence({saju}),relative=observeRelativeForce(force);
+ const {force,relative,context}=base;
  const occurrences=new Map(force.occurrences.map(o=>[o.id,o]));
  const slot=id=>{const o=occurrences.get(id);if(!o)throw Error('missing occurrence');return o.position+':'+(o.layer==='hidden'?'branch':'visible');};
  const edges=relative.edges;
  const distinct=(...ids)=>new Set(ids.map(slot)).size===ids.length;
  const reviews=base.reviews.map(r=>{
-  const ctx=base.base.base.base.context.candidates.find(c=>c.candidateId===r.candidateId);
+  const ctx=context.candidates.find(c=>c.candidateId===r.candidateId);
   if(!ctx)throw Error('missing candidate context');
   const rescues=[];
   const add=(t,kind,refs,resources,facts)=>{
@@ -45,5 +43,5 @@ export function reviewTransformationRescues({saju}={}){
   }
   return {candidateId:r.candidateId,rescues,shared,threatReviews:r.threats.map(t=>({threatId:t.id,rescueIds:rescues.filter(x=>x.threatId===t.id).map(x=>x.id),residualStatus:'unresolved'})),coverageComplete:false,decisionAuthority:false};
  });
- return {version:'transformation-rescue-context-v1',base,reviews,decisionAuthority:false};
+ return {version:'transformation-rescue-context-v1',base,context,threatReview:base.reviews,reviews,decisionAuthority:false};
 }
