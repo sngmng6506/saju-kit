@@ -42,3 +42,31 @@ treat this as independent adjudication. Native regression pending.
 
 Run node --test test/general-formation-context.test.mjs
 test/general-formation-review.test.mjs and npm run audit:general-formation.
+
+## Exposed validation record
+
+Four new pure test bodies passed in a JS isolate using the actual
+signed argument evaluator. Integration checked 36 distinct charts,
+26 day-master pair occurrences: supported 10, conflicting 9, opposed
+4, unresolved 3. Ten conditional positive readings, no confirmed
+effects or negative predictions. Integration used 25 linked modules
+including six previously retrieved base modules and manually reproduced
+chart/occurrence inputs from the recorded fixtures. Original input
+immutability, source label injection resistance on the seven challenge
+charts, and candidate identity/authority invariants passed. Native
+test runner and full regression remain pending.
+
+Earlier coarse-labelled day-master records: four of five true cases
+received a conditional formed reading; one true and one nontransformed
+case abstained. Four false-transformation labels remain unlabelled for
+this coarse task (one conditional formed, three abstentions).
+H6-J challenge, now exposed: sf-01, sf-02, sf-03 (month-day only),
+sf-07 conditional formed; sf-04, sf-05, sf-06 conflicting and withheld.
+Coverage 4/7, agreement among issued readings 4/4; not independent
+accuracy. sf-03's remote alternative was opposed, not automatically
+excluded. sf-05 shares the retention-and-damage contrary argument
+with two affirmed formation examples, so this conjunction cannot
+serve as a sufficient negative condition. Do not tune by case ID or
+promote these results into main. Next: assess discriminating
+mechanisms and source-specific negative conditions on a new disjoint
+challenge, with explicit adjudication of variant readings.
