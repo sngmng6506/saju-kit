@@ -52,6 +52,7 @@ export const TEST_DOMAINS=Object.freeze(Object.fromEntries(Object.entries({
     "test/joint-transformation.test.mjs",
     "test/effective-element-view.test.mjs",
     "test/transformation-interpretation.test.mjs",
+    "test/retention-sensitivity.test.mjs",
     "test/ordinary-transformation-comparison.test.mjs",
     "test/month-command.test.mjs",
     "test/natal.test.mjs",

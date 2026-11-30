@@ -192,3 +192,5 @@ H4: joint occurrence graph and bounded full-slot allocation hypotheses; [contrac
 H5: hypothetical element overlay with explicit hidden-access mask, deltas and dependency obligations; [contract](docs/transformation-h5.md). H6 conditional interpretation interfaces next. No authority or consumer changes.
 
 H6: structural interpretation comparison and fixed original-chart baseline adapter; [contract](docs/transformation-h6.md). Actual overlay policy integration and native parity remain pending; no final authority.
+
+H6-C: independently enumerated hidden-access assumptions and within-allocation sensitivity; [contract](docs/transformation-h6-retention.md). No final authority or consumer change.

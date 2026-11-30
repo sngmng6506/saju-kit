@@ -13,7 +13,7 @@ const key=(...p)=>JSON.stringify(p);
 const group=(items,f)=>Object.fromEntries(categories.map(c=>[c,items.filter(x=>f(x)===c)]));
 const unique=xs=>[...new Set(xs)].sort();
 const diff=(a,b)=>({lost:a.filter(x=>!b.includes(x)),added:b.filter(x=>!a.includes(x))});
-function summarize(view){
+export function summarizeTransformationView(view){
  const ref=view.reference,day=ref.hypotheticalDayElement,dayStem=ref.originalDayMaster.stem;
  const ordinary=ref.ordinaryDayReferenceUsable;
  const stemSlots=view.slots.filter(s=>s.layer==='stem'&&s.position!=='day');
@@ -50,7 +50,7 @@ function summarize(view){
   usefulElement:{profiles,balance,mediation,climate:{status:'not-recomputed',reason:'original-season-and-exact-stem-policy-required'},remedy:{status:'not-recomputed',reason:'effective-mechanism-policy-required'},selectedElement:null,ranking:null},
   selectionAuthority:false};
 }
-function changes(before,after){
+export function compareTransformationViews(before,after){
  const roles=(v)=>[...v.pattern.visibleRoles,...v.pattern.hiddenRoles,...v.pattern.anonymousRoles];
  const a=new Map(roles(before).map(r=>[r.id,r])),b=new Map(roles(after).map(r=>[r.id,r]));
  const changed=[...a.keys()].filter(id=>b.has(id)&&(a.get(id).category!==b.get(id).category||a.get(id).tenGod!==b.get(id).tenGod)).map(id=>({id,before:{category:a.get(id).category,tenGod:a.get(id).tenGod},after:{category:b.get(id).category,tenGod:b.get(id).tenGod}}));
@@ -65,10 +65,10 @@ function changes(before,after){
   balanceMembership:balance,mediationPresence:diff(before.usefulElement.mediation.filter(x=>x.allPresent).map(x=>x.id),after.usefulElement.mediation.filter(x=>x.allPresent).map(x=>x.id))};
 }
 export function reviewTransformationInterpretation(saju,options={}){
- const views=reviewEffectiveElementViews(saju,options),baseline=summarize(views.baseline);
+ const views=reviewEffectiveElementViews(saju,options),baseline=summarizeTransformationView(views.baseline);
  const scenarios=views.scenarios?.map(v=>{
-  const interpretation=summarize(v);
-  return {scenarioId:v.scenarioId,assumedCandidateIds:v.assumedCandidateIds.slice(),interpretation,changes:changes(baseline,interpretation),
+  const interpretation=summarizeTransformationView(v);
+  return {scenarioId:v.scenarioId,assumedCandidateIds:v.assumedCandidateIds.slice(),interpretation,changes:compareTransformationViews(baseline,interpretation),
    reviewObligations:v.reviewObligations,confirmed:false,selectionAuthority:false};
  })??null;
  return {version:TRANSFORMATION_INTERPRETATION_VERSION,status:views.status,completeHour:views.completeHour,baseline,scenarios,scenarioCount:views.scenarioCount,

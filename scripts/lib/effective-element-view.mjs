@@ -29,7 +29,7 @@ function contacts(stems,roots){
    rootKind:r.kind,role:r.role,hypothetical:s.assignment!==null||r.kind==='allocated-element-contact'};
  }));
 }
-function makeView(original,scenario){
+function makeView(original,scenario,retention=null){
  const assignments=new Map(scenario.assignments.map(a=>[a.slot,a]));
  if(assignments.size!==scenario.assignments.length)throw Error('duplicate overlay slot');
  const slots=original.slots.map(s=>{
@@ -39,7 +39,7 @@ function makeView(original,scenario){
  });
  if(slots.filter(s=>s.assignment!==null).length!==assignments.size)throw Error('unknown overlay slot');
  const roots=original.hidden.map(h=>({...h,branchSlot:'branch:'+h.position,kind:'original-hidden',
-  accessUnderAssumption:assignments.has('branch:'+h.position)?'masked':'retained'}));
+  accessUnderAssumption:(()=>{const slot='branch:'+h.position,a=assignments.get(slot);if(!a)return 'retained';const mode=retention?.[slot]??'mask-all';return mode==='retain-all'||(mode==='retain-target'&&h.element===a.target)?'retained':'masked';})()}));
  // Full-slot access mask is a stress-test convention, not literal removal.
  // Never invent a heavenly stem, polarity or hidden-stem role for a target.
  const allocatedContacts=slots.filter(s=>s.layer==='branch'&&s.assignment!==null).map(s=>({
@@ -93,4 +93,33 @@ export function reviewEffectiveElementViews(saju,options={}){
   assumption:'full-slot-element-overlay-with-hidden-access-mask',countBasis:'one-unit-per-observed-stem-or-branch-slot',original,baseline,
   scenarios,scenarioCount:scenarios?.length??null,allocationComplete:joint.allocation.complete,jointReview:joint,
   selectedScenario:null,transformation:null,effectiveView:null,selectionAuthority:false};
+}
+
+// Research-only retention alternatives. Generated internally from the exact
+// H4 allocation set. The v1 review above retains its original output.
+const RETENTION_MODES=Object.freeze(['mask-all','retain-target','retain-all']);
+const MAX_VARIANTS=16384;
+export function reviewElementRetentionVariants(saju,{maxScenarios,maxVariants=MAX_VARIANTS}={}){
+ if(!Number.isInteger(maxVariants)||maxVariants<1||maxVariants>MAX_VARIANTS)throw RangeError('invalid retention variant budget');
+ const joint=reviewJointTransformation(saju,{maxScenarios}),original=originalSnapshot(transformationInventory(saju));
+ const baseline=makeView(original,{id:'[]',assumedCandidateIds:[],assignments:[],activeDependencyEdgeIds:[]});
+ const specs=joint.allocation.scenarios;
+ const required=specs?.reduce((sum,s)=>sum+RETENTION_MODES.length**s.assignments.filter(a=>a.slot.startsWith('branch:')).length,0)??null;
+ const status=required===null?'allocation-budget-exceeded':required>maxVariants?'retention-budget-exceeded':joint.status;
+ const groups=required===null||required>maxVariants?null:specs.map(s=>{
+  const assignedBranches=s.assignments.filter(a=>a.slot.startsWith('branch:')).map(a=>a.slot);
+  const variants=[];
+  function walk(i,modes){
+   if(i<assignedBranches.length){for(const mode of RETENTION_MODES)walk(i+1,{...modes,[assignedBranches[i]]:mode});return;}
+   const view=makeView(original,s,modes);
+   const variantId=key(s.id,assignedBranches.map(slot=>[slot,modes[slot]]));
+   variants.push({variantId,retentionBySlot:modes,view:{...view,delta:compareViews(baseline,view),reviewObligations:obligations(joint,s,view)}});
+  }
+  walk(0,{});
+  return {scenarioId:s.id,assumedCandidateIds:s.assumedCandidateIds.slice(),assignedBranchSlots:assignedBranches,variants};
+ });
+ return {version:'element-retention-variants-research-v1',status,completeHour:joint.completeHour,original,baseline,groups,
+  scenarioCount:joint.allocation.count,requiredVariants:required,variantCount:groups===null?null:required,maxVariants,
+  retentionModes:[...RETENTION_MODES],allocationComplete:joint.allocation.complete,enumerationComplete:groups!==null,
+  scope:'per-allocated-branch-hidden-access-only',jointReview:joint,selectedVariant:null,selectionAuthority:false};
 }
