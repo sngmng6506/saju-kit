@@ -1,4 +1,5 @@
-import {signedStates,signedAll} from './signed-logic.mjs';
+import {bindConditionalPremises} from './conditional-premise-contract.mjs';
+import {signedAll} from './signed-logic.mjs';
 
 const key=(...xs)=>JSON.stringify(xs);
 // Inputs are conditional claims, never evidence that transformation occurred.
@@ -26,12 +27,9 @@ export function evaluateHypotheticalResiduals({context,sourceId,premises=[]}={})
    bound.push({candidateId:id,assumptionId:c.assumptionId,threatId:threat.id,injuryId,alternatives});
   }
  }
- const facts=new Map();
- for(const p of premises){
-  if(!p||p.sourceId!==sourceId||!allowed.has(p.id)||facts.has(p.id)||!signedStates.includes(p.state)||typeof p.ref!=='string'||!p.ref.trim())return empty('premise-binding');
-  facts.set(p.id,p);
- }
- const read=id=>({id,state:facts.get(id)?.state??'unresolved',ref:facts.get(id)?.ref??null});
+ const binding=bindConditionalPremises({sourceId,premises,allowedIds:allowed});
+ if(binding.status!=='bound')return empty(binding.reason);
+ const read=binding.read;
  const reviews=[...rows.values()].map(c=>({candidateId:c.candidateId,assumptionId:c.assumptionId,coverageComplete:false,maintenanceStatus:'unresolved',residuals:bound.filter(b=>b.candidateId===c.candidateId).map(b=>{
   const injury=read(b.injuryId);
   const alternatives=b.alternatives.map(r=>{
