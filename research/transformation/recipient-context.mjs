@@ -16,7 +16,7 @@ export function composeRecipientContext({generation,elementContext,shared}={}){
   if(!e||e.kind!=='generate'||e.from!==a.from||e.to!==a.to||e.effective!==null||from?.layer!=='visible'||to?.layer!=='visible'||!p||!p.visibleIds?.includes(a.to)||a.selectionAuthority!==false||a.effective!==null||a.actualReceptionState!=='unresolved'||a.recipientCapacityState!=='unresolved'||p.effective!==null||['actualStrengthState','excessState','deficiencyState','resistanceState'].some(k=>p[k]!=='unresolved'))return bad('recipient-binding');
   const names=['visible','seasonSupports','principalSupports','cleanPrincipalRoot','substantialRoot','clearContacts','monthContextClear','noRootedBurdenBasis','noRootedGeneratorBasis','localGroundedControlCoverage','cleanMonthPrincipalRoot','independentLocalResourceBasis','noRootedControllerBasis'];
   if(!p.axes||Object.keys(p.axes).length!==names.length||names.some(k=>![true,false,null].includes(p.axes[k])||!complete&&p.axes[k]!==null))return bad('axis-contract');
-  rows.push({edgeId:a.edgeId,from:a.from,to:a.to,recipientElement:to.element,completeHour:complete,
+  rows.push({edgeId:a.edgeId,from:a.from,to:a.to,sourceElement:from.element,recipientElement:to.element,completeHour:complete,
    elementObservation:{scope:'element-not-occurrence-capacity',owner:elementContext.version,ref:to.element,axes:{...p.axes}},
    localContextState:a.localContextState,recipientCapacityState:'unresolved',actualReceptionState:'unresolved',
    obligations:['recipient-context-compatible','adverse-excess-excluded'],selectionAuthority:false,effective:null});
