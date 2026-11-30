@@ -8,7 +8,7 @@ const chart=(stems,partial=false)=>({pillars:Object.fromEntries(slots.map((k,i)=
  const stem=stems[i],branch=BRANCHES[STEMS.indexOf(stem)%2];
  return [k,partial&&k==='hour'?null:{stem,branch,text:stem+branch}];
 }))});
-const kinds=new Set(['stem-combination-observed','shared-participant-competition-observed','uncontested-substantial-root-observed','natal-generate-edge-observed','natal-control-edge-observed','target-element-root-slot-observed','external-visible-target-projection-observed']);
+const kinds=new Set(['stem-combination-observed','shared-participant-competition-observed','uncontested-substantial-root-observed','natal-generate-edge-observed','natal-control-edge-observed','target-element-root-slot-observed','external-visible-target-projection-observed','literal-predicate-observed']);
 for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','무','을','정']],['water',['신','갑','병','임']],['wood',['임','경','정','기']],['fire',['계','병','무','을']],['competition',['갑','기','갑','경']],['no-pair',['갑','병','무','경']]])for(const partial of [false,true]){
  test(name+' partial='+partial,()=>{
   const saju=chart(stems,partial),before=structuredClone(saju);
@@ -33,7 +33,7 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
     assert.equal(f.effective,null);
     assert.equal(f.decisionAuthority,false);
     assert.ok(Object.isFrozen(f));
-    if(partial)assert.notEqual(f.state,'opposed');
+    if(partial&&f.kind!=='literal-predicate-observed')assert.notEqual(f.state,'opposed');
    }
   }
   assert.deepEqual(saju,before);
