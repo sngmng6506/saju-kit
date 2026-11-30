@@ -1,8 +1,8 @@
 import {buildSourceArguments} from './source-arguments.mjs';
 
 // An observed route is not an effective route. No synthetic evidence of efficacy.
-export function reviewMechanismObligations({saju}={}){
- const base=buildSourceArguments({saju});
+export function reviewMechanismObligations({saju,request}={}){
+ const base=buildSourceArguments({saju,request});
  const reviews=base.context.candidates.map(c=>{
   const witnesses=[];
   const add=(kind,identity,facts)=>{
