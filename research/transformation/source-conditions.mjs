@@ -8,8 +8,8 @@ const sources=[
  }},
  {id:'sanming-tonghui-earth-month',url:'https://guoxue3000.com/tw/books/330/chapters/34',months:{earth:['진','술','축','미','오']}}
 ];
-export function reviewTransformationSourceConditions({saju}={}){
- const context=observeTransformationContext({saju});
+export function reviewTransformationSourceConditions({saju,request}={}){
+ const context=observeTransformationContext({saju,request});
  const month=saju.pillars.month.branch;
  return {version:'transformation-source-conditions-v1',context,decisionAuthority:false,
   reviews:context.candidates.flatMap(c=>sources.filter(s=>Object.hasOwn(s.months,c.target)).map(s=>({
