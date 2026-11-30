@@ -35,5 +35,5 @@ export function reviewTransformationMechanismScreens({saju}={}){
    completeHour:force.completeHour,limitations:['natal-force-only','hypothetical-target-force-unmodeled','source-sufficiency-unresolved'],
    formationStatus:'unresolved',decisionAuthority:false};
  });
- return {version:'transformation-mechanism-screens-v1',base,reviews,decisionAuthority:false};
+ return {version:'transformation-mechanism-screens-v1',base,context:base.base.context,force,relative,reviews,decisionAuthority:false};
 }
