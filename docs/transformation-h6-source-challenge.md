@@ -32,3 +32,27 @@ candidate identities; does not infer from labels. No authority.
 Run node --test test/transformation-source-challenge.test.mjs and
 npm run audit:transformation-source-challenge. Native full regression
 remains pending. No promotion to main or special-pattern engine.
+
+## Frozen-policy result
+
+Isolated JavaScript audit on 22 linked source modules, including five
+previously retrieved unchanged base modules. All seven new records
+matched their eight specified structural occurrences (six exact rows,
+one two-candidate existential row). All seven were abstentions:
+0 agreed, 0 disagreed, 7 abstained, coverage 0/7. No accuracy estimate
+is defined. Every occurrence had no matched source prototype;
+six exact rows also had retention/insufficiency review reasons.
+Four rejection controls passed (prior chart, duplicate, unsupported
+true/false label, fabricated occurrence). Native ESM tests not run.
+The evaluation used the actual saved v1/v2 and challenge fixtures.
+The policy itself was not changed. The recorded frozen commit is
+provenance for this experiment, not runtime cryptographic enforcement.
+
+Conclusion: existing narrow day-master prototypes have no demonstrated
+coverage on this new source challenge. Do not add seven chart-specific
+rules to improve apparent coverage. A next general policy must explain
+seasonal wood support with and without branch interference, competing
+partners, and fire/metal/water cases under explicitly scoped criteria.
+The seven cases are now exposed; any policy calibrated using them
+needs another disjoint test. No independent human adjudication,
+no claims of empirical predictive validity.
