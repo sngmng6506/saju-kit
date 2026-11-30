@@ -200,3 +200,5 @@ H6-D: literal evidence survival and original signed argument replay; [contract](
 H6-E: scoped source-prototype policy; [contract](docs/transformation-h6-source-policy.md). Necessary/sufficient conditions not independently validated; no final authority.
 
 H6-F: generalized original-graph control, mediation, supply and retention witnesses; [contract](docs/transformation-h6-mechanisms.md). No classification promotion or authority.
+
+H6-G: signed route-readiness contexts and shared-resource comparisons; [contract](docs/transformation-h6-route-readiness.md). Final force priority not validated; no authority.

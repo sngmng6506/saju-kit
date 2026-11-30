@@ -49,3 +49,5 @@ Run the native domain tests: `npm run test:domain -- core`. This catalog is navi
 - [transformation-h6-source-policy.md](../transformation-h6-source-policy.md)
 
 - [transformation-h6-mechanisms.md](../transformation-h6-mechanisms.md)
+
+- [transformation-h6-route-readiness.md](../transformation-h6-route-readiness.md)
