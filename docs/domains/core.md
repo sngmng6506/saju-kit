@@ -24,3 +24,6 @@ Run the native domain tests: `npm run test:domain -- core`. This catalog is navi
 
 - [transformation-h0.md](../transformation-h0.md)
 - [transformation-source-v1.json](../../test/fixtures/transformation-source-v1.json)
+
+- [transformation-h0-extension.md](../transformation-h0-extension.md)
+- [transformation-source-v2.json](../../test/fixtures/transformation-source-v2.json)

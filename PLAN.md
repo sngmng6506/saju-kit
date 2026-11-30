@@ -174,3 +174,5 @@ previously interrupted modeled-coverage audit remain pending.
 ## Separate transformation research branch
 
 H0 initial source corpus and counterexamples: [research boundary](docs/transformation-h0.md). H1 policy is blocked on corpus expansion and independent adjudication. Main final release scope remains unchanged.
+
+H0 extension: expanded source labels, added research-only exact occurrence projection. See [extension](docs/transformation-h0-extension.md). H1 decision authority remains blocked.

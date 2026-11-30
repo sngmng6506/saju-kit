@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 2,
+  "authority": false,
+  "extends": "transformation-source-v1.json",
+  "sources": {
+    "XU": {
+      "work": "子平真詮評注",
+      "section": "論十干合而不合",
+      "layer": "Xu Lewu commentary",
+      "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/007/",
+      "editionStatus": "single-electronic-transcription"
+    },
+    "DT_FALSE": {
+      "work": "滴天髓闡微",
+      "section": "假化",
+      "layer": "Ren Tieqiao commentary",
+      "url": "https://taoly.app/library/bazi/di-tian-sui-chan-wei/051/",
+      "comparison": "https://taodial.com/zh-hans/learn/classics/di-tian-sui/read/049/",
+      "editionStatus": "electronic-text; shared lineage possible"
+    },
+    "DT_GROUP": {
+      "work": "滴天髓闡微",
+      "section": "方局",
+      "layer": "Ren Tieqiao commentary",
+      "url": "https://yiology.net/books/%E5%91%BD/%E5%85%AB%E5%AD%97%E5%91%BD%E7%90%86/%E6%BB%B4%E5%A4%A9%E9%AB%93%E9%98%90%E5%BE%AE/11",
+      "editionStatus": "single electronic transcription"
+    }
+  },
+  "cases": [
+    {
+      "id": "xu-08-transform",
+      "source": "XU",
+      "pillars": [
+        "경신",
+        "을유",
+        "계미",
+        "을묘"
+      ],
+      "layer": "stem",
+      "positions": [
+        "year",
+        "month"
+      ],
+      "target": "metal",
+      "scope": "non-day-pair",
+      "sourceLabels": {
+        "transformation": "transformed",
+        "groupFormation": null
+      },
+      "interpretation": "same chart as xu-08; later passage explicitly treats Geng-Yi as metal, not day-master transformation",
+      "relatedCase": "xu-08",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "xu-11",
+      "source": "XU",
+      "pillars": [
+        "경신",
+        "을유",
+        "정축",
+        "경술"
+      ],
+      "layer": "stem",
+      "positions": [
+        "year",
+        "month"
+      ],
+      "target": "metal",
+      "scope": "non-day-pair",
+      "sourceLabels": {
+        "transformation": "transformed",
+        "groupFormation": null
+      },
+      "interpretation": "source treats metal transformation and damage to seal separately",
+      "relatedCase": null,
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "xu-12",
+      "source": "XU",
+      "pillars": [
+        "정해",
+        "임인",
+        "병자",
+        "정유"
+      ],
+      "layer": "stem",
+      "positions": [
+        "year",
+        "month"
+      ],
+      "target": "wood",
+      "scope": "non-day-pair",
+      "sourceLabels": {
+        "transformation": "transformed",
+        "groupFormation": null
+      },
+      "interpretation": "Hai and Yin under paired stems support wood",
+      "relatedCase": null,
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "xu-13",
+      "source": "XU",
+      "pillars": [
+        "계사",
+        "무오",
+        "병오",
+        "경인"
+      ],
+      "layer": "stem",
+      "positions": [
+        "year",
+        "month"
+      ],
+      "target": "fire",
+      "scope": "non-day-pair",
+      "sourceLabels": {
+        "transformation": "transformed",
+        "groupFormation": null
+      },
+      "interpretation": "Si and Wu under paired stems support fire",
+      "relatedCase": null,
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "xu-14",
+      "source": "XU",
+      "pillars": [
+        "기미",
+        "정축",
+        "무자",
+        "기미"
+      ],
+      "layer": "branch",
+      "positions": [
+        "month",
+        "day"
+      ],
+      "target": "earth",
+      "scope": "six-harmony",
+      "sourceLabels": {
+        "transformation": "transformed",
+        "groupFormation": null
+      },
+      "interpretation": "visible Wu Ji Ding support Zi-Chou earth",
+      "relatedCase": null,
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "xu-15",
+      "source": "XU",
+      "pillars": [
+        "임자",
+        "계축",
+        "병오",
+        "임진"
+      ],
+      "layer": "branch",
+      "positions": [
+        "year",
+        "month"
+      ],
+      "target": "earth",
+      "scope": "six-harmony",
+      "sourceLabels": {
+        "transformation": "not-transformed",
+        "groupFormation": null
+      },
+      "interpretation": "visible Ren Gui; author excludes earth transformation",
+      "relatedCase": null,
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "dt-f01",
+      "source": "DT_FALSE",
+      "pillars": [
+        "기묘",
+        "갑술",
+        "갑자",
+        "기사"
+      ],
+      "layer": "stem",
+      "positions": [
+        "day",
+        "hour"
+      ],
+      "target": "earth",
+      "scope": "day-master",
+      "sourceLabels": {
+        "transformation": "false-transformation",
+        "groupFormation": null
+      },
+      "interpretation": "explicit false transformation; two pairs separately matched",
+      "relatedCase": null,
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "dt-f01-branch",
+      "source": "DT_FALSE",
+      "pillars": [
+        "기묘",
+        "갑술",
+        "갑자",
+        "기사"
+      ],
+      "layer": "branch",
+      "positions": [
+        "year",
+        "month"
+      ],
+      "target": "fire",
+      "scope": "six-harmony",
+      "sourceLabels": {
+        "transformation": "not-transformed",
+        "groupFormation": null
+      },
+      "interpretation": "explicit denial of Mao-Xu fire transformation",
+      "relatedCase": "dt-f01",
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "dt-f02",
+      "source": "DT_FALSE",
+      "pillars": [
+        "갑자",
+        "병자",
+        "갑신",
+        "기사"
+      ],
+      "layer": "stem",
+      "positions": [
+        "day",
+        "hour"
+      ],
+      "target": "earth",
+      "scope": "day-master",
+      "sourceLabels": {
+        "transformation": "false-transformation",
+        "groupFormation": null
+      },
+      "interpretation": "cold winter and insufficient fire support; true partner not true transformation",
+      "relatedCase": null,
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "dt-f03",
+      "source": "DT_FALSE",
+      "pillars": [
+        "갑인",
+        "정축",
+        "갑술",
+        "기사"
+      ],
+      "layer": "stem",
+      "positions": [
+        "day",
+        "hour"
+      ],
+      "target": "earth",
+      "scope": "day-master",
+      "sourceLabels": {
+        "transformation": "false-transformation",
+        "groupFormation": null
+      },
+      "interpretation": "rooted Ji and supporting Ding; retained Jia root",
+      "relatedCase": null,
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "dt-f04",
+      "source": "DT_FALSE",
+      "pillars": [
+        "갑진",
+        "정묘",
+        "임진",
+        "신해"
+      ],
+      "layer": "stem",
+      "positions": [
+        "month",
+        "day"
+      ],
+      "target": "wood",
+      "scope": "day-master",
+      "sourceLabels": {
+        "transformation": "false-transformation",
+        "groupFormation": null
+      },
+      "interpretation": "source section describes conditional transformation despite seal; Xu explicitly labels false transformation",
+      "relatedCase": null,
+      "partition": "development-exposed",
+      "independentAdjudication": false,
+      "labelSource": "XU",
+      "comparisonSource": "DT_FALSE"
+    },
+    {
+      "id": "dt-g01",
+      "source": "DT_GROUP",
+      "pillars": [
+        "갑인",
+        "을해",
+        "을묘",
+        "계미"
+      ],
+      "layer": "branch",
+      "positions": [
+        "month",
+        "day",
+        "hour"
+      ],
+      "target": "wood",
+      "scope": "three-harmony",
+      "sourceLabels": {
+        "transformation": null,
+        "groupFormation": "complete"
+      },
+      "interpretation": "complete wood group; extra Yin not inherently destructive",
+      "relatedCase": null,
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "dt-g02",
+      "source": "DT_GROUP",
+      "pillars": [
+        "갑인",
+        "정묘",
+        "을미",
+        "정해"
+      ],
+      "layer": "branch",
+      "positions": [
+        "month",
+        "day",
+        "hour"
+      ],
+      "target": "wood",
+      "scope": "three-harmony",
+      "sourceLabels": {
+        "transformation": null,
+        "groupFormation": "complete"
+      },
+      "interpretation": "complete wood group; use Ding output instead of same strong-pattern reading",
+      "relatedCase": null,
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "dt-g03",
+      "source": "DT_GROUP",
+      "pillars": [
+        "갑인",
+        "정묘",
+        "을해",
+        "계미"
+      ],
+      "layer": "branch",
+      "positions": [
+        "month",
+        "day",
+        "hour"
+      ],
+      "target": "wood",
+      "scope": "three-harmony",
+      "sourceLabels": {
+        "transformation": null,
+        "groupFormation": "complete"
+      },
+      "interpretation": "group present but Gui damages Ding output",
+      "relatedCase": null,
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    },
+    {
+      "id": "dt-g04",
+      "source": "DT_GROUP",
+      "pillars": [
+        "정묘",
+        "갑진",
+        "갑인",
+        "을해"
+      ],
+      "layer": "branch",
+      "positions": [
+        "year",
+        "month",
+        "day"
+      ],
+      "target": "wood",
+      "scope": "seasonal-harmony",
+      "sourceLabels": {
+        "transformation": null,
+        "groupFormation": "complete"
+      },
+      "interpretation": "seasonal group and aligned visible stems; no all-slot transformation claim",
+      "relatedCase": null,
+      "partition": "development-exposed",
+      "independentAdjudication": false
+    }
+  ],
+  "excluded": [
+    {
+      "source": "DT_FALSE",
+      "pillars": [
+        "갑인",
+        "신미",
+        "계해",
+        "무오"
+      ],
+      "reason": "passage says unable to follow combination while chapter is false transformation; ambiguous source reading, not assigned a polarity"
+    }
+  ]
+}
