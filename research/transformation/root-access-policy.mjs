@@ -1,4 +1,5 @@
-import {signedStates,signedAll,signedAny} from './signed-logic.mjs';
+import {bindConditionalPremises} from './conditional-premise-contract.mjs';
+import {signedAll,signedAny} from './signed-logic.mjs';
 // This is conditional reasoning over the native network, not an efficacy classifier.
 const key=(...xs)=>JSON.stringify(xs);
 
@@ -7,11 +8,9 @@ export function evaluateRootAccessPolicy({context,sourceId,premises=[]}={}){
  if(typeof sourceId!=='string'||!sourceId.trim()||!['diagnostic','partial'].includes(context?.status)||context.decisionAuthority!==false||!Array.isArray(premises)||!Array.isArray(context.reviews))return bad('scope');
  const vars=context.network?.network?.variables;
  if(!Array.isArray(vars)||new Set(vars.map(v=>v.id)).size!==vars.length)return bad('variable-inventory');
- const allowed=new Set(vars.map(v=>v.id)),byId=new Map();
- for(const p of premises){
-  if(!p||p.sourceId!==sourceId||!allowed.has(p.id)||byId.has(p.id)||!signedStates.includes(p.state)||typeof p.ref!=='string'||!p.ref.trim())return bad('premise-binding');
-  byId.set(p.id,p);
- }
+ const allowed=new Set(vars.map(v=>v.id));
+ const binding=bindConditionalPremises({sourceId,premises,allowedIds:allowed});
+ if(binding.status!=='bound')return bad(binding.reason);
  const inventory=context.network?.network?.pathAnalysis;
  if(!inventory||!Array.isArray(inventory.targets)||!['diagnostic','partial','unavailable'].includes(inventory.status))return bad('path-inventory');
  const targets=new Map(inventory.targets.map(t=>[t.targetId,t]));
@@ -29,7 +28,7 @@ export function evaluateRootAccessPolicy({context,sourceId,premises=[]}={}){
    for(const p of a.alternatives){
     const expected=[key('slot-retained',p.rootId),key('root-access',p.seedNodeId,p.rootId),...p.linkIds.map(id=>key('supply-operation',id))];
     if(JSON.stringify(expected)!==JSON.stringify(p.requiredAssumptions)||expected.some(id=>!allowed.has(id))||p.nodeIds.at(-1)!==a.nodeId)return bad('path-binding');
-    const conditions=expected.map(id=>({id,state:byId.get(id)?.state??'unresolved',ref:byId.get(id)?.ref??null}));
+    const conditions=expected.map(binding.read);
     // Conflict is kept separate from clean support and explicit opposition.
     const status=signedAll(conditions.map(x=>x.state));
     alternatives.push({rootId:p.rootId,seedNodeId:p.seedNodeId,linkIds:p.linkIds,conditions,status});
