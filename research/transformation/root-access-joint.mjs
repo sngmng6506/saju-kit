@@ -1,3 +1,4 @@
+import {signedAll,signedAny} from './signed-logic.mjs';
 import {evaluateRootAccessPolicy} from './root-access-policy.mjs';
 const LIMIT=4096;
 const intersection=(a,b)=>[...new Set(a.filter(x=>b.includes(x)))].sort();
@@ -15,12 +16,12 @@ export function reviewJointRootAccess({context,sourceId,premises=[]}={}){
   for(const [i,x] of a.alternatives.entries())for(const [j,y] of b.alternatives.entries()){
    const conditions=new Map([...x.conditions,...y.conditions].map(p=>[p.id,p]));
    const states=[...conditions.values()].map(p=>p.state);
-   const status=states.includes('opposed')?'opposed':states.includes('conflicting')?'conflicting':states.every(s=>s==='supported')?'supported':'unresolved';
+   const status=signedAll(states);
    pairs.push({leftAlternative:i,rightAlternative:j,status,conditions:[...conditions.values()],
     sharedRootIds:x.rootId===y.rootId?[x.rootId]:[],sharedLinkIds:intersection(x.linkIds,y.linkIds),
     sharedPremiseIds:intersection(x.conditions.map(p=>p.id),y.conditions.map(p=>p.id)),capacityConflict:null});
   }
-  const jointStatus=pairs.some(p=>p.status==='supported')?'supported':pairs.some(p=>p.status==='conflicting')?'conflicting':pairs.length&&pairs.every(p=>p.status==='opposed')?'opposed':'unresolved';
+  const jointStatus=signedAny(pairs.map(p=>p.status),{complete:true});
   return {...envelope,status:'diagnostic',pairs,jointStatus,scope:'joint-logical-premises-not-joint-capacity'};
  });
  return {...base,status:reviews.some(r=>r.status==='invalid-evidence')?'invalid-evidence':policy.status,reviews};
