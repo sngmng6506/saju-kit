@@ -1,3 +1,4 @@
+import {composeRecipientContext} from './recipient-context.mjs';
 import {transformationObservation} from './request-observation.mjs';
 import {reviewSharedThreatContext} from './shared-threat-context.mjs';
 import {observeCombinationContext} from '../../src/features/pattern/outcome-combination-context.js';
@@ -19,6 +20,9 @@ export function reviewNatalActionProofs({saju,request}={}){
  const invalid=inspectActionDiagnostics(diagnostics,completeHour);
  if(invalid.length)return empty('action-diagnostics',invalid);
  const generation=diagnostics.generationSynthesis,control=diagnostics.controlSynthesis;
+ const recipientContext=composeRecipientContext({generation,elementContext:diagnostics.elementContextReview,shared:context.shared});
+ if(recipientContext.status!==expected)return empty('recipient-context',[recipientContext.reason]);
+ const recipients=new Map(recipientContext.actions.map(a=>[a.edgeId,a]));
  const proofs=new Map();
  for(const [kind,owner] of [['generate',generation],['control',control]])for(const a of owner.actions){
   if(proofs.has(a.edgeId)||a.effective!==null||a.selectionAuthority!==false)return empty('proof-identity');
@@ -38,7 +42,7 @@ export function reviewNatalActionProofs({saju,request}={}){
  if(visible.length!==proofs.size||visible.some(e=>!proofs.has(e.edgeId)))return empty('visible-proof-coverage');
  const bind=id=>{
   const p=proofs.get(id);
-  return p?{edgeId:id,status:'bound',kind:p.kind,owner:p.owner,proof:p.action,scope:'natal-model-only',actualEffect:null}:
+  return p?{edgeId:id,status:'bound',kind:p.kind,owner:p.owner,proof:p.action,scope:'natal-model-only',recipientContext:p.kind==='generate'?recipients.get(id):null,actualEffect:null}:
    {edgeId:id,status:'unmapped',reason:edges.has(id)?'outside-visible-synthesis':'edge-not-in-shared-inventory',actualEffect:null};
  };
  const reviews=context.reviews.map(c=>{
@@ -50,5 +54,5 @@ export function reviewNatalActionProofs({saju,request}={}){
   return {candidateId:c.candidateId,bindings,boundCount:bindings.filter(b=>b.status==='bound').length,
    unmappedCount:bindings.filter(b=>b.status==='unmapped').length,hypotheticalTargetEffect:null,decisionAuthority:false};
  });
- return {version:'natal-action-proofs-v1',status:expected,context,reviews,proofOwners:{generation,control},decisionAuthority:false};
+ return {version:'natal-action-proofs-v1',status:expected,context,reviews,proofOwners:{generation,control},recipientContext,decisionAuthority:false};
 }
