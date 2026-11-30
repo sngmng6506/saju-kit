@@ -35,3 +35,38 @@ negative rule promotion even if no positive counterexamples are found.
 Run node --test test/opposition-envelope.test.mjs
 test/opposition-source-challenge.test.mjs and
 npm run audit:opposition-validation. Native full regression pending.
+
+## Observed result and decision
+
+Executed isolated JS using the eight actual source modules in the
+necessary-envelope/challenge dependency graph and all four saved
+fixtures (no copied core modules for this run). 155,520 parity-valid
+layouts, 31,104 per canonical target. 1,043 passed the necessary
+envelope (not a full H6-L match or a population frequency):
+earth 0; metal 0; water 581; wood 305; fire 157.
+This reveals a structural domain restriction, not merely low sample
+coverage. No parity-compatible branch layout can meet the full
+prototype for earth or metal under the frozen hidden-stem, relation
+and day-root conventions. A future policy must separate scope-specific
+opposition mechanisms rather than treat this as a universal veto.
+
+Fourteen additional source charts, disjoint from 36 previously saved
+distinct charts: nine affirm formation (including two damaged and five
+rescued), four explicitly reject it, one has ambiguous formation with
+pattern rejection. All 14 fail the necessary envelope; therefore no
+full H6-L match is possible for these charts if the envelope derivation
+is correct. The four explicit negatives are outside scope. No new
+positive counterexample within the scope was obtained; absence of an
+in-scope test cannot validate sufficiency or estimate specificity.
+The earlier sf-05 example is still the only exposed match. Full
+native adapter parity test and CLI are added but not executed in this
+environment. The pure tests and challenge input rejection tests run
+separately. No authority changes. Do not tune to the 14 new cases
+and call them held-out afterward.
+
+Next: do not expand the linked-punishment prototype by weakening
+conjuncts to increase coverage. Instead build a source-scoped
+formation/quality distinction with explicit damage and rescue
+arguments; investigate the existing control and mediation mechanisms
+against the newly recorded damaged/rescued examples. Seek in-envelope
+independent cases before any negative-policy promotion.

@@ -17,3 +17,9 @@ test('original contrast passes necessary screen under both readings; affirmed co
 test('day master same as target is excluded by the frozen day-root contract',()=>{
  for(const s of ['기','경'])assert.equal(inspectOppositionEnvelope(s,['축','술','미','축']).premises.daySeatOriginalRootObserved,false);
 });
+
+test('frozen structural support has asymmetric reachable scope',()=>{
+ const r=auditOppositionEnvelope();
+ assert.equal(r.eligible,1043);
+ assert.deepEqual(Object.fromEntries(Object.entries(r.counts).map(([k,v])=>[k,v.eligible])),{earth:0,metal:0,water:581,wood:305,fire:157});
+});

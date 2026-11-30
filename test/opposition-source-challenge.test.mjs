@@ -14,3 +14,18 @@ test('necessary envelope never excludes a frozen prototype match across exposed 
   for(const c of r.candidates)if(c.oppositionPrototype.status==='matched')assert.equal(e.possible,true,p.join(' '));
  }
 });
+
+test('new source challenge is disjoint, with scoped labels and no necessary-envelope matches',()=>{
+ const r=auditOppositionChallenge(data,prior);
+ assert.equal(r.rows.length,14);
+ assert.equal(r.rows.filter(x=>x.sourceFormation==='formed').length,9);
+ assert.equal(r.rows.filter(x=>x.sourceFormation==='not-formed').length,4);
+ assert.equal(r.rows.filter(x=>x.sourceFormation===null).length,1);
+ assert.ok(r.rows.every(x=>x.frozenPrototype==='necessarily-unmatched'));
+ assert.equal(r.rows.filter(x=>x.outcome==='negative-outside-scope').length,4);
+ const mutate=f=>{const x=JSON.parse(JSON.stringify(data));f(x);return x;};
+ assert.throws(()=>auditOppositionChallenge(mutate(x=>x.cases[0].pillars=prior[0].pillars),prior));
+ assert.throws(()=>auditOppositionChallenge(mutate(x=>x.cases[0].pillars[0]='갑축'),prior));
+ assert.throws(()=>auditOppositionChallenge(mutate(x=>x.cases[0].occurrenceIds=['stem.combine:day-day']),prior));
+ assert.throws(()=>auditOppositionChallenge(mutate(x=>x.cases[0].sourceQuality='not-formed'),prior));
+});
