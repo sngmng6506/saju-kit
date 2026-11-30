@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {evaluateRootAccessPolicy} from './root-access-policy.mjs';
+import {reviewJointRootAccess} from './root-access-joint.mjs';
+const key=(...xs)=>JSON.stringify(xs);
+const fixture=()=>{
+ const path=node=>({rootId:'r',seedNodeId:'s',nodeIds:['s',node],linkIds:['s>'+node],requiredAssumptions:[key('slot-retained','r'),key('root-access','s','r'),key('supply-operation','s>'+node)]});
+ const targets=['a','b'].map(node=>({targetId:node,alternatives:[path(node)]}));
+ const variables=[...new Set(targets.flatMap(t=>t.alternatives.flatMap(p=>p.requiredAssumptions)))].map(id=>({id}));
+ const context={status:'diagnostic',decisionAuthority:false,network:{network:{variables,pathAnalysis:{status:'diagnostic',targets}}},reviews:[{candidateId:'pair',sharedRootIds:['r'],participants:targets.map(t=>({nodeId:t.targetId,occurrenceId:t.targetId,pathStatus:'diagnostic',alternatives:structuredClone(t.alternatives),effectiveRootAccess:null,effectiveRetention:null}))}]};
+ const premises=variables.map(v=>({id:v.id,sourceId:'test',state:'supported',ref:'fixture'}));
+ return {context,sourceId:'test',premises};
+};
+test('supported path is conditional only',()=>{const r=evaluateRootAccessPolicy(fixture());assert.equal(r.status,'diagnostic');for(const a of r.reviews[0].participants){assert.equal(a.status,'supported');assert.equal(a.effectiveRootAccess,null);assert.equal(a.effectiveRetention,null);}});
+test('shared premises deduplicated without allocation',()=>{const r=reviewJointRootAccess(fixture()).reviews[0];assert.equal(r.jointStatus,'supported');assert.equal(r.pairs[0].conditions.length,4);assert.deepEqual(r.pairs[0].sharedRootIds,['r']);assert.equal(r.allocation,null);assert.equal(r.effectiveJointRetention,null);});
+test('missing premises remain unresolved',()=>{const f=fixture();f.premises=[];assert.equal(reviewJointRootAccess(f).reviews[0].jointStatus,'unresolved');});
+test('explicit opposition',()=>{const f=fixture();f.premises[0].state='opposed';assert.equal(reviewJointRootAccess(f).reviews[0].jointStatus,'opposed');});
+test('conflicting premise',()=>{const f=fixture();f.premises[0].state='conflicting';assert.equal(reviewJointRootAccess(f).reviews[0].jointStatus,'conflicting');});
+for(const [name,mutate] of Object.entries({insert:f=>f.context.reviews[0].participants[0].alternatives.push({}),omit:f=>f.context.reviews[0].participants[0].alternatives.pop(),duplicate:f=>f.context.reviews.push(f.context.reviews[0]),sameNode:f=>f.context.reviews[0].participants[1].nodeId='a',wrongScope:f=>f.context.reviews[0].participants[0].pathStatus='partial',promoted:f=>f.context.reviews[0].participants[0].effectiveRootAccess=true,foreignPremise:f=>f.premises[0].sourceId='foreign',duplicatePremise:f=>f.premises.push(f.premises[0])}))test(name,()=>{const f=fixture();mutate(f);assert.equal(evaluateRootAccessPolicy(f).status,'invalid-evidence');});
+test('partial coverage does not confirm joint access',()=>{const f=fixture();f.context.status='partial';f.context.network.network.pathAnalysis={status:'partial',targets:[]};for(const a of f.context.reviews[0].participants){a.pathStatus='partial';a.alternatives=[];}assert.equal(reviewJointRootAccess(f).reviews[0].jointStatus,'unresolved');});
