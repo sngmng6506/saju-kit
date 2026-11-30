@@ -1,3 +1,4 @@
+import {reviewSourceObservationBindings} from './source-observation-binding.mjs';
 import {produceNatalEvidence} from './natal-evidence-producer.mjs';
 import {collectResearchStages} from './integration-contract.mjs';
 import {transformationObservation} from './request-observation.mjs';
@@ -12,7 +13,7 @@ export function reviewIntegratedTransformation({saju}={}){
  const request=transformationObservation(saju);
  const competition=observeCompetition(['year','month','day','hour'].map(k=>saju.pillars[k]?.stem??null));
  const expected=request.stemForce().completeHour?'diagnostic':'partial';
- const {stages,issues,status}=collectResearchStages({expected,candidateIds:competition.candidates.map(c=>c.id),input:{saju,request},owners:{
+ const {stages,issues}=collectResearchStages({expected,candidateIds:competition.candidates.map(c=>c.id),input:{saju,request},owners:{
   sources:reviewSourceConflicts,
   rootAccess:reviewRootAccessContext,
   natalActions:reviewNatalActionProofs,
@@ -20,6 +21,12 @@ export function reviewIntegratedTransformation({saju}={}){
   hypotheticalRelations:reviewHypotheticalRelationDelta,
   hypotheticalResiduals:args=>reviewHypotheticalResiduals({...args,sourceId:'unasserted-research-baseline',premises:[]})
  }});
+ if(stages.sources&&stages.natalEvidence){
+  const checked=collectResearchStages({expected,candidateIds:competition.candidates.map(c=>c.id),input:{contract:stages.sources.base.base.base,natalEvidence:stages.natalEvidence},owners:{sourceBindings:reviewSourceObservationBindings}});
+  Object.assign(stages,checked.stages);
+  issues.push(...checked.issues);
+ }else issues.push({owner:'sourceBindings',status:'blocked',reason:'missing-prerequisite'});
+ const status=issues.length?'blocked':expected;
  const reviews=competition.candidates.map(c=>({candidateId:c.id,target:c.target,
   stageRefs:Object.fromEntries(Object.entries(stages).map(([owner,r])=>[owner,{version:r.version,candidateId:c.id}])),
   formationStatus:'unresolved',maintenanceStatus:'unresolved',
