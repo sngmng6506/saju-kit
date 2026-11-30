@@ -208,3 +208,5 @@ H6-H: observed route partial order, disjoint footprint witnesses and source-poli
 H6-I: exhaustive order invariants, axis ablation, and synthetic chart counterfactual audit; [contract](docs/transformation-h6-order-validation.md). No efficacy authority.
 
 H6-J: frozen-policy new-source challenge and scope disagreement registry; [contract](docs/transformation-h6-source-challenge.md). Independent adjudication still pending.
+
+H6-K: general conditional day-pair formation policy, separate quality caveats and exposed audit; [contract](docs/transformation-h6-general-formation.md). No efficacy authority.
