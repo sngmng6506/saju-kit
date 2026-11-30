@@ -6,7 +6,7 @@ export function reviewTransformationRescues({saju}={}){
  const base=reviewTransformationThreats({saju});
  const force=analyzeStemForceEvidence({saju}),relative=observeRelativeForce(force);
  const occurrences=new Map(force.occurrences.map(o=>[o.id,o]));
- const slot=id=>{const o=occurrences.get(id);if(!o)throw Error('missing occurrence');return o.position+':'+o.layer;};
+ const slot=id=>{const o=occurrences.get(id);if(!o)throw Error('missing occurrence');return o.position+':'+(o.layer==='hidden'?'branch':'visible');};
  const edges=relative.edges;
  const distinct=(...ids)=>new Set(ids.map(slot)).size===ids.length;
  const reviews=base.reviews.map(r=>{
