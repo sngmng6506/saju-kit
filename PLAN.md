@@ -178,3 +178,5 @@ H0 initial source corpus and counterexamples: [research boundary](docs/transform
 H0 extension: expanded source labels, added research-only exact occurrence projection. See [extension](docs/transformation-h0-extension.md). H1 decision authority remains blocked.
 
 H1-B: source-scoped stem action structural argumentation implemented; see [H1-B contract](docs/transformation-h1-b.md). No effect/selection authority. H1-C transformation-specific arguments next, subject to H0 evidence limits.
+
+H1-C: scoped transformation context arguments implemented (no final classification); [contract](docs/transformation-h1-c.md). H2 branch-six-harmony evidence next.

@@ -46,6 +46,7 @@ export const TEST_DOMAINS=Object.freeze(Object.fromEntries(Object.entries({
     "test/transformation-source.test.mjs",
     "test/transformation-source-v2.test.mjs",
     "test/stem-combination-action.test.mjs",
+    "test/stem-transformation-review.test.mjs",
     "test/month-command.test.mjs",
     "test/natal.test.mjs",
     "test/root-dynamics.test.mjs",
