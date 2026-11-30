@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {bindConditionalPremises as bind} from './conditional-premise-contract.mjs';
+const fixture=()=>({sourceId:'s',allowedIds:new Set(['a','b']),premises:[{id:'a',sourceId:'s',state:'supported',ref:'fixture'}]});
+test('valid assumption is explicitly unverified',()=>{const r=bind(fixture());assert.equal(r.status,'bound');assert.equal(r.read('a').verified,false);assert.equal(r.read('a').evidenceKind,'conditional-assumption');assert.equal(r.read('a').evidenceForFormation,false);});
+test('missing premise remains unresolved',()=>{const r=bind(fixture());assert.equal(r.read('b').state,'unresolved');assert.equal(r.read('b').ref,null);});
+test('scope snapshot resists external mutation',()=>{const f=fixture(),r=bind(f);f.allowedIds.add('c');f.allowedIds.delete('a');assert.throws(()=>r.read('c'),TypeError);assert.equal(r.read('a').state,'supported');});
+test('premise snapshot resists external mutation',()=>{const f=fixture(),r=bind(f);f.premises[0].state='opposed';f.premises[0].ref='changed';assert.equal(r.read('a').state,'supported');assert.equal(r.read('a').ref,'fixture');});
+test('immutable binding and outputs',()=>{const r=bind(fixture());for(const x of [r,r.providedIds,r.read('a'),r.read('b')])assert.ok(Object.isFrozen(x));});
+for(const [name,patch] of Object.entries({foreign:{sourceId:'other'},unknown:{id:'c'},invalidState:{state:'invalid'},emptyRef:{ref:' '},observation:{evidenceKind:'observed'},verified:{verified:true},authority:{decisionAuthority:true},formation:{evidenceForFormation:true},stringAuthority:{decisionAuthority:'true'},numericAuthority:{verified:1},nullAuthority:{evidenceForFormation:null}}))test(name,()=>{const f=fixture();Object.assign(f.premises[0],patch);assert.equal(bind(f).status,'invalid-evidence');});
+test('duplicate premise rejected',()=>{const f=fixture();f.premises.push(f.premises[0]);assert.equal(bind(f).status,'invalid-evidence');});
+test('explicit false authority flags accepted',()=>{const f=fixture();Object.assign(f.premises[0],{verified:false,decisionAuthority:false,evidenceForFormation:false});assert.equal(bind(f).status,'bound');});
+test('malformed scope rejected',()=>{const f=fixture();f.allowedIds.add('');assert.equal(bind(f).status,'invalid-evidence');});
