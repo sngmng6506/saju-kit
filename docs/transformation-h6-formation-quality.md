@@ -37,3 +37,39 @@ Run node --test test/formation-quality-context.test.mjs
 test/formation-quality-review.test.mjs and npm run audit:formation-quality.
 Main, existing inference policies, and frozen fixtures unchanged.
 Native integration and full regression remain pending.
+
+## Validation record
+
+Six pure test bodies passed using the five actual source modules in
+the quality-context dependency graph. The first iteration had a test
+expectation inconsistent with excluding reverse control by the damaged
+recipient; corrected the test to require a separate control actor and
+added a dedicated reverse-contact rejection test. No policy weakening.
+
+A separate isolated diagnostic linked 17 actual source modules and
+the saved H6-M corpus (14 charts, 17 labelled occurrence IDs).
+It built literal routes from the original root-dynamics graph and
+stem-action candidates, explicitly withholding all anchoring screens
+and supplying an unresolved formation baseline. All six targeted raw
+mechanism existence checks passed:
+
+- ql-05: a disjoint hypothetical wood transformation controls earth.
+- ql-06: a separate stem pair contains the exact visible fire attacker.
+- ql-07: control contacts reach the exact visible earth attacker.
+- ql-08: mediation starts at the wood attacker and reaches a literal earth occurrence.
+- ql-09: disjoint alternative pairing contains the competing stem.
+- ql-10: control contacts reach the exact competing month stem.
+
+This was a diagnostic test adapter, not execution of the full H6-G
+route readiness or H6-K/N integration. Attempts to load the full
+graph exceeded the connector call limit; a cached-source retry had
+a loader syntax error. Direct git access failed DNS resolution.
+The native full integration tests and CLI are committed but not run.
+Do not report 50-chart integration coverage, confirmed rescue,
+quality accuracy, or independent validation. No main changes.
+
+Next: run native targeted tests and audit; then compare the observed
+pressure/rescue coverage with source quality readings, including
+counterpressure, damp/dry earth distinction, and conditional allocation
+dependencies. Avoid treating a disjoint stem allocation as proof of
+either combination restraint or transformation.
