@@ -58,7 +58,10 @@ test('partial charts cannot promote exclusivity through absent hour or caller la
  const row=r.candidates[0];assert.equal(state(row,'exclusive-action'),'unresolved');assert.equal(row.transformation,null);
 });
 test('separated competitor support is scope-gated even when observed before missing hour',()=>{
- const r=reviewStemCombinationAction(chartFromText(['을유','갑신','경자',null]));
- // An adjacent competitor cannot be invented; no source label grants a ruling.
+ const r=reviewStemCombinationAction(chartFromText(['을유','을해','경자',null]));
+ // A remote alternative is observed, but missing hour leaves further competition open.
+ const row=r.candidates.find(x=>x.positions.join('-')==='month-day');
+ assert.ok(row.observations.competitors.some(c=>c.separatedAlternative));
+ assert.equal(row.proof.ruleResults.find(x=>x.id==='separated-competition').status,'scope-unresolved');
  assert.equal(r.status,'partial');assert.ok(r.candidates.every(x=>x.judgments['exclusive-action'].state!=='supported'));
 });

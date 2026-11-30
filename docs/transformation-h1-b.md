@@ -17,9 +17,9 @@ and target is a narrow proxy for month support, not proof of actual
 month command or effective strength. Intervening control and generating
 mediation are separately recorded; neither proves obstruction. Flanking
 competition and separated alternatives are geometrical observations,
-not universal jealousy rules. A separated alternative supports the
-closer pair's exclusivity hypothesis only on complete charts; competing
-evidence remains independent. A supported removal-not-established
+not universal jealousy rules. Exclusivity support requires every observed alternative to be separated
+from the closer pair, on a complete chart. A separated third competitor
+cannot erase a directly flanking second competitor. A supported removal-not-established
 hypothesis does not establish retained original force.
 
 Source clause records accompany proof references. Source labels and

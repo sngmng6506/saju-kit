@@ -46,7 +46,7 @@ export function reviewStemCombinationAction(saju){
   const control=observed('intervening-control',interveningControls.length>0,'interveningControls');
   const med=observed('intervening-mediation',mediation.length>0,'mediation');
   const flank=observed('flanking-adjacent',competitors.some(c=>c.flankingAdjacent),'competitors');
-  const separate=observed('separated-alternative',competitors.some(c=>c.separatedAlternative),'competitors');
+  const separate=observed('separated-alternative',competitors.length>0&&competitors.every(c=>c.separatedAlternative),'competitors');
   const day=observed('own-day',pair.positions.includes('day'),'positions');
   const literal=(propositionId,sign='for')=>({propositionId,sign});
   const rule=(id,inputs,conclusion,sign='for',applicability='observed')=>rules.push({id,policyId:STEM_ACTION_VERSION,premises:inputs.map(p=>literal(p)),conclusion:literal(conclusion,sign),applicability,refs:[{owner:'source-clause',id,field:'basis'}]});
