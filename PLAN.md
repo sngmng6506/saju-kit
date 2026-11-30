@@ -73,8 +73,8 @@ judgment authority. [S0 provenance and receipt checks](docs/source-provenance.md
 | --- | --- | --- |
 | S0 | Source/data rights inventory and frozen release receipt check | Engineering inventory implemented; exact notices, owner rights and raw receipts pending |
 | S1 | Opt-in unified API and result contract | Implemented; native verification pending |
-| S2 | TypeScript public types and API guide | Next |
-| S3 | Month/day temporal observations | Pending |
+| S2 | TypeScript public types and API guide | Implemented; compiler/native verification pending |
+| S3 | Month/day temporal observations | Next |
 | S4 | Independent traditional shinsal observations | Pending |
 | S5 | Measured performance and packaging | Pending |
 

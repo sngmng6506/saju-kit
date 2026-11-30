@@ -1,0 +1,39 @@
+import {analyzeSaju,getSaju,analyzeNatalStructure,analyzeUsefulElementSynthesis,analyzePatternOutcomeV10,movementV6,type AnalysisModule,type Element,type BirthInput} from 'saju-kit';
+const birth={y:2000,m:2,d:9,hh:12,mm:0} satisfies BirthInput;
+const basic=analyzeSaju({birth});
+const count:number=basic.modules.natal.result.structure.elementCounts.wood;
+const r=analyzeSaju({birth,birthBasis:'verified-chart',modules:['strength','pattern','usefulElement']});
+const direction:'strong'|'weak'|null=r.modules.strength.result.direction;
+const selected:null=r.modules.pattern.result.selectedPattern;
+const view=r.modules.usefulElement.result.selectionReview.conditionalInterpretation;
+if(view.status==='conditional'||view.status==='partial'){
+ const elements:Element[]=view.methods.balance.branches.flatMap(b=>b.candidateElements);
+ void elements;
+}
+const modules:AnalysisModule[]=Math.random()>0.5?['natal']:['transit'];
+const dynamic=analyzeSaju({birth,birthBasis:'verified-chart',modules,gender:'남',transit:{fromYear:2026,toYear:2027}});
+dynamic.modules.natal?.result.context.dayMaster.stem;
+const uncertain:'natal'|'strength'=Math.random()>0.5?'natal':'strength';
+const mixed=analyzeSaju({birth,birthBasis:'verified-chart',modules:[uncertain]});
+// @ts-expect-error tuple containing a union does not guarantee a particular module
+mixed.modules.natal.result;
+// @ts-expect-error dynamic module list does not guarantee natal
+dynamic.modules.natal.result;
+// @ts-expect-error unrequested module
+basic.modules.pattern;
+// @ts-expect-error interpretation requires basis
+analyzeSaju({birth,modules:['strength']});
+// @ts-expect-error transit requires range and gender
+analyzeSaju({birth,birthBasis:'verified-chart',modules:['transit']});
+// @ts-expect-error unknown module
+analyzeSaju({birth,modules:['shinsal']});
+// @ts-expect-error hour and minute must be paired
+getSaju({y:2000,m:2,d:9,hh:12});
+// @ts-expect-error final selected element is null
+const element:Element=r.modules.usefulElement.result.usefulElement;
+const chart=getSaju(birth);
+analyzeNatalStructure({saju:chart});
+analyzeUsefulElementSynthesis({saju:chart,birth,birthBasis:'verified-chart',policy:'useful-element-synthesis-v1'});
+analyzePatternOutcomeV10({saju:chart,birthBasis:'verified-chart',policy:'pattern-outcome-decision-v10'});
+movementV6.getDaeun({saju:chart,birth,gender:'남'});
+void [count,direction,selected];

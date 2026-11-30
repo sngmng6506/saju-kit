@@ -11,6 +11,7 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 - [consumer-contract.md](../consumer-contract.md)
 - [source-provenance.md](../source-provenance.md)
 - [analysis-facade.md](../analysis-facade.md)
+- [public-types.md](../public-types.md)
 - [core-refactor-validation.md](../core-refactor-validation.md)
 - [dead-code-inventory.md](../dead-code-inventory.md)
 - [layout-validation.md](../layout-validation.md)

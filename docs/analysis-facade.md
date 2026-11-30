@@ -52,3 +52,6 @@ Native tests check legacy calendar/natal parity, input validation,
 partial/provisional scope, shared birth-aware policy parity and lunar
 birth transit. Full native and consumer verification remains required
 before a new baseline is accepted. Original frozen SHA stays immutable.
+
+
+See [public TypeScript contract](public-types.md) for literal module inference, dynamic requests and conditional-result narrowing.
