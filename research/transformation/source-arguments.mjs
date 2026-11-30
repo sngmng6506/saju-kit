@@ -3,8 +3,8 @@ import {evaluateObservedTransformation} from './competition-argument.mjs';
 
 // Each source clause concerns its own literal proposition, not actual transformation.
 // Distinct sources are not votes and are never merged into a universal rule.
-export function buildSourceArguments({saju}={}){
- const review=reviewTransformationSourceConditions({saju});
+export function buildSourceArguments({saju,request}={}){
+ const review=reviewTransformationSourceConditions({saju,request});
  const propositions=[],evidence=[];
  const candidateIdSet=new Set(review.context.candidates.map(c=>c.candidateId));
  const clauses=review.reviews.map(r=>{
