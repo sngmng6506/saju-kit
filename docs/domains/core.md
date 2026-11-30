@@ -55,3 +55,5 @@ Run the native domain tests: `npm run test:domain -- core`. This catalog is navi
 - [transformation-h6-relative-readiness.md](../transformation-h6-relative-readiness.md)
 
 - [transformation-h6-order-validation.md](../transformation-h6-order-validation.md)
+
+- [transformation-h6-source-challenge.md](../transformation-h6-source-challenge.md)

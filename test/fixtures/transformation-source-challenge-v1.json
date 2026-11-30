@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "authority": false,
+  "frozenPolicyCommit": "6d87b4dff200db0fb4d78f623cf41f0f7f74b7ad",
+  "partition": "new-source-challenge",
+  "independentAdjudication": false,
+  "priorExposureCheckedAgainst": [
+    "transformation-source-v1.json",
+    "transformation-source-v2.json"
+  ],
+  "sources": {
+    "SF": {
+      "work": "神峰通考",
+      "section": "從化格",
+      "author": "張楠",
+      "url": "https://ctext.org/wiki.pl?chapter=938428&if=gb",
+      "comparison": "https://www.keepds.com/book/read?bo=shenfengtongkao",
+      "additional": "https://mediumslateblue-tarsier-426352.hostingersite.com/guji/shenfeng/ws-text-20260928/text-038/",
+      "editionStatus": "electronic transcriptions; critical edition not verified; Ctext search extracts available but direct fetch 403"
+    }
+  },
+  "cases": [
+    {
+      "id": "sf-01",
+      "source": "SF",
+      "pillars": [
+        "계사",
+        "정사",
+        "계유",
+        "무오"
+      ],
+      "target": "fire",
+      "scope": "day-master",
+      "occurrenceIds": [
+        "stem.combine:day-hour"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "formed",
+      "sourceTrueFalse": null,
+      "reading": "Ctext 188–189; named chart, fire formation affirmed; competing year Gui.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "sf-02",
+      "source": "SF",
+      "pillars": [
+        "갑술",
+        "정묘",
+        "임인",
+        "갑진"
+      ],
+      "target": "wood",
+      "scope": "day-master",
+      "occurrenceIds": [
+        "stem.combine:month-day"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "formed",
+      "sourceTrueFalse": null,
+      "reading": "Ctext 190; wood formation affirmed, seasonal group present.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "sf-03",
+      "source": "SF",
+      "pillars": [
+        "신해",
+        "신축",
+        "병자",
+        "기해"
+      ],
+      "target": "water",
+      "scope": "day-master",
+      "occurrenceIds": [
+        "stem.combine:year-day",
+        "stem.combine:month-day"
+      ],
+      "labelScope": "chart-existential",
+      "sourceFormation": "formed",
+      "sourceTrueFalse": null,
+      "reading": "Ctext 191; water formation affirmed at chart level; source does not choose one Xin occurrence.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "sf-04",
+      "source": "SF",
+      "pillars": [
+        "기미",
+        "병인",
+        "정사",
+        "임인"
+      ],
+      "target": "wood",
+      "scope": "day-master",
+      "occurrenceIds": [
+        "stem.combine:day-hour"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "formed",
+      "sourceTrueFalse": null,
+      "reading": "Ctext 193; wood formation affirmed.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "sf-05",
+      "source": "SF",
+      "pillars": [
+        "갑자",
+        "정묘",
+        "임신",
+        "을사"
+      ],
+      "target": "wood",
+      "scope": "day-master",
+      "occurrenceIds": [
+        "stem.combine:month-day"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "not-formed",
+      "sourceTrueFalse": null,
+      "reading": "Ctext 195; source denies wood formation despite season; branch metal and damage cited.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "sf-06",
+      "source": "SF",
+      "pillars": [
+        "신해",
+        "계사",
+        "무오",
+        "병진"
+      ],
+      "target": "fire",
+      "scope": "day-master",
+      "occurrenceIds": [
+        "stem.combine:month-day"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "formed",
+      "sourceTrueFalse": null,
+      "reading": "From-hua chapter, Lu Jiang deputy commissioner example; fire formation with water damage.",
+      "independentAdjudication": false
+    },
+    {
+      "id": "sf-07",
+      "source": "SF",
+      "pillars": [
+        "정사",
+        "계축",
+        "을유",
+        "경진"
+      ],
+      "target": "metal",
+      "scope": "day-master",
+      "occurrenceIds": [
+        "stem.combine:day-hour"
+      ],
+      "labelScope": "exact-occurrence",
+      "sourceFormation": "formed",
+      "sourceTrueFalse": null,
+      "reading": "From-hua chapter, Fu example; metal group and visible Geng.",
+      "independentAdjudication": false
+    }
+  ],
+  "excluded": [
+    {
+      "pillars": [
+        "계해",
+        "계해",
+        "계해",
+        "무오"
+      ],
+      "reason": "Seasonal disadvantage and poor outcome, no explicit categorical formation denial."
+    },
+    {
+      "pillars": [
+        "병술",
+        "경인",
+        "신사",
+        "갑오"
+      ],
+      "reason": "Source follows fire rather than conventional Bing-Xin water; out-of-target doctrine."
+    },
+    {
+      "pillars": [
+        "정유",
+        "병오",
+        "정사",
+        "임인"
+      ],
+      "reason": "Source follows fire rather than conventional Ding-Ren wood; Yuan quotation describes wood, preserve disagreement rather than relabel."
+    }
+  ]
+}

@@ -206,3 +206,5 @@ H6-G: signed route-readiness contexts and shared-resource comparisons; [contract
 H6-H: observed route partial order, disjoint footprint witnesses and source-policy comparison; [contract](docs/transformation-h6-relative-readiness.md). No final efficacy or selection authority.
 
 H6-I: exhaustive order invariants, axis ablation, and synthetic chart counterfactual audit; [contract](docs/transformation-h6-order-validation.md). No efficacy authority.
+
+H6-J: frozen-policy new-source challenge and scope disagreement registry; [contract](docs/transformation-h6-source-challenge.md). Independent adjudication still pending.
