@@ -107,3 +107,8 @@ The pre-V10 assistant extension is an opt-in augmentation of V9; branch-slot mas
 [Outcome efficacy screens](docs/pattern-outcome-efficacy-v1.md) consume request-local integrated evidence and do not authorize effective force or selection.
 
 [Outcome decision V10](docs/pattern-outcome-decision-v10.md) is an explicit read-only judgment boundary. No runtime authorization switch or final classifier exists in this release.
+
+
+## Unified analysis facade (S1)
+
+`features/analysis.js` owns opt-in module orchestration and envelope projection. It imports leaf policies, not the public barrel. It shares request-local method evidence and reuses the birth-aware V10 result inside synthesis, preserving the independent legacy policy contracts. Transit retains its separate authority context. See [facade contract](docs/analysis-facade.md).

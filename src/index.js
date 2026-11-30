@@ -133,3 +133,5 @@ export { analyzePatternOutcomeEfficacy, PATTERN_OUTCOME_EFFICACY_VERSION } from 
 export { analyzePatternOutcomeV10, PATTERN_OUTCOME_V10_VERSION } from './features/pattern/outcome-review-v10.js';
 
 export { analyzeUsefulElementSynthesis, USEFUL_ELEMENT_SYNTHESIS_VERSION } from './features/useful-element/synthesis.js';
+
+export { analyzeSaju, SAJU_ANALYSIS_VERSION } from './features/analysis.js';

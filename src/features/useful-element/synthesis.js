@@ -15,11 +15,15 @@ export function analyzeUsefulElementSynthesis(input){
  return buildSynthesis(input);
 }
 // Internal differential benchmark: separate providers compute identical policies.
-export function buildSynthesis(input,{shared=true}={}){
+export function buildSynthesis(input,options){
+ return buildSynthesisBundle(input,options).result;
+}
+// Request composition only; preserve the old public synthesis payload.
+export function buildSynthesisBundle(input,{shared=true,provider:provided}={}){
  if(!input||typeof input!=='object'||Array.isArray(input))throw new SajuError('useful-element-input','용신 종합 분석 입력 객체가 필요합니다.');
  if(input.policy!==USEFUL_ELEMENT_SYNTHESIS_VERSION)throw new SajuError('useful-element-policy','용신 종합 분석 정책을 명시해야 합니다.');
  const args={saju:input.saju,birthBasis:input.birthBasis};
- const provider=createMethodEvidence();
+ const provider=provided??createMethodEvidence();
  const next=()=>shared?provider:createMethodEvidence();
  const {result:pattern,climateResult}=buildOutcomeV10({...args,policy:PATTERN_OUTCOME_V10_VERSION},next(),input.birth);
  const balance=evaluateBalanceUsefulElement({...args,policy:BALANCE_USEFUL_ELEMENT_VERSION},next());
@@ -35,6 +39,6 @@ export function buildSynthesis(input,{shared=true}={}){
  const composed={...result,status,priorityReview,supplementaryMethods,climateTiming,monthCommandReview};
  const selectionReview=observeSynthesisSelection(composed);
  const conditionalInterpretation=projectSynthesisInterpretation(composed,selectionReview,pattern.decisionReview.conditionalInterpretation);
- return {...composed,status:[selectionReview,conditionalInterpretation].some(r=>r.status==='invalid-evidence')?'invalid-evidence':status,
-  selectionReview:{...selectionReview,conditionalInterpretation}};
+ return {pattern,result:{...composed,status:[selectionReview,conditionalInterpretation].some(r=>r.status==='invalid-evidence')?'invalid-evidence':status,
+  selectionReview:{...selectionReview,conditionalInterpretation}}};
 }

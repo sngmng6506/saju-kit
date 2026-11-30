@@ -6,6 +6,8 @@ Dependency-free ESM library for Korean Four Pillars calendar calculations and de
 
 ## Usage
 
+For the opt-in [unified analysis facade](docs/analysis-facade.md), use `analyzeSaju({birth, birthBasis, modules})` with fixed version `saju-analysis-v1`. It is additive; the frozen descriptive engine and legacy entry points remain unchanged.
+
 ```js
 import { getDayPillar, getSaju, analyzeCompatibility } from 'saju-kit';
 const left = getDayPillar({ y: 2000, m: 2, d: 4 });
