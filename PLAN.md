@@ -214,3 +214,5 @@ H6-K: general conditional day-pair formation policy, separate quality caveats an
 H6-L: endpoint-resolved formation conflict and source-inspired linked branch pressure prototype; [contract](docs/transformation-h6-conflict-topology.md). No final authority.
 
 H6-M: frozen opposition structural envelope and source challenge; [contract](docs/transformation-h6-opposition-validation.md). No final authority.
+
+H6-N: separate formation, literal pressure and exact rescue hypotheses; [contract](docs/transformation-h6-formation-quality.md). No quality or efficacy authority.

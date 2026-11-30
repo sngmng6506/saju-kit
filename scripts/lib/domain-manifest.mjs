@@ -68,6 +68,8 @@ export const TEST_DOMAINS=Object.freeze(Object.fromEntries(Object.entries({
     "test/formation-conflict-review.test.mjs",
     "test/opposition-envelope.test.mjs",
     "test/opposition-source-challenge.test.mjs",
+    "test/formation-quality-context.test.mjs",
+    "test/formation-quality-review.test.mjs",
     "test/ordinary-transformation-comparison.test.mjs",
     "test/month-command.test.mjs",
     "test/natal.test.mjs",

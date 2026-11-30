@@ -63,3 +63,5 @@ Run the native domain tests: `npm run test:domain -- core`. This catalog is navi
 - [transformation-h6-conflict-topology.md](../transformation-h6-conflict-topology.md)
 
 - [transformation-h6-opposition-validation.md](../transformation-h6-opposition-validation.md)
+
+- [transformation-h6-formation-quality.md](../transformation-h6-formation-quality.md)

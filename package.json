@@ -86,7 +86,8 @@
     "audit:transformation-source-challenge": "node scripts/audit-transformation-source-challenge.mjs",
     "audit:general-formation": "node scripts/audit-general-formation.mjs",
     "audit:formation-conflicts": "node scripts/audit-formation-conflicts.mjs",
-    "audit:opposition-validation": "node scripts/audit-opposition-validation.mjs"
+    "audit:opposition-validation": "node scripts/audit-opposition-validation.mjs",
+    "audit:formation-quality": "node scripts/audit-formation-quality.mjs"
   },
   "devDependencies": {
     "manseryeok": "2.0.0"
