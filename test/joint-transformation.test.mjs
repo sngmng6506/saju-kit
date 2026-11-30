@@ -88,3 +88,14 @@ test('all exposed charts preserve local evidence and enumerate exact eligible su
   assert.deepEqual(reviewJointTransformation(saju),r);
  }
 });
+
+test('disjoint allocations may depend on original context without being forbidden',()=>{
+ // Two disjoint stem pairs, wood and earth; the original Ji can be a
+ // controller/support contact of another pair. Month branch remains an
+ // explicit dependency even when no matching root is observed.
+ const r=run(['갑자','기축','정묘','임인']);
+ const e=edge(r,'stem.combine:year-month','branch.sixHarmony:year-month');
+ assert.ok(e.dependencies.some(d=>d.kind==='month-context'&&d.slots.includes('branch:month')));
+ const s=r.allocation.scenarios.find(x=>ids(x).includes('stem.combine:year-month')&&ids(x).includes('stem.combine:day-hour'));
+ assert.ok(s);verify(r);
+});

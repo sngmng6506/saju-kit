@@ -22,29 +22,33 @@ function normalize(r,layer,family,version){
    judgments:Object.fromEntries(Object.entries(r.judgments).map(([k,v])=>[k,v.state]))},
   transformation:null,selectionAuthority:false};
 }
-function dependency(stem,branch,stemRow,branchRow){
- const so=stemRow.observations,bo=branchRow.observations;
- // Only references to actually observed original occurrences, not inferred efficacy.
- const rootPositions=unique([
-  ...so.targetRoots.map(h=>h.position),
-  ...so.originalRoots.flatMap(p=>p.matches.map(h=>h.position)),
-  ...so.controllers.flatMap(v=>v.roots.map(h=>h.position))
- ]);
- const branchRoots=intersect(branch.positions,rootPositions);
- const contacts=bo.targetContacts;
- const projectionPositions=unique(contacts?.projections.map(v=>v.position)??[]);
- const generatorPositions=unique(contacts?.generators.map(v=>v.position)??[]);
- const controllerPositions=unique(contacts?.controllers.map(v=>v.position)??[]);
- const originals=bo.originalHiddenReview??bo.originalHidden??[];
- const originalPositions=unique(originals.flatMap(h=>h.exactProjections??[]));
- const refs=[
-  {kind:'stem-root-context',from:stem.id,to:branch.id,slots:slots('branch',branchRoots)},
-  {kind:'branch-target-projection',from:branch.id,to:stem.id,slots:slots('stem',intersect(stem.positions,projectionPositions))},
-  {kind:'branch-target-generator',from:branch.id,to:stem.id,slots:slots('stem',intersect(stem.positions,generatorPositions))},
-  {kind:'branch-target-controller',from:branch.id,to:stem.id,slots:slots('stem',intersect(stem.positions,controllerPositions))},
-  {kind:'branch-original-projection',from:branch.id,to:stem.id,slots:slots('stem',intersect(stem.positions,originalPositions))}
- ].filter(x=>x.slots.length);
+// Record the observed original inputs that may be touched by another
+// allocation. These are review obligations, not recalculated effects.
+function contextRefs(n,row){
+ const o=row.observations,refs=[];
+ const add=(kind,layer,positions)=>{const s=slots(layer,unique(positions));if(s.length)refs.push({kind,slots:s});};
+ if(n.target!==null)add('month-context','branch',['month']);
+ if(n.layer==='stem'){
+  add('stem-root-context','branch',[...o.targetRoots.map(h=>h.position),...o.originalRoots.flatMap(p=>p.matches.map(h=>h.position)),...o.controllers.flatMap(v=>v.roots.map(h=>h.position))]);
+  add('stem-target-projection','stem',o.targetVisible.map(v=>v.position));
+  add('stem-original-support','stem',o.dayPeers.map(v=>v.position));
+  add('stem-target-controller','stem',o.controllers.map(v=>v.position));
+  add('stem-interference-contact','stem',[...o.interveningControls.map(x=>x.from),...o.mediation]);
+ }else{
+  const c=o.targetContacts,originals=o.originalHiddenReview??o.originalHidden??[];
+  add('branch-target-root','branch',c?.roots.map(h=>h.position)??[]);
+  add('branch-outside-root','branch',originals.flatMap(h=>(h.outsideRoots??[]).map(r=>r.position)));
+  add('branch-target-projection','stem',c?.projections.map(v=>v.position)??[]);
+  add('branch-target-generator','stem',c?.generators.map(v=>v.position)??[]);
+  add('branch-target-controller','stem',c?.controllers.map(v=>v.position)??[]);
+  add('branch-original-projection','stem',originals.flatMap(h=>[...h.exactProjections,...(h.sameElementProjections??[])]));
+  // Zi-Chou source opposition reads these visible stems even if not exact projections.
+  add('branch-visible-water-context','stem',n.family==='six-harmony'&&row.members.includes('자')&&row.members.includes('축')?o.visibleWaterStems.map(v=>v.position):[]);
+ }
  return refs;
+}
+function dependency(from,to,row){
+ return contextRefs(from,row).map(r=>({kind:r.kind,from:from.id,to:to.id,slots:intersect(r.slots,to.slots)})).filter(r=>r.slots.length);
 }
 function makeEdges(nodes,rows){
  const edges=[];
@@ -52,12 +56,12 @@ function makeEdges(nodes,rows){
   const a=nodes[i],b=nodes[j],shared=intersect(a.slots,b.slots);
   const sameGroup=a.canonicalGroupId!==null&&a.canonicalGroupId===b.canonicalGroupId;
   const targetRelation=a.target===null||b.target===null?'unspecified':a.target===b.target?'same':'different';
-  const deps=a.layer===b.layer?[]:a.layer==='stem'?dependency(a,b,rows.get(a.id),rows.get(b.id)):dependency(b,a,rows.get(b.id),rows.get(a.id));
+  const deps=[...dependency(a,b,rows.get(a.id)),...dependency(b,a,rows.get(b.id))];
   if(!shared.length&&!sameGroup&&!deps.length)continue;
   const kinds=[
    ...(shared.length?['shared-occurrence',targetRelation+'-target']:[]),
    ...(sameGroup?['canonical-alternative']:[]),
-   ...(deps.length?['cross-layer-evidence-dependency']:[])
+   ...(deps.length?[a.layer===b.layer?'same-layer-evidence-dependency':'cross-layer-evidence-dependency']:[])
   ];
   edges.push({id:JSON.stringify([a.id,b.id]),left:a.id,right:b.id,kinds,sharedSlots:shared,
    targetRelation,targetElementRelation:targetRelation==='unspecified'?null:elementRelation(a.target,b.target),

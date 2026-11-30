@@ -6,10 +6,10 @@ occurrence ID, layer, slots, target, family and canonical group ID.
 Local hypotheses are preserved, not scores or eligibility decisions.
 
 Edges distinguish same/different/unspecified target sharing, alternative
-selections of the same canonical group, and cross-layer dependencies.
-A stem at year and a branch at year are different slots. Cross-layer
-edges record original observed root, target projection, generation,
-control and original projection contacts. These are dependency warnings,
+selections of the same canonical group, and evidence dependencies within and across layers.
+A stem at year and a branch at year are different slots. Dependency
+edges record original observed roots, month context, target projections,
+generation, control, original projections and stem interference contacts. These are dependency warnings,
 not proof that a hypothetical allocation actually changes those contacts.
 Element relations on linked target pairs are descriptive. No priority
 is assigned to six-harmony, three-harmony, seasonal or stem pairs.
@@ -19,7 +19,7 @@ allocation per occurrence, and at most one occurrence selection of a
 canonical group. Even equal targets share an allocation slot only once;
 this constraint does NOT assert doctrinal incompatibility or rule out
 coexisting action. Different targets on disjoint slots are not forbidden.
-Cross-layer dependency alone does not prohibit a scenario.
+Evidence dependency alone does not prohibit a scenario.
 
 Enumerate all structurally compatible subsets including the empty set
 of observed eligible candidates, without ranking or using support as
