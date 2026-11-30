@@ -138,3 +138,5 @@ export { analyzeSaju, SAJU_ANALYSIS_VERSION } from './features/analysis.js';
 
 export {getWolun,getIlun,getTemporalPillars,TEMPORAL_CALENDAR_VERSION} from './core/temporal-calendar.js';
 export {analyzeTemporalContext,TEMPORAL_CONTEXT_VERSION} from './features/transit/temporal-context.js';
+
+export {analyzeShinsal,SHINSAL_VERSION} from './features/shinsal/index.js';

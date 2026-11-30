@@ -184,6 +184,7 @@ export const TEST_DOMAINS=Object.freeze(Object.fromEntries(Object.entries({
     "test/method-evidence-refactor.test.mjs",
     "test/transit-refactor.test.mjs",
     "test/temporal-context.test.mjs",
+    "test/shinsal.test.mjs",
     "test/useful-element-expansion.test.mjs",
     "test/useful-element-five-method-v4.test.mjs",
     "test/useful-element-synthesis.test.mjs",

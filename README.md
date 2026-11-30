@@ -174,3 +174,8 @@ See [consumer acceptance and pinning](docs/consumer-contract.md).
 ## Temporal observations (S3)
 
 See [temporal context v1](docs/temporal-context-v1.md) for `getWolun`, `getIlun`, `getTemporalPillars` and the opt-in `temporal` module. Legacy annual transit and movement policies remain separate.
+
+
+## Shinsal observations (S4)
+
+See [shinsal v1](docs/shinsal-v1.md) for independent traditional correspondence observations and explicit source conventions. No effect on existing interpretive or movement policies.

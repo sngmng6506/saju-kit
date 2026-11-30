@@ -26,7 +26,7 @@ analyzeSaju({birth,modules:['strength']});
 // @ts-expect-error transit requires range and gender
 analyzeSaju({birth,birthBasis:'verified-chart',modules:['transit']});
 // @ts-expect-error unknown module
-analyzeSaju({birth,modules:['shinsal']});
+analyzeSaju({birth,modules:['unknown-module']});
 // @ts-expect-error hour and minute must be paired
 getSaju({y:2000,m:2,d:9,hh:12});
 // @ts-expect-error final selected element is null
@@ -42,3 +42,6 @@ const timed=analyzeSaju({birth,birthBasis:'verified-chart',modules:['temporal'],
 timed.modules.temporal.result.observations?.layers[0].stem.tenGod;
 // @ts-expect-error temporal requires target
 analyzeSaju({birth,birthBasis:'verified-chart',modules:['temporal']});
+
+const stars=analyzeSaju({birth,birthBasis:'verified-chart',modules:['shinsal']});
+stars.modules.shinsal.result.observations[0]?.target.position;
