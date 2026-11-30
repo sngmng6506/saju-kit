@@ -1,11 +1,9 @@
 import {reviewTransformationMechanismScreens} from './mechanism-screens.mjs';
-import {analyzeStemForceEvidence} from '../../src/core/stem-force.js';
-import {observeRelativeForce} from '../../src/core/relative-force.js';
 
 // Exposure candidates only. An observed natal route is not actual injury to a transformed element.
 export function reviewTransformationThreats({saju}={}){
  const base=reviewTransformationMechanismScreens({saju});
- const force=analyzeStemForceEvidence({saju}),relative=observeRelativeForce(force);
+ const {force,relative,context:formationContext}=base;
  const reviews=base.reviews.map(r=>{
   const threats=[];
   const add=(kind,scope,refs,facts)=>{
@@ -24,7 +22,7 @@ export function reviewTransformationThreats({saju}={}){
   for(const p of r.originalRetention)
    if(p.axes.anySubstantial===true)
     add('original-retention','formation-prerequisite',[p.occurrenceId],{profile:p});
-  const context=base.base.base.context.candidates.find(c=>c.candidateId===r.candidateId);
+  const context=formationContext.candidates.find(c=>c.candidateId===r.candidateId);
   for(const pair of context.competitionRefs)
    add('competition','formation-prerequisite',pair,{candidateIds:pair});
   for(const root of context.targetRoots.filter(x=>x.clashExposed))
@@ -35,5 +33,5 @@ export function reviewTransformationThreats({saju}={}){
    limitations:['hypothetical-transformed-target-unmodeled','effective-injury-unresolved','shared-root-and-route-allocation-unresolved',...(!force.completeHour?['missing-hour']:[])]},
    maintenanceStatus:'unresolved',decisionAuthority:false};
  });
- return {version:'transformation-threat-context-v1',base,reviews,decisionAuthority:false};
+ return {version:'transformation-threat-context-v1',base,context:formationContext,force,relative,reviews,decisionAuthority:false};
 }
