@@ -1,3 +1,4 @@
+import {transformationObservation} from './request-observation.mjs';
 import {reviewTransformationRescues} from './rescue-context.mjs';
 import {observeSharedActionContext} from './shared-action-context.mjs';
 import {composeRetentionContext} from './retention-context.mjs';
@@ -40,9 +41,10 @@ export function bindSharedThreatContext({legacy,shared,target}={}){
  }
  return {version:'shared-threat-context-v1',status:shared.status,reviews,decisionAuthority:false};
 }
-export function reviewSharedThreatContext({saju}={}){
- const legacy=reviewTransformationRescues({saju});
- const shared=observeSharedActionContext({saju});
+export function reviewSharedThreatContext({saju,request}={}){
+ const observation=transformationObservation(saju,request);
+ const legacy=reviewTransformationRescues({saju,request:observation});
+ const shared=observeSharedActionContext({saju,request:observation});
  const competition=legacy.context.competition;
  const retention=composeRetentionContext({competition,shared});
  const target=composeTargetContext({competition,shared,retention});
