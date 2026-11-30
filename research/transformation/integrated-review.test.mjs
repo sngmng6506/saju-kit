@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {reviewIntegratedTransformation} from './integrated-review.mjs';
+import {STEMS,BRANCHES} from '../../src/core/ganji.js';
+const slots=['year','month','day','hour'];
+const chart=(stems,partial=false)=>({pillars:Object.fromEntries(slots.map((k,i)=>{
+ const stem=stems[i],branch=BRANCHES[STEMS.indexOf(stem)%2];
+ return [k,partial&&k==='hour'?null:{stem,branch,text:stem+branch}];
+}))});
+const owners=['sources','rootAccess','natalActions','hypotheticalRelations','hypotheticalResiduals'];
+for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','무','을','정']],['water',['신','갑','병','임']],['wood',['임','경','정','기']],['fire',['계','병','무','을']],['competition',['갑','기','갑','경']],['no-pair',['갑','병','무','경']]])for(const partial of [false,true]){
+ test(name+' partial='+partial,()=>{
+  const saju=chart(stems,partial),before=structuredClone(saju);
+  const r=reviewIntegratedTransformation({saju});
+  assert.equal(r.status,partial?'partial':'diagnostic',JSON.stringify(r.issues));
+  assert.deepEqual(r.issues,[]);
+  assert.deepEqual(Object.keys(r.stages),owners);
+  assert.deepEqual(r.reviews.map(x=>x.candidateId),r.competition.candidates.map(x=>x.id));
+  if(name==='no-pair')assert.equal(r.reviews.length,0);
+  else assert.ok(r.reviews.length>0);
+  for(const row of r.reviews){
+   assert.equal(row.actualTransformation,null);
+   assert.equal(row.quality.classification,null);
+   assert.equal(row.formationStatus,'unresolved');
+   assert.equal(row.maintenanceStatus,'unresolved');
+   assert.equal(row.decisionAuthority,false);
+   assert.deepEqual(Object.keys(row.stageRefs),owners);
+  }
+  assert.equal(r.decisionAuthority,false);
+  assert.deepEqual(saju,before);
+ });
+}
