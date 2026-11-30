@@ -1,3 +1,4 @@
+import {produceNatalEvidence} from './natal-evidence-producer.mjs';
 import {collectResearchStages} from './integration-contract.mjs';
 import {transformationObservation} from './request-observation.mjs';
 import {observeCompetition} from './competition.mjs';
@@ -15,6 +16,7 @@ export function reviewIntegratedTransformation({saju}={}){
   sources:reviewSourceConflicts,
   rootAccess:reviewRootAccessContext,
   natalActions:reviewNatalActionProofs,
+  natalEvidence:produceNatalEvidence,
   hypotheticalRelations:reviewHypotheticalRelationDelta,
   hypotheticalResiduals:args=>reviewHypotheticalResiduals({...args,sourceId:'unasserted-research-baseline',premises:[]})
  }});
