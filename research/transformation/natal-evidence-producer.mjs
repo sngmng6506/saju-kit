@@ -1,3 +1,4 @@
+import {observeLiteralPredicates} from './literal-predicate-observation.mjs';
 import {transformationObservation} from './request-observation.mjs';
 import {observeCompetition} from './competition.mjs';
 import {observeSharedActionContext} from './shared-action-context.mjs';
@@ -38,6 +39,11 @@ export function produceNatalEvidence({saju,request}={}){
   }
   add('target-element-root-slot-observed',c.id,exists(t.targetRoots),'target-context',c.id);
   add('external-visible-target-projection-observed',c.id,t.independentVisibleProjectionObserved===true?'supported':t.independentVisibleProjectionObserved===false?'opposed':'unresolved','target-context',c.id);
+  const literal=observeLiteralPredicates({saju,competition,candidate:c});
+  if(literal)for(const [field,value] of Object.entries(literal)){
+   if(field==='solitaryPair')continue;
+   add('literal-predicate-observed',field,value===true?'supported':value===false?'opposed':'unresolved','literal-predicate-observation',c.id);
+  }
   if(new Set(facts.map(f=>f.id)).size!==facts.length)return invalid('duplicate-fact');
   reviews.push({candidateId:c.id,facts,formationStatus:'unresolved',decisionAuthority:false});
  }
