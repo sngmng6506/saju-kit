@@ -1,15 +1,14 @@
-import {analyzeStemForceEvidence} from '../../src/core/stem-force.js';
-import {observeRelativeForce} from '../../src/core/relative-force.js';
-import {analyzeFormationEvidence} from '../../src/core/formation-evidence.js';
+import {transformationObservation} from './request-observation.mjs';
 import {observeRootContext} from '../../src/features/pattern/outcome-root-context.js';
 import {observeGroundedSupply} from '../../src/features/pattern/outcome-grounded-supply.js';
 
 // Research adapter only. The production owners remain unchanged.
 // No ordinary-pattern selection, strength hypothesis or role demand is imported.
-export function observeSharedActionContext({saju}={}){
- const stemForce=analyzeStemForceEvidence({saju});
- const prior={completeHour:stemForce.completeHour,stemForce,relativeForce:observeRelativeForce(stemForce)};
- const formation=analyzeFormationEvidence({saju});
+export function observeSharedActionContext({saju,request}={}){
+ const observation=transformationObservation(saju,request);
+ const stemForce=observation.stemForce();
+ const prior={completeHour:stemForce.completeHour,stemForce,relativeForce:observation.relativeForce()};
+ const formation=observation.formation();
  const root=observeRootContext(prior,formation);
  const supply=observeGroundedSupply(prior,root);
  const expected=prior.completeHour?'diagnostic':'partial';
