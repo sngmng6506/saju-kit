@@ -12,9 +12,12 @@ information, clash exposure, month principal relation, incoming control
 and generation. Distance and intervening visible control contacts are
 observable geometry. The explicit research hypothesis of anchored/local
 readiness has positive support only if all actors have substantial
-anchors and all edges are local. Observed actor control, exposed roots,
-own candidate dependency, intervening control and controlled-recipient
-support are signed caveats. They do not establish actual failure.
+anchors and all edges are local. Raw contact flags are separate from screened signed caveats: anchored
+local control of an actor, all substantial anchors exposed to clash,
+actor participation or all substantial anchors participating, intervening
+control, and substantial controlled-recipient support (root or anchored
+local generator). A remaining alternative anchor is not erased. These
+are explicit research screens, not source-validated sufficient conditions. They do not establish actual failure.
 No absence-as-negation, numerical weights, net force, cancellation,
 recursive defeat or automatic promotion. Partial observations remain
 partial. A participant or shared anchor never establishes independent
@@ -33,3 +36,6 @@ the requested final efficacy decision.
 
 Run node --test test/transformation-route-readiness.test.mjs and
 npm run audit:transformation-route-readiness.
+
+H6-F now optionally exposes exact occurrence slots; default payload is
+unchanged. H6-G consumes this contract rather than parsing candidate IDs.

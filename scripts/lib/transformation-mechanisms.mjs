@@ -98,10 +98,10 @@ function analyze(node,local,d){
   localContext:node.localContext,necessaryConditionsValidated:false,sufficientConditionsValidated:false,
   transformation:null,selectionAuthority:false};
 }
-export function reviewTransformationMechanisms(saju){
+export function reviewTransformationMechanisms(saju,{includeOccurrence=false}={}){
  const joint=reviewJointTransformation(saju),d=analyzeRootDynamics({saju});
  const rows=new Map([...joint.localReviews.stem.candidates,...joint.localReviews.six.candidates,...joint.localReviews.group.candidates].map(r=>[r.id,r]));
- const candidates=joint.nodes.map(n=>analyze(n,rows.get(n.id),d));
+ const candidates=joint.nodes.map(n=>({...analyze(n,rows.get(n.id),d),...(includeOccurrence?{occurrence:{positions:n.positions.slice(),slots:n.slots.slice()}}:{})}));
  return {version:TRANSFORMATION_MECHANISMS_VERSION,status:joint.status,completeHour:d.completeHour,candidates,
   sourceRegistry:JSON.parse(JSON.stringify(sourceRegistry)),sourceClauses:JSON.parse(JSON.stringify(clauses)),
   selectedScenario:null,selectionAuthority:false,limitations:['original-graph-only','contacts-not-effects','no-force-order','no-independent-validation','no-final-classification']};

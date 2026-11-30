@@ -59,3 +59,19 @@ test('same input deterministic and caller cannot grant efficacy',()=>{
  assert.deepEqual(reviewTransformationRouteReadiness({...saju,selectionAuthority:true}),r);
  assert.equal(r.selectionAuthority,false);assert.equal(r.selectedScenario,null);
 });
+
+test('screened caveats are subsets of raw contacts, and do not erase alternatives',()=>{
+ let rawOnly=0;
+ for(const p of new Map(data.map(c=>[c.pillars.join(),c.pillars])).values()){
+  const r=run(p);
+  for(const c of r.candidates)for(const x of c.routes){
+   const f=x.features;
+   assert.ok(!f.anchoredLocalActorControl||f.actorControlContact);
+   assert.ok(!f.allAnchorsClashExposed||f.rootClashExposure);
+   assert.ok(!f.participantDependency||f.participantContact);
+   assert.ok(!f.substantialRecipientSupport||f.recipientSupport);
+   if(f.actorControlContact&&!f.anchoredLocalActorControl)rawOnly++;
+  }
+ }
+ assert.ok(rawOnly>0);
+});

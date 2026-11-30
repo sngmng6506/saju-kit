@@ -11,20 +11,16 @@ const unique=xs=>[...new Set(xs)].sort();
 const controls=(a,b)=>{const r=elementRelation(a,b);return r.type==='control'&&r.direction==='left-to-right';};
 const clauses={
  'anchored-local-route':'All acting occurrences have an observed substantial root/anchor and every edge is local. Structural support, not sufficient force.',
- 'actor-control-contact':'An acting occurrence has an incoming control contact. Possible constraint, not effective suppression.',
- 'root-clash-exposure':'An acting occurrence relies on an original root exposed to clash. Possible constraint, not root loss.',
- 'participant-dependency':'A route uses an acting slot or anchor of its own proposed formation. Not independent support.',
+ 'actor-control-contact':'An acting occurrence has a local incoming control contact from an actor with a substantial anchor. Research caveat, not effective suppression.',
+ 'root-clash-exposure':'All observed substantial anchors of an acting occurrence are exposed to clash. Research caveat, not root loss.',
+ 'participant-dependency':'An actor participates in its own proposed formation or all its observed substantial anchors participate. Not independent support.',
  'intervening-control':'A visible intervening stem controls the edge source. Contact only, not proven obstruction.',
- 'recipient-support':'A controlled recipient has incoming generation or substantial roots. Countervailing context, not proof of resistance.'
+ 'recipient-support':'A controlled recipient has a substantial root or local incoming generation from an anchored actor. Countervailing context, not proof of resistance.'
 };
 function routeReview(c,d){
  const nodes=new Map(d.nodes.map(n=>[n.id,n])),edges=d.edges;
  const incoming=(id,type)=>edges.filter(e=>e.to===id&&e.type===type);
- const participating=new Set([...c.targetRoots,...c.targetProjections,...c.generators,...c.pressures,...c.pressures.flatMap(p=>[...p.controlContacts.map(x=>x.actor),...p.mediationContacts.flatMap(x=>x.nodes)]),...c.generatorPressure.flatMap(g=>g.controllers.map(x=>x.actor))].filter(n=>n.participating).map(n=>n.slot));
- // Membership is obtained from candidate ID's core position suffix, including
- // participants absent from target-related contact lists.
- const positions=c.candidateId.slice(c.candidateId.lastIndexOf(':')+1).split('-');
- for(const p of positions)participating.add((c.family==='stem-pair'?'stem':'branch')+':'+p);
+ const participating=new Set(c.occurrence.slots);
  const routeMap=new Map();
  function add(purpose,es){
   if(!es.length)return;
@@ -51,6 +47,8 @@ function routeReview(c,d){
    incomingControl:incoming(id,'control').map(e=>({...e})),
    incomingGeneration:incoming(id,'generate').map(e=>({...e}))};
  }
+ const profiles=new Map(d.nodes.map(n=>[n.id,profile(n.id)]));
+ const anchoredLocal=es=>es.filter(e=>e.local&&profiles.get(e.from).anchorSlots.length>0);
  const routes=[...routeMap.values()].map(r=>{
   const nodeIds=[r.edges[0].from,...r.edges.map(e=>e.to)],actors=nodeIds.slice(0,-1).map(profile),recipient=profile(nodeIds.at(-1));
   const intervening=r.edges.flatMap(e=>{
@@ -61,9 +59,11 @@ function routeReview(c,d){
   const actorSlots=unique(actors.map(a=>a.slot));
   const resources=unique([...actorSlots,...actorAnchorSlots]);
   const features={allActorsAnchored:actors.every(a=>a.anchorSlots.length>0),allEdgesLocal:r.edges.every(e=>e.local),
-   actorControlContact:actors.some(a=>a.incomingControl.length>0),rootClashExposure:actors.some(a=>a.roots.some(h=>h.clashExposed)),
-   participantDependency:resources.some(s=>participating.has(s)),interveningControl:intervening.length>0,
-   recipientSupport:r.edges.at(-1).type==='control'&&(recipient.anchorSlots.length>0||recipient.incomingGeneration.length>0)};
+   actorControlContact:actors.some(a=>a.incomingControl.length>0),anchoredLocalActorControl:actors.some(a=>anchoredLocal(a.incomingControl).length>0),
+   rootClashExposure:actors.some(a=>a.roots.some(h=>h.clashExposed)),allAnchorsClashExposed:actors.some(a=>a.anchorSlots.length>0&&a.roots.filter(h=>h.role!=='residual').every(h=>h.clashExposed)),
+   participantContact:resources.some(s=>participating.has(s)),participantDependency:actors.some(a=>a.participating||(a.anchorSlots.length>0&&a.anchorSlots.every(s=>participating.has(s)))),interveningControl:intervening.length>0,
+   recipientSupport:r.edges.at(-1).type==='control'&&(recipient.anchorSlots.length>0||recipient.incomingGeneration.length>0),
+   substantialRecipientSupport:r.edges.at(-1).type==='control'&&(recipient.anchorSlots.length>0||anchoredLocal(recipient.incomingGeneration).length>0)};
   return {...r,nodeIds,actors,recipient,intervening,resources,features,effective:null};
  });
  // One proof per candidate, one proposition per route. Signed conclusions
@@ -74,11 +74,11 @@ function routeReview(c,d){
   propositions.push({id,kind:'route-readiness',level:'structural-hypothesis',subject:c.candidateId});
   const conditions=[
    ['anchored-local-route',r.features.allActorsAnchored&&r.features.allEdgesLocal,'for'],
-   ['actor-control-contact',r.features.actorControlContact,'against'],
-   ['root-clash-exposure',r.features.rootClashExposure,'against'],
+   ['actor-control-contact',r.features.anchoredLocalActorControl,'against'],
+   ['root-clash-exposure',r.features.allAnchorsClashExposed,'against'],
    ['participant-dependency',r.features.participantDependency,'against'],
    ['intervening-control',r.features.interveningControl,'against'],
-   ['recipient-support',r.features.recipientSupport,'against']];
+   ['recipient-support',r.features.substantialRecipientSupport,'against']];
   for(const [clause,observed,sign] of conditions){
    const p=key(id,clause);
    propositions.push({id:p,kind:clause,level:'observation',subject:c.candidateId});
@@ -100,7 +100,7 @@ function routeReview(c,d){
  const byRoute=new Map(routes.map(r=>[r.id,r]));
  for(const g of groups.values())for(let i=0;i<g.routeIds.length;i++)for(let j=i+1;j<g.routeIds.length;j++){
   const a=byRoute.get(g.routeIds[i]),b=byRoute.get(g.routeIds[j]);
-  const axes=['allActorsAnchored','allEdgesLocal','actorControlContact','rootClashExposure','participantDependency','interveningControl','recipientSupport'];
+  const axes=Object.keys(a.features);
   const differences=axes.filter(k=>a.features[k]!==b.features[k]).map(k=>({axis:k,left:a.features[k],right:b.features[k]}));
   const shared=a.resources.filter(s=>b.resources.includes(s));
   comparisons.push({purpose:g.purpose,recipientId:g.recipientId,left:a.id,right:b.id,featureDifferences:d.completeHour?differences:null,sharedResources:shared,
@@ -110,7 +110,7 @@ function routeReview(c,d){
   effectivePriority:null,transformation:null,selectionAuthority:false};
 }
 export function reviewTransformationRouteReadiness(saju){
- const d=analyzeRootDynamics({saju}),m=reviewTransformationMechanisms(saju);
+ const d=analyzeRootDynamics({saju}),m=reviewTransformationMechanisms(saju,{includeOccurrence:true});
  return {version:TRANSFORMATION_ROUTE_VERSION,status:m.status,completeHour:d.completeHour,candidates:m.candidates.map(c=>routeReview(c,d)),
   researchClauses:{...clauses},selectedScenario:null,selectionAuthority:false,limitations:['structural-readiness-not-force','no-cancellation','no-relative-force-priority','original-graph-only','no-independent-validation']};
 }
