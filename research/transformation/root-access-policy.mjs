@@ -1,6 +1,7 @@
+import {signedStates,signedAll,signedAny} from './signed-logic.mjs';
 // This is conditional reasoning over the native network, not an efficacy classifier.
 const key=(...xs)=>JSON.stringify(xs);
-const states=['supported','opposed','conflicting','unresolved'];
+
 export function evaluateRootAccessPolicy({context,sourceId,premises=[]}={}){
  const bad=reason=>({version:'root-access-policy-v1',status:'invalid-evidence',reason,reviews:[],decisionAuthority:false});
  if(typeof sourceId!=='string'||!sourceId.trim()||!['diagnostic','partial'].includes(context?.status)||context.decisionAuthority!==false||!Array.isArray(premises)||!Array.isArray(context.reviews))return bad('scope');
@@ -8,7 +9,7 @@ export function evaluateRootAccessPolicy({context,sourceId,premises=[]}={}){
  if(!Array.isArray(vars)||new Set(vars.map(v=>v.id)).size!==vars.length)return bad('variable-inventory');
  const allowed=new Set(vars.map(v=>v.id)),byId=new Map();
  for(const p of premises){
-  if(!p||p.sourceId!==sourceId||!allowed.has(p.id)||byId.has(p.id)||!states.includes(p.state)||typeof p.ref!=='string'||!p.ref.trim())return bad('premise-binding');
+  if(!p||p.sourceId!==sourceId||!allowed.has(p.id)||byId.has(p.id)||!signedStates.includes(p.state)||typeof p.ref!=='string'||!p.ref.trim())return bad('premise-binding');
   byId.set(p.id,p);
  }
  const inventory=context.network?.network?.pathAnalysis;
@@ -30,11 +31,11 @@ export function evaluateRootAccessPolicy({context,sourceId,premises=[]}={}){
     if(JSON.stringify(expected)!==JSON.stringify(p.requiredAssumptions)||expected.some(id=>!allowed.has(id))||p.nodeIds.at(-1)!==a.nodeId)return bad('path-binding');
     const conditions=expected.map(id=>({id,state:byId.get(id)?.state??'unresolved',ref:byId.get(id)?.ref??null}));
     // Conflict is kept separate from clean support and explicit opposition.
-    const status=conditions.some(x=>x.state==='opposed')?'opposed':conditions.some(x=>x.state==='conflicting')?'conflicting':conditions.every(x=>x.state==='supported')?'supported':'unresolved';
+    const status=signedAll(conditions.map(x=>x.state));
     alternatives.push({rootId:p.rootId,seedNodeId:p.seedNodeId,linkIds:p.linkIds,conditions,status});
    }
    const complete=context.status==='diagnostic'&&a.pathStatus==='diagnostic';
-   const status=!complete?'unresolved':alternatives.some(p=>p.status==='supported')?'supported':alternatives.some(p=>p.status==='conflicting')?'conflicting':alternatives.length&&alternatives.every(p=>p.status==='opposed')?'opposed':'unresolved';
+   const status=!complete?'unresolved':signedAny(alternatives.map(p=>p.status),{complete:true});
    participants.push({occurrenceId:a.occurrenceId,nodeId:a.nodeId,alternatives,status,coverageComplete:complete,
     effectiveRootAccess:null,effectiveRetention:null});
   }
