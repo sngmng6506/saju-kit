@@ -15,8 +15,9 @@ export function observeSharedActionContext({saju}={}){
  const expected=prior.completeHour?'diagnostic':'partial';
  if(root.status!==expected||supply.status!==expected)
   return {version:'shared-action-context-v1',status:'invalid-evidence',rootStatus:root.status,supplyStatus:supply.status,occurrences:[],actions:[],decisionAuthority:false};
+ const actors=new Map(stemForce.occurrences.map(o=>[o.id,o]));
  const occurrences=root.occurrences.map(r=>({
-  occurrenceId:r.id,rootAxes:r.rootAxes,uncontestedRootIds:r.uncontestedRootIds,contestedRootIds:r.contestedRootIds,
+  occurrenceId:r.id,element:actors.get(r.id).element,layer:actors.get(r.id).layer,position:actors.get(r.id).position,rootAxes:r.rootAxes,uncontestedRootIds:r.uncontestedRootIds,contestedRootIds:r.contestedRootIds,
   seasonal:r.seasonal,rootEffect:null
  }));
  const actions=supply.actions.map(a=>({
@@ -26,5 +27,5 @@ export function observeSharedActionContext({saju}={}){
   sourcePressure:a.sourcePressure,targetPressure:a.targetPressure,contextBlockers:a.contextBlockers,
   generationScreen:a.generationScreen,controlComparison:a.controlComparison,effective:null
  }));
- return {version:'shared-action-context-v1',status:expected,completeHour:prior.completeHour,occurrences,actions,decisionAuthority:false};
+ return {version:'shared-action-context-v1',status:expected,completeHour:prior.completeHour,occurrences,actions,rootSlots:root.slots.map(s=>({id:s.id,position:s.position,element:s.element,role:s.role,state:s.state})),decisionAuthority:false};
 }
