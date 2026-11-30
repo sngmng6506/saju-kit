@@ -31,3 +31,35 @@ Run node --test test/route-order-sensitivity.test.mjs
 test/transformation-order-chart-audit.test.mjs
 and npm run audit:transformation-order-validation.
 Main and ordinary policies unchanged.
+
+## Development-exposed validation record
+
+Isolated JS checks (not native Node regression): four new algebra/ablation
+test bodies and five previous order tests passed. 64 feature profiles,
+4096 ordered pairs, 262144 transitivity triples, 192 one-axis
+improvements and 12288 monotonic reference comparisons; zero violations.
+Integrated checks used 26 linked source modules, including previously
+retrieved unchanged base modules, and the existing 29 distinct charts.
+Baseline maximal sets agree with H6-H comparison on all 1308 groups.
+
+- 602/1308 groups changed maximal membership under at least one ablation.
+- Omit anchored/local support: 345 groups; anchored local actor control:
+  184; participant dependency: 181; all substantial anchors clash-exposed:
+  64; intervening control: 55; substantial recipient support: 0.
+  Groups can occur under multiple ablations. The last axis has no
+  discriminatory contribution within these observed same-purpose/recipient
+  groups; it may still affect individual readiness. Do not remove it
+  from the original proof merely because the frontier is insensitive.
+- 232 single-slot perturbations; 575 matched candidate comparisons;
+  12356 matched route comparisons. 3837 changed features or readiness,
+  including 936 readiness changes. Repeated routes across different
+  charts/interventions are counted separately. Unmatched candidates
+  and routes are not classified as failures.
+- Partial input withheld all ablations and perturbations as designed.
+
+GitHub direct clone remains blocked by DNS in the execution environment.
+Native test runner and full regression pending. These exposed/synthetic
+experiments check implementation and assumption sensitivity, not source
+accuracy or classical sufficient conditions. Further efficacy promotion
+requires independent source adjudication and counterexamples; avoid
+fitting new rules to these counts.
