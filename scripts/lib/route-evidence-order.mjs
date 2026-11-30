@@ -12,10 +12,13 @@ const axes=[
 const unique=a=>[...new Set(a)].sort();
 const intersection=(a,b)=>a.filter(x=>b.includes(x));
 const key=(...x)=>JSON.stringify(x);
-function compare(a,b,complete){
+export const ROUTE_ORDER_AXES=Object.freeze(axes.map(a=>a[0]));
+export function compareObservedRouteFeatures(a,b,complete,{omitAxes=[]}={}){
  if(!complete)return {relation:'partial',leftAdvantages:null,rightAdvantages:null};
+ if(omitAxes.some(x=>!ROUTE_ORDER_AXES.includes(x)))throw Error('unknown omitted axis');
  const left=[],right=[];
  for(const [name,direction,read] of axes){
+  if(omitAxes.includes(name))continue;
   const x=read(a.features),y=read(b.features);
   if(typeof x!=='boolean'||typeof y!=='boolean')throw Error('invalid readiness axis '+name);
   if(x===y)continue;
@@ -54,7 +57,7 @@ export function compareRouteEvidence(candidate,{completeHour,participantSlots}){
   const ids=unique(g.routeIds),dominated=new Set(),comparisons=[];
   for(const id of ids){const r=byId.get(id);if(!r||r.recipient.id!==g.recipientId||!r.purposes.includes(g.purpose))throw Error('invalid comparison group');}
   for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
-   const a=byId.get(ids[i]),b=byId.get(ids[j]),result=compare(a,b,completeHour);
+   const a=byId.get(ids[i]),b=byId.get(ids[j]),result=compareObservedRouteFeatures(a,b,completeHour);
    if(result.relation==='left-dominates-observed')dominated.add(b.id);
    if(result.relation==='right-dominates-observed')dominated.add(a.id);
    comparisons.push({left:a.id,right:b.id,...result,sharedObservedSlots:intersection(a.resources,b.resources),
