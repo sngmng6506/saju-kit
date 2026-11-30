@@ -22,6 +22,8 @@ const result = analyzeCompatibility({ left, right, scope: 'day' });
 
 ## Distribution
 
+See [source provenance and release readiness](docs/source-provenance.md) for the S0 rights inventory and frozen receipt checks. The source and generated data are not automatically cleared for redistribution.
+
 Install a fixed Git commit after reviewing source and data licensing; npm publication intentionally disabled (`private: true`). The version is an internal API baseline, not a released npm package. No runtime dependencies. `npm test` runs all regression tests without installing runtime dependencies.
 
 Existing design and sources: [DESIGN.md](DESIGN.md), [NATAL_METHOD.md](NATAL_METHOD.md), [MOVE_RULES.md](MOVE_RULES.md). No scientific prediction claims.

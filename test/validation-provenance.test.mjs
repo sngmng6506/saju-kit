@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {FROZEN_ENGINE,FROZEN_JOBS,inspectFrozenRelease} from '../scripts/lib/frozen-release-receipts.mjs';
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {inspectValidationState,validationPassed} from '../scripts/lib/validation-provenance.mjs';
@@ -25,4 +26,14 @@ test('changed HEAD, tracked dirty, untracked content, missing receipts and faile
  for(const b of [inspect({commit:'b'.repeat(40)}),inspect({dirty:' M package.json'}),inspect({untracked:'test/new.test.mjs\0'}),inspect({fail:'status'})])assert.equal(validationPassed(a,b,jobs),false);
  assert.equal(validationPassed(a,a,[]),false);
  assert.equal(validationPassed(a,a,[{passed:false}]),false);
+});
+
+test('frozen release receipt contract checks all jobs and both consumer pins without granting authority',()=>{
+ const state={head:FROZEN_ENGINE,dirty:'',untracked:[],errors:[],clean:true};
+ const s={schemaVersion:2,profile:'full',head:FROZEN_ENGINE,finalHead:FROZEN_ENGINE,dirty:'',finalDirty:'',passed:true,decisionAuthority:false,provenance:{before:state,after:state,nativeFileCount:181,nativeFiles:Array.from({length:181},(_,i)=>'test/file-'+i+'.test.mjs')},receipts:FROZEN_JOBS.map(name=>({name,passed:true,exitCode:0,signal:null,error:null}))};
+ const consumers={friends:{mode:'friends',candidate:FROZEN_ENGINE,consumerSha:'a'.repeat(40),status:'PASS',scope:'baseline and candidate tests/typecheck/build'},rent:{mode:'rent',candidate:FROZEN_ENGINE,consumerSha:'b'.repeat(40),status:'PASS',scope:'baseline and candidate native tests and vendor integrity'}};
+ const pass=inspectFrozenRelease(s,consumers);assert.equal(pass.passed,true);assert.equal(pass.decisionAuthority,false);assert.equal(pass.licenseCleared,false);
+ for(const bad of [{...s,profile:'p1-native'},{...s,finalHead:'c'.repeat(40)},{...s,receipts:s.receipts.slice(1)},{...s,receipts:[s.receipts[0],...s.receipts.slice(0,-1)]},{...s,provenance:{...s.provenance,nativeFileCount:180}},{...s,provenance:{...s.provenance,after:{...state,clean:false}}}])assert.equal(inspectFrozenRelease(bad,consumers).passed,false);
+ assert.equal(inspectFrozenRelease(s,{...consumers,rent:{...consumers.rent,candidate:'d'.repeat(40)}}).passed,false);
+ assert.equal(inspectFrozenRelease(s,{friends:consumers.friends}).passed,false);
 });

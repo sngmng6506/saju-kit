@@ -64,6 +64,25 @@ is required only for a future authority promotion. The historical notes
 below are retained for provenance, not an instruction to resume expanding
 the research graph.
 
+## Additive library engineering (S0–S5)
+
+The frozen engine SHA remains unchanged. No promotion of traditional
+judgment authority. [S0 provenance and receipt checks](docs/source-provenance.md).
+
+| Gate | Scope | State |
+| --- | --- | --- |
+| S0 | Source/data rights inventory and frozen release receipt check | Engineering inventory implemented; exact notices, owner rights and raw receipts pending |
+| S1 | Opt-in unified API and result contract | Next |
+| S2 | TypeScript public types and API guide | Pending |
+| S3 | Month/day temporal observations | Pending |
+| S4 | Independent traditional shinsal observations | Pending |
+| S5 | Measured performance and packaging | Pending |
+
+Rights clearance and release receipt evidence remain explicit external
+prerequisites for public/commercial redistribution. Additive development
+may proceed without representing them as satisfied. Special formations
+and final categorical selection remain out of scope.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

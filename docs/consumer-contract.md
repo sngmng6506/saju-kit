@@ -152,3 +152,8 @@ prior pins for rollback. No npm publication or automatic deployment.
 The supported release is the descriptive/conditional ordinary-chart
 engine. Actual efficacy, special patterns, final selection and predictive
 accuracy remain outside the accepted contract.
+
+
+S0 follow-up: [source provenance and release readiness](source-provenance.md)
+records external rights checks and the receipt inspector for the original
+frozen revision. No change to consumer pins or licensing permissions.

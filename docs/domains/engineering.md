@@ -9,6 +9,7 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 - [authority-refactor-validation.md](../authority-refactor-validation.md)
 - [climate-refactor-validation.md](../climate-refactor-validation.md)
 - [consumer-contract.md](../consumer-contract.md)
+- [source-provenance.md](../source-provenance.md)
 - [core-refactor-validation.md](../core-refactor-validation.md)
 - [dead-code-inventory.md](../dead-code-inventory.md)
 - [layout-validation.md](../layout-validation.md)
