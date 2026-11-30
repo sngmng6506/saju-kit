@@ -2,7 +2,7 @@ import { SOLAR_TERM_MIN_YEAR, SOLAR_TERMS } from '../data/solar-terms.js';
 import { LUNAR_MONTHS } from '../data/lunar-months.js';
 import { koreaOffsetMin } from './clock.js';
 import { SajuError } from './error.js';
-import { BRANCHES, STEMS, mod, pillarFromIndex } from './ganji.js';
+import { BRANCHES, STEMS, mod, pillarFromIndex, monthPillarForYear } from './ganji.js';
 
 export const BIRTH_MIN = { y: 1900, m: 1, d: 1 };
 export const BIRTH_MAX = { y: 2100, m: 12, d: 31 };
@@ -135,11 +135,7 @@ function pillarsAt(y, m, d, hh, mm) {
   const sajuYear = key >= lichun.key ? y : y - 1;
   const year = pillarFromIndex(sajuYear - 1984);
   const jeol = latestJeol(key);
-  const yearStemIndex = mod(sajuYear - 1984, 10);
-  const inMonthStem = (yearStemIndex % 5) * 2 + 2;
-  const branchIndex = JEOL_BRANCH[jeol.index];
-  const stemIndex = mod(inMonthStem + mod(branchIndex - 2, 12), 10);
-  const month = { stem: STEMS[stemIndex], branch: BRANCHES[branchIndex], text: STEMS[stemIndex] + BRANCHES[branchIndex] };
+  const month = monthPillarForYear(sajuYear, JEOL_BRANCH[jeol.index]);
   const day = getDayPillar({ y, m, d });
   return { year, month, day };
 }

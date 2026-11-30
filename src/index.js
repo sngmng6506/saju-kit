@@ -135,3 +135,6 @@ export { analyzePatternOutcomeV10, PATTERN_OUTCOME_V10_VERSION } from './feature
 export { analyzeUsefulElementSynthesis, USEFUL_ELEMENT_SYNTHESIS_VERSION } from './features/useful-element/synthesis.js';
 
 export { analyzeSaju, SAJU_ANALYSIS_VERSION } from './features/analysis.js';
+
+export {getWolun,getIlun,getTemporalPillars,TEMPORAL_CALENDAR_VERSION} from './core/temporal-calendar.js';
+export {analyzeTemporalContext,TEMPORAL_CONTEXT_VERSION} from './features/transit/temporal-context.js';

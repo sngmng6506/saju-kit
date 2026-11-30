@@ -7,8 +7,10 @@ import {buildOutcomeV10,PATTERN_OUTCOME_V10_VERSION} from './pattern/outcome-rev
 import {buildSynthesisBundle,USEFUL_ELEMENT_SYNTHESIS_VERSION} from './useful-element/synthesis.js';
 import {analyzeUsefulElementTransitV4,USEFUL_ELEMENT_TRANSIT_V4_VERSION} from './transit/pattern-review.js';
 
+import {evaluateTemporalContext,TEMPORAL_CONTEXT_VERSION} from './transit/temporal-context.js';
+
 export const SAJU_ANALYSIS_VERSION='saju-analysis-v1';
-const names=Object.freeze(['natal','strength','pattern','usefulElement','transit']);
+const names=Object.freeze(['natal','strength','pattern','usefulElement','transit','temporal']);
 const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const fail=(code,msg)=>{throw new SajuError(code,msg);};
 const envelope=(policy,result,status=result.status)=>({policy,status,result});
@@ -29,6 +31,7 @@ export function analyzeSaju(input){
   if(!record(t)||!Number.isInteger(t.fromYear)||!Number.isInteger(t.toYear)||t.fromYear<1900||t.toYear>2100||t.fromYear>t.toYear)fail('year-range','올바른 연도 구간이 필요합니다.');
   if(!['남','여'].includes(input.gender))fail('gender','대운 분석의 전통적 성별 구분을 지정해야 합니다.');
  }
+ if(selected.has('temporal')&&!record(input.temporal))fail('temporal-input','시간축 분석 대상 시각이 필요합니다.');
  const b=input.birth;
  // Only calendar input fields are forwarded. Retain unsupported-option
  // errors, rather than accepting an alternative convention silently.
@@ -40,7 +43,7 @@ export function analyzeSaju(input){
  const solarBirth={...chart.solar,hh:b.hh??null,mm:b.mm??null,timezone:b.timezone??'Asia/Seoul',calendar:'solar'};
  if(selected.has('transit')&&input.transit.fromYear<solarBirth.y)fail('year-range','출생 연도 이전은 분석하지 않습니다.');
  const args={saju:chart,birthBasis:basis};
- const provider=requested.some(m=>m!=='transit')?createMethodEvidence():null;
+ const provider=requested.some(m=>m!=='transit'&&m!=='temporal')?createMethodEvidence():null;
  // Same birth-aware V10 context whether pattern is requested on its own
  // or together with synthesis. Standalone legacy V10 remains birth-agnostic.
  const bundle=selected.has('usefulElement')?buildSynthesisBundle({...args,birth:solarBirth,policy:USEFUL_ELEMENT_SYNTHESIS_VERSION},{provider}):null;
@@ -57,6 +60,7 @@ export function analyzeSaju(input){
    case 'strength':modules.strength=envelope(MULTIAXIS_V4_VERSION,evaluateSeasonRobustness({...args,policy:MULTIAXIS_V4_VERSION},provider.standard,provider.neutral));break;
    case 'pattern':modules.pattern=envelope(PATTERN_OUTCOME_V10_VERSION,bundle?.pattern??buildOutcomeV10({...args,policy:PATTERN_OUTCOME_V10_VERSION},provider,solarBirth).result);break;
    case 'usefulElement':modules.usefulElement=envelope(USEFUL_ELEMENT_SYNTHESIS_VERSION,bundle.result);break;
+   case 'temporal':modules.temporal=envelope(TEMPORAL_CONTEXT_VERSION,evaluateTemporalContext({chart,birth:solarBirth,birthBasis:basis,target:input.temporal.target,gender:input.gender,policy:TEMPORAL_CONTEXT_VERSION}));break;
    case 'transit':modules.transit=envelope(USEFUL_ELEMENT_TRANSIT_V4_VERSION,analyzeUsefulElementTransitV4({...args,birth:solarBirth,gender:input.gender,fromYear:input.transit.fromYear,toYear:input.transit.toYear,policy:USEFUL_ELEMENT_TRANSIT_V4_VERSION,daeunPolicy:'movement-minute-v6'}));break;
   }
  }

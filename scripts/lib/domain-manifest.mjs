@@ -183,6 +183,7 @@ export const TEST_DOMAINS=Object.freeze(Object.fromEntries(Object.entries({
     "test/climate-v5.test.mjs",
     "test/method-evidence-refactor.test.mjs",
     "test/transit-refactor.test.mjs",
+    "test/temporal-context.test.mjs",
     "test/useful-element-expansion.test.mjs",
     "test/useful-element-five-method-v4.test.mjs",
     "test/useful-element-synthesis.test.mjs",

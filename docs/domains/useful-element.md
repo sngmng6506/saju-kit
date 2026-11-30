@@ -6,6 +6,8 @@ Run the native domain tests: `npm run test:domain -- useful-element`. This catal
 
 ## Contracts, methods and research notes
 
+- [temporal-context-v1.md](../temporal-context-v1.md)
+
 - [balance-priority.md](../balance-priority.md)
 - [balance-route-review.md](../balance-route-review.md)
 - [balance-useful-element.md](../balance-useful-element.md)

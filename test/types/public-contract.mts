@@ -11,7 +11,7 @@ if(view.status==='conditional'||view.status==='partial'){
  void elements;
 }
 const modules:AnalysisModule[]=Math.random()>0.5?['natal']:['transit'];
-const dynamic=analyzeSaju({birth,birthBasis:'verified-chart',modules,gender:'남',transit:{fromYear:2026,toYear:2027}});
+const dynamic=analyzeSaju({birth,birthBasis:'verified-chart',modules,gender:'남',transit:{fromYear:2026,toYear:2027},temporal:{target:{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}}}});
 dynamic.modules.natal?.result.context.dayMaster.stem;
 const uncertain:'natal'|'strength'=Math.random()>0.5?'natal':'strength';
 const mixed=analyzeSaju({birth,birthBasis:'verified-chart',modules:[uncertain]});
@@ -37,3 +37,8 @@ analyzeUsefulElementSynthesis({saju:chart,birth,birthBasis:'verified-chart',poli
 analyzePatternOutcomeV10({saju:chart,birthBasis:'verified-chart',policy:'pattern-outcome-decision-v10'});
 movementV6.getDaeun({saju:chart,birth,gender:'남'});
 void [count,direction,selected];
+
+const timed=analyzeSaju({birth,birthBasis:'verified-chart',modules:['temporal'],temporal:{target:{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}}});
+timed.modules.temporal.result.observations?.layers[0].stem.tenGod;
+// @ts-expect-error temporal requires target
+analyzeSaju({birth,birthBasis:'verified-chart',modules:['temporal']});

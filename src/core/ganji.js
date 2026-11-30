@@ -14,3 +14,10 @@ export function pillarFromIndex(index) {
 export function isYangStem(stem) {
   return STEMS.indexOf(stem) % 2 === 0;
 }
+
+ // Shared Five Tiger month-stem rule.
+export function monthPillarForYear(sajuYear,branchIndex){
+ const yearStemIndex=mod(sajuYear-1984,10);
+ const stemIndex=mod((yearStemIndex%5)*2+2+mod(branchIndex-2,12),10);
+ return {stem:STEMS[stemIndex],branch:BRANCHES[branchIndex],text:STEMS[stemIndex]+BRANCHES[branchIndex]};
+}

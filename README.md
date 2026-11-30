@@ -169,3 +169,8 @@ justify a new separately validated baseline. Consumer migration is an
 explicit integration/deployment task, not an automatic main update.
 See [consumer acceptance and pinning](docs/consumer-contract.md).
 
+
+
+## Temporal observations (S3)
+
+See [temporal context v1](docs/temporal-context-v1.md) for `getWolun`, `getIlun`, `getTemporalPillars` and the opt-in `temporal` module. Legacy annual transit and movement policies remain separate.

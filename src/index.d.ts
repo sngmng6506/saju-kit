@@ -57,7 +57,7 @@ export interface SynthesisResult {version:'useful-element-synthesis-v1';status:'
 export interface TransitInput extends PolicyInput<'useful-element-transit-v4'> {birth:SolarBirth;gender:Gender;fromYear:number;toYear:number;daeunPolicy:'legacy-day-v1'|'movement-minute-v6'}
 export interface TransitResult {version:'useful-element-transit-v4';status:'diagnostic'|'unavailable';reason?:string;usefulElement:null;favorableElements:null;unfavorableElements:null;score:null;confirmed:false;daeun:DaeunResult|null;years:{year:number;seun:AnnualPillar;daeun:DecadeBand|null;score:null;confirmed:false;[key:string]:unknown}[];[key:string]:unknown}
 export type ModuleEnvelope<P extends string,R,S extends string=string> = {policy:P;status:S;result:R};
-export interface AnalysisModules {natal:ModuleEnvelope<'natal-observations-v1',{structure:NatalStructure;context:NatalContext;relations:NatalRelations},'observed'|'partial'>;strength:ModuleEnvelope<'strength-multiaxis-v4',StrengthResult>;pattern:ModuleEnvelope<'pattern-outcome-decision-v10',PatternResult>;usefulElement:ModuleEnvelope<'useful-element-synthesis-v1',SynthesisResult,SynthesisResult['status']>;transit:ModuleEnvelope<'useful-element-transit-v4',TransitResult,TransitResult['status']>}
+export interface AnalysisModules {natal:ModuleEnvelope<'natal-observations-v1',{structure:NatalStructure;context:NatalContext;relations:NatalRelations},'observed'|'partial'>;strength:ModuleEnvelope<'strength-multiaxis-v4',StrengthResult>;pattern:ModuleEnvelope<'pattern-outcome-decision-v10',PatternResult>;usefulElement:ModuleEnvelope<'useful-element-synthesis-v1',SynthesisResult,SynthesisResult['status']>;transit:ModuleEnvelope<'useful-element-transit-v4',TransitResult,TransitResult['status']>;temporal:ModuleEnvelope<'temporal-context-v1',TemporalContext,TemporalContext['status']>}
 export type AnalysisModule = keyof AnalysisModules;
 type HasModule<M extends readonly unknown[],K> = M extends readonly [infer H,...infer T] ? [H] extends [K] ? true : HasModule<T,K> : false;
 type Guaranteed<M extends readonly AnalysisModule[]> = {[K in M[number]]:[HasModule<M,K>] extends [true]?K:never}[M[number]];
@@ -65,7 +65,8 @@ export type AnalysisResult<M extends readonly AnalysisModule[]> = {version:'saju
 type AnalysisBase = {birth:BirthInput;policy?:'saju-analysis-v1'};
 type AnalysisRequest<M extends readonly AnalysisModule[]> = AnalysisBase & {modules:M} &
  (Exclude<M[number],'natal'> extends never ? {birthBasis?:BirthBasis} : {birthBasis:BirthBasis}) &
- ('transit' extends M[number] ? {gender:Gender;transit:{fromYear:number;toYear:number}} : {gender?:Gender;transit?:{fromYear:number;toYear:number}});
+ ('transit' extends M[number] ? {gender:Gender;transit:{fromYear:number;toYear:number}} : {gender?:Gender;transit?:{fromYear:number;toYear:number}}) &
+ ('temporal' extends M[number] ? {temporal:{target:TemporalInstant}} : {temporal?:{target:TemporalInstant}});
 export function analyzeSaju(input:AnalysisBase & {modules?:undefined;birthBasis?:BirthBasis;gender?:Gender;transit?:{fromYear:number;toYear:number}}):AnalysisResult<readonly ['natal']>;
 export function analyzeSaju<const M extends readonly AnalysisModule[]>(input:AnalysisRequest<M>):AnalysisResult<M>;
 export class SajuError extends Error {constructor(code:string,message:string);code:string}
@@ -243,3 +244,17 @@ export function analyzePatternOutcomeIntegrated(...args:unknown[]):unknown;
 export const PATTERN_OUTCOME_INTEGRATED_VERSION:string;
 export function analyzePatternOutcomeEfficacy(...args:unknown[]):unknown;
 export const PATTERN_OUTCOME_EFFICACY_VERSION:string;
+
+export type TemporalInstant = CivilDate & {hh:number;mm:number;timeBasis:'UTC+09:00'};
+export interface Wolun {solarYear:number;month:number;pillar:Pillar;startsAt:CivilDate & {hh:number;mm:number};endsBefore:CivilDate & {hh:number;mm:number};timeBasis:'UTC+09:00'}
+export interface Ilun {date:CivilDate;pillar:Pillar;dayBoundary:'civil-midnight';timeBasis:'UTC+09:00'}
+export interface TemporalCalendar {version:'temporal-calendar-v1';target:TemporalInstant;seun:AnnualPillar & {endsBefore:CivilDate & {hh:number;mm:number}};wolun:Wolun;ilun:Ilun}
+export type TransitLayerId = 'daeun'|'seun'|'wolun'|'ilun';
+export interface TemporalObservations {completeHour:boolean;effectsConfirmed:false;layers:{id:TransitLayerId;pillar:Pillar;stem:StemInfo & {stem:Stem;tenGod:TenGod};branch:{branch:Branch;element:Element;hiddenStems:(HiddenStem & {tenGod:TenGod})[]}}[];pairs:{left:TransitLayerId;right:TransitLayerId|Position;stemCombination:RelationSignal|null;stemRelation:ElementRelation;branchRelation:ElementRelation;branchSignals:RelationSignal[];repeatedBranch:boolean;effectsConfirmed:false}[];groups:{natal:(RelationSignal & {occurrences:{id:Position;branch:Branch}[]})[];combined:(RelationSignal & {occurrences:{id:Position|TransitLayerId;branch:Branch}[];newMembership:boolean;requiredTransitLayers:TransitLayerId[];effectsConfirmed:false})[]}}
+export interface TemporalContext {version:'temporal-context-v1';calendar:TemporalCalendar;completeHour:boolean;birthBasis:BirthBasis;status:'diagnostic'|'partial'|'unavailable';reason:string|null;effectsConfirmed:false;selectionAuthority:false;score:null;limitations:string[];daeun:{status:'not-requested'|'unavailable'|'outside-bands'|'observed';reason:string|null;band:DecadeBand|null;calculation:MinuteDaeun|null};observations:TemporalObservations|null}
+export const TEMPORAL_CALENDAR_VERSION:'temporal-calendar-v1';
+export const TEMPORAL_CONTEXT_VERSION:'temporal-context-v1';
+export function getWolun(solarYear:number,month:number):Wolun;
+export function getIlun(date:CivilDate):Ilun;
+export function getTemporalPillars(target:TemporalInstant):TemporalCalendar;
+export function analyzeTemporalContext(input:{birth:BirthInput;birthBasis:BirthBasis;target:TemporalInstant;gender?:Gender|null;policy:'temporal-context-v1'}):TemporalContext;

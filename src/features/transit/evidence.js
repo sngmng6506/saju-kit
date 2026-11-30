@@ -6,7 +6,6 @@ import { stemCombination } from '../../core/relations.js';
 import { branchRelationsV2,analyzeBranchGroupsV2 } from '../../core/extended-relations.js';
 import { SajuError } from '../../core/error.js';
 const POSITIONS=['year','month','day','hour'];
-const LAYERS=['daeun','seun'];
 const groupKey=g=>g.type+':'+g.members.join('');
 const checkPillar=p=>{
  if(!p||typeof p!=='object'||stemIndex(p.stem)%2!==branchIndex(p.branch)%2||p.text!==p.stem+p.branch)throw new SajuError('pillar','운의 간지가 올바르지 않습니다.');
@@ -29,17 +28,25 @@ function groupObservations(natal,transits){
  const baseKeys=new Set(base.map(groupKey));
  const all=group([...natal,...transits]);
  return {natal:base,combined:all.map(g=>{
-  const requiredTransitLayers=LAYERS.filter(layer=>transits.some(t=>t.id===layer)&&
+  const requiredTransitLayers=transits.map(t=>t.id).filter(layer=>transits.some(t=>t.id===layer)&&
    !group([...natal,...transits.filter(t=>t.id!==layer)]).some(x=>groupKey(x)===groupKey(g)));
   return {...g,newMembership:!baseKeys.has(groupKey(g)),requiredTransitLayers,effectsConfirmed:false};
  })};
 }
 export function observeTransitEvidence({saju,daeun=null,seun}={}){
+ return observeTransitLayers(saju,[...(daeun===null?[]:[{id:'daeun',pillar:daeun}]),{id:'seun',pillar:seun}]);
+}
+// Internal layer list is supplied only by owning policies.
+export function observeTransitLayers(saju,layers,{crossLayerRepetitionOnly=false}={}){
  const pillars=validateNatalPillars(saju);
  const natal=POSITIONS.filter(p=>pillars[p]!==null).map(id=>({id,pillar:checkPillar(pillars[id])}));
- const transits=[...(daeun===null?[]:[{id:'daeun',pillar:checkPillar(daeun)}]),{id:'seun',pillar:checkPillar(seun)}];
+ const transits=layers.map(t=>({id:t.id,pillar:checkPillar(t.pillar)}));
+ const pair=(a,b)=>{
+  const row=compare(a,b);
+  return crossLayerRepetitionOnly?{...row,repeatedBranch:a.pillar.branch===b.pillar.branch,branchSignals:row.branchSignals.filter(s=>s.type!=='branch.selfPunishment')}:row;
+ };
  return {completeHour:pillars.hour!==null,layers:transits.map(t=>({id:t.id,...describePillar(t.pillar,pillars.day.stem)})),
-  pairs:[...transits.flatMap(t=>natal.map(n=>compare(t,n))),...(transits.length===2?[compare(transits[0],transits[1])]:[])],
+  pairs:[...transits.flatMap(t=>natal.map(n=>pair(t,n))),...transits.flatMap((t,i)=>transits.slice(i+1).map(other=>pair(t,other)))],
   groups:groupObservations(natal,transits),effectsConfirmed:false};
 }
 // No favorable/unfavorable labels: compare arrivals to conditional anchors.
