@@ -11,10 +11,19 @@ export function evaluateRootAccessPolicy({context,sourceId,premises=[]}={}){
   if(!p||p.sourceId!==sourceId||!allowed.has(p.id)||byId.has(p.id)||!states.includes(p.state)||typeof p.ref!=='string'||!p.ref.trim())return bad('premise-binding');
   byId.set(p.id,p);
  }
- const reviews=[];
+ const inventory=context.network?.network?.pathAnalysis;
+ if(!inventory||!Array.isArray(inventory.targets)||!['diagnostic','partial','unavailable'].includes(inventory.status))return bad('path-inventory');
+ const targets=new Map(inventory.targets.map(t=>[t.targetId,t]));
+ if(targets.size!==inventory.targets.length)return bad('duplicate-target');
+ const reviews=[],candidateIds=new Set();
  for(const c of context.reviews){
+  if(!c||typeof c.candidateId!=='string'||candidateIds.has(c.candidateId)||!Array.isArray(c.participants)||c.participants.length!==2||new Set(c.participants.map(a=>a?.nodeId)).size!==2)return bad('candidate-binding');
+  candidateIds.add(c.candidateId);
   const participants=[];
   for(const a of c.participants){
+   if(!a||!Array.isArray(a.alternatives)||a.pathStatus!==inventory.status||a.effectiveRootAccess!==null||a.effectiveRetention!==null)return bad('participant-binding');
+   const native=targets.get(a.nodeId);
+   if(inventory.status==='diagnostic'&&!native||JSON.stringify(a.alternatives)!==JSON.stringify(native?.alternatives??[]))return bad('path-replay');
    const alternatives=[];
    for(const p of a.alternatives){
     const expected=[key('slot-retained',p.rootId),key('root-access',p.seedNodeId,p.rootId),...p.linkIds.map(id=>key('supply-operation',id))];
