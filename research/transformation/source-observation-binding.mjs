@@ -30,7 +30,16 @@ export function reviewSourceObservationBindings({contract,natalEvidence}={}){
    if(clause.candidateId!==id||clause.id!==JSON.stringify([id,sourceId,'literal-quality'])||clause.decisionAuthority!==false||![true,false,null].includes(value))return invalid('source-contract');
    const state=f.state==='supported'?false:f.state==='opposed'?true:null;
    bindings.push({predicate:'solitaryPair',sourceClauseId:clause.id,observationId:f.id,relation:'negation',sourceValue:value,observationValue:state,status:state===value?'consistent':'mismatch',independentEvidence:false,actualEffect:null});
-   for(const field of Object.keys(clause.observations).filter(k=>k!=='solitaryPair'))unbound.push({sourceClauseId:clause.id,predicate:field,reason:'no-approved-equivalence'});
+   const approved=['seasonMatch','chenPresent','monthOrHourPartner','uniqueJi','excludedVisibleStemsAbsent'];
+   for(const field of Object.keys(clause.observations).filter(k=>k!=='solitaryPair')){
+    if(!approved.includes(field)){unbound.push({sourceClauseId:clause.id,predicate:field,reason:'no-approved-equivalence'});continue;}
+    const matches=n.facts.filter(x=>x?.kind==='literal-predicate-observed'&&x.subject===field);
+    if(matches.length!==1)return invalid('literal-binding-cardinality');
+    const p=matches[0],value=clause.observations[field];
+    if(p.id!==JSON.stringify([id,'literal-predicate-observed',field])||p.candidateId!==id||p.owner!=='literal-predicate-observation'||p.ref!==id||p.evidenceKind!=='natal-structural-observation'||p.decisionAuthority!==false||p.effective!==null||!['supported','opposed','unresolved'].includes(p.state)||![true,false,null].includes(value))return invalid('literal-observation-contract');
+    const observed=p.state==='supported'?true:p.state==='opposed'?false:null;
+    bindings.push({predicate:field,sourceClauseId:clause.id,observationId:p.id,relation:'identity',sourceValue:value,observationValue:observed,status:observed===value?'consistent':'mismatch',independentEvidence:false,actualEffect:null});
+   }
   }
   reviews.push({candidateId:id,bindings,unbound,formationStatus:'unresolved',decisionAuthority:false});
  }
