@@ -37,3 +37,40 @@ and human adjudication remain required.
 Run node --test test/formation-conflict-topology.test.mjs
 test/formation-conflict-review.test.mjs and npm run audit:formation-conflicts.
 Native full regression pending; main unchanged.
+
+## Development-exposed results
+
+Five pure test bodies passed using the saved topology source.
+Isolated integration checks used 27 linked modules, including six
+previously obtained base/policy modules, and manually reproduced
+36 chart inputs from the fixtures. 26 day-pair candidates, 9 existing
+formation conflicts, 9 distinct candidate-local controlling branch
+pairs (counted across candidates), 1 matched opposition prototype,
+0 disagreements with existing positive conditional classifications.
+Original input and policy outputs were not modified. Missing-hour
+scope remained partial. Native ESM test runner not executed.
+
+- sf-04: original fire seat substantial (same-element), stage 帝旺;
+  no pair of substantial controlling branches. Three substantial wood
+  roots, one without screened direct contact.
+- sf-05: original Ren exact middle root at day seat, stage 長生;
+  Shen/Si principal/middle metal occurrences with a punishment candidate,
+  three screened damage routes, one shared literal recipient. One
+  substantial wood root with screened direct contact. Prototype matched.
+- sf-06: original earth seat substantial (same-element), stage 帝旺;
+  Hai/Chen controlling water branch pair lacks a mutual punishment
+  contact. Two substantial fire roots, both have screened direct
+  contacts, yet the source affirms formation. Therefore total observed
+  root exposure alone is not a sufficient denial criterion.
+- Jia-Wu alternate sf-05: same linked cluster and prototype match,
+  not a separate independent case. Source passage variant recorded.
+
+This prototype was developed after seeing the denial. A single matched
+negative example does not estimate specificity or validate general
+negative sufficiency. No rule failures count as positive proof; both
+affirmed conflict cases remain unresolved under H6-K. A next step
+should freeze the policy and seek independent positive counterexamples
+with linked controlling branches and original seat retention, and
+negative cases without them. Optimize redundant observation construction
+only after native profiling; current research wrapper repeats shared
+observations deliberately to preserve existing contracts.
