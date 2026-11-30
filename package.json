@@ -73,7 +73,8 @@
     "benchmark:library": "node scripts/benchmark-library.mjs",
     "verify:release": "node scripts/verify-release.mjs",
     "audit:stem-transformation-context": "node scripts/audit-stem-transformation-context.mjs",
-    "audit:six-harmony-context": "node scripts/audit-six-harmony-context.mjs"
+    "audit:six-harmony-context": "node scripts/audit-six-harmony-context.mjs",
+    "audit:branch-group-context": "node scripts/audit-branch-group-context.mjs"
   },
   "devDependencies": {
     "manseryeok": "2.0.0"

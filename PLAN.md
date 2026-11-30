@@ -184,3 +184,5 @@ H1-C: scoped transformation context arguments implemented (no final classificati
 H1-C coverage audit: explicit per-label structural coverage, unresolved positive examples and overlapping true/false contexts; not a classifier accuracy measure.
 
 H2: source-scoped six-harmony structural contexts and shared raw inventory; [contract](docs/transformation-h2.md). H3 group review next; no authority or consumer changes.
+
+H3: canonical group and occurrence-level structural contexts; [contract](docs/transformation-h3.md). H4 shared occurrence/conflicting target resolution next. No authority or consumer changes.
