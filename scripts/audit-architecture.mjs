@@ -38,8 +38,13 @@ export function auditArchitecture(base=root){
  for(const n of graph.keys())dfs(n);
  const reachable=new Set();function mark(n){if(reachable.has(n))return;reachable.add(n);for(const d of graph.get(n)??[])mark(d);}mark('src/index.js');
  const unreachable=[...names].filter(n=>!reachable.has(n)).sort();
+ // Public subpaths are additional roots, not compatibility orphans.
+ const exports=JSON.parse(readFileSync(resolve(base,'package.json'),'utf8')).exports;
+ const publicEntries=[...new Set(typeof exports==='string'?[exports]:Object.values(exports??{}).map(e=>typeof e==='string'?e:e.import??e.default))].map(e=>typeof e==='string'?e.replace(/^\.\//,''):'');
+ for(const entry of publicEntries){if(!names.has(entry))missing.push({from:'package.json',to:entry});else mark(entry);}
+ const unreachableFromPublic=[...names].filter(n=>!reachable.has(n)).sort();
  return {sourceFiles:files.length,edges:[...graph.values()].reduce((n,x)=>n+x.length,0),missing,violations,cycles,dynamicUnknown,
-  unreachableFromRoot:unreachable,identicalFiles:[...hashes.values()].filter(x=>x.length>1),graph:Object.fromEntries(graph)};
+  unreachableFromRoot:unreachable,publicEntries,unreachableFromPublic,identicalFiles:[...hashes.values()].filter(x=>x.length>1),graph:Object.fromEntries(graph)};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const result=auditArchitecture();

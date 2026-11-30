@@ -69,7 +69,8 @@
     "audit:pattern-strength-reference-coverage": "node scripts/audit-pattern-strength-reference-coverage.mjs",
     "audit:pattern-element-context-coverage": "node scripts/audit-pattern-element-context-coverage.mjs",
     "audit:pattern-outcome-control-synthesis": "node scripts/audit-pattern-outcome-control-synthesis.mjs",
-    "check:types": "tsc -p tsconfig.types.json"
+    "check:types": "tsc -p tsconfig.types.json",
+    "benchmark:library": "node scripts/benchmark-library.mjs"
   },
   "devDependencies": {
     "manseryeok": "2.0.0"
@@ -78,11 +79,48 @@
     "node": ">=18"
   },
   "version": "0.1.0",
-  "exports": "./src/index.js",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    },
+    "./calendar": {
+      "types": "./types/calendar.d.ts",
+      "import": "./src/entrypoints/calendar.js",
+      "default": "./src/entrypoints/calendar.js"
+    },
+    "./natal": {
+      "types": "./types/natal.d.ts",
+      "import": "./src/entrypoints/natal.js",
+      "default": "./src/entrypoints/natal.js"
+    },
+    "./temporal": {
+      "types": "./types/temporal.d.ts",
+      "import": "./src/entrypoints/temporal.js",
+      "default": "./src/entrypoints/temporal.js"
+    },
+    "./shinsal": {
+      "types": "./types/shinsal.d.ts",
+      "import": "./src/entrypoints/shinsal.js",
+      "default": "./src/entrypoints/shinsal.js"
+    },
+    "./analysis": {
+      "types": "./types/analysis.d.ts",
+      "import": "./src/entrypoints/analysis.js",
+      "default": "./src/entrypoints/analysis.js"
+    },
+    "./movement-v6": {
+      "types": "./types/movement-v6.d.ts",
+      "import": "./src/entrypoints/movement-v6.js",
+      "default": "./src/entrypoints/movement-v6.js"
+    }
+  },
   "main": "./src/index.js",
   "files": [
     "src",
-    "README.md"
+    "README.md",
+    "types"
   ],
-  "types": "./src/index.d.ts"
+  "types": "./types/index.d.ts"
 }

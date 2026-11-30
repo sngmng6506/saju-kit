@@ -1,0 +1,48 @@
+# S5 — package entry points and measured performance
+
+Additive named ESM subpaths: calendar, natal, shinsal, temporal,
+movement-v6 and analysis. Root exports and function identity remain
+unchanged. The subpaths re-export leaf implementations, not the root
+barrel; narrow imports avoid loading unrelated interpretation policies.
+No tree shaking or compressed browser bundle size is claimed from static
+dependency analysis. Actual production bundle measurements belong to
+consumer builds. The package is still private, version 0.1.0.
+
+```ts
+import {getSaju} from 'saju-kit/calendar';
+import {analyzeShinsal} from 'saju-kit/shinsal';
+import {getTemporalPillars} from 'saju-kit/temporal';
+```
+
+The types directory is packaged separately from JS-only src. The root
+and each subpath have explicit types/import/default conditions. This
+preserves rent's existing source snapshot contract (all src files must
+be JS), while friends receives and verifies both source and types.
+Direct source imports are not the npm TypeScript contract. The consumer
+verifier now derives the tarball name from candidate package metadata.
+No consumer pin or production deployment is changed.
+
+## Measurements
+
+Run npm run benchmark:library -- 3 (redirect stdout outside checkout).
+Four fixed complete charts; fresh Node subprocess per entry/workload,
+one warmup per case, repeated calls. Records static dependency files and
+source bytes, cold import elapsed time and memory delta, p50/p95/mean
+execution, process peak RSS, JSON payload sizes, result digests, and
+host information. Calendar setup import is excluded from narrow-entry
+import time but included in relevant workload calls. Combined vs separate
+facade requests compare identical module payloads. Digest mismatch fails
+the command; performance ratios are observations, not hard timing gates.
+No cross-request cache or speculative model optimization.
+
+## Acceptance
+
+Run strict TypeScript compilation, new package tests, architecture/layout/
+dead-code, full validation, benchmark and both consumer worktrees.
+Inspect npm pack --dry-run --json for all type files and JS entries.
+Require exact result parity, clean source, matching candidate SHA and
+actual consumer PASS. Browser bundle/latency improvements and performance
+budgets must be based on real measurements. The execution environment
+could not clone the repository (DNS); native/benchmark results are not
+claimed by this implementation. Earlier frozen branch remains unchanged.
+Rights clearance and raw original release receipts remain outstanding.

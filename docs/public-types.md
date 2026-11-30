@@ -1,8 +1,9 @@
 # S2 public TypeScript contract
 
 The ESM runtime facade and its frozen policy versions are unchanged. The package's
-`types` field points to `src/index.d.ts`; the same file is adjacent to the
-existing exports entry. No runtime dependency or generated JS is introduced.
+`types` field points to `types/index.d.ts`; explicit export conditions map
+root and narrow entries to their declarations. JS-only src preserves the
+browser vendor source contract. No runtime dependency or generated JS is introduced.
 
 ```ts
 import {analyzeSaju, type BirthInput} from 'saju-kit';

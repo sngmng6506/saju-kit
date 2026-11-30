@@ -11,7 +11,7 @@ if(view.status==='conditional'||view.status==='partial'){
  void elements;
 }
 const modules:AnalysisModule[]=Math.random()>0.5?['natal']:['transit'];
-const dynamic=analyzeSaju({birth,birthBasis:'verified-chart',modules,gender:'남',transit:{fromYear:2026,toYear:2027},temporal:{target:{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}}}});
+const dynamic=analyzeSaju({birth,birthBasis:'verified-chart',modules,gender:'남',transit:{fromYear:2026,toYear:2027},temporal:{target:{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}}});
 dynamic.modules.natal?.result.context.dayMaster.stem;
 const uncertain:'natal'|'strength'=Math.random()>0.5?'natal':'strength';
 const mixed=analyzeSaju({birth,birthBasis:'verified-chart',modules:[uncertain]});
@@ -45,3 +45,15 @@ analyzeSaju({birth,birthBasis:'verified-chart',modules:['temporal']});
 
 const stars=analyzeSaju({birth,birthBasis:'verified-chart',modules:['shinsal']});
 stars.modules.shinsal.result.observations[0]?.target.position;
+
+import {getDayPillar as day} from 'saju-kit/calendar';
+import {analyzeShinsal as starsOnly} from 'saju-kit/shinsal';
+import {getDaeun as decade} from 'saju-kit/movement-v6';
+import {analyzeSaju as unified} from 'saju-kit/analysis';
+import {analyzeNatalContext as natalOnly} from 'saju-kit/natal';
+import {getTemporalPillars as calendarAt} from 'saju-kit/temporal';
+day(birth);starsOnly({saju:chart,birthBasis:'verified-chart',policy:'shinsal-observations-v1'});
+decade({saju:chart,birth,gender:'남'});unified({birth});natalOnly({saju:chart});
+calendarAt({y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'});
+// @ts-expect-error narrow calendar cannot import interpretation
+import {analyzeUsefulElementSynthesis as forbidden} from 'saju-kit/calendar';

@@ -179,3 +179,8 @@ See [temporal context v1](docs/temporal-context-v1.md) for `getWolun`, `getIlun`
 ## Shinsal observations (S4)
 
 See [shinsal v1](docs/shinsal-v1.md) for independent traditional correspondence observations and explicit source conventions. No effect on existing interpretive or movement policies.
+
+
+## Narrow imports (S5)
+
+Use `saju-kit/calendar`, `saju-kit/natal`, `saju-kit/shinsal`, `saju-kit/temporal`, `saju-kit/movement-v6` or `saju-kit/analysis` for the corresponding API. Root imports remain supported. See [package and performance contract](docs/library-performance.md).

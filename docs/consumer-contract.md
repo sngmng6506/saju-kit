@@ -157,3 +157,8 @@ accuracy remain outside the accepted contract.
 S0 follow-up: [source provenance and release readiness](source-provenance.md)
 records external rights checks and the receipt inspector for the original
 frozen revision. No change to consumer pins or licensing permissions.
+
+
+S5: JS-only src is retained; package declarations reside under types.
+Friends verification checks both trees; rent continues to copy only src.
+See [package and benchmark contract](library-performance.md).

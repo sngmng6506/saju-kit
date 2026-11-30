@@ -77,7 +77,7 @@ export function auditDeadCode(base=root){
  delete consumers['test/dead-code-audit.test.mjs'];
  const graph=auditArchitecture(base);
  const shims=Object.keys(sources).filter(p=>isShim(sources[p])).sort();
- const compatibility=classifyUnreachable(graph,shims,consumers);
+ const compatibility=classifyUnreachable({...graph,unreachableFromRoot:graph.unreachableFromPublic},shims,consumers);
  return {
   scope:{runtimeFiles:Object.keys(sources).length,consumerTextFiles:Object.keys(consumers).length,method:'conservative-identifier-occurrence-scan'},
   architecture:{edges:graph.edges,missing:graph.missing,violations:graph.violations,cycles:graph.cycles,dynamicUnknown:graph.dynamicUnknown,identicalFiles:graph.identicalFiles},

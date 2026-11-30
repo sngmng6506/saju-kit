@@ -12,6 +12,7 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 - [source-provenance.md](../source-provenance.md)
 - [analysis-facade.md](../analysis-facade.md)
 - [public-types.md](../public-types.md)
+- [library-performance.md](../library-performance.md)
 - [shinsal-v1.md](../shinsal-v1.md)
 - [core-refactor-validation.md](../core-refactor-validation.md)
 - [dead-code-inventory.md](../dead-code-inventory.md)

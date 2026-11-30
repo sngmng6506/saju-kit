@@ -12,7 +12,7 @@ const npm=(cwd,...args)=>{
  run(cwd,process.execPath,[process.env.npm_execpath,...args]);
 };
 const list=(cwd,...args)=>git(cwd,...args).split('\n').filter(Boolean);
-const sourceFiles=(sha)=>list(root,'ls-tree','-r','--name-only',sha,'src');
+const sourceFiles=(sha)=>list(root,'ls-tree','-r','--name-only',sha,'src','types');
 const sourceBytes=(sha,path)=>execFileSync('git',['show',sha+':'+path],{cwd:root,maxBuffer:16*1024*1024});
 const jsFiles=(dir,pattern)=>readdirSync(dir).filter(n=>pattern.test(n)).sort().map(n=>join(dir,n));
 const runRentTests=cwd=>run(cwd,process.execPath,['--test',...jsFiles(join(cwd,'tests'),/\.test\.mjs$/),...jsFiles(join(cwd,'scripts'),/^test_saju_.*\.mjs$/)]);
@@ -28,7 +28,9 @@ try{
   const lock=readFileSync(join(work,'package-lock.json'));
   npm(work,'ci');npm(work,'run','check');
   checkout(root,kit,candidate);
-  const tar=join(tmp,'saju-kit-0.1.0.tgz');
+  const metadata=JSON.parse(readFileSync(join(kit,'package.json'),'utf8'));
+  if(metadata.name!=='saju-kit'||!/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/.test(metadata.version))throw new Error('Unsupported package identity');
+  const tar=join(tmp,metadata.name+'-'+metadata.version+'.tgz');
   npm(kit,'pack','--pack-destination',tmp);
   if(!existsSync(tar))throw new Error('Expected package tarball missing: '+tar);
   console.log(JSON.stringify({mode,consumerSha,candidate,stage:'candidate'}));

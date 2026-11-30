@@ -76,7 +76,7 @@ judgment authority. [S0 provenance and receipt checks](docs/source-provenance.md
 | S2 | TypeScript public types and API guide | Implemented; compiler/native verification pending |
 | S3 | Month/day temporal observations | Implemented; native verification pending |
 | S4 | Independent traditional shinsal observations | Implemented; native verification pending |
-| S5 | Measured performance and packaging | Next |
+| S5 | Measured performance and packaging | Package entries and benchmark implemented; native measurement and final verification pending |
 
 Rights clearance and release receipt evidence remain explicit external
 prerequisites for public/commercial redistribution. Additive development
