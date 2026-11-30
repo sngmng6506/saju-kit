@@ -80,7 +80,8 @@
     "audit:retention-sensitivity": "node scripts/audit-retention-sensitivity.mjs",
     "audit:transformation-source-policy": "node scripts/audit-transformation-source-policy.mjs",
     "audit:transformation-mechanisms": "node scripts/audit-transformation-mechanisms.mjs",
-    "audit:transformation-route-readiness": "node scripts/audit-transformation-route-readiness.mjs"
+    "audit:transformation-route-readiness": "node scripts/audit-transformation-route-readiness.mjs",
+    "audit:transformation-relative-readiness": "node scripts/audit-transformation-relative-readiness.mjs"
   },
   "devDependencies": {
     "manseryeok": "2.0.0"

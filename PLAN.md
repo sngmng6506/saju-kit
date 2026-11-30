@@ -202,3 +202,5 @@ H6-E: scoped source-prototype policy; [contract](docs/transformation-h6-source-p
 H6-F: generalized original-graph control, mediation, supply and retention witnesses; [contract](docs/transformation-h6-mechanisms.md). No classification promotion or authority.
 
 H6-G: signed route-readiness contexts and shared-resource comparisons; [contract](docs/transformation-h6-route-readiness.md). Final force priority not validated; no authority.
+
+H6-H: observed route partial order, disjoint footprint witnesses and source-policy comparison; [contract](docs/transformation-h6-relative-readiness.md). No final efficacy or selection authority.
