@@ -39,3 +39,5 @@ Run the native domain tests: `npm run test:domain -- core`. This catalog is navi
 - [transformation-h4.md](../transformation-h4.md)
 
 - [transformation-h5.md](../transformation-h5.md)
+
+- [transformation-h6.md](../transformation-h6.md)

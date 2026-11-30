@@ -190,3 +190,5 @@ H3: canonical group and occurrence-level structural contexts; [contract](docs/tr
 H4: joint occurrence graph and bounded full-slot allocation hypotheses; [contract](docs/transformation-h4.md). H5 hypothetical effective views next. No final selection or consumer changes.
 
 H5: hypothetical element overlay with explicit hidden-access mask, deltas and dependency obligations; [contract](docs/transformation-h5.md). H6 conditional interpretation interfaces next. No authority or consumer changes.
+
+H6: structural interpretation comparison and fixed original-chart baseline adapter; [contract](docs/transformation-h6.md). Actual overlay policy integration and native parity remain pending; no final authority.
