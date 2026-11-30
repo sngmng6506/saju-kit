@@ -13,7 +13,7 @@ test('facade defaults to neutral natal and preserves exact calendar and observat
  assert.equal(JSON.stringify(input),before);
 });
 test('invalid requests reject early and calendar errors remain explicit',()=>{
- for(const modules of [[],['natal','natal'],['unknown-module'],['__proto__'],'natal'])assert.throws(()=>analyzeSaju({birth,modules}),{code:'analysis-modules'});
+ for(const modules of [[],['natal','natal'],['unknown-module'],['__proto__'],Array(1),'natal'])assert.throws(()=>analyzeSaju({birth,modules}),{code:'analysis-modules'});
  assert.throws(()=>analyzeSaju({birth,modules:['strength']}),{code:'strength-birth-basis'});
  assert.throws(()=>analyzeSaju({birth,policy:'unknown'}),{code:'analysis-policy'});
  assert.throws(()=>analyzeSaju({birth:{...birth,hh:23}}),{code:'day-boundary'});

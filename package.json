@@ -70,7 +70,8 @@
     "audit:pattern-element-context-coverage": "node scripts/audit-pattern-element-context-coverage.mjs",
     "audit:pattern-outcome-control-synthesis": "node scripts/audit-pattern-outcome-control-synthesis.mjs",
     "check:types": "tsc -p tsconfig.types.json",
-    "benchmark:library": "node scripts/benchmark-library.mjs"
+    "benchmark:library": "node scripts/benchmark-library.mjs",
+    "verify:release": "node scripts/verify-release.mjs"
   },
   "devDependencies": {
     "manseryeok": "2.0.0"

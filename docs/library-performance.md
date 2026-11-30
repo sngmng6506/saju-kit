@@ -46,3 +46,22 @@ budgets must be based on real measurements. The execution environment
 could not clone the repository (DNS); native/benchmark results are not
 claimed by this implementation. Earlier frozen branch remains unchanged.
 Rights clearance and raw original release receipts remain outstanding.
+
+
+## Final single-command verification
+
+Use a fresh external report directory:
+
+```powershell
+npm run verify:release -- ../saju-release-final ../saju-friends-f4 ../rent-or-buy-kr-f4
+``
+
+Runs pinned TypeScript 5.8.3, npm pack dry-run, full native/audit suite,
+three-round performance/parity benchmark, friends and rent checks in
+sequence. Stops at first failed process. Output logs stay on disk, and
+release-summary.json checks matching clean HEAD, exact native file and job
+coverage, package entry/type presence, measured digest parity and consumer
+receipts. It is a consistency check, not authentication or rights clearance.
+The original frozen release remains unchanged. Only freeze this candidate
+after successful real verification and review of measured timings. No
+numerical performance threshold or prediction authority is introduced.

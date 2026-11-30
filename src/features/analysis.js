@@ -23,7 +23,7 @@ export function analyzeSaju(input){
  if(!record(input)||!record(input.birth))fail('analysis-input','출생 정보 객체가 필요합니다.');
  if(input.policy!==undefined&&input.policy!==SAJU_ANALYSIS_VERSION)fail('analysis-policy','지원하지 않는 통합 분석 정책입니다.');
  const requested=input.modules===undefined?['natal']:input.modules;
- if(!Array.isArray(requested)||requested.length===0||requested.some(m=>!names.includes(m))||new Set(requested).size!==requested.length)fail('analysis-modules','올바른 중복 없는 분석 모듈을 지정해야 합니다.');
+ if(!Array.isArray(requested)||requested.length===0||Array.from(requested).some(m=>!names.includes(m))||new Set(requested).size!==requested.length)fail('analysis-modules','올바른 중복 없는 분석 모듈을 지정해야 합니다.');
  const selected=new Set(requested);
  const interpretation=requested.some(m=>m!=='natal');
  const basis=input.birthBasis??(interpretation?null:'provisional-chart');

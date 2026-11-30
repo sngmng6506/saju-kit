@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {RELEASE_STAGES,inspectReleaseEvidence} from '../scripts/lib/release-evidence.mjs';
 import {FROZEN_ENGINE,FROZEN_JOBS,inspectFrozenRelease} from '../scripts/lib/frozen-release-receipts.mjs';
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
@@ -36,4 +37,24 @@ test('frozen release receipt contract checks all jobs and both consumer pins wit
  for(const bad of [{...s,profile:'p1-native'},{...s,finalHead:'c'.repeat(40)},{...s,receipts:s.receipts.slice(1)},{...s,receipts:[s.receipts[0],...s.receipts.slice(0,-1)]},{...s,provenance:{...s.provenance,nativeFileCount:180}},{...s,provenance:{...s.provenance,after:{...state,clean:false}}}])assert.equal(inspectFrozenRelease(bad,consumers).passed,false);
  assert.equal(inspectFrozenRelease(s,{...consumers,rent:{...consumers.rent,candidate:'d'.repeat(40)}}).passed,false);
  assert.equal(inspectFrozenRelease(s,{friends:consumers.friends}).passed,false);
+});
+
+test('new release gate rejects stale candidate, skipped stages and result mismatches',()=>{
+ const head='a'.repeat(40),clean={head,clean:true,dirty:'',untracked:[],errors:[]};
+ const stage=name=>({name,passed:true,exitCode:0,signal:null,error:null});
+ const digest='a'.repeat(64),metric={sha256:digest};
+ const input={head,stages:RELEASE_STAGES.map(stage),nativeFiles:['test/a.test.mjs'],jobNames:['native'],packagePaths:['types/index.d.ts'],
+  full:{schemaVersion:2,profile:'full',head,finalHead:head,passed:true,decisionAuthority:false,provenance:{before:clean,after:clean,nativeFileCount:1,nativeFiles:['test/a.test.mjs']},receipts:[stage('native')]},
+  benchmark:{schemaVersion:1,head,passed:true,rounds:3,results:['calendar','natal','shinsal','temporal','movement','combined'].map(name=>({name,root:metric,narrow:metric,parity:true})),reuse:{combined:metric,separate:metric,parity:true}},
+  pack:[{name:'saju-kit',files:[{path:'types/index.d.ts'}]}],
+  consumers:{friends:{mode:'friends',candidate:head,consumerSha:'b'.repeat(40),status:'PASS',scope:'baseline and candidate tests/typecheck/build'},rent:{mode:'rent',candidate:head,consumerSha:'c'.repeat(40),status:'PASS',scope:'baseline and candidate native tests and vendor integrity'}}};
+ const r=inspectReleaseEvidence(input);assert.equal(r.passed,true);assert.equal(r.licenseCleared,false);assert.equal(r.decisionAuthority,false);
+ for(const bad of [
+ {...input,stages:input.stages.slice(0,-1)},
+ {...input,full:{...input.full,head:'d'.repeat(40)}},
+ {...input,full:{...input.full,provenance:{...input.full.provenance,nativeFiles:['test/wrong.test.mjs']}}},
+ {...input,benchmark:{...input.benchmark,reuse:{...input.benchmark.reuse,separate:{sha256:'wrong'}}}},
+ {...input,pack:[{name:'saju-kit',files:[]}]},
+ {...input,consumers:{friends:input.consumers.friends}}
+ ])assert.equal(inspectReleaseEvidence(bad).passed,false);
 });

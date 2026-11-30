@@ -83,6 +83,15 @@ prerequisites for public/commercial redistribution. Additive development
 may proceed without representing them as satisfied. Special formations
 and final categorical selection remain out of scope.
 
+## S5 final acceptance (no further feature expansion)
+
+Run `npm run verify:release -- ../saju-release-final ../saju-friends-f4 ../rent-or-buy-kr-f4`
+from clean main. The six sequential stages retain disk logs, a native full
+summary and a final same-HEAD release summary. Fail fast on stage failure.
+Only after actual successful receipts and measured performance review
+freeze an additive release SHA. Preserve original descriptive freeze.
+Rights clearance is separate; no publication or consumer deployment.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
