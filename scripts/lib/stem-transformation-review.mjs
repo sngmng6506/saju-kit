@@ -1,10 +1,9 @@
 // Research-only, occurrence-scoped transformation hypotheses. No effective conversion.
 import {reviewStemCombinationAction} from './stem-combination-action.mjs';
 import {evaluateArguments} from '../../src/features/pattern/outcome-argumentation.js';
-import {getHiddenStems} from '../../src/core/hidden-stems.js';
+import {transformationInventory,targetContacts} from './transformation-inventory.mjs';
 import {stemInfo,elementRelation} from '../../src/core/elements.js';
 export const STEM_TRANSFORMATION_VERSION='stem-transformation-research-v1';
-const order=['year','month','day','hour'];
 const rel=(a,b)=>elementRelation(a,b);
 const is=(r,t)=>r?.type===t&&r.direction==='left-to-right';
 const supports=r=>r?.type==='same'||is(r,'generate');
@@ -25,12 +24,10 @@ const clauses={
 };
 export function reviewStemTransformation(saju){
  const action=reviewStemCombinationAction(saju),complete=action.completeHour;
- const positions=order.filter(p=>saju.pillars[p]!==null);
- const visible=positions.map(position=>({position,stem:saju.pillars[position].stem,...stemInfo(saju.pillars[position].stem)}));
- const hidden=positions.flatMap(position=>getHiddenStems(saju.pillars[position].branch).map(h=>({position,branch:saju.pillars[position].branch,...h})));
+ const inventory=transformationInventory(saju),{visible,hidden}=inventory;
  const candidates=action.candidates.map(pair=>{
   const dayPair=pair.positions.includes('day'),day=visible.find(v=>v.position==='day'),target=pair.target;
-  const targetRoots=hidden.filter(h=>h.element===target),substantialTargetRoots=targetRoots.filter(h=>h.role!=='residual');
+  const contacts=targetContacts(inventory,target),targetRoots=contacts.roots,substantialTargetRoots=contacts.substantialRoots;
   const originalRoots=pair.positions.map(position=>{
    const v=visible.find(x=>x.position===position);
    return {position,stem:v.stem,element:v.element,sameAsTarget:v.element===target,
@@ -38,8 +35,8 @@ export function reviewStemTransformation(saju){
   });
   const dayRoots=dayPair&&day.element!==target?originalRoots.find(x=>x.position==='day').matches:[];
   const dayPeers=dayPair&&day.element!==target?visible.filter(v=>!pair.positions.includes(v.position)&&supports(rel(v.element,day.element))):[];
-  const controllers=visible.filter(v=>!pair.positions.includes(v.position)&&is(rel(v.element,target),'control')).map(v=>({...v,roots:hidden.filter(h=>h.element===v.element)}));
-  const targetVisible=visible.filter(v=>v.element===target).map(v=>({...v,participating:pair.positions.includes(v.position),roots:targetRoots.filter(h=>h.stem===v.stem)}));
+  const controllers=contacts.controllers.filter(v=>!pair.positions.includes(v.position)).map(v=>({...v,roots:hidden.filter(h=>h.element===v.element)}));
+  const targetVisible=contacts.projections.map(({roots,...v})=>({...v,participating:pair.positions.includes(v.position),roots}));
   const localTargetRoots=substantialTargetRoots.filter(h=>pair.positions.includes(h.position));
   const monthSupports=supports(pair.observations.monthRelation), directMonth=pair.observations.monthRelation?.type==='same';
   const observations={targetRoots,substantialTargetRoots,localTargetRoots,targetVisible,originalRoots,dayRoots,dayPeers,controllers,monthRelation:pair.observations.monthRelation,monthSupports,dayPair,dayElementSameAsTarget:dayPair&&day.element===target,action:pair.judgments,competition:pair.observations.competitors,interveningControls:pair.observations.interveningControls,mediation:pair.observations.mediation};
