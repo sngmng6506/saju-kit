@@ -14,6 +14,8 @@ test('frozen third textual corpus preserves source eligibility and scope',()=>{
 });
 test('evaluate frozen v3 once, with candidate and group metrics separate',()=>{
  const r=replayFreshV3(dataset);
+ const archived=JSON.parse(readFileSync(new URL('./frozen-v3-fresh-snapshot.json',import.meta.url),'utf8'));
+ const {source,...expected}=archived;assert.deepEqual(r,expected);
  console.log('TEXTUAL_HOLDOUT_V3 '+JSON.stringify(r));
  assert.equal(r.rows.length,11);
  assert.equal(r.metrics.candidate.formation.eligible,9);

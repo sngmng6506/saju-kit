@@ -1,0 +1,448 @@
+{
+  "source": {
+    "commit": "f370305b4fbe34bad2784586a7e98d52022b120a",
+    "run": 46590963048,
+    "job": 142448401789
+  },
+  "version": "operational-transformation-v3",
+  "frozenPolicyCommit": "a2404dba157f025a22a8c78a246d2d06a6324975",
+  "totalCollected": 15,
+  "excluded": [
+    {
+      "id": "K01",
+      "reason": "near-exposed",
+      "nearExposedIds": [
+        "T02"
+      ]
+    },
+    {
+      "id": "K04",
+      "reason": "near-exposed",
+      "nearExposedIds": [
+        "T04"
+      ]
+    },
+    {
+      "id": "K05",
+      "reason": "near-exposed",
+      "nearExposedIds": [
+        "T05"
+      ]
+    },
+    {
+      "id": "K15",
+      "reason": "unclear-or-unsupported-label",
+      "nearExposedIds": []
+    }
+  ],
+  "rows": [
+    {
+      "id": "K02",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "sourceId": "wei-qianli-waige",
+      "lineage": "wei-qianli-qianli-minggao",
+      "activeClaims": [
+        {
+          "sourceId": "ditiansui-chanwei-original-note-literal-v2",
+          "axis": "formation",
+          "value": "transformed"
+        },
+        {
+          "sourceId": "ditiansui-chanwei-original-note-literal-v2",
+          "axis": "quality",
+          "value": "genuine"
+        },
+        {
+          "sourceId": "ditiansui-chanwei-original-note-literal-v2",
+          "axis": "quality",
+          "value": "genuine"
+        }
+      ],
+      "allocationConflict": false
+    },
+    {
+      "id": "K03",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "sourceId": "wei-qianli-waige",
+      "lineage": "wei-qianli-qianli-minggao",
+      "activeClaims": [
+        {
+          "sourceId": "ditiansui-chanwei-original-note-literal-v2",
+          "axis": "formation",
+          "value": "transformed"
+        },
+        {
+          "sourceId": "ditiansui-chanwei-original-note-literal-v2",
+          "axis": "quality",
+          "value": "genuine"
+        },
+        {
+          "sourceId": "ditiansui-chanwei-original-note-literal-v2",
+          "axis": "quality",
+          "value": "genuine"
+        }
+      ],
+      "allocationConflict": false
+    },
+    {
+      "id": "K06",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "sourceId": "wei-qianli-waige",
+      "lineage": "wei-qianli-qianli-minggao",
+      "activeClaims": [],
+      "allocationConflict": false
+    },
+    {
+      "id": "K07",
+      "scope": "pair-group",
+      "eligible": true,
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": null,
+      "formationConflict": null,
+      "qualityConflict": null,
+      "sourceId": "wei-qianli-waige",
+      "lineage": "wei-qianli-qianli-minggao",
+      "activeClaims": [],
+      "allocationConflict": false
+    },
+    {
+      "id": "K08",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "sourceId": "wei-qianli-waige",
+      "lineage": "wei-qianli-qianli-minggao",
+      "activeClaims": [],
+      "allocationConflict": false
+    },
+    {
+      "id": "K09",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "formationConflict": false,
+      "qualityConflict": true,
+      "sourceId": "wei-qianli-waige",
+      "lineage": "wei-qianli-qianli-minggao",
+      "activeClaims": [
+        {
+          "sourceId": "ditiansui-chanwei-original-note-literal-v2",
+          "axis": "formation",
+          "value": "transformed"
+        },
+        {
+          "sourceId": "ditiansui-chanwei-original-note-literal-v2",
+          "axis": "quality",
+          "value": "genuine"
+        },
+        {
+          "sourceId": "competition-resolution-hypothesis-v1",
+          "axis": "formation",
+          "value": "transformed"
+        },
+        {
+          "sourceId": "ditiansui-chanwei-original-note-literal-v2",
+          "axis": "quality",
+          "value": "genuine"
+        },
+        {
+          "sourceId": "xu-jiahua-external-controller-proxy-v1",
+          "axis": "quality",
+          "value": "jiahua"
+        }
+      ],
+      "allocationConflict": false
+    },
+    {
+      "id": "K10",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "sourceId": "wei-qianli-waige",
+      "lineage": "wei-qianli-qianli-minggao",
+      "activeClaims": [],
+      "allocationConflict": false
+    },
+    {
+      "id": "K11",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "sourceId": "wei-qianli-waige",
+      "lineage": "wei-qianli-qianli-minggao",
+      "activeClaims": [],
+      "allocationConflict": false
+    },
+    {
+      "id": "K12",
+      "scope": "pair-group",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": null,
+      "formationConflict": null,
+      "qualityConflict": null,
+      "sourceId": "wei-qianli-waige",
+      "lineage": "wei-qianli-qianli-minggao",
+      "activeClaims": [],
+      "allocationConflict": false
+    },
+    {
+      "id": "K13",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "sourceId": "wei-qianli-waige",
+      "lineage": "wei-qianli-qianli-minggao",
+      "activeClaims": [],
+      "allocationConflict": false
+    },
+    {
+      "id": "K14",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "sourceId": "wei-qianli-waige",
+      "lineage": "wei-qianli-qianli-minggao",
+      "activeClaims": [
+        {
+          "sourceId": "ditiansui-chanwei-original-note-literal-v2",
+          "axis": "formation",
+          "value": "transformed"
+        },
+        {
+          "sourceId": "ditiansui-chanwei-original-note-literal-v2",
+          "axis": "quality",
+          "value": "genuine"
+        },
+        {
+          "sourceId": "ditiansui-chanwei-original-note-literal-v2",
+          "axis": "quality",
+          "value": "genuine"
+        }
+      ],
+      "allocationConflict": false
+    }
+  ],
+  "metrics": {
+    "candidate": {
+      "formation": {
+        "eligible": 9,
+        "predicted": 4,
+        "agreed": 3,
+        "disagreed": 1,
+        "abstained": 5,
+        "coverage": 0.4444444444444444,
+        "agreementGivenPrediction": 0.75
+      },
+      "quality": {
+        "eligible": 0,
+        "predicted": 0,
+        "agreed": 0,
+        "disagreed": 0,
+        "abstained": 0,
+        "coverage": null,
+        "agreementGivenPrediction": null
+      }
+    },
+    "pair-group": {
+      "formation": {
+        "eligible": 2,
+        "predicted": 0,
+        "agreed": 0,
+        "disagreed": 0,
+        "abstained": 2,
+        "coverage": 0,
+        "agreementGivenPrediction": null
+      },
+      "quality": {
+        "eligible": 0,
+        "predicted": 0,
+        "agreed": 0,
+        "disagreed": 0,
+        "abstained": 0,
+        "coverage": null,
+        "agreementGivenPrediction": null
+      }
+    }
+  },
+  "byLineage": {
+    "wei-qianli-qianli-minggao": {
+      "candidate": {
+        "formation": {
+          "eligible": 9,
+          "predicted": 4,
+          "agreed": 3,
+          "disagreed": 1,
+          "abstained": 5,
+          "coverage": 0.4444444444444444,
+          "agreementGivenPrediction": 0.75
+        },
+        "quality": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        }
+      },
+      "pair-group": {
+        "formation": {
+          "eligible": 2,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 2,
+          "coverage": 0,
+          "agreementGivenPrediction": null
+        },
+        "quality": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        }
+      }
+    }
+  },
+  "empiricalAccuracy": null
+}
