@@ -1,0 +1,1621 @@
+{
+  "policyCommit": "348a0b4730ddec50bd0e7f647af2619afd2f8527",
+  "baseRecords": 133,
+  "newCorpusRecords": 12,
+  "files": [
+    "classical-holdout-v4-supplement.test.mjs",
+    "classical-holdout-v4.test.mjs",
+    "frozen-v4-contract.test.mjs",
+    "operational-policy-v5.test.mjs",
+    "v4-evaluation-contract.test.mjs",
+    "xu-nonday-competition-policy.test.mjs",
+    "xu-seasonal-quality-policy.test.mjs",
+    "xu-sufficiency-policy.test.mjs"
+  ],
+  "records": 178,
+  "uniqueCharts": 108,
+  "rows": [
+    {
+      "id": "T01",
+      "pillars": [
+        "乙丑",
+        "甲申",
+        "甲辰",
+        "己巳"
+      ]
+    },
+    {
+      "id": "T02",
+      "pillars": [
+        "戊辰",
+        "壬戌",
+        "甲辰",
+        "己巳"
+      ]
+    },
+    {
+      "id": "T03",
+      "pillars": [
+        "己卯",
+        "丁卯",
+        "壬午",
+        "甲辰"
+      ]
+    },
+    {
+      "id": "T04",
+      "pillars": [
+        "己卯",
+        "丁卯",
+        "壬午",
+        "癸卯"
+      ]
+    },
+    {
+      "id": "T05",
+      "pillars": [
+        "丙戌",
+        "戊戌",
+        "癸巳",
+        "壬戌"
+      ]
+    },
+    {
+      "id": "F01",
+      "pillars": [
+        "己卯",
+        "甲戌",
+        "甲子",
+        "己巳"
+      ]
+    },
+    {
+      "id": "F02",
+      "pillars": [
+        "甲子",
+        "丙子",
+        "甲申",
+        "己巳"
+      ]
+    },
+    {
+      "id": "F03",
+      "pillars": [
+        "甲寅",
+        "丁丑",
+        "甲戌",
+        "己巳"
+      ]
+    },
+    {
+      "id": "F04",
+      "pillars": [
+        "甲寅",
+        "辛未",
+        "癸亥",
+        "戊午"
+      ]
+    },
+    {
+      "id": "F05",
+      "pillars": [
+        "甲辰",
+        "丁卯",
+        "壬辰",
+        "辛亥"
+      ]
+    },
+    {
+      "id": "G01",
+      "pillars": [
+        "癸丑",
+        "戊午",
+        "丙午",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "G02",
+      "pillars": [
+        "癸巳",
+        "戊午",
+        "丙午",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "G03",
+      "pillars": [
+        "壬申",
+        "丁未",
+        "丁未",
+        "癸卯"
+      ]
+    },
+    {
+      "id": "G04",
+      "pillars": [
+        "癸亥",
+        "戊午",
+        "壬午",
+        "己酉"
+      ]
+    },
+    {
+      "id": "G05",
+      "pillars": [
+        "丙辰",
+        "辛卯",
+        "乙亥",
+        "庚辰"
+      ]
+    },
+    {
+      "id": "H01",
+      "pillars": [
+        "癸巳",
+        "丁巳",
+        "癸酉",
+        "戊午"
+      ]
+    },
+    {
+      "id": "H02",
+      "pillars": [
+        "癸亥",
+        "癸亥",
+        "癸亥",
+        "戊午"
+      ]
+    },
+    {
+      "id": "H03",
+      "pillars": [
+        "甲戌",
+        "丁卯",
+        "壬寅",
+        "甲辰"
+      ]
+    },
+    {
+      "id": "H04",
+      "pillars": [
+        "辛亥",
+        "辛丑",
+        "丙子",
+        "己亥"
+      ]
+    },
+    {
+      "id": "H05",
+      "pillars": [
+        "丙戌",
+        "庚寅",
+        "辛巳",
+        "甲午"
+      ]
+    },
+    {
+      "id": "H06",
+      "pillars": [
+        "己未",
+        "丙寅",
+        "丁巳",
+        "壬寅"
+      ]
+    },
+    {
+      "id": "H07",
+      "pillars": [
+        "丁酉",
+        "丙午",
+        "丁巳",
+        "壬寅"
+      ]
+    },
+    {
+      "id": "H08",
+      "pillars": [
+        "甲子",
+        "丁卯",
+        "壬申",
+        "乙巳"
+      ]
+    },
+    {
+      "id": "H09",
+      "pillars": [
+        "甲寅",
+        "己巳",
+        "甲戌",
+        "壬申"
+      ]
+    },
+    {
+      "id": "H10",
+      "pillars": [
+        "甲戌",
+        "甲寅",
+        "癸巳",
+        "戊午"
+      ]
+    },
+    {
+      "id": "H11",
+      "pillars": [
+        "丁亥",
+        "壬寅",
+        "丙子",
+        "丁酉"
+      ]
+    },
+    {
+      "id": "H12",
+      "pillars": [
+        "癸巳",
+        "戊午",
+        "丙午",
+        "庚寅"
+      ]
+    },
+    {
+      "id": "H13",
+      "pillars": [
+        "庚申",
+        "乙酉",
+        "丁丑",
+        "庚戌"
+      ]
+    },
+    {
+      "id": "H14",
+      "pillars": [
+        "乙未",
+        "庚辰",
+        "戊辰",
+        "丙辰"
+      ]
+    },
+    {
+      "id": "v2-metal-group",
+      "pillars": [
+        "丁巳",
+        "癸丑",
+        "乙酉",
+        "庚辰"
+      ]
+    },
+    {
+      "id": "operational-synthetic-0",
+      "pillars": [
+        "甲子",
+        "丁卯",
+        "壬寅",
+        "乙巳"
+      ]
+    },
+    {
+      "id": "operational-synthetic-1",
+      "pillars": [
+        "甲戌",
+        "甲子",
+        "癸巳",
+        "戊午"
+      ]
+    },
+    {
+      "id": "operational-synthetic-2",
+      "pillars": [
+        "乙未",
+        "庚辰",
+        "戊辰",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "operational-synthetic-3",
+      "pillars": [
+        "丁巳",
+        "癸丑",
+        "乙卯",
+        "庚辰"
+      ]
+    },
+    {
+      "id": "operational-synthetic-4",
+      "pillars": [
+        "丙午",
+        "癸巳",
+        "庚午",
+        "戊辰"
+      ]
+    },
+    {
+      "id": "operational-synthetic-5",
+      "pillars": [
+        "丙午",
+        "戊午",
+        "庚辰",
+        "癸巳"
+      ]
+    },
+    {
+      "id": "operational-synthetic-6",
+      "pillars": [
+        "癸巳",
+        "戊午",
+        "庚辰",
+        "丙午"
+      ]
+    },
+    {
+      "id": "operational-synthetic-7",
+      "pillars": [
+        "癸巳",
+        "戊子",
+        "丙午",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "operational-synthetic-8",
+      "pillars": [
+        "癸巳",
+        "戊午",
+        "丙午",
+        "癸亥"
+      ]
+    },
+    {
+      "id": "operational-synthetic-9",
+      "pillars": [
+        "癸卯",
+        "戊午",
+        "丙午",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "J01",
+      "pillars": [
+        "辛巳",
+        "丙申",
+        "壬寅",
+        "庚戌"
+      ]
+    },
+    {
+      "id": "J02",
+      "pillars": [
+        "丁丑",
+        "癸卯",
+        "丙戌",
+        "辛卯"
+      ]
+    },
+    {
+      "id": "J03",
+      "pillars": [
+        "丙午",
+        "丙申",
+        "辛卯",
+        "丙申"
+      ]
+    },
+    {
+      "id": "J04",
+      "pillars": [
+        "庚申",
+        "乙酉",
+        "癸未",
+        "乙卯"
+      ]
+    },
+    {
+      "id": "J05",
+      "pillars": [
+        "庚午",
+        "乙酉",
+        "甲子",
+        "乙亥"
+      ]
+    },
+    {
+      "id": "J06",
+      "pillars": [
+        "丙戌",
+        "壬辰",
+        "丁未",
+        "壬寅"
+      ]
+    },
+    {
+      "id": "J07",
+      "pillars": [
+        "甲辰",
+        "丁卯",
+        "壬辰",
+        "辛亥"
+      ]
+    },
+    {
+      "id": "J08",
+      "pillars": [
+        "乙酉",
+        "甲申",
+        "丁巳",
+        "庚戌"
+      ]
+    },
+    {
+      "id": "v3-known-synthetic-0",
+      "pillars": [
+        "甲辰",
+        "丁卯",
+        "壬辰",
+        "乙卯"
+      ]
+    },
+    {
+      "id": "v3-known-synthetic-1",
+      "pillars": [
+        "甲辰",
+        "丁卯",
+        "壬辰",
+        "乙亥"
+      ]
+    },
+    {
+      "id": "v3-known-synthetic-2",
+      "pillars": [
+        "癸丑",
+        "戊午",
+        "丙午",
+        "乙未"
+      ]
+    },
+    {
+      "id": "v3-known-synthetic-3",
+      "pillars": [
+        "壬子",
+        "甲寅",
+        "丁卯",
+        "庚辰"
+      ]
+    },
+    {
+      "id": "K01",
+      "pillars": [
+        "戊辰",
+        "壬戌",
+        "甲辰",
+        "己巳"
+      ]
+    },
+    {
+      "id": "K02",
+      "pillars": [
+        "甲申",
+        "癸酉",
+        "乙丑",
+        "庚辰"
+      ]
+    },
+    {
+      "id": "K03",
+      "pillars": [
+        "甲辰",
+        "丙子",
+        "辛丑",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "K04",
+      "pillars": [
+        "乙卯",
+        "丁卯",
+        "壬午",
+        "癸卯"
+      ]
+    },
+    {
+      "id": "K05",
+      "pillars": [
+        "丙戌",
+        "戊戌",
+        "癸巳",
+        "甲寅"
+      ]
+    },
+    {
+      "id": "K06",
+      "pillars": [
+        "庚戌",
+        "戊子",
+        "辛未",
+        "丙申"
+      ]
+    },
+    {
+      "id": "K07",
+      "pillars": [
+        "甲戌",
+        "丁卯",
+        "壬午",
+        "丁未"
+      ]
+    },
+    {
+      "id": "K08",
+      "pillars": [
+        "壬辰",
+        "丁未",
+        "甲子",
+        "己巳"
+      ]
+    },
+    {
+      "id": "K09",
+      "pillars": [
+        "辛酉",
+        "丙申",
+        "乙丑",
+        "庚辰"
+      ]
+    },
+    {
+      "id": "K10",
+      "pillars": [
+        "甲子",
+        "戊辰",
+        "丙申",
+        "辛卯"
+      ]
+    },
+    {
+      "id": "K11",
+      "pillars": [
+        "甲戌",
+        "丁丑",
+        "甲申",
+        "己巳"
+      ]
+    },
+    {
+      "id": "K12",
+      "pillars": [
+        "壬寅",
+        "丁未",
+        "壬子",
+        "丁未"
+      ]
+    },
+    {
+      "id": "K13",
+      "pillars": [
+        "丁丑",
+        "辛亥",
+        "丙午",
+        "辛卯"
+      ]
+    },
+    {
+      "id": "K14",
+      "pillars": [
+        "辛亥",
+        "庚子",
+        "丙寅",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "K15",
+      "pillars": [
+        "丙午",
+        "戊戌",
+        "丁亥",
+        "壬寅"
+      ]
+    },
+    {
+      "id": "fixture:branch-environment.test.mjs:0",
+      "pillars": [
+        "己丑",
+        "丙午",
+        "甲辰",
+        "己未"
+      ]
+    },
+    {
+      "id": "fixture:branch-environment.test.mjs:1",
+      "pillars": [
+        "己丑",
+        "丙子",
+        "庚辰",
+        "乙未"
+      ]
+    },
+    {
+      "id": "fixture:branch-environment.test.mjs:2",
+      "pillars": [
+        "庚辰",
+        "辛巳",
+        "甲午",
+        "己未"
+      ]
+    },
+    {
+      "id": "fixture:branch-environment.test.mjs:3",
+      "pillars": [
+        "癸丑",
+        "戊午",
+        "丙午",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "fixture:branch-environment.test.mjs:4",
+      "pillars": [
+        "癸丑",
+        "戊子",
+        "丙午",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "fixture:candidate-compound-obligations.test.mjs:0",
+      "pillars": [
+        "甲寅",
+        "己丑",
+        "甲子",
+        "庚申"
+      ]
+    },
+    {
+      "id": "fixture:competition-resolution.test.mjs:0",
+      "pillars": [
+        "庚申",
+        "乙酉",
+        "癸未",
+        "乙卯"
+      ]
+    },
+    {
+      "id": "fixture:compound-cycle-review.test.mjs:0",
+      "pillars": [
+        "甲寅",
+        "丙午",
+        "庚申",
+        "壬子"
+      ]
+    },
+    {
+      "id": "fixture:formation-comparison.test.mjs:0",
+      "pillars": [
+        "甲寅",
+        "丁丑",
+        "甲戌",
+        "己巳"
+      ]
+    },
+    {
+      "id": "fixture:formation-comparison.test.mjs:1",
+      "pillars": [
+        "甲辰",
+        "丁卯",
+        "壬辰",
+        "乙卯"
+      ]
+    },
+    {
+      "id": "fixture:formation-context.test.mjs:0",
+      "pillars": [
+        "壬申",
+        "壬子",
+        "戊午",
+        "乙卯"
+      ]
+    },
+    {
+      "id": "fixture:formation-context.test.mjs:1",
+      "pillars": [
+        "己酉",
+        "丙子",
+        "癸未",
+        "戊午"
+      ]
+    },
+    {
+      "id": "fixture:integration.test.mjs:0",
+      "pillars": [
+        "丁亥",
+        "癸卯",
+        "癸卯",
+        "甲寅"
+      ]
+    },
+    {
+      "id": "fixture:integration.test.mjs:1",
+      "pillars": [
+        "壬申",
+        "壬子",
+        "戊午",
+        "乙卯"
+      ]
+    },
+    {
+      "id": "fixture:integration.test.mjs:2",
+      "pillars": [
+        "己酉",
+        "丙子",
+        "癸未",
+        "戊午"
+      ]
+    },
+    {
+      "id": "fixture:integration.test.mjs:3",
+      "pillars": [
+        "甲子",
+        "庚午",
+        "己丑",
+        "甲子"
+      ]
+    },
+    {
+      "id": "fixture:maintenance-scenarios.test.mjs:0",
+      "pillars": [
+        "癸亥",
+        "丙午",
+        "戊子",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy-v2.test.mjs:0",
+      "pillars": [
+        "丁巳",
+        "癸丑",
+        "乙卯",
+        "庚辰"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy-v2.test.mjs:1",
+      "pillars": [
+        "丁巳",
+        "癸丑",
+        "乙酉",
+        "庚辰"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy-v2.test.mjs:2",
+      "pillars": [
+        "乙未",
+        "庚辰",
+        "戊辰",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy-v2.test.mjs:3",
+      "pillars": [
+        "甲子",
+        "丁卯",
+        "壬寅",
+        "乙巳"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy-v2.test.mjs:4",
+      "pillars": [
+        "甲戌",
+        "甲子",
+        "癸巳",
+        "戊午"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy-v3.test.mjs:0",
+      "pillars": [
+        "甲辰",
+        "丁卯",
+        "壬辰",
+        "辛亥"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy-v4.test.mjs:0",
+      "pillars": [
+        "丁丑",
+        "辛亥",
+        "丙午",
+        "辛卯"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy-v4.test.mjs:1",
+      "pillars": [
+        "壬寅",
+        "丁未",
+        "壬子",
+        "丁未"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy-v4.test.mjs:2",
+      "pillars": [
+        "庚戌",
+        "戊子",
+        "辛未",
+        "丙申"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy-v4.test.mjs:3",
+      "pillars": [
+        "辛亥",
+        "庚子",
+        "丙寅",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy.test.mjs:0",
+      "pillars": [
+        "丙午",
+        "戊午",
+        "庚辰",
+        "癸巳"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy.test.mjs:1",
+      "pillars": [
+        "丙午",
+        "癸巳",
+        "庚午",
+        "戊辰"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy.test.mjs:2",
+      "pillars": [
+        "癸卯",
+        "戊午",
+        "丙午",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy.test.mjs:3",
+      "pillars": [
+        "癸巳",
+        "戊午",
+        "丙午",
+        "癸亥"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy.test.mjs:4",
+      "pillars": [
+        "癸巳",
+        "戊午",
+        "庚辰",
+        "丙午"
+      ]
+    },
+    {
+      "id": "fixture:operational-policy.test.mjs:5",
+      "pillars": [
+        "癸巳",
+        "戊子",
+        "丙午",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "fixture:pressure-relief-comparison.test.mjs:0",
+      "pillars": [
+        "甲辰",
+        "丁卯",
+        "壬辰",
+        "乙卯"
+      ]
+    },
+    {
+      "id": "fixture:quality-comparison.test.mjs:0",
+      "pillars": [
+        "庚申",
+        "乙酉",
+        "癸未",
+        "乙卯"
+      ]
+    },
+    {
+      "id": "fixture:quality-comparison.test.mjs:1",
+      "pillars": [
+        "甲寅",
+        "丁丑",
+        "甲戌",
+        "己巳"
+      ]
+    },
+    {
+      "id": "fixture:quality-comparison.test.mjs:2",
+      "pillars": [
+        "甲辰",
+        "丁卯",
+        "壬辰",
+        "乙亥"
+      ]
+    },
+    {
+      "id": "fixture:quality-comparison.test.mjs:3",
+      "pillars": [
+        "甲辰",
+        "丁卯",
+        "壬辰",
+        "辛亥"
+      ]
+    },
+    {
+      "id": "fixture:quality-policy.test.mjs:0",
+      "pillars": [
+        "丙戌",
+        "戊戌",
+        "癸巳",
+        "壬戌"
+      ]
+    },
+    {
+      "id": "fixture:quality-policy.test.mjs:1",
+      "pillars": [
+        "丙辰",
+        "己丑",
+        "甲午",
+        "丙寅"
+      ]
+    },
+    {
+      "id": "fixture:quality-policy.test.mjs:2",
+      "pillars": [
+        "戊辰",
+        "己丑",
+        "甲午",
+        "丙寅"
+      ]
+    },
+    {
+      "id": "fixture:quality-policy.test.mjs:3",
+      "pillars": [
+        "甲寅",
+        "丁丑",
+        "甲戌",
+        "己巳"
+      ]
+    },
+    {
+      "id": "fixture:request-observation.test.mjs:0",
+      "pillars": [
+        "丙辰",
+        "己丑",
+        "甲午",
+        "丙寅"
+      ]
+    },
+    {
+      "id": "fixture:retention-evidence.test.mjs:0",
+      "pillars": [
+        "壬子",
+        "甲寅",
+        "丁卯",
+        "庚辰"
+      ]
+    },
+    {
+      "id": "fixture:retention-evidence.test.mjs:1",
+      "pillars": [
+        "癸丑",
+        "戊午",
+        "丙午",
+        "乙未"
+      ]
+    },
+    {
+      "id": "fixture:source-arguments.test.mjs:0",
+      "pillars": [
+        "己酉",
+        "丙子",
+        "癸未",
+        "戊午"
+      ]
+    },
+    {
+      "id": "fixture:source-arguments.test.mjs:1",
+      "pillars": [
+        "甲子",
+        "庚午",
+        "己丑",
+        "甲子"
+      ]
+    },
+    {
+      "id": "fixture:v3-evaluation-contract.test.mjs:0",
+      "pillars": [
+        "甲子",
+        "甲戌",
+        "己卯",
+        "己巳"
+      ]
+    },
+    {
+      "id": "fixture:v3-evaluation-contract.test.mjs:1",
+      "pillars": [
+        "甲子",
+        "甲戌",
+        "己卯",
+        "己未"
+      ]
+    },
+    {
+      "id": "fixture:wei-competition-policy.test.mjs:0",
+      "pillars": [
+        "丁丑",
+        "辛亥",
+        "丙午",
+        "辛卯"
+      ]
+    },
+    {
+      "id": "fixture:wei-competition-policy.test.mjs:1",
+      "pillars": [
+        "壬寅",
+        "丁未",
+        "壬子",
+        "丁未"
+      ]
+    },
+    {
+      "id": "fixture:wei-competition-policy.test.mjs:2",
+      "pillars": [
+        "壬辰",
+        "丁未",
+        "甲子",
+        "己巳"
+      ]
+    },
+    {
+      "id": "fixture:wei-competition-policy.test.mjs:3",
+      "pillars": [
+        "己丑",
+        "辛亥",
+        "丙午",
+        "辛卯"
+      ]
+    },
+    {
+      "id": "fixture:wei-competition-policy.test.mjs:4",
+      "pillars": [
+        "甲戌",
+        "丁丑",
+        "甲申",
+        "己巳"
+      ]
+    },
+    {
+      "id": "fixture:wei-competition-policy.test.mjs:5",
+      "pillars": [
+        "甲戌",
+        "丁卯",
+        "壬午",
+        "丁未"
+      ]
+    },
+    {
+      "id": "fixture:wei-formation-policy.test.mjs:0",
+      "pillars": [
+        "丙午",
+        "戊戌",
+        "丁亥",
+        "壬寅"
+      ]
+    },
+    {
+      "id": "fixture:wei-formation-policy.test.mjs:1",
+      "pillars": [
+        "壬寅",
+        "丁未",
+        "壬子",
+        "丁未"
+      ]
+    },
+    {
+      "id": "fixture:wei-formation-policy.test.mjs:2",
+      "pillars": [
+        "庚戌",
+        "戊子",
+        "辛未",
+        "丙申"
+      ]
+    },
+    {
+      "id": "fixture:wei-formation-policy.test.mjs:3",
+      "pillars": [
+        "甲申",
+        "癸酉",
+        "乙丑",
+        "庚辰"
+      ]
+    },
+    {
+      "id": "fixture:wei-formation-policy.test.mjs:4",
+      "pillars": [
+        "甲辰",
+        "丙子",
+        "辛丑",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "fixture:wei-formation-policy.test.mjs:5",
+      "pillars": [
+        "辛亥",
+        "庚子",
+        "丙寅",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "fixture:wei-pattern-policy.test.mjs:0",
+      "pillars": [
+        "庚戌",
+        "戊子",
+        "辛未",
+        "丙申"
+      ]
+    },
+    {
+      "id": "fixture:wei-pattern-policy.test.mjs:1",
+      "pillars": [
+        "甲子",
+        "戊辰",
+        "丙申",
+        "辛卯"
+      ]
+    },
+    {
+      "id": "fixture:wei-pattern-policy.test.mjs:2",
+      "pillars": [
+        "甲戌",
+        "丁丑",
+        "甲申",
+        "己巳"
+      ]
+    },
+    {
+      "id": "fixture:wei-pattern-policy.test.mjs:3",
+      "pillars": [
+        "甲辰",
+        "丙子",
+        "辛丑",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "fixture:wei-pattern-policy.test.mjs:4",
+      "pillars": [
+        "辛酉",
+        "丙申",
+        "乙丑",
+        "庚辰"
+      ]
+    },
+    {
+      "id": "L01",
+      "pillars": [
+        "戊寅",
+        "乙卯",
+        "丁未",
+        "壬寅"
+      ]
+    },
+    {
+      "id": "L02",
+      "pillars": [
+        "癸亥",
+        "壬戌",
+        "辛酉",
+        "丙申"
+      ]
+    },
+    {
+      "id": "L03",
+      "pillars": [
+        "丙戌",
+        "癸巳",
+        "戊午",
+        "丁巳"
+      ]
+    },
+    {
+      "id": "L04",
+      "pillars": [
+        "辛亥",
+        "癸巳",
+        "戊午",
+        "丙辰"
+      ]
+    },
+    {
+      "id": "L05",
+      "pillars": [
+        "癸巳",
+        "丁巳",
+        "戊午",
+        "丁巳"
+      ]
+    },
+    {
+      "id": "L06",
+      "pillars": [
+        "甲子",
+        "丙寅",
+        "己丑",
+        "甲子"
+      ]
+    },
+    {
+      "id": "L07",
+      "pillars": [
+        "壬寅",
+        "丁未",
+        "丙申",
+        "丁酉"
+      ]
+    },
+    {
+      "id": "L08",
+      "pillars": [
+        "己酉",
+        "戊辰",
+        "癸酉",
+        "丙辰"
+      ]
+    },
+    {
+      "id": "M01",
+      "pillars": [
+        "庚午",
+        "戊寅",
+        "己酉",
+        "甲子"
+      ]
+    },
+    {
+      "id": "M02",
+      "pillars": [
+        "戊子",
+        "庚申",
+        "乙丑",
+        "壬午"
+      ]
+    },
+    {
+      "id": "M03",
+      "pillars": [
+        "甲戌",
+        "乙亥",
+        "乙亥",
+        "庚辰"
+      ]
+    },
+    {
+      "id": "M04",
+      "pillars": [
+        "戊午",
+        "庚申",
+        "乙丑",
+        "戊寅"
+      ]
+    },
+    {
+      "id": "v5-fixture:operational-policy-v5.test.mjs:0",
+      "pillars": [
+        "壬寅",
+        "丁未",
+        "丙申",
+        "丁酉"
+      ]
+    },
+    {
+      "id": "v5-fixture:operational-policy-v5.test.mjs:1",
+      "pillars": [
+        "己酉",
+        "戊辰",
+        "癸酉",
+        "丙辰"
+      ]
+    },
+    {
+      "id": "v5-fixture:operational-policy-v5.test.mjs:2",
+      "pillars": [
+        "庚午",
+        "戊寅",
+        "己酉",
+        "甲子"
+      ]
+    },
+    {
+      "id": "v5-fixture:operational-policy-v5.test.mjs:3",
+      "pillars": [
+        "戊子",
+        "庚申",
+        "乙丑",
+        "壬午"
+      ]
+    },
+    {
+      "id": "v5-fixture:operational-policy-v5.test.mjs:4",
+      "pillars": [
+        "戊寅",
+        "乙卯",
+        "丁未",
+        "壬寅"
+      ]
+    },
+    {
+      "id": "v5-fixture:operational-policy-v5.test.mjs:5",
+      "pillars": [
+        "甲子",
+        "丁卯",
+        "壬申",
+        "乙巳"
+      ]
+    },
+    {
+      "id": "v5-fixture:operational-policy-v5.test.mjs:6",
+      "pillars": [
+        "癸亥",
+        "壬戌",
+        "辛酉",
+        "丙申"
+      ]
+    },
+    {
+      "id": "v5-fixture:operational-policy-v5.test.mjs:7",
+      "pillars": [
+        "辛亥",
+        "庚子",
+        "丙寅",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "v5-fixture:v4-evaluation-contract.test.mjs:0",
+      "pillars": [
+        "己丑",
+        "辛亥",
+        "丙午",
+        "辛卯"
+      ]
+    },
+    {
+      "id": "v5-fixture:v4-evaluation-contract.test.mjs:1",
+      "pillars": [
+        "甲子",
+        "丁卯",
+        "壬辰",
+        "辛亥"
+      ]
+    },
+    {
+      "id": "v5-fixture:v4-evaluation-contract.test.mjs:2",
+      "pillars": [
+        "甲子",
+        "甲戌",
+        "己卯",
+        "己巳"
+      ]
+    },
+    {
+      "id": "v5-fixture:v4-evaluation-contract.test.mjs:3",
+      "pillars": [
+        "甲子",
+        "甲戌",
+        "己卯",
+        "己未"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-nonday-competition-policy.test.mjs:0",
+      "pillars": [
+        "壬午",
+        "丁未",
+        "丙申",
+        "丁酉"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-nonday-competition-policy.test.mjs:1",
+      "pillars": [
+        "壬寅",
+        "丁巳",
+        "丙申",
+        "丁酉"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-nonday-competition-policy.test.mjs:2",
+      "pillars": [
+        "壬寅",
+        "丁未",
+        "丙申",
+        "丁酉"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-nonday-competition-policy.test.mjs:3",
+      "pillars": [
+        "壬寅",
+        "丁未",
+        "丙申",
+        "己酉"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-nonday-competition-policy.test.mjs:4",
+      "pillars": [
+        "壬寅",
+        "丁未",
+        "戊申",
+        "丁酉"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-nonday-competition-policy.test.mjs:5",
+      "pillars": [
+        "甲戌",
+        "丁卯",
+        "壬午",
+        "丁未"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-seasonal-quality-policy.test.mjs:0",
+      "pillars": [
+        "己亥",
+        "壬戌",
+        "辛酉",
+        "丙申"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-seasonal-quality-policy.test.mjs:1",
+      "pillars": [
+        "己酉",
+        "戊辰",
+        "癸酉",
+        "丙寅"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-seasonal-quality-policy.test.mjs:2",
+      "pillars": [
+        "己酉",
+        "戊辰",
+        "癸酉",
+        "丙辰"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-seasonal-quality-policy.test.mjs:3",
+      "pillars": [
+        "戊子",
+        "庚申",
+        "乙丑",
+        "壬午"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-seasonal-quality-policy.test.mjs:4",
+      "pillars": [
+        "戊戌",
+        "庚申",
+        "乙丑",
+        "壬午"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-seasonal-quality-policy.test.mjs:5",
+      "pillars": [
+        "戊辰",
+        "庚申",
+        "乙丑",
+        "壬午"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-seasonal-quality-policy.test.mjs:6",
+      "pillars": [
+        "癸亥",
+        "壬戌",
+        "辛酉",
+        "丙子"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-seasonal-quality-policy.test.mjs:7",
+      "pillars": [
+        "癸亥",
+        "壬戌",
+        "辛酉",
+        "丙申"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-sufficiency-policy.test.mjs:0",
+      "pillars": [
+        "庚午",
+        "戊寅",
+        "己酉",
+        "甲子"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-sufficiency-policy.test.mjs:1",
+      "pillars": [
+        "庚寅",
+        "乙卯",
+        "丁未",
+        "壬寅"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-sufficiency-policy.test.mjs:2",
+      "pillars": [
+        "戊午",
+        "乙卯",
+        "丁未",
+        "壬寅"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-sufficiency-policy.test.mjs:3",
+      "pillars": [
+        "戊寅",
+        "乙卯",
+        "丁未",
+        "壬寅"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-sufficiency-policy.test.mjs:4",
+      "pillars": [
+        "戊寅",
+        "乙卯",
+        "丁未",
+        "壬辰"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-sufficiency-policy.test.mjs:5",
+      "pillars": [
+        "戊辰",
+        "乙卯",
+        "己巳",
+        "甲子"
+      ]
+    },
+    {
+      "id": "v5-fixture:xu-sufficiency-policy.test.mjs:6",
+      "pillars": [
+        "辛酉",
+        "乙卯",
+        "己巳",
+        "甲子"
+      ]
+    }
+  ]
+}
