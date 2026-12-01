@@ -18,7 +18,8 @@ if (view.status === 'conditional' || view.status === 'partial') {
 ```
 
 Scope: calendar, basic natal/relationship, movement, representative V4
-strength, V10 pattern, V1 synthesis, V4 transit and S1 module envelopes
+strength, V10 pattern, V1 synthesis, V4 transit, S3 temporal context,
+S4 shinsal observations and all seven facade module envelopes
 have explicit declarations. Deep research evidence not yet stabilized is
 unknown; historical research exports are retained with opaque call
 signatures and unknown results, not fabricated complete schemas.

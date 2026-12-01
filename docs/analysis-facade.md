@@ -42,11 +42,13 @@ const result = analyzeSaju({
   Uses useful-element-transit-v4 and movement-minute-v6; lunar birth is
   converted to the existing chart's solar date for those policies.
   Existing civil-year decade bands, range restrictions and unavailability
-  remain. No exact decade transition, monthly/day transit or shinsal yet.
+  remain. No exact decade transition. Annual useful-element transit is distinct from the neutral temporal module.
+- `temporal`: provide `temporal: {target:{y,m,d,hh,mm,timeBasis:'UTC+09:00'}}`. Optional gender enables decade bands; year/month/day layers are neutral observations. See [temporal context](temporal-context-v1.md).
+- `shinsal`: independent traditional correspondences with explicit basis and position coverage. See [shinsal observations](shinsal-v1.md). Both modules withhold personal observations on provisional charts; missing hour restricts coverage. No effects or scores.
 - Raw detailed module payloads can be large. Treat results as read-only;
   no global memoization, hidden evidence injection, new scoring,
   final selection or predictive-validity claim. Performance budgets
-  and compact typed schema are separate S2/S5 work.
+  are separate release checks. S2 public declarations are available; detailed research evidence remains opaque.
 
 Native tests check legacy calendar/natal parity, input validation,
 partial/provisional scope, shared birth-aware policy parity and lunar
@@ -55,3 +57,21 @@ before a new baseline is accepted. Original frozen SHA stays immutable.
 
 
 See [public TypeScript contract](public-types.md) for literal module inference, dynamic requests and conditional-result narrowing.
+
+## P0 product-readiness audit (2026-12-01)
+
+Audited main 3c57e8a249410510c52e7702b307fa4721b1be59: 316 files under src, 222 files under test (including fixtures); seven package entry paths (root plus six subpaths). The facade registry is the supported integration baseline, not the union of every historical research export.
+
+| Module | Fixed policy | Consumer-safe interpretation |
+| --- | --- | --- |
+| natal | natal-observations-v1 | calendar and neutral natal observations; partial hour coverage |
+| strength | strength-multiaxis-v4 | conditional ordinary-chart direction; null normal |
+| pattern | pattern-outcome-decision-v10 | evidence and conditional routes; release-owned abstention |
+| usefulElement | useful-element-synthesis-v1 | separate method hypotheses; no final selection |
+| transit | useful-element-transit-v4 | annual/decadal conditional evidence; requires gender and range |
+| temporal | temporal-context-v1 | neutral year/month/day and optional decade layers |
+| shinsal | shinsal-observations-v1 | traditional lookup with provenance and coverage; no effects |
+
+Found stale S1 docs stating monthly/day transit and shinsal absent despite implemented S3/S4 modules. Updated current facade and public type documentation. Added all-seven composition parity and partial/provisional cross-module checks to existing native test file (no domain-manifest change). New branch-only smoke workflow exercises facade, temporal, shinsal, export declarations, architecture/layout and pack inspection. This is not the full release gate. No runtime source, type declaration, policy or consumer pin changes. H7/H8 research branches not merged. Final H8 corrected replay 47/47 at 51a690e2de20f5c07883333ec77ea7f73e73cb19, run 46653542223/job 142663794209.
+
+Release blockers remain: full native and real consumer receipts for the intended pin, license/provenance clearance, and no validated categorical effect authority. Next use measured smoke results and inspect actual pinned consumer integrations before introducing new public projection or changing types. No claim of passing new smoke CI until logs arrive.

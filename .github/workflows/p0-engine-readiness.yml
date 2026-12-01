@@ -1,0 +1,36 @@
+name: P0 engine readiness smoke
+on:
+  push:
+    branches:
+      - work/p0-engine-readiness
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node --test test/analysis.test.mjs test/temporal-context.test.mjs test/shinsal.test.mjs test/public-types.test.mjs
+      - run: node scripts/audit-architecture.mjs > /tmp/saju-architecture.json
+      - run: node scripts/audit-layout.mjs
+      - run: npm pack --dry-run --json > /tmp/saju-pack.json
+      - run: |
+          node --input-type=module -e '
+            import {readFileSync} from "node:fs";
+            import assert from "node:assert/strict";
+            const p=JSON.parse(readFileSync("package.json","utf8"));
+            const pack=JSON.parse(readFileSync("/tmp/saju-pack.json","utf8"))[0];
+            const paths=new Set(pack.files.map(f=>f.path));
+            const required=Object.values(p.exports).flatMap(e=>[e.import,e.types]).map(x=>x.slice(2));
+            assert.ok(required.every(x=>paths.has(x)));
+            assert.ok([...paths].every(x=>!x.startsWith("research/")&&!x.startsWith("test/")));
+            const a=JSON.parse(readFileSync("/tmp/saju-architecture.json","utf8"));
+            console.log("P0_READINESS "+JSON.stringify({sourceFiles:a.sourceFiles,edges:a.edges,publicEntries:a.publicEntries.length,missing:a.missing.length,violations:a.violations.length,cycles:a.cycles.length,dynamicUnknown:a.dynamicUnknown.length,packedFiles:paths.size,packedBytes:pack.size,exportTargets:required.length,private:p.private}));
+          '
