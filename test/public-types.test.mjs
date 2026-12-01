@@ -15,3 +15,25 @@ test('package types cover every root runtime export without inventing values',()
  const movement=body.split('export const movementV6:{')[1].split('\n};')[0];
  for(const name of Object.keys(api.movementV6))assert.match(movement,new RegExp('\\b'+name+'\\s*[:(]'),name);
 });
+
+test('every narrow entry has the exact runtime value declaration surface',async()=>{
+ const p=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
+ for(const [key,entry] of Object.entries(p.exports)){
+  if(key==='.')continue;
+  assert.equal(entry.default,entry.import,key);
+  const body=readFileSync(new URL('../'+entry.types.slice(2),import.meta.url),'utf8');
+  const names=[
+   ...[...body.matchAll(/^export (?:function|class|const) (\w+)/gm)].map(m=>m[1]),
+   ...[...body.matchAll(/^export\s*\{([^}]+)\}\s*from\s*['"][^'"]+['"];/gm)].flatMap(m=>m[1].split(',').map(n=>n.trim()).filter(Boolean).map(n=>n.split(/\s+as\s+/).at(-1)))
+  ];
+  assert.equal(new Set(names).size,names.length,key+' duplicate declarations');
+  const runtime=await import(p.name+'/'+key.slice(2));
+  assert.deepEqual(names.sort(),Object.keys(runtime).sort(),key);
+ }
+});
+test('movement namespace declarations do not invent or omit members',()=>{
+ const body=readFileSync(new URL('../types/index.d.ts',import.meta.url),'utf8');
+ const movement=body.split('export const movementV6:{')[1].split('\n};')[0];
+ const names=[...movement.matchAll(/(?:^|;|\n)\s*(\w+)\s*(?=[:(])/g)].map(m=>m[1]);
+ assert.deepEqual([...new Set(names)].sort(),Object.keys(api.movementV6).sort());
+});
