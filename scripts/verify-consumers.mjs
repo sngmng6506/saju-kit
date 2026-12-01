@@ -1,8 +1,9 @@
 import {execFileSync} from 'node:child_process';
-import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync,readdirSync,existsSync} from 'node:fs';
+import {mkdtempSync,readFileSync,rmSync,readdirSync,existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {resolve,dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {installPreparedMovement} from './lib/consumer-candidate.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const git=(cwd,...args)=>execFileSync('git',args,{cwd,encoding:'utf8',maxBuffer:16*1024*1024}).trim();
@@ -41,27 +42,16 @@ try{
   if(!readFileSync(join(work,'package-lock.json')).equals(lock))throw new Error('Consumer lock changed');
   npm(work,'run','check');
  }else{
-  const pinFile=join(work,'scripts','saju-kit-pin.json'),pin=JSON.parse(readFileSync(pinFile,'utf8'));
   runRentTests(work);
   console.log(JSON.stringify({mode,consumerSha,candidate,stage:'candidate'}));
-  const oldToken='kit-'+pin.commit.slice(0,7),newToken='kit-'+candidate.slice(0,7),vendor='site/saju/lib/'+newToken;
-  if(oldToken===newToken)throw new Error('Candidate already pinned; baseline only');
-  const files={};
-  for(const line of list(root,'ls-tree','-r',candidate,'src')){
-   const m=line.match(/^100644 blob ([a-f0-9]{40})\tsrc\/(.+)$/);
-   if(!m||! /^(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.js$/.test(m[2]))throw new Error('Unsupported candidate source entry: '+line);
-   const [,hash,name]=m;files[name]=hash;
-   const target=join(work,vendor,name);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,sourceBytes(candidate,'src/'+name));
-  }
-  if(!Object.keys(files).length)throw new Error('Empty candidate source');
-  for(const path of list(work,'grep','-l',oldToken,'--','site','scripts','tests')){
-   if(path=== 'scripts/saju-kit-pin.json'||path.startsWith(pin.vendor+'/'))continue;
-   const p=join(work,path);writeFileSync(p,readFileSync(p,'utf8').replaceAll(oldToken,newToken));
-  }
-  writeFileSync(pinFile,JSON.stringify({...pin,commit:candidate,vendor,files},null,2)+'\n');
-  rmSync(join(work,pin.vendor),{recursive:true,force:true});
+  const prepare=join(work,'scripts','prepare-saju-update.mjs');
+  if(!existsSync(prepare))throw Error('Consumer checkout lacks prepared movement update contract');
+  const prepared=join(tmp,'prepared');
+  run(work,process.execPath,[prepare,root,candidate,prepared]);
+  const parity=installPreparedMovement({work,prepared,candidate,sourceBytes});
   run(work,process.execPath,['scripts/sync-saju-kit.mjs','--check']);
   runRentTests(work);
+  console.log(JSON.stringify({mode,consumerSha,candidate,stage:'movement-parity',parity}));
  }
  console.log(JSON.stringify({mode,consumerSha,candidate,status:'PASS',scope:mode==='friends'?'baseline and candidate tests/typecheck/build':'baseline and candidate native tests and vendor integrity'}));
 }finally{

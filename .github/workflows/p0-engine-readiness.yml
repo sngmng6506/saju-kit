@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
-      - run: node --test test/analysis.test.mjs test/temporal-context.test.mjs test/shinsal.test.mjs test/public-types.test.mjs
+      - run: node --test test/analysis.test.mjs test/temporal-context.test.mjs test/shinsal.test.mjs test/public-types.test.mjs test/consumer-candidate.test.mjs
       - run: node scripts/audit-architecture.mjs > /tmp/saju-architecture.json
       - run: node scripts/audit-layout.mjs
       - run: npm pack --dry-run --json > /tmp/saju-pack.json
