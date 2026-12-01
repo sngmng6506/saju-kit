@@ -1,0 +1,371 @@
+{
+  "version": "transformation-textual-holdout-v1",
+  "frozenPolicyCommit": "4a6e2ef15df879c41749d8a7fd683776f777128b",
+  "selection": "Source-first candidate inventory; no predictions inspected before label commit. Exclude exact or one-pillar neighbors of development charts, group labels, alternate canonical targets, transcription ambiguity and unclear labels. Not random, not blinded, no empirical gold.",
+  "sources": {
+    "shenfeng": {
+      "author": "Zhang Nan",
+      "chapter": "從化格",
+      "witnesses": [
+        "https://zh.wikisource.org/zh-hant/神峰通考",
+        "https://www.keepds.com/book/read?bo=shenfengtongkao"
+      ]
+    },
+    "sanming": {
+      "author": "Wan Minying",
+      "chapter": "化象",
+      "witnesses": [
+        "https://zh.wikisource.org/zh-hans/三命通會_(四庫全書本)/卷06",
+        "https://www.shidianguji.com/book/SK1610/chapter/1kf5v7gfo5c1f"
+      ]
+    },
+    "xu": {
+      "author": "Xu Lewu (quoting Ditiansui Zhengyi)",
+      "chapter": "論十干合而不合",
+      "witnesses": [
+        "https://www.suanzhun.net/book/317.html",
+        "https://dao.time.actor/ziping-zhenquan-pingzhu/juan-2"
+      ]
+    },
+    "ren": {
+      "author": "Ren Tieqiao commentary",
+      "chapter": "恩怨 / 情意 (passage on 有情而反無情)",
+      "witnesses": [
+        "https://83943.cn/index/guji/read?cid=425&id=6",
+        "https://www.arteducation.com.tw/guwen/bookv_16306.html"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "sourceId": "shenfeng",
+      "pillars": [
+        "癸巳",
+        "丁巳",
+        "癸酉",
+        "戊午"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "year:hour",
+        "day:hour"
+      ],
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "pair-group",
+        "anchor": "戊癸化火之格"
+      },
+      "exclusion": "group-label",
+      "note": "Source does not select a unique Gui."
+    },
+    {
+      "id": "H02",
+      "sourceId": "shenfeng",
+      "pillars": [
+        "癸亥",
+        "癸亥",
+        "癸亥",
+        "戊午"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "year:hour",
+        "month:hour",
+        "day:hour"
+      ],
+      "sourceReading": {
+        "formation": null,
+        "quality": null,
+        "certainty": "contextual",
+        "scope": "pair-group",
+        "anchor": "生於十月不得令"
+      },
+      "exclusion": "unclear-label",
+      "note": "Narrative and seasonal statement do not explicitly determine formation."
+    },
+    {
+      "id": "H03",
+      "sourceId": "shenfeng",
+      "pillars": [
+        "甲戌",
+        "丁卯",
+        "壬寅",
+        "甲辰"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "month:day"
+      ],
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "丁壬化木之象"
+      },
+      "exclusion": null,
+      "note": null
+    },
+    {
+      "id": "H04",
+      "sourceId": "shenfeng",
+      "pillars": [
+        "辛亥",
+        "辛丑",
+        "丙子",
+        "己亥"
+      ],
+      "target": "water",
+      "candidateIds": [
+        "year:day",
+        "month:day"
+      ],
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "pair-group",
+        "anchor": "丙辛化水之相"
+      },
+      "exclusion": "group-label",
+      "note": "No unique Xin selected."
+    },
+    {
+      "id": "H05",
+      "sourceId": "shenfeng",
+      "pillars": [
+        "丙戌",
+        "庚寅",
+        "辛巳",
+        "甲午"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "year:day"
+      ],
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "丙辛從火"
+      },
+      "exclusion": "alternate-target",
+      "note": "Source describes following fire, not canonical Bing-Xin water."
+    },
+    {
+      "id": "H06",
+      "sourceId": "shenfeng",
+      "pillars": [
+        "己未",
+        "丙寅",
+        "丁巳",
+        "壬寅"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "丁壬化木之相"
+      },
+      "exclusion": null,
+      "note": null
+    },
+    {
+      "id": "H07",
+      "sourceId": "shenfeng",
+      "pillars": [
+        "丁酉",
+        "丙午",
+        "丁巳",
+        "壬寅"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "year:hour",
+        "day:hour"
+      ],
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "pair-group",
+        "anchor": "丁壬從火"
+      },
+      "exclusion": "alternate-target",
+      "note": "Source describes following fire, not canonical Ding-Ren wood."
+    },
+    {
+      "id": "H08",
+      "sourceId": "shenfeng",
+      "pillars": [
+        "甲子",
+        "丁卯",
+        "壬申",
+        "乙巳"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "month:day"
+      ],
+      "sourceReading": {
+        "formation": "not-transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "化木不成"
+      },
+      "exclusion": null,
+      "note": null
+    },
+    {
+      "id": "H09",
+      "sourceId": "sanming",
+      "pillars": [
+        "甲寅",
+        "己巳",
+        "甲戌",
+        "壬申"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "year:month",
+        "month:day"
+      ],
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "pair-group",
+        "anchor": "化土"
+      },
+      "exclusion": "transcription-and-group",
+      "note": "Electronic witnesses differ on 己/巳; normalized chart retained only in exclusion ledger."
+    },
+    {
+      "id": "H10",
+      "sourceId": "sanming",
+      "pillars": [
+        "甲戌",
+        "甲寅",
+        "癸巳",
+        "戊午"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "化氣得時得位"
+      },
+      "exclusion": null,
+      "note": null
+    },
+    {
+      "id": "H11",
+      "sourceId": "xu",
+      "pillars": [
+        "丁亥",
+        "壬寅",
+        "丙子",
+        "丁酉"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "year:month",
+        "month:hour"
+      ],
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "pair-group",
+        "anchor": "必然化木"
+      },
+      "exclusion": "group-label",
+      "note": "Adjacent pair likely intended but group annotation conservative."
+    },
+    {
+      "id": "H12",
+      "sourceId": "xu",
+      "pillars": [
+        "癸巳",
+        "戊午",
+        "丙午",
+        "庚寅"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "year:month"
+      ],
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "必然化火"
+      },
+      "exclusion": "near-development",
+      "note": "One pillar from G02; same source lineage possible."
+    },
+    {
+      "id": "H13",
+      "sourceId": "xu",
+      "pillars": [
+        "庚申",
+        "乙酉",
+        "丁丑",
+        "庚戌"
+      ],
+      "target": "metal",
+      "candidateIds": [
+        "year:month",
+        "month:hour"
+      ],
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "pair-group",
+        "anchor": "亦為化金"
+      },
+      "exclusion": "group-label",
+      "note": null
+    },
+    {
+      "id": "H14",
+      "sourceId": "ren",
+      "pillars": [
+        "乙未",
+        "庚辰",
+        "戊辰",
+        "丙辰"
+      ],
+      "target": "metal",
+      "candidateIds": [
+        "year:month"
+      ],
+      "sourceReading": {
+        "formation": "not-transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "合而不化"
+      },
+      "exclusion": null,
+      "note": null
+    }
+  ]
+}
