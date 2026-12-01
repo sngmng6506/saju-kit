@@ -33,7 +33,7 @@ export function reviewInterventionDependencies({generation,controls,bridge,sourc
    if(matched&&a.operation.some((op,i)=>{const id=a.requiredLegIds[i],legacy=key(id,'leg-operation'),canonical=a.kind==='protection'?key(id,'source-operation'):legacy;return !op||op.id!==legacy||op.sourceId!==sourceId||op.verified!==false||!signedStates.includes(op.state)||refs.filter(x=>x.legacyId===legacy&&x.canonicalId===canonical&&x.state===op.state).length!==1;}))return bad('operation-binding');
    const model=a.kind==='mediation'?mediation.get(a.pathId):null;
    if(a.kind==='mediation'){
-    if(!model||model.textualReliefState!==a.reliefState||model.actualRelief!==null||!Array.isArray(model.legs)||Array.from(model.legs).some(l=>!l||!valid(l.edgeId))||key(model.legs.map(l=>l.edgeId))!==key(a.requiredLegIds))return bad('mediation-binding');
+    if(!model||model.textualReliefState!==a.reliefState||model.actualRelief!==null||!['supported','unresolved'].includes(model.modelBackedConditionalReliefState)||!Array.isArray(model.legs)||Array.from(model.legs).some(l=>!l||!valid(l.edgeId))||key(model.legs.map(l=>l.edgeId))!==key(a.requiredLegIds))return bad('mediation-binding');
     used.add(a.pathId);
    }
    const resourceLegs=[];
@@ -71,5 +71,16 @@ export function reviewInterventionDependencies({generation,controls,bridge,sourc
    possibleSharedResourcePremiseIds:intersect(a.possibleResourcePremiseIds,b.possibleResourcePremiseIds),mandatorySharedResourcePremiseIds:intersect(a.mandatoryResourcePremiseIds,b.mandatoryResourcePremiseIds),
    modeledResourceCoverage:a.modeledResourceCoverage&&b.modeledResourceCoverage,independenceState:'unresolved',contentionState:'unresolved',jointSufficiencyState:'unresolved',allocation:null});
  }
- return {...base,status:expected,completeHour,sourceId,routes,pairs,limitations:['native-frontier-only','mandatory-within-enumerated-paths-not-physical-necessity','shared-reference-not-contention','disjoint-references-not-independence','no-additive-or-joint-sufficiency','protection-resource-coverage-open']};
+ // Global incidence inventory preserves higher-order sharing; pairwise
+ // overlap is never used as a substitute for joint resource feasibility.
+ const sharedReferences=[];
+ for(const [kind,possible,mandatory] of [['operation','operationPremiseIds','operationPremiseIds'],['root','possibleRootIds','mandatoryRootIds'],['resource-premise','possibleResourcePremiseIds','mandatoryResourcePremiseIds']]){
+  const ids=unique(routes.flatMap(r=>r[possible]));
+  for(const id of ids){
+   const users=routes.filter(r=>r[possible].includes(id));
+   if(users.length<2)continue;
+   sharedReferences.push({kind,id,pathIds:users.map(r=>r.pathId),mandatoryPathIds:users.filter(r=>r[mandatory].includes(id)).map(r=>r.pathId),threatIds:unique(users.map(r=>r.edgeId)),independenceState:'unresolved',allocation:null});
+  }
+ }
+ return {...base,status:expected,completeHour,sourceId,routes,pairs,sharedReferences,limitations:['native-frontier-only','mandatory-within-enumerated-paths-not-physical-necessity','shared-reference-not-contention','disjoint-references-not-independence','no-additive-or-joint-sufficiency','protection-resource-coverage-open']};
 }
