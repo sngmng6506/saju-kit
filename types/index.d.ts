@@ -63,7 +63,9 @@ type HasModule<M extends readonly unknown[],K> = M extends readonly [infer H,...
 type Guaranteed<M extends readonly AnalysisModule[]> = {[K in M[number]]:[HasModule<M,K>] extends [true]?K:never}[M[number]];
 export type AnalysisResult<M extends readonly AnalysisModule[]> = {version:'saju-analysis-v1';metadata:{birthBasis:BirthBasis;completeHour:boolean;timezone:Timezone;requestedModules:M[number][];selectionAuthority:false};chart:SajuChart;modules:Partial<Pick<AnalysisModules,M[number]>> & Pick<AnalysisModules,Guaranteed<M>>;limitations:string[]};
 type AnalysisBase = {birth:BirthInput;policy?:'saju-analysis-v1'};
+type HasDuplicate<M extends readonly AnalysisModule[]> = M extends readonly [infer H extends AnalysisModule,...infer T extends readonly AnalysisModule[]] ? [H] extends [Guaranteed<T>] ? true : HasDuplicate<T> : false;
 type AnalysisRequest<M extends readonly AnalysisModule[]> = AnalysisBase & {modules:M} &
+ ([M] extends [readonly []] ? never : [HasDuplicate<M>] extends [true] ? never : unknown) &
  (Exclude<M[number],'natal'> extends never ? {birthBasis?:BirthBasis} : {birthBasis:BirthBasis}) &
  ('transit' extends M[number] ? {gender:Gender;transit:{fromYear:number;toYear:number}} : {gender?:Gender;transit?:{fromYear:number;toYear:number}}) &
  ('temporal' extends M[number] ? {temporal:{target:TemporalInstant}} : {temporal?:{target:TemporalInstant}});
