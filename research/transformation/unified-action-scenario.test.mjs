@@ -62,3 +62,25 @@ for(const [name,mutate] of [
  ['wrong element',f=>f.recipientContext.actions[0].recipientElement='earth'],
  ['actual reception promoted',f=>f.recipientContext.actions[0].actualReceptionState='supported']
 ])test(name+' rejected',()=>{const f=fixture();mutate(f);assert.equal(review(f).status,'invalid-evidence');});
+test('two mediation routes share a root without proving joint sufficiency',()=>{
+ const f=fixture(),source='visible:year',helper='visible:hour',target='visible:day';
+ f.shared.occurrences.push({occurrenceId:helper,layer:'visible',element:'water'});
+ const extra=[[source,helper,'metal','water','sk'],[helper,target,'water','wood','kt']];
+ for(const [from,to,sourceElement,recipientElement] of extra){
+  const e={edgeId:from+'>'+to,from,to,kind:'generate',effective:null};f.shared.actions.push(e);
+  f.recipientContext.actions.push({...e,sourceElement,recipientElement,completeHour:true,selectionAuthority:false,actualReceptionState:'unresolved',recipientCapacityState:'unresolved',localContextState:'supported'});
+ }
+ const r=f.replenishment;r.nodes.push({id:'k',element:'water',rootIds:[],occurrenceIds:[helper]});r.targets.push('k');
+ r.links.push({id:'sk',from:'s',to:'k',kind:'generate',actualOperationState:'unresolved'},{id:'kt',from:'k',to:'t',kind:'generate',actualOperationState:'unresolved'});
+ const mkPath=(nodeIds,linkIds)=>({rootId:'r',seedNodeId:'s',nodeIds,linkIds,requiredAssumptions:[key('slot-retained','r'),key('root-access','s','r'),...linkIds.map(id=>key('supply-operation',id))]});
+ r.network.pathAnalysis.targets.push({targetId:'k',alternatives:[mkPath(['s','k'],['sk'])],distinctRootIds:['r'],structurallyReachable:true,actualReplenishmentState:'unresolved'});
+ r.network.pathAnalysis.targets.find(t=>t.targetId==='t').alternatives.push(mkPath(['s','k','t'],['sk','kt']));
+ r.network.variables.push({id:key('supply-operation','sk')},{id:key('supply-operation','kt')});
+ const owner=f.control.actions[0],policy=f.interpositionPolicy.actions[0],pathId=key('mediation','hour:stem','year:stem','day:stem');
+ owner.routeReports.push({pathId,state:'supported',actualReliefState:'unresolved'});owner.observedCandidateIds.push(pathId);policy.pathIds.push(pathId);policy.sourceMatchedPathIds.push(pathId);
+ f.interpositionPolicy.paths.push({...f.interpositionPolicy.paths[0],pathId,helperId:helper,legEdgeIds:[source+'>'+helper,helper+'>'+target,owner.edgeId]});
+ textual(f);add(f,key(pathId,'obstruction'),'opposed');add(f,key(pathId,'sufficient-relief'));readiness(f);add(f,key('supply-operation','sk'));add(f,key('supply-operation','kt'));
+ const out=review(f);assert.equal(out.status,'diagnostic',out.reason);
+ assert.equal(out.bridge.actions[0].routes.length,2);assert.ok(out.bridge.actions[0].routes.every(q=>q.modelBackedConditionalReliefState==='supported'));
+ assert.equal(out.dependencies.pairs.length,1);assert.deepEqual(out.dependencies.pairs[0].mandatorySharedRootIds,['r']);assert.equal(out.dependencies.pairs[0].jointSufficiencyState,'unresolved');assert.equal(out.dependencies.actualRelief,null);
+});
