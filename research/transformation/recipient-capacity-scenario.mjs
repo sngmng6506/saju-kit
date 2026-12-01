@@ -5,7 +5,7 @@ import {signedAll,signedStates} from './signed-logic.mjs';
 export function reviewRecipientCapacity({edge,sourceId,premises=[]}={}){
  const base={version:'recipient-capacity-scenario-v1',decisionAuthority:false,actualReception:null,actualCapacity:null};
  const bad=reason=>({...base,status:'invalid-evidence',reason});
- if(!edge||typeof edge.edgeId!=='string'||!edge.edgeId||typeof edge.from!=='string'||typeof edge.to!=='string'||edge.from===edge.to||
+ if(!edge||typeof edge.from!=='string'||!edge.from.trim()||typeof edge.to!=='string'||!edge.to.trim()||edge.from===edge.to||edge.edgeId!==edge.from+'>'+edge.to||
  edge.selectionAuthority!==false||edge.effective!==null||edge.actualReceptionState!=='unresolved'||edge.recipientCapacityState!=='unresolved'||
  !signedStates.includes(edge.localContextState)||typeof edge.completeHour!=='boolean')return bad('generation-scope');
  const obligations=['recipient-context-compatible','adverse-excess-excluded'];
