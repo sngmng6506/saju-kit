@@ -48,7 +48,7 @@ try{
   const oldToken='kit-'+pin.commit.slice(0,7),newToken='kit-'+candidate.slice(0,7),vendor='site/saju/lib/'+newToken;
   if(pin.commit===candidate){
    run(work,process.execPath,['scripts/sync-saju-kit.mjs','--check']);
-   receipt={mode,consumerSha,candidate,status:'PASS',scope:'already-pinned candidate native tests and vendor integrity'};
+   receipt={mode,consumerSha,candidate,status:'PASS',scope:'baseline and candidate native tests and vendor integrity',verificationMode:'already-pinned'};
   }else{
   if(oldToken===newToken)throw new Error('Distinct engine commits share the vendor prefix; migration requires a distinct vendor path');
   const files={};
