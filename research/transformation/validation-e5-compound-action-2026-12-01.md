@@ -1,0 +1,12 @@
+# E5-1 — compound action reference graph
+
+## Design
+Reuse the native interaction dependency graph and its typed graph builder. Bind all visible generation/control edges to exact native action nodes and source/target occurrence links. Project ordered endpoint continuations (generate/control followed by generate/control) separately from route required-leg and addresses-threat references. Validate exact visible route coverage and native pressure-target binding; preserve the complete native graph alongside the compact projection for traceability to roots, supply, pressure, and combination references. Candidate bindings identify compound action nodes by typed identity. Shared route legs are reported by distinct consumers using the existing native helper. No endpoint chain or graph adjacency is an effective causal rule; actual effect, joint operation, and allocation remain unresolved. Hidden action and route coverage is open.
+
+## Verified execution
+- At 1e805f1533a523e5b9b5626ab39a8f034f1e0bcc, [run 46576499131](https://github.com/sngmng6506/saju-kit/actions/runs/46576499131): 619/619 passed, 0 failed/skipped/cancelled/todo, 10338.253 ms.
+- At 0976880df16e000ecc4ff1e94b2e0f640fa6dd99, [run 46576611345](https://github.com/sngmng6506/saju-kit/actions/runs/46576611345): 619/619 passed, 0 failed/skipped/cancelled/todo, 7889.851 ms. Exact checkout SHA verified in job log. 17 new tests: 9 projection/invalid evidence tests and 8 native integrated chart tests (mixed cyclic topology, two mediators, protection, no visible actions; complete/partial). Existing 602 research tests retained. The 8 native tests are included in the 17, not additional.
+- Real GitHub Actions checkout and standard Node.js 22.16.0 test runner: `node --test research/transformation/*.test.mjs`.
+
+## Next
+E5-2: distinguish endpoint topology cycles from relief prerequisite cycles, reuse native pressure closure, identify seedless dependency groups without assuming a circular proof establishes efficacy. E5-3: compose typed compound obligations, not an unreviewed numeric score. Actual efficacy, formation/maintenance and classification remain unresolved. Native graph is a trusted upstream structural inventory, not an independently proved complete causal graph. Synthetic structural charts are not verified birth dates or classical outcome labels. Repository-wide npm test and consumers were not run; main/public API unchanged. Documentation-only commit is not counted as a separate validated run.
