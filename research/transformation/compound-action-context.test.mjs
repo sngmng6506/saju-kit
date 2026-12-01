@@ -53,6 +53,11 @@ for(const partial of [false,true])for(const [name,stems,branches] of [
  assert.equal(r.status,partial?'partial':'diagnostic',JSON.stringify(r.issues));
  const n=r.stages.natalActions,c=n.compoundActionContext;
  assert.equal(c.status,r.status);
+ const native=n.nativeInteractionDependencies;
+ assert.equal(c.nativeGraphRef.owner,native.version);
+ assert.equal(c.nativeGraphRef.nodeCount,native.nodes.length);
+ assert.equal(c.nativeGraphRef.linkCount,native.links.length);
+ assert.ok(c.nodes.every(x=>native.nodes.some(y=>y.id===x.id)));
  assert.equal(c.actualEffect,null);assert.equal(c.jointOperationState,'unresolved');
  assert.deepEqual(c.nodes.filter(x=>x.kind==='action').map(x=>x.ref).sort(),[...n.recipientContext.actions,...n.controlContext.actions].map(x=>x.edgeId).sort());
  assert.deepEqual(c.routeBindings.map(x=>x.pathId).sort(),n.unifiedActionBaseline.dependencies.routes.map(x=>x.pathId).sort());
