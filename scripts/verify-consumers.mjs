@@ -43,11 +43,18 @@ try{
   npm(work,'run','check');
  }else{
   const pinFile=join(work,'scripts','saju-kit-pin.json'),pin=JSON.parse(readFileSync(pinFile,'utf8'));
+  if(!/^[a-f0-9]{40}$/.test(pin.commit)||pin.vendor!=='site/saju/lib/kit-'+pin.commit.slice(0,7)||pin.source!=='src')throw new Error('Invalid consumer pin');
+  run(work,process.execPath,['scripts/sync-saju-kit.mjs','--check']);
   runRentTests(work);
   console.log(JSON.stringify({mode,consumerSha,candidate,stage:'candidate'}));
   const oldToken='kit-'+pin.commit.slice(0,7),newToken='kit-'+candidate.slice(0,7),vendor='site/saju/lib/'+newToken;
   if(pin.commit===candidate){
-   run(work,process.execPath,['scripts/sync-saju-kit.mjs','--check']);
+   const names=Object.keys(pin.files);
+   if(!names.length)throw new Error('Empty pinned source');
+   for(const name of names){
+    if(!/^(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.js$/.test(name))throw new Error('Invalid pinned source path: '+name);
+    if(!readFileSync(join(work,pin.vendor,name)).equals(sourceBytes(candidate,'src/'+name)))throw new Error('Pinned source differs from candidate: '+name);
+   }
    receipt={mode,consumerSha,candidate,status:'PASS',scope:'baseline and candidate native tests and vendor integrity',verificationMode:'already-pinned'};
   }else{
   if(oldToken===newToken)throw new Error('Distinct engine commits share the vendor prefix; migration requires a distinct vendor path');
@@ -61,7 +68,7 @@ try{
   if(!Object.keys(files).length)throw new Error('Empty candidate source');
   for(const path of list(work,'grep','-l',oldToken,'--','site','scripts','tests')){
    if(path=== 'scripts/saju-kit-pin.json'||path.startsWith(pin.vendor+'/'))continue;
-   const p=join(work,path);writeFileSync(p,readFileSync(p,'utf8').replaceAll(oldToken,newToken));
+   const p=join(work,path);writeFileSync(p,readFileSync(p,'utf8').replaceAll(pin.commit,candidate).replaceAll(oldToken,newToken));
   }
   writeFileSync(pinFile,JSON.stringify({...pin,commit:candidate,vendor,files},null,2)+'\n');
   rmSync(join(work,pin.vendor),{recursive:true,force:true});
