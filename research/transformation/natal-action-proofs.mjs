@@ -1,3 +1,4 @@
+import {reviewGenerationJointScenario} from './generation-joint-scenario.mjs';
 import {reviewSupplyPathSharing} from './supply-path-sharing.mjs';
 import {reviewDirectRootSharing} from './direct-root-sharing.mjs';
 import {composeRecipientContext} from './recipient-context.mjs';
@@ -28,6 +29,8 @@ export function reviewNatalActionProofs({saju,request}={}){
  if(directRootSharing.status!==expected)return empty('direct-root-sharing',[directRootSharing.reason]);
  const supplyPathSharing=reviewSupplyPathSharing({replenishment:diagnostics.replenishmentReview});
  if(supplyPathSharing.status!==expected)return empty('supply-path-sharing',[supplyPathSharing.reason]);
+ const generationJointBaseline=reviewGenerationJointScenario({recipientContext,sourceId:'unasserted-research-baseline',premises:[]});
+ if(generationJointBaseline.status!==expected)return empty('generation-joint-baseline',[generationJointBaseline.reason]);
  const recipients=new Map(recipientContext.actions.map(a=>[a.edgeId,a]));
  const proofs=new Map();
  for(const [kind,owner] of [['generate',generation],['control',control]])for(const a of owner.actions){
@@ -60,5 +63,5 @@ export function reviewNatalActionProofs({saju,request}={}){
   return {candidateId:c.candidateId,bindings,boundCount:bindings.filter(b=>b.status==='bound').length,
    unmappedCount:bindings.filter(b=>b.status==='unmapped').length,hypotheticalTargetEffect:null,decisionAuthority:false};
  });
- return {version:'natal-action-proofs-v1',status:expected,context,reviews,proofOwners:{generation,control},recipientContext,directRootSharing,supplyPathSharing,decisionAuthority:false};
+ return {version:'natal-action-proofs-v1',status:expected,context,reviews,proofOwners:{generation,control},recipientContext,directRootSharing,supplyPathSharing,generationJointBaseline,decisionAuthority:false};
 }
