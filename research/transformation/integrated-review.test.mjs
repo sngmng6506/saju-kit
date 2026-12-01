@@ -7,7 +7,7 @@ const chart=(stems,partial=false)=>({pillars:Object.fromEntries(slots.map((k,i)=
  const stem=stems[i],branch=BRANCHES[STEMS.indexOf(stem)%2];
  return [k,partial&&k==='hour'?null:{stem,branch,text:stem+branch}];
 }))});
-const owners=['sources','rootAccess','natalActions','natalEvidence','hypotheticalRelations','hypotheticalResiduals','sourceBindings'];
+const owners=['sources','rootAccess','natalActions','natalEvidence','hypotheticalRelations','hypotheticalResiduals','sourceBindings','compoundObligations'];
 for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','무','을','정']],['water',['신','갑','병','임']],['wood',['임','경','정','기']],['fire',['계','병','무','을']],['competition',['갑','기','갑','경']],['no-pair',['갑','병','무','경']]])for(const partial of [false,true]){
  test(name+' partial='+partial,()=>{
   const saju=chart(stems,partial),before=structuredClone(saju);
@@ -154,6 +154,17 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
   assert.equal(sharing.decisionAuthority,false);
   if(partial){assert.equal(sharing.pathStatus,'partial');assert.equal(sharing.pathCoverageComplete,false);}
   else assert.ok(['diagnostic','unavailable'].includes(sharing.pathStatus));
+  const ledger=r.stages.compoundObligations;
+  assert.equal(ledger.status,r.status);
+  assert.equal(ledger.coverageComplete,false);
+  assert.equal(ledger.actualTransformation,null);
+  for(const row of ledger.reviews){
+   const n=natal.reviews.find(x=>x.candidateId===row.candidateId);
+   assert.deepEqual(row.actionRefs.map(a=>a.edgeId).sort(),n.bindings.map(a=>a.edgeId).sort());
+   assert.equal(row.counterfactual.evidenceForFormation,false);
+   assert.equal(row.actualTransformation,null);
+   assert.ok(row.obligations.every(o=>o.state==='unresolved'&&o.decisionAuthority===false));
+  }
   assert.deepEqual(Object.keys(r.stages),owners);
   assert.deepEqual(r.reviews.map(x=>x.candidateId),r.competition.candidates.map(x=>x.id));
   if(name==='no-pair')assert.equal(r.reviews.length,0);
