@@ -17,10 +17,13 @@ export function reviewIntegratedControlScenario({controlContext,control,interpos
  const complete=controlContext?.completeHour,expected=complete?'diagnostic':'partial';
  if(typeof complete!=='boolean'||controlContext.status!==expected||controlContext.decisionAuthority!==false||controlContext.actualControl!==null||control?.completeHour!==complete)return bad('scope');
  const projected=index(controlContext.actions),native=index(control.actions);
+ const actorRows=shared?.occurrences;
+ if(!Array.isArray(actorRows)||Array.from(actorRows).some(a=>!a||!valid(a.occurrenceId))||new Set(actorRows.map(a=>a.occurrenceId)).size!==actorRows.length)return bad('actor-inventory');
+ const actors=new Map(actorRows.map(a=>[a.occurrenceId,a]));
  if(!projected||!native||projected.size!==native.size)return bad('control-coverage');
  for(const [id,e] of projected){
   const n=native.get(id);
-  if(!n||n.from!==e.from||n.to!==e.to||screens.some(k=>n[k]!==e.modelScreens?.[k]))return bad('control-replay');
+  if(!n||n.from!==e.from||n.to!==e.to||actors.get(e.from)?.element!==e.sourceElement||actors.get(e.to)?.element!==e.targetElement||screens.some(k=>n[k]!==e.modelScreens?.[k]))return bad('control-replay');
  }
  const operationIds=controlOperationPremiseIds(controlContext.actions),reliefIds=controlReliefPremiseIds({control,interpositionPolicy,shared});
  if(!operationIds||!reliefIds)return bad('premise-inventory');
