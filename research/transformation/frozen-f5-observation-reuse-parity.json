@@ -1,0 +1,31 @@
+{
+  "source": {
+    "commit": "0fdfa02791c9e19c8136c0d85e370f5bec3fb3c7",
+    "run": 46599899771,
+    "job": 142478198040,
+    "tests": 991,
+    "pass": 991,
+    "fail": 0,
+    "durationMs": 239922.827238
+  },
+  "complete": 121,
+  "partial": 108,
+  "rows": [
+    {
+      "scope": "complete",
+      "charts": 121,
+      "invocations": 605,
+      "nativeCalls": 121,
+      "blocked": 0
+    },
+    {
+      "scope": "partial",
+      "charts": 108,
+      "invocations": 540,
+      "nativeCalls": 108,
+      "blocked": 0
+    }
+  ],
+  "comparison": "entire v5 return value, not only formation labels",
+  "empiricalAccuracy": null
+}
