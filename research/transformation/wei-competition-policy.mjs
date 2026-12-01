@@ -39,10 +39,10 @@ export function composeWeiCompetition(r,{saju}={}){
    const rivals=others.map(q=>{
     const rival=q.participants.find(p=>!c.participants.includes(p)),selected=c.participants.find(p=>!q.participants.includes(p));
     const a=actors.get(rival);
-    const helperRows=external.filter(h=>distance(h.position,rival)===1&&distance(h.position,selected)>1).flatMap(h=>{
+    const helperRows=external.filter(h=>distance(h.position,rival)===1).flatMap(h=>{
      const result=[];
-     if(relation(h.element,a.element,'control'))result.push({kind:'control-rival',helperId:h.occurrenceId,rivalId:a.occurrenceId,actualEffect:null});
-     if(relation(a.element,h.element,'generate')&&relation(h.element,c.target,'generate')&&distance(h.position,selected)>1)result.push({kind:'drain-rival-and-supply-target',helperId:h.occurrenceId,rivalId:a.occurrenceId,actualEffect:null});
+     if(distance(h.position,selected)>1&&relation(h.element,a.element,'control'))result.push({kind:'control-rival',helperId:h.occurrenceId,rivalId:a.occurrenceId,actualEffect:null});
+     if(relation(a.element,h.element,'generate')&&relation(h.element,c.target,'generate')&&distance(h.position,selected)<distance(rival,selected))result.push({kind:'drain-rival-and-supply-target',helperId:h.occurrenceId,rivalId:a.occurrenceId,actualEffect:null});
      return result;
     });
     const ownRoot=slots.filter(s=>s.position===rival&&s.element===a.element&&s.role==='principal'&&s.state!=='clash-exposed');
