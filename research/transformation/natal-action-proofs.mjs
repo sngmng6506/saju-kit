@@ -69,5 +69,5 @@ export function reviewNatalActionProofs({saju,request}={}){
   return {candidateId:c.candidateId,bindings,boundCount:bindings.filter(b=>b.status==='bound').length,
    unmappedCount:bindings.filter(b=>b.status==='unmapped').length,hypotheticalTargetEffect:null,decisionAuthority:false};
  });
- return {version:'natal-action-proofs-v1',status:expected,context,reviews,compoundActionContext,proofOwners:{generation,control},recipientContext,controlContext,controlResistanceBaseline,controlOperationBaseline,controlReliefBaseline,controlIntegratedBaseline,mediationBridgeBaseline,unifiedActionBaseline,directRootSharing,supplyPathSharing,generationResourceBaseline,generationJointBaseline,generationIntegratedBaseline,decisionAuthority:false};
+ return {version:'natal-action-proofs-v1',status:expected,context,reviews,compoundActionContext,nativeInteractionDependencies:diagnostics.interactionDependencies,proofOwners:{generation,control},recipientContext,controlContext,controlResistanceBaseline,controlOperationBaseline,controlReliefBaseline,controlIntegratedBaseline,mediationBridgeBaseline,unifiedActionBaseline,directRootSharing,supplyPathSharing,generationResourceBaseline,generationJointBaseline,generationIntegratedBaseline,decisionAuthority:false};
 }
