@@ -1,5 +1,6 @@
 import {reviewUnifiedActionScenario} from './unified-action-scenario.mjs';
 import {reviewCompoundActionContext} from './compound-action-context.mjs';
+import {reviewCompoundCycles} from './compound-cycle-review.mjs';
 import {reviewDirectRootSharing} from './direct-root-sharing.mjs';
 import {composeActionElementContexts} from './action-element-context.mjs';
 import {transformationObservation} from './request-observation.mjs';
@@ -30,6 +31,8 @@ export function reviewNatalActionProofs({saju,request}={}){
  if(unified.status!==expected)return empty('unified-action-baseline',[unified.reason]);
  const compoundActionContext=reviewCompoundActionContext({native:diagnostics.interactionDependencies,shared:context.shared,unified});
  if(compoundActionContext.status!==expected)return empty('compound-action-context',[compoundActionContext.reason]);
+ const compoundCycleReview=reviewCompoundCycles({compound:compoundActionContext,native:diagnostics.interactionDependencies,pressure:diagnostics.pressureDependencyReview});
+ if(compoundCycleReview.status!==expected)return empty('compound-cycle-review',[compoundCycleReview.reason]);
  const {generation:combined,controls:integratedControl,bridge:mediationBridgeBaseline,...unifiedActionBaseline}=unified;
  const {operation:controlOperationReview,relief:controlReliefBaseline,...controlIntegratedBaseline}=integratedControl;
  const {resistance:controlResistanceBaseline,...controlOperationBaseline}=controlOperationReview;
@@ -69,5 +72,5 @@ export function reviewNatalActionProofs({saju,request}={}){
   return {candidateId:c.candidateId,bindings,boundCount:bindings.filter(b=>b.status==='bound').length,
    unmappedCount:bindings.filter(b=>b.status==='unmapped').length,hypotheticalTargetEffect:null,decisionAuthority:false};
  });
- return {version:'natal-action-proofs-v1',status:expected,context,reviews,compoundActionContext,nativeInteractionDependencies:diagnostics.interactionDependencies,proofOwners:{generation,control},recipientContext,controlContext,controlResistanceBaseline,controlOperationBaseline,controlReliefBaseline,controlIntegratedBaseline,mediationBridgeBaseline,unifiedActionBaseline,directRootSharing,supplyPathSharing,generationResourceBaseline,generationJointBaseline,generationIntegratedBaseline,decisionAuthority:false};
+ return {version:'natal-action-proofs-v1',status:expected,context,reviews,compoundActionContext,compoundCycleReview,nativeInteractionDependencies:diagnostics.interactionDependencies,proofOwners:{generation,control},recipientContext,controlContext,controlResistanceBaseline,controlOperationBaseline,controlReliefBaseline,controlIntegratedBaseline,mediationBridgeBaseline,unifiedActionBaseline,directRootSharing,supplyPathSharing,generationResourceBaseline,generationJointBaseline,generationIntegratedBaseline,decisionAuthority:false};
 }
