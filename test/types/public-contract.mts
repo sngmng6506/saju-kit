@@ -57,3 +57,13 @@ decade({saju:chart,birth,gender:'남'});unified({birth});natalOnly({saju:chart})
 calendarAt({y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'});
 // @ts-expect-error narrow calendar cannot import interpretation
 import {analyzeUsefulElementSynthesis as forbidden} from 'saju-kit/calendar';
+
+// @ts-expect-error empty literal request is rejected by the runtime contract
+analyzeSaju({birth,modules:[]});
+// @ts-expect-error duplicate literal request
+analyzeSaju({birth,modules:['natal','natal']});
+// @ts-expect-error nonadjacent duplicate literal request
+analyzeSaju({birth,birthBasis:'verified-chart',modules:['natal','strength','natal']});
+// Uncertain duplicate membership remains runtime-validated.
+analyzeSaju({birth,birthBasis:'verified-chart',modules:[uncertain,'natal']});
+analyzeSaju({birth,birthBasis:'verified-chart',modules:['natal','strength']});
