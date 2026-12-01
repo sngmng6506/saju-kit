@@ -49,6 +49,8 @@ test('all 64 exposed charts replay with scope/axis specific v4 comparison',()=>{
  }
  const metric=(rs,scope,axis,key)=>{const e=rs.filter(x=>x.eligible&&x.scope===scope&&x.reference[axis]!==null),p=e.filter(x=>x[key]?.[axis]!=null),a=p.filter(x=>x.reference[axis]===x[key][axis]).length;return {eligible:e.length,predicted:p.length,agreed:a,disagreed:p.length-a,abstained:e.length-p.length,coverage:e.length?p.length/e.length:null,agreementGivenPrediction:p.length?a/p.length:null};};
  const summarize=(rs,key)=>Object.fromEntries(['candidate','pair-group'].map(s=>[s,{formation:metric(rs,s,'formation',key),quality:metric(rs,s,'quality',key)}]));
- console.log('OPERATIONAL_V5_EXPOSED '+JSON.stringify({rows,metrics:summarize(rows,'prediction'),previousMetrics:summarize(rows,'previous'),byCorpus:Object.fromEntries([...new Set(rows.map(x=>x.corpus))].map(c=>[c,{current:summarize(rows.filter(x=>x.corpus===c),'prediction'),previous:summarize(rows.filter(x=>x.corpus===c),'previous')}]))}));
+ const replay={rows,metrics:summarize(rows,'prediction'),previousMetrics:summarize(rows,'previous'),byCorpus:Object.fromEntries([...new Set(rows.map(x=>x.corpus))].map(c=>[c,{current:summarize(rows.filter(x=>x.corpus===c),'prediction'),previous:summarize(rows.filter(x=>x.corpus===c),'previous')}]))};
+ const {source,...expected}=load('./frozen-v5-exposed-snapshot.json');assert.deepEqual(replay,expected);
+ console.log('OPERATIONAL_V5_EXPOSED '+JSON.stringify(replay));
  assert.equal(rows.length,64);
 });
