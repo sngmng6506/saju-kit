@@ -6,7 +6,7 @@ import {reviewXuSeasonalQuality as review} from './xu-seasonal-quality-policy.mj
 const run=(p,partial=false)=>{const saju=chartFromReference(p);if(partial)saju.pillars.hour=null;const before=structuredClone(saju),r=review({saju});assert.deepEqual(saju,before);assert.equal(r.status,partial?'partial':'diagnostic',JSON.stringify(r.issues));assert.equal(r.decisionAuthority,false);return r;};
 const pick=(p,id)=>run(p).reviews.find(x=>x.candidateId===id);
 const l02=['癸亥','壬戌','辛酉','丙申'],l08=['己酉','戊辰','癸酉','丙辰'],m02=['戊子','庚申','乙丑','壬午'];
-test('Xu autumn metal group supplies water without target month',()=>{const r=pick(l02,'day:hour');assert.equal(r.prediction.formation,'transformed');assert.equal(r.prediction.quality,null);});
+test('Xu autumn metal group supplies water without target month',()=>{const r=pick(l02,'day:hour');assert.equal(r.prediction.formation,'transformed');assert.equal(r.prediction.quality,null);assert.deepEqual(r.rootDistinction.exactBingSlotIds,[]);assert.ok(r.rootDistinction.otherFireSlots.some(s=>s.stem==='정'&&s.role==='middle'));assert.equal(r.rootDistinction.effectiveRoot,null);});
 test('missing western group or additional water stem does not prove nonformation',()=>{for(const p of [['癸亥','壬戌','辛酉','丙子'],['己亥','壬戌','辛酉','丙申']])assert.equal(pick(p,'day:hour').prediction.formation,null);});
 test('Chen month and Bing-Chen hour permit restricted fire formation without fire principal',()=>{const r=pick(l08,'month:day');assert.equal(r.prediction.formation,'transformed');assert.equal(r.prediction.quality,null);});
 test('changing hour to Bing-Yin removes the restricted Chen-hour motif',()=>assert.equal(pick(['己酉','戊辰','癸酉','丙寅'],'month:day').prediction.formation,null));

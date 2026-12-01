@@ -20,6 +20,8 @@ test('supplementary labels are scope-separated, fixed and not near the first bat
 });
 test('supplemental v4 replay reports only explicitly labelled axes',()=>{
  const r=replayFreshV4(extra);
+ const {source,...expected}=load('./frozen-v4-supplement-snapshot.json');
+ assert.deepEqual(r,expected);
  console.log('TEXTUAL_HOLDOUT_V4_SUPPLEMENT '+JSON.stringify(r));
  assert.equal(r.rows.length,2);
  assert.equal(r.metrics.candidate.formation.eligible,1);

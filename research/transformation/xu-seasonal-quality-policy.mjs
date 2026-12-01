@@ -23,7 +23,11 @@ export function composeXuSeasonalQuality(r,{saju}={}){
   const west=groups.filter(g=>g.type==='branch.seasonalHarmony'&&g.associatedElement==='metal');
   const metalClash=slots.filter(s=>s.element==='metal'&&s.role!=='residual'&&s.state==='clash-exposed');
   const haiJia=slots.filter(s=>s.branch==='해'&&s.stem==='갑'&&s.state!=='clash-exposed');
-  const fireRoots=slots.filter(s=>s.stem==='병'||s.element==='fire'&&s.role!=='residual');
+  // The author describes Bing, not absence of all fire. The native
+  // convention retains Ding middle qi in Xu. Keep that evidence separate.
+  const exactBing=slots.filter(s=>s.stem==='병');
+  const firePrincipal=slots.filter(s=>s.element==='fire'&&s.role==='principal');
+  const otherFire=slots.filter(s=>s.element==='fire'&&s.stem!=='병');
   const chen=branches.filter(b=>b.branch==='진');
   const hourFire=branchAt('hour')?.slots.filter(s=>s.element==='fire'&&s.role==='principal')??[];
   const readings=[
@@ -34,7 +38,8 @@ export function composeXuSeasonalQuality(r,{saju}={}){
     fact('no-clash-exposed-substantial-metal',metalClash.length===0,metalClash.map(s=>s.id)),
     fact('independent-ren-and-gui-visible',uniq(waterVisible.map(([,p])=>p.stem)).length===2,waterVisible.map(([p])=>'visible:'+p)),
     fact('hai-hidden-jia-observation',haiJia.length>0,haiJia.map(s=>s.id)),
-    fact('no-exact-bing-or-nonresidual-fire-slot',fireRoots.length===0,fireRoots.map(s=>s.id))
+    fact('no-literal-exact-bing-slot',exactBing.length===0,exactBing.map(s=>s.id)),
+    fact('no-fire-principal-slot',firePrincipal.length===0,firePrincipal.map(s=>s.id))
    ],eligible&&c.target==='water'),
    reading('xu-gui-chen-month-bing-chen-hour-proxy-v1',GUI,'formation','transformed',[
     fact('gui-day-wu-month-pair',at('day')?.stem==='계'&&at('month')?.stem==='무'&&c.id==='month:day'),
@@ -53,6 +58,7 @@ export function composeXuSeasonalQuality(r,{saju}={}){
   const values=axis=>uniq(readings.filter(a=>a.matched&&a.axis===axis).map(a=>a.value));
   const f=values('formation'),q=values('quality');
   return {candidateId:c.id,target:c.target,readings,prediction:{formation:f.length===1?f[0]:null,quality:q.length===1?q[0]:null},formationConflict:f.length>1,qualityConflict:q.length>1,
+   rootDistinction:{exactBingSlotIds:exactBing.map(s=>s.id),otherFireSlots:otherFire.map(s=>({id:s.id,stem:s.stem,role:s.role,state:s.state})),effectiveRoot:null},
    actualTransformation:null,actualQuality:null,decisionAuthority:false};
  });
  return {...base,issues:[],reviews,limitations:['post-v4-exposure-development','source-specific-proxies-not-universal','literal-root-absence-not-effective-rootlessness','seasonal-group-observation-not-branch-transformation','seasonal-progress-within-month-unobserved','jiahua-does-not-imply-formation','no-pattern-or-actual-effect-verdict','not-integrated-into-v4']};
