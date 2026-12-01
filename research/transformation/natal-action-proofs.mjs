@@ -1,5 +1,5 @@
 import {reviewGenerationJointScenario} from './generation-joint-scenario.mjs';
-import {reviewSupplyPathSharing} from './supply-path-sharing.mjs';
+import {reviewGenerationResourceContext} from './generation-resource-context.mjs';
 import {reviewDirectRootSharing} from './direct-root-sharing.mjs';
 import {composeRecipientContext} from './recipient-context.mjs';
 import {transformationObservation} from './request-observation.mjs';
@@ -27,10 +27,14 @@ export function reviewNatalActionProofs({saju,request}={}){
  if(recipientContext.status!==expected)return empty('recipient-context',[recipientContext.reason]);
  const directRootSharing=reviewDirectRootSharing({shared:context.shared,recipientContext});
  if(directRootSharing.status!==expected)return empty('direct-root-sharing',[directRootSharing.reason]);
- const supplyPathSharing=reviewSupplyPathSharing({replenishment:diagnostics.replenishmentReview});
- if(supplyPathSharing.status!==expected)return empty('supply-path-sharing',[supplyPathSharing.reason]);
+ const resourceReview=reviewGenerationResourceContext({recipientContext,replenishment:diagnostics.replenishmentReview,sourceId:'unasserted-research-baseline',premises:[]});
+ if(resourceReview.status!==expected)return empty('generation-resource-context',[resourceReview.reason]);
+ const {sharing:supplyPathSharing,...generationResourceBaseline}=resourceReview;
  const generationJointBaseline=reviewGenerationJointScenario({recipientContext,sourceId:'unasserted-research-baseline',premises:[]});
  if(generationJointBaseline.status!==expected)return empty('generation-joint-baseline',[generationJointBaseline.reason]);
+ const resourceIds=new Set(generationResourceBaseline.actions.map(a=>a.edgeId));
+ const scenarioIds=new Set(generationJointBaseline.actions.map(a=>a.edgeId));
+ if(resourceIds.size!==recipientContext.actions.length||scenarioIds.size!==recipientContext.actions.length||recipientContext.actions.some(a=>!resourceIds.has(a.edgeId)||!scenarioIds.has(a.edgeId)))return empty('generation-scenario-coverage');
  const recipients=new Map(recipientContext.actions.map(a=>[a.edgeId,a]));
  const proofs=new Map();
  for(const [kind,owner] of [['generate',generation],['control',control]])for(const a of owner.actions){
@@ -51,7 +55,7 @@ export function reviewNatalActionProofs({saju,request}={}){
  if(visible.length!==proofs.size||visible.some(e=>!proofs.has(e.edgeId)))return empty('visible-proof-coverage');
  const bind=id=>{
   const p=proofs.get(id);
-  return p?{edgeId:id,status:'bound',kind:p.kind,owner:p.owner,proof:p.action,scope:'natal-model-only',recipientContext:p.kind==='generate'?recipients.get(id):null,actualEffect:null}:
+  return p?{edgeId:id,status:'bound',kind:p.kind,owner:p.owner,proof:p.action,scope:'natal-model-only',recipientContext:p.kind==='generate'?recipients.get(id):null,generationResourceRef:p.kind==='generate'?{owner:generationResourceBaseline.version,edgeId:id}:null,generationScenarioRef:p.kind==='generate'?{owner:generationJointBaseline.version,edgeId:id}:null,actualEffect:null}:
    {edgeId:id,status:'unmapped',reason:edges.has(id)?'outside-visible-synthesis':'edge-not-in-shared-inventory',actualEffect:null};
  };
  const reviews=context.reviews.map(c=>{
@@ -63,5 +67,5 @@ export function reviewNatalActionProofs({saju,request}={}){
   return {candidateId:c.candidateId,bindings,boundCount:bindings.filter(b=>b.status==='bound').length,
    unmappedCount:bindings.filter(b=>b.status==='unmapped').length,hypotheticalTargetEffect:null,decisionAuthority:false};
  });
- return {version:'natal-action-proofs-v1',status:expected,context,reviews,proofOwners:{generation,control},recipientContext,directRootSharing,supplyPathSharing,generationJointBaseline,decisionAuthority:false};
+ return {version:'natal-action-proofs-v1',status:expected,context,reviews,proofOwners:{generation,control},recipientContext,directRootSharing,supplyPathSharing,generationResourceBaseline,generationJointBaseline,decisionAuthority:false};
 }
