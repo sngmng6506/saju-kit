@@ -7,7 +7,7 @@ const chart=(stems,partial=false)=>({pillars:Object.fromEntries(slots.map((k,i)=
  const stem=stems[i],branch=BRANCHES[STEMS.indexOf(stem)%2];
  return [k,partial&&k==='hour'?null:{stem,branch,text:stem+branch}];
 }))});
-const owners=['sources','rootAccess','natalActions','natalEvidence','hypotheticalRelations','hypotheticalResiduals','sourceBindings','compoundObligations','formationScenarios','maintenanceScenarios','qualityScenarios'];
+const owners=['sources','rootAccess','natalActions','natalEvidence','hypotheticalRelations','hypotheticalResiduals','sourceBindings','compoundObligations','formationScenarios','maintenanceScenarios','qualityScenarios','branchEnvironment'];
 for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','무','을','정']],['water',['신','갑','병','임']],['wood',['임','경','정','기']],['fire',['계','병','무','을']],['competition',['갑','기','갑','경']],['no-pair',['갑','병','무','경']]])for(const partial of [false,true]){
  test(name+' partial='+partial,()=>{
   const saju=chart(stems,partial),before=structuredClone(saju);
@@ -198,6 +198,13 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
    assert.equal(c.formationStatus,'unresolved');
    assert.equal(c.maintenanceStatus,'unresolved');
   }
+  const environment=r.stages.branchEnvironment;
+  assert.equal(environment.status,r.status);
+  assert.equal(environment.actualClimate,null);
+  assert.equal(environment.actualRetention,null);
+  assert.equal(environment.coverageComplete,false);
+  assert.equal(environment.branches.length,r.completeHour?4:3);
+  assert.ok(environment.reviews.every(c=>c.actualTransformation===null&&c.decisionAuthority===false));
   assert.deepEqual(Object.keys(r.stages),owners);
   assert.deepEqual(r.reviews.map(x=>x.candidateId),r.competition.candidates.map(x=>x.id));
   if(name==='no-pair')assert.equal(r.reviews.length,0);
