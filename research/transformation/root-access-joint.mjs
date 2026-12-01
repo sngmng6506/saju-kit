@@ -10,7 +10,7 @@ export function reviewJointRootAccess({context,sourceId,premises=[]}={}){
   const [a,b]=c.participants;
   const envelope={candidateId:c.candidateId,allocation:null,effectiveJointRetention:null};
   if(c.participants.length!==2||!a||!b)return {...envelope,status:'invalid-evidence',pairs:[],jointStatus:'unresolved'};
-  if(!a.coverageComplete||!b.coverageComplete)return {...envelope,status:'partial',pairs:[],jointStatus:'unresolved'};
+  if(!a.coverageComplete||!b.coverageComplete)return {...envelope,status:policy.pathStatus==='unavailable'?'unavailable':'partial',pairs:[],jointStatus:'unresolved'};
   if(a.alternatives.length*b.alternatives.length>LIMIT)return {...envelope,status:'unavailable',reason:'pair-budget',pairs:[],jointStatus:'unresolved'};
   const pairs=[];
   for(const [i,x] of a.alternatives.entries())for(const [j,y] of b.alternatives.entries()){
@@ -24,5 +24,5 @@ export function reviewJointRootAccess({context,sourceId,premises=[]}={}){
   const jointStatus=signedAny(pairs.map(p=>p.status),{complete:true});
   return {...envelope,status:'diagnostic',pairs,jointStatus,scope:'joint-logical-premises-not-joint-capacity'};
  });
- return {...base,status:reviews.some(r=>r.status==='invalid-evidence')?'invalid-evidence':policy.status,reviews};
+ return {...base,status:reviews.some(r=>r.status==='invalid-evidence')?'invalid-evidence':reviews.some(r=>r.status==='unavailable')?'unavailable':policy.status,reviews};
 }
