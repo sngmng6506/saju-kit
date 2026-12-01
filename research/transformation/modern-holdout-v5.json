@@ -1,0 +1,304 @@
+{
+  "version": "transformation-textual-holdout-v5",
+  "frozenPolicyCommit": "348a0b4730ddec50bd0e7f647af2619afd2f8527",
+  "selection": "Targeted new-lineage modern didactic text evaluation, NOT a classical or historical natal-chart corpus. Selected canonical Jia-Ji examples from chapter 8 section 3, subsections 1 and 3. Both electronic transcriptions consulted, not independent editions. Omit OCR-corrupted passages and a near-pair of competitive examples outside selected singleton comparison. Retain selected excluded cases. No quality label inferred from incomplete transformation. Pedagogical examples, not observed outcomes. Labels frozen before this batch replay.",
+  "sources": {
+    "li-sixiang": {
+      "lineage": "li-shunxiang-modern-textbook",
+      "chapter": "四柱玄机 第八章 第三节 天干合化详论 一、天干正化的条件 / 三、天干合而不化",
+      "witnesses": [
+        "https://www.scribd.com/document/744311908/04-2004%E5%B9%B406%E6%9C%88%E7%AC%AC1%E7%89%88-%E3%80%8A%E5%9B%9B%E6%9F%B1%E7%8E%84%E6%9C%BA%E3%80%8B-%E5%BC%A0%E5%BF%97%E6%98%A5%E4%B8%BB%E7%BC%96-%E6%9D%8E%E9%A1%BA%E7%A5%A5%E7%BC%96",
+        "https://www.scribd.com/document/856913597/%E6%9D%8E%E9%A1%BA%E7%A5%A5-%E5%B9%B2-%E6%94%AF-%E5%90%88-%E5%8C%96-2"
+      ],
+      "witnessNote": "Two text copies of same author; shared transcription possible. First source lines 3079–3126 and later nonformation subsection, second source lines 96–124 and nonformation subsection. Printed original not inspected."
+    }
+  },
+  "cases": [
+    {
+      "id": "N01",
+      "sourceId": "li-sixiang",
+      "pillars": [
+        "庚辰",
+        "己丑",
+        "甲午",
+        "丙寅"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": null,
+      "quality": null,
+      "certainty": "contextual",
+      "anchor": "利于甲己化土",
+      "note": "Favorable conditions rather than unequivocal completed formation; also near exposed.",
+      "transcriptionStatus": "agreed",
+      "exclusion": "near-exposed"
+    },
+    {
+      "id": "N02",
+      "sourceId": "li-sixiang",
+      "pillars": [
+        "庚辰",
+        "己丑",
+        "甲子",
+        "乙亥"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": "not-transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "甲己合而不化",
+      "note": "Water group and metal support outweigh earth in author's reading.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "N03",
+      "sourceId": "li-sixiang",
+      "pillars": [
+        "戊辰",
+        "己未",
+        "甲申",
+        "丙子"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "能成化了",
+      "note": "Author affirms incomplete transformation; night-Zi qualifier retained. No quality label inferred.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "N04",
+      "sourceId": "li-sixiang",
+      "pillars": [
+        "乙卯",
+        "癸未",
+        "己亥",
+        "甲子"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": "not-transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "不化土",
+      "note": "Wood group; author rejects canonical earth transformation.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "N05",
+      "sourceId": "li-sixiang",
+      "pillars": [
+        "丁巳",
+        "癸丑",
+        "己未",
+        "甲子"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "合化成功",
+      "note": "Seasonal earth and fire support.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "N06",
+      "sourceId": "li-sixiang",
+      "pillars": [
+        "壬寅",
+        "甲辰",
+        "己卯",
+        "乙亥"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": null,
+      "quality": null,
+      "certainty": "contextual",
+      "anchor": "反而從旺木而化",
+      "note": "Reverse wood transformation, outside canonical target-only binary semantics.",
+      "transcriptionStatus": "agreed",
+      "exclusion": "unclear-or-unsupported-label"
+    },
+    {
+      "id": "N07",
+      "sourceId": "li-sixiang",
+      "pillars": [
+        "庚申",
+        "丙戌",
+        "己酉",
+        "甲子"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": "not-transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "不化土",
+      "note": "Western metal seasonal group.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "N08",
+      "sourceId": "li-sixiang",
+      "pillars": [
+        "丙辰",
+        "甲午",
+        "己未",
+        "乙亥"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "化土成功",
+      "note": "Summer fire and earth support.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "N09",
+      "sourceId": "li-sixiang",
+      "pillars": [
+        "庚子",
+        "壬午",
+        "己亥",
+        "甲子"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": "not-transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "不能成功",
+      "note": "Water pressure overwhelms seasonal fire.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "N12",
+      "sourceId": "li-sixiang",
+      "pillars": [
+        "丙申",
+        "己亥",
+        "甲戌",
+        "癸酉"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": "not-transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "合而不化",
+      "note": "Metal and water drain/consume earth.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "N15",
+      "sourceId": "li-sixiang",
+      "pillars": [
+        "戊寅",
+        "己未",
+        "甲寅",
+        "丁卯"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": "not-transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "合而不化",
+      "note": "Competing wood and earth strength.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "N16",
+      "sourceId": "li-sixiang",
+      "pillars": [
+        "癸卯",
+        "己未",
+        "甲寅",
+        "庚午"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": "not-transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "同样不能成化",
+      "note": "Close pair and insufficient imbalance; weak Geng not decisive.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "N17",
+      "sourceId": "li-sixiang",
+      "pillars": [
+        "庚申",
+        "甲申",
+        "己卯",
+        "乙丑"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": null,
+      "quality": null,
+      "certainty": "contextual",
+      "anchor": "似合而非合",
+      "note": "Binding-only judgment, excluded from transformation scoring.",
+      "transcriptionStatus": "agreed",
+      "exclusion": "unclear-or-unsupported-label"
+    }
+  ]
+}
