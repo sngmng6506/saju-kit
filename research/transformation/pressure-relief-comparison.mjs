@@ -37,7 +37,10 @@ export function assessPressureRoutes(pressures,{completeHour}={}){
 }
 
 export function reviewPressureReliefComparison({saju}={}){
- const r=reviewIntegratedTransformation({saju});
+ return composePressureReliefComparison(reviewIntegratedTransformation({saju}));
+}
+
+export function composePressureReliefComparison(r){
  const base={version:'pressure-relief-comparison-v1',status:r.status,completeHour:r.completeHour,decisionAuthority:false,actualTransformation:null,coverageComplete:false};
  if(!['diagnostic','partial'].includes(r.status))return {...base,issues:r.issues,reviews:[]};
  const prior=composeFormationComparison(r),complete=r.completeHour;
