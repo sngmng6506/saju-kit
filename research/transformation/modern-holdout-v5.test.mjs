@@ -15,6 +15,8 @@ test('modern new-lineage corpus frozen before predictions, canonical scope only'
 });
 test('frozen v5 modern text replay reports both formation classes and no quality claim',()=>{
  const r=replayFreshV5(d);
+ const {source,...expected}=JSON.parse(readFileSync(new URL('./frozen-v5-modern-snapshot.json',import.meta.url),'utf8'));
+ assert.deepEqual(r,expected);
  console.log('MODERN_HOLDOUT_V5 '+JSON.stringify(r));
  assert.equal(r.rows.length,10);
  assert.equal(r.metrics.candidate.formation.eligible,10);

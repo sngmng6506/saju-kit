@@ -1,0 +1,652 @@
+{
+  "source": {
+    "commit": "6791628110a5485da3a67d625c4612f529598246",
+    "run": 46598014529,
+    "job": 142471893377,
+    "tests": 972,
+    "pass": 972,
+    "fail": 0,
+    "durationMs": 93750.345115
+  },
+  "version": "operational-transformation-v5",
+  "frozenPolicyCommit": "348a0b4730ddec50bd0e7f647af2619afd2f8527",
+  "totalCollected": 13,
+  "excluded": [
+    {
+      "id": "N01",
+      "reason": "near-exposed",
+      "nearExposedIds": [
+        "fixture:quality-policy.test.mjs:1",
+        "fixture:quality-policy.test.mjs:2",
+        "fixture:request-observation.test.mjs:0"
+      ]
+    },
+    {
+      "id": "N06",
+      "reason": "unclear-or-unsupported-label",
+      "nearExposedIds": []
+    },
+    {
+      "id": "N17",
+      "reason": "unclear-or-unsupported-label",
+      "nearExposedIds": []
+    }
+  ],
+  "rows": [
+    {
+      "id": "N02",
+      "sourceId": "li-sixiang",
+      "lineage": "li-shunxiang-modern-textbook",
+      "scope": "candidate",
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": [
+        {
+          "id": "wei-formation:seasonal-anchor-uncontested-adjacent",
+          "sourceId": "wei-qianli-formation-development-v1",
+          "axis": "formation",
+          "value": "transformed"
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "sourceId": "li-sixiang",
+      "lineage": "li-shunxiang-modern-textbook",
+      "scope": "candidate",
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": [
+        {
+          "id": "wei-formation:seasonal-anchor-uncontested-adjacent",
+          "sourceId": "wei-qianli-formation-development-v1",
+          "axis": "formation",
+          "value": "transformed"
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "sourceId": "li-sixiang",
+      "lineage": "li-shunxiang-modern-textbook",
+      "scope": "candidate",
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": [
+        {
+          "id": "wei-formation:seasonal-anchor-uncontested-adjacent",
+          "sourceId": "wei-qianli-formation-development-v1",
+          "axis": "formation",
+          "value": "transformed"
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "sourceId": "li-sixiang",
+      "lineage": "li-shunxiang-modern-textbook",
+      "scope": "candidate",
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": []
+    },
+    {
+      "id": "N07",
+      "sourceId": "li-sixiang",
+      "lineage": "li-shunxiang-modern-textbook",
+      "scope": "candidate",
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": [
+        {
+          "id": "wei-formation:seasonal-anchor-uncontested-adjacent",
+          "sourceId": "wei-qianli-formation-development-v1",
+          "axis": "formation",
+          "value": "transformed"
+        }
+      ]
+    },
+    {
+      "id": "N08",
+      "sourceId": "li-sixiang",
+      "lineage": "li-shunxiang-modern-textbook",
+      "scope": "candidate",
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": []
+    },
+    {
+      "id": "N09",
+      "sourceId": "li-sixiang",
+      "lineage": "li-shunxiang-modern-textbook",
+      "scope": "candidate",
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": []
+    },
+    {
+      "id": "N12",
+      "sourceId": "li-sixiang",
+      "lineage": "li-shunxiang-modern-textbook",
+      "scope": "candidate",
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": []
+    },
+    {
+      "id": "N15",
+      "sourceId": "li-sixiang",
+      "lineage": "li-shunxiang-modern-textbook",
+      "scope": "candidate",
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": []
+    },
+    {
+      "id": "N16",
+      "sourceId": "li-sixiang",
+      "lineage": "li-shunxiang-modern-textbook",
+      "scope": "candidate",
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": []
+    }
+  ],
+  "metrics": {
+    "candidate": {
+      "formation": {
+        "eligible": 10,
+        "predicted": 4,
+        "agreed": 1,
+        "disagreed": 3,
+        "abstained": 6,
+        "coverage": 0.4,
+        "agreementGivenPrediction": 0.25
+      },
+      "quality": {
+        "eligible": 0,
+        "predicted": 0,
+        "agreed": 0,
+        "disagreed": 0,
+        "abstained": 0,
+        "coverage": null,
+        "agreementGivenPrediction": null
+      },
+      "byReference": {
+        "transformed": {
+          "eligible": 3,
+          "predicted": 1,
+          "agreed": 1,
+          "disagreed": 0,
+          "abstained": 2,
+          "coverage": 0.3333333333333333,
+          "agreementGivenPrediction": 1
+        },
+        "not-transformed": {
+          "eligible": 7,
+          "predicted": 3,
+          "agreed": 0,
+          "disagreed": 3,
+          "abstained": 4,
+          "coverage": 0.42857142857142855,
+          "agreementGivenPrediction": 0
+        },
+        "genuine": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        },
+        "jiahua": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        }
+      }
+    },
+    "pair-group": {
+      "formation": {
+        "eligible": 0,
+        "predicted": 0,
+        "agreed": 0,
+        "disagreed": 0,
+        "abstained": 0,
+        "coverage": null,
+        "agreementGivenPrediction": null
+      },
+      "quality": {
+        "eligible": 0,
+        "predicted": 0,
+        "agreed": 0,
+        "disagreed": 0,
+        "abstained": 0,
+        "coverage": null,
+        "agreementGivenPrediction": null
+      },
+      "byReference": {
+        "transformed": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        },
+        "not-transformed": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        },
+        "genuine": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        },
+        "jiahua": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        }
+      }
+    }
+  },
+  "previousMetrics": {
+    "candidate": {
+      "formation": {
+        "eligible": 10,
+        "predicted": 4,
+        "agreed": 1,
+        "disagreed": 3,
+        "abstained": 6,
+        "coverage": 0.4,
+        "agreementGivenPrediction": 0.25
+      },
+      "quality": {
+        "eligible": 0,
+        "predicted": 0,
+        "agreed": 0,
+        "disagreed": 0,
+        "abstained": 0,
+        "coverage": null,
+        "agreementGivenPrediction": null
+      },
+      "byReference": {
+        "transformed": {
+          "eligible": 3,
+          "predicted": 1,
+          "agreed": 1,
+          "disagreed": 0,
+          "abstained": 2,
+          "coverage": 0.3333333333333333,
+          "agreementGivenPrediction": 1
+        },
+        "not-transformed": {
+          "eligible": 7,
+          "predicted": 3,
+          "agreed": 0,
+          "disagreed": 3,
+          "abstained": 4,
+          "coverage": 0.42857142857142855,
+          "agreementGivenPrediction": 0
+        },
+        "genuine": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        },
+        "jiahua": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        }
+      }
+    },
+    "pair-group": {
+      "formation": {
+        "eligible": 0,
+        "predicted": 0,
+        "agreed": 0,
+        "disagreed": 0,
+        "abstained": 0,
+        "coverage": null,
+        "agreementGivenPrediction": null
+      },
+      "quality": {
+        "eligible": 0,
+        "predicted": 0,
+        "agreed": 0,
+        "disagreed": 0,
+        "abstained": 0,
+        "coverage": null,
+        "agreementGivenPrediction": null
+      },
+      "byReference": {
+        "transformed": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        },
+        "not-transformed": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        },
+        "genuine": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        },
+        "jiahua": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        }
+      }
+    }
+  },
+  "byLineage": {
+    "li-shunxiang-modern-textbook": {
+      "candidate": {
+        "formation": {
+          "eligible": 10,
+          "predicted": 4,
+          "agreed": 1,
+          "disagreed": 3,
+          "abstained": 6,
+          "coverage": 0.4,
+          "agreementGivenPrediction": 0.25
+        },
+        "quality": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        },
+        "byReference": {
+          "transformed": {
+            "eligible": 3,
+            "predicted": 1,
+            "agreed": 1,
+            "disagreed": 0,
+            "abstained": 2,
+            "coverage": 0.3333333333333333,
+            "agreementGivenPrediction": 1
+          },
+          "not-transformed": {
+            "eligible": 7,
+            "predicted": 3,
+            "agreed": 0,
+            "disagreed": 3,
+            "abstained": 4,
+            "coverage": 0.42857142857142855,
+            "agreementGivenPrediction": 0
+          },
+          "genuine": {
+            "eligible": 0,
+            "predicted": 0,
+            "agreed": 0,
+            "disagreed": 0,
+            "abstained": 0,
+            "coverage": null,
+            "agreementGivenPrediction": null
+          },
+          "jiahua": {
+            "eligible": 0,
+            "predicted": 0,
+            "agreed": 0,
+            "disagreed": 0,
+            "abstained": 0,
+            "coverage": null,
+            "agreementGivenPrediction": null
+          }
+        }
+      },
+      "pair-group": {
+        "formation": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        },
+        "quality": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        },
+        "byReference": {
+          "transformed": {
+            "eligible": 0,
+            "predicted": 0,
+            "agreed": 0,
+            "disagreed": 0,
+            "abstained": 0,
+            "coverage": null,
+            "agreementGivenPrediction": null
+          },
+          "not-transformed": {
+            "eligible": 0,
+            "predicted": 0,
+            "agreed": 0,
+            "disagreed": 0,
+            "abstained": 0,
+            "coverage": null,
+            "agreementGivenPrediction": null
+          },
+          "genuine": {
+            "eligible": 0,
+            "predicted": 0,
+            "agreed": 0,
+            "disagreed": 0,
+            "abstained": 0,
+            "coverage": null,
+            "agreementGivenPrediction": null
+          },
+          "jiahua": {
+            "eligible": 0,
+            "predicted": 0,
+            "agreed": 0,
+            "disagreed": 0,
+            "abstained": 0,
+            "coverage": null,
+            "agreementGivenPrediction": null
+          }
+        }
+      }
+    }
+  },
+  "empiricalAccuracy": null
+}
