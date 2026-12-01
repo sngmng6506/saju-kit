@@ -34,6 +34,20 @@ test('every narrow entry has the exact runtime value declaration surface',async(
 test('movement namespace declarations do not invent or omit members',()=>{
  const body=readFileSync(new URL('../types/index.d.ts',import.meta.url),'utf8');
  const movement=body.split('export const movementV6:{')[1].split('\n};')[0];
- const names=[...movement.matchAll(/(?:^|;|\n)\s*(\w+)\s*(?=[:(])/g)].map(m=>m[1]);
+ // Only top-level members: nested parameter and result fields are not exports.
+ const names=[];
+ let depth=0,start=0;
+ for(let i=0;i<movement.length;i++){
+  const ch=movement[i];
+  if('{(['.includes(ch))depth++;
+  else if('})]'.includes(ch))depth--;
+  else if(ch===';'&&depth===0){
+   const match=movement.slice(start,i).trim().match(/^(\w+)\s*[:(]/);
+   assert.ok(match,'Unsupported movement member declaration');
+   names.push(match[1]);start=i+1;
+  }
+ }
+ assert.equal(depth,0);
+ assert.equal(movement.slice(start).trim(),'');
  assert.deepEqual([...new Set(names)].sort(),Object.keys(api.movementV6).sort());
 });
