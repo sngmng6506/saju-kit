@@ -18,6 +18,28 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
   assert.equal(sharing.status,r.status);
   const natal=r.stages.natalActions,joint=natal.generationJointBaseline;
   const resource=natal.generationResourceBaseline,combined=natal.generationIntegratedBaseline;
+  const control=natal.controlContext,resistance=natal.controlResistanceBaseline;
+  assert.equal(control.status,r.status);
+  assert.equal(resistance.status,r.status);
+  assert.deepEqual(control.actions.map(a=>a.edgeId),natal.proofOwners.control.actions.map(a=>a.edgeId));
+  assert.deepEqual(resistance.actions.map(a=>a.edgeId),control.actions.map(a=>a.edgeId));
+  assert.deepEqual(resistance.providedPremiseIds,[]);
+  const observations=new Map();
+  for(const [rows,targetField] of [[natal.recipientContext.actions,'elementObservation'],[control.actions,'targetElementObservation']]){
+   for(const a of rows)for(const o of [a.sourceElementObservation,a[targetField]]){
+    if(observations.has(o.ref))assert.equal(observations.get(o.ref),o);
+    else observations.set(o.ref,o);
+    assert.ok(Object.isFrozen(o.axes));
+   }
+  }
+  for(const a of resistance.actions){
+   assert.equal(a.resistanceState,'unresolved');
+   assert.equal(a.weaknessState,'unresolved');
+   assert.equal(a.actualControl,null);
+   assert.equal(a.actualTargetInjury,null);
+   assert.equal(a.actualSourceInjury,null);
+   assert.equal(a.actualReverseOperation,null);
+  }
   assert.equal(combined.status,r.status);
   assert.equal(combined.pathStatus,resource.pathStatus);
   assert.deepEqual(combined.providedPremiseIds,[]);
@@ -47,6 +69,8 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
    assert.deepEqual(b.generationResourceRef,b.kind==='generate'?{owner:resource.version,edgeId:b.edgeId}:null);
    assert.deepEqual(b.generationScenarioRef,b.kind==='generate'?{owner:joint.version,edgeId:b.edgeId}:null);
    assert.deepEqual(b.generationIntegratedRef,b.kind==='generate'?{owner:combined.version,edgeId:b.edgeId}:null);
+   assert.deepEqual(b.controlResistanceRef,b.kind==='control'?{owner:resistance.version,edgeId:b.edgeId}:null);
+   assert.equal(b.controlContext,b.kind==='control'?control.actions.find(a=>a.edgeId===b.edgeId):null);
   }
   assert.equal(joint.status,r.status);
   assert.deepEqual(joint.providedPremiseIds,[]);
