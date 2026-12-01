@@ -14,6 +14,13 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
   const r=reviewIntegratedTransformation({saju});
   assert.equal(r.status,partial?'partial':'diagnostic',JSON.stringify(r.issues));
   assert.deepEqual(r.issues,[]);
+  const sharing=r.stages.natalActions.supplyPathSharing;
+  assert.equal(sharing.status,r.status);
+  assert.equal(sharing.allocation,null);
+  assert.equal(sharing.actualSupply,null);
+  assert.equal(sharing.decisionAuthority,false);
+  if(partial){assert.equal(sharing.pathStatus,'partial');assert.equal(sharing.pathCoverageComplete,false);}
+  else assert.ok(['diagnostic','unavailable'].includes(sharing.pathStatus));
   assert.deepEqual(Object.keys(r.stages),owners);
   assert.deepEqual(r.reviews.map(x=>x.candidateId),r.competition.candidates.map(x=>x.id));
   if(name==='no-pair')assert.equal(r.reviews.length,0);
