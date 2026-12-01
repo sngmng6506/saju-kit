@@ -1,0 +1,695 @@
+{
+  "source": {
+    "commit": "4cbcc4b2d1d388947f5f4e8a06131096dc39c231",
+    "run": 46652948561,
+    "job": 142661697222,
+    "tests": 47,
+    "pass": 47,
+    "fail": 0,
+    "durationMs": 3220.143425
+  },
+  "originalLog": {
+    "policy": "pattern-outcome-decision-v10",
+    "rows": [
+      {
+        "id": "X01",
+        "exposed": true,
+        "dayDirection": "strong",
+        "candidateFamilies": [
+          "killing"
+        ],
+        "visibleFood": 1,
+        "visibleKilling": 0,
+        "outputOccurrences": 1,
+        "killingCandidates": 1,
+        "foodRoutes": 1,
+        "mediationRoutes": 0,
+        "relativeEvidence": [
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          }
+        ],
+        "labels": [
+          {
+            "axis": "food-control-context",
+            "value": null,
+            "status": "unsupported-axis",
+            "reason": "route-structure-not-configuration-compatibility",
+            "actualAgreement": null
+          }
+        ]
+      },
+      {
+        "id": "X02",
+        "exposed": true,
+        "dayDirection": null,
+        "candidateFamilies": [
+          "killing"
+        ],
+        "visibleFood": 0,
+        "visibleKilling": 0,
+        "outputOccurrences": 4,
+        "killingCandidates": 1,
+        "foodRoutes": 0,
+        "mediationRoutes": 1,
+        "relativeEvidence": [
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          }
+        ],
+        "labels": [
+          {
+            "axis": "killing-control-degree",
+            "value": null,
+            "status": "abstained",
+            "reason": "no-validated-control-degree-policy",
+            "actualAgreement": null
+          }
+        ]
+      },
+      {
+        "id": "X03",
+        "exposed": true,
+        "dayDirection": "weak",
+        "candidateFamilies": [
+          "killing",
+          "peer"
+        ],
+        "visibleFood": 0,
+        "visibleKilling": 0,
+        "outputOccurrences": 2,
+        "killingCandidates": 1,
+        "foodRoutes": 0,
+        "mediationRoutes": 0,
+        "relativeEvidence": [],
+        "labels": [
+          {
+            "axis": "killing-control-degree",
+            "value": null,
+            "status": "abstained",
+            "reason": "no-validated-control-degree-policy",
+            "actualAgreement": null
+          }
+        ]
+      },
+      {
+        "id": "X04",
+        "exposed": false,
+        "dayDirection": null,
+        "candidateFamilies": [
+          "blade",
+          "peer"
+        ],
+        "visibleFood": 0,
+        "visibleKilling": 2,
+        "outputOccurrences": 4,
+        "killingCandidates": 0,
+        "foodRoutes": 0,
+        "mediationRoutes": 0,
+        "relativeEvidence": [],
+        "labels": [
+          {
+            "axis": "killing-control-degree",
+            "value": null,
+            "status": "abstained",
+            "reason": "no-validated-control-degree-policy",
+            "actualAgreement": null
+          },
+          {
+            "axis": "day-master-direction",
+            "value": null,
+            "status": "abstained",
+            "actualAgreement": null
+          }
+        ]
+      },
+      {
+        "id": "X05",
+        "exposed": false,
+        "dayDirection": null,
+        "candidateFamilies": [
+          "killing",
+          "peer"
+        ],
+        "visibleFood": 1,
+        "visibleKilling": 1,
+        "outputOccurrences": 5,
+        "killingCandidates": 2,
+        "foodRoutes": 4,
+        "mediationRoutes": 0,
+        "relativeEvidence": [
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          }
+        ],
+        "labels": [
+          {
+            "axis": "killing-control-degree",
+            "value": null,
+            "status": "abstained",
+            "reason": "no-validated-control-degree-policy",
+            "actualAgreement": null
+          },
+          {
+            "axis": "day-master-direction",
+            "value": null,
+            "status": "abstained",
+            "actualAgreement": null
+          }
+        ]
+      },
+      {
+        "id": "X06",
+        "exposed": true,
+        "dayDirection": null,
+        "candidateFamilies": [
+          "food"
+        ],
+        "visibleFood": 2,
+        "visibleKilling": 1,
+        "outputOccurrences": 5,
+        "killingCandidates": 0,
+        "foodRoutes": 0,
+        "mediationRoutes": 0,
+        "relativeEvidence": [],
+        "labels": [
+          {
+            "axis": "killing-control-degree",
+            "value": null,
+            "status": "abstained",
+            "reason": "no-validated-control-degree-policy",
+            "actualAgreement": null
+          },
+          {
+            "axis": "day-master-not-strong",
+            "value": null,
+            "status": "not-comparable",
+            "reason": "not-strong-not-equivalent-to-weak",
+            "actualAgreement": null
+          }
+        ]
+      },
+      {
+        "id": "X07",
+        "exposed": false,
+        "dayDirection": null,
+        "candidateFamilies": [
+          "hurting-officer"
+        ],
+        "visibleFood": 1,
+        "visibleKilling": 0,
+        "outputOccurrences": 5,
+        "killingCandidates": 0,
+        "foodRoutes": 0,
+        "mediationRoutes": 0,
+        "relativeEvidence": [],
+        "labels": [
+          {
+            "axis": "output-role-excess",
+            "value": null,
+            "status": "abstained",
+            "reason": "output-excess-explicitly-unresolved",
+            "actualAgreement": null
+          }
+        ]
+      },
+      {
+        "id": "X08",
+        "exposed": false,
+        "dayDirection": "strong",
+        "candidateFamilies": [
+          "food",
+          "peer"
+        ],
+        "visibleFood": 1,
+        "visibleKilling": 0,
+        "outputOccurrences": 3,
+        "killingCandidates": 0,
+        "foodRoutes": 0,
+        "mediationRoutes": 0,
+        "relativeEvidence": [],
+        "labels": [
+          {
+            "axis": "output-role-excess",
+            "value": null,
+            "status": "abstained",
+            "reason": "output-excess-explicitly-unresolved",
+            "actualAgreement": null
+          }
+        ]
+      },
+      {
+        "id": "X09",
+        "status": "quarantined"
+      },
+      {
+        "id": "X10",
+        "status": "quarantined"
+      }
+    ],
+    "counts": {
+      "food-control-context:unsupported-axis": 1,
+      "killing-control-degree:abstained": 5,
+      "day-master-direction:abstained": 2,
+      "day-master-not-strong:not-comparable": 1,
+      "output-role-excess:abstained": 2
+    },
+    "independentGold": 0,
+    "actualAgreement": null
+  },
+  "correctedProjection": {
+    "policy": "pattern-outcome-decision-v10",
+    "rows": [
+      {
+        "id": "X01",
+        "exposed": true,
+        "dayDirection": "strong",
+        "candidateFamilies": [
+          "killing"
+        ],
+        "visibleFood": 1,
+        "visibleKilling": 0,
+        "outputOccurrences": 1,
+        "killingCandidates": 1,
+        "foodRoutes": 1,
+        "mediationRoutes": 0,
+        "relativeEvidence": [
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          }
+        ],
+        "labels": [
+          {
+            "axis": "food-control-context",
+            "status": "unsupported-axis",
+            "reason": "route-structure-not-configuration-compatibility",
+            "actualAgreement": null,
+            "referenceValue": "compatible",
+            "observedValue": null
+          }
+        ]
+      },
+      {
+        "id": "X02",
+        "exposed": true,
+        "dayDirection": null,
+        "candidateFamilies": [
+          "killing"
+        ],
+        "visibleFood": 0,
+        "visibleKilling": 0,
+        "outputOccurrences": 4,
+        "killingCandidates": 1,
+        "foodRoutes": 0,
+        "mediationRoutes": 1,
+        "relativeEvidence": [
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          }
+        ],
+        "labels": [
+          {
+            "axis": "killing-control-degree",
+            "status": "unsupported-axis",
+            "reason": "control-degree-verdict-not-exposed",
+            "actualAgreement": null,
+            "referenceValue": "excessive",
+            "observedValue": null
+          }
+        ]
+      },
+      {
+        "id": "X03",
+        "exposed": true,
+        "dayDirection": "weak",
+        "candidateFamilies": [
+          "killing",
+          "peer"
+        ],
+        "visibleFood": 0,
+        "visibleKilling": 0,
+        "outputOccurrences": 2,
+        "killingCandidates": 1,
+        "foodRoutes": 0,
+        "mediationRoutes": 0,
+        "relativeEvidence": [],
+        "labels": [
+          {
+            "axis": "killing-control-degree",
+            "status": "unsupported-axis",
+            "reason": "control-degree-verdict-not-exposed",
+            "actualAgreement": null,
+            "referenceValue": "shallow",
+            "observedValue": null
+          }
+        ]
+      },
+      {
+        "id": "X04",
+        "exposed": false,
+        "dayDirection": null,
+        "candidateFamilies": [
+          "blade",
+          "peer"
+        ],
+        "visibleFood": 0,
+        "visibleKilling": 2,
+        "outputOccurrences": 4,
+        "killingCandidates": 0,
+        "foodRoutes": 0,
+        "mediationRoutes": 0,
+        "relativeEvidence": [],
+        "labels": [
+          {
+            "axis": "killing-control-degree",
+            "status": "unsupported-axis",
+            "reason": "control-degree-verdict-not-exposed",
+            "actualAgreement": null,
+            "referenceValue": "excessive",
+            "observedValue": null
+          },
+          {
+            "axis": "day-master-direction",
+            "status": "abstained",
+            "actualAgreement": null,
+            "referenceValue": "strong",
+            "observedValue": null
+          }
+        ]
+      },
+      {
+        "id": "X05",
+        "exposed": false,
+        "dayDirection": null,
+        "candidateFamilies": [
+          "killing",
+          "peer"
+        ],
+        "visibleFood": 1,
+        "visibleKilling": 1,
+        "outputOccurrences": 5,
+        "killingCandidates": 2,
+        "foodRoutes": 4,
+        "mediationRoutes": 0,
+        "relativeEvidence": [
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "killing-heavy-output-light",
+            "evidence": "unresolved"
+          },
+          {
+            "id": "output-heavy-killing-light",
+            "evidence": "unresolved"
+          }
+        ],
+        "labels": [
+          {
+            "axis": "killing-control-degree",
+            "status": "unsupported-axis",
+            "reason": "control-degree-verdict-not-exposed",
+            "actualAgreement": null,
+            "referenceValue": "excessive",
+            "observedValue": null
+          },
+          {
+            "axis": "day-master-direction",
+            "status": "abstained",
+            "actualAgreement": null,
+            "referenceValue": "weak",
+            "observedValue": null
+          }
+        ]
+      },
+      {
+        "id": "X06",
+        "exposed": true,
+        "dayDirection": null,
+        "candidateFamilies": [
+          "food"
+        ],
+        "visibleFood": 2,
+        "visibleKilling": 1,
+        "outputOccurrences": 5,
+        "killingCandidates": 0,
+        "foodRoutes": 0,
+        "mediationRoutes": 0,
+        "relativeEvidence": [],
+        "labels": [
+          {
+            "axis": "killing-control-degree",
+            "status": "unsupported-axis",
+            "reason": "control-degree-verdict-not-exposed",
+            "actualAgreement": null,
+            "referenceValue": "excessive",
+            "observedValue": null
+          },
+          {
+            "axis": "day-master-not-strong",
+            "status": "not-comparable",
+            "reason": "not-strong-not-equivalent-to-weak",
+            "actualAgreement": null,
+            "referenceValue": "supported",
+            "observedValue": null
+          }
+        ]
+      },
+      {
+        "id": "X07",
+        "exposed": false,
+        "dayDirection": null,
+        "candidateFamilies": [
+          "hurting-officer"
+        ],
+        "visibleFood": 1,
+        "visibleKilling": 0,
+        "outputOccurrences": 5,
+        "killingCandidates": 0,
+        "foodRoutes": 0,
+        "mediationRoutes": 0,
+        "relativeEvidence": [],
+        "labels": [
+          {
+            "axis": "output-role-excess",
+            "status": "abstained",
+            "reason": "output-excess-explicitly-unresolved",
+            "actualAgreement": null,
+            "referenceValue": "supported",
+            "observedValue": null
+          }
+        ]
+      },
+      {
+        "id": "X08",
+        "exposed": false,
+        "dayDirection": "strong",
+        "candidateFamilies": [
+          "food",
+          "peer"
+        ],
+        "visibleFood": 1,
+        "visibleKilling": 0,
+        "outputOccurrences": 3,
+        "killingCandidates": 0,
+        "foodRoutes": 0,
+        "mediationRoutes": 0,
+        "relativeEvidence": [],
+        "labels": [
+          {
+            "axis": "output-role-excess",
+            "status": "abstained",
+            "reason": "output-excess-explicitly-unresolved",
+            "actualAgreement": null,
+            "referenceValue": "opposed",
+            "observedValue": null
+          }
+        ]
+      },
+      {
+        "id": "X09",
+        "status": "quarantined"
+      },
+      {
+        "id": "X10",
+        "status": "quarantined"
+      }
+    ],
+    "counts": {
+      "food-control-context:unsupported-axis": 1,
+      "killing-control-degree:unsupported-axis": 5,
+      "day-master-direction:abstained": 2,
+      "day-master-not-strong:not-comparable": 1,
+      "output-role-excess:abstained": 2
+    },
+    "independentGold": 0,
+    "actualAgreement": null
+  },
+  "correction": "Original logger overwrote reference value with observed value; recover reference by frozen case ID and axis in existing order. Five control-degree rows had adapter-generated null, not a native verdict field; recode as unsupported. No engine rerun or new predicted result implied."
+}

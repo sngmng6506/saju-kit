@@ -1,0 +1,36 @@
+{
+  "source": {
+    "commit": "4b7ed01c67994ee26b7624cb30f5a7443c49670e",
+    "run": 46603932561,
+    "job": 142491797911,
+    "tests": 39,
+    "pass": 39,
+    "fail": 0,
+    "durationMs": 732.360556
+  },
+  "rows": [
+    {
+      "scope": "complete",
+      "charts": 121,
+      "actors": 484,
+      "actions": 611,
+      "screenedActions": 11,
+      "dominantEvidenceActions": 304,
+      "sharedRootReferences": 113,
+      "sharedDonors": 180,
+      "quantitativePremises": 0
+    },
+    {
+      "scope": "partial",
+      "charts": 108,
+      "actors": 324,
+      "actions": 272,
+      "screenedActions": 0,
+      "dominantEvidenceActions": 0,
+      "sharedRootReferences": 40,
+      "sharedDonors": 51,
+      "quantitativePremises": 0
+    }
+  ],
+  "scope": "known-input-engineering-audit-not-independent-validation"
+}

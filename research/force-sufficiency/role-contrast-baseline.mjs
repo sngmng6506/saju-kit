@@ -38,7 +38,7 @@ export function classifyRoleLabel(label,observation){
  }
  if(label.axis==='day-master-not-strong')return {status:'not-comparable',value:null,reason:'not-strong-not-equivalent-to-weak',actualAgreement:null};
  if(label.axis==='food-control-context')return {status:'unsupported-axis',value:null,reason:'route-structure-not-configuration-compatibility',actualAgreement:null};
- if(label.axis==='killing-control-degree')return {status:'abstained',value:observation.actualControlDegree,reason:'no-validated-control-degree-policy',actualAgreement:null};
+ if(label.axis==='killing-control-degree')return {status:'unsupported-axis',value:null,reason:'control-degree-verdict-not-exposed',actualAgreement:null};
  if(label.axis==='output-role-excess')return {status:'abstained',value:observation.actualOutputExcess,reason:'output-excess-explicitly-unresolved',actualAgreement:null};
  throw Error('unknown-label-axis');
 }
