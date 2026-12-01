@@ -1,4 +1,5 @@
 import {reviewUnifiedActionScenario} from './unified-action-scenario.mjs';
+import {reviewCompoundActionContext} from './compound-action-context.mjs';
 import {reviewDirectRootSharing} from './direct-root-sharing.mjs';
 import {composeActionElementContexts} from './action-element-context.mjs';
 import {transformationObservation} from './request-observation.mjs';
@@ -27,6 +28,8 @@ export function reviewNatalActionProofs({saju,request}={}){
  const {recipientContext,controlContext}=environments;
  const unified=reviewUnifiedActionScenario({recipientContext,replenishment:diagnostics.replenishmentReview,controlContext,control,interpositionPolicy:diagnostics.interpositionPolicyReview,shared:context.shared,sourceId:'unasserted-research-baseline',premises:[]});
  if(unified.status!==expected)return empty('unified-action-baseline',[unified.reason]);
+ const compoundActionContext=reviewCompoundActionContext({native:diagnostics.interactionDependencies,shared:context.shared,unified});
+ if(compoundActionContext.status!==expected)return empty('compound-action-context',[compoundActionContext.reason]);
  const {generation:combined,controls:integratedControl,bridge:mediationBridgeBaseline,...unifiedActionBaseline}=unified;
  const {operation:controlOperationReview,relief:controlReliefBaseline,...controlIntegratedBaseline}=integratedControl;
  const {resistance:controlResistanceBaseline,...controlOperationBaseline}=controlOperationReview;
@@ -54,7 +57,7 @@ export function reviewNatalActionProofs({saju,request}={}){
  if(visible.length!==proofs.size||visible.some(e=>!proofs.has(e.edgeId)))return empty('visible-proof-coverage');
  const bind=id=>{
   const p=proofs.get(id);
-  return p?{edgeId:id,status:'bound',kind:p.kind,owner:p.owner,proof:p.action,scope:'natal-model-only',recipientContext:p.kind==='generate'?recipients.get(id):null,controlContext:p.kind==='control'?controls.get(id):null,controlResistanceRef:p.kind==='control'?{owner:controlResistanceBaseline.version,edgeId:id}:null,controlOperationRef:p.kind==='control'?{owner:controlOperationBaseline.version,edgeId:id}:null,controlReliefRef:p.kind==='control'?{owner:controlReliefBaseline.version,edgeId:id}:null,controlIntegratedRef:p.kind==='control'?{owner:controlIntegratedBaseline.version,edgeId:id}:null,mediationBridgeRef:p.kind==='control'?{owner:mediationBridgeBaseline.version,edgeId:id}:null,generationResourceRef:p.kind==='generate'?{owner:generationResourceBaseline.version,edgeId:id}:null,generationScenarioRef:p.kind==='generate'?{owner:generationJointBaseline.version,edgeId:id}:null,generationIntegratedRef:p.kind==='generate'?{owner:generationIntegratedBaseline.version,edgeId:id}:null,actualEffect:null}:
+  return p?{edgeId:id,status:'bound',kind:p.kind,owner:p.owner,proof:p.action,scope:'natal-model-only',compoundActionRef:{owner:compoundActionContext.version,nodeId:JSON.stringify(['action',id])},recipientContext:p.kind==='generate'?recipients.get(id):null,controlContext:p.kind==='control'?controls.get(id):null,controlResistanceRef:p.kind==='control'?{owner:controlResistanceBaseline.version,edgeId:id}:null,controlOperationRef:p.kind==='control'?{owner:controlOperationBaseline.version,edgeId:id}:null,controlReliefRef:p.kind==='control'?{owner:controlReliefBaseline.version,edgeId:id}:null,controlIntegratedRef:p.kind==='control'?{owner:controlIntegratedBaseline.version,edgeId:id}:null,mediationBridgeRef:p.kind==='control'?{owner:mediationBridgeBaseline.version,edgeId:id}:null,generationResourceRef:p.kind==='generate'?{owner:generationResourceBaseline.version,edgeId:id}:null,generationScenarioRef:p.kind==='generate'?{owner:generationJointBaseline.version,edgeId:id}:null,generationIntegratedRef:p.kind==='generate'?{owner:generationIntegratedBaseline.version,edgeId:id}:null,actualEffect:null}:
    {edgeId:id,status:'unmapped',reason:edges.has(id)?'outside-visible-synthesis':'edge-not-in-shared-inventory',actualEffect:null};
  };
  const reviews=context.reviews.map(c=>{
@@ -66,5 +69,5 @@ export function reviewNatalActionProofs({saju,request}={}){
   return {candidateId:c.candidateId,bindings,boundCount:bindings.filter(b=>b.status==='bound').length,
    unmappedCount:bindings.filter(b=>b.status==='unmapped').length,hypotheticalTargetEffect:null,decisionAuthority:false};
  });
- return {version:'natal-action-proofs-v1',status:expected,context,reviews,proofOwners:{generation,control},recipientContext,controlContext,controlResistanceBaseline,controlOperationBaseline,controlReliefBaseline,controlIntegratedBaseline,mediationBridgeBaseline,unifiedActionBaseline,directRootSharing,supplyPathSharing,generationResourceBaseline,generationJointBaseline,generationIntegratedBaseline,decisionAuthority:false};
+ return {version:'natal-action-proofs-v1',status:expected,context,reviews,compoundActionContext,proofOwners:{generation,control},recipientContext,controlContext,controlResistanceBaseline,controlOperationBaseline,controlReliefBaseline,controlIntegratedBaseline,mediationBridgeBaseline,unifiedActionBaseline,directRootSharing,supplyPathSharing,generationResourceBaseline,generationJointBaseline,generationIntegratedBaseline,decisionAuthority:false};
 }
