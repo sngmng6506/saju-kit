@@ -1,0 +1,20 @@
+name: Force sufficiency research validation
+on:
+  push:
+    branches:
+      - research/h8-force-sufficiency
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mathematical-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node --test research/force-sufficiency/*.test.mjs
