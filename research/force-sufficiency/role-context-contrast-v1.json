@@ -1,0 +1,345 @@
+{
+  "version": "h8-role-context-contrast-v1",
+  "baseCommit": "e9e319a11fcada85ae2e1c94adacbd1abc20c2de",
+  "frozenBeforePrediction": true,
+  "selection": "Purposive explicit comparative passages from Xu Lewu annotations; NOT full chapter inventory or independent validation. No engine predictions consulted.",
+  "sources": [
+    {
+      "id": "PC",
+      "book": "子平真诠评注",
+      "chapter": "论偏官",
+      "author": "徐乐吾评注",
+      "primary": "https://huaman.pub/zpzqpianguan/",
+      "parallel": "https://www.mastervt.com/books/zipingzhenquanpingzhu/juan-1/chapter-041",
+      "witness": "electronic transcriptions; same text, no edition authentication"
+    },
+    {
+      "id": "FO",
+      "book": "子平真诠评注",
+      "chapter": "论食神取运",
+      "author": "徐乐吾评注",
+      "primary": "https://huaman.pub/zpzqshishenquyun/",
+      "parallel": null,
+      "witness": "targeted excerpts read, exact chart passages not parallel-verified"
+    }
+  ],
+  "conceptualSource": {
+    "book": "命理约言",
+    "chapter": "看用神法",
+    "url": "https://www.diancangwang.cn/xuanxuewushu/5a06d9e10192/9a3012f51da8.html",
+    "locator": "line 142",
+    "scope": "excess and insufficiency of support/restraint are distinct conditions; not numerical thresholds, not chart labels"
+  },
+  "exposureInventory": [
+    {
+      "path": "test/fixtures/ordinary-xu-v1.json",
+      "records": 31
+    },
+    {
+      "path": "test/fixtures/ordinary-xu-holdout-v1.json",
+      "records": 8
+    },
+    {
+      "path": "test/fixtures/pattern-classical-v1.json",
+      "records": 12
+    },
+    {
+      "path": "test/fixtures/pattern-classical-v2.json",
+      "records": 81
+    },
+    {
+      "path": "test/fixtures/pattern-outcome-reference-v1.json",
+      "records": 24
+    },
+    {
+      "path": "test/fixtures/strength-ditiansui-v1.json",
+      "records": 26
+    },
+    {
+      "path": "research/transformation/frozen-v5-exposure.json",
+      "records": 178
+    },
+    {
+      "path": "research/transformation/modern-holdout-v5.json",
+      "records": 13
+    },
+    {
+      "path": "research/force-sufficiency/qualitative-source-inventory-v1.json",
+      "records": 37
+    }
+  ],
+  "exposureScope": "Recursive literal four-string pillars arrays in nine selected files only. Same author already used in repository. No claims of freshness or global coverage.",
+  "cases": [
+    {
+      "id": "X01",
+      "pillars": [
+        "乙亥",
+        "乙酉",
+        "乙卯",
+        "丁丑"
+      ],
+      "sourceId": "PC",
+      "primaryLines": "13–15",
+      "parallelLines": "20–24",
+      "labels": [
+        {
+          "axis": "food-control-context",
+          "value": "compatible"
+        }
+      ],
+      "notes": "The commentary regards the food-control configuration as appropriate, with strong killing and output. Compatibility is not a direct negative label for overcontrol.",
+      "knownExposure": [
+        {
+          "path": "test/fixtures/ordinary-xu-v1.json",
+          "id": "XU06"
+        },
+        {
+          "path": "test/fixtures/pattern-classical-v2.json",
+          "id": "zp-3752-01"
+        },
+        {
+          "path": "test/fixtures/pattern-outcome-reference-v1.json",
+          "id": "zp-3752-01"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "X02",
+      "pillars": [
+        "戊戌",
+        "甲子",
+        "丁未",
+        "庚戌"
+      ],
+      "sourceId": "PC",
+      "primaryLines": "27–29",
+      "parallelLines": "52–55",
+      "labels": [
+        {
+          "axis": "killing-control-degree",
+          "value": "excessive"
+        }
+      ],
+      "notes": "Xu explicitly identifies excessive control of killing and separately discusses the configuration's remedy. Do not infer a raw earth-excess predicate or successful control on every edge.",
+      "knownExposure": [
+        {
+          "path": "test/fixtures/ordinary-xu-v1.json",
+          "id": "XU08"
+        },
+        {
+          "path": "test/fixtures/pattern-classical-v1.json",
+          "id": "zhou-killing"
+        },
+        {
+          "path": "test/fixtures/pattern-classical-v2.json",
+          "id": "zhou-killing"
+        },
+        {
+          "path": "test/fixtures/pattern-outcome-reference-v1.json",
+          "id": "zhou-killing"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "X03",
+      "pillars": [
+        "癸卯",
+        "丁巳",
+        "庚寅",
+        "庚辰"
+      ],
+      "sourceId": "PC",
+      "primaryLines": "38–39",
+      "parallelLines": "74–77",
+      "labels": [
+        {
+          "axis": "killing-control-degree",
+          "value": "shallow"
+        }
+      ],
+      "notes": "Xu describes strong body with shallow control; not a claim that the target resists the controller or injures it.",
+      "knownExposure": [
+        {
+          "path": "test/fixtures/pattern-classical-v2.json",
+          "id": "zp-3752-06"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "X04",
+      "pillars": [
+        "壬辰",
+        "丙午",
+        "丙午",
+        "壬辰"
+      ],
+      "sourceId": "PC",
+      "primaryLines": "45–46",
+      "parallelLines": "89–92",
+      "labels": [
+        {
+          "axis": "killing-control-degree",
+          "value": "excessive"
+        },
+        {
+          "axis": "day-master-direction",
+          "value": "strong"
+        }
+      ],
+      "notes": "Xu distinguishes this excessive-control case by stronger body; remedy in later luck is not an observed natal effect.",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "X05",
+      "pillars": [
+        "甲寅",
+        "戊辰",
+        "壬辰",
+        "壬寅"
+      ],
+      "sourceId": "PC",
+      "primaryLines": "45–46",
+      "parallelLines": "89–92",
+      "labels": [
+        {
+          "axis": "killing-control-degree",
+          "value": "excessive"
+        },
+        {
+          "axis": "day-master-direction",
+          "value": "weak"
+        }
+      ],
+      "notes": "Xu explicitly distinguishes excessive control with weaker body from X04.",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "X06",
+      "pillars": [
+        "戊戌",
+        "壬戌",
+        "丙子",
+        "戊戌"
+      ],
+      "sourceId": "PC",
+      "primaryLines": "45–46",
+      "parallelLines": "89–92",
+      "labels": [
+        {
+          "axis": "killing-control-degree",
+          "value": "excessive"
+        },
+        {
+          "axis": "day-master-not-strong",
+          "value": "supported"
+        }
+      ],
+      "notes": "Repeated in food-god luck chapter (huaman lines 79–89). Same chart is one record, not two confirmations. Not-strong is not automatically weak.",
+      "knownExposure": [
+        {
+          "path": "test/fixtures/pattern-classical-v1.json",
+          "id": "hu-food"
+        },
+        {
+          "path": "test/fixtures/pattern-classical-v2.json",
+          "id": "hu-food"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "X07",
+      "pillars": [
+        "戊戌",
+        "己未",
+        "丙子",
+        "庚寅"
+      ],
+      "sourceId": "FO",
+      "primaryLines": "103–112",
+      "parallelLines": null,
+      "labels": [
+        {
+          "axis": "output-role-excess",
+          "value": "supported"
+        }
+      ],
+      "notes": "Xu says the food/injury output is excessive. Role-context predicate, not a general element predicate.",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "X08",
+      "pillars": [
+        "己亥",
+        "丙寅",
+        "甲寅",
+        "壬申"
+      ],
+      "sourceId": "FO",
+      "primaryLines": "114–126",
+      "parallelLines": null,
+      "labels": [
+        {
+          "axis": "output-role-excess",
+          "value": "opposed"
+        }
+      ],
+      "notes": "Explicit contrast to the preceding excessive-output situation; Xu describes output as not flourishing in this case. Negative applies only to the paired output-role-excess reading, not universal absence of elemental excess.",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "X09",
+      "pillars": [
+        "壬辰",
+        "甲辰",
+        "丙戌",
+        "戊戌"
+      ],
+      "sourceId": "PC",
+      "primaryLines": "16–18",
+      "parallelLines": "27–31",
+      "labels": [],
+      "notes": "Quarantined: primary transcription has invalid 甲胡 while parallel reads 甲辰. Both discuss excessive output, but do not resolve chart discrepancy silently; candidate not labeled until better witness.",
+      "knownExposure": [
+        {
+          "path": "test/fixtures/pattern-classical-v2.json",
+          "id": "zp-3752-02"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "X10",
+      "pillars": [
+        "壬午",
+        "癸卯",
+        "己巳",
+        "辛未"
+      ],
+      "sourceId": "PC",
+      "primaryLines": "18",
+      "parallelLines": "31–33",
+      "labels": [],
+      "notes": "Quarantined for evaluation: Xu treats as suitable food-control, later Lin annotation directly challenges the interpretation. No consensus label or promotion.",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    }
+  ]
+}
