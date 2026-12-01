@@ -47,7 +47,10 @@ export function resolveCompetitionHypothesis(group,comparisons,{completeHour}={}
 }
 
 export function reviewCompetitionResolution({saju}={}){
- const r=reviewIntegratedTransformation({saju});
+ return composeCompetitionResolution(reviewIntegratedTransformation({saju}),{saju});
+}
+
+export function composeCompetitionResolution(r,{saju}={}){
  const base={version:'competition-resolution-hypothesis-v1',status:r.status,completeHour:r.completeHour,decisionAuthority:false,actualTransformation:null,coverageComplete:false};
  if(!['diagnostic','partial'].includes(r.status))return {...base,issues:r.issues,reviews:[],groups:[]};
  const pressure=composePressureReliefComparison(r);
