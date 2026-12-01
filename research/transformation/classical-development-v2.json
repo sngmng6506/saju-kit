@@ -1,0 +1,479 @@
+{
+  "version": "transformation-classical-development-v2",
+  "author": "Ren Tieqiao commentary as attributed by electronic witnesses",
+  "sources": {
+    "hua-xiang": {
+      "chapter": "化象",
+      "witnesses": [
+        "https://www.tianyashuku.com/yijing/9642/814083.html",
+        "https://taodial.com/zh-hans/learn/classics/di-tian-sui/read/047/"
+      ]
+    },
+    "jia-hua": {
+      "chapter": "假化",
+      "witnesses": [
+        "https://luckclub.cn/bazi/007/051/",
+        "https://taodial.com/zh-hans/learn/classics/di-tian-sui/read/049/"
+      ]
+    },
+    "guan-sha": {
+      "chapter": "官殺・合官留殺格",
+      "witnesses": [
+        "https://luckclub.cn/zhongyi/027/021/",
+        "https://m.guoxuemeng.com/guoxue/548932.html"
+      ]
+    }
+  },
+  "notes": [
+    "Source reading is attribution, not objective or empirical gold.",
+    "Electronic witnesses may share a transcription lineage; not critical-edition verification.",
+    "Formation and quality are independent axes. Chart or pair-group labels are not candidate labels.",
+    "All cases exposed for development. Annotations are reviewer notes, never engine premises.",
+    "F04 remains ambiguous: wording on inability to follow combination requires critical-edition review. F05 explicit formation does not establish quality."
+  ],
+  "cases": [
+    {
+      "id": "T01",
+      "pillars": [
+        "乙丑",
+        "甲申",
+        "甲辰",
+        "己巳"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "sourceId": "hua-xiang",
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": "genuine",
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "乃謂真化"
+      },
+      "contrastGroup": "T01-T02",
+      "legacyLabel": "true-transformation",
+      "annotations": [
+        "off-season-literal-month",
+        "competing-stems-controlled",
+        "target-drain"
+      ],
+      "split": "development-exposed",
+      "independentGold": false
+    },
+    {
+      "id": "T02",
+      "pillars": [
+        "戊辰",
+        "壬戌",
+        "甲辰",
+        "己巳"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "sourceId": "hua-xiang",
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": null,
+        "certainty": "contextual",
+        "scope": "candidate",
+        "anchor": "合神更真"
+      },
+      "contrastGroup": "T01-T02",
+      "legacyLabel": "true-transformation",
+      "annotations": [
+        "resource-controlled",
+        "target-abundance"
+      ],
+      "split": "development-exposed",
+      "independentGold": false
+    },
+    {
+      "id": "T03",
+      "pillars": [
+        "己卯",
+        "丁卯",
+        "壬午",
+        "甲辰"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "month:day"
+      ],
+      "sourceId": "hua-xiang",
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": "genuine",
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "化象斯真"
+      },
+      "contrastGroup": "T03-T04",
+      "legacyLabel": "true-transformation",
+      "annotations": [
+        "target-visible",
+        "target-abundance"
+      ],
+      "split": "development-exposed",
+      "independentGold": false
+    },
+    {
+      "id": "T04",
+      "pillars": [
+        "己卯",
+        "丁卯",
+        "壬午",
+        "癸卯"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "month:day"
+      ],
+      "sourceId": "hua-xiang",
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": "genuine",
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "化象更真"
+      },
+      "contrastGroup": "T03-T04",
+      "legacyLabel": "true-transformation",
+      "annotations": [
+        "no-chen",
+        "injury-commentary",
+        "paired-contrast-T03"
+      ],
+      "split": "development-exposed",
+      "independentGold": false
+    },
+    {
+      "id": "T05",
+      "pillars": [
+        "丙戌",
+        "戊戌",
+        "癸巳",
+        "壬戌"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "month:day"
+      ],
+      "sourceId": "hua-xiang",
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": "genuine",
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "化火斯真"
+      },
+      "contrastGroup": null,
+      "legacyLabel": "true-transformation",
+      "annotations": [
+        "off-season-literal-month",
+        "no-chen",
+        "injury-commentary"
+      ],
+      "split": "development-exposed",
+      "independentGold": false
+    },
+    {
+      "id": "F01",
+      "pillars": [
+        "己卯",
+        "甲戌",
+        "甲子",
+        "己巳"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "year:month",
+        "year:day",
+        "month:hour",
+        "day:hour"
+      ],
+      "sourceId": "jia-hua",
+      "sourceReading": {
+        "formation": null,
+        "quality": "jiahua",
+        "certainty": "explicit",
+        "scope": "chart",
+        "anchor": "雖是假化"
+      },
+      "contrastGroup": "F01",
+      "legacyLabel": "false-transformation",
+      "annotations": [
+        "competing-pairs",
+        "commentary-distinguishes-pairing"
+      ],
+      "split": "development-exposed",
+      "independentGold": false
+    },
+    {
+      "id": "F02",
+      "pillars": [
+        "甲子",
+        "丙子",
+        "甲申",
+        "己巳"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "sourceId": "jia-hua",
+      "sourceReading": {
+        "formation": null,
+        "quality": "jiahua",
+        "certainty": "contextual",
+        "scope": "candidate",
+        "anchor": "化神假而不清"
+      },
+      "contrastGroup": null,
+      "legacyLabel": "false-transformation",
+      "annotations": [
+        "off-season-literal-month",
+        "weak-supply"
+      ],
+      "split": "development-exposed",
+      "independentGold": false
+    },
+    {
+      "id": "F03",
+      "pillars": [
+        "甲寅",
+        "丁丑",
+        "甲戌",
+        "己巳"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "sourceId": "jia-hua",
+      "sourceReading": {
+        "formation": null,
+        "quality": "jiahua",
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "雖是假化"
+      },
+      "contrastGroup": null,
+      "legacyLabel": "false-transformation",
+      "annotations": [
+        "original-root",
+        "generation"
+      ],
+      "split": "development-exposed",
+      "independentGold": false
+    },
+    {
+      "id": "F04",
+      "pillars": [
+        "甲寅",
+        "辛未",
+        "癸亥",
+        "戊午"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "sourceId": "jia-hua",
+      "sourceReading": {
+        "formation": null,
+        "quality": null,
+        "certainty": "ambiguous",
+        "scope": "candidate",
+        "anchor": "日主不能從合矣"
+      },
+      "contrastGroup": null,
+      "legacyLabel": null,
+      "annotations": [
+        "textual-ambiguity"
+      ],
+      "split": "development-exposed",
+      "independentGold": false
+    },
+    {
+      "id": "F05",
+      "pillars": [
+        "甲辰",
+        "丁卯",
+        "壬辰",
+        "辛亥"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "month:day"
+      ],
+      "sourceId": "jia-hua",
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "不得不從合而化矣"
+      },
+      "contrastGroup": null,
+      "legacyLabel": null,
+      "annotations": [
+        "original-root",
+        "chapter-label-not-individual-verdict"
+      ],
+      "split": "development-exposed",
+      "independentGold": false
+    },
+    {
+      "id": "G01",
+      "pillars": [
+        "癸丑",
+        "戊午",
+        "丙午",
+        "壬辰"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "year:month"
+      ],
+      "sourceId": "guan-sha",
+      "sourceReading": {
+        "formation": "not-transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "雖合而不化也"
+      },
+      "contrastGroup": "G01-G02",
+      "legacyLabel": null,
+      "annotations": [
+        "non-day-pair",
+        "retained-water-root"
+      ],
+      "split": "development-exposed",
+      "independentGold": false
+    },
+    {
+      "id": "G02",
+      "pillars": [
+        "癸巳",
+        "戊午",
+        "丙午",
+        "壬辰"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "year:month"
+      ],
+      "sourceId": "guan-sha",
+      "sourceReading": {
+        "formation": "transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "此則戊癸合而必化"
+      },
+      "contrastGroup": "G01-G02",
+      "legacyLabel": null,
+      "annotations": [
+        "non-day-pair",
+        "author-contrast",
+        "one-branch-change"
+      ],
+      "split": "development-exposed",
+      "independentGold": false
+    },
+    {
+      "id": "G03",
+      "pillars": [
+        "壬申",
+        "丁未",
+        "丁未",
+        "癸卯"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "year:month",
+        "year:day"
+      ],
+      "sourceId": "guan-sha",
+      "sourceReading": {
+        "formation": "not-transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "pair-group",
+        "anchor": "合而不化"
+      },
+      "contrastGroup": null,
+      "legacyLabel": null,
+      "annotations": [
+        "ambiguous-partner",
+        "water-root"
+      ],
+      "split": "development-exposed",
+      "independentGold": false
+    },
+    {
+      "id": "G04",
+      "pillars": [
+        "癸亥",
+        "戊午",
+        "壬午",
+        "己酉"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "year:month"
+      ],
+      "sourceId": "guan-sha",
+      "sourceReading": {
+        "formation": "not-transformed",
+        "quality": null,
+        "certainty": "explicit",
+        "scope": "candidate",
+        "anchor": "癸水臨旺，合而不化"
+      },
+      "contrastGroup": null,
+      "legacyLabel": null,
+      "annotations": [
+        "non-day-pair",
+        "water-root"
+      ],
+      "split": "development-exposed",
+      "independentGold": false
+    },
+    {
+      "id": "G05",
+      "pillars": [
+        "丙辰",
+        "辛卯",
+        "乙亥",
+        "庚辰"
+      ],
+      "target": "metal",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "sourceId": "guan-sha",
+      "sourceReading": {
+        "formation": null,
+        "quality": null,
+        "certainty": "contextual",
+        "scope": "candidate",
+        "anchor": "木旺不從"
+      },
+      "contrastGroup": null,
+      "legacyLabel": null,
+      "annotations": [
+        "day-pair",
+        "retention-context",
+        "not-an-explicit-formation-verdict"
+      ],
+      "split": "development-exposed",
+      "independentGold": false
+    }
+  ]
+}
