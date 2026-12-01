@@ -19,6 +19,17 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
   const natal=r.stages.natalActions,joint=natal.generationJointBaseline;
   const resource=natal.generationResourceBaseline,combined=natal.generationIntegratedBaseline;
   const control=natal.controlContext,resistance=natal.controlResistanceBaseline,operation=natal.controlOperationBaseline;
+  const relief=natal.controlReliefBaseline;
+  assert.equal(relief.status,r.status);
+  assert.deepEqual(relief.providedPremiseIds,[]);
+  assert.equal(relief.coverageComplete,false);
+  assert.deepEqual(relief.actions.map(a=>a.edgeId),control.actions.map(a=>a.edgeId));
+  for(const a of relief.actions){
+   assert.equal(a.conditionalSufficientReliefState,'unresolved');
+   assert.equal(a.coverageComplete,false);
+   assert.equal(a.actualRelief,null);
+   assert.equal(a.actualResidualInjury,null);
+  }
   assert.equal(operation.status,r.status);
   assert.deepEqual(operation.providedPremiseIds,[]);
   assert.deepEqual(operation.actions.map(a=>a.edgeId),control.actions.map(a=>a.edgeId));
@@ -84,6 +95,7 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
    assert.deepEqual(b.generationIntegratedRef,b.kind==='generate'?{owner:combined.version,edgeId:b.edgeId}:null);
    assert.deepEqual(b.controlResistanceRef,b.kind==='control'?{owner:resistance.version,edgeId:b.edgeId}:null);
    assert.deepEqual(b.controlOperationRef,b.kind==='control'?{owner:operation.version,edgeId:b.edgeId}:null);
+   assert.deepEqual(b.controlReliefRef,b.kind==='control'?{owner:relief.version,edgeId:b.edgeId}:null);
    assert.equal(b.controlContext,b.kind==='control'?control.actions.find(a=>a.edgeId===b.edgeId):null);
   }
   assert.equal(joint.status,r.status);
