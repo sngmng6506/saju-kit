@@ -1,0 +1,565 @@
+{
+  "source": {
+    "run": 46584759261,
+    "job": 142427807329,
+    "checkout": "56f397c7f9441a93b7eb3811d7842afb22d371ae"
+  },
+  "v1Development": {
+    "formation": {
+      "eligible": 8,
+      "predicted": 5,
+      "abstained": 3,
+      "agreed": 5,
+      "disagreed": 0,
+      "coverage": 0.625,
+      "agreementGivenPrediction": 1
+    },
+    "quality": {
+      "eligible": 5,
+      "predicted": 1,
+      "abstained": 4,
+      "agreed": 1,
+      "disagreed": 0,
+      "coverage": 0.2,
+      "agreementGivenPrediction": 1
+    },
+    "rows": [
+      {
+        "id": "T01",
+        "eligible": true,
+        "reference": {
+          "formation": "transformed",
+          "quality": "genuine"
+        },
+        "prediction": {
+          "formation": null,
+          "quality": null
+        },
+        "sourceIds": []
+      },
+      {
+        "id": "T02",
+        "eligible": false,
+        "reference": {
+          "formation": "transformed",
+          "quality": null
+        },
+        "prediction": null,
+        "sourceIds": []
+      },
+      {
+        "id": "T03",
+        "eligible": true,
+        "reference": {
+          "formation": "transformed",
+          "quality": "genuine"
+        },
+        "prediction": {
+          "formation": "transformed",
+          "quality": "genuine"
+        },
+        "sourceIds": [
+          "ditiansui-chanwei-original-note-literal-v2"
+        ]
+      },
+      {
+        "id": "T04",
+        "eligible": true,
+        "reference": {
+          "formation": "transformed",
+          "quality": "genuine"
+        },
+        "prediction": {
+          "formation": null,
+          "quality": null
+        },
+        "sourceIds": []
+      },
+      {
+        "id": "T05",
+        "eligible": true,
+        "reference": {
+          "formation": "transformed",
+          "quality": "genuine"
+        },
+        "prediction": {
+          "formation": null,
+          "quality": null
+        },
+        "sourceIds": []
+      },
+      {
+        "id": "F01",
+        "eligible": false,
+        "reference": {
+          "formation": null,
+          "quality": "jiahua"
+        },
+        "prediction": null,
+        "sourceIds": []
+      },
+      {
+        "id": "F02",
+        "eligible": false,
+        "reference": {
+          "formation": null,
+          "quality": "jiahua"
+        },
+        "prediction": null,
+        "sourceIds": []
+      },
+      {
+        "id": "F03",
+        "eligible": true,
+        "reference": {
+          "formation": null,
+          "quality": "jiahua"
+        },
+        "prediction": {
+          "formation": null,
+          "quality": null
+        },
+        "sourceIds": []
+      },
+      {
+        "id": "F04",
+        "eligible": false,
+        "reference": {
+          "formation": null,
+          "quality": null
+        },
+        "prediction": null,
+        "sourceIds": []
+      },
+      {
+        "id": "F05",
+        "eligible": true,
+        "reference": {
+          "formation": "transformed",
+          "quality": null
+        },
+        "prediction": {
+          "formation": "transformed",
+          "quality": "genuine"
+        },
+        "sourceIds": [
+          "ditiansui-chanwei-original-note-literal-v2"
+        ]
+      },
+      {
+        "id": "G01",
+        "eligible": true,
+        "reference": {
+          "formation": "not-transformed",
+          "quality": null
+        },
+        "prediction": {
+          "formation": "not-transformed",
+          "quality": null
+        },
+        "sourceIds": [
+          "ren-guan-sha-summer-wugui-local-proxy-v1"
+        ]
+      },
+      {
+        "id": "G02",
+        "eligible": true,
+        "reference": {
+          "formation": "transformed",
+          "quality": null
+        },
+        "prediction": {
+          "formation": "transformed",
+          "quality": null
+        },
+        "sourceIds": [
+          "ren-guan-sha-summer-wugui-local-proxy-v1"
+        ]
+      },
+      {
+        "id": "G03",
+        "eligible": false,
+        "reference": {
+          "formation": "not-transformed",
+          "quality": null
+        },
+        "prediction": null,
+        "sourceIds": []
+      },
+      {
+        "id": "G04",
+        "eligible": true,
+        "reference": {
+          "formation": "not-transformed",
+          "quality": null
+        },
+        "prediction": {
+          "formation": "not-transformed",
+          "quality": null
+        },
+        "sourceIds": [
+          "ren-guan-sha-summer-wugui-local-proxy-v1"
+        ]
+      },
+      {
+        "id": "G05",
+        "eligible": false,
+        "reference": {
+          "formation": null,
+          "quality": null
+        },
+        "prediction": null,
+        "sourceIds": []
+      }
+    ]
+  },
+  "v1Holdout": {
+    "formation": {
+      "eligible": 5,
+      "predicted": 1,
+      "abstained": 4,
+      "agreed": 1,
+      "disagreed": 0,
+      "coverage": 0.2,
+      "agreementGivenPrediction": 1
+    },
+    "quality": {
+      "eligible": 0,
+      "predicted": 0,
+      "abstained": 0,
+      "agreed": 0,
+      "disagreed": 0,
+      "coverage": null,
+      "agreementGivenPrediction": null
+    },
+    "rows": [
+      {
+        "id": "H03",
+        "eligible": true,
+        "reference": {
+          "formation": "transformed",
+          "quality": null
+        },
+        "prediction": {
+          "formation": "transformed",
+          "quality": "genuine"
+        },
+        "sourceIds": [
+          "ditiansui-chanwei-original-note-literal-v2"
+        ]
+      },
+      {
+        "id": "H06",
+        "eligible": true,
+        "reference": {
+          "formation": "transformed",
+          "quality": null
+        },
+        "prediction": {
+          "formation": null,
+          "quality": null
+        },
+        "sourceIds": []
+      },
+      {
+        "id": "H08",
+        "eligible": true,
+        "reference": {
+          "formation": "not-transformed",
+          "quality": null
+        },
+        "prediction": {
+          "formation": null,
+          "quality": null
+        },
+        "sourceIds": []
+      },
+      {
+        "id": "H10",
+        "eligible": true,
+        "reference": {
+          "formation": "transformed",
+          "quality": null
+        },
+        "prediction": {
+          "formation": null,
+          "quality": null
+        },
+        "sourceIds": []
+      },
+      {
+        "id": "H14",
+        "eligible": true,
+        "reference": {
+          "formation": "not-transformed",
+          "quality": null
+        },
+        "prediction": {
+          "formation": null,
+          "quality": null
+        },
+        "sourceIds": []
+      }
+    ]
+  },
+  "v2Exposed": {
+    "development": {
+      "eligible": 8,
+      "predicted": 5,
+      "agreed": 5,
+      "abstained": 3,
+      "disagreed": 0
+    },
+    "retiredEvaluation": {
+      "eligible": 5,
+      "predicted": 5,
+      "agreed": 5,
+      "abstained": 0,
+      "disagreed": 0
+    },
+    "rows": [
+      {
+        "id": "T01",
+        "eligible": true,
+        "reference": "transformed",
+        "qualityReference": "genuine",
+        "prediction": {
+          "formation": null,
+          "quality": null
+        },
+        "conflict": false,
+        "active": []
+      },
+      {
+        "id": "T02",
+        "eligible": false,
+        "reference": "transformed",
+        "qualityReference": null,
+        "prediction": null,
+        "conflict": null,
+        "active": []
+      },
+      {
+        "id": "T03",
+        "eligible": true,
+        "reference": "transformed",
+        "qualityReference": "genuine",
+        "prediction": {
+          "formation": "transformed",
+          "quality": "genuine"
+        },
+        "conflict": false,
+        "active": [
+          "ditiansui-chanwei-original-note-literal-v2"
+        ]
+      },
+      {
+        "id": "T04",
+        "eligible": true,
+        "reference": "transformed",
+        "qualityReference": "genuine",
+        "prediction": {
+          "formation": null,
+          "quality": null
+        },
+        "conflict": false,
+        "active": []
+      },
+      {
+        "id": "T05",
+        "eligible": true,
+        "reference": "transformed",
+        "qualityReference": "genuine",
+        "prediction": {
+          "formation": null,
+          "quality": null
+        },
+        "conflict": false,
+        "active": []
+      },
+      {
+        "id": "F01",
+        "eligible": false,
+        "reference": null,
+        "qualityReference": "jiahua",
+        "prediction": null,
+        "conflict": null,
+        "active": []
+      },
+      {
+        "id": "F02",
+        "eligible": false,
+        "reference": null,
+        "qualityReference": "jiahua",
+        "prediction": null,
+        "conflict": null,
+        "active": []
+      },
+      {
+        "id": "F03",
+        "eligible": true,
+        "reference": null,
+        "qualityReference": "jiahua",
+        "prediction": {
+          "formation": null,
+          "quality": null
+        },
+        "conflict": false,
+        "active": []
+      },
+      {
+        "id": "F04",
+        "eligible": false,
+        "reference": null,
+        "qualityReference": null,
+        "prediction": null,
+        "conflict": null,
+        "active": []
+      },
+      {
+        "id": "F05",
+        "eligible": true,
+        "reference": "transformed",
+        "qualityReference": null,
+        "prediction": {
+          "formation": "transformed",
+          "quality": "genuine"
+        },
+        "conflict": false,
+        "active": [
+          "ditiansui-chanwei-original-note-literal-v2"
+        ]
+      },
+      {
+        "id": "G01",
+        "eligible": true,
+        "reference": "not-transformed",
+        "qualityReference": null,
+        "prediction": {
+          "formation": "not-transformed",
+          "quality": null
+        },
+        "conflict": false,
+        "active": [
+          "ren-guan-sha-summer-wugui-local-proxy-v1"
+        ]
+      },
+      {
+        "id": "G02",
+        "eligible": true,
+        "reference": "transformed",
+        "qualityReference": null,
+        "prediction": {
+          "formation": "transformed",
+          "quality": null
+        },
+        "conflict": false,
+        "active": [
+          "ren-guan-sha-summer-wugui-local-proxy-v1"
+        ]
+      },
+      {
+        "id": "G03",
+        "eligible": false,
+        "reference": "not-transformed",
+        "qualityReference": null,
+        "prediction": null,
+        "conflict": null,
+        "active": []
+      },
+      {
+        "id": "G04",
+        "eligible": true,
+        "reference": "not-transformed",
+        "qualityReference": null,
+        "prediction": {
+          "formation": "not-transformed",
+          "quality": null
+        },
+        "conflict": false,
+        "active": [
+          "ren-guan-sha-summer-wugui-local-proxy-v1"
+        ]
+      },
+      {
+        "id": "G05",
+        "eligible": false,
+        "reference": null,
+        "qualityReference": null,
+        "prediction": null,
+        "conflict": null,
+        "active": []
+      },
+      {
+        "id": "H03",
+        "eligible": true,
+        "reference": "transformed",
+        "qualityReference": null,
+        "prediction": {
+          "formation": "transformed",
+          "quality": "genuine"
+        },
+        "conflict": false,
+        "active": [
+          "ditiansui-chanwei-original-note-literal-v2"
+        ]
+      },
+      {
+        "id": "H06",
+        "eligible": true,
+        "reference": "transformed",
+        "qualityReference": null,
+        "prediction": {
+          "formation": "transformed",
+          "quality": null
+        },
+        "conflict": false,
+        "active": [
+          "shenfeng-dingren-spring-root-proxy-v1"
+        ]
+      },
+      {
+        "id": "H08",
+        "eligible": true,
+        "reference": "not-transformed",
+        "qualityReference": null,
+        "prediction": {
+          "formation": "not-transformed",
+          "quality": null
+        },
+        "conflict": false,
+        "active": [
+          "shenfeng-dingren-sishen-injury-proxy-v1"
+        ]
+      },
+      {
+        "id": "H10",
+        "eligible": true,
+        "reference": "transformed",
+        "qualityReference": null,
+        "prediction": {
+          "formation": "transformed",
+          "quality": null
+        },
+        "conflict": false,
+        "active": [
+          "sanming-wugui-time-position-proxy-v1"
+        ]
+      },
+      {
+        "id": "H14",
+        "eligible": true,
+        "reference": "not-transformed",
+        "qualityReference": null,
+        "prediction": {
+          "formation": "not-transformed",
+          "quality": null
+        },
+        "conflict": false,
+        "active": [
+          "ren-yigeng-retention-injury-proxy-v1"
+        ]
+      }
+    ]
+  }
+}
