@@ -42,7 +42,8 @@ const result = analyzeSaju({
   Uses useful-element-transit-v4 and movement-minute-v6; lunar birth is
   converted to the existing chart's solar date for those policies.
   Existing civil-year decade bands, range restrictions and unavailability
-  remain. No exact decade transition, monthly/day transit or shinsal yet.
+  remain. No exact decade transition or predictive score. Independent
+  temporal and shinsal modules are available as described below.
 - Raw detailed module payloads can be large. Treat results as read-only;
   no global memoization, hidden evidence injection, new scoring,
   final selection or predictive-validity claim. Performance budgets
@@ -55,3 +56,18 @@ before a new baseline is accepted. Original frozen SHA stays immutable.
 
 
 See [public TypeScript contract](public-types.md) for literal module inference, dynamic requests and conditional-result narrowing.
+
+## Composition contract (P0-3)
+
+The fixed registry includes all seven modules: natal, strength, pattern,
+usefulElement, transit, temporal and shinsal. The temporal module requires
+`temporal: {target}` with explicit UTC+09:00 time basis; gender is optional
+unless annual transit is also requested. Shinsal retains independent
+observations and does not influence other policies.
+
+The engineering regression suite now checks all-module versus isolated
+envelopes, reversed request order, equivalent lunar/solar birth inputs,
+missing hour and provisional basis, plus input preservation. These are
+composition invariants, not evidence of traditional predictive validity.
+Native execution of the added cases is pending. No frozen engine SHA,
+consumer pin or decision authority is changed.
