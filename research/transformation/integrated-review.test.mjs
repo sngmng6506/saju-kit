@@ -18,7 +18,20 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
   assert.equal(sharing.status,r.status);
   const natal=r.stages.natalActions,joint=natal.generationJointBaseline;
   const resource=natal.generationResourceBaseline,combined=natal.generationIntegratedBaseline;
-  const control=natal.controlContext,resistance=natal.controlResistanceBaseline;
+  const control=natal.controlContext,resistance=natal.controlResistanceBaseline,operation=natal.controlOperationBaseline;
+  assert.equal(operation.status,r.status);
+  assert.deepEqual(operation.providedPremiseIds,[]);
+  assert.deepEqual(operation.actions.map(a=>a.edgeId),control.actions.map(a=>a.edgeId));
+  for(const a of operation.actions){
+   assert.equal(a.operationState,'unresolved');
+   assert.equal(a.reverseOperationState,'unresolved');
+   assert.equal(a.actualControl,null);
+   assert.equal(a.actualTargetInjury,null);
+   assert.equal(a.actualSourceInjury,null);
+   assert.equal(a.actualReverseOperation,null);
+   assert.equal(a.actualRelief,null);
+   assert.equal(a.concurrentConditions,false);
+  }
   assert.equal(control.status,r.status);
   assert.equal(resistance.status,r.status);
   assert.deepEqual(control.actions.map(a=>a.edgeId),natal.proofOwners.control.actions.map(a=>a.edgeId));
@@ -70,6 +83,7 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
    assert.deepEqual(b.generationScenarioRef,b.kind==='generate'?{owner:joint.version,edgeId:b.edgeId}:null);
    assert.deepEqual(b.generationIntegratedRef,b.kind==='generate'?{owner:combined.version,edgeId:b.edgeId}:null);
    assert.deepEqual(b.controlResistanceRef,b.kind==='control'?{owner:resistance.version,edgeId:b.edgeId}:null);
+   assert.deepEqual(b.controlOperationRef,b.kind==='control'?{owner:operation.version,edgeId:b.edgeId}:null);
    assert.equal(b.controlContext,b.kind==='control'?control.actions.find(a=>a.edgeId===b.edgeId):null);
   }
   assert.equal(joint.status,r.status);
