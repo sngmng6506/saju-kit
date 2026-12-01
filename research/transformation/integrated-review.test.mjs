@@ -16,6 +16,18 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
   assert.deepEqual(r.issues,[]);
   const sharing=r.stages.natalActions.supplyPathSharing;
   assert.equal(sharing.status,r.status);
+  const natal=r.stages.natalActions,joint=natal.generationJointBaseline;
+  assert.equal(joint.status,r.status);
+  assert.deepEqual(joint.providedPremiseIds,[]);
+  assert.deepEqual(joint.actions.map(a=>a.edgeId),natal.recipientContext.actions.map(a=>a.edgeId));
+  for(const a of joint.actions){
+   assert.ok(['partial','opposed','unresolved','conflicting'].includes(a.readiness));
+   assert.equal(a.clearanceConflict,false);
+   assert.equal(a.actualSupply,null);
+   assert.equal(a.actualReception,null);
+   assert.equal(a.actualBenefit,null);
+  }
+  assert.equal(joint.decisionAuthority,false);
   assert.equal(sharing.allocation,null);
   assert.equal(sharing.actualSupply,null);
   assert.equal(sharing.decisionAuthority,false);
