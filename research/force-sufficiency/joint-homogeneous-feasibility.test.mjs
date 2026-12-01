@@ -23,9 +23,10 @@ test('zero weak domain, impossible signs, identity and budget',()=>{
  assert.equal(run(Array.from({length:17},(_,i)=>v('x'+i)),[],[]).status,'unavailable');
 });
 const route=(from,to,available=true)=>({from,to,available});
-test('joint Hall feasibility resolves previous independent-cut limitation',()=>{
+test('joint Hall feasibility agrees with prior union-cut refutation and supplies a certificate',()=>{
  const input={supplies:[v('s'),v('t')],demands:['a','b','d','e'].map(id=>v(id)),orders:[o('s','d'),o('t','a')],routes:[route('s','a'),route('s','b'),route('t','d'),route('t','e')]};
- assert.equal(previous(input).classification,'not-guaranteed-existence-unresolved');
+ const prior=previous(input);assert.equal(prior.classification,'infeasible-in-all-modeled-scenarios');
+ assert.deepEqual([...prior.impossibleCut.demandIds].sort(),['a','b','d','e']);
  const r=joint(input);assert.equal(r.classification,'infeasible-in-all-modeled-scenarios');assert.equal(r.existence.feasible,false);
 });
 test('ordered joint solver distinguishes all, none, some and budget',()=>{
