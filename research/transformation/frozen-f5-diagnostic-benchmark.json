@@ -1,0 +1,140 @@
+{
+  "source": {
+    "commit": "8ec3ed0f2d43fe2ad1afa511de8be001d31efd3b",
+    "run": 46599010021,
+    "job": 142475198456,
+    "tests": 987,
+    "pass": 987,
+    "fail": 0
+  },
+  "node": "v22.16.0",
+  "platform": "linux",
+  "rounds": 3,
+  "measurement": "warm-sync-concurrent-ci-no-threshold",
+  "rows": [
+    {
+      "id": "genuine-hypothesis",
+      "status": "diagnostic",
+      "candidates": 1,
+      "groups": 0,
+      "samples": 3,
+      "p50Ms": 628.8960359999983,
+      "p95Ms": 657.1116110000003,
+      "meanMs": 623.0809939999987,
+      "jsonBytes": 1720,
+      "samplesMs": [
+        657.1116110000003,
+        628.8960359999983,
+        583.2353349999976
+      ]
+    },
+    {
+      "id": "known-external-disagreement",
+      "status": "diagnostic",
+      "candidates": 2,
+      "groups": 0,
+      "samples": 3,
+      "p50Ms": 671.1766129999996,
+      "p95Ms": 693.9440419999992,
+      "meanMs": 612.64089,
+      "jsonBytes": 1524,
+      "samplesMs": [
+        671.1766129999996,
+        472.8020150000011,
+        693.9440419999992
+      ]
+    },
+    {
+      "id": "source-conflict",
+      "status": "diagnostic",
+      "candidates": 1,
+      "groups": 0,
+      "samples": 3,
+      "p50Ms": 524.7981770000006,
+      "p95Ms": 535.456470000001,
+      "meanMs": 525.0540626666674,
+      "jsonBytes": 1881,
+      "samplesMs": [
+        524.7981770000006,
+        535.456470000001,
+        514.9075410000005
+      ]
+    },
+    {
+      "id": "group-competition",
+      "status": "diagnostic",
+      "candidates": 2,
+      "groups": 1,
+      "samples": 3,
+      "p50Ms": 463.1588529999972,
+      "p95Ms": 496.7884010000016,
+      "meanMs": 469.89146599999975,
+      "jsonBytes": 1873,
+      "samplesMs": [
+        496.7884010000016,
+        449.7271440000004,
+        463.1588529999972
+      ]
+    },
+    {
+      "id": "two-by-two-competition",
+      "status": "diagnostic",
+      "candidates": 4,
+      "groups": 1,
+      "samples": 3,
+      "p50Ms": 434.517065,
+      "p95Ms": 486.5626369999991,
+      "meanMs": 446.4218379999996,
+      "jsonBytes": 2439,
+      "samplesMs": [
+        486.5626369999991,
+        434.517065,
+        418.1858119999997
+      ]
+    },
+    {
+      "id": "no-candidate",
+      "status": "diagnostic",
+      "candidates": 0,
+      "groups": 0,
+      "samples": 3,
+      "p50Ms": 643.4039809999995,
+      "p95Ms": 650.2667389999988,
+      "meanMs": 630.1556716666661,
+      "jsonBytes": 648,
+      "samplesMs": [
+        643.4039809999995,
+        650.2667389999988,
+        596.7962950000001
+      ]
+    },
+    {
+      "id": "unknown-hour",
+      "status": "partial",
+      "candidates": 0,
+      "groups": 0,
+      "samples": 3,
+      "p50Ms": 151.80333600000085,
+      "p95Ms": 202.29610499999762,
+      "meanMs": 162.30172499999995,
+      "jsonBytes": 646,
+      "samplesMs": [
+        202.29610499999762,
+        132.8057340000014,
+        151.80333600000085
+      ]
+    }
+  ],
+  "enabled": {
+    "samples": 21,
+    "p50Ms": 514.9075410000005,
+    "p95Ms": 671.1766129999996,
+    "meanMs": 495.6495210476188
+  },
+  "disabled": {
+    "samples": 100,
+    "p50Ms": 0.0012019999994663522,
+    "p95Ms": 0.0017919999991136137,
+    "meanMs": 0.0016887100000531063
+  }
+}
