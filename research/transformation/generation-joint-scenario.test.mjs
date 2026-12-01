@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {reviewGenerationJointScenario as review} from './generation-joint-scenario.mjs';
+const key=(...xs)=>JSON.stringify(xs);
+const fixture=(completeHour=true)=>{
+ const a={edgeId:'visible:year>visible:month',from:'visible:year',to:'visible:month',sourceElement:'wood',recipientElement:'fire',completeHour,selectionAuthority:false,effective:null,actualReceptionState:'unresolved',recipientCapacityState:'unresolved',localContextState:completeHour?'supported':'unresolved'};
+ const b={...a,edgeId:'visible:month>visible:day',from:'visible:month',to:'visible:day',sourceElement:'fire',recipientElement:'earth'};
+ return {recipientContext:{status:completeHour?'diagnostic':'partial',completeHour,decisionAuthority:false,actualCapacity:null,actions:[a,b]},sourceId:'scenario',premises:[]};
+};
+const add=(f,id,state='supported')=>f.premises.push({id,state,sourceId:f.sourceId,ref:'fixture'});
+const assumeCapacity=(f,i=0)=>{const id=f.recipientContext.actions[i].edgeId;for(const k of ['recipient-context-compatible','adverse-excess-excluded'])add(f,key(id,k));};
+test('baseline cannot infer reception or clearance',()=>{const r=review(fixture());assert.equal(r.status,'diagnostic',r.reason);assert.ok(r.actions.every(a=>a.readiness==='unresolved'));assert.equal(r.actualReception,null);});
+test('explicit capacity permits conditional readiness only',()=>{const f=fixture();assumeCapacity(f);const r=review(f);assert.equal(r.actions[0].readiness,'supported-under-assumptions');assert.equal(r.actions[1].readiness,'unresolved');assert.equal(r.actions[0].actualBenefit,null);});
+test('adverse source conflicts with asserted clearance',()=>{const f=fixture();assumeCapacity(f);add(f,key('element','wood','excessive'));const r=review(f);assert.equal(r.actions[0].readiness,'conflicting');assert.equal(r.actions[0].clearanceConflict,true);assert.equal(r.actions[0].capacity.receptionState,'supported');assert.equal(r.actions[0].actualReception,null);});
+test('same excess affects source and target roles differently',()=>{const f=fixture();add(f,key('element','fire','excessive'));const r=review(f);assert.equal(r.actions[0].sourcePreservationConcern,true);assert.equal(r.actions[0].readiness,'unresolved');assert.equal(r.actions[1].readiness,'adverse-source-condition');assert.equal(r.actions[1].sourcePreservationConcern,false);assert.equal(r.actions[0].excess.clauses.find(c=>c.role==='target').assumption.id,r.actions[1].excess.clauses.find(c=>c.role==='source').assumption.id);});
+test('opposed excess cannot establish clearance',()=>{const f=fixture();add(f,key('element','wood','excessive'),'opposed');assert.equal(review(f).actions[0].readiness,'unresolved');});
+test('conflicting source excess remains conflicting',()=>{const f=fixture();add(f,key('element','wood','excessive'),'conflicting');assert.equal(review(f).actions[0].readiness,'conflicting');});
+test('local screen opposition is preserved',()=>{const f=fixture();assumeCapacity(f);f.recipientContext.actions[0].localContextState='opposed';assert.equal(review(f).actions[0].readiness,'opposed');});
+test('partial scope cannot apply assumptions',()=>{const f=fixture(false);assumeCapacity(f);add(f,key('element','wood','excessive'));const r=review(f);assert.equal(r.status,'partial');assert.ok(r.actions.every(a=>a.readiness==='partial'&&!a.clearanceConflict&&!a.sourcePreservationConcern));});
+for(const [name,mutate] of [['foreign premise',f=>add(f,'other')],['duplicate premise',f=>{assumeCapacity(f);assumeCapacity(f);}],['wrong source',f=>{assumeCapacity(f);f.premises[0].sourceId='other';}],['promoted evidence',f=>{assumeCapacity(f);f.premises[0].verified=true;}],['duplicate edge',f=>f.recipientContext.actions.push(f.recipientContext.actions[0])],['mixed scope',f=>f.recipientContext.actions[0].completeHour=false],['promoted effect',f=>f.recipientContext.actions[0].effective=true]])test(name+' rejected',()=>{const f=fixture();mutate(f);assert.equal(review(f).status,'invalid-evidence');});
+test('empty inventory remains open',()=>{const f=fixture();f.recipientContext.actions=[];const r=review(f);assert.equal(r.status,'diagnostic');assert.deepEqual(r.actions,[]);assert.equal(r.actualSupply,null);});
