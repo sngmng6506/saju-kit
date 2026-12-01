@@ -19,6 +19,7 @@ const runRentTests=cwd=>run(cwd,process.execPath,['--test',...jsFiles(join(cwd,'
 const args=process.argv.slice(2),mode=args[0],consumerPath=args[1];
 if(!['friends','rent'].includes(mode)||!consumerPath||args.length>3)throw new Error('Usage: npm run verify:consumers -- <friends|rent> <checkout> [candidate]');
 const consumer=resolve(consumerPath),candidate=git(root,'rev-parse','--verify',(args[2]??'HEAD')+'^{commit}'),consumerSha=git(consumer,'rev-parse','HEAD');
+let primaryError, receipt;
 const tmp=mkdtempSync(resolve(tmpdir(),'saju-consumer-')),work=join(tmp,'consumer'),kit=join(tmp,'kit'),added=[];
 function checkout(repo,path,sha){git(repo,'worktree','add','--detach',path,sha);added.push([repo,path]);}
 try{
@@ -45,7 +46,11 @@ try{
   runRentTests(work);
   console.log(JSON.stringify({mode,consumerSha,candidate,stage:'candidate'}));
   const oldToken='kit-'+pin.commit.slice(0,7),newToken='kit-'+candidate.slice(0,7),vendor='site/saju/lib/'+newToken;
-  if(oldToken===newToken)throw new Error('Candidate already pinned; baseline only');
+  if(pin.commit===candidate){
+   run(work,process.execPath,['scripts/sync-saju-kit.mjs','--check']);
+   receipt={mode,consumerSha,candidate,status:'PASS',scope:'already-pinned candidate native tests and vendor integrity'};
+  }else{
+  if(oldToken===newToken)throw new Error('Distinct engine commits share the vendor prefix; migration requires a distinct vendor path');
   const files={};
   for(const line of list(root,'ls-tree','-r',candidate,'src')){
    const m=line.match(/^100644 blob ([a-f0-9]{40})\tsrc\/(.+)$/);
@@ -62,9 +67,22 @@ try{
   rmSync(join(work,pin.vendor),{recursive:true,force:true});
   run(work,process.execPath,['scripts/sync-saju-kit.mjs','--check']);
   runRentTests(work);
+  }
  }
- console.log(JSON.stringify({mode,consumerSha,candidate,status:'PASS',scope:mode==='friends'?'baseline and candidate tests/typecheck/build':'baseline and candidate native tests and vendor integrity'}));
+ receipt??={mode,consumerSha,candidate,status:'PASS',scope:mode==='friends'?'baseline and candidate tests/typecheck/build':'baseline and candidate native tests and vendor integrity'};
+}catch(error){
+ primaryError=error;
+ throw error;
 }finally{
- for(const [repo,path] of added.reverse())git(repo,'worktree','remove','--force',path);
- rmSync(tmp,{recursive:true,force:true});
+ const cleanupErrors=[];
+ for(const [repo,path] of added.reverse()){
+  try{git(repo,'worktree','remove','--force',path);}catch(error){cleanupErrors.push(error);}
+ }
+ // Preserve failed worktrees for explicit recovery instead of deleting their files.
+ if(!cleanupErrors.length){try{rmSync(tmp,{recursive:true,force:true});}catch(error){cleanupErrors.push(error);}}
+ if(cleanupErrors.length){
+  console.error('Consumer verification cleanup failed: '+tmp,cleanupErrors);
+  if(!primaryError)throw new AggregateError(cleanupErrors,'Consumer verification cleanup failed');
+ }
 }
+console.log(JSON.stringify(receipt));
