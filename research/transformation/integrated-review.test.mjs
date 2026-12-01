@@ -20,6 +20,20 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
   const resource=natal.generationResourceBaseline,combined=natal.generationIntegratedBaseline;
   const control=natal.controlContext,resistance=natal.controlResistanceBaseline,operation=natal.controlOperationBaseline;
   const relief=natal.controlReliefBaseline;
+  const unified=natal.unifiedActionBaseline,bridge=natal.mediationBridgeBaseline;
+  assert.equal(unified.status,r.status);
+  assert.deepEqual(unified.providedPremiseIds,[]);
+  assert.equal(bridge.status,r.status);
+  assert.deepEqual(bridge.actions.map(a=>a.edgeId),control.actions.map(a=>a.edgeId));
+  assert.equal(bridge.coverageComplete,false);
+  for(const a of bridge.actions){
+   assert.equal(a.modelBackedConditionalReliefState,'unresolved');
+   assert.equal(a.actualRelief,null);
+   for(const q of a.routes){
+    assert.equal(q.modelBackedConditionalReliefState,'unresolved');
+    assert.ok(q.legs.every(l=>l.operationState==='unresolved'));
+   }
+  }
   const integratedControl=natal.controlIntegratedBaseline;
   assert.equal(integratedControl.status,r.status);
   assert.deepEqual(integratedControl.providedPremiseIds,[]);
@@ -109,6 +123,7 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
    assert.deepEqual(b.controlOperationRef,b.kind==='control'?{owner:operation.version,edgeId:b.edgeId}:null);
    assert.deepEqual(b.controlReliefRef,b.kind==='control'?{owner:relief.version,edgeId:b.edgeId}:null);
    assert.deepEqual(b.controlIntegratedRef,b.kind==='control'?{owner:integratedControl.version,edgeId:b.edgeId}:null);
+   assert.deepEqual(b.mediationBridgeRef,b.kind==='control'?{owner:bridge.version,edgeId:b.edgeId}:null);
    assert.equal(b.controlContext,b.kind==='control'?control.actions.find(a=>a.edgeId===b.edgeId):null);
   }
   assert.equal(joint.status,r.status);
