@@ -1,0 +1,241 @@
+{
+  "version": "transformation-textual-holdout-v4",
+  "frozenPolicyCommit": "616ba3c3c23ac1e397cd05fd40671bf7cb76103d",
+  "selection": "Targeted source-first collection of explicit judgments in Xu's commentary on monthly examples and a previously uncollected chapter of Zi Ping commentary. Not exhaustive, random, blind, or author-independent. All eight selected charts retained, before any v4 predictions on them. Electronic witnesses checked for chart/anchor correspondence; no independent print edition proof.",
+  "sources": {
+    "xu-ziping-usegod": {
+      "lineage": "xu-lewu-commentary",
+      "chapter": "子平真詮評註 卷二 專旺",
+      "witnesses": [
+        "https://dao.time.actor/ziping-zhenquan-pingzhu/juan-2",
+        "https://mlzxfw.com/mpfolder/mpcontent.asp?ID=5983"
+      ],
+      "witnessNote": "Same commentary lineage, not a new author."
+    },
+    "xu-zaohua-xin9": {
+      "lineage": "xu-lewu-commentary",
+      "chapter": "造化元鑰評註 九月辛金",
+      "witnesses": [
+        "https://tianjihq.com/zh-TW/learn/books/zaohua-yuanyao/108",
+        "https://bkso.baidu.com/item/%E9%80%A0%E5%8C%96%E5%85%83%E9%92%A5%C2%B7%E8%BE%9B%E9%87%91%E6%80%BB%E8%AE%BA/0?fromModule=lemma_inlink"
+      ],
+      "witnessNote": "Both give chart and explicit same formation judgment."
+    },
+    "xu-zaohua-wu4": {
+      "lineage": "xu-lewu-commentary",
+      "chapter": "造化元鑰評註 四月戊土",
+      "witnesses": [
+        "https://tianjihq.com/learn/books/zaohua-yuanyao/65",
+        "https://tool.shixingji.club/library/qiongtongbaojian"
+      ],
+      "witnessNote": "Both give matching printed strings; L05 commentary contradicts chart root description."
+    },
+    "xu-zaohua-ji1": {
+      "lineage": "xu-lewu-commentary",
+      "chapter": "造化元鑰評註 正月己土",
+      "witnesses": [
+        "https://whzj1688.cn/read/zaohuayuanyaopingzhu/zhangjie8",
+        "https://www.golla.tw/sm/wz/85946.html"
+      ],
+      "witnessNote": "Matching electronic excerpts; excluded for near fixture."
+    },
+    "xu-zaohua-bing6": {
+      "lineage": "xu-lewu-commentary",
+      "chapter": "造化元鑰評註 六月丙火",
+      "witnesses": [
+        "https://www.whzj1688.cn/read/zaohuayuanyaopingzhu/zhangjie5?wd=%E6%B0%91%E5%9B%BD",
+        "https://tool.shixingji.club/library/qiongtongbaojian"
+      ],
+      "witnessNote": "Two Ding compete for Ren; commentary explicitly describes transformed wood but does not identify edge."
+    },
+    "xu-zaohua-gui3": {
+      "lineage": "xu-lewu-commentary",
+      "chapter": "造化元鑰評註 三月癸水",
+      "witnesses": [
+        "https://whzj1688.cn/read/zaohuayuanyaopingzhu/zhangjie12",
+        "https://tool.shixingji.club/library/qiongtongbaojian"
+      ],
+      "witnessNote": "Both give explicit fire transformation despite weak fire in original chart."
+    }
+  },
+  "cases": [
+    {
+      "id": "L01",
+      "sourceId": "xu-ziping-usegod",
+      "pillars": [
+        "戊寅",
+        "乙卯",
+        "丁未",
+        "壬寅"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": "genuine",
+      "certainty": "explicit",
+      "anchor": "化氣格真",
+      "note": "Explicit formation and genuine quality. Earlier source lineage reused, new chart.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "L02",
+      "sourceId": "xu-zaohua-xin9",
+      "pillars": [
+        "癸亥",
+        "壬戌",
+        "辛酉",
+        "丙申"
+      ],
+      "target": "water",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "丙辛化水",
+      "note": "Explicit autumn water transformation with complete western seasonal group, not a direct genuine label.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "L03",
+      "sourceId": "xu-zaohua-wu4",
+      "pillars": [
+        "丙戌",
+        "癸巳",
+        "戊午",
+        "丁巳"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "化火得時",
+      "note": "Explicit example of seasonal fire transformation; absence of Chen not equated to false quality.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "L04",
+      "sourceId": "xu-zaohua-wu4",
+      "pillars": [
+        "辛亥",
+        "癸巳",
+        "戊午",
+        "丙辰"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "化合逢時",
+      "note": "Explicit commentary on transformation despite visible clash context; also discussed in Shenfeng, not an author-independent case.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "L05",
+      "sourceId": "xu-zaohua-wu4",
+      "pillars": [
+        "癸巳",
+        "丁巳",
+        "戊午",
+        "丁巳"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "year:day"
+      ],
+      "scope": "candidate",
+      "formation": null,
+      "quality": null,
+      "certainty": "ambiguous",
+      "anchor": "故不化",
+      "note": "Explicit negative in prose, but prose asserts Gui rooted in Chou while no Chou occurs in both electronic chart copies. Withhold label pending edition check; original negative anchor retained.",
+      "transcriptionStatus": "agreed",
+      "exclusion": "unclear-or-unsupported-label"
+    },
+    {
+      "id": "L06",
+      "sourceId": "xu-zaohua-ji1",
+      "pillars": [
+        "甲子",
+        "丙寅",
+        "己丑",
+        "甲子"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "year:day",
+        "day:hour"
+      ],
+      "scope": "pair-group",
+      "formation": "not-transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "此造亦非化土",
+      "note": "Group denial; near exposed fixture so not scored.",
+      "transcriptionStatus": "agreed",
+      "exclusion": "near-exposed"
+    },
+    {
+      "id": "L07",
+      "sourceId": "xu-zaohua-bing6",
+      "pillars": [
+        "壬寅",
+        "丁未",
+        "丙申",
+        "丁酉"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "year:month",
+        "year:hour"
+      ],
+      "scope": "pair-group",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "化木助火",
+      "note": "Non-day Ding-Ren group positive; no edge identity asserted.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "L08",
+      "sourceId": "xu-zaohua-gui3",
+      "pillars": [
+        "己酉",
+        "戊辰",
+        "癸酉",
+        "丙辰"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "必然化火",
+      "note": "Explicit transformation despite fire not flourishing. No explicit genuine or jiahua judgment.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    }
+  ]
+}
