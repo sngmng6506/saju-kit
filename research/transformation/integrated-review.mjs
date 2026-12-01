@@ -1,3 +1,4 @@
+import {reviewRetentionEvidence} from './retention-evidence.mjs';
 import {reviewEnvironmentalRootAccess} from './environmental-root-access.mjs';
 import {reviewBranchEnvironment} from './branch-environment.mjs';
 import {reviewQualityScenarios} from './quality-scenarios.mjs';
@@ -56,6 +57,10 @@ export function reviewIntegratedTransformation({saju}={}){
   const checked=collectResearchStages({expected,candidateIds:competition.candidates.map(c=>c.id),input:{context:stages.rootAccess,environment:stages.branchEnvironment,sourceId:'unasserted-research-baseline',premises:[]},owners:{environmentalRootAccess:reviewEnvironmentalRootAccess}});
   Object.assign(stages,checked.stages);issues.push(...checked.issues);
  }else issues.push({owner:'environmentalRootAccess',status:'blocked',reason:'missing-prerequisite'});
+ if(!issues.length){
+  const checked=collectResearchStages({expected,candidateIds:competition.candidates.map(c=>c.id),input:{competition,stages},owners:{retentionEvidence:reviewRetentionEvidence}});
+  Object.assign(stages,checked.stages);issues.push(...checked.issues);
+ }else issues.push({owner:'retentionEvidence',status:'blocked',reason:'missing-prerequisite'});
  const status=issues.length?'blocked':expected;
  const reviews=competition.candidates.map(c=>({candidateId:c.id,target:c.target,
   stageRefs:Object.fromEntries(Object.entries(stages).map(([owner,r])=>[owner,{version:r.version,candidateId:c.id}])),
