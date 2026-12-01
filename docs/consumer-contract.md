@@ -162,3 +162,29 @@ frozen revision. No change to consumer pins or licensing permissions.
 S5: JS-only src is retained; package declarations reside under types.
 Friends verification checks both trees; rent continues to copy only src.
 See [package and benchmark contract](library-performance.md).
+
+
+## P1-1 consumer integration review (2026-12-01)
+
+Current main dependency files inspected:
+- friends: 4097b81451b348040421b40895f7152ca7bf9e65, codeload dependency.
+  Search-visible application imports use getDayPillar, getSaju, stemInfo,
+  analyzeCompatibility and SajuError. Keep the root import contract
+  during migration; narrow imports are optional after measured review.
+- rent: 8df498cfd18d5ef364a280514ee56fdfc814be51, 25 vendored JS files.
+  The adapter exposes calendar getSaju/solarTermInstant and movementV6
+  including analyzeMovementTimeline. No interpretation module required.
+
+Do not introduce interpretation or modify existing scores as part of
+dependency migration. Friends retains browser-only birth input and
+server-side day-pillar validation; rent retains its versioned movement
+policy. A new personal analysis feature requires its own product scope.
+Migration prerequisites: successful same-candidate native and consumer
+receipts; actual npm-generated lockfile for friends; verified vendor
+manifest and adapter for rent. Keep original pins until acceptance.
+No consumer files or deployment changed in this review.
+
+P0 engineering follow-up: consumer verifier a80f994/0e04e92,
+engineering fixture af3d1ed, export parity d196192, facade composition
+a37839b and documentation c0797bf. New tests are implemented but their
+execution is pending; no claim of accepted additive release.
