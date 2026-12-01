@@ -30,7 +30,11 @@ export function compareFormationHypotheses(observations,{completeHour,competing}
 }
 
 export function reviewFormationComparison({saju}={}){
- const r=reviewIntegratedTransformation({saju});
+ return composeFormationComparison(reviewIntegratedTransformation({saju}));
+}
+
+// Internal composition from the same native review used by downstream research.
+export function composeFormationComparison(r){
  const base={version,status:r.status,completeHour:r.completeHour,decisionAuthority:false,actualTransformation:null,coverageComplete:false};
  if(!['diagnostic','partial'].includes(r.status))return {...base,issues:r.issues,reviews:[]};
  const complete=r.completeHour,env=r.stages.branchEnvironment,ret=r.stages.retentionEvidence,natal=r.stages.natalActions;
