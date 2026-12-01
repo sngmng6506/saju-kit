@@ -32,7 +32,7 @@ for(const {name,stems} of patterns)for(let month=0;month<6;month++)for(const par
   assert.equal(d.jointSufficiencyState,'unresolved');
   const paths=d.routes.map(q=>q.pathId);
   assert.equal(new Set(paths).size,paths.length);
-  assert.equal(d.pairs.length,paths.length*(paths.length-1)/2);
+  assert.equal(d.pairs.length,paths.length<2?0:paths.length*(paths.length-1)/2);
   for(const p of d.pairs){
    assert.ok(p.pathIds.every(id=>paths.includes(id)));
    assert.equal(p.jointSufficiencyState,'unresolved');
