@@ -5,6 +5,11 @@ import {reviewSharedGenerationExcess} from './generation-excess-review.mjs';
 const key=(...xs)=>JSON.stringify(xs);
 const elements=['wood','fire','earth','metal','water'];
 const obligations=['recipient-context-compatible','adverse-excess-excluded'];
+// Shared inventory for callers composing a single scenario across owners.
+export function generationPremiseIds(edges){
+ if(!Array.isArray(edges)||Array.from(edges).some(e=>!e||typeof e.edgeId!=='string'||!e.edgeId.trim()||e.edgeId!==e.from+'>'+e.to)||new Set(edges.map(e=>e.edgeId)).size!==edges.length)return null;
+ return {elementIds:elements.map(e=>key('element',e,'excessive')),edgeIds:edges.flatMap(e=>obligations.map(k=>key(e.edgeId,k)))};
+}
 const hasSupport=s=>s==='supported'||s==='conflicting';
 const hasOpposition=s=>s==='opposed'||s==='conflicting';
 // One assumption inventory per scenario. Never turn a textual undercut into
@@ -16,8 +21,9 @@ export function reviewGenerationJointScenario({recipientContext,sourceId,premise
  if(typeof complete!=='boolean'||recipientContext.status!==expected||recipientContext.decisionAuthority!==false||recipientContext.actualCapacity!==null||!Array.isArray(recipientContext.actions))return bad('context-scope');
  const edges=recipientContext.actions;
  if(edges.some(e=>!e||typeof e.edgeId!=='string'||e.edgeId!==e.from+'>'+e.to||e.completeHour!==complete)||new Set(edges.map(e=>e.edgeId)).size!==edges.length)return bad('edge-inventory');
- const elementIds=new Set(elements.map(e=>key('element',e,'excessive')));
- const edgeIds=new Set(edges.flatMap(e=>obligations.map(k=>key(e.edgeId,k))));
+ const inventory=generationPremiseIds(edges);
+ if(!inventory)return bad('edge-inventory');
+ const elementIds=new Set(inventory.elementIds),edgeIds=new Set(inventory.edgeIds);
  const binding=bindConditionalPremises({sourceId,premises,allowedIds:new Set([...elementIds,...edgeIds])});
  if(binding.status!=='bound')return bad(binding.reason);
  const provided=binding.providedIds.map(binding.read);
