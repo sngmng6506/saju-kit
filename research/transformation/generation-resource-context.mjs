@@ -16,7 +16,7 @@ export function reviewGenerationResourceContext({recipientContext,replenishment,
  const sharing=reviewSupplyPathSharing({replenishment});
  if(sharing.status!==expected)return bad(sharing.reason??'path-sharing');
  const edges=index(recipientContext.actions,'edgeId'),nodes=index(replenishment.nodes,'id'),links=index(replenishment.links,'id'),vars=index(replenishment.network?.variables,'id');
- if(!edges||!nodes||!links||!vars)return bad('inventory');
+ if(!edges||!nodes||!links||!vars||!Array.isArray(replenishment.targets)||new Set(replenishment.targets).size!==replenishment.targets.length||Array.from(replenishment.targets).some(id=>!nodes.has(id)))return bad('inventory');
  const binding=bindConditionalPremises({sourceId,premises,allowedIds:new Set(vars.keys())});
  if(binding.status!=='bound')return bad(binding.reason);
  const byOccurrence=new Map();
@@ -52,6 +52,6 @@ export function reviewGenerationResourceContext({recipientContext,replenishment,
    sourceAccess:evaluate(sourcePaths),recipientAccess:evaluate(recipientPaths),throughEdgeAccess:evaluate(via),
    actualSupply:null,actualReception:null,allocation:null,decisionAuthority:false});
  }
- return {...base,status:expected,completeHour:complete,pathStatus:sharing.pathStatus,pathCoverageComplete:completePaths,sourceId,providedPremiseIds:binding.providedIds,actions,
+ return {...base,status:expected,completeHour:complete,sharing,pathStatus:sharing.pathStatus,pathCoverageComplete:completePaths,sourceId,providedPremiseIds:binding.providedIds,actions,
   limitations:['root-seeded-conditional-reachability-only','other-recipient-path-not-edge-support','unmodeled-link-not-opposition','no-capacity-or-allocation','no-actual-effect']};
 }
