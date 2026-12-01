@@ -1,0 +1,352 @@
+{
+  "version": "transformation-textual-holdout-v3",
+  "frozenPolicyCommit": "a2404dba157f025a22a8c78a246d2d06a6324975",
+  "selection": "All fifteen full charts in Wei Qianli's 化氣格 subsection of 外格篇, including construction, damage, rescue and impossibility examples; fixed before engine replay. Prefer explicit day-participating label for multiple independent transformations; score whole connected group only when text describes the group. Textual lineage holdout, not random, blind or empirical.",
+  "sources": {
+    "wei-qianli-waige": {
+      "lineage": "wei-qianli-qianli-minggao",
+      "chapter": "外格篇・化氣格",
+      "witnesses": [
+        "https://www.cnddy.com/1607.html",
+        "https://www.001h.cn/dianji/%E5%8D%83%E9%87%8C%E5%91%BD%E7%A8%BF/%E7%AC%AC2%E6%AE%B5/"
+      ],
+      "witnessNote": "Two electronic transcriptions compared; textual agreement, not independent print witnesses."
+    }
+  },
+  "cases": [
+    {
+      "id": "K01",
+      "sourceId": "wei-qianli-waige",
+      "pillars": [
+        "戊辰",
+        "壬戌",
+        "甲辰",
+        "己巳"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "甲己合而化土",
+      "note": "Prior T02 exact match. Normalize the evident 己已 typo to 己巳; no scoring.",
+      "transcriptionStatus": "agreed",
+      "exclusion": "near-exposed"
+    },
+    {
+      "id": "K02",
+      "sourceId": "wei-qianli-waige",
+      "pillars": [
+        "甲申",
+        "癸酉",
+        "乙丑",
+        "庚辰"
+      ],
+      "target": "metal",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "乙庚合而化金",
+      "note": "Explicit target and pair; no explicit genuine label.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "K03",
+      "sourceId": "wei-qianli-waige",
+      "pillars": [
+        "甲辰",
+        "丙子",
+        "辛丑",
+        "壬辰"
+      ],
+      "target": "water",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "丙辛合而化水",
+      "note": "Explicit transformation; source distinguishes moist earth from damaging earth.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "K04",
+      "sourceId": "wei-qianli-waige",
+      "pillars": [
+        "乙卯",
+        "丁卯",
+        "壬午",
+        "癸卯"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "丁壬合而化木",
+      "note": "One pillar differs from T04.",
+      "transcriptionStatus": "agreed",
+      "exclusion": "near-exposed"
+    },
+    {
+      "id": "K05",
+      "sourceId": "wei-qianli-waige",
+      "pillars": [
+        "丙戌",
+        "戊戌",
+        "癸巳",
+        "甲寅"
+      ],
+      "target": "fire",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "戊癸合而化火",
+      "note": "One pillar differs from T05.",
+      "transcriptionStatus": "agreed",
+      "exclusion": "near-exposed"
+    },
+    {
+      "id": "K06",
+      "sourceId": "wei-qianli-waige",
+      "pillars": [
+        "庚戌",
+        "戊子",
+        "辛未",
+        "丙申"
+      ],
+      "target": "water",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "化水成立",
+      "note": "Text affirms formation then describes pattern damage by earth; not negative formation or explicit jiahua.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "K07",
+      "sourceId": "wei-qianli-waige",
+      "pillars": [
+        "甲戌",
+        "丁卯",
+        "壬午",
+        "丁未"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "month:day",
+        "day:hour"
+      ],
+      "scope": "pair-group",
+      "formation": "not-transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "遑論化耶",
+      "note": "Rhetorical denial of transformation after jealous competition; existential group negative, no individual allocation.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "K08",
+      "sourceId": "wei-qianli-waige",
+      "pillars": [
+        "壬辰",
+        "丁未",
+        "甲子",
+        "己巳"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "甲己化土",
+      "note": "Both wood and earth transformations are stated; score only day-participating earth per fixed primary-day selection. Pattern damage is separate.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "K09",
+      "sourceId": "wei-qianli-waige",
+      "pillars": [
+        "辛酉",
+        "丙申",
+        "乙丑",
+        "庚辰"
+      ],
+      "target": "metal",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "乙庚化金",
+      "note": "Explicit day-hour transformation, with other combination restraining fire. No separate claim about whether that other combination transforms.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "K10",
+      "sourceId": "wei-qianli-waige",
+      "pillars": [
+        "甲子",
+        "戊辰",
+        "丙申",
+        "辛卯"
+      ],
+      "target": "water",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "丙辛合而化水",
+      "note": "Explicit formation with full water branch group and control of earth by Jia.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "K11",
+      "sourceId": "wei-qianli-waige",
+      "pillars": [
+        "甲戌",
+        "丁丑",
+        "甲申",
+        "己巳"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "甲己化土而得令",
+      "note": "Day Jia combines with hour Ji; year Jia separately described as damaging earth, with Ding between. Candidate-specific positive.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "K12",
+      "sourceId": "wei-qianli-waige",
+      "pillars": [
+        "壬寅",
+        "丁未",
+        "壬子",
+        "丁未"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "year:month",
+        "year:hour",
+        "month:day",
+        "day:hour"
+      ],
+      "scope": "pair-group",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "仍化木",
+      "note": "Two Ding and two Ren described as a resolution. Existential group positive, not a claim for all four edges or a selected allocation.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "K13",
+      "sourceId": "wei-qianli-waige",
+      "pillars": [
+        "丁丑",
+        "辛亥",
+        "丙午",
+        "辛卯"
+      ],
+      "target": "water",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": "transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "合時上之辛",
+      "note": "Text explicitly identifies hour Xin after control of month Xin; do not assign a negative label to every rival.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "K14",
+      "sourceId": "wei-qianli-waige",
+      "pillars": [
+        "辛亥",
+        "庚子",
+        "丙寅",
+        "壬辰"
+      ],
+      "target": "water",
+      "candidateIds": [
+        "year:day"
+      ],
+      "scope": "candidate",
+      "formation": "not-transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "豈可進而化水哉",
+      "note": "Rhetorical denial of transformation based on separation; explicit source-specific negative.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "K15",
+      "sourceId": "wei-qianli-waige",
+      "pillars": [
+        "丙午",
+        "戊戌",
+        "丁亥",
+        "壬寅"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": null,
+      "quality": null,
+      "certainty": "ambiguous",
+      "anchor": "縱化矣",
+      "note": "Text first questions transformation, then concedes hypothetical transformation without prosperous pattern. Cannot distinguish strict natal nonformation from pattern failure.",
+      "transcriptionStatus": "agreed",
+      "exclusion": "unclear-or-unsupported-label"
+    }
+  ]
+}
