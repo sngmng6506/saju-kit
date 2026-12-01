@@ -7,7 +7,7 @@ const chart=(stems,partial=false)=>({pillars:Object.fromEntries(slots.map((k,i)=
  const stem=stems[i],branch=BRANCHES[STEMS.indexOf(stem)%2];
  return [k,partial&&k==='hour'?null:{stem,branch,text:stem+branch}];
 }))});
-const owners=['sources','rootAccess','natalActions','natalEvidence','hypotheticalRelations','hypotheticalResiduals','sourceBindings','compoundObligations','formationScenarios'];
+const owners=['sources','rootAccess','natalActions','natalEvidence','hypotheticalRelations','hypotheticalResiduals','sourceBindings','compoundObligations','formationScenarios','maintenanceScenarios'];
 for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','무','을','정']],['water',['신','갑','병','임']],['wood',['임','경','정','기']],['fire',['계','병','무','을']],['competition',['갑','기','갑','경']],['no-pair',['갑','병','무','경']]])for(const partial of [false,true]){
  test(name+' partial='+partial,()=>{
   const saju=chart(stems,partial),before=structuredClone(saju);
@@ -174,6 +174,18 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
    assert.equal(c.nonTransformationState,'unresolved');
    if(c.reading)assert.notEqual(c.reading.conditionalArgumentState,'supported');
    assert.ok(c.exceptions.every(e=>e.conditionalApplicabilityState!=='supported'&&e.overridesOriginalRule===false));
+  }
+  const maintenance=r.stages.maintenanceScenarios;
+  assert.equal(maintenance.status,r.status);
+  assert.deepEqual(maintenance.providedPremiseIds,[]);
+  assert.equal(maintenance.evidenceForFormation,false);
+  for(const c of maintenance.reviews){
+   assert.equal(c.actualTransformation,null);
+   assert.equal(c.actualMaintenance,null);
+   assert.equal(c.assumptionState,'unresolved');
+   assert.equal(c.conditionalMaintenanceState,'unresolved');
+   assert.equal(c.coverageComplete,false);
+   assert.ok(c.threatReviews.every(t=>t.individualClearanceState==='unresolved'));
   }
   assert.deepEqual(Object.keys(r.stages),owners);
   assert.deepEqual(r.reviews.map(x=>x.candidateId),r.competition.candidates.map(x=>x.id));
