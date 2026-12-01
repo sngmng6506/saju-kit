@@ -11,9 +11,8 @@ const index=xs=>Array.isArray(xs)&&Array.from(xs).every(a=>a&&valid(a.edgeId))&&
 // In this entry point only, a control leg and the same directed control's
 // source-operation are the SAME explicit hypothetical operation premise.
 // Generation leg operation remains distinct from a supply-path assumption.
-export function reviewIntegratedControlScenario({controlContext,control,interpositionPolicy,shared,sourceId,premises=[]}={}){
- const base={version:'control-integrated-scenario-v1',decisionAuthority:false,actualControl:null,actualSourceInjury:null,actualTargetInjury:null,actualRelief:null,actualResidualInjury:null,actualReverseOperation:null};
- const bad=reason=>({...base,status:'invalid-evidence',reason,actions:[]});
+function bindControlInventory({controlContext,control,interpositionPolicy,shared}={}){
+ const bad=reason=>({status:'invalid-evidence',reason});
  const complete=controlContext?.completeHour,expected=complete?'diagnostic':'partial';
  if(typeof complete!=='boolean'||controlContext.status!==expected||controlContext.decisionAuthority!==false||controlContext.actualControl!==null||control?.completeHour!==complete)return bad('scope');
  const projected=index(controlContext.actions),native=index(control.actions);
@@ -35,7 +34,19 @@ export function reviewIntegratedControlScenario({controlContext,control,interpos
  }
  const canonicalReliefIds=reliefIds.map(id=>aliases.get(id)??id);
  if(new Set(canonicalReliefIds).size!==canonicalReliefIds.length||canonicalReliefIds.some(id=>directIds.has(id)&&![...aliases.values()].includes(id)))return bad('premise-collision');
- const binding=bindConditionalPremises({sourceId,premises,allowedIds:new Set([...directIds,...canonicalReliefIds])});
+ return {status:expected,complete,projected,native,directIds,aliases,reliefIds,allowedIds:new Set([...directIds,...canonicalReliefIds])};
+}
+export function integratedControlPremiseIds(input){
+ const inventory=bindControlInventory(input);
+ return inventory.status==='invalid-evidence'?null:[...inventory.allowedIds];
+}
+export function reviewIntegratedControlScenario({controlContext,control,interpositionPolicy,shared,sourceId,premises=[]}={}){
+ const base={version:'control-integrated-scenario-v1',decisionAuthority:false,actualControl:null,actualSourceInjury:null,actualTargetInjury:null,actualRelief:null,actualResidualInjury:null,actualReverseOperation:null};
+ const bad=reason=>({...base,status:'invalid-evidence',reason,actions:[]});
+ const inventory=bindControlInventory({controlContext,control,interpositionPolicy,shared});
+ if(inventory.status==='invalid-evidence')return bad(inventory.reason);
+ const {status:expected,complete,projected,native,directIds,aliases,reliefIds,allowedIds}=inventory;
+ const binding=bindConditionalPremises({sourceId,premises,allowedIds});
  if(binding.status!=='bound')return bad(binding.reason);
  const provided=new Set(binding.providedIds);
  const operation=reviewControlOperation({controlContext,sourceId,premises:binding.providedIds.filter(id=>directIds.has(id)).map(binding.read)});
