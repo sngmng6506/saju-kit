@@ -20,3 +20,17 @@ export function bindConditionalPremises({sourceId,premises,allowedIds}={}){
  };
  return Object.freeze({status:'bound',read,providedIds:Object.freeze([...facts.keys()]),scope:'caller-assumptions-only',verified:false,decisionAuthority:false});
 }
+
+// A single element predicate per source/scenario. Edge identities are not
+// independent evidence of that predicate. Conflicting signs must be explicit.
+export function bindElementExcessPremises({sourceId,premises}={}){
+ const elements=['wood','fire','earth','metal','water'];
+ const id=element=>JSON.stringify(['element',element,'excessive']);
+ const bound=bindConditionalPremises({sourceId,premises,allowedIds:new Set(elements.map(id))});
+ if(bound.status!=='bound')return bound;
+ const read=element=>{
+  if(!elements.includes(element))throw TypeError('unknown element');
+  return bound.read(id(element));
+ };
+ return Object.freeze({...bound,read,scope:'shared-element-assumptions-only'});
+}
