@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {chartFromReference} from '../../scripts/strength-reference.mjs';
+import {reviewPairAllocation} from './pair-allocation.mjs';
+import {predictOperationalTransformationV4 as v4,reconcileV4Group as merge} from './operational-policy-v4.mjs';
+import {loadClassicalDevelopment} from './classical-development-replay.mjs';
+import {loadTextualHoldout} from './classical-holdout-replay.mjs';
+import {loadHoldoutV2} from './classical-holdout-v2-replay.mjs';
+const full={completeHour:true};
+const g=reviewPairAllocation(['경','을','계','을']).groups[0];
+const row=(candidateId,formation,quality=null)=>({candidateId,prediction:{formation,quality}});
+const claim=(value,id='a')=>({id,sourceId:id,scope:'pair-group-existential',candidateIds:g.candidateIds,value});
+test('direct group positive never promotes a member',()=>{const r=merge(g,g.candidateIds.map(id=>row(id,null)),[claim('transformed')],full);assert.equal(r.formation,'transformed');assert.ok(r.candidates.every(c=>c.prediction.formation===null));assert.ok(r.feasibleAllocations.every(a=>a.length>0));assert.equal(r.selectedAllocation,null);});
+test('direct group negative never promotes a member to negative',()=>{const r=merge(g,g.candidateIds.map(id=>row(id,null)),[claim('not-transformed')],full);assert.equal(r.formation,'not-transformed');assert.deepEqual(r.feasibleAllocations,[[]]);assert.ok(r.candidates.every(c=>c.prediction.formation===null));});
+test('group negative contradicts positive member and genuine quality is withheld',()=>{const r=merge(g,[row('year:month','transformed','genuine'),row('year:hour',null)],[claim('not-transformed')],full);assert.equal(r.formation,null);assert.equal(r.projectionConflict,true);assert.ok(r.candidates.every(c=>c.prediction.formation===null&&c.prediction.quality===null));});
+test('group positive conflicts only with all negative members',()=>{const r=merge(g,g.candidateIds.map(id=>row(id,'not-transformed')),[claim('transformed')],full);assert.equal(r.formation,null);assert.ok(r.candidates.every(c=>c.prediction.formation===null));const s=merge(g,[row('year:month','not-transformed'),row('year:hour',null)],[claim('transformed')],full);assert.equal(s.formation,'transformed');assert.equal(s.candidates[0].prediction.formation,'not-transformed');assert.equal(s.candidates[1].prediction.formation,null);});
+test('opposed direct group readings are not resolved by source counts',()=>{const r=merge(g,g.candidateIds.map(id=>row(id,null)),[claim('transformed'),claim('transformed','b'),claim('not-transformed','c')],full);assert.equal(r.formation,null);assert.equal(r.directConflict,true);});
+test('allocation conflict cannot be repaired by a group positive',()=>{const r=merge(g,g.candidateIds.map(id=>row(id,'transformed')),[claim('transformed')],full);assert.equal(r.formation,null);assert.equal(r.allocationConflict,true);});
+test('partial chart and misbound group claims fail closed',()=>{const r=merge(g,g.candidateIds.map(id=>row(id,'transformed')),[claim('transformed')],{completeHour:false});assert.equal(r.formation,null);assert.deepEqual(r.feasibleAllocations,[]);assert.throws(()=>merge(g,g.candidateIds.map(id=>row(id,null)),[{...claim('transformed'),candidateIds:['year:month']}],full));});
+const run=(pillars,partial=false)=>{const saju=chartFromReference(pillars);if(partial)saju.pillars.hour=null;const before=structuredClone(saju),r=v4({saju});assert.deepEqual(saju,before);assert.equal(r.status,partial?'partial':'diagnostic',JSON.stringify(r.issues));assert.equal(r.actualTransformation,null);assert.equal(r.decisionAuthority,false);return r;};
+test('K14 records both source claims and abstains instead of replacing v3',()=>{const x=run(['辛亥','庚子','丙寅','壬辰']).reviews.find(x=>x.candidateId==='year:day');assert.equal(x.previousPrediction.formation,'transformed');assert.equal(x.weiPrediction.formation,'not-transformed');assert.equal(x.prediction.formation,null);assert.equal(x.prediction.quality,null);assert.equal(x.resolution.formationConflict,true);});
+test('K12 group positive does not imply individual formation',()=>{const r=run(['壬寅','丁未','壬子','丁未']);assert.equal(r.candidateGroups[0].formation,'transformed');assert.ok(r.reviews.every(x=>x.prediction.formation===null));assert.equal(r.candidateGroups[0].selectedAllocation,null);});
+test('K06 positive formation and unrelieved pattern motif remain separate',()=>{const r=run(['庚戌','戊子','辛未','丙申']).reviews.find(x=>x.candidateId==='day:hour');assert.equal(r.prediction.formation,'transformed');assert.equal(r.patternReview.conditionalPattern,'unrelieved-in-restricted-model');assert.equal(r.actualPattern,null);});
+test('partial native scope does not predict',()=>{const r=run(['丁丑','辛亥','丙午','辛卯'],true);assert.ok(r.reviews.every(x=>x.prediction.formation===null&&x.prediction.quality===null));});
+test('exposed replay compares versions without using reference labels as prediction input',()=>{
+ const wei=JSON.parse(readFileSync(new URL('./classical-holdout-v3.json',import.meta.url),'utf8'));
+ const rows=[];
+ for(const [corpus,d] of [['development',loadClassicalDevelopment()],['retired-v1',loadTextualHoldout()],['retired-v2',loadHoldoutV2()],['retired-v3',wei]])for(const c of d.cases){
+  const r=run(c.pillars),l=c.sourceReading??c;
+  const p=l.scope==='candidate'&&c.candidateIds.length===1?r.reviews.find(x=>x.candidateId===c.candidateIds[0]):null;
+  const g=l.scope==='pair-group'?r.candidateGroups.find(x=>x.candidateIds.length===c.candidateIds.length&&x.candidateIds.every(id=>c.candidateIds.includes(id))):null;
+  const eligible=l.certainty==='explicit'&&!c.exclusion&&!!(p||g);
+  if(eligible)assert.equal((p??g).target,c.target);
+  assert.ok(r.reviews.every(x=>x.actualTransformation===null&&x.actualQuality===null&&x.actualPattern===null));
+  assert.ok(r.candidateGroups.every(x=>x.selectedAllocation===null));
+  rows.push({corpus,id:c.id,scope:l.scope,eligible,reference:{formation:eligible?l.formation:null,quality:eligible&&l.scope==='candidate'?l.quality:null},prediction:eligible?(p?p.prediction:{formation:g.formation,quality:null}):null,previous:p?.previousPrediction??null,formationConflict:p?.resolution.formationConflict??g?.formationConflict??null,qualityConflict:p?.resolution.qualityConflict??null});
+ }
+ const metric=(rs,scope,axis)=>{const e=rs.filter(x=>x.eligible&&x.scope===scope&&x.reference[axis]!==null),p=e.filter(x=>x.prediction?.[axis]!=null),a=p.filter(x=>x.reference[axis]===x.prediction[axis]).length;return {eligible:e.length,predicted:p.length,agreed:a,disagreed:p.length-a,abstained:e.length-p.length,coverage:e.length?p.length/e.length:null,agreementGivenPrediction:p.length?a/p.length:null};};
+ const summarize=rs=>Object.fromEntries(['candidate','pair-group'].map(s=>[s,{formation:metric(rs,s,'formation'),quality:metric(rs,s,'quality')}]));
+ console.log('OPERATIONAL_V4_EXPOSED '+JSON.stringify({rows,metrics:summarize(rows),byCorpus:Object.fromEntries([...new Set(rows.map(x=>x.corpus))].map(c=>[c,summarize(rows.filter(x=>x.corpus===c))]))}));
+ assert.equal(rows.length,52);
+});
