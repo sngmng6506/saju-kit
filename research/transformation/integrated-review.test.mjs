@@ -23,6 +23,18 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
   const unified=natal.unifiedActionBaseline,bridge=natal.mediationBridgeBaseline;
   assert.equal(unified.status,r.status);
   assert.deepEqual(unified.providedPremiseIds,[]);
+  const dependencies=unified.dependencies;
+  assert.equal(dependencies.status,r.status);
+  assert.equal(dependencies.coverageComplete,false);
+  assert.equal(dependencies.jointSufficiencyState,'unresolved');
+  assert.equal(dependencies.actualRelief,null);
+  assert.equal(dependencies.allocation,null);
+  assert.deepEqual(dependencies.routes.map(q=>q.pathId).sort(),relief.actions.flatMap(a=>a.alternatives.map(q=>q.pathId)).sort());
+  for(const pair of dependencies.pairs){
+   assert.equal(pair.jointSufficiencyState,'unresolved');
+   assert.equal(pair.independenceState,'unresolved');
+   assert.equal(pair.contentionState,'unresolved');
+  }
   assert.equal(bridge.status,r.status);
   assert.deepEqual(bridge.actions.map(a=>a.edgeId),control.actions.map(a=>a.edgeId));
   assert.equal(bridge.coverageComplete,false);
