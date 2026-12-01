@@ -24,12 +24,14 @@ export function reviewControlRelief({control,interpositionPolicy,shared,sourceId
   const owner=owners.get(a.edgeId),threat=edges.get(a.edgeId);
   if(!threat||threat.kind!=='control'||threat.from!==a.from||threat.to!==a.to||threat.effective!==null||a.edgeId!==edge(a.from,a.to)||a.selectionAuthority!==false||a.effective!==null||a.actualControlState!=='unresolved'||a.actualReliefState!=='unresolved'||owner.pressureId!==a.pressureId||owner.actualEffectState!=='unresolved'||owner.neutralizationConfirmed!==null)return bad('control-binding');
   const reports=index(a.routeReports,'pathId');
-  if(!reports||!sameIds(owner.pathIds,[...reports.keys()])||!sameIds(a.observedCandidateIds,[...reports.keys(),...(a.unassessedCandidateIds??[])])||!sameIds(owner.sourceMatchedPathIds,owner.pathIds.filter(id=>paths.get(id)?.sourcePolicyId!=null)))return bad('route-coverage');
+  if(!reports||!Array.isArray(a.unassessedCandidateIds)||!sameIds(owner.pathIds,[...reports.keys()])||!sameIds(a.observedCandidateIds,[...reports.keys(),...(a.unassessedCandidateIds??[])])||!sameIds(owner.sourceMatchedPathIds,owner.pathIds.filter(id=>paths.get(id)?.sourcePolicyId!=null)))return bad('route-coverage');
   for(const p of reports.values()){
    const r=paths.get(p.pathId),h=r?.helperId,s=r?.controllerId,t=r?.targetId;
-   if(!r||seen.has(r.pathId)||r.controlEdgeId!==a.edgeId||r.pressureId!==a.pressureId||s!==a.from||t!==a.to||new Set([h,s,t]).size!==3||[h,s,t].some(id=>actors.get(id)?.layer!=='visible')||!['protection','mediation'].includes(r.kind)||r.actualEffectState!=='unresolved'||r.neutralizationConfirmed!==null||r.effective!==null||p.actualReliefState!=='unresolved'||!signedStates.includes(p.state)||!complete&&p.state!=='unresolved'||r.routeState!==(complete?'supported':'unresolved'))return bad('path-binding');
+   if(!r||seen.has(r.pathId)||r.controlEdgeId!==a.edgeId||r.pressureId!==a.pressureId||s!==a.from||t!==a.to||new Set([h,s,t]).size!==3||[h,s,t].some(id=>actors.get(id)?.layer!=='visible')||!['protection','mediation'].includes(r.kind)||r.sourceApplicability!=='unresolved'||r.actualEffectState!=='unresolved'||r.neutralizationConfirmed!==null||r.effective!==null||p.actualReliefState!=='unresolved'||!signedStates.includes(p.state)||!complete&&p.state!=='unresolved'||r.routeState!==(complete?'supported':'unresolved'))return bad('path-binding');
    const legs=r.kind==='protection'?[[h,s,'control']]:[[s,h,'generate'],[h,t,'generate']];
    const required=legs.map(([x,y])=>edge(x,y));
+   const node=id=>id.slice('visible:'.length)+':stem';
+   if([h,s,t].some(id=>!id.startsWith('visible:'))||r.pathId!==key(r.kind,node(h),node(s),node(t)))return bad('path-identity');
    if(!Array.isArray(r.legEdgeIds)||key(r.legEdgeIds)!==key([...required,a.edgeId])||legs.some(([x,y,k])=>{const e=edges.get(edge(x,y));return !e||e.from!==x||e.to!==y||e.kind!==k||e.effective!==null;}))return bad('leg-binding');
    const policy=policies.get(r.sourcePolicyId);
    if(r.kind==='mediation'?r.sourcePolicyId!=='tongguan':r.sourcePolicyId!==null&&(!policy||policy.kind!=='protection'))return bad('policy-binding');
