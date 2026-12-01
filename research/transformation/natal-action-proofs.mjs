@@ -1,7 +1,7 @@
 import {reviewIntegratedGenerationScenario} from './generation-integrated-scenario.mjs';
 import {reviewDirectRootSharing} from './direct-root-sharing.mjs';
 import {composeActionElementContexts} from './action-element-context.mjs';
-import {reviewControlResistance} from './control-resistance-scenario.mjs';
+import {reviewControlOperation} from './control-operation-scenario.mjs';
 import {transformationObservation} from './request-observation.mjs';
 import {reviewSharedThreatContext} from './shared-threat-context.mjs';
 import {observeCombinationContext} from '../../src/features/pattern/outcome-combination-context.js';
@@ -26,8 +26,9 @@ export function reviewNatalActionProofs({saju,request}={}){
  const environments=composeActionElementContexts({generation,control,elementContext:diagnostics.elementContextReview,shared:context.shared});
  if(environments.status!==expected)return empty('action-element-contexts',[environments.reason]);
  const {recipientContext,controlContext}=environments;
- const controlResistanceBaseline=reviewControlResistance({controlContext,sourceId:'unasserted-research-baseline',premises:[]});
- if(controlResistanceBaseline.status!==expected)return empty('control-resistance-baseline',[controlResistanceBaseline.reason]);
+ const controlOperationReview=reviewControlOperation({controlContext,sourceId:'unasserted-research-baseline',premises:[]});
+ if(controlOperationReview.status!==expected)return empty('control-operation-baseline',[controlOperationReview.reason]);
+ const {resistance:controlResistanceBaseline,...controlOperationBaseline}=controlOperationReview;
  const controls=new Map(controlContext.actions.map(a=>[a.edgeId,a]));
  const directRootSharing=reviewDirectRootSharing({shared:context.shared,recipientContext});
  if(directRootSharing.status!==expected)return empty('direct-root-sharing',[directRootSharing.reason]);
@@ -54,7 +55,7 @@ export function reviewNatalActionProofs({saju,request}={}){
  if(visible.length!==proofs.size||visible.some(e=>!proofs.has(e.edgeId)))return empty('visible-proof-coverage');
  const bind=id=>{
   const p=proofs.get(id);
-  return p?{edgeId:id,status:'bound',kind:p.kind,owner:p.owner,proof:p.action,scope:'natal-model-only',recipientContext:p.kind==='generate'?recipients.get(id):null,controlContext:p.kind==='control'?controls.get(id):null,controlResistanceRef:p.kind==='control'?{owner:controlResistanceBaseline.version,edgeId:id}:null,generationResourceRef:p.kind==='generate'?{owner:generationResourceBaseline.version,edgeId:id}:null,generationScenarioRef:p.kind==='generate'?{owner:generationJointBaseline.version,edgeId:id}:null,generationIntegratedRef:p.kind==='generate'?{owner:generationIntegratedBaseline.version,edgeId:id}:null,actualEffect:null}:
+  return p?{edgeId:id,status:'bound',kind:p.kind,owner:p.owner,proof:p.action,scope:'natal-model-only',recipientContext:p.kind==='generate'?recipients.get(id):null,controlContext:p.kind==='control'?controls.get(id):null,controlResistanceRef:p.kind==='control'?{owner:controlResistanceBaseline.version,edgeId:id}:null,controlOperationRef:p.kind==='control'?{owner:controlOperationBaseline.version,edgeId:id}:null,generationResourceRef:p.kind==='generate'?{owner:generationResourceBaseline.version,edgeId:id}:null,generationScenarioRef:p.kind==='generate'?{owner:generationJointBaseline.version,edgeId:id}:null,generationIntegratedRef:p.kind==='generate'?{owner:generationIntegratedBaseline.version,edgeId:id}:null,actualEffect:null}:
    {edgeId:id,status:'unmapped',reason:edges.has(id)?'outside-visible-synthesis':'edge-not-in-shared-inventory',actualEffect:null};
  };
  const reviews=context.reviews.map(c=>{
@@ -66,5 +67,5 @@ export function reviewNatalActionProofs({saju,request}={}){
   return {candidateId:c.candidateId,bindings,boundCount:bindings.filter(b=>b.status==='bound').length,
    unmappedCount:bindings.filter(b=>b.status==='unmapped').length,hypotheticalTargetEffect:null,decisionAuthority:false};
  });
- return {version:'natal-action-proofs-v1',status:expected,context,reviews,proofOwners:{generation,control},recipientContext,controlContext,controlResistanceBaseline,directRootSharing,supplyPathSharing,generationResourceBaseline,generationJointBaseline,generationIntegratedBaseline,decisionAuthority:false};
+ return {version:'natal-action-proofs-v1',status:expected,context,reviews,proofOwners:{generation,control},recipientContext,controlContext,controlResistanceBaseline,controlOperationBaseline,directRootSharing,supplyPathSharing,generationResourceBaseline,generationJointBaseline,generationIntegratedBaseline,decisionAuthority:false};
 }
