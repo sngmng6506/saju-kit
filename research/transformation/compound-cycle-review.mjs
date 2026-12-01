@@ -55,6 +55,14 @@ export function reviewCompoundCycles({compound,native,pressure}={}){
  const ranks=new Map(closure.pressureRanks.map(p=>[p.id,p.rank])),pathRanks=new Map(closure.pathRanks.map(p=>[p.id,p.rank]));
  if([...ps.values()].some(p=>p.structuralDependencyRank!==(ranks.get(p.id)??null))||[...paths.values()].some(p=>p.structuralDependencyRank!==(pathRanks.get(p.id)??null)))return bad('rank-replay');
  const cycles=closure.unseededCycles.map(ids=>({id:key('pressure-cycle',...ids),pressureIds:[...ids],pathIds:sort([...paths.values()].filter(p=>ids.includes(p.targetPressureId)&&p.otherBlockers.length===0&&p.dependencies.some(id=>ids.includes(id))).map(p=>p.id)),actualRelief:null}));
+ // Transitive reference only: an alternative path may avoid a cycle.
+ const downstream=new Map([...ps.keys()].map(id=>[id,new Set()]));
+ for(const p of paths.values())if(!p.otherBlockers.length&&!ranks.has(p.targetPressureId))for(const id of p.dependencies)if(!ranks.has(id))downstream.get(id).add(p.targetPressureId);
+ for(const c of cycles){
+  const seen=new Set(c.pressureIds),todo=[...c.pressureIds];
+  while(todo.length){const id=todo.pop();for(const target of downstream.get(id))if(!seen.has(target)){seen.add(target);todo.push(target);}}
+  c.referencedDownstreamPressureIds=sort([...seen].filter(id=>!c.pressureIds.includes(id)));
+ }
  const generation=[];
  for(const g of gs.values()){
   const id=key('action',g.edgeId);
@@ -65,10 +73,10 @@ export function reviewCompoundCycles({compound,native,pressure}={}){
    const linked=[...nl.values()].filter(l=>l.from===id&&l.kind==='pressure-context'&&l.role===role).map(l=>nn.get(l.to));
    if(linked.some(n=>n?.kind!=='pressure')||!setEq(linked.map(n=>n.ref),ids))return bad('generation-reference');
   }
-  generation.push({edgeId:g.edgeId,pressureIds:refs,unresolvedPressureIds:refs.filter(id=>!ranks.has(id)),cycleIds:cycles.filter(c=>c.pressureIds.some(id=>refs.includes(id))).map(c=>c.id),otherBlockers:[...g.otherBlockers],structuralState:g.state,actualSupply:null});
+  generation.push({edgeId:g.edgeId,pressureIds:refs,unresolvedPressureIds:refs.filter(id=>!ranks.has(id)),cycleIds:cycles.filter(c=>c.pressureIds.some(id=>refs.includes(id))).map(c=>c.id),downstreamCycleRefs:cycles.filter(c=>c.referencedDownstreamPressureIds.some(id=>refs.includes(id))).map(c=>c.id),otherBlockers:[...g.otherBlockers],structuralState:g.state,actualSupply:null});
  }
  return {...base,status:expected,completeHour:complete,sourceId:compound.sourceId,endpointCycles:endpointComponents(actionIds,continuation),unseededPressureCycles:cycles,
   pressures:[...ps.values()].map(p=>({pressureId:p.id,structuralRank:ranks.get(p.id)??null,candidatePathIds:[...p.candidatePathIds],actualRelief:null})),
   paths:[...paths.values()].map(p=>({pathId:p.id,targetPressureId:p.targetPressureId,prerequisitePressureIds:[...p.dependencies],otherBlockers:[...p.otherBlockers],structuralRank:pathRanks.get(p.id)??null,seedScreen:p.dependencies.length===0&&p.otherBlockers.length===0,actualRelief:null})),
-  generation,limitations:['endpoint-cycle-not-proof-cycle','native-least-closure-no-self-seeding','rank-not-neutralization','seed-screen-not-actual-effect','hidden-and-partial-coverage-open']};
+  generation,limitations:['endpoint-cycle-not-proof-cycle','native-least-closure-no-self-seeding','downstream-reference-not-unavoidable-blocker','rank-not-neutralization','seed-screen-not-actual-effect','hidden-and-partial-coverage-open']};
 }
