@@ -2,6 +2,7 @@ import {bindConditionalPremises} from './conditional-premise-contract.mjs';
 import {integratedGenerationPremiseIds,reviewIntegratedGenerationScenario} from './generation-integrated-scenario.mjs';
 import {integratedControlPremiseIds,reviewIntegratedControlScenario} from './control-integrated-scenario.mjs';
 import {composeMediationBridge} from './mediation-bridge.mjs';
+import {reviewInterventionDependencies} from './intervention-dependencies.mjs';
 
 const valid=x=>typeof x==='string'&&x.trim().length>0;
 const index=(xs,k)=>Array.isArray(xs)&&Array.from(xs).every(x=>x&&valid(x[k]))&&new Set(xs.map(x=>x[k])).size===xs.length?new Map(xs.map(x=>[x[k],x])):null;
@@ -34,5 +35,7 @@ export function reviewUnifiedActionScenario({recipientContext,replenishment,cont
  if(controls.status!==expected)return bad(controls.reason??'control');
  const bridge=composeMediationBridge({generation,controls,sourceId,completeHour:complete});
  if(bridge.status!==expected)return bad(bridge.reason??'mediation');
- return {...base,status:expected,completeHour:complete,sourceId,providedPremiseIds:bound.providedIds,generation,controls,bridge};
+ const dependencies=reviewInterventionDependencies({generation,controls,bridge,sourceId,completeHour:complete});
+ if(dependencies.status!==expected)return bad(dependencies.reason??'intervention-dependencies');
+ return {...base,status:expected,completeHour:complete,sourceId,providedPremiseIds:bound.providedIds,generation,controls,bridge,dependencies};
 }
