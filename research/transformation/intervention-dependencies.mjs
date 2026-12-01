@@ -21,7 +21,7 @@ export function reviewInterventionDependencies({generation,controls,bridge,sourc
  if(typeof frontier!=='boolean'||frontier!==generation.pathCoverageComplete||frontier!== (generation.resource.pathStatus==='diagnostic')||!completeHour&&frontier)return bad('frontier');
  for(const [edgeId,r] of rs){
   const c=cs.get(edgeId),b=bs.get(edgeId);
-  if(r.coverageComplete!==false||r.actualRelief!==null||c.actualRelief!==null||b.actualRelief!==null||!Array.isArray(r.alternatives)||!Array.isArray(c.reliefConditionRefs)||!Array.isArray(b.routes))return bad('route-scope');
+  if(r.coverageComplete!==false||r.actualRelief!==null||c.actualRelief!==null||b.actualRelief!==null||!Array.isArray(r.alternatives)||!Array.isArray(c.reliefConditionRefs)||Array.from(c.reliefConditionRefs).some(x=>!x||!valid(x.pathId)||!valid(x.legacyId)||!valid(x.canonicalId)||!signedStates.includes(x.state))||!Array.isArray(b.routes))return bad('route-scope');
   const mediation=index(b.routes,'pathId');if(!mediation)return bad('mediation-inventory');
   const used=new Set();
   for(const a of r.alternatives){
@@ -33,7 +33,7 @@ export function reviewInterventionDependencies({generation,controls,bridge,sourc
    if(matched&&a.operation.some((op,i)=>{const id=a.requiredLegIds[i],legacy=key(id,'leg-operation'),canonical=a.kind==='protection'?key(id,'source-operation'):legacy;return !op||op.id!==legacy||op.sourceId!==sourceId||op.verified!==false||!signedStates.includes(op.state)||refs.filter(x=>x.legacyId===legacy&&x.canonicalId===canonical&&x.state===op.state).length!==1;}))return bad('operation-binding');
    const model=a.kind==='mediation'?mediation.get(a.pathId):null;
    if(a.kind==='mediation'){
-    if(!model||model.textualReliefState!==a.reliefState||model.actualRelief!==null||!Array.isArray(model.legs)||key(model.legs.map(l=>l.edgeId))!==key(a.requiredLegIds))return bad('mediation-binding');
+    if(!model||model.textualReliefState!==a.reliefState||model.actualRelief!==null||!Array.isArray(model.legs)||Array.from(model.legs).some(l=>!l||!valid(l.edgeId))||key(model.legs.map(l=>l.edgeId))!==key(a.requiredLegIds))return bad('mediation-binding');
     used.add(a.pathId);
    }
    const resourceLegs=[];
