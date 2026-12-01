@@ -42,3 +42,49 @@ test('transit uses explicit annual range and normalized solar birth',()=>{
  const r=analyzeSaju({birth,birthBasis:basis,modules:['transit'],gender,transit});
  assert.deepEqual(r.modules.transit.result,analyzeUsefulElementTransitV4({saju:r.chart,birth:{...r.chart.solar,hh:12,mm:0,timezone:'Asia/Seoul',calendar:'solar'},birthBasis:basis,gender,...transit,policy:'useful-element-transit-v4',daeunPolicy:'movement-minute-v6'}));
 });
+
+const allModules=['natal','strength','pattern','usefulElement','transit','temporal','shinsal'];
+const target={y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'};
+const request={birth,birthBasis:basis,gender:'남',transit:{fromYear:2026,toYear:2026},temporal:{target}};
+test('all seven modules preserve independent envelopes and canonical order',()=>{
+ const before=JSON.stringify(request);
+ const combined=analyzeSaju({...request,modules:allModules});
+ assert.deepEqual(Object.keys(combined.modules),allModules);
+ assert.deepEqual(combined.metadata.requestedModules,allModules);
+ assert.deepEqual(analyzeSaju({...request,modules:[...allModules].reverse()}),combined);
+ for(const name of allModules){
+  const single=analyzeSaju({...request,modules:[name]});
+  assert.deepEqual(combined.modules[name],single.modules[name],name);
+  assert.deepEqual(combined.chart,single.chart,name);
+  assert.equal(combined.metadata.selectionAuthority,false);
+ }
+ assert.equal(JSON.stringify(request),before);
+});
+test('equivalent lunar and solar births preserve all module outputs',()=>{
+ const lunarBirth={y:2000,m:1,d:1,hh:12,mm:0,calendar:'lunar'};
+ const lunar=analyzeSaju({...request,birth:lunarBirth,modules:allModules});
+ const solar=analyzeSaju({...request,birth:{...lunar.chart.solar,hh:12,mm:0},modules:allModules});
+ assert.deepEqual(lunar,solar);
+});
+test('missing hour or provisional birth never acquires decision authority in combined requests',()=>{
+ for(const [b,bb] of [[{y:2000,m:2,d:9},basis],[birth,'provisional-chart']]){
+  const r=analyzeSaju({...request,birth:b,birthBasis:bb,modules:allModules});
+  assert.equal(r.metadata.selectionAuthority,false);
+  assert.equal(r.modules.strength.result.direction,null);
+  assert.equal(r.modules.pattern.result.selectedPattern,null);
+  assert.equal(r.modules.usefulElement.result.usefulElement,null);
+  assert.equal(r.modules.temporal.result.effectsConfirmed,false);
+  assert.equal(r.modules.temporal.result.daeun.band,null);
+  assert.equal(r.modules.shinsal.result.effectsConfirmed,false);
+  if(bb==='provisional-chart'){
+   assert.equal(r.modules.temporal.result.observations,null);
+   assert.deepEqual(r.modules.shinsal.result.observations,[]);
+   assert.ok(r.limitations.includes('provisional-chart'));
+  }else{
+   assert.equal(r.chart.pillars.hour,null);
+   assert.equal(r.modules.natal.status,'partial');
+   assert.ok(r.modules.shinsal.result.observations.every(o=>o.target.position!=='hour'));
+   assert.ok(r.limitations.includes('missing-or-unsupported-hour'));
+  }
+ }
+});
