@@ -4,9 +4,9 @@ import {signedAll} from './signed-logic.mjs';
 const key=(...xs)=>JSON.stringify(xs);
 // Inputs are conditional claims, never evidence that transformation occurred.
 // An operating rescue is not necessarily sufficient to neutralize an injury.
-export function evaluateHypotheticalResiduals({context,sourceId,premises=[]}={}){
+function bindResidualInventory(context){
  const empty=reason=>({version:'hypothetical-residual-v1',status:'invalid-evidence',reason,reviews:[],decisionAuthority:false});
- if(!['diagnostic','partial'].includes(context?.status)||context.decisionAuthority!==false||typeof sourceId!=='string'||!sourceId.trim()||!Array.isArray(premises)||!Array.isArray(context.reviews)||!Array.isArray(context.base?.reviews))return empty('scope');
+ if(!['diagnostic','partial'].includes(context?.status)||context.decisionAuthority!==false||!Array.isArray(context.reviews)||!Array.isArray(context.base?.reviews))return empty('scope');
  const index=(xs,k)=>{if(xs.some(x=>!x||typeof x[k]!=='string'||!x[k]))return null;const m=new Map(xs.map(x=>[x[k],x]));return m.size===xs.length?m:null;};
  const upstream=index(context.base.reviews,'candidateId'),rows=index(context.reviews,'candidateId');
  if(!upstream||!rows||rows.size!==upstream.size)return empty('candidate-inventory');
@@ -27,6 +27,17 @@ export function evaluateHypotheticalResiduals({context,sourceId,premises=[]}={})
    bound.push({candidateId:id,assumptionId:c.assumptionId,threatId:threat.id,injuryId,alternatives});
   }
  }
+ return {status:context.status,rows,bound,allowed};
+}
+export function hypotheticalResidualPremiseIds(context){
+ const inventory=bindResidualInventory(context);
+ return inventory.status==='invalid-evidence'?null:[...inventory.allowed];
+}
+export function evaluateHypotheticalResiduals({context,sourceId,premises=[]}={}){
+ const empty=reason=>({version:'hypothetical-residual-v1',status:'invalid-evidence',reason,reviews:[],decisionAuthority:false});
+ const inventory=bindResidualInventory(context);
+ if(inventory.status==='invalid-evidence')return empty(inventory.reason);
+ const {rows,bound,allowed}=inventory;
  const binding=bindConditionalPremises({sourceId,premises,allowedIds:allowed});
  if(binding.status!=='bound')return empty(binding.reason);
  const read=binding.read;
