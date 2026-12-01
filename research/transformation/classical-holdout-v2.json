@@ -1,0 +1,197 @@
+{
+  "version": "transformation-textual-holdout-v2",
+  "frozenPolicyCommit": "56f397c7f9441a93b7eb3811d7842afb22d371ae",
+  "selection": "Small targeted source-first extraction from Xianshen and Xu commentary; not random/blind. Group labels scored only against explicit group output. Historical electronic witnesses may share lineage. No predictions inspected for these rows before freeze.",
+  "sources": {
+    "ren-xianshen": {
+      "chapter": "閒神",
+      "witnesses": [
+        "https://taodial.com/zh-hant/learn/classics/di-tian-sui/read/045/",
+        "https://www.guoxuemeng.com/guoxue/549003.html",
+        "https://luckclub.cn/zhongyi/027/045/"
+      ]
+    },
+    "xu-ten-stems": {
+      "chapter": "論十干合而不合",
+      "witnesses": [
+        "https://nangwol.com/post/2671",
+        "https://sanqing.com.tw/en/%E5%AD%90%E5%B9%B3%E7%90%9F%E8%A9%AE%E8%A9%95%E8%A8%BB/"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "J01",
+      "sourceId": "ren-xianshen",
+      "pillars": [
+        "辛巳",
+        "丙申",
+        "壬寅",
+        "庚戌"
+      ],
+      "target": "water",
+      "candidateIds": [
+        "year:month"
+      ],
+      "formation": "not-transformed",
+      "quality": null,
+      "scope": "candidate",
+      "certainty": "explicit",
+      "anchor": "無化合之意",
+      "note": "Bing-Xin explicitly named; natal nonformation distinguished from hypothetical transformation and subsequent interference.",
+      "exclusion": null
+    },
+    {
+      "id": "J02",
+      "sourceId": "ren-xianshen",
+      "pillars": [
+        "丁丑",
+        "癸卯",
+        "丙戌",
+        "辛卯"
+      ],
+      "target": "water",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "formation": null,
+      "quality": null,
+      "scope": "candidate",
+      "certainty": "contextual",
+      "anchor": "所嫌丙辛一合",
+      "note": "Attachment is described; separate branch transformation mentioned. No explicit stem formation label.",
+      "exclusion": "unclear-label"
+    },
+    {
+      "id": "J03",
+      "sourceId": "xu-ten-stems",
+      "pillars": [
+        "丙午",
+        "丙申",
+        "辛卯",
+        "丙申"
+      ],
+      "target": "water",
+      "candidateIds": [
+        "year:day",
+        "month:day",
+        "day:hour"
+      ],
+      "formation": "not-transformed",
+      "quality": null,
+      "scope": "pair-group",
+      "certainty": "explicit",
+      "anchor": "三丙爭合一辛，又不能化",
+      "note": "Source statement addresses three-to-one group, not individual allocation.",
+      "exclusion": null
+    },
+    {
+      "id": "J04",
+      "sourceId": "xu-ten-stems",
+      "pillars": [
+        "庚申",
+        "乙酉",
+        "癸未",
+        "乙卯"
+      ],
+      "target": "metal",
+      "candidateIds": [
+        "year:month",
+        "year:hour"
+      ],
+      "formation": "transformed",
+      "quality": null,
+      "scope": "pair-group",
+      "certainty": "explicit",
+      "anchor": "乙庚相合吱臨申酉，即爲化金",
+      "note": "Same commentary names Zhu case and discusses separated second Yi. Conservatively group-level rather than assigning a particular pair.",
+      "exclusion": null
+    },
+    {
+      "id": "J05",
+      "sourceId": "xu-ten-stems",
+      "pillars": [
+        "庚午",
+        "乙酉",
+        "甲子",
+        "乙亥"
+      ],
+      "target": "metal",
+      "candidateIds": [
+        "year:month",
+        "year:hour"
+      ],
+      "formation": null,
+      "quality": null,
+      "scope": "pair-group",
+      "certainty": "contextual",
+      "anchor": "化氣助官",
+      "note": "Group-level transformed qi implied; target not explicitly named in this case; excluded from strict scoring.",
+      "exclusion": "unclear-label"
+    },
+    {
+      "id": "J06",
+      "sourceId": "xu-ten-stems",
+      "pillars": [
+        "丙戌",
+        "壬辰",
+        "丁未",
+        "壬寅"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "month:day",
+        "day:hour"
+      ],
+      "formation": null,
+      "quality": null,
+      "scope": "pair-group",
+      "certainty": "contextual",
+      "anchor": "兩壬夾丁，爲爭合妒合",
+      "note": "Competition explicitly labeled, formation not specified.",
+      "exclusion": "unclear-label"
+    },
+    {
+      "id": "J07",
+      "sourceId": "xu-ten-stems",
+      "pillars": [
+        "甲辰",
+        "丁卯",
+        "壬辰",
+        "辛亥"
+      ],
+      "target": "wood",
+      "candidateIds": [
+        "month:day"
+      ],
+      "formation": null,
+      "quality": "jiahua",
+      "scope": "candidate",
+      "certainty": "explicit",
+      "anchor": "故爲假化",
+      "note": "Xu explicit quality reading of existing F05 chart; useful annotation only, not external test.",
+      "exclusion": "near-exposed"
+    },
+    {
+      "id": "J08",
+      "sourceId": "xu-ten-stems",
+      "pillars": [
+        "乙酉",
+        "甲申",
+        "丁巳",
+        "庚戌"
+      ],
+      "target": "metal",
+      "candidateIds": [
+        "year:hour"
+      ],
+      "formation": null,
+      "quality": null,
+      "scope": "candidate",
+      "certainty": "contextual",
+      "anchor": "雖遙隔而仍合",
+      "note": "Remote combination affirmed, transformation not explicitly established.",
+      "exclusion": "unclear-label"
+    }
+  ]
+}
