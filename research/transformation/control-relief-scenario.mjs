@@ -10,9 +10,8 @@ const edge=(a,b)=>a+'>'+b;
 
 // Native natal interposition only. Hypothetical transformed-target routes
 // have different identities and cannot enter this scenario.
-export function reviewControlRelief({control,interpositionPolicy,shared,sourceId,premises=[]}={}){
- const base={version:'control-relief-v1',decisionAuthority:false,actualControl:null,actualRelief:null,actualResidualInjury:null};
- const bad=reason=>({...base,status:'invalid-evidence',reason,actions:[]});
+function bindReliefInventory({control,interpositionPolicy,shared}={}){
+ const bad=reason=>({status:'invalid-evidence',reason});
  const complete=control?.completeHour,expected=complete?'diagnostic':'partial';
  if(typeof complete!=='boolean'||[control,interpositionPolicy].some(r=>r?.status!==expected||r.completeHour!==complete||r.selectionAuthority!==false||r.effective!==null)||interpositionPolicy.neutralizationConfirmed!==null||shared?.status!==expected||shared.completeHour!==complete||shared.decisionAuthority!==false)return bad('scope');
  const controls=index(control.actions,'edgeId'),owners=index(interpositionPolicy.actions,'edgeId'),paths=index(interpositionPolicy.paths,'pathId'),actors=index(shared.occurrences,'occurrenceId'),edges=index(shared.actions,'edgeId');
@@ -43,6 +42,19 @@ export function reviewControlRelief({control,interpositionPolicy,shared,sourceId
   }
  }
  if(seen.size!==paths.size)return bad('path-coverage');
+ return {status:expected,complete,controls,routes,allowed};
+}
+// Expose only IDs, not mutable validated inventory.
+export function controlReliefPremiseIds(input){
+ const inventory=bindReliefInventory(input);
+ return inventory.status==='invalid-evidence'?null:[...inventory.allowed];
+}
+export function reviewControlRelief({control,interpositionPolicy,shared,sourceId,premises=[]}={}){
+ const base={version:'control-relief-v1',decisionAuthority:false,actualControl:null,actualRelief:null,actualResidualInjury:null};
+ const bad=reason=>({...base,status:'invalid-evidence',reason,actions:[]});
+ const inventory=bindReliefInventory({control,interpositionPolicy,shared});
+ if(inventory.status==='invalid-evidence')return bad(inventory.reason);
+ const {status:expected,complete,controls,routes,allowed}=inventory;
  const bound=bindConditionalPremises({sourceId,premises,allowedIds:allowed});
  if(bound.status!=='bound')return bad(bound.reason);
  const actions=[];
