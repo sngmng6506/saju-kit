@@ -1,3 +1,4 @@
+import {reviewMaintenanceScenarios} from './maintenance-scenarios.mjs';
 import {reviewFormationScenarios} from './formation-scenarios.mjs';
 import {reviewCandidateCompoundObligations} from './candidate-compound-obligations.mjs';
 import {reviewSourceObservationBindings} from './source-observation-binding.mjs';
@@ -36,6 +37,10 @@ export function reviewIntegratedTransformation({saju}={}){
   const checked=collectResearchStages({expected,candidateIds:competition.candidates.map(c=>c.id),input:{competition,stages,sourceId:'unasserted-research-baseline',premises:[]},owners:{formationScenarios:reviewFormationScenarios}});
   Object.assign(stages,checked.stages);issues.push(...checked.issues);
  }else issues.push({owner:'formationScenarios',status:'blocked',reason:'missing-prerequisite'});
+ if(!issues.length){
+  const checked=collectResearchStages({expected,candidateIds:competition.candidates.map(c=>c.id),input:{competition,stages,sourceId:'unasserted-research-baseline',premises:[]},owners:{maintenanceScenarios:reviewMaintenanceScenarios}});
+  Object.assign(stages,checked.stages);issues.push(...checked.issues);
+ }else issues.push({owner:'maintenanceScenarios',status:'blocked',reason:'missing-prerequisite'});
  const status=issues.length?'blocked':expected;
  const reviews=competition.candidates.map(c=>({candidateId:c.id,target:c.target,
   stageRefs:Object.fromEntries(Object.entries(stages).map(([owner,r])=>[owner,{version:r.version,candidateId:c.id}])),
