@@ -1,0 +1,270 @@
+{
+  "source": {
+    "commit": "09c573c3bf5425ba8b17e02b0de22447a063abe5",
+    "run": 46594260737,
+    "job": 142459351269,
+    "tests": 928,
+    "pass": 928,
+    "fail": 0
+  },
+  "version": "operational-transformation-v4",
+  "frozenPolicyCommit": "616ba3c3c23ac1e397cd05fd40671bf7cb76103d",
+  "totalCollected": 8,
+  "excluded": [
+    {
+      "id": "L05",
+      "reason": "unclear-or-unsupported-label",
+      "nearExposedIds": []
+    },
+    {
+      "id": "L06",
+      "reason": "near-exposed",
+      "nearExposedIds": [
+        "fixture:integration.test.mjs:3",
+        "fixture:source-arguments.test.mjs:1"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "L01",
+      "sourceId": "xu-ziping-usegod",
+      "lineage": "xu-lewu-commentary",
+      "scope": "candidate",
+      "reference": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": [
+        {
+          "id": "v2:shenfeng-dingren-spring-root-proxy-v1:formation",
+          "sourceId": "shenfeng-dingren-spring-root-proxy-v1",
+          "axis": "formation",
+          "value": "transformed"
+        },
+        {
+          "id": "wei-formation:seasonal-anchor-uncontested-adjacent",
+          "sourceId": "wei-qianli-formation-development-v1",
+          "axis": "formation",
+          "value": "transformed"
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "sourceId": "xu-zaohua-xin9",
+      "lineage": "xu-lewu-commentary",
+      "scope": "candidate",
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": []
+    },
+    {
+      "id": "L03",
+      "sourceId": "xu-zaohua-wu4",
+      "lineage": "xu-lewu-commentary",
+      "scope": "candidate",
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": [
+        {
+          "id": "wei-formation:seasonal-anchor-uncontested-adjacent",
+          "sourceId": "wei-qianli-formation-development-v1",
+          "axis": "formation",
+          "value": "transformed"
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "sourceId": "xu-zaohua-wu4",
+      "lineage": "xu-lewu-commentary",
+      "scope": "candidate",
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": [
+        {
+          "id": "v2:ditiansui-chanwei-original-note-literal-v2:formation",
+          "sourceId": "ditiansui-chanwei-original-note-literal-v2",
+          "axis": "formation",
+          "value": "transformed"
+        },
+        {
+          "id": "v2:ditiansui-chanwei-original-note-literal-v2:quality",
+          "sourceId": "ditiansui-chanwei-original-note-literal-v2",
+          "axis": "quality",
+          "value": "genuine"
+        },
+        {
+          "id": "quality:ditiansui-chanwei-original-note-literal-v2",
+          "sourceId": "ditiansui-chanwei-original-note-literal-v2",
+          "axis": "quality",
+          "value": "genuine"
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "sourceId": "xu-zaohua-bing6",
+      "lineage": "xu-lewu-commentary",
+      "scope": "pair-group",
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": []
+    },
+    {
+      "id": "L08",
+      "sourceId": "xu-zaohua-gui3",
+      "lineage": "xu-lewu-commentary",
+      "scope": "candidate",
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false,
+      "groupScopeConflict": false,
+      "allocationConflict": false,
+      "activeClaims": []
+    }
+  ],
+  "metrics": {
+    "candidate": {
+      "formation": {
+        "eligible": 5,
+        "predicted": 3,
+        "agreed": 3,
+        "disagreed": 0,
+        "abstained": 2,
+        "coverage": 0.6,
+        "agreementGivenPrediction": 1
+      },
+      "quality": {
+        "eligible": 1,
+        "predicted": 0,
+        "agreed": 0,
+        "disagreed": 0,
+        "abstained": 1,
+        "coverage": 0,
+        "agreementGivenPrediction": null
+      }
+    },
+    "pair-group": {
+      "formation": {
+        "eligible": 1,
+        "predicted": 0,
+        "agreed": 0,
+        "disagreed": 0,
+        "abstained": 1,
+        "coverage": 0,
+        "agreementGivenPrediction": null
+      },
+      "quality": {
+        "eligible": 0,
+        "predicted": 0,
+        "agreed": 0,
+        "disagreed": 0,
+        "abstained": 0,
+        "coverage": null,
+        "agreementGivenPrediction": null
+      }
+    }
+  },
+  "byLineage": {
+    "xu-lewu-commentary": {
+      "candidate": {
+        "formation": {
+          "eligible": 5,
+          "predicted": 3,
+          "agreed": 3,
+          "disagreed": 0,
+          "abstained": 2,
+          "coverage": 0.6,
+          "agreementGivenPrediction": 1
+        },
+        "quality": {
+          "eligible": 1,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 1,
+          "coverage": 0,
+          "agreementGivenPrediction": null
+        }
+      },
+      "pair-group": {
+        "formation": {
+          "eligible": 1,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 1,
+          "coverage": 0,
+          "agreementGivenPrediction": null
+        },
+        "quality": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        }
+      }
+    }
+  },
+  "empiricalAccuracy": null
+}

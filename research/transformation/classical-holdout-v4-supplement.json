@@ -1,0 +1,123 @@
+{
+  "version": "transformation-textual-holdout-v4",
+  "frozenPolicyCommit": "616ba3c3c23ac1e397cd05fd40671bf7cb76103d",
+  "selection": "Targeted supplementary collection before replay, after first v4 batch. Same Xu lineage. Record disputed charts and explicit alternative birth-hour caveat. No new policy modifications. Textual judgment of printed chart, not biography or empirical truth.",
+  "sources": {
+    "xu-ji1": {
+      "lineage": "xu-lewu-commentary",
+      "chapter": "造化元鑰評註 正月己土",
+      "witnesses": [
+        "https://www.golla.tw/sm/wz/85946.html",
+        "https://whzj1688.cn/read/zaohuayuanyaopingzhu/zhangjie8"
+      ]
+    },
+    "xu-yi7": {
+      "lineage": "xu-lewu-commentary",
+      "chapter": "造化元鑰評註 七月乙木",
+      "witnesses": [
+        "https://www.golla.tw/sm/wz/85942.html",
+        "https://tianjihq.com/en/learn/books/zaohua-yuanyao/31"
+      ]
+    },
+    "xu-yi10": {
+      "lineage": "xu-lewu-commentary",
+      "chapter": "造化元鑰評註 十月乙木",
+      "witnesses": [
+        "https://www.zhaosir.online/Books/BookChapterDetail.aspx?did=1305",
+        "https://www.golla.tw/sm/wz/85942.html",
+        "https://tianjihq.com/zh-CN/learn/books/zaohua-yuanyao/34"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "M01",
+      "sourceId": "xu-ji1",
+      "pillars": [
+        "庚午",
+        "戊寅",
+        "己酉",
+        "甲子"
+      ],
+      "target": "earth",
+      "candidateIds": [
+        "day:hour"
+      ],
+      "scope": "candidate",
+      "formation": "not-transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "甲己合而不化",
+      "note": "Xu explicitly rejects the older passage's positive classification. Label is Xu's commentary only, not source consensus.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "M02",
+      "sourceId": "xu-yi7",
+      "pillars": [
+        "戊子",
+        "庚申",
+        "乙丑",
+        "壬午"
+      ],
+      "target": "metal",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": null,
+      "quality": "jiahua",
+      "certainty": "explicit",
+      "anchor": "只作假化",
+      "note": "Quality only for the printed Ren-Wu hour chart; both electronic copies explicitly suggest Xin-Si as an alternative hour. Not a verified historical birth time. The stated quality applies to the printed chart, not the alternate chart. Do not infer positive formation from jiahua.",
+      "transcriptionStatus": "agreed",
+      "exclusion": null
+    },
+    {
+      "id": "M03",
+      "sourceId": "xu-yi10",
+      "pillars": [
+        "甲戌",
+        "乙亥",
+        "乙亥",
+        "庚辰"
+      ],
+      "target": "metal",
+      "candidateIds": [
+        "month:hour",
+        "day:hour"
+      ],
+      "scope": "pair-group",
+      "formation": "not-transformed",
+      "quality": null,
+      "certainty": "explicit",
+      "anchor": "合而不化",
+      "note": "Two witnesses print Geng-Chen and describe nonformation; another associates the same comment with Ji-Mao (no Yi-Geng pair). Retain disputed chart but exclude; do not treat 化合假格 as jiahua quality automatically.",
+      "transcriptionStatus": "disputed",
+      "exclusion": "transcription-disputed"
+    },
+    {
+      "id": "M04",
+      "sourceId": "xu-yi7",
+      "pillars": [
+        "戊午",
+        "庚申",
+        "乙丑",
+        "戊寅"
+      ],
+      "target": "metal",
+      "candidateIds": [
+        "month:day"
+      ],
+      "scope": "candidate",
+      "formation": null,
+      "quality": null,
+      "certainty": "contextual",
+      "anchor": "恐不能化金",
+      "note": "Original calls it transformation; commentary expresses tentative doubt rather than unequivocal negative. Exclude.",
+      "transcriptionStatus": "agreed",
+      "exclusion": "unclear-or-unsupported-label"
+    }
+  ]
+}
