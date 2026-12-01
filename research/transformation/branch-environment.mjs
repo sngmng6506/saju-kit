@@ -1,6 +1,6 @@
 import {analyzeNatalContext} from '../../src/core/natal-context.js';
 import {getHiddenStems} from '../../src/core/hidden-stems.js';
-import {branchElement} from '../../src/core/elements.js';
+import {stemInfo,branchElement} from '../../src/core/elements.js';
 
 const positions=['year','month','day','hour'];
 const key=(...xs)=>JSON.stringify(xs);
@@ -25,7 +25,7 @@ export function reviewBranchEnvironment({saju,competition,shared}={}){
  for(const position of positions){
   const p=saju.pillars[position];if(p===null)continue;
   const own=actors.get('visible:'+position),hidden=getHiddenStems(p.branch);
-  if(!own||own.layer!=='visible'||own.position!==position||own.rootEffect!==null)return bad('visible-binding');
+  if(!own||own.layer!=='visible'||own.position!==position||own.element!==stemInfo(p.stem).element||own.rootEffect!==null)return bad('visible-binding');
   const slots=[];
   for(const h of hidden){
    const id='hidden:'+position+':'+h.stem,r=roots.get(id),a=actors.get(id);
