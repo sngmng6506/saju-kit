@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {reviewDirectRootSharing as review} from './direct-root-sharing.mjs';
+const fixture=(completeHour=true)=>{
+ const status=completeHour?'diagnostic':'partial',scope={status,completeHour,decisionAuthority:false};
+ const roots=[{id:'hidden:year:갑',element:'wood',role:'principal',state:'uncontested-substantial-observation'},{id:'hidden:day:병',element:'fire',role:'middle',state:'clash-exposed'},{id:'hidden:month:을',element:'wood',role:'residual',state:'residual-context'}];
+ const actors=['year','month','day',...(completeHour?['hour']:[])].map((p,i)=>({occurrenceId:'visible:'+p,layer:'visible',element:i===0||i===3?'wood':'fire',rootEffect:null,uncontestedRootIds:i===0||i===3?[roots[0].id]:[],contestedRootIds:i===1||i===2?[roots[1].id]:[]}));
+ const actions=actors.filter(a=>a.element==='wood').flatMap(a=>actors.filter(b=>b.element==='fire').map(b=>({edgeId:a.occurrenceId+'>'+b.occurrenceId,from:a.occurrenceId,to:b.occurrenceId,kind:'generate',effective:null})));
+ return {shared:{...scope,rootSlots:roots,occurrences:actors,actions},recipientContext:{...scope,actualCapacity:null,actions:actions.map(e=>({...e,sourceElement:'wood',recipientElement:'fire',completeHour,selectionAuthority:false}))}};
+};
+test('physical roots deduplicated across four generation edges',()=>{const f=fixture(),before=structuredClone(f),r=review(f);assert.equal(r.status,'diagnostic',r.reason);assert.equal(r.roots.length,2);for(const x of r.roots){assert.equal(x.uses.length,4);assert.equal(x.actorIds.length,2);assert.equal(x.edgeIds.length,4);assert.equal(x.capacity,null);assert.equal(x.allocation,null);}assert.equal(r.actualSupply,null);assert.deepEqual(f,before);});
+test('one actor supplying twice is not two actors',()=>{const r=review(fixture(false));assert.equal(r.status,'partial',r.reason);const x=r.roots.find(x=>x.element==='wood');assert.equal(x.multipleActorsObserved,false);assert.equal(x.multipleEdgesObserved,true);});
+test('contested roots remain distinct from clean roots',()=>{const r=review(fixture());assert.equal(r.roots.find(x=>x.element==='fire').rootState,'clash-exposed');assert.ok(!r.roots.some(x=>x.rootId==='hidden:month:을'));});
+for(const [name,mutate] of [['duplicate slots',f=>f.shared.rootSlots.push(f.shared.rootSlots[0])],['missing direct reference',f=>f.shared.occurrences[0].uncontestedRootIds=[]],['wrong element root',f=>f.shared.occurrences[0].uncontestedRootIds=['hidden:day:병']],['missing edge',f=>f.recipientContext.actions.pop()],['mismatched element',f=>f.recipientContext.actions[0].sourceElement='earth'],['actual root effect',f=>f.shared.occurrences[0].rootEffect=true],['foreign scope',f=>f.recipientContext.completeHour=false],['residual promoted',f=>f.shared.rootSlots[2].state='uncontested-substantial-observation']])test(name+' rejected',()=>{const f=fixture();mutate(f);assert.equal(review(f).status,'invalid-evidence');});
+test('empty generation inventory retains no root usage',()=>{const f=fixture();f.shared.actions=[];f.recipientContext.actions=[];const r=review(f);assert.equal(r.status,'diagnostic');assert.deepEqual(r.roots,[]);});
