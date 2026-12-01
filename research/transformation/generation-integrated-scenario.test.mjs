@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {reviewIntegratedGenerationScenario as review} from './generation-integrated-scenario.mjs';
+import {reviewReplenishmentNetwork} from '../../src/features/pattern/outcome-replenishment-network.js';
+const key=(...xs)=>JSON.stringify(xs);
+const fixture=(completeHour=true)=>{
+ const status=completeHour?'diagnostic':'partial';
+ const nodes=[['a','wood','year',['r1']],['b','fire','month',['r2']],['c','fire','day',[]]].map(([id,element,p,rootIds])=>({id,element,rootIds,occurrenceIds:['visible:'+p]}));
+ const links=[{id:'ab',from:'a',to:'b',kind:'generate',actualOperationState:'unresolved'},{id:'bc',from:'b',to:'c',kind:'peer',actualOperationState:'unresolved'}];
+ const targets=nodes.map(n=>n.id);
+ const network=reviewReplenishmentNetwork({completeHour,nodes,links,targets});
+ assert.equal(network.status,status,network.reason);
+ const edge=to=>({edgeId:'visible:year>visible:'+to,from:'visible:year',to:'visible:'+to,sourceElement:'wood',recipientElement:'fire',completeHour,selectionAuthority:false,effective:null,actualReceptionState:'unresolved',recipientCapacityState:'unresolved',localContextState:completeHour?'supported':'unresolved'});
+ return {recipientContext:{status,completeHour,decisionAuthority:false,actualCapacity:null,actions:[edge('month'),edge('day')]},replenishment:{status,completeHour,selectionAuthority:false,effective:null,actualReplenishmentState:'unresolved',nodes,links,targets,network},sourceId:'scenario',premises:[]};
+};
+const add=(f,id,state='supported')=>f.premises.push({id,state,sourceId:f.sourceId,ref:'fixture'});
+const capacity=(f,i=0)=>{const id=f.recipientContext.actions[i].edgeId;add(f,key(id,'recipient-context-compatible'));add(f,key(id,'adverse-excess-excluded'));};
+const supply=f=>{add(f,key('slot-retained','r1'));add(f,key('root-access','a','r1'));add(f,key('supply-operation','ab'));};
+test('native network and source policy produce an open baseline',()=>{const f=fixture(),r=review(f);assert.equal(r.status,'diagnostic',r.reason);assert.equal(r.pathStatus,'diagnostic');assert.deepEqual(r.providedPremiseIds,[]);assert.ok(r.actions.every(a=>a.readiness==='unresolved'));});
+test('both sets of assumptions are required',()=>{const f=fixture();capacity(f);assert.equal(review(f).actions[0].readiness,'unresolved');supply(f);const r=review(f);assert.equal(r.status,'diagnostic',r.reason);assert.equal(r.actions[0].readiness,'supported-under-assumptions');assert.equal(r.actions[0].actualSupply,null);assert.equal(r.actions[0].actualReception,null);assert.equal(r.actions[0].actualBenefit,null);assert.equal(r.allocation,null);assert.equal(r.providedPremiseIds.length,5);});
+test('source excess invalidates clean readiness in the same scenario',()=>{const f=fixture();capacity(f);supply(f);add(f,key('element','wood','excessive'));const r=review(f);assert.equal(r.actions[0].readiness,'conflicting');assert.equal(r.actions[0].clearanceConflict,true);assert.equal(r.generation.actions[0].excess.clauses.find(c=>c.role==='source').applicability,'supported');});
+test('target excess remains a separate donor preservation concern',()=>{const f=fixture();capacity(f);supply(f);add(f,key('element','fire','excessive'));const r=review(f);assert.equal(r.actions[0].sourcePreservationConcern,true);assert.equal(r.actions[0].readiness,'supported-under-assumptions');});
+test('peer relay is not evidence of an unmodeled direct edge',()=>{const f=fixture();supply(f);capacity(f,1);add(f,key('supply-operation','bc'));const r=review(f);assert.equal(r.resource.actions[1].recipientAccess.state,'supported');assert.equal(r.actions[1].readiness,'unresolved');assert.equal(r.actions[1].edgeCoverage,'outside-local-network');});
+test('partial native network never promotes supplied assumptions',()=>{const f=fixture(false);capacity(f);supply(f);add(f,key('element','wood','excessive'));const r=review(f);assert.equal(r.status,'partial',r.reason);assert.equal(r.pathStatus,'partial');assert.ok(r.actions.every(a=>a.readiness==='partial'));});
+test('duplicate assumptions across entry rejected',()=>{const f=fixture();capacity(f);supply(f);f.premises.push(f.premises[0]);assert.equal(review(f).status,'invalid-evidence');});
+test('unknown assumptions rejected',()=>{const f=fixture();add(f,'unknown');assert.equal(review(f).status,'invalid-evidence');});
+test('explicit opposing link does not establish actual failure',()=>{const f=fixture();capacity(f);supply(f);f.premises.at(-1).state='opposed';const r=review(f);assert.equal(r.actions[0].readiness,'opposed-under-assumptions');assert.equal(r.actions[0].actualSupply,null);});
