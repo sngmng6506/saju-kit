@@ -1,0 +1,1148 @@
+{
+  "source": {
+    "verifiedCheckout": "18beef5eb1d30ade6819dd1078dac3970369b7be",
+    "run": 46593314934,
+    "job": 142456219765,
+    "suiteConclusion": "success"
+  },
+  "rows": [
+    {
+      "corpus": "development",
+      "id": "T01",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "development",
+      "id": "T02",
+      "scope": "candidate",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "development",
+      "id": "T03",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "development",
+      "id": "T04",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "development",
+      "id": "T05",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "development",
+      "id": "F01",
+      "scope": "chart",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": null,
+      "formationConflict": null,
+      "qualityConflict": null
+    },
+    {
+      "corpus": "development",
+      "id": "F02",
+      "scope": "candidate",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "development",
+      "id": "F03",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": null,
+        "quality": "jiahua"
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "development",
+      "id": "F04",
+      "scope": "candidate",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "development",
+      "id": "F05",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": true
+    },
+    {
+      "corpus": "development",
+      "id": "G01",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "development",
+      "id": "G02",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "development",
+      "id": "G03",
+      "scope": "pair-group",
+      "eligible": true,
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": null,
+      "formationConflict": false,
+      "qualityConflict": null
+    },
+    {
+      "corpus": "development",
+      "id": "G04",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "development",
+      "id": "G05",
+      "scope": "candidate",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v1",
+      "id": "H01",
+      "scope": "pair-group",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": null,
+      "formationConflict": false,
+      "qualityConflict": null
+    },
+    {
+      "corpus": "retired-v1",
+      "id": "H02",
+      "scope": "pair-group",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": null,
+      "formationConflict": false,
+      "qualityConflict": null
+    },
+    {
+      "corpus": "retired-v1",
+      "id": "H03",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v1",
+      "id": "H04",
+      "scope": "pair-group",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": null,
+      "formationConflict": false,
+      "qualityConflict": null
+    },
+    {
+      "corpus": "retired-v1",
+      "id": "H05",
+      "scope": "candidate",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v1",
+      "id": "H06",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v1",
+      "id": "H07",
+      "scope": "pair-group",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": null,
+      "formationConflict": false,
+      "qualityConflict": null
+    },
+    {
+      "corpus": "retired-v1",
+      "id": "H08",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "formationConflict": true,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v1",
+      "id": "H09",
+      "scope": "pair-group",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": null,
+      "formationConflict": false,
+      "qualityConflict": null
+    },
+    {
+      "corpus": "retired-v1",
+      "id": "H10",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v1",
+      "id": "H11",
+      "scope": "pair-group",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": null,
+      "formationConflict": false,
+      "qualityConflict": null
+    },
+    {
+      "corpus": "retired-v1",
+      "id": "H12",
+      "scope": "candidate",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v1",
+      "id": "H13",
+      "scope": "pair-group",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": null,
+      "formationConflict": false,
+      "qualityConflict": null
+    },
+    {
+      "corpus": "retired-v1",
+      "id": "H14",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v2",
+      "id": "J01",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v2",
+      "id": "J02",
+      "scope": "candidate",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v2",
+      "id": "J03",
+      "scope": "pair-group",
+      "eligible": true,
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": null,
+      "formationConflict": false,
+      "qualityConflict": null
+    },
+    {
+      "corpus": "retired-v2",
+      "id": "J04",
+      "scope": "pair-group",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": null,
+      "formationConflict": false,
+      "qualityConflict": null
+    },
+    {
+      "corpus": "retired-v2",
+      "id": "J05",
+      "scope": "pair-group",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": null,
+      "formationConflict": false,
+      "qualityConflict": null
+    },
+    {
+      "corpus": "retired-v2",
+      "id": "J06",
+      "scope": "pair-group",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": null,
+      "formationConflict": false,
+      "qualityConflict": null
+    },
+    {
+      "corpus": "retired-v2",
+      "id": "J07",
+      "scope": "candidate",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": true
+    },
+    {
+      "corpus": "retired-v2",
+      "id": "J08",
+      "scope": "candidate",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v3",
+      "id": "K01",
+      "scope": "candidate",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v3",
+      "id": "K02",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v3",
+      "id": "K03",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v3",
+      "id": "K04",
+      "scope": "candidate",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v3",
+      "id": "K05",
+      "scope": "candidate",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v3",
+      "id": "K06",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v3",
+      "id": "K07",
+      "scope": "pair-group",
+      "eligible": true,
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "previous": null,
+      "formationConflict": false,
+      "qualityConflict": null
+    },
+    {
+      "corpus": "retired-v3",
+      "id": "K08",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v3",
+      "id": "K09",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": true
+    },
+    {
+      "corpus": "retired-v3",
+      "id": "K10",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v3",
+      "id": "K11",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v3",
+      "id": "K12",
+      "scope": "pair-group",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": null,
+      "formationConflict": false,
+      "qualityConflict": null
+    },
+    {
+      "corpus": "retired-v3",
+      "id": "K13",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": "transformed",
+        "quality": null
+      },
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v3",
+      "id": "K14",
+      "scope": "candidate",
+      "eligible": true,
+      "reference": {
+        "formation": "not-transformed",
+        "quality": null
+      },
+      "prediction": {
+        "formation": null,
+        "quality": null
+      },
+      "previous": {
+        "formation": "transformed",
+        "quality": "genuine"
+      },
+      "formationConflict": true,
+      "qualityConflict": false
+    },
+    {
+      "corpus": "retired-v3",
+      "id": "K15",
+      "scope": "candidate",
+      "eligible": false,
+      "reference": {
+        "formation": null,
+        "quality": null
+      },
+      "prediction": null,
+      "previous": {
+        "formation": null,
+        "quality": null
+      },
+      "formationConflict": false,
+      "qualityConflict": false
+    }
+  ],
+  "metrics": {
+    "candidate": {
+      "formation": {
+        "eligible": 23,
+        "predicted": 18,
+        "agreed": 18,
+        "disagreed": 0,
+        "abstained": 5,
+        "coverage": 0.782608695652174,
+        "agreementGivenPrediction": 1
+      },
+      "quality": {
+        "eligible": 5,
+        "predicted": 1,
+        "agreed": 1,
+        "disagreed": 0,
+        "abstained": 4,
+        "coverage": 0.2,
+        "agreementGivenPrediction": 1
+      }
+    },
+    "pair-group": {
+      "formation": {
+        "eligible": 5,
+        "predicted": 2,
+        "agreed": 2,
+        "disagreed": 0,
+        "abstained": 3,
+        "coverage": 0.4,
+        "agreementGivenPrediction": 1
+      },
+      "quality": {
+        "eligible": 0,
+        "predicted": 0,
+        "agreed": 0,
+        "disagreed": 0,
+        "abstained": 0,
+        "coverage": null,
+        "agreementGivenPrediction": null
+      }
+    }
+  },
+  "byCorpus": {
+    "development": {
+      "candidate": {
+        "formation": {
+          "eligible": 8,
+          "predicted": 6,
+          "agreed": 6,
+          "disagreed": 0,
+          "abstained": 2,
+          "coverage": 0.75,
+          "agreementGivenPrediction": 1
+        },
+        "quality": {
+          "eligible": 5,
+          "predicted": 1,
+          "agreed": 1,
+          "disagreed": 0,
+          "abstained": 4,
+          "coverage": 0.2,
+          "agreementGivenPrediction": 1
+        }
+      },
+      "pair-group": {
+        "formation": {
+          "eligible": 1,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 1,
+          "coverage": 0,
+          "agreementGivenPrediction": null
+        },
+        "quality": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        }
+      }
+    },
+    "retired-v1": {
+      "candidate": {
+        "formation": {
+          "eligible": 5,
+          "predicted": 4,
+          "agreed": 4,
+          "disagreed": 0,
+          "abstained": 1,
+          "coverage": 0.8,
+          "agreementGivenPrediction": 1
+        },
+        "quality": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        }
+      },
+      "pair-group": {
+        "formation": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        },
+        "quality": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        }
+      }
+    },
+    "retired-v2": {
+      "candidate": {
+        "formation": {
+          "eligible": 1,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 1,
+          "coverage": 0,
+          "agreementGivenPrediction": null
+        },
+        "quality": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        }
+      },
+      "pair-group": {
+        "formation": {
+          "eligible": 2,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 2,
+          "coverage": 0,
+          "agreementGivenPrediction": null
+        },
+        "quality": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        }
+      }
+    },
+    "retired-v3": {
+      "candidate": {
+        "formation": {
+          "eligible": 9,
+          "predicted": 8,
+          "agreed": 8,
+          "disagreed": 0,
+          "abstained": 1,
+          "coverage": 0.8888888888888888,
+          "agreementGivenPrediction": 1
+        },
+        "quality": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        }
+      },
+      "pair-group": {
+        "formation": {
+          "eligible": 2,
+          "predicted": 2,
+          "agreed": 2,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": 1,
+          "agreementGivenPrediction": 1
+        },
+        "quality": {
+          "eligible": 0,
+          "predicted": 0,
+          "agreed": 0,
+          "disagreed": 0,
+          "abstained": 0,
+          "coverage": null,
+          "agreementGivenPrediction": null
+        }
+      }
+    }
+  }
+}

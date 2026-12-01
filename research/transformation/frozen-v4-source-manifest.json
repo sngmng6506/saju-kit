@@ -1,0 +1,2297 @@
+{
+  "policyCommit": "616ba3c3c23ac1e397cd05fd40671bf7cb76103d",
+  "verifiedCheckout": "18beef5eb1d30ade6819dd1078dac3970369b7be",
+  "run": 46593314934,
+  "job": 142456219765,
+  "tests": 922,
+  "pass": 922,
+  "fail": 0,
+  "durationMs": 64744.00674,
+  "scope": "conservative existing JS source and script inventory, package metadata; not an exhaustive dependency closure",
+  "files": [
+    {
+      "path": "package-lock.json",
+      "blob": "aa93fb908bf6782b6453b7dee9189d03bd2cb73e"
+    },
+    {
+      "path": "package.json",
+      "blob": "a6f2fe06af6b649c104d1ae3af42e31f0f1bd67b"
+    },
+    {
+      "path": "research/transformation/action-element-context.mjs",
+      "blob": "2582828747d28c837206ba97e6ffc98160468ede"
+    },
+    {
+      "path": "research/transformation/argument-graph.mjs",
+      "blob": "d0fc9020eb4f20c3a623ced346fba64e5c4104c3"
+    },
+    {
+      "path": "research/transformation/branch-environment.mjs",
+      "blob": "954001b81602e7414e4daa09efa4fa5a3f69b26e"
+    },
+    {
+      "path": "research/transformation/candidate-compound-obligations.mjs",
+      "blob": "f3b36d21e53371b6c38d73e3923a9d727baf6951"
+    },
+    {
+      "path": "research/transformation/classical-contrasts.mjs",
+      "blob": "e7ddd678cd9b96f719e2df47e61bd4d82f3f9712"
+    },
+    {
+      "path": "research/transformation/classical-development-replay.mjs",
+      "blob": "87de9039a43c219e5b1375182223191390ba90de"
+    },
+    {
+      "path": "research/transformation/classical-holdout-replay.mjs",
+      "blob": "98da943fcb8ae98dde19354a63ba3ff15cacb3c3"
+    },
+    {
+      "path": "research/transformation/classical-holdout-v2-replay.mjs",
+      "blob": "ac9773cf4e70a2c7d94fbe70d93f672d3bd4d0e1"
+    },
+    {
+      "path": "research/transformation/competition-argument.mjs",
+      "blob": "cd6088858ad54d3f395d37160fa61904e1db81be"
+    },
+    {
+      "path": "research/transformation/competition-resolution.mjs",
+      "blob": "994223c0dda2a23049c8b64f6d594741fda94594"
+    },
+    {
+      "path": "research/transformation/competition.mjs",
+      "blob": "55f1243681701100d592678513d8949faf84544e"
+    },
+    {
+      "path": "research/transformation/compound-action-context.mjs",
+      "blob": "6e99158b9c387387c0e88376c592c56f914a5529"
+    },
+    {
+      "path": "research/transformation/compound-cycle-review.mjs",
+      "blob": "9d16f696187942f772caba68410ae2c98cc1c356"
+    },
+    {
+      "path": "research/transformation/conditional-premise-contract.mjs",
+      "blob": "0bdf8c295d25419e8eac105eb9255ed2e3ef863f"
+    },
+    {
+      "path": "research/transformation/control-integrated-scenario.mjs",
+      "blob": "6e2b13c51cd46b3dc3463da81240636407133e72"
+    },
+    {
+      "path": "research/transformation/control-operation-scenario.mjs",
+      "blob": "8c6b3bc5981649c37a8260209e361fe7ad49d138"
+    },
+    {
+      "path": "research/transformation/control-relief-scenario.mjs",
+      "blob": "a97a6dd371cce0f100d570cb180787f47ae1f46c"
+    },
+    {
+      "path": "research/transformation/control-resistance-scenario.mjs",
+      "blob": "ef79386917046e25e8516436591dcc7e6a3f5779"
+    },
+    {
+      "path": "research/transformation/direct-root-sharing.mjs",
+      "blob": "fc2f3549a88eda6fd40b79093f278724600589a9"
+    },
+    {
+      "path": "research/transformation/environmental-root-access.mjs",
+      "blob": "6d54031a2728f58c857d4394a85c95e7a4300069"
+    },
+    {
+      "path": "research/transformation/formation-comparison.mjs",
+      "blob": "1be1e427a4e2c86909fa337c4844370ede9a21d6"
+    },
+    {
+      "path": "research/transformation/formation-context.mjs",
+      "blob": "89ab94a744b5d7f6c74494a3426789c453e21883"
+    },
+    {
+      "path": "research/transformation/formation-scenarios.mjs",
+      "blob": "8e047fcb04db206d6d3908f553a66ed3dd42d206"
+    },
+    {
+      "path": "research/transformation/generation-excess-review.mjs",
+      "blob": "8bae5262de74f61a86283a1c0b8a89b60255e378"
+    },
+    {
+      "path": "research/transformation/generation-integrated-scenario.mjs",
+      "blob": "6608b5b2b9f074d89aa832969385e1208395c0ef"
+    },
+    {
+      "path": "research/transformation/generation-joint-scenario.mjs",
+      "blob": "a67bfa9a2d311a65f78b6b33569ef3b92aea26b5"
+    },
+    {
+      "path": "research/transformation/generation-resource-context.mjs",
+      "blob": "0d764bdd96c4e36d54a8995b1e6fd379d0023762"
+    },
+    {
+      "path": "research/transformation/generation-scenario-composition.mjs",
+      "blob": "25929657801d85be2c041294edeeb6ef355a7b0e"
+    },
+    {
+      "path": "research/transformation/hypothetical-relation-delta.mjs",
+      "blob": "7b2c66d14423cdc33c8cd4fd391817e3c4855c55"
+    },
+    {
+      "path": "research/transformation/hypothetical-rescue-context.mjs",
+      "blob": "39d0f0aa1e44c463309b1c45c9c33d339f66730d"
+    },
+    {
+      "path": "research/transformation/hypothetical-residual-policy.mjs",
+      "blob": "fe55a104f452cf6336f73eb7d03dea1c8319b89f"
+    },
+    {
+      "path": "research/transformation/hypothetical-residual.mjs",
+      "blob": "af231e3b9f1d95baf61fa1f446337983610963d8"
+    },
+    {
+      "path": "research/transformation/hypothetical-target.mjs",
+      "blob": "928e167aba15192ff05879d0a7d784e6019209c1"
+    },
+    {
+      "path": "research/transformation/hypothetical-threat-context.mjs",
+      "blob": "6dec745b801d6c6a1927f96315313c2e6774ba60"
+    },
+    {
+      "path": "research/transformation/integrated-review.mjs",
+      "blob": "1c4918b96a2aaf894e390f0986b10c23a4fa4374"
+    },
+    {
+      "path": "research/transformation/integration-contract.mjs",
+      "blob": "910a9c4657d6df8f631f9a690ef58fccbed90e65"
+    },
+    {
+      "path": "research/transformation/interpretation-boundary.mjs",
+      "blob": "4b6529a941451586bdf86ac39f0d8e9bdf7dd6b4"
+    },
+    {
+      "path": "research/transformation/intervention-dependencies.mjs",
+      "blob": "801204111a13e4825f8a01c7ab9100a349b2fcd8"
+    },
+    {
+      "path": "research/transformation/literal-predicate-observation.mjs",
+      "blob": "de667a2dea41fc79fe3ef7cdd6c80761802d8a5a"
+    },
+    {
+      "path": "research/transformation/literal-quality-policy.mjs",
+      "blob": "d3098e59884dd4a33b54efa2da7b6f3a95650900"
+    },
+    {
+      "path": "research/transformation/maintenance-scenarios.mjs",
+      "blob": "b22da1b416007d510827168009cc46bc135988cb"
+    },
+    {
+      "path": "research/transformation/mechanism-obligations.mjs",
+      "blob": "ff0890d814978665ce9f69b3c25921dd3d7d65c9"
+    },
+    {
+      "path": "research/transformation/mechanism-screens.mjs",
+      "blob": "dac6a0b68c409dacf6cca7c96d0dc64e78335887"
+    },
+    {
+      "path": "research/transformation/mediation-bridge.mjs",
+      "blob": "ec6df6c1e3c3bef6f69d17ac407e9109c7038300"
+    },
+    {
+      "path": "research/transformation/natal-action-proofs.mjs",
+      "blob": "86fd54d63ef009f9380a4aec2848216e8fb0067c"
+    },
+    {
+      "path": "research/transformation/natal-evidence-producer.mjs",
+      "blob": "6ecd73637791dceaf19117601038a17b2134aefe"
+    },
+    {
+      "path": "research/transformation/operational-policy-v2.mjs",
+      "blob": "748ad3b014e39fe9b49e945c97526e2bec0f5918"
+    },
+    {
+      "path": "research/transformation/operational-policy-v3.mjs",
+      "blob": "8906884ca751efc996c24faf7ba84cf45ec1218b"
+    },
+    {
+      "path": "research/transformation/operational-policy-v4.mjs",
+      "blob": "b2d5c573e6ae4c9ee96d88b4070a1ce79a6cb958"
+    },
+    {
+      "path": "research/transformation/operational-policy.mjs",
+      "blob": "06e85c8b5643ebc9b95296c5d4ec628698a0c024"
+    },
+    {
+      "path": "research/transformation/pair-allocation.mjs",
+      "blob": "f92da5bb5708ef869d41efeb68a08ccfd3c6d3ca"
+    },
+    {
+      "path": "research/transformation/partial-premises.mjs",
+      "blob": "d2cca8bf00ccbb41a7c95c5683373f6900c02686"
+    },
+    {
+      "path": "research/transformation/pressure-relief-comparison.mjs",
+      "blob": "f79f4ebb3c0f364a7e90890ba42802481b3f95a2"
+    },
+    {
+      "path": "research/transformation/quality-comparison.mjs",
+      "blob": "6cf770ca73c700b4265929c4a24086ee3346d0bc"
+    },
+    {
+      "path": "research/transformation/quality-scenarios.mjs",
+      "blob": "86a7c38447004b484370e3905d9f99b8ca3e8649"
+    },
+    {
+      "path": "research/transformation/recipient-capacity-scenario.mjs",
+      "blob": "794f32460422c154bcf2fc5582f0cfc6366ce249"
+    },
+    {
+      "path": "research/transformation/recipient-context.mjs",
+      "blob": "8f8d41eee7eef8cd282cdf79c4c09be3dd4a705d"
+    },
+    {
+      "path": "research/transformation/ren-exception-policy.mjs",
+      "blob": "d912b210cc367e69f0aad0d367e0e0de11cb4b9d"
+    },
+    {
+      "path": "research/transformation/ren-partial-policy.mjs",
+      "blob": "388fce0d7a221d7e90a784a55f782a29e1ae5758"
+    },
+    {
+      "path": "research/transformation/replay-classical.mjs",
+      "blob": "fd587b462a556515f60c0af50afba0e183eae70d"
+    },
+    {
+      "path": "research/transformation/request-observation.mjs",
+      "blob": "eea3eead415cb84d9a2aaca53163f821bb8b7eb3"
+    },
+    {
+      "path": "research/transformation/rescue-context.mjs",
+      "blob": "a0c31779dcb0226b066339838276dd95259c31e6"
+    },
+    {
+      "path": "research/transformation/residual-context.mjs",
+      "blob": "41b17774dee6c37c07bf6ace13949c1d30b458ed"
+    },
+    {
+      "path": "research/transformation/retention-context.mjs",
+      "blob": "ddaaa56478d03eb0aee5b55e4eac065341892d3b"
+    },
+    {
+      "path": "research/transformation/retention-evidence.mjs",
+      "blob": "b454ca14a9b94e6c88a3e72caf66ed47ecb3d94f"
+    },
+    {
+      "path": "research/transformation/root-access-context.mjs",
+      "blob": "4b0326e04524392b9bb0a094bd436086d3244dc5"
+    },
+    {
+      "path": "research/transformation/root-access-joint.mjs",
+      "blob": "7426f055f45ae71e7ab4cee141ee412770e44e39"
+    },
+    {
+      "path": "research/transformation/root-access-policy.mjs",
+      "blob": "b02ef9cb5933cbd43137d5608169538fc6734ee1"
+    },
+    {
+      "path": "research/transformation/shared-action-context.mjs",
+      "blob": "47d4974524cdf36ff65eaf4ec3acbca1ccffe26c"
+    },
+    {
+      "path": "research/transformation/shared-threat-context.mjs",
+      "blob": "cfa24157887a034787c1d18259d206c6f3256135"
+    },
+    {
+      "path": "research/transformation/signed-logic.mjs",
+      "blob": "10d3949867195682c91b7a80ea213bc63e589d01"
+    },
+    {
+      "path": "research/transformation/source-arguments.mjs",
+      "blob": "f5ef9c9a9b2b16549613a3e24ecb1fe281f08557"
+    },
+    {
+      "path": "research/transformation/source-conditions.mjs",
+      "blob": "7fd8aeb727e983c23fe39817677a4ce1c9fbf9eb"
+    },
+    {
+      "path": "research/transformation/source-conflict-review.mjs",
+      "blob": "4b571b639c0baf631bd166672ac6e8fef7cd3ea2"
+    },
+    {
+      "path": "research/transformation/source-exception-arguments.mjs",
+      "blob": "700e11c8fd61508e63fd39c3612348ee878dfeec"
+    },
+    {
+      "path": "research/transformation/source-formation-contract.mjs",
+      "blob": "6d206e5a35334bd4a1f6c663b52a166effc2d2e6"
+    },
+    {
+      "path": "research/transformation/source-observation-binding.mjs",
+      "blob": "9f3a4b538fe2672a4c74c997529f9dd3aa34df7f"
+    },
+    {
+      "path": "research/transformation/source-sufficiency.mjs",
+      "blob": "2e3913e47013fa5f744035b4135166a768cf8b32"
+    },
+    {
+      "path": "research/transformation/special-pattern.mjs",
+      "blob": "cba35245e62719294941014eae94249e98a0d6fb"
+    },
+    {
+      "path": "research/transformation/supply-path-sharing.mjs",
+      "blob": "fdddfeb1527db7c8828131b24d0c18a73bd2a59b"
+    },
+    {
+      "path": "research/transformation/target-context.mjs",
+      "blob": "bccaa90f53308fcf14e203f2ac75282ec35e5a0f"
+    },
+    {
+      "path": "research/transformation/threat-context.mjs",
+      "blob": "2bbad9738953f656af2b4eea85abf6bba47f6765"
+    },
+    {
+      "path": "research/transformation/transformation-quality.mjs",
+      "blob": "5a6263384f862a01718e308534db3d7c85ef35c5"
+    },
+    {
+      "path": "research/transformation/unified-action-scenario.mjs",
+      "blob": "35e54df03fecbfacb65b2fc340eb692f55c93a21"
+    },
+    {
+      "path": "research/transformation/v3-evaluation-contract.mjs",
+      "blob": "cb05689595b4d8ba3d99aa607322338d4b22e99c"
+    },
+    {
+      "path": "research/transformation/verify-refactor.mjs",
+      "blob": "c5486bd28d14c9055c14a0747e32145ec538e03d"
+    },
+    {
+      "path": "research/transformation/verify-request-parity.mjs",
+      "blob": "5b5caedabd2e1b4cec072e740b6d8343f81b2ed1"
+    },
+    {
+      "path": "research/transformation/wei-competition-policy.mjs",
+      "blob": "bfcaea946c67951416d767a38b11e279290655a2"
+    },
+    {
+      "path": "research/transformation/wei-formation-policy.mjs",
+      "blob": "29843f1b3ac95f77db822ce366dd25ca0fc9575a"
+    },
+    {
+      "path": "research/transformation/wei-pattern-policy.mjs",
+      "blob": "62b6580f4be1a42bbd895b2c078864f1dae545e9"
+    },
+    {
+      "path": "scripts/audit-architecture.mjs",
+      "blob": "4b583dfcf0c66ab1a190bc02c93e76f06e43632b"
+    },
+    {
+      "path": "scripts/audit-classical-patterns.mjs",
+      "blob": "3ab7d3a5775cec4f54e1f1ef931c7d63564f376b"
+    },
+    {
+      "path": "scripts/audit-dead-code.mjs",
+      "blob": "09d7071970128d99f972e94b19d137c1d29c544c"
+    },
+    {
+      "path": "scripts/audit-layout.mjs",
+      "blob": "bee2f98ad956a004f69d48186cc1c5c1b71ffb4a"
+    },
+    {
+      "path": "scripts/audit-pattern-action-purpose.mjs",
+      "blob": "b5e831f2c5f21038c4340e9c7dbfa0599fca7f75"
+    },
+    {
+      "path": "scripts/audit-pattern-element-context-coverage.mjs",
+      "blob": "0802783ba67c7a09e830932df7876f7ec90aeaa4"
+    },
+    {
+      "path": "scripts/audit-pattern-extended-supply.mjs",
+      "blob": "4ebc743d0aae25b15262a5c251add2dd73cca14d"
+    },
+    {
+      "path": "scripts/audit-pattern-interaction-scope.mjs",
+      "blob": "bf7dc1e8af5f85efbc77ec4397026e8822316236"
+    },
+    {
+      "path": "scripts/audit-pattern-joint-residual-pressure.mjs",
+      "blob": "5220e2b1b676b8429bd0385a058bc3a5e40e3ce3"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-adjudication.mjs",
+      "blob": "4a73ddf2621a362985376c9dae71259cb79cde17"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-command-replay.mjs",
+      "blob": "3c21a38211239588488953ca756e31f52743e4c8"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-control-synthesis.mjs",
+      "blob": "4914c712e7b6affc3747869a4e562ecdf5140ceb"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-efficacy.mjs",
+      "blob": "ae51c7f131739bc481ca26bb8784caf598c64d84"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-exposure.mjs",
+      "blob": "9c315a1a2a07442b9d43ce7609b5b73fb1df64d2"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-integrated.mjs",
+      "blob": "3cb0a8c2886d3d6a48d6f17bf0dbfe64718c3bd1"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-joint.mjs",
+      "blob": "9af39ef80e7f05789d5effd64d07fadc9812c756"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-mechanism-source.mjs",
+      "blob": "fcaa5d75012129f3897b1858f4b91186492cb215"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-modeled-consequences.mjs",
+      "blob": "a942add3d810b896aa1fe11daf2360db142593ae"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-modeled-coverage.mjs",
+      "blob": "4120cb12946da998efb4e3fd4cc0b045b153a874"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-native-p1.mjs",
+      "blob": "fcbf9a51fb257e696d1dfa066708c7b7fe440b6e"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-proof-obligations.mjs",
+      "blob": "3c38f3acf7857f7e21290170bf2ad88477993a08"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-prospective.mjs",
+      "blob": "c63afdfefac95fab4825dd8180f37b2e845d42a1"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-reference.mjs",
+      "blob": "4746bbe85bbe3e73b88cae26baa4e6fda786e927"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-relative-force-sensitivity.mjs",
+      "blob": "0ab8791b884e8a0ded39d93e46b98888a9361fd9"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-role-flow.mjs",
+      "blob": "be2512c616d941c36b9df4a8baf2a30137770d27"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-role-policy-source.mjs",
+      "blob": "86a29a0db85ae066324bf39706c53cb5667c9813"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-root-context.mjs",
+      "blob": "e24942b42df5d781b7dd6803e58bc6ab8634c883"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-v10.mjs",
+      "blob": "475574610af95c890f3935a5f4a8a94101c5bb2b"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-v2.mjs",
+      "blob": "ed90200c6653a919818e54fd481dc8c49bf0cf93"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-v3.mjs",
+      "blob": "653e6f71f15fd132496609a9e916d1d37670f642"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-v4.mjs",
+      "blob": "d06b00849a0698589c00e97ac479e1088099947c"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-v5.mjs",
+      "blob": "06cf8b2e577ea8e1c78d1debe26e14e2d575436b"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-v6.mjs",
+      "blob": "a85df56ff41ed6c7dde62ba6dfc9194eec056687"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-v7.mjs",
+      "blob": "cb72a7947276dfe71e3ecb8cc767d2ba27ff8ab0"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-v8.mjs",
+      "blob": "ead4b62ec35d55f40019bdd1ec6ae7dc0c3241e6"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome-v9.mjs",
+      "blob": "960d92edf266cc5e45177d8572d11051827fb689"
+    },
+    {
+      "path": "scripts/audit-pattern-outcome.mjs",
+      "blob": "33d26f7a930c2bd8fd4adb104cfcc642183b32bf"
+    },
+    {
+      "path": "scripts/audit-pattern-residual-pressure.mjs",
+      "blob": "9bfccd2bbc10d93c89af9ea3ad8f3fec6f507a63"
+    },
+    {
+      "path": "scripts/audit-pattern-root-independent-operation.mjs",
+      "blob": "3d4fa00ab7a6d7ce46cc48161b5eaba8283c3379"
+    },
+    {
+      "path": "scripts/audit-pattern-root-seed-sensitivity.mjs",
+      "blob": "c7ffcce02a4e55719ab1cf479fd8868933ce5d8b"
+    },
+    {
+      "path": "scripts/audit-pattern-strength-reference-coverage.mjs",
+      "blob": "965709031006461aa9eb62507436d4b270b5dbbd"
+    },
+    {
+      "path": "scripts/audit-pattern-strength-source-conditions.mjs",
+      "blob": "5f8b70cbe4cd5ca412a9756d72595551408ff3c4"
+    },
+    {
+      "path": "scripts/audit-pattern-supply-preservation.mjs",
+      "blob": "1a4cb7e9ceca9f85e51b11794b8340f93a175151"
+    },
+    {
+      "path": "scripts/audit-strength-research.mjs",
+      "blob": "d72582cd0093f2ec574b961f693a8fa2352d4c69"
+    },
+    {
+      "path": "scripts/audit-useful-element-method-links.mjs",
+      "blob": "857795fcb06bb9e24ae0b12794d30fefec8bae3a"
+    },
+    {
+      "path": "scripts/audit-useful-element-priority.mjs",
+      "blob": "e71e0ba1a21be8b73a4493b4be0e472153495e78"
+    },
+    {
+      "path": "scripts/audit-useful-element-synthesis.mjs",
+      "blob": "7e7677df1057be686a6a369f476c8e6886b1c244"
+    },
+    {
+      "path": "scripts/benchmark-library.mjs",
+      "blob": "694c8f42d6120cc246542ba49abc208379175b95"
+    },
+    {
+      "path": "scripts/benchmark-outcome.mjs",
+      "blob": "4a7825a6d4f9bfd558334e1e6738f72166935519"
+    },
+    {
+      "path": "scripts/benchmark-refactor.mjs",
+      "blob": "02f451c7640f9baa9ead9fe57e43e71bab452bc1"
+    },
+    {
+      "path": "scripts/benchmark-synthesis.mjs",
+      "blob": "512e03c3a602bf8e91b0d25318282d0fe8562039"
+    },
+    {
+      "path": "scripts/build-calendar-data.mjs",
+      "blob": "b7e593df39836bd15553b58646ad54dbecff1e41"
+    },
+    {
+      "path": "scripts/evaluate-balance-priority.mjs",
+      "blob": "7b4e602d2e1768ed1f4607db51b0b9a43fe80b3b"
+    },
+    {
+      "path": "scripts/evaluate-balance-route-review.mjs",
+      "blob": "b1fc24c4c15de7d2aa3b8be7e74caae05b2d9353"
+    },
+    {
+      "path": "scripts/evaluate-formation-evidence.mjs",
+      "blob": "77b137b2122fab566f41be3bd74b67f9ebcc4b29"
+    },
+    {
+      "path": "scripts/evaluate-lin-reference.mjs",
+      "blob": "303e039304bfb077335343d35fbda5c9a8e42300"
+    },
+    {
+      "path": "scripts/evaluate-multiaxis.mjs",
+      "blob": "9e30f8d016a6ba0012c85e414f1d0297061ac86c"
+    },
+    {
+      "path": "scripts/evaluate-ordinary-reference.mjs",
+      "blob": "e3e878a7c07eb17273b0566623937b331a5d4542"
+    },
+    {
+      "path": "scripts/evaluate-quantitative-v3.mjs",
+      "blob": "4772f24db7e6033422bb31d2ff157428d15ddaeb"
+    },
+    {
+      "path": "scripts/evaluate-ran-yuan-reference.mjs",
+      "blob": "e4d21f8ad3f3d84c4a0ddf227b37b72604514dfc"
+    },
+    {
+      "path": "scripts/evaluate-seasonal-ablation.mjs",
+      "blob": "45cbda75f02327fc7eda73872d37502327086c29"
+    },
+    {
+      "path": "scripts/evaluate-strength-ablation.mjs",
+      "blob": "2521dd510d4687d8f81582cba3d99f9f9189ff37"
+    },
+    {
+      "path": "scripts/evaluate-strength-abstentions.mjs",
+      "blob": "7cf222b4e65ced2a1fe5c5298aeaaf767d86c5d7"
+    },
+    {
+      "path": "scripts/evaluate-strength-audited.mjs",
+      "blob": "7c29079cbf30c5871a8c84f0d10f6c65ba4c5bec"
+    },
+    {
+      "path": "scripts/evaluate-strength-clash-formation.mjs",
+      "blob": "0985ec8174b8aea51c5456ce66ab2507c59ab536"
+    },
+    {
+      "path": "scripts/evaluate-strength-command-sensitivity.mjs",
+      "blob": "01735c53bf7df5f51eb524c9995db8767cb105d5"
+    },
+    {
+      "path": "scripts/evaluate-strength-factorial.mjs",
+      "blob": "b0c57cdbf60b6265b29a0769db764904273fb1f6"
+    },
+    {
+      "path": "scripts/evaluate-strength-holdout.mjs",
+      "blob": "7c8b89fba4912ff04854c5dbc9e0a82852b69c5a"
+    },
+    {
+      "path": "scripts/evaluate-strength-multihop.mjs",
+      "blob": "b092a820f4c114657f98a058d9c30a1aad2f59bc"
+    },
+    {
+      "path": "scripts/evaluate-strength-peer-root-access.mjs",
+      "blob": "43f22e96805e6f898bd727a9448452985b4a3095"
+    },
+    {
+      "path": "scripts/evaluate-strength-pressure-controls.mjs",
+      "blob": "9fe2697153b5150de1c0f886916ba8b1a7d8eb78"
+    },
+    {
+      "path": "scripts/evaluate-strength-reference.mjs",
+      "blob": "12368daaf28d5b2ec74f19447661652befb3243d"
+    },
+    {
+      "path": "scripts/evaluate-strength-resource-route-sensitivity.mjs",
+      "blob": "3fde902f6bc6b4f5ca2d485d3fda9f8e2e619299"
+    },
+    {
+      "path": "scripts/evaluate-strength-root-position.mjs",
+      "blob": "55a48a7acbfdd780d47bf603d0fa6073110b9a42"
+    },
+    {
+      "path": "scripts/evaluate-strength-separated-decision.mjs",
+      "blob": "256e76d8b7d90c3998a5821646df314c3a12950b"
+    },
+    {
+      "path": "scripts/evaluate-strength-strong-paths.mjs",
+      "blob": "918e9a6456769c9459a289dbe9b154488d70bfaa"
+    },
+    {
+      "path": "scripts/evaluate-strength-v4-lin-holdout.mjs",
+      "blob": "57d5fa0b8841bc662f061c09095eab84f3926e15"
+    },
+    {
+      "path": "scripts/evaluate-strength-weak-paths.mjs",
+      "blob": "4e1ae5a87764b64c4c03e8274fe7bd251bf6b75d"
+    },
+    {
+      "path": "scripts/evaluate-strength-yuan-prospective.mjs",
+      "blob": "c824920bdd33a998e7a03c6d5a372f3b9b634cb7"
+    },
+    {
+      "path": "scripts/evaluate-strength-zou-holdout.mjs",
+      "blob": "19c8072833167b9a89db221971c2ebdfd850b445"
+    },
+    {
+      "path": "scripts/evaluate-wei-reference.mjs",
+      "blob": "dd139280f36f880d4c1d92236ec079751324e3d2"
+    },
+    {
+      "path": "scripts/lib/classical-pattern-evaluation.mjs",
+      "blob": "954b47140723f762aad7eec4cfbd784a3dc2dc4b"
+    },
+    {
+      "path": "scripts/lib/domain-manifest.mjs",
+      "blob": "1c2d46d8c3541159867c05272aa86b567054af69"
+    },
+    {
+      "path": "scripts/lib/failures-reporter.mjs",
+      "blob": "5c87f5d4f399e76a9116aabca4fe56076f402011"
+    },
+    {
+      "path": "scripts/lib/frozen-release-receipts.mjs",
+      "blob": "9d956ca112a085da40c1534fb3e3dcc01bfb42a3"
+    },
+    {
+      "path": "scripts/lib/library-metrics.mjs",
+      "blob": "31829629d2321d35cd610b828fe581b0712fb28c"
+    },
+    {
+      "path": "scripts/lib/pattern-action-controls.mjs",
+      "blob": "18a63cb95761d539c919bcb2f7264ecb444df01b"
+    },
+    {
+      "path": "scripts/lib/pattern-action-purpose.mjs",
+      "blob": "4b9070dd4356911ce09b558d2c51dc816a6a6ce8"
+    },
+    {
+      "path": "scripts/lib/pattern-element-context-coverage.mjs",
+      "blob": "44ecbc41a28df04e2858bee5b3de62e8f7df4951"
+    },
+    {
+      "path": "scripts/lib/pattern-extended-supply.mjs",
+      "blob": "1df42058d4359583f4d6f8aef72a6698e7bbf521"
+    },
+    {
+      "path": "scripts/lib/pattern-interaction-scope.mjs",
+      "blob": "c93194b23b57481e9db1e4377efea7869208694d"
+    },
+    {
+      "path": "scripts/lib/pattern-joint-residual-pressure.mjs",
+      "blob": "20b57ea49430a094e7e4756de5979e009c24a8c3"
+    },
+    {
+      "path": "scripts/lib/pattern-modeled-consequence-coverage.mjs",
+      "blob": "f9c26ac21d9355661755ddff4cb038a832c23800"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-adjudication.mjs",
+      "blob": "a434c579a399f9cdab0e9f659e64f0ab3963d37e"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-argument-audit.mjs",
+      "blob": "34a9ccbebbf2966154197c8ff79dad6f60c135ae"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-claim-evaluation.mjs",
+      "blob": "d1d8ef4a7793608720fc962d1602201397312546"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-clash-residual-audit.mjs",
+      "blob": "e27eded07710abd3e91ee456199da28ea15e2a40"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-combination-residual-audit.mjs",
+      "blob": "669e3c86f27edb2d7d6e3b50f2c33a616a082d3e"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-command-replay.mjs",
+      "blob": "85e18df0128f0f589a58a3b1302499bf3fdf5450"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-desk-review.mjs",
+      "blob": "8d891e09692e24ed7064a08ffb95d3d39b1acf73"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-exposure.mjs",
+      "blob": "1e1070ed14c7be9410062bb439f7dab0ffad961b"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-hidden-access-audit.mjs",
+      "blob": "4b706a7e883dcdcf27822a9ab7f0b963575474dd"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-independent-review.mjs",
+      "blob": "261b73e3ac9a55dbb8ee637513536fdae6fe1de8"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-joint-audit.mjs",
+      "blob": "c6d7ed47afd615fcd6540e5b459f8e8ca1366a29"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-locality-audit.mjs",
+      "blob": "46315ebb8e143f6bf44d7c35eee5f0fe236b9550"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-mechanism-source.mjs",
+      "blob": "4f30a880325673aabb8a507c85cb76e1f6afd3af"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-proof-obligations.mjs",
+      "blob": "713a0d8c46ad0a00340f1a44d8f4ef367a9bcb30"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-reference.mjs",
+      "blob": "d4df41b1e815d578535f5df542a54edc2d44eb26"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-role-contrast.mjs",
+      "blob": "c636f0bec6dc43df4e40b457fe524d155617905c"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-role-policy-source.mjs",
+      "blob": "b8bb419d3c724a6c673cb727a7af90ef84415e65"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-role-policy-triage.mjs",
+      "blob": "eec60d12799cf5b5c770b0e6ff53ec99c94a7066"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-screen-bottlenecks.mjs",
+      "blob": "0d8daa54d9987ae37b3253baf8b57042fe8cf10b"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-source-effect-audit.mjs",
+      "blob": "5f068e2304c520ba397a565bb4797729349a81ad"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-source-trace.mjs",
+      "blob": "28dd64275db70b3b324b39c1c9e1022f27c3d16f"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-v2-mapping.mjs",
+      "blob": "67dc488c18be67ef8bc884fd777a63233b024eab"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-v3-mapping.mjs",
+      "blob": "89ea7599a3f3cb143f262a0c4684a9b9da242e0c"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-v4-mapping.mjs",
+      "blob": "d6f2acf50dbc99d29158657d5c435c33b57c4af2"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-v5-mapping.mjs",
+      "blob": "538fd36ba48be6f1871dda09e247b9b6820b3aa2"
+    },
+    {
+      "path": "scripts/lib/pattern-outcome-v6-mapping.mjs",
+      "blob": "0bbac514bba941f2473e44e1ead77ae531bcdc7f"
+    },
+    {
+      "path": "scripts/lib/pattern-residual-pressure.mjs",
+      "blob": "a0458d69ecbb9d0de20c09876e102b6c2ca5bdd9"
+    },
+    {
+      "path": "scripts/lib/pattern-root-evidence-review.mjs",
+      "blob": "41653c2fc190412c814476cf606f8e6632a2ec02"
+    },
+    {
+      "path": "scripts/lib/pattern-root-independent-operation.mjs",
+      "blob": "c11bc67c74439d7d105b9b39f6d1bd02f9660ef2"
+    },
+    {
+      "path": "scripts/lib/pattern-root-seed-sensitivity.mjs",
+      "blob": "381da2eada5eae784c4309f5ab2ec8477e7ea656"
+    },
+    {
+      "path": "scripts/lib/pattern-strength-guard-review.mjs",
+      "blob": "6a6cbd6b0e71f6399193337ed98b02c6c0eede09"
+    },
+    {
+      "path": "scripts/lib/pattern-strength-reference-coverage.mjs",
+      "blob": "d5529535ad4d198579cfa4406e24390978c4560c"
+    },
+    {
+      "path": "scripts/lib/pattern-strength-replay.mjs",
+      "blob": "7b5b617bfbe7caa7e39c13dd184e66719b6da8c2"
+    },
+    {
+      "path": "scripts/lib/pattern-strength-source-conditions.mjs",
+      "blob": "6b2af0d76e787cc0ce444267c943be65589c9271"
+    },
+    {
+      "path": "scripts/lib/pattern-supply-preservation.mjs",
+      "blob": "53023c00079cb381501d18291df172593b5fa8bc"
+    },
+    {
+      "path": "scripts/lib/project-layout.mjs",
+      "blob": "2cf67824b1de5f81867829f7b69e37b630ffacf7"
+    },
+    {
+      "path": "scripts/lib/refactor-equivalence.mjs",
+      "blob": "cef6a3e822f94dc1dd97817f7936333a4e67220b"
+    },
+    {
+      "path": "scripts/lib/release-evidence.mjs",
+      "blob": "2fa80b9fadc5ca728f8b85471eb4955e4a1b4192"
+    },
+    {
+      "path": "scripts/lib/strength-audit-inventory.mjs",
+      "blob": "5dc0b4d498cd0c87ff47000696cc03b21d151f28"
+    },
+    {
+      "path": "scripts/lib/strength-research-source.mjs",
+      "blob": "1f0e9a26e6997b8ac4ae989ceea3c295dc8f1479"
+    },
+    {
+      "path": "scripts/lib/validation-job.mjs",
+      "blob": "3df324ab798e5f8913dce1a47b83448b632ab660"
+    },
+    {
+      "path": "scripts/lib/validation-provenance.mjs",
+      "blob": "9814c4bb1cfe651303f0e5cecf3779d7507459c9"
+    },
+    {
+      "path": "scripts/multiaxis-reference.mjs",
+      "blob": "0309149f9e7d849c70998b30d907fe2235878d96"
+    },
+    {
+      "path": "scripts/multiaxis-v2-reference.mjs",
+      "blob": "3992b73d3698313397b854ddf957143a1247f2a7"
+    },
+    {
+      "path": "scripts/multiaxis-v3-reference.mjs",
+      "blob": "f65df28e13b52ef5e4781534fe636087fe57d916"
+    },
+    {
+      "path": "scripts/ordinary-reference.mjs",
+      "blob": "a26f7f105231a792a2e30fdd290698f6afeafc57"
+    },
+    {
+      "path": "scripts/quantitative-v3-reference.mjs",
+      "blob": "d5d87e6aeeacca0782075bc7cb85b94d66e6546c"
+    },
+    {
+      "path": "scripts/ran-yuan-reference.mjs",
+      "blob": "fb73ab5e48abdc3ad43a4f4ddb839186b2e848f8"
+    },
+    {
+      "path": "scripts/review-pattern-outcome-claims.mjs",
+      "blob": "56eb7854fddee57b9b18cd66d77673509fb7db0a"
+    },
+    {
+      "path": "scripts/review-pattern-outcome.mjs",
+      "blob": "0590ca5cf9f29df5aa7d8a44dd8e2d65305160b4"
+    },
+    {
+      "path": "scripts/review-pattern-root-evidence.mjs",
+      "blob": "da7eb1211a3adf3ca133ae5da01931ce555573b2"
+    },
+    {
+      "path": "scripts/review-pattern-strength-guards.mjs",
+      "blob": "eca65023fb343ea0cf22264084ceb55e6094e15a"
+    },
+    {
+      "path": "scripts/run-domain.mjs",
+      "blob": "47d3b3bf8b204bc0518b11681506489f7f2732a4"
+    },
+    {
+      "path": "scripts/seasonal-ablation.mjs",
+      "blob": "5dd303f30c724b31fbd05f0bc8c24104ef668e27"
+    },
+    {
+      "path": "scripts/strength-ablation.mjs",
+      "blob": "7cedcc941383a8c9a95653b36352ff7b9ff570e2"
+    },
+    {
+      "path": "scripts/strength-factorial.mjs",
+      "blob": "ec8106a79142f5cb7544160baa7747071d2500fa"
+    },
+    {
+      "path": "scripts/strength-reference.mjs",
+      "blob": "2e6a30bc9c7bb166df5751a1b0a50f05706df7d2"
+    },
+    {
+      "path": "scripts/structural-v3-reference.mjs",
+      "blob": "b59c71c44f118ec569ffa645dd22e8faf0cae193"
+    },
+    {
+      "path": "scripts/validate-pattern-outcome.mjs",
+      "blob": "fd7c8dbfd1efca480934773b30afcfd72531ed7a"
+    },
+    {
+      "path": "scripts/verify-authority-refactor.mjs",
+      "blob": "72a37ef1815054d83a205c5419d528d77452a865"
+    },
+    {
+      "path": "scripts/verify-climate-refactor.mjs",
+      "blob": "7e2e28292e43461e14ab248eaaff681f01c56687"
+    },
+    {
+      "path": "scripts/verify-consumers.mjs",
+      "blob": "451a617adc8e61fa2e75a3b3581a14acdd5022ad"
+    },
+    {
+      "path": "scripts/verify-core-refactor.mjs",
+      "blob": "18c464055c2c2afc94b779a56a81c257a73f3d4a"
+    },
+    {
+      "path": "scripts/verify-frozen-release.mjs",
+      "blob": "e63e5bb9a074d43156b5f76c5421a86fc2d2dc02"
+    },
+    {
+      "path": "scripts/verify-methods-refactor.mjs",
+      "blob": "0d09e38029df3d26da953e70ee7d32ea716c41f8"
+    },
+    {
+      "path": "scripts/verify-pattern-refactor.mjs",
+      "blob": "d306f9a7b73b9dc6addf1d3b1723aaea1f97f955"
+    },
+    {
+      "path": "scripts/verify-release.mjs",
+      "blob": "622c938540b8e5cbb93600f5875ba42ecdea2458"
+    },
+    {
+      "path": "scripts/verify-strength-refactor.mjs",
+      "blob": "6cbfc29d039618a391268ce03def9fe7e3e84adf"
+    },
+    {
+      "path": "scripts/verify-transit-refactor.mjs",
+      "blob": "ea6c1cbe4b530f654540776858dfb99c3b5dbc47"
+    },
+    {
+      "path": "scripts/wei-reference.mjs",
+      "blob": "2667320131f9551cbf9ca92259136f14755414b9"
+    },
+    {
+      "path": "src/core/calendar.js",
+      "blob": "4493e85c0c3aa269d37a1bc886ac4521251841eb"
+    },
+    {
+      "path": "src/core/clock.js",
+      "blob": "978d65adf16c85777ade4d3b57b70079d2b2486a"
+    },
+    {
+      "path": "src/core/daeun.js",
+      "blob": "fba93c324210ce175403d21932b14a417c1e78bb"
+    },
+    {
+      "path": "src/core/element-structure.js",
+      "blob": "c78b63546408f67bb057e209b8110cb52efe7398"
+    },
+    {
+      "path": "src/core/elements.js",
+      "blob": "39f93bdc5fa7a8e91f6e3e2c4797d77a76d7915f"
+    },
+    {
+      "path": "src/core/error.js",
+      "blob": "11e70d1442558ee7b51ac920ee58c2a626fa0077"
+    },
+    {
+      "path": "src/core/extended-relations.js",
+      "blob": "dfe8fd197bcb620a2d89e56c4087cd3e4afac89b"
+    },
+    {
+      "path": "src/core/formation-evidence.js",
+      "blob": "2de0ca40339b509c02b538cfeacbbf13329e12f9"
+    },
+    {
+      "path": "src/core/ganji.js",
+      "blob": "089a3121585cdc8ede188556b5b312cfc79ca455"
+    },
+    {
+      "path": "src/core/hidden-stems.js",
+      "blob": "31d83d294e738d85dd7c9e7433e7ccb58da05a7f"
+    },
+    {
+      "path": "src/core/interaction-context.js",
+      "blob": "72c39998990724834a19ff8d7a3f9c41695978c7"
+    },
+    {
+      "path": "src/core/month-command.js",
+      "blob": "a253d82c7440300351a0f6ec864cbf53b6c46a0a"
+    },
+    {
+      "path": "src/core/movement-presentation.js",
+      "blob": "fc5de9e31e00da03c85f43c6b698981794eb2409"
+    },
+    {
+      "path": "src/core/natal-context.js",
+      "blob": "040c97fcdf0f25a1ba859c27398b5008f7c01e0a"
+    },
+    {
+      "path": "src/core/natal-relations.js",
+      "blob": "ce12ecd78c6595da95f8b003f497bc40b510459f"
+    },
+    {
+      "path": "src/core/natal.js",
+      "blob": "f1144293cfe98b77de6aa3d1aaa5031210a560c7"
+    },
+    {
+      "path": "src/core/path-node-evidence.js",
+      "blob": "03ee3b98a238470a284e15f8cff7e325538a1873"
+    },
+    {
+      "path": "src/core/relations.js",
+      "blob": "467a7927fbbf38ac891cec6bad234a08c906561a"
+    },
+    {
+      "path": "src/core/relative-force.js",
+      "blob": "315adaba207de4c00867248bf73402065b95726a"
+    },
+    {
+      "path": "src/core/root-dynamics.js",
+      "blob": "bb74485f7d1a3c47af4062d91011be8aa306980d"
+    },
+    {
+      "path": "src/core/stem-force.js",
+      "blob": "d45db303a734e0a13c988620c49ee8c5ee304f8e"
+    },
+    {
+      "path": "src/core/support-network.js",
+      "blob": "5b79de3b35280e4c78fc8a7b67b6b1939f1b5a25"
+    },
+    {
+      "path": "src/core/temporal-calendar.js",
+      "blob": "342218ecc5d3d2b502ca1aa82c0738a69a83cab5"
+    },
+    {
+      "path": "src/core/year-context.js",
+      "blob": "c66e3d88a53a8eb38c08bf93bf6e523156637130"
+    },
+    {
+      "path": "src/core/year-explanation.js",
+      "blob": "2f7da8183d56ff4ee8e226e45a8186a1c1f72fda"
+    },
+    {
+      "path": "src/core/year-signals.js",
+      "blob": "cd9dce298a8c4f308f690112a886f022bf066a3d"
+    },
+    {
+      "path": "src/core/year-timeline-kernel.js",
+      "blob": "3b35cfb31b3fd41db95bcbc47fdeae44ba57eab7"
+    },
+    {
+      "path": "src/core/year-timeline.js",
+      "blob": "d150d68d1a135157ef323bb3ef8b8837e84d5657"
+    },
+    {
+      "path": "src/data/lunar-months.js",
+      "blob": "9c4264f764f682540b40599e013009b5dde15ece"
+    },
+    {
+      "path": "src/data/solar-terms.js",
+      "blob": "dd4b9071d8f86f721de89469b228e9fa4ae3fe98"
+    },
+    {
+      "path": "src/entrypoints/analysis.js",
+      "blob": "eb48b921d1383b83b04aa80ddc2322be746f9fa7"
+    },
+    {
+      "path": "src/entrypoints/calendar.js",
+      "blob": "d9c02d798b4244d3f0868e4877de5a93db4f5ce5"
+    },
+    {
+      "path": "src/entrypoints/movement-v6.js",
+      "blob": "e7a951322900b832b9ee947d5572f7406796ee71"
+    },
+    {
+      "path": "src/entrypoints/natal.js",
+      "blob": "6c9a372ad9b07cb9fd0ab2e3299bf3fb78aa9fdf"
+    },
+    {
+      "path": "src/entrypoints/shinsal.js",
+      "blob": "1002c156c80c218994b3950a70f8b437c0aab9ab"
+    },
+    {
+      "path": "src/entrypoints/temporal.js",
+      "blob": "05ff2c37641fd01eb61e323f26be06c37ab84c6b"
+    },
+    {
+      "path": "src/features/analysis.js",
+      "blob": "2ab2a14f42ccea0214f42286de5988f4cad06737"
+    },
+    {
+      "path": "src/features/balance-priority-v1/evidence.js",
+      "blob": "4f6af97f53846e6ce595c6eecabcc84a2fcf6ddb"
+    },
+    {
+      "path": "src/features/balance-priority-v1/index.js",
+      "blob": "26a6aeabbf83d34406f3b58fd9ff710d5d864b93"
+    },
+    {
+      "path": "src/features/balance-route-review-v1/evidence.js",
+      "blob": "a42b51558ebbdf675236081bb7ac9db422cbfd36"
+    },
+    {
+      "path": "src/features/balance-route-review-v1/index.js",
+      "blob": "ace32241e4c6330ce5ba96204ce50c9092879846"
+    },
+    {
+      "path": "src/features/balance-useful-element-v1/evidence.js",
+      "blob": "4c8bb120145882e4a88bbeb5571459480fbd30ed"
+    },
+    {
+      "path": "src/features/balance-useful-element-v1/index.js",
+      "blob": "69efcfc0b5ab1f4e726efdd83d366db8d8a302b3"
+    },
+    {
+      "path": "src/features/balance/candidates.js",
+      "blob": "02ee8af938c95d972e7f74b1d943ae48cce6a2ce"
+    },
+    {
+      "path": "src/features/balance/evidence.js",
+      "blob": "4028140fe7fddbcf183fd832b56a2714a621e2e9"
+    },
+    {
+      "path": "src/features/balance/priority-evidence.js",
+      "blob": "dac25beb6558504c4a0cbc64775f50b7c3b10e74"
+    },
+    {
+      "path": "src/features/balance/priority.js",
+      "blob": "380f50803cd574a13ceaf57ea503feea3bd789bf"
+    },
+    {
+      "path": "src/features/balance/route-evidence.js",
+      "blob": "c063918a82ff12bfba215932a3e9fec16bf5a88f"
+    },
+    {
+      "path": "src/features/balance/routes.js",
+      "blob": "2592ec1d46a5e004ca7b1d57a8cbae1f94547513"
+    },
+    {
+      "path": "src/features/climate-useful-element-v1/index.js",
+      "blob": "02ec277097082db33037a57181f28c4682666d14"
+    },
+    {
+      "path": "src/features/climate-useful-element-v1/source.js",
+      "blob": "1a68a7fadba8a98cb50b2981b1b10407353436b8"
+    },
+    {
+      "path": "src/features/climate-useful-element-v2/index.js",
+      "blob": "6e90a0c7b8155f7284b2101f42951af0af6991c4"
+    },
+    {
+      "path": "src/features/climate-useful-element-v2/source.js",
+      "blob": "9ba946905dfd8bc5eef0299ace4d1047979d410d"
+    },
+    {
+      "path": "src/features/climate-useful-element-v3/index.js",
+      "blob": "5269c45e623d6a5894713f6bd9c8b005fb046bd5"
+    },
+    {
+      "path": "src/features/climate-useful-element-v3/source.js",
+      "blob": "0cbd3684b9be0fcd7b7c253299a4882cb2827203"
+    },
+    {
+      "path": "src/features/climate-useful-element-v3/term-conditions.js",
+      "blob": "2619216b94e1651058cfacffe2512f0d7a2abc36"
+    },
+    {
+      "path": "src/features/climate-useful-element-v4/conditions.js",
+      "blob": "366544b0b5b73161a40763007a3cc22bbabd0ddd"
+    },
+    {
+      "path": "src/features/climate-useful-element-v4/index.js",
+      "blob": "0c5ed6ea2eec23a890c2b11948fa30e45dd2025c"
+    },
+    {
+      "path": "src/features/climate-useful-element-v4/source.js",
+      "blob": "fe96ea678382269c70b5247c55bcacdcbf90a679"
+    },
+    {
+      "path": "src/features/climate-useful-element-v5/index.js",
+      "blob": "dfb43344b092a878b6ed07ef9bdcfa257f496bf2"
+    },
+    {
+      "path": "src/features/climate-useful-element-v5/motifs.js",
+      "blob": "1e4277505defe383814b5ee8a7bf4fb844b730bb"
+    },
+    {
+      "path": "src/features/climate-useful-element-v5/requirements.js",
+      "blob": "95b66b7c8e9f8f600ad97efa23ce4f8235aa86d1"
+    },
+    {
+      "path": "src/features/climate/baseline.js",
+      "blob": "fff04a4a7b439177293131a161fd09f4f8d0d9e9"
+    },
+    {
+      "path": "src/features/climate/conditions.js",
+      "blob": "140fe2dd1a7bdf327f0f658c8c46c3f1521c738e"
+    },
+    {
+      "path": "src/features/climate/evidence.js",
+      "blob": "4e2bee4b472c23592f1e6c80c91bfaf1492dc987"
+    },
+    {
+      "path": "src/features/climate/expanded.js",
+      "blob": "df85f257a280d7a060e5fc312432d70c9897092c"
+    },
+    {
+      "path": "src/features/climate/kernel.js",
+      "blob": "5bd631ed708e7560ac864f9bd5a28e15f6025003"
+    },
+    {
+      "path": "src/features/climate/motifs.js",
+      "blob": "ab05011de294f6a8ee4316b7bc92203cde7f6b08"
+    },
+    {
+      "path": "src/features/climate/requirement-review.js",
+      "blob": "a30d5a9bdf17505b4d16e8b3f9f83016d00192f7"
+    },
+    {
+      "path": "src/features/climate/requirements.js",
+      "blob": "40a2fe068f583a0621efe329450f8e0457e2ba59"
+    },
+    {
+      "path": "src/features/climate/review.js",
+      "blob": "54abe8845a957f24a5f53b29ac1566152a2e9428"
+    },
+    {
+      "path": "src/features/climate/source-v1.js",
+      "blob": "2fb470363490a0fd706399ebc66cbd0b9864f501"
+    },
+    {
+      "path": "src/features/climate/source-v2.js",
+      "blob": "6ab48f33ed0470ebf2133af0169add43606254e5"
+    },
+    {
+      "path": "src/features/climate/source-v3.js",
+      "blob": "cf2adb6d3ffacdc63484a2d298f7a935aaa11a40"
+    },
+    {
+      "path": "src/features/climate/source-v4.js",
+      "blob": "9705d800c191472255f1262531e3aa97519ade4e"
+    },
+    {
+      "path": "src/features/climate/structural-review.js",
+      "blob": "a9f835a51853f4caf7f4ce21b227e572d31a3e62"
+    },
+    {
+      "path": "src/features/climate/term-conditions.js",
+      "blob": "d35c3ff0318acc8759ae598ea1485b207a9966bb"
+    },
+    {
+      "path": "src/features/compatibility.js",
+      "blob": "d1d9cea6e291c7cb63adc8a3b215b791b0310d08"
+    },
+    {
+      "path": "src/features/interaction-sensitivity-v1/index.js",
+      "blob": "c8b210c13875671a0663176df5ac09fa0a9e26be"
+    },
+    {
+      "path": "src/features/mediation-useful-element-v1/evidence.js",
+      "blob": "88f1c8f8189318cbe4feddc672006a54ed9583c5"
+    },
+    {
+      "path": "src/features/mediation-useful-element-v1/index.js",
+      "blob": "85ae2800babdc01d11c646e224285df63d531236"
+    },
+    {
+      "path": "src/features/mediation/evidence.js",
+      "blob": "ee70d2ad068e47ef08cad804430850ef092a0ca9"
+    },
+    {
+      "path": "src/features/mediation/review.js",
+      "blob": "2cfc01f8c6abdd378d410acd0a8c43867245dd46"
+    },
+    {
+      "path": "src/features/method-evidence.js",
+      "blob": "8f3a53589ccc8788ec4f80abcf5586b1a0adeaf3"
+    },
+    {
+      "path": "src/features/movement-v6/combination-formation.js",
+      "blob": "6a40d796e4be7aa1227d1e326c7b0029405610b9"
+    },
+    {
+      "path": "src/features/movement-v6/daeun.js",
+      "blob": "a18b9804916ed6148d5ce4b99b93e94e6dc1b634"
+    },
+    {
+      "path": "src/features/movement-v6/index.js",
+      "blob": "a3eab05efe382da1dfeeae79dc84e579d8479b0b"
+    },
+    {
+      "path": "src/features/movement-v6/movement-overview.js",
+      "blob": "41dd2f1e487299286ffda75a7c334c1e85d0862d"
+    },
+    {
+      "path": "src/features/movement-v6/movement-presentation.js",
+      "blob": "71f45d6e56c59d46091321617a2c2318b357a4ab"
+    },
+    {
+      "path": "src/features/movement-v6/year-explanation.js",
+      "blob": "edc766d39b4d868a56529669ec8762bc9ac66c64"
+    },
+    {
+      "path": "src/features/movement-v6/year-signals.js",
+      "blob": "65c2a588bf8c6fc1d10fa4ba5298506e9366dc65"
+    },
+    {
+      "path": "src/features/movement-v6/year-timeline.js",
+      "blob": "397bfdda8b9eca9136b9547d1453481e8167cd7c"
+    },
+    {
+      "path": "src/features/multihop-interaction-v1/index.js",
+      "blob": "bcb4143c32f8390b1b435abdd3091ef7b71bb9ea"
+    },
+    {
+      "path": "src/features/output-capacity-v1/index.js",
+      "blob": "a0c40d97d7a2b331869ae566b5c0922ac55c41f1"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v1/candidates.js",
+      "blob": "f14420f77165b1cad60c182e47216f5d3c967c5c"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v1/index.js",
+      "blob": "302d54b497e09eef44fa0d9fedef791685028a3e"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v1/outcomes.js",
+      "blob": "b98e21e06e17d2db3c9b4c87b88f3cb7eb635a27"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v1/source.js",
+      "blob": "c587393613708d4ca65664a5f3adf0db453bb010"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v10/index.js",
+      "blob": "a4ffa67c73c6af5f3af82074cb7cd845a4300496"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v10/roles.js",
+      "blob": "ef42ab66a42587afb4be10a13b9937907ca7e2f0"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v2/index.js",
+      "blob": "cde99a4e68f340949731cf06ec408c53b75177bf"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v2/routes.js",
+      "blob": "e10b4c81a211c7404782e8dfaa36836ddb2f53f9"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v3/index.js",
+      "blob": "5e7abb6fdc505c39dac3d7730307e5ebd99aa88f"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v3/quality.js",
+      "blob": "84924b6e0ae1435bed72bd1256b63f4cae23dae0"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v4/extension.js",
+      "blob": "932654bdc3d8a5cc58c487ff033708cee02843bb"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v4/index.js",
+      "blob": "431f6bc5fa085c99687c32fde17e7cf8ae8b2e55"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v5/index.js",
+      "blob": "e353a05ab9da0dc7194df61eacc5300550704ac1"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v5/preference.js",
+      "blob": "ed56b0d74f3aa58b38200ac30792a1467cb680c2"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v6/index.js",
+      "blob": "87dd1eb59785c56896fd0ec8bf37eb46c197503b"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v6/officer.js",
+      "blob": "aff382b42c50c5f70dfa845f495ac67359e0aa7e"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v7/composition.js",
+      "blob": "5fef05b6a3bbbcb59ca2f8fba5a2a53d5303bce8"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v7/index.js",
+      "blob": "5fc6c26e960ab460a42baf023727b92873181f9c"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v8/index.js",
+      "blob": "7ffed8b9146b9dea0a0d7cda4778a2636f4a7137"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v8/review.js",
+      "blob": "1ddc78677f4b8bb67a4b0446ad3516dde21b9964"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v8/source.js",
+      "blob": "fc03d9889598c296aa14b68010eaeeaa63897d3a"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v9/index.js",
+      "blob": "048dcb52c4a02505899000ee5ce2a37c9aa7261e"
+    },
+    {
+      "path": "src/features/pattern-useful-element-v9/roles.js",
+      "blob": "401f5c617828394d7405545a720322c149d2bfdc"
+    },
+    {
+      "path": "src/features/pattern/candidate-source.js",
+      "blob": "0d8066f643b67b7d3c3aa48c620b2a9ae7773454"
+    },
+    {
+      "path": "src/features/pattern/candidates.js",
+      "blob": "442fb4f9c5f75a9385216e15fda992f66bec0cc8"
+    },
+    {
+      "path": "src/features/pattern/composition.js",
+      "blob": "a5eebd0d2d1f308e511ee99e8f24dae4ec14bfff"
+    },
+    {
+      "path": "src/features/pattern/force-bindings.js",
+      "blob": "80f2cee8e80e80dd9ed9dbfcec4487a82e1cda1b"
+    },
+    {
+      "path": "src/features/pattern/mixed-use-source.js",
+      "blob": "4c54bfe332090845e1bb2a46300d957fc283831f"
+    },
+    {
+      "path": "src/features/pattern/mixed-use.js",
+      "blob": "857d08a5921422a1b0432943429dc842b328a373"
+    },
+    {
+      "path": "src/features/pattern/officer-preservation.js",
+      "blob": "d74b26bcd2f2ce38cf0aafc68482a492387630bd"
+    },
+    {
+      "path": "src/features/pattern/outcome-access.js",
+      "blob": "9b33235fd2d11bd8bd02dbab2c44a2b0c21e3dfb"
+    },
+    {
+      "path": "src/features/pattern/outcome-action-diagnostic-contract.js",
+      "blob": "24bb13f8ddb5f4eecc4d7b4055ceb1e880aafe4b"
+    },
+    {
+      "path": "src/features/pattern/outcome-action-diagnostics.js",
+      "blob": "88f73867fe7f8f4f1d813ef8ee5cdc95803a2d24"
+    },
+    {
+      "path": "src/features/pattern/outcome-action-synthesis.js",
+      "blob": "cb6216a28f98519ead0d2425d5ded48a76db3dc9"
+    },
+    {
+      "path": "src/features/pattern/outcome-argument-review.js",
+      "blob": "bdbf8be49f1ebeabb4b8ce8132dfd0ab03547b8d"
+    },
+    {
+      "path": "src/features/pattern/outcome-argumentation.js",
+      "blob": "859c65d6cd2972d65e1040d9f70688b83f354073"
+    },
+    {
+      "path": "src/features/pattern/outcome-assistant-extension-review.js",
+      "blob": "f9b784e0cb64208f830e21ba6411f3f954e5d323"
+    },
+    {
+      "path": "src/features/pattern/outcome-assistant-extension.js",
+      "blob": "1013b6639f33abefe8ad6676e1e93df26ca99b4f"
+    },
+    {
+      "path": "src/features/pattern/outcome-assistant.js",
+      "blob": "458d1212cbc9c78ccc18b1a7313c2b4cf10edc65"
+    },
+    {
+      "path": "src/features/pattern/outcome-branch-context.js",
+      "blob": "49784ea80734278991aaeab052aa5a9afc7601be"
+    },
+    {
+      "path": "src/features/pattern/outcome-burden-comparison.js",
+      "blob": "5dbfad90cc1c0c5537895b18554c4e8b4607ef95"
+    },
+    {
+      "path": "src/features/pattern/outcome-burden-review.js",
+      "blob": "0370d26fbbd702a661d7872b0d70db3757fcdcbe"
+    },
+    {
+      "path": "src/features/pattern/outcome-clarity.js",
+      "blob": "5322812889cabb8974c9be6d70d432fed37a19e2"
+    },
+    {
+      "path": "src/features/pattern/outcome-clash-policy.js",
+      "blob": "8b81e73de3aeb661713b1087b28215c398d5b5b2"
+    },
+    {
+      "path": "src/features/pattern/outcome-clash-residual.js",
+      "blob": "6c020337ed7c7ece3caeddb10575643f9af03eea"
+    },
+    {
+      "path": "src/features/pattern/outcome-combination-context.js",
+      "blob": "8e489349ce9e4ef5e9403baca8445871b629695a"
+    },
+    {
+      "path": "src/features/pattern/outcome-combination-policy.js",
+      "blob": "aa28d2315941014d295a4f54f5478ab2f480ad84"
+    },
+    {
+      "path": "src/features/pattern/outcome-combination-residual.js",
+      "blob": "a415e17c5490a50fe0429ca372d818a788c48815"
+    },
+    {
+      "path": "src/features/pattern/outcome-command-context.js",
+      "blob": "7f9a11fcaa1101f4401907de5fc3824dde97967a"
+    },
+    {
+      "path": "src/features/pattern/outcome-compound-motifs.js",
+      "blob": "7daa71fcad917ac50e045116db5872b8a936833b"
+    },
+    {
+      "path": "src/features/pattern/outcome-compound-topology.js",
+      "blob": "6ac43bbdfe77d0b00723e22f76b6741548a8bb84"
+    },
+    {
+      "path": "src/features/pattern/outcome-conditional-arguments.js",
+      "blob": "e4747fa546e36ddef40511ad86812a0ae8d5c3ea"
+    },
+    {
+      "path": "src/features/pattern/outcome-conditional-interpretation.js",
+      "blob": "42266ae08478b7b360eb85ab41597f8d64f741e5"
+    },
+    {
+      "path": "src/features/pattern/outcome-conditional-joint-review.js",
+      "blob": "1e81da07687000345f7001c00a890d7c10c3ed53"
+    },
+    {
+      "path": "src/features/pattern/outcome-contact-constraint-sensitivity.js",
+      "blob": "ca7b5713835a793263a7c1222b8247934b36d93d"
+    },
+    {
+      "path": "src/features/pattern/outcome-contextual-force.js",
+      "blob": "b6148141795f2f7b66cf6426fcce38114f5501dd"
+    },
+    {
+      "path": "src/features/pattern/outcome-contextual-strength.js",
+      "blob": "58650511f500cafb7fccbfa07297569dfa10025e"
+    },
+    {
+      "path": "src/features/pattern/outcome-control-synthesis.js",
+      "blob": "dec48400fd0f68bdbde3d4bfaf505e9afa01bdd3"
+    },
+    {
+      "path": "src/features/pattern/outcome-day-balance-direction.js",
+      "blob": "cb42b1b3994260dee28617fb340da83227cfaf74"
+    },
+    {
+      "path": "src/features/pattern/outcome-decision-gate.js",
+      "blob": "8df873ab474bee86a91b0836ac9aa6e332b25bae"
+    },
+    {
+      "path": "src/features/pattern/outcome-dependency-graph.js",
+      "blob": "b442331410e462bf7ec39440c41ab483e6cd5976"
+    },
+    {
+      "path": "src/features/pattern/outcome-efficacy-review.js",
+      "blob": "1d711258ef43680629f3cf74d25ba69bd2a05ba2"
+    },
+    {
+      "path": "src/features/pattern/outcome-efficacy.js",
+      "blob": "4b66cacee8532ea38d516b159f981d7011fa0a1e"
+    },
+    {
+      "path": "src/features/pattern/outcome-element-context.js",
+      "blob": "d124c93c2c0e5183c4bdcc890a231b66bd898a39"
+    },
+    {
+      "path": "src/features/pattern/outcome-extended.js",
+      "blob": "1004c68181b62299e01868b91c4d707510989d50"
+    },
+    {
+      "path": "src/features/pattern/outcome-frontier-constraints.js",
+      "blob": "e5459075472256d3cbc9fea0481d4ab327d03bec"
+    },
+    {
+      "path": "src/features/pattern/outcome-generation-screen.js",
+      "blob": "9a006afed5b5a4849658cbc4d4e3173d49ae5de7"
+    },
+    {
+      "path": "src/features/pattern/outcome-generation-synthesis.js",
+      "blob": "d11de112093d07e4856bcec484182f7f0fb69827"
+    },
+    {
+      "path": "src/features/pattern/outcome-graph.js",
+      "blob": "d419fb50435160de048def74864ea9119e97c549"
+    },
+    {
+      "path": "src/features/pattern/outcome-grounded-supply.js",
+      "blob": "2cd5901b199ebf506f530263f0c51bb713c1d166"
+    },
+    {
+      "path": "src/features/pattern/outcome-guarded-frontier.js",
+      "blob": "12eb018f8340323fecef108fe05344f658c73aae"
+    },
+    {
+      "path": "src/features/pattern/outcome-hidden-access.js",
+      "blob": "c7508913f6b7bbbaa2b73b1094b729b74cd5b807"
+    },
+    {
+      "path": "src/features/pattern/outcome-independent-supply.js",
+      "blob": "718d0c261c645bc6f5dc2c89c577fd931f2f0601"
+    },
+    {
+      "path": "src/features/pattern/outcome-integrated.js",
+      "blob": "310809ad20044d4f94118c280d5ea11b2da6d6be"
+    },
+    {
+      "path": "src/features/pattern/outcome-integrity.js",
+      "blob": "ef909e26a962e6e959390ca97e2ada3b1b7b243a"
+    },
+    {
+      "path": "src/features/pattern/outcome-interaction-dependencies.js",
+      "blob": "6858bf72d0179a449ce45b0c081d1c6a3fe77771"
+    },
+    {
+      "path": "src/features/pattern/outcome-interaction-proof-review.js",
+      "blob": "5d08443f28fc28230374732f5c8180b3610218f7"
+    },
+    {
+      "path": "src/features/pattern/outcome-interaction-scenarios.js",
+      "blob": "3813c3e69290dd0da90031878d7a76fca2a31577"
+    },
+    {
+      "path": "src/features/pattern/outcome-interposition-policy.js",
+      "blob": "82099c611049c5a69883b1f93a44bc7dc1d575c4"
+    },
+    {
+      "path": "src/features/pattern/outcome-interposition-review.js",
+      "blob": "ce57d10beda94a3c344b9280ac375ccc876484a1"
+    },
+    {
+      "path": "src/features/pattern/outcome-joint-constraints.js",
+      "blob": "25bf3fdb29dce86b30ccc011d30507b9a44f8986"
+    },
+    {
+      "path": "src/features/pattern/outcome-joint.js",
+      "blob": "805f9cb0cd48564ae08483820900ea2db15ec860"
+    },
+    {
+      "path": "src/features/pattern/outcome-locality-context.js",
+      "blob": "34fdf7861a512fa1fce4535fd8f9a875ad496a70"
+    },
+    {
+      "path": "src/features/pattern/outcome-mechanism.js",
+      "blob": "198232b0c6052de8934cc901554f14064524b4c4"
+    },
+    {
+      "path": "src/features/pattern/outcome-modeled-consequences.js",
+      "blob": "939791816c8aa488b24fcc270aa3aeb9821fd826"
+    },
+    {
+      "path": "src/features/pattern/outcome-officer-clearing.js",
+      "blob": "3963a92658a7721b0ca27ac9d615e2122b25f2c6"
+    },
+    {
+      "path": "src/features/pattern/outcome-officer-demand.js",
+      "blob": "672ef257dae4f773e69a61a8d76a9f38b1cb5cc7"
+    },
+    {
+      "path": "src/features/pattern/outcome-output-demand.js",
+      "blob": "6bfdccd53f1df6cba6698576a7af2b63a0b15116"
+    },
+    {
+      "path": "src/features/pattern/outcome-position.js",
+      "blob": "dcc5f026a919211f1c49412af9ca29da8f39f299"
+    },
+    {
+      "path": "src/features/pattern/outcome-positive-frontier.js",
+      "blob": "c6e029a6725e394756c1c4d707ad8b7fe480e9d3"
+    },
+    {
+      "path": "src/features/pattern/outcome-pressure-dependency.js",
+      "blob": "2c34be229b4bae745f5dd700867db2a8565f6a68"
+    },
+    {
+      "path": "src/features/pattern/outcome-proof-dependencies.js",
+      "blob": "2cd54ed6b2f91b92566c0912f79fb77fe011a8be"
+    },
+    {
+      "path": "src/features/pattern/outcome-purity-general.js",
+      "blob": "3e4787ff55147d58ac968e4197fb34bf5386a5bb"
+    },
+    {
+      "path": "src/features/pattern/outcome-purity-source.js",
+      "blob": "0215d75e484f3babdc25b3c315c53ac518d41c8c"
+    },
+    {
+      "path": "src/features/pattern/outcome-regulation-strength.js",
+      "blob": "c65470cbd4e9a04525b31f955b204db3ba3e9cc6"
+    },
+    {
+      "path": "src/features/pattern/outcome-regulation.js",
+      "blob": "fbec46e62a66504bc524fb030f40f67ebcc74111"
+    },
+    {
+      "path": "src/features/pattern/outcome-replenishment-network.js",
+      "blob": "37661668c90e8b1e4f1fc36f3dfa5d4d9d2daea8"
+    },
+    {
+      "path": "src/features/pattern/outcome-replenishment-review.js",
+      "blob": "ab4deb8a0eda96fc943b7cf02d4dff60af324510"
+    },
+    {
+      "path": "src/features/pattern/outcome-resource-demand.js",
+      "blob": "3b1f10bd0babda7d2fdca586e1a84cf9e09fb92c"
+    },
+    {
+      "path": "src/features/pattern/outcome-review-v10.js",
+      "blob": "d6892d53a21ee80feba7f06b6c7fc8353b053802"
+    },
+    {
+      "path": "src/features/pattern/outcome-review-v2.js",
+      "blob": "0574e4ff86f3cd15fc67a57ddd215e0e5045e310"
+    },
+    {
+      "path": "src/features/pattern/outcome-review-v3.js",
+      "blob": "b3fc601f1763eb4d342ef29cc6a612e025c913c4"
+    },
+    {
+      "path": "src/features/pattern/outcome-review-v4.js",
+      "blob": "b70bfbcb19ed9b670c05a4eb5c566744e82edded"
+    },
+    {
+      "path": "src/features/pattern/outcome-review-v5.js",
+      "blob": "5519609350a7acfedad64fe2e7a9fb74c8f444ab"
+    },
+    {
+      "path": "src/features/pattern/outcome-review-v6.js",
+      "blob": "0bdb19f932e8d842bfd4ddf81060ab3ba80f7b55"
+    },
+    {
+      "path": "src/features/pattern/outcome-review-v7.js",
+      "blob": "e1c6f3caa16a6113428b011ac268c78e71099ec7"
+    },
+    {
+      "path": "src/features/pattern/outcome-review-v8.js",
+      "blob": "8aef8337e75d80c709a3a382c16816dbcef5786e"
+    },
+    {
+      "path": "src/features/pattern/outcome-review-v9.js",
+      "blob": "b372ea32b3242d34c93c8fe7c68adab03d53de9c"
+    },
+    {
+      "path": "src/features/pattern/outcome-review.js",
+      "blob": "e1e5226f5edd03a1333bfc4b3e5d14fe2dcd8183"
+    },
+    {
+      "path": "src/features/pattern/outcome-role-capacity.js",
+      "blob": "fda576b1bee0a1728c83959aed191eba9225c11a"
+    },
+    {
+      "path": "src/features/pattern/outcome-role-contract.js",
+      "blob": "d8fde9cec062cc32e1d790196c46c630aee148be"
+    },
+    {
+      "path": "src/features/pattern/outcome-role-demand.js",
+      "blob": "1caad15811a7d53a613af8ecb124aeabcccc91d8"
+    },
+    {
+      "path": "src/features/pattern/outcome-role-dependencies.js",
+      "blob": "0674b65f6295aa3562460715ae26fa1e9f7c9bb6"
+    },
+    {
+      "path": "src/features/pattern/outcome-role-flow.js",
+      "blob": "71b6df2974d7f91561c46ca70408bfcbf52be1b6"
+    },
+    {
+      "path": "src/features/pattern/outcome-role-interactions.js",
+      "blob": "ae1aa6d60d07274bc1285c481fe31ffd0fc385c6"
+    },
+    {
+      "path": "src/features/pattern/outcome-role-priority.js",
+      "blob": "7ef65af017bbd668984d12ec8d0e6dd116c86228"
+    },
+    {
+      "path": "src/features/pattern/outcome-root-context.js",
+      "blob": "1195b7ca6087f83de3315e81d1565004c2ed0fa0"
+    },
+    {
+      "path": "src/features/pattern/outcome-root-evidence-contract.js",
+      "blob": "242733809cdd57c4ed62c719d7174d599e355362"
+    },
+    {
+      "path": "src/features/pattern/outcome-root-preservation.js",
+      "blob": "f2ca4a721ea424a9e2d13b7c9cd11344c55228eb"
+    },
+    {
+      "path": "src/features/pattern/outcome-route-injury.js",
+      "blob": "9cc6216e20a72c7106dba709dca5b00af8e4982b"
+    },
+    {
+      "path": "src/features/pattern/outcome-rules.js",
+      "blob": "c758f243782e9c30270e34f66b1ca4d5445b6d2e"
+    },
+    {
+      "path": "src/features/pattern/outcome-scenario-domain.js",
+      "blob": "797bb3bc6cb336b924404d20409e0b3f667dcde8"
+    },
+    {
+      "path": "src/features/pattern/outcome-scenario-sets.js",
+      "blob": "d80c257b4396bf8752c98af7c9f70fb7fc2af371"
+    },
+    {
+      "path": "src/features/pattern/outcome-scenario-space.js",
+      "blob": "a947f1cf933a92c837aa82789840af9183b367b6"
+    },
+    {
+      "path": "src/features/pattern/outcome-secondary.js",
+      "blob": "dc9ec47c0545846ff186ccf17b7ef110bbf8931d"
+    },
+    {
+      "path": "src/features/pattern/outcome-semantic-bridges.js",
+      "blob": "81552d4b7b11333ecf2a62a164d49b069e13de84"
+    },
+    {
+      "path": "src/features/pattern/outcome-shared-force-basis.js",
+      "blob": "ee11ee424841076700a06f505471bdf74dbd1581"
+    },
+    {
+      "path": "src/features/pattern/outcome-source-effect-policy.js",
+      "blob": "4da7cd8adda90914f066a8f5061e37697bd62241"
+    },
+    {
+      "path": "src/features/pattern/outcome-storage-extension.js",
+      "blob": "2896ef533ccb36634a822335d1651ad61ed05aa6"
+    },
+    {
+      "path": "src/features/pattern/outcome-storage.js",
+      "blob": "fad1f46ac277df57f990b31932b6a6ca998669ab"
+    },
+    {
+      "path": "src/features/pattern/outcome-strength-guard-contract.js",
+      "blob": "fa41f80acbbcdd6e766a84ec0103f97c3ec2edf2"
+    },
+    {
+      "path": "src/features/pattern/outcome-strength-synthesis.js",
+      "blob": "cf0cbf4c39bec3c145933c4b5078ef9589702266"
+    },
+    {
+      "path": "src/features/pattern/outcome-synthesis-builder.js",
+      "blob": "39aa9d32845eeda39f6e018317e9350a11178115"
+    },
+    {
+      "path": "src/features/pattern/outcome-synthesis-proof.js",
+      "blob": "a1f48fcf2d2cb4d27ce56ece028337d44a85e831"
+    },
+    {
+      "path": "src/features/pattern/outcome-winter-exception.js",
+      "blob": "da733ec91b40fd6230310f15164abfa0c40b9b47"
+    },
+    {
+      "path": "src/features/pattern/outcomes.js",
+      "blob": "9e21807ebbd2813fd26422acbe5180ffa2447f11"
+    },
+    {
+      "path": "src/features/pattern/pipeline.js",
+      "blob": "584fd7b884a019deef957dd9578207199a125dbb"
+    },
+    {
+      "path": "src/features/pattern/preference.js",
+      "blob": "087c0e2d4a34042f3c689d7fba7ae06e022b5617"
+    },
+    {
+      "path": "src/features/pattern/quality.js",
+      "blob": "3de5ab2de2a419a87840264fa3235dbf883b0c37"
+    },
+    {
+      "path": "src/features/pattern/relative-bindings.js",
+      "blob": "37a245862d76ce96d05b08c6404aef5077a83a81"
+    },
+    {
+      "path": "src/features/pattern/routes.js",
+      "blob": "d0eb60d947ab043588b577caffda392d44c61759"
+    },
+    {
+      "path": "src/features/pattern/storage-and-roles.js",
+      "blob": "1add941d760758b97aa874e8e2b6defe99467746"
+    },
+    {
+      "path": "src/features/remedy-evidence-v1/index.js",
+      "blob": "b32817ba688086a9c58c38aa1224b56ce55810b4"
+    },
+    {
+      "path": "src/features/remedy/review.js",
+      "blob": "c54883c29a7cc00bd6227c09de19b61e40576e8e"
+    },
+    {
+      "path": "src/features/resource-access-v1/index.js",
+      "blob": "0551872d9a6d7608b6daa94a3727f8aee52b0670"
+    },
+    {
+      "path": "src/features/route-budget-v1/index.js",
+      "blob": "8ffa49a4705540df5b40a5c63c78b6e8dd9f0273"
+    },
+    {
+      "path": "src/features/shinsal/index.js",
+      "blob": "352ffc85d35a7c008ed19bed999348fb9da1a76e"
+    },
+    {
+      "path": "src/features/shinsal/rules.js",
+      "blob": "fa2b1c0445936c38db336e036d8fce4350f24043"
+    },
+    {
+      "path": "src/features/strength-command-sensitivity-v1/index.js",
+      "blob": "8ace594937923cf7b6f5694ffc8b01b7018c1d71"
+    },
+    {
+      "path": "src/features/strength-decision-v1/index.js",
+      "blob": "d334fea59af4a8fb0636f115f66be02817b83b87"
+    },
+    {
+      "path": "src/features/strength-hybrid-v1/evidence.js",
+      "blob": "9cae223bb789445dafdae1edc60374330c7dd38a"
+    },
+    {
+      "path": "src/features/strength-hybrid-v1/index.js",
+      "blob": "f85c56c35af0891617f84ed0f08f7e0e63bd96ec"
+    },
+    {
+      "path": "src/features/strength-hybrid-v1/quantitative.js",
+      "blob": "61f5b2eee2133bac8c323af8e3264b9226a512b4"
+    },
+    {
+      "path": "src/features/strength-multiaxis-v1/index.js",
+      "blob": "5c698aa11c28323d225b73be22e55242926ed65f"
+    },
+    {
+      "path": "src/features/strength-multiaxis-v2/index.js",
+      "blob": "d229230a93daad0d7cd43cf74feb6bc16c221f7c"
+    },
+    {
+      "path": "src/features/strength-multiaxis-v3/index.js",
+      "blob": "7a8666cc2a13197a882e24825bc44f481422c7a0"
+    },
+    {
+      "path": "src/features/strength-multiaxis-v4/index.js",
+      "blob": "70e4f916b6a205dce3b5e5b56b1107b1b12c83a3"
+    },
+    {
+      "path": "src/features/strength-ordinary-v2/index.js",
+      "blob": "c9581a39c7f7de17aae618ee84492d60ba105741"
+    },
+    {
+      "path": "src/features/strength-quantitative-v3/index.js",
+      "blob": "809015e584634978a3ea58ccff9b26cb6ca87212"
+    },
+    {
+      "path": "src/features/strength-structural-v3/index.js",
+      "blob": "1567ef4a0dc3eee34f3cf7cf17df34541b1010b5"
+    },
+    {
+      "path": "src/features/strength/command-sensitivity.js",
+      "blob": "00e1ffe0535ebcb623dc0c7f3b52edb45037c7ca"
+    },
+    {
+      "path": "src/features/strength/decision.js",
+      "blob": "86ffd576359e27df48b35a83dde7cab95abe5018"
+    },
+    {
+      "path": "src/features/strength/hybrid-evidence.js",
+      "blob": "08398b3bf2b4ae9646221bd2b64bcecbba5efbc3"
+    },
+    {
+      "path": "src/features/strength/hybrid-quantitative.js",
+      "blob": "ac128746d18d4ab4702cbdbf6ef5e6f0a6f270e7"
+    },
+    {
+      "path": "src/features/strength/hybrid.js",
+      "blob": "6f3f1f2fe1c2ca05b320353fc5a20e0d26c3c062"
+    },
+    {
+      "path": "src/features/strength/integrated-decision.js",
+      "blob": "9d5bc03130d559e7eeba168380059f78e0812e3d"
+    },
+    {
+      "path": "src/features/strength/multiaxis.js",
+      "blob": "856d06b23047815a5126750a69da3ec9170da08c"
+    },
+    {
+      "path": "src/features/strength/network-decision.js",
+      "blob": "3fd1ac631a2fdfa63ad8768254e31a305c235b43"
+    },
+    {
+      "path": "src/features/strength/ordinary.js",
+      "blob": "e4fda478ade56c90bd1850a5a836b6486436c85c"
+    },
+    {
+      "path": "src/features/strength/output-capacity.js",
+      "blob": "c7b953b88d7232b38796f78910d417559bd7945a"
+    },
+    {
+      "path": "src/features/strength/quantitative.js",
+      "blob": "8a619414983835a89a8c06ecb9b360865763694e"
+    },
+    {
+      "path": "src/features/strength/request-evidence.js",
+      "blob": "b1973df5bbf3101e1d760c149c21fe01df48b6ea"
+    },
+    {
+      "path": "src/features/strength/resource-access.js",
+      "blob": "eb5256179eb03ee4300af2063e565009e6fc93de"
+    },
+    {
+      "path": "src/features/strength/route-budget.js",
+      "blob": "f80177091b2e7a32fc900dcf661c9d7418dc7e9d"
+    },
+    {
+      "path": "src/features/strength/scenario-mass.js",
+      "blob": "dc847000336687eec2781b11967f1a8a2fb1ae55"
+    },
+    {
+      "path": "src/features/strength/season-robustness.js",
+      "blob": "d2cd3ce58b7e9c3fbccb01e86b23c745dfa3b338"
+    },
+    {
+      "path": "src/features/strength/structural.js",
+      "blob": "ce47524280937a2a5d32bec068d67ae8fb5e8428"
+    },
+    {
+      "path": "src/features/transit/arrivals.js",
+      "blob": "d9207be3f30d8835e4bd716135fa84bb51f3081c"
+    },
+    {
+      "path": "src/features/transit/baseline.js",
+      "blob": "ed071db16b60ef3cd5780174d421d97bc1035fd1"
+    },
+    {
+      "path": "src/features/transit/conditional-arrivals.js",
+      "blob": "d63ef1a8d27009e5f5386bd70343596534bd5e9f"
+    },
+    {
+      "path": "src/features/transit/conditional.js",
+      "blob": "9a45a693f78c1656f4dbd4a0e113d26c8e0a2e8d"
+    },
+    {
+      "path": "src/features/transit/evidence.js",
+      "blob": "5952c97b177fac024e70a25ed02221a97a1d468c"
+    },
+    {
+      "path": "src/features/transit/kernel.js",
+      "blob": "23fce019524cee3997d41e41006c236d9e752d48"
+    },
+    {
+      "path": "src/features/transit/pattern-arrivals.js",
+      "blob": "5a2b330bdfcf5748a306999363a8a7f9b449a3bd"
+    },
+    {
+      "path": "src/features/transit/pattern-review.js",
+      "blob": "eba1bc821e2a2cac71ce1b74d4aeb653e8928879"
+    },
+    {
+      "path": "src/features/transit/pipeline.js",
+      "blob": "59487636336f3b61bb3b0327363bda34dcca05e1"
+    },
+    {
+      "path": "src/features/transit/source-arrivals.js",
+      "blob": "c8dcea56d02a770007e29061719071a77b5092ed"
+    },
+    {
+      "path": "src/features/transit/source-review.js",
+      "blob": "9283e6de21e0884f4faff584175ec8acd9ea6c62"
+    },
+    {
+      "path": "src/features/transit/temporal-context.js",
+      "blob": "b835a1ac6c44bd683b2b67d957427f358389f501"
+    },
+    {
+      "path": "src/features/useful-element-authority-v1/evidence.js",
+      "blob": "a8c5a51fd5fe340f551d17c29e0dfcc4705f9606"
+    },
+    {
+      "path": "src/features/useful-element-authority-v1/index.js",
+      "blob": "ef07c9d19b407c84e27a7ac4761af4a623c0fe4f"
+    },
+    {
+      "path": "src/features/useful-element-authority-v2/index.js",
+      "blob": "adb3ff981246c6479a718f77bb9a76db68d1036c"
+    },
+    {
+      "path": "src/features/useful-element-authority-v3/candidates.js",
+      "blob": "92ec2500354af6d294fefd3cf7ba85ca0b252e12"
+    },
+    {
+      "path": "src/features/useful-element-authority-v3/index.js",
+      "blob": "50e220bb71d028f00b88c664dc2f028a981584c5"
+    },
+    {
+      "path": "src/features/useful-element-authority-v4/index.js",
+      "blob": "86885fc8a8a097decc54a01ee6023d764b07a55a"
+    },
+    {
+      "path": "src/features/useful-element-authority-v4/matrix.js",
+      "blob": "b407b2a848b8752718a2a4c20499a580747662f7"
+    },
+    {
+      "path": "src/features/useful-element-review-v1/evidence.js",
+      "blob": "f5eb22d31b19b3684a4e1fc1a571b515b2b05cde"
+    },
+    {
+      "path": "src/features/useful-element-review-v1/index.js",
+      "blob": "dde4a46206af32793ff12c7f6257225662f35e0f"
+    },
+    {
+      "path": "src/features/useful-element-transit-v1/evidence.js",
+      "blob": "597e9a43ccd3cbcaea6d650b59790658af566112"
+    },
+    {
+      "path": "src/features/useful-element-transit-v1/index.js",
+      "blob": "ed1b19ad763b4762bbabc860911940ad9c1892bf"
+    },
+    {
+      "path": "src/features/useful-element-transit-v2/index.js",
+      "blob": "dd806e158b968a740c1b80a7e3e80324f9bc4d15"
+    },
+    {
+      "path": "src/features/useful-element-transit-v3/index.js",
+      "blob": "87da90bb8c7717c61c6cec8bb2579174debd3c37"
+    },
+    {
+      "path": "src/features/useful-element-transit-v3/source-arrivals.js",
+      "blob": "61248126d77901b7fb803c0d90d98640bc77cfff"
+    },
+    {
+      "path": "src/features/useful-element-transit-v4/index.js",
+      "blob": "882be4f83cc9e2559a058b2ddcc7a027188a770e"
+    },
+    {
+      "path": "src/features/useful-element-transit-v4/pattern-arrivals.js",
+      "blob": "c0414eb18158c11278761f639e1174e589bd6216"
+    },
+    {
+      "path": "src/features/useful-element/anchor-relations.js",
+      "blob": "6cf0b944540232600b9c20948a8757e97503e44f"
+    },
+    {
+      "path": "src/features/useful-element/authority-pipeline.js",
+      "blob": "ea9f979b82d7a6f9f35427348e3ec48e986e528e"
+    },
+    {
+      "path": "src/features/useful-element/authority.js",
+      "blob": "3f4eacedf50da172fafe44f72bd09630d74c5270"
+    },
+    {
+      "path": "src/features/useful-element/five-method-authority.js",
+      "blob": "89596adb219a2854967bcf4dcaf7dea8bcf908ad"
+    },
+    {
+      "path": "src/features/useful-element/five-method-matrix.js",
+      "blob": "e6288593be810d378b9bbe19092104ccee3c7562"
+    },
+    {
+      "path": "src/features/useful-element/method-comparison.js",
+      "blob": "209ede3acf8523727c685c4d6ca673093f78f56e"
+    },
+    {
+      "path": "src/features/useful-element/outcome-synthesis.js",
+      "blob": "e88b9d9c685e81d7107c9b601072b8df1bba9ede"
+    },
+    {
+      "path": "src/features/useful-element/review.js",
+      "blob": "2d4f40a641555d222aa968d3a8756d18223d03a4"
+    },
+    {
+      "path": "src/features/useful-element/source-authority.js",
+      "blob": "36504017ca1375fd7d44f0c8c8a880a8b4e5ecb0"
+    },
+    {
+      "path": "src/features/useful-element/source-candidates.js",
+      "blob": "5571f5a27a63dbbcbf53e46a4dd81c13d6d4643c"
+    },
+    {
+      "path": "src/features/useful-element/synthesis-conditional-interpretation.js",
+      "blob": "de0527e6851e98883f3dc17a31f8ad446067e86b"
+    },
+    {
+      "path": "src/features/useful-element/synthesis-method-links.js",
+      "blob": "feeb832ac1a62033089665021d727b4644332435"
+    },
+    {
+      "path": "src/features/useful-element/synthesis-priority.js",
+      "blob": "9ccd9109cf39cb85c2c2f91975b871e765c21614"
+    },
+    {
+      "path": "src/features/useful-element/synthesis-selection.js",
+      "blob": "769850d96ea8c420e3f5a2270847da5979d61867"
+    },
+    {
+      "path": "src/features/useful-element/synthesis.js",
+      "blob": "0e6cea4cb4e517e4ab4e17b71f1290f6e622fbf3"
+    },
+    {
+      "path": "src/features/useful-element/temporal-authority.js",
+      "blob": "619b15a67bdac4417047ab922259c824226d23d8"
+    },
+    {
+      "path": "src/index.js",
+      "blob": "5028ad9ad13ea9147747361c73b9c8d2623d75c8"
+    }
+  ]
+}

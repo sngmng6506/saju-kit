@@ -43,7 +43,13 @@ export function exposedV4(){
 
 // Reuse v3's canonical chart/component and exclusion validator rather
 // than duplicating the schema. v4 identity is checked before adaptation.
-export function validateV4Corpus(dataset,{exposed=exposedV4()}={}){
+export function frozenExposureV4(){
+ const archive=data('./frozen-v4-exposure.json');
+ if(archive.source.verifiedCheckout!=='18beef5eb1d30ade6819dd1078dac3970369b7be'||archive.records!==archive.rows.length||archive.uniqueCharts!==new Set(archive.rows.map(r=>chartKey(r.pillars))).size)throw Error('frozen exposure integrity');
+ return archive.rows;
+}
+
+export function validateV4Corpus(dataset,{exposed=frozenExposureV4()}={}){
  if(dataset?.version!=='transformation-textual-holdout-v4'||dataset.frozenPolicyCommit!==V4_POLICY_CANDIDATE)throw Error('v4 policy scope');
  return validateV3Corpus({...dataset,version:'transformation-textual-holdout-v3',frozenPolicyCommit:FROZEN_V3},{exposed});
 }
