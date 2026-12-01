@@ -1,0 +1,10 @@
+# F4-10c — Xu sufficient hypotheses and explicit unresolved boundary
+
+F4-10b verified: 945/945, run 46595748275/job 142464298382, 79915.926 ms. L02/L08 formation, L07 group and M02 quality match the exposed source labels. Frozen v4 replay remains protected. These are development observations.
+
+Source review:
+- 子平真詮評註 論用神 專旺 https://www.golla.tw/sm/wz/84653.html lines 139–162: L01 explicitly identifies Ding-Ren combination, Mao month/Yin hour and genuine pattern. The code uses the exact pair/season/position motif and conservative additional observations: clean wood principals, independent rooted target projection, no visible external or principal-slot controller, no original principal or nonresidual exact-stem slot. Those extra gates are modeling choices, not claimed literal necessary source conditions. Other fire middle and residual slots are not erased. Genuine-only claim; subsequent integration must require compatible formation.
+- 造化元鑰評註 正月己土 https://www.golla.tw/sm/wz/85946.html lines 63–67: M01 is explicitly rejected by Xu, who argues that the conventional wood useful-god interpretation is inconsistent with transformed earth. This is a real textual disagreement but does not independently establish an executable natal-only sufficient condition. Do not fit a negative to M01 from its labels, derived pattern or usefulness. Leave unresolved.
+- Same text 二月己土 lines 92–105 explicitly rejects Jia-Ji transformation in middle spring when wood commands the month. Implement restricted negative proxy for adjacent uncontested Ji-day/Jia pair, clean Mao principal, complete hour. The added locality and completeness conditions are conservative scope restrictions. No extrapolation to Yin, Chen, competition, or a universal rule that any strong wood prevents formation. Synthetic contrasts are not independent classical evidence.
+
+No prediction depends on prior pattern/useful-element labels. No actual efficacy or universal source priority asserted. New hypotheses added separately; frozen v4 source files unchanged. Before v5, retain provenance and compare all exposed cases including any losses/conflicts. Main/public API untouched.
