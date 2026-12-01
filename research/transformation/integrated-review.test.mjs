@@ -17,7 +17,19 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
   const sharing=r.stages.natalActions.supplyPathSharing;
   assert.equal(sharing.status,r.status);
   const natal=r.stages.natalActions,joint=natal.generationJointBaseline;
-  const resource=natal.generationResourceBaseline;
+  const resource=natal.generationResourceBaseline,combined=natal.generationIntegratedBaseline;
+  assert.equal(combined.status,r.status);
+  assert.equal(combined.pathStatus,resource.pathStatus);
+  assert.deepEqual(combined.providedPremiseIds,[]);
+  assert.deepEqual(combined.actions.map(a=>a.edgeId),natal.recipientContext.actions.map(a=>a.edgeId));
+  for(const a of combined.actions){
+   assert.equal(a.resourceState,'unresolved');
+   assert.notEqual(a.readiness,'supported-under-assumptions');
+   assert.equal(a.actualSupply,null);
+   assert.equal(a.actualReception,null);
+   assert.equal(a.actualBenefit,null);
+   assert.equal(a.allocation,null);
+  }
   assert.equal(resource.status,r.status);
   assert.equal(resource.pathStatus,sharing.pathStatus);
   assert.equal(resource.pathCoverageComplete,sharing.pathCoverageComplete);
@@ -34,6 +46,7 @@ for(const [name,stems] of [['earth',['기','병','갑','경']],['metal',['경','
   for(const row of natal.reviews)for(const b of row.bindings.filter(b=>b.status==='bound')){
    assert.deepEqual(b.generationResourceRef,b.kind==='generate'?{owner:resource.version,edgeId:b.edgeId}:null);
    assert.deepEqual(b.generationScenarioRef,b.kind==='generate'?{owner:joint.version,edgeId:b.edgeId}:null);
+   assert.deepEqual(b.generationIntegratedRef,b.kind==='generate'?{owner:combined.version,edgeId:b.edgeId}:null);
   }
   assert.equal(joint.status,r.status);
   assert.deepEqual(joint.providedPremiseIds,[]);
