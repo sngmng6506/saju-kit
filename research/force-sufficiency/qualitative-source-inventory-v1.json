@@ -1,0 +1,995 @@
+{
+  "version": "h8-qualitative-source-inventory-v1",
+  "frozenBeforePrediction": true,
+  "baseCommit": "1bcf9abd86ee33050992bea7f5ee568504ced71e",
+  "selection": "All 20 cases in 衰旺 and all 17 cases in 反局; source commentary only; no prediction consulted; no fresh validation designation.",
+  "sources": [
+    {
+      "id": "DW",
+      "book": "滴天髓闡微",
+      "author": "任鐵樵注",
+      "chapter": "通神論 十七 衰旺",
+      "url": "https://luckclub.cn/zhongyi/027/017/",
+      "parallel": "https://zh.wikisource.org/zh-hant/滴天髓闡微",
+      "locators": "primary lines 29–143; parallel section 十七、衰旺",
+      "witnessStatus": "electronic-transcriptions-not-independent-editions"
+    },
+    {
+      "id": "RF",
+      "book": "滴天髓闡微",
+      "author": "任鐵樵注",
+      "chapter": "六親論 十七 反局",
+      "url": "https://taodial.com/learn/classics/di-tian-sui/read/051/",
+      "parallel": "https://zh.wikisource.org/zh-hant/滴天髓闡微",
+      "locators": "primary lines 246–366; parallel lines 8222–8471 checked for cases 1–4 and 9–12",
+      "witnessStatus": "primary explicitly derived from Wikisource; not independent witnesses"
+    }
+  ],
+  "exposureScope": "Exact or one-pillar comparison with four named inventories only, not a complete historical scan. Same-author pedagogical selection and previous exposure preclude independent accuracy claims.",
+  "cases": [
+    {
+      "id": "DW01",
+      "sourceId": "DW",
+      "ordinal": 1,
+      "pillars": [
+        "甲辰",
+        "丁卯",
+        "甲子",
+        "戊辰"
+      ],
+      "locator": "case 1",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "overstrong"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW01"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW02",
+      "sourceId": "DW",
+      "ordinal": 2,
+      "pillars": [
+        "癸卯",
+        "乙卯",
+        "甲寅",
+        "乙亥"
+      ],
+      "locator": "case 2",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "extremely-strong"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW02"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW03",
+      "sourceId": "DW",
+      "ordinal": 3,
+      "pillars": [
+        "乙丑",
+        "甲申",
+        "甲申",
+        "辛未"
+      ],
+      "locator": "case 3",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "overweak"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW03"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW04",
+      "sourceId": "DW",
+      "ordinal": 4,
+      "pillars": [
+        "己巳",
+        "己巳",
+        "乙酉",
+        "丙戌"
+      ],
+      "locator": "case 4",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "extremely-weak"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW04"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW05",
+      "sourceId": "DW",
+      "ordinal": 5,
+      "pillars": [
+        "乙丑",
+        "壬午",
+        "丙戌",
+        "甲午"
+      ],
+      "locator": "case 5",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "overstrong"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW05"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW06",
+      "sourceId": "DW",
+      "ordinal": 6,
+      "pillars": [
+        "戊寅",
+        "丁巳",
+        "丙寅",
+        "甲午"
+      ],
+      "locator": "case 6",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "extremely-strong"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW06"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW07",
+      "sourceId": "DW",
+      "ordinal": 7,
+      "pillars": [
+        "辛巳",
+        "丁酉",
+        "丁酉",
+        "辛丑"
+      ],
+      "locator": "case 7",
+      "labels": [],
+      "notes": "case commentary says weak without the explicit overweak degree",
+      "eligibility": "degree-unresolved-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW07"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW08",
+      "sourceId": "DW",
+      "ordinal": 8,
+      "pillars": [
+        "辛亥",
+        "壬辰",
+        "丙申",
+        "己亥"
+      ],
+      "locator": "case 8",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "extremely-weak"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW08"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW09",
+      "sourceId": "DW",
+      "ordinal": 9,
+      "pillars": [
+        "戊辰",
+        "戊午",
+        "戊申",
+        "己未"
+      ],
+      "locator": "case 9",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "overstrong"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW09"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW10",
+      "sourceId": "DW",
+      "ordinal": 10,
+      "pillars": [
+        "戊戌",
+        "丙辰",
+        "己巳",
+        "己巳"
+      ],
+      "locator": "case 10",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "extremely-strong"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW10"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW11",
+      "sourceId": "DW",
+      "ordinal": 11,
+      "pillars": [
+        "壬辰",
+        "辛亥",
+        "戊子",
+        "癸丑"
+      ],
+      "locator": "case 11",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "overweak"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW11"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW12",
+      "sourceId": "DW",
+      "ordinal": 12,
+      "pillars": [
+        "癸酉",
+        "甲子",
+        "戊子",
+        "壬子"
+      ],
+      "locator": "case 12",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "extremely-weak"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW12"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW13",
+      "sourceId": "DW",
+      "ordinal": 13,
+      "pillars": [
+        "壬申",
+        "己酉",
+        "庚子",
+        "庚辰"
+      ],
+      "locator": "case 13",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "overstrong"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW13"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW14",
+      "sourceId": "DW",
+      "ordinal": 14,
+      "pillars": [
+        "庚申",
+        "乙酉",
+        "庚戌",
+        "庚辰"
+      ],
+      "locator": "case 14",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "extremely-strong"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW14"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW15",
+      "sourceId": "DW",
+      "ordinal": 15,
+      "pillars": [
+        "己卯",
+        "庚午",
+        "辛卯",
+        "甲午"
+      ],
+      "locator": "case 15",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "overweak"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW15"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW16",
+      "sourceId": "DW",
+      "ordinal": 16,
+      "pillars": [
+        "己亥",
+        "丁卯",
+        "庚寅",
+        "丙子"
+      ],
+      "locator": "case 16",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "extremely-weak"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW16"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW17",
+      "sourceId": "DW",
+      "ordinal": 17,
+      "pillars": [
+        "壬寅",
+        "辛亥",
+        "壬子",
+        "辛丑"
+      ],
+      "locator": "case 17",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "overstrong"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW17"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW18",
+      "sourceId": "DW",
+      "ordinal": 18,
+      "pillars": [
+        "癸亥",
+        "癸亥",
+        "壬子",
+        "庚子"
+      ],
+      "locator": "case 18",
+      "labels": [],
+      "notes": "case commentary describes unrestrained water, without explicit degree term; no inference from chapter order",
+      "eligibility": "degree-unresolved-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW18"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW19",
+      "sourceId": "DW",
+      "ordinal": 19,
+      "pillars": [
+        "丙辰",
+        "乙未",
+        "壬午",
+        "癸卯"
+      ],
+      "locator": "case 19",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "overweak"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW19"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "DW20",
+      "sourceId": "DW",
+      "ordinal": 20,
+      "pillars": [
+        "癸卯",
+        "戊午",
+        "壬寅",
+        "丙午"
+      ],
+      "locator": "case 20",
+      "labels": [
+        {
+          "axis": "day-master-author-degree",
+          "subject": "visible:day",
+          "value": "extremely-weak"
+        }
+      ],
+      "notes": "explicit author degree in case commentary; no conversion to element excess, resistance or numeric capacity",
+      "eligibility": "descriptive-exposed-only",
+      "knownExposure": [
+        {
+          "owner": "strength-ditiansui-v1",
+          "id": "DW20"
+        }
+      ],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF01",
+      "sourceId": "RF",
+      "ordinal": 1,
+      "pillars": [
+        "壬辰",
+        "壬子",
+        "甲寅",
+        "戊辰"
+      ],
+      "locator": "case 1, commentary line 250",
+      "labels": [
+        {
+          "axis": "element-excess",
+          "subject": "water",
+          "value": "supported"
+        },
+        {
+          "axis": "wood-floating-harm",
+          "subject": "water>wood",
+          "value": "opposed"
+        },
+        {
+          "axis": "contextual-rescue",
+          "subject": "earth-controls-water-protects-wood",
+          "value": "supported"
+        }
+      ],
+      "notes": "Explicit water excess; rooted wood not floating in this chart, soil restraint cited. Negative concerns floating harm only, not every possible adverse effect.",
+      "eligibility": "source-annotation-only",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF02",
+      "sourceId": "RF",
+      "ordinal": 2,
+      "pillars": [
+        "壬戌",
+        "壬子",
+        "甲子",
+        "戊辰"
+      ],
+      "locator": "case 2, commentary line 257",
+      "labels": [],
+      "notes": "Contrast with preceding case: weaker day basis and stronger soil support; no independent categorical excess label.",
+      "eligibility": "no-direct-target-label",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF03",
+      "sourceId": "RF",
+      "ordinal": 3,
+      "pillars": [
+        "己巳",
+        "戊辰",
+        "辛酉",
+        "己亥"
+      ],
+      "locator": "case 3, commentary line 264",
+      "labels": [],
+      "notes": "Repeated earth but season and wood modify context; repetition not equivalent to excess.",
+      "eligibility": "no-direct-target-label",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF04",
+      "sourceId": "RF",
+      "ordinal": 4,
+      "pillars": [
+        "戊午",
+        "丁巳",
+        "己卯",
+        "庚午"
+      ],
+      "locator": "case 4, commentary line 271",
+      "labels": [
+        {
+          "axis": "element-excess",
+          "subject": "fire",
+          "value": "supported"
+        },
+        {
+          "axis": "adverse-generation",
+          "subject": "fire>earth",
+          "value": "supported"
+        }
+      ],
+      "notes": "Natal fire dries earth; later year water relief is not a natal rescue label.",
+      "eligibility": "source-annotation-only",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF05",
+      "sourceId": "RF",
+      "ordinal": 5,
+      "pillars": [
+        "甲申",
+        "丙寅",
+        "甲申",
+        "庚午"
+      ],
+      "locator": "case 5, commentary line 280",
+      "labels": [
+        {
+          "axis": "contextual-rescue",
+          "subject": "fire-controls-metal-protects-wood",
+          "value": "supported"
+        }
+      ],
+      "notes": "Author describes protection of wood; metal firmness is not an unconditional resistance predicate against fire.",
+      "eligibility": "source-annotation-only",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF06",
+      "sourceId": "RF",
+      "ordinal": 6,
+      "pillars": [
+        "甲申",
+        "丙子",
+        "乙酉",
+        "丙戌"
+      ],
+      "locator": "case 6, commentary line 287",
+      "labels": [
+        {
+          "axis": "contextual-rescue",
+          "subject": "fire-protects-wood-in-cold-context",
+          "value": "supported"
+        }
+      ],
+      "notes": "Fire protection includes seasonal context; not a generic single control-edge label.",
+      "eligibility": "source-annotation-only",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF07",
+      "sourceId": "RF",
+      "ordinal": 7,
+      "pillars": [
+        "丙辰",
+        "乙未",
+        "壬辰",
+        "甲辰"
+      ],
+      "locator": "case 7, commentary line 294",
+      "labels": [
+        {
+          "axis": "contextual-rescue",
+          "subject": "wood-controls-earth-protects-water",
+          "value": "supported"
+        }
+      ],
+      "notes": "Wood restraint of earth in context.",
+      "eligibility": "source-annotation-only",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF08",
+      "sourceId": "RF",
+      "ordinal": 8,
+      "pillars": [
+        "癸卯",
+        "乙卯",
+        "己卯",
+        "辛未"
+      ],
+      "locator": "case 8, commentary line 300",
+      "labels": [
+        {
+          "axis": "contextual-rescue",
+          "subject": "metal-controls-wood-protects-earth",
+          "value": "supported"
+        }
+      ],
+      "notes": "Author uses metal for restraint despite vulnerable day master; no quantitative amount.",
+      "eligibility": "source-annotation-only",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF09",
+      "sourceId": "RF",
+      "ordinal": 9,
+      "pillars": [
+        "癸卯",
+        "甲寅",
+        "丁卯",
+        "甲辰"
+      ],
+      "locator": "case 9, commentary line 310",
+      "labels": [
+        {
+          "axis": "element-excess",
+          "subject": "wood",
+          "value": "supported"
+        },
+        {
+          "axis": "adverse-generation",
+          "subject": "wood>fire",
+          "value": "supported"
+        }
+      ],
+      "notes": "Author attributes impaired fire to excessive wood.",
+      "eligibility": "source-annotation-only",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF10",
+      "sourceId": "RF",
+      "ordinal": 10,
+      "pillars": [
+        "戊戌",
+        "丙辰",
+        "辛丑",
+        "戊戌"
+      ],
+      "locator": "case 10, commentary line 317",
+      "labels": [
+        {
+          "axis": "element-excess",
+          "subject": "earth",
+          "value": "supported"
+        },
+        {
+          "axis": "adverse-generation",
+          "subject": "earth>metal",
+          "value": "supported"
+        }
+      ],
+      "notes": "Maternal excess explicitly described; exact injury wording corrupt in both transcriptions.",
+      "eligibility": "source-annotation-only",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF11",
+      "sourceId": "RF",
+      "ordinal": 11,
+      "pillars": [
+        "丙戌",
+        "戊戌",
+        "辛丑",
+        "戊戌"
+      ],
+      "locator": "case 11, commentary line 324",
+      "labels": [],
+      "notes": "Comparison with prior case, natal excess not independently asserted in this paragraph; near duplicate.",
+      "eligibility": "no-direct-target-label",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF12",
+      "sourceId": "RF",
+      "ordinal": 12,
+      "pillars": [
+        "壬子",
+        "壬寅",
+        "甲子",
+        "壬申"
+      ],
+      "locator": "case 12, commentary line 330",
+      "labels": [
+        {
+          "axis": "element-excess",
+          "subject": "water",
+          "value": "supported"
+        },
+        {
+          "axis": "adverse-generation",
+          "subject": "water>wood",
+          "value": "supported"
+        }
+      ],
+      "notes": "Cold tender wood unable to receive water; maternal excess, not source flow quantity.",
+      "eligibility": "source-annotation-only",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF13",
+      "sourceId": "RF",
+      "ordinal": 13,
+      "pillars": [
+        "己亥",
+        "戊辰",
+        "甲寅",
+        "辛未"
+      ],
+      "locator": "case 13, commentary line 340",
+      "labels": [],
+      "notes": "Wealth generates officer which controls wood; no explicit target resistance label.",
+      "eligibility": "no-direct-target-label",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF14",
+      "sourceId": "RF",
+      "ordinal": 14,
+      "pillars": [
+        "己巳",
+        "戊辰",
+        "甲子",
+        "辛未"
+      ],
+      "locator": "case 14, commentary line 346",
+      "labels": [],
+      "notes": "Earth prominent and generates metal; contrast of support context, not direct resistance label.",
+      "eligibility": "no-direct-target-label",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF15",
+      "sourceId": "RF",
+      "ordinal": 15,
+      "pillars": [
+        "乙亥",
+        "辛巳",
+        "丁巳",
+        "庚戌"
+      ],
+      "locator": "case 15, commentary line 353",
+      "labels": [],
+      "notes": "Metal strengthened by contextual relations; no explicit resistance against fire label.",
+      "eligibility": "no-direct-target-label",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF16",
+      "sourceId": "RF",
+      "ordinal": 16,
+      "pillars": [
+        "癸亥",
+        "甲子",
+        "戊戌",
+        "癸丑"
+      ],
+      "locator": "case 16, commentary line 360",
+      "labels": [
+        {
+          "axis": "element-excess",
+          "subject": "water",
+          "value": "supported"
+        }
+      ],
+      "notes": "Author explicitly describes excessive wealth-water; no adverse-generation edge promoted.",
+      "eligibility": "source-annotation-only",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    },
+    {
+      "id": "RF17",
+      "sourceId": "RF",
+      "ordinal": 17,
+      "pillars": [
+        "癸亥",
+        "癸亥",
+        "戊午",
+        "甲寅"
+      ],
+      "locator": "case 17, commentary line 366",
+      "labels": [],
+      "notes": "Author describes pressure and support; no unambiguous independent excess/resistance label.",
+      "eligibility": "no-direct-target-label",
+      "knownExposure": [],
+      "nearExposure": [],
+      "independentEligible": false
+    }
+  ]
+}
