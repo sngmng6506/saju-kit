@@ -1,0 +1,12 @@
+# F4-5c — structural comparison hypotheses
+
+Reuse the integrated native review; no changes to v1/v2 or common modules. Compare the target establishment environment and original retention in parallel, before any quality or allocation conclusion. This is an unvalidated, intentionally conservative research hypothesis, not a new classical source rule or frozen v3. No claim of actual efficacy.
+
+## Explicit rules (all five canonical targets)
+Positive structural motif: clean principal target in the month OR clean principal target under both participants; all non-target original participants lack observed non-residual same-element slots; no independent grounded visible generator of any non-target original; no independent grounded visible controller of the target or clash-exposed substantial target slot.
+Negative structural motif: at least one non-target original has a clean principal same-element slot under itself, AND either no substantial target slot is present or target pressure is observed. This is a proxy, not a necessary/sufficient theorem. A failed positive does not imply a negative; conflicting/open opposite arguments, partial hour and unresolved shared allocation block a categorical research prediction.
+
+Preserve native slot/occurrence references, month-clause readings, separate target generators and controllers, natal routes, and shared original/target resources. A participant already of the target element (e.g. Ji in Jia-Ji) is not itself an opposing original element. Independent means not one of the two candidate stems, not independent causal efficacy. No transfer of original natal action efficacy to a hypothetical target. No numerical weights. Absence and observed contested roots are distinct; incomplete absence remains unknown.
+
+## Evaluation
+Tests exercise structural hypotheses, negative versus failed positive, unknown/competition gates, source-independent native binding and exposed-corpus diagnostic replay. All 37 collected rows (15 original, 14 F4-2, 8 F4-4) are now exposed; replay is not independent performance. Excluded or group labels are not assigned to individual pairs. The comparison is not wired into v1/v2 and cannot classify jiahua. Future work must resolve contextual target injury/relief, original supply and pairing with separately justified source-scoped policies; do not simply broaden these rules to fit exposed cases. Fresh source-first evaluation is needed before claiming generalization.
