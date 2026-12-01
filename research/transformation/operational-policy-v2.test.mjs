@@ -34,3 +34,28 @@ test('replay both exposed corpora without claiming an independent evaluation',()
  console.log('OPERATIONAL_V2 '+JSON.stringify({scope:'development-exposed-including-retired-v1-evaluation',development:summary(rows.slice(0,15)),retiredEvaluation:summary(rows.slice(15)),rows}));
  assert.equal(rows.length,20);
 });
+
+test('removing the named target injury context does not preserve the negative prediction',()=>{
+ const r=v2({saju:chartFromReference(['甲子','丁卯','壬寅','乙巳'])});
+ assert.equal(r.status,'diagnostic',JSON.stringify(r.issues));
+ const c=r.reviews.find(x=>x.candidateId==='month:day'),reading=c.readings.find(x=>x.sourceId==='shenfeng-dingren-sishen-injury-proxy-v1');
+ assert.equal(reading.formation,null);assert.equal(reading.conditions.find(x=>x.predicate==='si-and-shen-observed').state,false);assert.equal(c.prediction.formation,null);
+});
+test('removing the named seasonal condition disables the San Ming proxy',()=>{
+ const r=v2({saju:chartFromReference(['甲戌','甲子','癸巳','戊午'])});
+ assert.equal(r.status,'diagnostic',JSON.stringify(r.issues));
+ const c=r.reviews.find(x=>x.candidateId==='day:hour'),reading=c.readings.find(x=>x.sourceId==='sanming-wugui-time-position-proxy-v1');
+ assert.equal(reading.formation,null);assert.equal(reading.conditions.find(x=>x.predicate==='yin-month').state,false);
+});
+test('removing visible fire disables the Ren retention-injury proxy',()=>{
+ const r=v2({saju:chartFromReference(['乙未','庚辰','戊辰','壬辰'])});
+ assert.equal(r.status,'diagnostic',JSON.stringify(r.issues));
+ const c=r.reviews.find(x=>x.candidateId==='year:month'),reading=c.readings.find(x=>x.sourceId==='ren-yigeng-retention-injury-proxy-v1');
+ assert.equal(reading.formation,null);assert.equal(reading.conditions.find(x=>x.predicate==='visible-fire-controller').state,false);
+});
+test('incomplete metal group and original wood principal do not satisfy the restricted reading',()=>{
+ const r=v2({saju:chartFromReference(['丁巳','癸丑','乙卯','庚辰'])});
+ assert.equal(r.status,'diagnostic',JSON.stringify(r.issues));
+ const c=r.reviews.find(x=>x.candidateId==='day:hour'),reading=c.readings.find(x=>x.sourceId==='shenfeng-yigeng-metal-group-v1');
+ assert.equal(reading.formation,null);assert.equal(reading.conditions.find(x=>x.predicate==='complete-metal-three-harmony').state,false);assert.equal(reading.conditions.find(x=>x.predicate==='no-nonresidual-wood-slot').state,false);
+});
