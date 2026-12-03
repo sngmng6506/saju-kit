@@ -1,0 +1,397 @@
+{
+  "version": "useful-element-conditional-countermodels-v1",
+  "base": "a1fbbbd744165041fa952f00b75151fb0842532f",
+  "scope": "Synthetic fixed-context propositional models only. Not a classical rule, force model, intervention search, or independent empirical benchmark. Counts are logical completions, not probabilities. Predicates are assumptions, never extracted from natal observations. Source exact-stem restriction and closed candidate inventory are stipulated only in the supply model. Goals may be inactive, so satisfaction does not establish necessity.",
+  "models": {
+    "supply": {
+      "variables": [
+        "P",
+        "N",
+        "A",
+        "D",
+        "B",
+        "R"
+      ],
+      "meaning": {
+        "P": "pattern objective satisfied",
+        "N": "climate requirement active",
+        "A": "contacted exact actor otherwise adequately supplies required stem",
+        "D": "contact fully disables that supply",
+        "B": "other exact eligible actor adequately supplies required stem after contact",
+        "R": "all other requirements of this climate group satisfied"
+      },
+      "formula": "P && (!N || (R && ((A && !D) || (eligibleOther && B))))"
+    },
+    "shared": {
+      "variables": [
+        "P",
+        "M",
+        "N"
+      ],
+      "meaning": {
+        "P": "pattern objective satisfied",
+        "M": "supplementary objective satisfied",
+        "N": "supplementary objective required"
+      },
+      "formula": "P && (!N || M); same actor identity imposes no effect implication"
+    },
+    "context": {
+      "variables": [
+        "P",
+        "M",
+        "X"
+      ],
+      "meaning": {
+        "P": "first objective satisfied in its own context",
+        "M": "second objective satisfied in its own context",
+        "X": "distinct contexts explicitly exclusive"
+      },
+      "formula": "P && M && (!X || sameContext)"
+    },
+    "remedy": {
+      "variables": [
+        "P",
+        "T",
+        "E",
+        "O"
+      ],
+      "meaning": {
+        "P": "other required objective satisfied",
+        "T": "target suffers effective injury from bound threat",
+        "E": "specified remedy effectively removes injury from its own bound threat/target",
+        "O": "another admissible remedy removes target injury"
+      },
+      "formula": "P && (!T || (boundMatch && E) || O)"
+    }
+  },
+  "cases": [
+    {
+      "id": "S1",
+      "model": "supply",
+      "observed": {
+        "eligibleOther": true
+      },
+      "assume": {},
+      "expected": {
+        "worlds": 64,
+        "satisfied": 21
+      }
+    },
+    {
+      "id": "S2",
+      "model": "supply",
+      "observed": {
+        "eligibleOther": false
+      },
+      "assume": {},
+      "expected": {
+        "worlds": 64,
+        "satisfied": 18
+      }
+    },
+    {
+      "id": "S3",
+      "model": "supply",
+      "observed": {
+        "eligibleOther": true
+      },
+      "assume": {
+        "P": true,
+        "N": true,
+        "A": true,
+        "D": true,
+        "R": true
+      },
+      "expected": {
+        "worlds": 2,
+        "satisfied": 1
+      }
+    },
+    {
+      "id": "S4",
+      "model": "supply",
+      "observed": {
+        "eligibleOther": false
+      },
+      "assume": {
+        "P": true,
+        "N": true,
+        "A": true,
+        "D": true,
+        "R": true
+      },
+      "expected": {
+        "worlds": 2,
+        "satisfied": 0
+      }
+    },
+    {
+      "id": "S5",
+      "model": "supply",
+      "observed": {
+        "eligibleOther": true
+      },
+      "assume": {
+        "P": true,
+        "N": true,
+        "A": true,
+        "D": true,
+        "R": true,
+        "B": true
+      },
+      "expected": {
+        "worlds": 1,
+        "satisfied": 1
+      }
+    },
+    {
+      "id": "S6",
+      "model": "supply",
+      "observed": {
+        "eligibleOther": true
+      },
+      "assume": {
+        "P": true,
+        "N": true,
+        "A": true,
+        "D": true,
+        "R": false,
+        "B": true
+      },
+      "expected": {
+        "worlds": 1,
+        "satisfied": 0
+      }
+    },
+    {
+      "id": "S7",
+      "model": "supply",
+      "observed": {
+        "eligibleOther": false
+      },
+      "assume": {
+        "P": true,
+        "N": false
+      },
+      "expected": {
+        "worlds": 16,
+        "satisfied": 16
+      }
+    },
+    {
+      "id": "S8",
+      "model": "supply",
+      "observed": {
+        "eligibleOther": false
+      },
+      "assume": {
+        "P": true,
+        "N": true,
+        "A": true,
+        "D": false,
+        "R": true
+      },
+      "expected": {
+        "worlds": 2,
+        "satisfied": 2
+      }
+    },
+    {
+      "id": "A1",
+      "model": "shared",
+      "observed": {
+        "sameActor": true
+      },
+      "assume": {},
+      "expected": {
+        "worlds": 8,
+        "satisfied": 3
+      }
+    },
+    {
+      "id": "A2",
+      "model": "shared",
+      "observed": {
+        "sameActor": false
+      },
+      "assume": {},
+      "expected": {
+        "worlds": 8,
+        "satisfied": 3
+      }
+    },
+    {
+      "id": "A3",
+      "model": "shared",
+      "observed": {
+        "sameActor": true
+      },
+      "assume": {
+        "P": true,
+        "N": true
+      },
+      "expected": {
+        "worlds": 2,
+        "satisfied": 1
+      }
+    },
+    {
+      "id": "A4",
+      "model": "shared",
+      "observed": {
+        "sameActor": true
+      },
+      "assume": {
+        "P": true,
+        "N": false
+      },
+      "expected": {
+        "worlds": 2,
+        "satisfied": 2
+      }
+    },
+    {
+      "id": "C1",
+      "model": "context",
+      "observed": {
+        "sameContext": false
+      },
+      "assume": {},
+      "expected": {
+        "worlds": 8,
+        "satisfied": 1
+      }
+    },
+    {
+      "id": "C2",
+      "model": "context",
+      "observed": {
+        "sameContext": true
+      },
+      "assume": {},
+      "expected": {
+        "worlds": 8,
+        "satisfied": 2
+      }
+    },
+    {
+      "id": "C3",
+      "model": "context",
+      "observed": {
+        "sameContext": false
+      },
+      "assume": {
+        "P": true,
+        "M": true
+      },
+      "expected": {
+        "worlds": 2,
+        "satisfied": 1
+      }
+    },
+    {
+      "id": "C4",
+      "model": "context",
+      "observed": {
+        "sameContext": false
+      },
+      "assume": {
+        "P": true,
+        "M": true,
+        "X": true
+      },
+      "expected": {
+        "worlds": 1,
+        "satisfied": 0
+      }
+    },
+    {
+      "id": "C5",
+      "model": "context",
+      "observed": {
+        "sameContext": false
+      },
+      "assume": {
+        "P": true,
+        "M": true,
+        "X": false
+      },
+      "expected": {
+        "worlds": 1,
+        "satisfied": 1
+      }
+    },
+    {
+      "id": "R1",
+      "model": "remedy",
+      "observed": {
+        "boundMatch": true
+      },
+      "assume": {},
+      "expected": {
+        "worlds": 16,
+        "satisfied": 7
+      }
+    },
+    {
+      "id": "R2",
+      "model": "remedy",
+      "observed": {
+        "boundMatch": false
+      },
+      "assume": {},
+      "expected": {
+        "worlds": 16,
+        "satisfied": 6
+      }
+    },
+    {
+      "id": "R3",
+      "model": "remedy",
+      "observed": {
+        "boundMatch": true
+      },
+      "assume": {
+        "P": true,
+        "T": true,
+        "O": false
+      },
+      "expected": {
+        "worlds": 2,
+        "satisfied": 1
+      }
+    },
+    {
+      "id": "R4",
+      "model": "remedy",
+      "observed": {
+        "boundMatch": false
+      },
+      "assume": {
+        "P": true,
+        "T": true,
+        "O": false
+      },
+      "expected": {
+        "worlds": 2,
+        "satisfied": 0
+      }
+    },
+    {
+      "id": "R5",
+      "model": "remedy",
+      "observed": {
+        "boundMatch": false
+      },
+      "assume": {
+        "P": true,
+        "T": true,
+        "O": true
+      },
+      "expected": {
+        "worlds": 2,
+        "satisfied": 2
+      }
+    }
+  ]
+}
