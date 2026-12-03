@@ -277,3 +277,16 @@ The bundle contains private consumer logs; retain offline and do not
 commit or publish them. Long-term retention requires user-side storage.
 No new native execution, release freeze, license clearance or migration.
 Local GitHub git transport still fails DNS.
+
+### Private CI execution path (2026-12-03)
+
+An isolated consumer work branch now contains a single-run workflow
+for the exact three S5 snapshots above, using the existing release gate.
+Initial workflow setup failed before a job started; the job environment
+context was corrected. The next actual CI run reached the credential
+preflight and stopped with exit 1 because the required read-only
+cross-repository secret was absent. All six verification stages were
+skipped. Private CI history remains in the consumer repository.
+Owner must configure the restricted read credential, then rerun the
+failed job. No integration receipt, additive freeze, distribution
+clearance, main consumer change or deployment claimed.
