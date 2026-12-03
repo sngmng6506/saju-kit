@@ -954,6 +954,57 @@ cross-method priority remain unavailable. Production, consumer pins
 and release gates unchanged.
 Reproduce: `node research/special-formation/useful-element-scope-audit-v1.mjs`.
 
+### D5-2 — explicit method objectives and dependency projection
+
+Implemented [useful-element-objectives-v1](research/special-formation/useful-element-objectives-v1.mjs)
+at `04a0b48436bbfb98a815b14479f67198e0897c7d`. Research-only
+companion computes the existing synthesis bundle and D3 scope for the
+same input, then emits local objective/condition/contact IDs. It accepts
+no supplied evidence, force or formation verdict. Balance candidate
+objectives bind ordinary applicability, assumed direction and effective
+action; pattern candidate objectives bind ordinary applicability,
+candidate applicability and joint-plan effectiveness. Climate groups
+retain exact required stems/visible occurrence IDs and baseline versus
+alternative scope; mediation and remedy retain existing path and
+threat/remedy identities. Their literal observations are not gated by
+ordinary applicability. All actual necessity, adequacy, effects, truth,
+usefulness and formation applicability are null. Scenario objective
+lists are review inventories, not a conjunction of mandatory objectives.
+Chart-wide requirements are shared references, not repeated votes.
+Exact pattern-climate contacts retain candidate/witness/anchor scope
+and actor endpoints, with group-objective references; deduplicate across
+direction branches. No new antagonism rules, effective force model,
+precedence, source conditions or final selection.
+
+Tests at `2629983735a53d58b6e9dc95452d617d6b010b60`; native Node
+22.16.0 isolated CI `ea5646eabd59f6a919e2088cdf9e1541c8858ac1`,
+[run 47087303124](https://github.com/sngmng6506/saju-kit/actions/runs/47087303124),
+job 144186706870, success. 95/95 tests, zero failed/skipped,
+8190.427342 ms; 47 distinct D3/D4-intake charts complete and hour-null
+(94 executions) and one provisional. 2824 objectives (164 balance,
+149 pattern,248 climate,385 mediation,1878 remedy),5647 unresolved
+condition records,185 scenarios with explicit ordinary-applicability
+review,17 distinct candidate-local possible contacts across 10 inputs
+(26 scenario references). Exact contact joins, local dependency
+references, branch scope, input nonmutation and clean worktree
+assertions passed. Repeated structural records, not independently
+verified objectives or effects. Provisional emits no objectives.
+The new cohort is not the full D5-1 cohort; no independent method gold,
+actual cross-method necessity/compatibility or empirical prediction.
+Production package, F3 output, consumer pins, H7/H8 and release gates
+unchanged.
+
+Next D5-3: investigate objective compatibility and antagonism with
+existing exact witness links (pattern-climate, mediation and remedy),
+not by elemental overlap or treating every chart-level objective
+as jointly required. Test identical actors versus alternative actors,
+shared threat versus different threat, and conditional alternatives
+without splicing mutually exclusive contexts. Identify what can be
+deduced structurally and what requires effective-force/necessity
+premises or independent source adjudication; no new universal veto,
+priority or numerical score. Reproduce:
+`node --test research/special-formation/useful-element-objectives-v1.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
