@@ -693,6 +693,47 @@ audit with the D3 uncertainty boundary, preserving frozen runtime,
 H7/H8, consumers and release gates. Reproduce:
 `node --test research/special-formation/cross-author-following-intake-v1.test.mjs`.
 
+### D4-1 — ordinary applicability native replay
+
+Implemented [ordinary-applicability-audit-v1](research/special-formation/ordinary-applicability-audit-v1.mjs)
+at `6ca673deea093db2f7ff4901e7e1b1f9c17a53e2`. Reuse fixed V4,
+separated decision and D3 scope; no new classification or authority.
+Preserve source claims separately while deduplicating exact charts.
+Dedicated read-only CI branch `work/d4-ordinary-applicability-native`
+at `a169a3eb58f5def379e6c09983c9e3c34cd692eb` contains only the added
+workflow relative to the audit commit. Native Node 22.16.0 run
+[47075864685](https://github.com/sngmng6506/saju-kit/actions/runs/47075864685),
+job 144146809550, success. D3 test glob: 172/172, zero failed/skipped,
+776.507576 ms. D4 audit and clean worktree assertions passed.
+Artifact 15702943661 (3660-byte ZIP), SHA256
+02207f84693c975c320edcb094c9c602d94c0743e041f9739690774daf6529b5.
+Actual log read; artifact retained in Actions, not separately downloaded.
+
+100 exposed baseline charts: 31 strong, 19 weak, 50 unresolved;
+48 agree, 2 disagree, identical historical directions and V4/separated
+direction/status/decision/season robustness/scope/assessment/hour parity.
+D3: 31 source claims on 29 distinct complete charts, no exact overlap
+with those 100; two duplicate pairs retained as distinct claims.
+Complete: 3 strong,14 weak,12 unresolved. Hour-null variants: 29/29
+unresolved. Cross-author positives (6): 2 strong,3 weak,1 unresolved;
+explicit exclusions (5): 0 strong,3 weak,2 unresolved. Contradictory
+base-text claim retained on X-K1; not pooled into a binary benchmark.
+V4 explicitly returns ordinary-chart-assumption/not-assessed for all;
+D3 selection and ordinary applicability remain unresolved.
+Provisional direction null. All input nonmutation and parity assertions
+passed. No independent accuracy or effective-force claims.
+
+Decision: do not promote weak/strong to ordinary applicability or treat
+unresolved D3 as evidence against special formation. No special-pattern
+veto can be justified from this comparison. D4-2: audit existing
+directional conflicts and no-ground cases from the 100-chart receipt,
+especially ZN02 and L82, using exact current V4 grounds and scenario
+diagnostics; distinguish observation inadequacy from model assumptions,
+and freeze fresh contrastive references before policy changes. Keep
+representative V4 and all production sources, H7/H8, consumer pins and
+release gates unchanged. D3 native research suite verified; full engine
+and consumer release gate not rerun in this CI.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
