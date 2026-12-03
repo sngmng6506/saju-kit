@@ -1,0 +1,22 @@
+name: D6 transit scope
+on:
+  push:
+    branches: [work/d6-transit-scope-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Native temporal and transit audit
+        run: |
+          node --test research/special-formation/transit-scope-audit-v1.test.mjs test/temporal-context.test.mjs test/transit-refactor.test.mjs test/useful-element-source-transit-v3.test.mjs test/climate-v3-authority-transit.test.mjs
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
