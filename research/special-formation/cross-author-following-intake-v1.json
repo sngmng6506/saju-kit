@@ -1,0 +1,307 @@
+{
+  "version": "cross-author-following-intake-v1",
+  "base": "3b53ab6eb33f19db01f667fc00d33a121e3f9adb",
+  "scope": "Source-first collector labels; purposive electronic text examples, not blinded independent gold. Source author is distinct from Ren but prior exposure and author confounding remain.",
+  "sources": {
+    "W": {
+      "author": "Wei Qianli",
+      "work": "千里命稿 外格篇",
+      "url": "https://www.quanxue.cn/qt_mingxiang/qianlimg/qianlimg11.html"
+    },
+    "XK": {
+      "author": "Xu Lewu commentary",
+      "work": "穷通宝鉴 五月庚金",
+      "url": "https://taoly.app/library/bazi/qiong-tong-bao-jian/069/"
+    },
+    "XF": {
+      "author": "Xu Lewu commentary",
+      "work": "造化元钥评注 八月丙火",
+      "url": "https://tianjihq.com/zh-CN/learn/books/zaohua-yuanyao/46"
+    },
+    "XR": {
+      "author": "Xu Lewu commentary as transcribed",
+      "work": "穷通宝鉴 正月壬水",
+      "url": "https://www.zgjm.wiki/a/202204/565127.html"
+    }
+  },
+  "sourceDifferences": [
+    "Wei explicitly includes weak-day construction for following output, unlike Ren's no universal weak-day requirement. This is a rule-level difference, not a demonstrated conflicting verdict on a shared output chart.",
+    "Zhang Nan Shenfeng Tongkao chapter on killing allows a fully unsupported yang day to follow, but distinguishes ordinary weak with heavy killing; Sanming Tonghui killing chapter states no peer/resource and an exception for yang wood. No universal polarity veto adopted."
+  ],
+  "additionalSources": [
+    "https://zh.wikisource.org/zh-hant/神峰通考",
+    "https://taodial.com/zh-hant/learn/classics/san-ming-tong-hui/read/082/"
+  ],
+  "exposureScope": [
+    {
+      "path": "docs/pattern-outcome-exposure-snapshot-v1.json",
+      "rows": 229
+    },
+    {
+      "path": "research/transformation/frozen-v5-exposure.json",
+      "rows": 178
+    },
+    {
+      "path": "research/force-sufficiency/qualitative-source-inventory-v1.json",
+      "rows": 37
+    },
+    {
+      "path": "research/force-sufficiency/role-context-contrast-v1.json",
+      "rows": 10
+    },
+    {
+      "path": "docs/strength-separated-decision-results.json",
+      "rows": 100
+    },
+    {
+      "path": "research/special-formation/following-intake-v1.json",
+      "rows": 20
+    }
+  ],
+  "cases": [
+    {
+      "id": "W-F1",
+      "pillars": [
+        "庚戌",
+        "乙酉",
+        "丙申",
+        "己丑"
+      ],
+      "source": "W",
+      "locator": "111–113",
+      "family": "follow-wealth",
+      "formation": "formed",
+      "note": "Resource combination and metal seasonal group.",
+      "alternateClaims": [],
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "W-F2",
+      "pillars": [
+        "戊申",
+        "辛酉",
+        "丁巳",
+        "辛丑"
+      ],
+      "source": "W",
+      "locator": "117–119",
+      "family": "follow-wealth",
+      "formation": "formed",
+      "note": "Metal triple group despite day branch fire.",
+      "alternateClaims": [],
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "W-K1",
+      "pillars": [
+        "戊戌",
+        "辛酉",
+        "乙酉",
+        "乙酉"
+      ],
+      "source": "W",
+      "locator": "131–133",
+      "family": "follow-officer-killing",
+      "formation": "formed",
+      "note": "Visible peer permitted without effective support.",
+      "alternateClaims": [],
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "W-O1",
+      "pillars": [
+        "丁卯",
+        "壬寅",
+        "癸卯",
+        "丙辰"
+      ],
+      "source": "W",
+      "locator": "146–148",
+      "family": "follow-output",
+      "formation": "formed",
+      "note": "Wood seasonal group, no metal resource; weak-day construction.",
+      "alternateClaims": [],
+      "validPillarParity": true,
+      "exposure": [
+        {
+          "inventory": "research/special-formation/following-intake-v1.json",
+          "id": "O01",
+          "kind": "exact"
+        }
+      ],
+      "independentGold": false
+    },
+    {
+      "id": "W-P1",
+      "pillars": [
+        "癸卯",
+        "乙卯",
+        "甲寅",
+        "乙亥"
+      ],
+      "source": "W",
+      "locator": "161–163",
+      "family": "follow-prosperity",
+      "formation": "formed",
+      "note": "Peer-led prosperity.",
+      "alternateClaims": [],
+      "validPillarParity": true,
+      "exposure": [
+        {
+          "inventory": "docs/pattern-outcome-exposure-snapshot-v1.json",
+          "id": [
+            "DW02"
+          ],
+          "kind": "exact"
+        },
+        {
+          "inventory": "research/force-sufficiency/qualitative-source-inventory-v1.json",
+          "id": "DW02",
+          "kind": "exact"
+        },
+        {
+          "inventory": "research/special-formation/following-intake-v1.json",
+          "id": "F06",
+          "kind": "exact"
+        }
+      ],
+      "independentGold": false
+    },
+    {
+      "id": "W-S1",
+      "pillars": [
+        "壬子",
+        "癸卯",
+        "甲子",
+        "甲子"
+      ],
+      "source": "W",
+      "locator": "175–177",
+      "family": "follow-strong",
+      "formation": "formed",
+      "note": "Joint resource and peer context.",
+      "alternateClaims": [],
+      "validPillarParity": true,
+      "exposure": [
+        {
+          "inventory": "docs/pattern-outcome-exposure-snapshot-v1.json",
+          "id": [
+            "release"
+          ],
+          "kind": "one-pillar-variant"
+        }
+      ],
+      "independentGold": false
+    },
+    {
+      "id": "X-K1",
+      "pillars": [
+        "己未",
+        "庚午",
+        "庚戌",
+        "壬午"
+      ],
+      "source": "XK",
+      "locator": "138–140",
+      "family": "follow-officer-killing",
+      "formation": "not-formed",
+      "note": "Xu explicitly rejects following; earlier base text calls it following killing. Preserve both.",
+      "alternateClaims": [
+        {
+          "author": "base text as transcribed",
+          "family": "follow-officer-killing",
+          "formation": "formed"
+        }
+      ],
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "X-K2",
+      "pillars": [
+        "丁卯",
+        "丙午",
+        "庚午",
+        "己卯"
+      ],
+      "source": "XK",
+      "locator": "141,156–158",
+      "family": "follow-officer-killing",
+      "formation": "not-formed",
+      "note": "Xu says visible Ji resource gains support in Wu month.",
+      "alternateClaims": [],
+      "validPillarParity": true,
+      "exposure": [
+        {
+          "inventory": "docs/pattern-outcome-exposure-snapshot-v1.json",
+          "id": [
+            "dtc-turbid-03"
+          ],
+          "kind": "one-pillar-variant"
+        }
+      ],
+      "independentGold": false
+    },
+    {
+      "id": "X-K3",
+      "pillars": [
+        "己丑",
+        "庚午",
+        "庚午",
+        "丁丑"
+      ],
+      "source": "XK",
+      "locator": "143",
+      "family": "follow-officer-killing",
+      "formation": "not-formed",
+      "note": "Xu cites usable hidden metal/water.",
+      "alternateClaims": [],
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "X-F1",
+      "pillars": [
+        "戊子",
+        "辛酉",
+        "丙申",
+        "己丑"
+      ],
+      "source": "XF",
+      "locator": "54–55",
+      "family": "follow-wealth",
+      "formation": "not-formed",
+      "note": "Xu explicitly says no wealth following despite rootless day, no complete metal group.",
+      "alternateClaims": [],
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "X-F2",
+      "pillars": [
+        "丙午",
+        "庚寅",
+        "壬午",
+        "壬寅"
+      ],
+      "source": "XR",
+      "locator": "132–136",
+      "family": "follow-wealth",
+      "formation": "not-formed",
+      "note": "Xu explicitly rejects following despite resource and peer described as rootless.",
+      "alternateClaims": [],
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    }
+  ]
+}
