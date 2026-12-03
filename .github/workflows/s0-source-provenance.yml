@@ -11,7 +11,6 @@ jobs:
     timeout-minutes: 15
     env:
       TZ: UTC
-      REPORT_DIR: ${{ runner.temp }}/saju-provenance
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,6 +24,8 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "6e8ab106812a9af04cb3ac41134601ab1344f1d1"
           test -z "$(git status --porcelain)"
+          export REPORT_DIR="$RUNNER_TEMP/saju-provenance"
+          echo "REPORT_DIR=$REPORT_DIR" >> "$GITHUB_ENV"
           mkdir -p "$REPORT_DIR"
           npm ci --ignore-scripts
           npm pack manseryeok@2.0.0 --ignore-scripts --json --pack-destination "$REPORT_DIR" > "$REPORT_DIR/npm-pack.json"
