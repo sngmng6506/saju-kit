@@ -1,0 +1,22 @@
+name: D6 witness changes
+on:
+  push:
+    branches: [work/d6-witness-changes-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Native witness scope and prior temporal regression
+        run: |
+          node --test research/special-formation/temporal-witness-changes-v1.test.mjs research/special-formation/temporal-witnesses-v1.test.mjs research/special-formation/temporal-changes-v1.test.mjs research/special-formation/temporal-objectives-v1.test.mjs research/special-formation/transit-scope-audit-v1.test.mjs test/pattern-outcome-v3.test.mjs test/pattern-outcome-v4.test.mjs test/pattern-outcome-v6.test.mjs test/pattern-outcome-v7.test.mjs
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
