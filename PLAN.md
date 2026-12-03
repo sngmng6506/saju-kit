@@ -339,6 +339,61 @@ is a genuinely missing representation. Independent source review and
 an observation-to-degree warrant remain necessary before any classifier.
 No runtime, public contract, release candidate or consumer change.
 
+### D2-4 — hidden access and grounded supply replay
+
+At `b80608c485c4dbd673274298efe459e5253db3a2`, executed the pinned
+stem/relative-force, formation, root-context and grounded-supply sources
+with their exact 18-module dependency closure in isolated V8. All nine
+complete and nine hour-null variants returned expected diagnostic/partial
+status, with exact target-edge parity between relative force and grounded
+supply (18/18), no effective supply, root effect or control promotion.
+The larger closure including hidden-access/output-demand/interposition
+and existing audit exceeded the tool call limit before execution; local
+git transport again failed DNS. No full native/V10 replay or new tests
+claimed. Reviewed existing hidden-access and branch-context contracts
+and tests directly: exact projection, same-element non-substitution,
+local physical donor, competing formations, same-branch non-action,
+and alternative-visible-action provenance are already represented.
+
+Joined the actual 81 complete hidden-participant output-to-killing
+actions against exact root-slot projection IDs and the existing visible
+control edge registry. 38 have at least one exact visible alternative,
+43 have none; alternatives deduplicate to 10 visible edges across
+chart-local identities. Distinct hidden participants per chart sum
+to 38 (25 with exact visible projection); states 15 uncontested substantial,
+12 clash-exposed, 11 residual-context. Eight additional same-branch
+output/killing pairs are contextual only, absent from the action graph.
+81 distinct chart-local graph-node relation identities in this role
+subset; no general claim that other role subsets never share nodes.
+Partial variants: 37 hidden actions, 11 with exact visible alternative
+(two distinct visible actions), 24 hidden participants (13 projected),
+11 uncontested substantial, 4 clash-exposed, 9 residual; 5 same-branch
+context pairs. No confirmed access, substitution or force follows.
+
+Missing visible triad contrast:
+- C1: hidden hour 壬 killing has no exact external projection, local
+  substantial observation; two 戊 output constituents are clash-exposed
+  despite both projecting to month 戊.
+- C3: four hidden output constituents are uncontested substantial but
+  none project to a visible stem; the two visible 壬 killing actors do
+  not establish a comparable hidden-output action.
+- C5: two hidden 甲 killing constituents lack exact projection; all four
+  participating hidden constituents are clash-exposed. Two 庚 output
+  constituents project to year/hour; this does not resolve branch clashes.
+
+Decision: current structural representation already covers these
+distinctions; no duplicate hidden-force engine or new numeric scoring.
+Remaining gap is a source-warranted mapping from contextual hidden access
+and role demand to restraint degree, not missing literal relations.
+Keep exact visible alternatives distinct from substitution, and do not
+infer inaccessible from no projection or ineffective from clash. D2-4
+targeted structural replay complete; no independent degree labels or
+new identification warrant. Next: freeze neutral chart-level source
+review tasks for excessive/shallow/adequate restraint (including disputed
+scope and C1/C2 paired context), or proceed to D3 H7 reconciliation
+without reopening unresolved H8 magnitude research. Existing runtime,
+frozen releases, consumer pins and approval gates unchanged.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
