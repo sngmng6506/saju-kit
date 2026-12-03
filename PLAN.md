@@ -90,9 +90,13 @@ and final categorical selection remain out of scope.
 
 ## S5 final acceptance (no further feature expansion)
 
-Run `npm run verify:release -- ../saju-release-final ../saju-friends-f4 ../rent-or-buy-kr-f4`
-from clean main. The six sequential stages retain disk logs, a native full
-summary and a final same-HEAD release summary. Fail fast on stage failure.
+Run `npm run verify:release` from a clean detached checkout of the exact
+notice-bearing candidate `50ef94737f9d71c404add98ffe402827a19100d6`, with
+both pinned consumer snapshots and a new external report directory. Follow
+[the exact-snapshot handoff](docs/library-performance.md#exact-snapshot-execution-powershell)
+or the documented private CI path; the later documentation-only main HEAD
+is not the candidate. The six sequential stages retain disk logs, a native
+full summary and a final same-HEAD release summary. Fail fast on stage failure.
 Only after actual successful receipts and measured performance review
 freeze an additive release SHA. Preserve original descriptive freeze.
 Rights clearance is separate; no publication or consumer deployment.
