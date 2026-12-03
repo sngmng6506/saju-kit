@@ -1,7 +1,6 @@
-import {getSaju} from '../../src/core/calendar.js';
 import {analyzeBranchGroupsV2} from '../../src/core/extended-relations.js';
 import {observeTransitLayers} from '../../src/features/transit/evidence.js';
-import {analyzeTemporalObjectives} from './temporal-objectives-v1.mjs';
+import {buildTemporalObjectivesPair} from './temporal-objectives-v1.mjs';
 
 const key=(...parts)=>JSON.stringify(parts);
 const groupKey=g=>key(g.type,g.members);
@@ -66,8 +65,7 @@ function snapshot(saju,b){
 // Only compute endpoints from a common birth, never trust caller evidence.
 // Endpoint comparison does not imply continuity at intermediate times.
 export function analyzeTemporalChanges({birth,birthBasis,gender,from,to}={}){
- const a=analyzeTemporalObjectives({birth,birthBasis,gender,target:from});
- const b=analyzeTemporalObjectives({birth,birthBasis,gender,target:to});
+ const {saju,a,b}=buildTemporalObjectivesPair({birth,birthBasis,gender,from,to});
  need(stamp(a.temporal.calendar.target)<=stamp(b.temporal.calendar.target),'reversed temporal interval');
  need(JSON.stringify(a.natal)===JSON.stringify(b.natal),'natal scope changed');
  const out={...base(),status:a.review.status,from:a.temporal.calendar.target,to:b.temporal.calendar.target,
@@ -75,7 +73,7 @@ export function analyzeTemporalChanges({birth,birthBasis,gender,from,to}={}){
   limitations:['endpoint-difference-not-continuous-history','missing-layer-not-absence','observed-membership-not-transformation','minimal-layer-set-not-effective-supply','no-effect-or-fortune-inference']};
  if(!a.temporal.observations||!b.temporal.observations)return out;
  out.status=a.review.status==='partial'||b.review.status==='partial'?'partial':'diagnostic';
- const saju=getSaju(birth),x=snapshot(saju,a),y=snapshot(saju,b);
+ const x=snapshot(saju,a),y=snapshot(saju,b);
  const left=index(x.groups,g=>g.id),right=index(y.groups,g=>g.id);
  const membership=diff([...left.keys()],[...right.keys()]);
  const retained=membership.retained.map(id=>{
