@@ -1,0 +1,441 @@
+{
+  "version": "ordinary-strength-contrast-intake-v1",
+  "base": "f52cd6a2ddf2c6a76e6fb24300a7063a66ce821e",
+  "policy": "strength-model-dependence-v1 at 537eafd48cfd1eae3503cee2e34f19849d474de7; no changes",
+  "selection": "Purposive electronic primary-text readings, selected for peripheral support, local-resource/pressure and nearby controls before replay. Not consecutive or blinded; some source contexts are not full ordinary-formation adjudications. No binary label from not-weak, balance or use-god alone. No new thresholds.",
+  "sources": {
+    "G2": {
+      "author": "Xu Lewu",
+      "chapter": "二月庚金",
+      "url": "https://taoly.app/library/bazi/qiong-tong-bao-jian/066/"
+    },
+    "F8": {
+      "author": "Xu Lewu",
+      "chapter": "八月丙火",
+      "url": "https://taoly.app/library/bazi/qiong-tong-bao-jian/032/"
+    },
+    "G11": {
+      "author": "Xu Lewu",
+      "chapter": "十一月庚金",
+      "url": "https://taoly.app/library/bazi/qiong-tong-bao-jian/075/"
+    },
+    "G5": {
+      "author": "Xu Lewu",
+      "chapter": "五月庚金",
+      "url": "https://luckclub.cn/bazi/004/069/"
+    },
+    "R18": {
+      "author": "Ren Tieqiao",
+      "chapter": "中和",
+      "url": "https://taodial.com/zh-hant/learn/classics/di-tian-sui/read/018/"
+    },
+    "R22b": {
+      "author": "Ren Tieqiao",
+      "chapter": "傷官續一",
+      "url": "https://www.chenshupaipan.com/books/11719/9056.html"
+    }
+  },
+  "exposureScope": [
+    {
+      "path": "docs/strength-separated-decision-results.json",
+      "rows": 100
+    },
+    {
+      "path": "docs/pattern-outcome-exposure-snapshot-v1.json",
+      "rows": 229
+    },
+    {
+      "path": "research/transformation/frozen-v5-exposure.json",
+      "rows": 178
+    },
+    {
+      "path": "research/force-sufficiency/qualitative-source-inventory-v1.json",
+      "rows": 37
+    },
+    {
+      "path": "research/force-sufficiency/role-context-contrast-v1.json",
+      "rows": 10
+    },
+    {
+      "path": "research/special-formation/following-intake-v1.json",
+      "rows": 20
+    },
+    {
+      "path": "research/special-formation/cross-author-following-intake-v1.json",
+      "rows": 11
+    }
+  ],
+  "cases": [
+    {
+      "id": "Q1",
+      "pillars": [
+        "庚申",
+        "己卯",
+        "庚寅",
+        "丁丑"
+      ],
+      "source": "G2",
+      "locator": "161–166",
+      "reference": "strong",
+      "basis": "context-explicit",
+      "note": "Xu jointly describes both charts as covertly strong; peer and peripheral root.",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "Q2",
+      "pillars": [
+        "庚午",
+        "己卯",
+        "庚子",
+        "甲申"
+      ],
+      "source": "G2",
+      "locator": "165–166",
+      "reference": "strong",
+      "basis": "context-explicit",
+      "note": "Same paired commentary; hour root and year peer.",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "Q3",
+      "pillars": [
+        "辛酉",
+        "辛卯",
+        "庚寅",
+        "丁亥"
+      ],
+      "source": "G2",
+      "locator": "176–178",
+      "reference": null,
+      "basis": "unlabeled",
+      "note": "Analogical treatment, no explicit direction for this chart; year root and peers.",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "Q4",
+      "pillars": [
+        "丙寅",
+        "丁酉",
+        "丙辰",
+        "丁酉"
+      ],
+      "source": "F8",
+      "locator": "145–149",
+      "reference": null,
+      "basis": "unlabeled",
+      "note": "Author notes year root but no explicit directional classification.",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "Q5",
+      "pillars": [
+        "丁酉",
+        "己酉",
+        "丙申",
+        "丁酉"
+      ],
+      "source": "F8",
+      "locator": "157–161",
+      "reference": "weak",
+      "basis": "explicit",
+      "note": "Two visible peers, no usable root according to Xu.",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "Q6",
+      "pillars": [
+        "丙申",
+        "丁酉",
+        "丙戌",
+        "乙未"
+      ],
+      "source": "F8",
+      "locator": "163–166",
+      "reference": "strong",
+      "basis": "context-explicit",
+      "note": "Day storage root and resource support; fire described as strong.",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "Q7",
+      "pillars": [
+        "丁丑",
+        "己酉",
+        "丙午",
+        "己丑"
+      ],
+      "source": "F8",
+      "locator": "168–170",
+      "reference": "strong",
+      "basis": "context-explicit",
+      "note": "Fire described as strong, central day branch root.",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "Q8",
+      "pillars": [
+        "辛巳",
+        "丁酉",
+        "丙寅",
+        "己亥"
+      ],
+      "source": "F8",
+      "locator": "176–178",
+      "reference": "strong",
+      "basis": "explicit",
+      "note": "Xu explicitly describes strong day using wealth; year root and month peer.",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "Q9",
+      "pillars": [
+        "乙丑",
+        "丁亥",
+        "庚子",
+        "壬午"
+      ],
+      "source": "G11",
+      "locator": "129–131",
+      "reference": "weak",
+      "basis": "explicit",
+      "note": "Weak metal explicitly stated; chapter month differs from example month, retained as example.",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "Q10",
+      "pillars": [
+        "己卯",
+        "丙子",
+        "庚寅",
+        "辛巳"
+      ],
+      "source": "G11",
+      "locator": "162–164",
+      "reference": "weak",
+      "basis": "context-explicit",
+      "note": "Commentary contrasts strong fire with declining day metal, resource needed.",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "R1",
+      "pillars": [
+        "己酉",
+        "丙子",
+        "癸未",
+        "戊午"
+      ],
+      "source": "R18",
+      "locator": "283–287",
+      "reference": "weak",
+      "basis": "explicit",
+      "note": "Seasonal strength overturned by wealth and killing.",
+      "validPillarParity": true,
+      "exposure": [
+        {
+          "inventory": "docs/strength-separated-decision-results.json",
+          "id": "DH02",
+          "kind": "exact"
+        },
+        {
+          "inventory": "docs/pattern-outcome-exposure-snapshot-v1.json",
+          "id": [
+            "DH02",
+            "DH02"
+          ],
+          "kind": "exact"
+        },
+        {
+          "inventory": "research/transformation/frozen-v5-exposure.json",
+          "id": "fixture:formation-context.test.mjs:1",
+          "kind": "exact"
+        },
+        {
+          "inventory": "research/transformation/frozen-v5-exposure.json",
+          "id": "fixture:integration.test.mjs:2",
+          "kind": "exact"
+        },
+        {
+          "inventory": "research/transformation/frozen-v5-exposure.json",
+          "id": "fixture:source-arguments.test.mjs:0",
+          "kind": "exact"
+        }
+      ],
+      "independentGold": false
+    },
+    {
+      "id": "R2",
+      "pillars": [
+        "辛巳",
+        "甲午",
+        "癸卯",
+        "癸亥"
+      ],
+      "source": "R18",
+      "locator": "272–277",
+      "reference": null,
+      "basis": "balance",
+      "note": "Author describes balanced context, no binary strength label.",
+      "validPillarParity": true,
+      "exposure": [
+        {
+          "inventory": "docs/pattern-outcome-exposure-snapshot-v1.json",
+          "id": [
+            "DH01"
+          ],
+          "kind": "exact"
+        }
+      ],
+      "independentGold": false
+    },
+    {
+      "id": "R3",
+      "pillars": [
+        "癸亥",
+        "辛酉",
+        "戊申",
+        "己未"
+      ],
+      "source": "R22b",
+      "locator": "10,21–23",
+      "reference": null,
+      "basis": "unlabeled",
+      "note": "Rooted hour peer used, direction only inferred from section heading; no binary label.",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "R4",
+      "pillars": [
+        "己未",
+        "癸酉",
+        "戊戌",
+        "庚申"
+      ],
+      "source": "R22b",
+      "locator": "10,25–26",
+      "reference": null,
+      "basis": "unlabeled",
+      "note": "Peer used against heavy metal, no direct day direction.",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "R5",
+      "pillars": [
+        "庚午",
+        "己卯",
+        "壬申",
+        "己酉"
+      ],
+      "source": "R22b",
+      "locator": "10,63–65",
+      "reference": "strong",
+      "basis": "explicit",
+      "note": "Day explicitly vigorous with resource and officer rooted.",
+      "validPillarParity": true,
+      "exposure": [
+        {
+          "inventory": "docs/strength-separated-decision-results.json",
+          "id": "R10",
+          "kind": "exact"
+        },
+        {
+          "inventory": "docs/pattern-outcome-exposure-snapshot-v1.json",
+          "id": [
+            "R10",
+            "R10"
+          ],
+          "kind": "exact"
+        }
+      ],
+      "independentGold": false
+    },
+    {
+      "id": "R6",
+      "pillars": [
+        "己卯",
+        "庚午",
+        "甲寅",
+        "丁卯"
+      ],
+      "source": "R22b",
+      "locator": "10,50–52",
+      "reference": "strong",
+      "basis": "explicit",
+      "note": "Day strong despite summer; explicit root context.",
+      "validPillarParity": true,
+      "exposure": [
+        {
+          "inventory": "docs/strength-separated-decision-results.json",
+          "id": "R09",
+          "kind": "exact"
+        },
+        {
+          "inventory": "docs/pattern-outcome-exposure-snapshot-v1.json",
+          "id": [
+            "R09",
+            "R09"
+          ],
+          "kind": "exact"
+        }
+      ],
+      "independentGold": false
+    },
+    {
+      "id": "Q11",
+      "pillars": [
+        "壬午",
+        "丙午",
+        "庚寅",
+        "庚辰"
+      ],
+      "source": "G5",
+      "locator": "52–54",
+      "reference": null,
+      "basis": "not-weak",
+      "note": "Not weak is not equivalent to strong.",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "Q12",
+      "pillars": [
+        "庚申",
+        "壬午",
+        "庚寅",
+        "壬午"
+      ],
+      "source": "G5",
+      "locator": "37–39",
+      "reference": null,
+      "basis": "unlabeled",
+      "note": "Year peer and principal root; no explicit strength statement.",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    }
+  ]
+}
