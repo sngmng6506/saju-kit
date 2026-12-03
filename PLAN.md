@@ -452,6 +452,48 @@ mixed-role F08, and genuine/false ambiguity; then independently
 source-adjudicated contrasts before any authority. Keep D2 and H8
 sufficiency boundary; empirical prediction remains unvalidated.
 
+### D3-2 — formation-scope research projection
+
+Implemented [formation-scope-v1](research/special-formation/formation-scope-v1.mjs)
+at `6ac426e9a67c0ae43b3ce4360af90fdeeb83adf5`. Research-only, outside
+package files/exports; existing production modules unchanged. Reuse one
+request-local element observation, core stem/relative-force/formation
+owners, contextual roots and grounded supply. Retain occurrence identities,
+physical graph nodes, exact projections, local root state, action blockers
+and day support references. No new magnitude, source voting or thresholds.
+
+Ten hypothesis records (ordinary, seven following families, huaqi,
+false-follow) expose focus and other actors, incident action IDs and
+unresolved obligations. These are inquiry categories, not positive
+formation candidates. Huaqi references observed day-involving stem pairs
+only; H7 actual policy is not invoked. False-follow is a review dimension,
+not a mutually exclusive categorical label; no ordinary override.
+Provisional birth returns no hypotheses, absent birthBasis rejects;
+partial absence remains unknown. No private birth metadata returned.
+
+Executed the proposed module with the 18 exact existing dependencies
+at `d0dc9069705a3c5e57484facce1303141ad5ba5f` in an isolated V8 loader
+before the commit. All 40 complete/hour-null intake variants passed
+scope, identity, action endpoint/reference, nonmutation and closed
+authority assertions: 527 actor records, 2209 action records, 400
+unresolved hypotheses, 5 day-pair references across variants. Four
+complete output-context charts (O02/O03/O04/O05) retain uncontested
+substantial day roots; no blanket root-exclusion criterion. Provisional
+and missing-basis checks passed. Added 42 native test cases at
+`b843b612c1b79e85f08e42283ed95477e23f116b`; native test runner not
+executed here. Counts are repeated chart-local records, not independent
+observations or accuracy. The initial execution used the proposed source,
+not a fresh post-commit native checkout.
+
+Next D3-3: improve the obligation-to-evidence contract (current focus
+lists are not premise evaluations), explicitly separate false-follow
+quality from family, bind exact flow/pressure and root-slot references,
+and test weak ordinary negative controls and mixed-role ambiguities.
+Before any source-specific rule, require independent adjudication and
+freeze of positive/negative/disputed labels. Keep H7/H8 and all consumer
+release gates unchanged. Reproduce with
+`node --test research/special-formation/formation-scope-v1.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
