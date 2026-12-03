@@ -7,7 +7,7 @@ clearance. The package remains private; no owner license is granted here.
 | Material | Exact repository evidence | External source / status |
 | --- | --- | --- |
 | Solar-term table, 1899–2101 | src/data/solar-terms.js; scripts/build-calendar-data.mjs | manseryeok 2.0.0, with lunar-javascript minute correction according to generator comments. MIT reported by upstream; exact incorporated lunar-javascript revision and license notice still need verification. |
-| Lunar month table | src/data/lunar-months.js; same generator | manseryeok 2.0.0 identifies KASI lunar calendar data; official API catalog lists no restriction on permitted use. Confirm original extraction/coverage and retain provenance. |
+| Lunar month table | src/data/lunar-months.js; same generator | manseryeok 2.0.0; its pinned README distinguishes KASI lunar API data through 2049 from astronomical computation (6tail) in 2050–2100. Official API catalog lists no restriction on permitted use. Confirm extraction/coverage and downstream terms; see exact-package follow-up below. |
 | Build-only package | package-lock.json | manseryeok 2.0.0; MIT metadata; pinned npm integrity below. No runtime dependency. |
 | KASI reference fixtures | test/fixtures/kasi-solar-terms.json; kasi-lunar.json | Almanac cross-checks for selected years/dates, not an exhaustive independent calendar validation; exact almanac/fixture reuse terms still need review. Fixtures are not included by the package files allowlist. |
 | Traditional rule tables and research fixtures | NATAL_METHOD.md, MOVE_RULES.md, domain catalogs, per-rule source references | Distinguish traditional factual correspondences from modern translations, annotations, editions, copied tables and curated datasets. References do not grant permission. Review text/data lineage before distribution. |
@@ -72,3 +72,60 @@ and prior APIs intact. No categorical strength/pattern/useful-element
 promotion or special formations in this extension. The S0 engineering
 inventory is complete; raw receipt collection and rights clearance
 remain explicit outstanding release prerequisites.
+
+## S0 exact-package reproduction (2026-12-03)
+
+Candidate `6e8ab106812a9af04cb3ac41134601ab1344f1d1`.
+[CI run 47004555561](https://github.com/sngmng6506/saju-kit/actions/runs/47004555561)
+executed on Linux / Node 22.16.0, TZ=UTC. npm ci --ignore-scripts and
+npm pack manseryeok@2.0.0 succeeded; actual archive SHA-512 equals the
+lockfile integrity above. The installed archive contains an MIT LICENSE
+with copyright (c) 2025 Yoohyojun. This is the upstream package's notice,
+not a license grant for saju-kit. The README in this exact version
+distinguishes lunar API data (1391–2049) from 6tail astronomical
+computation (2050–2100); do not characterize the whole generated table
+as direct KASI data. Exact 6tail revision/notice and data lineage remain
+unresolved.
+
+The existing generator reproduced both checked-in tables byte-for-byte
+(203 solar-term years, 2,498 lunar month entries); git diff and clean
+worktree checks passed. SHA-256 of each unchanged file:
+
+- solar-terms.js: `f55f52e78ea08d2bcb6c4d434bb3134d18d9ec0e1b811bafca464d917af6e0b4`
+- lunar-months.js: `cf7820b8c46de3048f032e40dc85a743c5dfa25cd863f2cbd46b41e67594df2d`
+
+[Evidence archive](https://github.com/sngmng6506/saju-kit/actions/runs/47004555561/artifacts/15670948578)
+SHA-256 `fb7fbda9be68cf4f2faa0ae51e0790fcb750ed0cf6f5ad40142f3867f1987153`;
+includes exact upstream license, package integrity and before/after
+hashes. CI retention seven days. Initial workflow configuration failed
+before execution; corrected runner path setup passed. No runtime files
+changed. Reproduction is not independent astronomical validation or
+rights clearance. Preserve all applicable notices in future distributions;
+owner license, underlying third-party terms, modern-text/fixture rights,
+and original frozen release receipts remain outstanding.
+
+### Captured upstream license (manseryeok 2.0.0)
+
+```text
+MIT License
+
+Copyright (c) 2025 Yoohyojun
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

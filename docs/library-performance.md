@@ -121,3 +121,12 @@ consumer-wide release check remains blocked outside the engine scope.
 The monolithic verify:release runner was not executed; do not fabricate
 its summary from separate runs. This records distributed evidence, not
 a new frozen release, rights clearance or deployment authorization.
+
+P0-9: downloaded the three original CI archives and cross-checked candidate
+and consumer identity, both clean states, all 47 named successful job
+receipts, 187 distinct test paths (tree count and list fingerprint),
+16 required package paths, seven measured digest pairs and both unique
+consumer PASS receipts. The movement-only static dependency closure was
+20 files rather than all 316 source files, with zero changed outputs in
+630 cases / 47,998 annual rows. This supports narrow consumer snapshots,
+not a change to the current pins. No synthetic monolithic receipt.

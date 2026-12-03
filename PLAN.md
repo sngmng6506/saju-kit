@@ -71,12 +71,12 @@ judgment authority. [S0 provenance and receipt checks](docs/source-provenance.md
 
 | Gate | Scope | State |
 | --- | --- | --- |
-| S0 | Source/data rights inventory and frozen release receipt check | Engineering inventory implemented; exact notices, owner rights and raw receipts pending |
-| S1 | Opt-in unified API and result contract | Implemented; native verification pending |
-| S2 | TypeScript public types and API guide | Implemented; compiler/native verification pending |
-| S3 | Month/day temporal observations | Implemented; native verification pending |
-| S4 | Independent traditional shinsal observations | Implemented; native verification pending |
-| S5 | Measured performance and packaging | Package entries and benchmark implemented; native measurement and final verification pending |
+| S0 | Source/data rights inventory and frozen release receipt check | Pinned package integrity, MIT notice and calendar reproduction verified; other rights and original frozen receipts pending |
+| S1 | Opt-in unified API and result contract | Implemented; candidate native gate passed |
+| S2 | TypeScript public types and API guide | Implemented; candidate compiler and native gate passed |
+| S3 | Month/day temporal observations | Implemented; candidate native gate passed |
+| S4 | Independent traditional shinsal observations | Implemented; candidate native gate passed |
+| S5 | Measured performance and packaging | Package/native/benchmark passed; final release acceptance pending |
 
 Rights clearance and release receipt evidence remain explicit external
 prerequisites for public/commercial redistribution. Additive development
@@ -91,6 +91,15 @@ summary and a final same-HEAD release summary. Fail fast on stage failure.
 Only after actual successful receipts and measured performance review
 freeze an additive release SHA. Preserve original descriptive freeze.
 Rights clearance is separate; no publication or consumer deployment.
+
+At candidate `6e8ab106812a9af04cb3ac41134601ab1344f1d1`, actual distributed
+CI and original receipt cross-checks passed for the engine and both scoped
+consumer verifiers. See [measured results](docs/library-performance.md)
+and [source reproduction](docs/source-provenance.md). No monolithic
+release summary was produced. A consumer-wide non-engine release gate
+failed; private details remain in that consumer. The monolithic gate,
+rights, and any migration/deployment decisions remain open. Do not resume
+feature or judgment expansion to fill these gaps.
 
 ## Historical next steps after the refactoring gate
 
