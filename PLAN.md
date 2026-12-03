@@ -844,6 +844,57 @@ diagnostic boundary and proceed D5. No additional threshold search,
 no production policy/consumer/H7/H8/release-gate changes.
 Reproduce: `node research/special-formation/strength-model-dependence-v1.mjs`.
 
+### D4-4 — frozen fresh contrasts and directional closeout
+
+Source-first [contrast intake](research/special-formation/ordinary-strength-contrast-intake-v1.json)
+at `44006c92768031ba73cb6651efa0fae75907ccc1`: 18 examples from
+Xu's Qiongtong Baojian commentary and Ren's Zhonghe/Shangguan chapters;
+18/18 sexagenary pillar-parity checks (not full calendar authentication).
+Seven strong, four weak and seven nondirectional (including Q11
+not-weak, R2 balance). Seven-inventory scan: four exact exposed
+(R1/DH02,R2/DH01,R5/R10,R6/R09), zero near-only, 14 unmatched.
+Unmatched: five strong, three weak, six nondirectional. No independent
+annotation or authenticated print edition; purposive source selection
+and ordinary applicability not independently established.
+
+[Replay](research/special-formation/ordinary-strength-contrast-replay-v1.mjs)
+at `5634690f3ec5290938424a0f3cef13a85d370b0f`, reusing unchanged D4-3
+challenge evaluator and actual V4-equivalent separated policy. Native
+Node 22.16.0, CI `295f3b53d89de1a07fd77647ac713ea59a76996c`,
+[run 47085078072](https://github.com/sngmng6506/saju-kit/actions/runs/47085078072),
+job 144178846004 success: all 18 executed, input nonmutation, closed
+authority, suppression-only and clean worktree assertions passed.
+Artifact 15706644570 (1431-byte ZIP), SHA256
+3c976c8781bf033afd7c838a8143601839f49ab9f06e4c2048f17b1dbc949a5b;
+actual job log read, artifact not separately downloaded.
+
+Eight unmatched directional references: fixed/A/B/A-or-B all 3 agree,
+0 disagree, 5 abstain. All three weak references match, all five
+strong references abstain. No matching hypothesis lost or mismatch
+withheld. Across 14 unmatched charts A eligible 0, B eligible 7
+(including four nondirectional); neither challenge triggers. Three
+shared peripheral principal-slot contexts Q2 (strong), R3/R4
+(nondirectional) are already unresolved. No labeled weak counterexample
+with that precise shared-slot condition was secured. Q11 has a
+not-weak source statement but a weak V4 hypothesis; retain as a
+qualitative tension outside the binary denominator. Do not silently
+treat not-weak as strong or omit it from follow-up scope.
+Thus this corpus adds no test of veto efficacy; zero observed errors
+does not validate either challenge. Do not activate A/B or widen root
+thresholds. D4 directional research closed at diagnostic boundary;
+D3 applicability, effective force and all downstream authority remain
+unresolved. Resume only with fresh independently adjudicated
+trigger-enriched contrasts and justified observation-to-predicate bridge.
+
+Next D5-1: audit existing useful-element synthesis (balance/pattern/
+climate), especially whether conditional strength and unresolved
+formation are propagated consistently into each method, candidate
+scope, priority and actual useful/favorable/unfavorable decisions.
+Reuse existing owners, avoid duplicating F3 or H7/H8; do not authorize
+a new final selection from mere observations. Existing production,
+consumer pins and release gates unchanged.
+Native reproduction: `node research/special-formation/ordinary-strength-contrast-replay-v1.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
