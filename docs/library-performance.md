@@ -203,5 +203,59 @@ retain the real release-summary.json, native summary and stage logs.
 Confirm both consumer receipt SHAs match the intended snapshots and
 engine before/after HEAD matches the intended release SHA before
 freezing. Preserve raw archives outside seven-day CI retention.
-Local GitHub clone is DNS-blocked; no new execution or receipt claimed.
+### Exact-snapshot execution (PowerShell)
+
+From the common parent of three existing, authenticated clones. Use
+new worktree/report paths; do not delete or reset existing checkouts.
+The release target below is the already tested notice-bearing candidate;
+the subsequent three commits through `71599f8` modify only PLAN.md
+and two docs. Running a documentation HEAD instead would require
+receipts naming that different SHA.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$base = (Get-Location).Path
+$engine = '50ef94737f9d71c404add98ffe402827a19100d6'
+$friends = 'c9aaa67f636d190bfca02b914b0ca5ee75547ba1'
+$rent = '878e037abce50c2ca6d21fea6d5086d4a01cfb14'
+$inputs = @(
+    @{ Repo = 'saju-kit'; Work = 's5-kit'; Sha = $engine },
+    @{ Repo = 'saju-friends'; Work = 's5-friends'; Sha = $friends },
+    @{ Repo = 'rent-or-buy-kr'; Work = 's5-rent'; Sha = $rent }
+)
+$report = Join-Path $base 's5-final-report'
+if (Test-Path $report) { throw 'Report directory already exists' }
+foreach ($item in $inputs) {
+    if (Test-Path (Join-Path $base $item.Work)) {
+        throw "Worktree path already exists: $($item.Work)"
+    }
+}
+foreach ($item in $inputs) {
+    git -C $item.Repo fetch origin
+    if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }
+    $work = Join-Path $base $item.Work
+    git -C $item.Repo worktree add --detach $work $item.Sha
+    if ($LASTEXITCODE -ne 0) { throw 'Worktree creation failed' }
+    $actual = git -C $work rev-parse HEAD
+    if ($LASTEXITCODE -ne 0 -or $actual -ne $item.Sha) {
+        throw 'Unexpected checkout identity'
+    }
+}
+Push-Location (Join-Path $base 's5-kit')
+try {
+    npm run verify:release -- $report (Join-Path $base 's5-friends') (Join-Path $base 's5-rent')
+    if ($LASTEXITCODE -ne 0) { throw 'Release gate failed; preserve logs' }
+} finally { Pop-Location }
+$r = Get-Content (Join-Path $report 'release-summary.json') -Raw | ConvertFrom-Json
+if ($r.passed -ne $true -or $r.head -ne $engine -or
+    $r.finalHead -ne $engine -or $r.consumers.friends.consumerSha -ne $friends -or
+    $r.consumers.rent.consumerSha -ne $rent) {
+    throw 'Release receipt identity or result mismatch'
+}
+```
+
+Archive the entire report externally, not only its summary. Inspect
+measured benchmark results before any additive freeze. This command
+sequence is a handoff, not an executed receipt: local git ls-remote
+still fails DNS and PowerShell execution has not been tested here.
 No source, consumer pin, license or deployment changes.
