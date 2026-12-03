@@ -1452,6 +1452,69 @@ parity, with no global cache or new authority. Full release gate
 and independent adjudication remain pending.
 Reproduce: `node research/special-formation/benchmark-research-bundles-v1.mjs`.
 
+### D7-2 — lossless compact witness-delta transport
+
+Implemented [compact-witness-delta-v1](research/special-formation/compact-witness-delta-v1.mjs)
+at `482882a1891689abf4ca09729132a234b6d2e307`, actor-local partition
+ordering correction `4fe60fc31a421b994ad34c8e49b098777478027c`.
+Versioned research-only codec for canonical JSON of D6 witness
+changes. Intern actor/layer/kind and witness/context identities;
+one shared contact row per exact canonical ID across endpoints.
+Reconstruct contact and context IDs from original identity fields;
+retain endpoint and actor-local ordering, mandatory/alternative/
+exception scope, evidence and all unresolved values. Contexts
+reference local indices, not inferred effects or independent supply.
+Decoder rejects unknown schema/version, malformed indices, duplicate
+records, nonmatching ordered partitions and authority changes;
+not authentication of underlying natal evidence or a hardened
+untrusted-network decoder. No new decision policy. Canonical JSON
+contract, not arbitrary JS object identity/alias preservation.
+
+Tests `6cbdf1b497c4e8d5415af7ff8abf66099719e3a1`. Native Node
+22.16.0 CI `412045a0dd8d5bfce483fc347e9a4065f52b1120`,
+[run 47107923122](https://github.com/sngmng6506/saju-kit/actions/runs/47107923122),
+job 144258560133 success: 10/10 tests, zero failed/skipped,
+2871.66744 ms, clean worktree. Artifact 15720097286 (1096-byte ZIP),
+SHA256 934f4163d9b3de89b82bed8ebb0afe5deadc2a6d7e5a8c25a21a64a80b4b176b;
+actual job log read, archive not separately downloaded.
+Five D7-1 fixtures plus three D6-5 calendar-realizable controls,
+same-endpoint/no-decade and malformed-packet tests. All nine valid
+roundtrips byte-identical canonical JSON, deep equality, deterministic
+re-encode, no mutation; endpoint copies independently mutable.
+Eight measured fixtures, ten codec timings each (excluding inference,
+wire serialization/parsing and gzip). Same five raw sizes as D7-1.
+
+| Fixture | raw JSON bytes | compact JSON bytes | raw gzip bytes | compact gzip bytes |
+| --- | ---: | ---: | ---: | ---: |
+| complete-a | 681269 | 55065 | 15508 | 3154 |
+| complete-b | 166749 | 18335 | 5204 | 1940 |
+| complete-c | 211783 | 27861 | 5869 | 2189 |
+| partial | 245260 | 28740 | 6334 | 2086 |
+| provisional | 520 | 574 | 316 | 334 |
+| secondary | 1075863 | 67421 | 26175 | 3759 |
+| regulation | 723031 | 54282 | 17562 | 3157 |
+| winter | 472968 | 38691 | 12781 | 2861 |
+
+Three complete baseline mean raw 353267 to 33753.67 bytes
+(90.45% reduction, 10.47x smaller), gzip 8860.33 to 2427.67
+(72.60% reduction). Mean of per-fixture median encode/decode
+0.449/1.971 ms, no inference speedup demonstrated. Provisional
+wrapper increases 54 raw/18 gzip bytes; prefer original payload
+for tiny unavailable results if a future negotiated transport is
+needed. Scope limited to D6 witness delta, not all D5/D6 or public
+analysis payloads. No public package changes, no release or consumer
+migration. Optional consumer summary remains a separate lossy view.
+
+Next D7-3: remove repeated natal inference within the two-endpoint
+research request by sharing a single request-local natal bundle.
+Preserve exact original endpoint and comparison JSON, including
+birth-aware V10, missing/provisional/hour/decade scope, boundary and
+error ordering where applicable. Compare independently computed
+legacy endpoints against optimized composition, measure paired
+runtime/heap after parity, no global cache or false equivalence
+with public V4. Only then consider summary schema / release candidate.
+Reproduce: `node --test research/special-formation/compact-witness-delta-v1.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
