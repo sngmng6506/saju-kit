@@ -1,0 +1,353 @@
+{
+  "version": "d3-following-intake-v1",
+  "base": "64ff525b6923e6c15c0f3c4bd5993c83932c6644",
+  "scope": "purposive Ren commentary intake, not independent gold; chapter context not genuine/false binary label; no engine outputs consulted before freeze",
+  "sources": {
+    "follow": "https://www.diancangwang.cn/xuanxuewushu/d5b321f230c0/4f1256cc5208.html",
+    "false-follow": "https://www.diancangwang.cn/xuanxuewushu/d5b321f230c0/b3d64b11bdc5.html",
+    "following-output": "https://taodial.com/zh-hans/learn/classics/di-tian-sui/read/050/"
+  },
+  "exposureScope": [
+    {
+      "path": "docs/pattern-outcome-exposure-snapshot-v1.json",
+      "rows": 229
+    },
+    {
+      "path": "research/transformation/frozen-v5-exposure.json",
+      "rows": 178
+    },
+    {
+      "path": "research/force-sufficiency/qualitative-source-inventory-v1.json",
+      "rows": 37
+    },
+    {
+      "path": "research/force-sufficiency/role-context-contrast-v1.json",
+      "rows": 10
+    },
+    {
+      "path": "docs/strength-separated-decision-results.json",
+      "rows": 100
+    }
+  ],
+  "cases": [
+    {
+      "id": "F01",
+      "pillars": [
+        "戊戌",
+        "丙辰",
+        "乙未",
+        "丙戌"
+      ],
+      "sourceChapter": "follow",
+      "collectorFamily": "wealth",
+      "collectorNote": "literal day roots explicitly discussed",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "F02",
+      "pillars": [
+        "壬寅",
+        "壬寅",
+        "庚寅",
+        "戊寅"
+      ],
+      "sourceChapter": "follow",
+      "collectorFamily": "wealth",
+      "collectorNote": "visible resource is described as ineffective",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "F03",
+      "pillars": [
+        "丙寅",
+        "庚寅",
+        "壬午",
+        "乙巳"
+      ],
+      "sourceChapter": "follow",
+      "collectorFamily": "wealth",
+      "collectorNote": "visible resource subject to control",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "F04",
+      "pillars": [
+        "丁卯",
+        "壬寅",
+        "庚午",
+        "丙戌"
+      ],
+      "sourceChapter": "follow",
+      "collectorFamily": "officer-killing",
+      "collectorNote": "source depends on branch formation and non-day transformation",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "F05",
+      "pillars": [
+        "辛巳",
+        "辛丑",
+        "乙酉",
+        "乙酉"
+      ],
+      "sourceChapter": "follow",
+      "collectorFamily": "officer-killing",
+      "collectorNote": "visible peer and metal group",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "F06",
+      "pillars": [
+        "癸卯",
+        "乙卯",
+        "甲寅",
+        "乙亥"
+      ],
+      "sourceChapter": "follow",
+      "collectorFamily": "prosperity",
+      "collectorNote": "explicit follow-prosperity",
+      "validPillarParity": true,
+      "exposure": [
+        {
+          "inventory": "docs/pattern-outcome-exposure-snapshot-v1.json",
+          "id": [
+            "DW02"
+          ],
+          "kind": "exact"
+        },
+        {
+          "inventory": "research/force-sufficiency/qualitative-source-inventory-v1.json",
+          "id": "DW02",
+          "kind": "exact"
+        }
+      ],
+      "independentGold": false
+    },
+    {
+      "id": "F07",
+      "pillars": [
+        "丙午",
+        "甲午",
+        "丙午",
+        "甲午"
+      ],
+      "sourceChapter": "follow",
+      "collectorFamily": "strong-prosperity-unresolved",
+      "collectorNote": "strong/prosperous directional reading, no exact subtype inferred",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "F08",
+      "pillars": [
+        "癸酉",
+        "癸亥",
+        "庚申",
+        "丁亥"
+      ],
+      "sourceChapter": "follow",
+      "collectorFamily": "qi",
+      "collectorNote": "metal-water tendency with unsupported officer",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "F09",
+      "pillars": [
+        "丙戌",
+        "壬辰",
+        "癸巳",
+        "甲寅"
+      ],
+      "sourceChapter": "follow",
+      "collectorFamily": "mixed-tendency",
+      "collectorNote": "three burden roles, officer seasonal priority",
+      "validPillarParity": true,
+      "exposure": [
+        {
+          "inventory": "research/transformation/frozen-v5-exposure.json",
+          "id": "K05",
+          "kind": "one-pillar-variant"
+        }
+      ],
+      "independentGold": false
+    },
+    {
+      "id": "F10",
+      "pillars": [
+        "癸酉",
+        "乙丑",
+        "丙申",
+        "丙申"
+      ],
+      "sourceChapter": "follow",
+      "collectorFamily": "mixed-tendency",
+      "collectorNote": "metal-water tendency; possible overlap with follow-qi",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "J01",
+      "pillars": [
+        "癸巳",
+        "乙卯",
+        "己亥",
+        "癸酉"
+      ],
+      "sourceChapter": "false-follow",
+      "collectorFamily": "officer-killing",
+      "collectorNote": "explicit not genuine; clash and half-group context",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "J02",
+      "pillars": [
+        "丁丑",
+        "壬寅",
+        "丙申",
+        "壬辰"
+      ],
+      "sourceChapter": "false-follow",
+      "collectorFamily": "officer-killing",
+      "collectorNote": "root disruption in source",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "J03",
+      "pillars": [
+        "乙卯",
+        "己卯",
+        "戊辰",
+        "癸亥"
+      ],
+      "sourceChapter": "false-follow",
+      "collectorFamily": "officer-killing",
+      "collectorNote": "visible peer and day root; source says not ordinary weak",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "J04",
+      "pillars": [
+        "丁卯",
+        "丙寅",
+        "辛亥",
+        "庚寅"
+      ],
+      "sourceChapter": "false-follow",
+      "collectorFamily": "officer-killing",
+      "collectorNote": "source depends on combination",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "J05",
+      "pillars": [
+        "癸亥",
+        "乙卯",
+        "己未",
+        "丁卯"
+      ],
+      "sourceChapter": "false-follow",
+      "collectorFamily": "officer-killing",
+      "collectorNote": "resource control and branch group",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "O01",
+      "pillars": [
+        "丁卯",
+        "壬寅",
+        "癸卯",
+        "丙辰"
+      ],
+      "sourceChapter": "following-output",
+      "collectorFamily": "output",
+      "collectorNote": "source depends on non-day transformation",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "O02",
+      "pillars": [
+        "丁巳",
+        "癸卯",
+        "癸卯",
+        "丙辰"
+      ],
+      "sourceChapter": "following-output",
+      "collectorFamily": "output",
+      "collectorNote": "visible peer not universal exclusion",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "O03",
+      "pillars": [
+        "己未",
+        "丁丑",
+        "丙戌",
+        "戊戌"
+      ],
+      "sourceChapter": "following-output",
+      "collectorFamily": "output",
+      "collectorNote": "hidden wealth and rooted peer",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "O04",
+      "pillars": [
+        "己未",
+        "辛未",
+        "丙戌",
+        "戊戌"
+      ],
+      "sourceChapter": "following-output",
+      "collectorFamily": "output",
+      "collectorNote": "visible wealth with root context",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    },
+    {
+      "id": "O05",
+      "pillars": [
+        "甲午",
+        "丁丑",
+        "甲午",
+        "丙寅"
+      ],
+      "sourceChapter": "following-output",
+      "collectorFamily": "output",
+      "collectorNote": "source explicitly permits support",
+      "validPillarParity": true,
+      "exposure": [],
+      "independentGold": false
+    }
+  ]
+}
