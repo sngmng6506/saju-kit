@@ -80,7 +80,9 @@ function project({synthesis:s,formation:f,objectiveReview:o},t){
  need(day&&dayPillar,'missing day reference');
  // The day actor does not carry a stem in D3, so derive direct day
  // support/pressure contacts from the existing temporal pair owner.
- out.dayContext={natalActorId:f.day.id,rootIds:unique([...f.day.uncontestedRootIds,...f.day.contestedRootIds]),layers:obs.pairs.filter(p=>p.right==='day').map(p=>({layerId:layerIds.get(p.left),stemRelation:p.stemRelation,stemCombination:p.stemCombination,branchSignals:p.branchSignals,effective:null})),actualStrength:null};
+ const dayRoots=unique([...f.day.uncontestedRootIds,...f.day.contestedRootIds]);
+ out.dayContext={natalActorId:f.day.id,rootIds:dayRoots,layers:obs.pairs.filter(p=>p.right==='day').map(p=>({layerId:layerIds.get(p.left),stemRelation:p.stemRelation,stemCombination:p.stemCombination,branchSignals:p.branchSignals,
+  rootContacts:obs.pairs.filter(q=>q.left===p.left&&q.branchSignals.length&&dayRoots.some(k=>actors.get(k).position===q.right)).map(q=>({position:q.right,signals:q.branchSignals,rootIds:dayRoots.filter(k=>actors.get(k).position===q.right),effective:null})),effective:null})),actualStrength:null};
  const roleRows=[...roles.values()],projected=observePatternTransit(roleRows,obs);
  for(const [i,x] of projected.entries()){
   const role=roleRows[i];need(x.occurrenceId===role.occurrenceId,'role projection identity');
