@@ -299,6 +299,46 @@ Next: prospective exposure check and blinded annotation, then research-only
 eligibility replay of the existing engine (including hidden-access and
 cross-family scope gaps). Do not reopen H8 sufficiency mathematics.
 
+### D2-3 — actual existing core eligibility replay
+
+At `93b04ca493cbf3abbcd0165470393894c465f91c`, executed exact fetched
+`analyzeStemForceEvidence` and `observeRelativeForce` source plus their
+complete 14-module dependency closure in an isolated V8 JS loader
+(named ESM import/export binding adaptation; no algorithm stubs).
+Local git transport still fails DNS; no native Node ESM or public V10
+candidate/role-demand replay claimed. This is an exposed structural
+diagnostic, not a prospective efficacy evaluation or new label set.
+
+Replayed all nine D2-2 charts and corresponding hour-null variants.
+Filtered the existing directed control edges by exact source ten-god
+식신/상관 and target 편관; no new edge generation or family filter.
+Complete chart edge/visible-pair counts C1–C9: 4/0, 4/1, 8/0, 21/1,
+8/0, 17/2, 9/2, 12/2, 8/2. All nine have at least one literal edge.
+Total 91 edges, 10 visible-visible, 81 involve a hidden participant.
+Existing food-killing-day triads: 0,1,0,1,0,2,2,2,2 (10 total, six
+charts). All ten visible pairs are food-killing in this intake; eight
+have mixed evidence and two target-dominant profiles (C6), zero
+controller-dominant. All 81 hidden-participant comparisons are
+not-comparable by contract. C1 and C5 have hidden killing; C3 has hidden
+output and visible killing. Partial variants: 0,0,3,13,4,6,3,4,6
+edges (39 total), only two visible pairs/triads, both unresolved;
+37 hidden comparisons not-comparable. All 18 executions retain
+closed selection authority and null effective-control/balance fields.
+No input chart/birth-calendar authentication or new independent gold.
+
+Decision: the family-independent structural graph already exists;
+do not duplicate it or count edges as independent force. Distinguish
+literal edge coverage, visible triad coverage and actual degree.
+The absence of a visible triad in three complete cases is an access/
+scope limitation, not evidence of no control. The 81 hidden edges
+cannot be made comparable merely by giving hidden stems visible
+profiles. Next D2 slice should inspect the existing neutral grounded
+supply, group/branch access, and output-supply context against these
+three missing-triad charts; only add a research projection if there
+is a genuinely missing representation. Independent source review and
+an observation-to-degree warrant remain necessary before any classifier.
+No runtime, public contract, release candidate or consumer change.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
