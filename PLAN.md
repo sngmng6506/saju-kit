@@ -589,6 +589,59 @@ positive and explicit non-follow contrasts plus independent adjudication
 before enabling any categorical prediction. Production and H7/H8 unchanged.
 Reproduce: `node --test research/special-formation/ren-following-contrasts-v1.test.mjs`.
 
+### D3-5 — conditional source motifs, not force identification
+
+Implemented [ren-conditional-motifs-v1](research/special-formation/ren-conditional-motifs-v1.mjs)
+at `2f8d8ad03f619b872cacae6995507848cde3d4ce`. Re-read the three
+D3-4 witnesses. Six intentionally non-exhaustive research motifs:
+C-wealth/officer (not independently self-supporting and corresponding
+role predominant); C-wealth-flow (separate supply context, not mandatory
+formation veto); J-wealth/officer (same weak-follow context, relevant
+residual support, and at least one specified obstruction mechanism);
+O-output (output preponderance, effective month-command condition,
+effective output-to-wealth and reception, no weak-day requirement).
+These are explicit proposed formalizations of author-scoped readings,
+not established necessary/sufficient conditions. General J alternatives
+are not exhaustive, and quality is not inferred by complementing genuine
+or false motifs. Do not conflate month principal with month command.
+
+H8 boundary at `51a690e2de20f5c07883333ec77ea7f73e73cb19` remains:
+no justified observation-to-magnitude, capacity, demand, gain or order
+adapter. No H8 numerical solver invocation or reimplementation. Boolean
+completion concerns assumed predicates, not physical force. Each
+scenario preserves true/false/null/conflicting inputs; conflicts expand
+to both alternatives and remain marked, not resolved. Conjunction/OR
+motifs return entailment/exclusion/underdetermination under the stated
+assumptions with satisfying/violating witnesses. Different scenario
+outcomes are separate, not author votes or adjudicated source conflict.
+Actual formation, quality, force and sufficiency remain null.
+
+Pre-commit isolated V8 exhaustive check: 2340 four-state input
+combinations across six motifs agree with separately coded three-valued
+formula oracle; scenario isolation and four rejection checks passed.
+Re-fetched committed module plus actual D3-3 dependency closure
+(21 modules; 20 fetched in the replay, error.js copied verbatim from
+separate pinned fetch; named ESM adaptation). All 50 complete/hour-null
+variants of the 25 existing charts passed context binding/nonmutation/
+authority assertions: 300 motif reviews, all underdetermined, 950
+condition-context records (900 context-bound; 50 effective output
+month-command unbound); 1000 premise references (609 both-observed,
+247 positive-only, 84 negative-only, 30 neither, 30 unknown).
+All effective assumptions remain null. Provisional suppresses reviews.
+No actual source-family accuracy or empirical efficacy measurement.
+Added 54 native tests at `f3941ef72e7b2140564717272527648818eafcf8`;
+native runner not executed (local GitHub DNS fails).
+Reproduce: `node --test research/special-formation/ren-conditional-motifs-v1.test.mjs`.
+
+Next D3-6: freeze independent source-first contrasts before any new
+observation-to-predicate hypothesis. In particular obtain explicit
+ordinary/non-follow alternatives, different author readings, and
+effective self-support versus output-flow contrasts. Do not merely
+expand symbolic formulas or treat conditional compatibility as a
+prediction. Review source scope, disagreements and exposure before
+implementing a bridge; stop at unresolved if none is warranted.
+Existing runtime, package exports, H7/H8 and release gates unchanged.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
