@@ -121,6 +121,67 @@ rights/owner decisions and explicit consumer migration approval.
 The original descriptive freeze and existing consumer pins remain.
 Do not open another feature/research cycle merely to fill these gates.
 
+## D — separate inference research (owner-approved 2026-12-03)
+
+This research cycle is separate from F/S descriptive release acceptance.
+Preserve both exact baselines, all public policies, closed authority, consumer
+pins and pending S5 gates. No release or prediction claim follows from D.
+
+| Stage | Scope |
+| --- | --- |
+| D1 | Cross-audit existing abstention and mechanism receipts |
+| D2 | Re-evaluate effective-action evidence and missing sufficient conditions |
+| D3 | Source-scoped ordinary/special formation eligibility |
+| D4 | Ordinary strength and pattern outcome research |
+| D5 | Method-specific useful-element selection research |
+| D6 | Natal/transit conditional change |
+| D7 | Compact output contract (without losing evidence or uncertainty) |
+
+### D1 — retrospective cross-audit
+
+At main `4c37ce59584653f1f865df32a8fba0850b7ae4b5`, independently joined
+the stored [strength decision](docs/strength-separated-decision-results.json)
+and [abstention](docs/strength-abstention-results.json) records by ID,
+exact four pillars, reference and group: 50/50 unique matched abstentions,
+zero mismatches. The former contains 100 unique IDs and charts, 48 agreements,
+2 disagreements (ZN02, L82), 50 abstentions. Of the abstentions, 41 lack
+a ground (20 pressure-all, 8 low-root, 13 other) and 9 have conflicts;
+45 have neither central nor peripheral root candidate in the former
+receipt. All 3 weak-reference central candidates abstain, while all 25
+strong-reference central candidates agree. Low-root/no-ground has 4 strong
+and 4 weak references. These are exposed historical snapshots from
+different revisions, not new native replay or independent labels.
+
+Cross-stratified [modeled coverage](docs/pattern-modeled-consequence-coverage-v1.json):
+16 source complete charts, 82 eligible action-clause records, 0 supported;
+16 partial variants, 40 eligible, 0 supported; 4 complete synthetic controls,
+16 eligible, 3 supported; 4 partial controls, 8 eligible, 0 supported.
+Counts are action-clause records, not independent charts. Later
+[source release](docs/pattern-source-release-replay-v1.json) and
+[action synthesis](docs/pattern-action-synthesis-replay-v1.json) receipts
+report 2/82 direct model supports but 0/82 joint supports. For 35 complete
+control actions, [relative sensitivity](docs/pattern-outcome-relative-force-sensitivity-replay-v1.json)
+has 2 stable controller-dominant, 3 stable target-dominant, 30 unstable
+(14 completion-sensitive, 15 known opposing axes, 1 cross-view condition).
+[Shared basis](docs/pattern-outcome-shared-force-replay-v1.json) reduces
+profile pairs from 2088 to 220 without a newly invariant relation.
+These older core replays are not a fresh assessment of final P3/H8.
+
+D2 hypothesis: distinguish missing evidence, opposing observed axes and
+model coverage gaps before changing weights or gates. Start with the
+existing P3 diagnostic composition and exact actor/target/role/route
+identities. Compare source-specific resource and killing contrasts
+(R02/K02 in [effective capacity design](docs/pattern-outcome-effective-capacity-design.md))
+against the current frozen implementation, retaining positive and negative
+conditions separately. First obtain the current diagnostic inventory and
+map which proposed obligations already exist; do not duplicate the P3
+root/supply/argumentation engine or resurrect older rules merely because
+an old replay abstained. Reuse existing blinded [claim review protocol](docs/pattern-outcome-p1-5d-claim-evaluation.md);
+new source cases must be exposure-screened, independently annotated before
+evaluation, and remain distinct from synthetic controls. No thresholds or
+decision authority changed. D1 record cross-audit complete; current-HEAD
+native diagnosis and independent gold remain open.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
