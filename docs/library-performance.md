@@ -130,3 +130,52 @@ consumer PASS receipts. The movement-only static dependency closure was
 20 files rather than all 316 source files, with zero changed outputs in
 630 cases / 47,998 annual rows. This supports narrow consumer snapshots,
 not a change to the current pins. No synthetic monolithic receipt.
+
+## S5 notice-bearing candidate acceptance evidence (2026-12-03)
+
+Candidate `50ef94737f9d71c404add98ffe402827a19100d6`:
+[engine CI](https://github.com/sngmng6506/saju-kit/actions/runs/47006027475)
+and [original archive](https://github.com/sngmng6506/saju-kit/actions/runs/47006027475/artifacts/15671969358)
+SHA-256 `f610d9bd232608709529fd8fc46bbc8540d3e51741a14d2236d2e81ee1b81734`.
+TypeScript 5.8.3, package checks, 47/47 full-profile jobs, 187 distinct
+native test paths, three benchmark rounds, and before/after clean
+candidate identity passed. Actual report JSON inspected. Package: 326
+entries, 386186 compressed bytes, 1422927 unpacked bytes, NOTICE.md
+3241 bytes; no research/test files. Separate notice tarball extraction
+and targeted regression CI (47005779152) passed at this exact candidate.
+
+Linux, Node 22.16.0, Intel Xeon 6975P-C, 12 samples per entry/workload.
+All six root/narrow result digest pairs and combined/separate parity
+matched. Observed cold import and execution P50 (ms; root / narrow):
+
+| Workload | Import | P50 |
+| --- | ---: | ---: |
+| calendar | 86.58 / 8.46 | 0.117 / 0.124 |
+| natal | 83.91 / 5.56 | 0.203 / 0.235 |
+| shinsal | 84.87 / 10.24 | 0.205 / 0.219 |
+| temporal | 84.64 / 9.92 | 0.664 / 0.575 |
+| movement | 86.18 / 12.59 | 3.588 / 3.899 |
+| combined | 85.32 / 65.28 | 69.966 / 66.710 |
+
+Unified analysis P50 66.710 ms vs separate 134.767 ms, ratio 0.495.
+Mean JSON 2975395.25 bytes, max 3138098. Narrow imports lower cold
+import time on this host. Hardware differs from the earlier AMD EPYC
+run; no across-host speedup or production latency claim.
+
+Both scoped private consumer verifiers passed at the identical engine
+candidate. Original consumer archives were downloaded and checked for
+unique PASS receipts with exact candidate and consumer identities.
+Movement comparison again matched 630 cases / 47,998 annual rows,
+zero errors. Separate consumer-wide gate failure was diagnosed as a
+test fixture depending on the ambient CI commit identity. A test-only
+repair candidate passed the full offline gate (133 JS + 24 Python);
+it is not merged or deployed. Keep private consumer logs in their
+respective repositories.
+
+This is the latest distributed engineering evidence. The single
+verify:release invocation remains unexecuted because both private
+checkouts are not available together in the runner. Do not manufacture
+its summary or treat scoped consumer passes as a distribution license.
+Original descriptive freeze remains intact. No additive freeze,
+publication, migration, owner license choice, or consumer deployment
+is performed. Further theory expansion is out of scope.

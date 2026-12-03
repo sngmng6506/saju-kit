@@ -101,6 +101,17 @@ failed; private details remain in that consumer. The monolithic gate,
 rights, and any migration/deployment decisions remain open. Do not resume
 feature or judgment expansion to fill these gaps.
 
+Latest candidate `50ef94737f9d71c404add98ffe402827a19100d6` supersedes the earlier
+engineering test candidate. All separate engine and scoped consumer
+checks passed again, including the actual notice-bearing package.
+See [S5 measured evidence](docs/library-performance.md). A test-only
+repair for the separate consumer-wide offline gate passed on an
+isolated branch; merge/deployment not authorized by this acceptance.
+The remaining steps are the real single-run receipt, outstanding
+rights/owner decisions and explicit consumer migration approval.
+The original descriptive freeze and existing consumer pins remain.
+Do not open another feature/research cycle merely to fill these gates.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
