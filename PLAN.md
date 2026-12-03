@@ -895,6 +895,65 @@ a new final selection from mere observations. Existing production,
 consumer pins and release gates unchanged.
 Native reproduction: `node research/special-formation/ordinary-strength-contrast-replay-v1.mjs`.
 
+### D5-1 — five-method synthesis scope and applicability audit
+
+Reused existing F3 synthesis, V10, balance V1, climate V5 and
+supplementary mediation/remedy owners. No new inference graph.
+[useful-element-scope-audit-v1](research/special-formation/useful-element-scope-audit-v1.mjs)
+at `1de6689baa4acee16853f2be2f7e747a417aa991` replays D4 100-case
+baseline + D3 29 distinct charts + D4 18 intake, deduplicating to
+144 complete charts; also 29 D3 hour-null variants and one provisional.
+Native Node 22.16.0 CI `e030a121de451b2acbda2b53f0e51a8be3fa702c`,
+[run 47086539906](https://github.com/sngmng6506/saju-kit/actions/runs/47086539906),
+job 144184023719 success. Existing synthesis/five-method native tests
+30/30, zero failed/skipped, 1348.348755 ms. All 174 audit executions
+(144 complete,29 partial,1 provisional), exact scenario inventories,
+nonmutation and clean worktree assertions passed. Artifact 15707944295
+(3982-byte ZIP), SHA256
+1442a3a4c9621aa7bf537b6aadb066a87145e7364b617bbee3ed993388583a2a;
+actual log read, artifact not separately downloaded.
+
+Complete: 34 strong,40 weak,70 unresolved; 74 single and 70 dual
+balance direction branches. V4/separated pattern directions agree
+where nonnull (74); both unresolved (70). Equivalent policy results
+are not independent support. 250 active candidates,380 scenarios
+(1900 element rows), 1808 shared-element contexts,154 all-five method
+contexts,939 outside-balance-candidate rows with another method
+context; not favorable/unfavorable or independent votes. 138 exact
+climate participant references across scenarios;46 candidate-level
+participants have baseline elemental membership but no exact required
+stem. 125 possible supply contacts across scenarios on 25 charts;
+10 source-scoped priority clauses on seven charts. 517 remedy motifs
+without observed remedy actors. These repeated records are not distinct
+effective actions or accuracy measurements.
+
+D3 complete subset: 29 charts,53 active pattern candidates,75
+scenarios,17 with direction (3 strong/14 weak),12 with dual branches,
+333 shared-element contexts,16 all-five,188 outside-balance-with-other
+rows,21 possible contacts on six charts; no categorical ordinary
+applicability established. Partial:29 charts,48 scenarios,all 220
+rows with non-balance contexts have unknown balance membership,
+no direction/branch promotion. Provisional unavailable. All final
+selection, favorability, effective contacts and priority remain null.
+D3 scope also retains no selection.
+
+Gap: synthesis carries ordinaryChartAssumption=true and root reason
+special-pattern-not-assessed, but no explicit
+validate-ordinary-applicability obligation in any existing scenario
+(0/428). This is a traceability/scope gap, not observed unauthorized
+selection. D5-2 should introduce a separate research-only
+method-objective applicability/dependency projection, preserving
+legacy payload, linking ordinary/special unresolved premises to
+balance and pattern without treating them as blockers of literal
+climate/mediation/remedy observations. Distinguish method requirements,
+candidate-local role, exact actor contact, necessity, adequacy,
+and potential antagonism; no ranking or new effective-force model.
+Avoid duplicating existing source priority clauses, F3 projection
+and H7/H8. Independent method-specific adjudication and actual
+cross-method priority remain unavailable. Production, consumer pins
+and release gates unchanged.
+Reproduce: `node research/special-formation/useful-element-scope-audit-v1.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
