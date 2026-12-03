@@ -69,3 +69,17 @@ It is a consistency check, not authentication or rights clearance.
 The original frozen release remains unchanged. Only freeze this candidate
 after successful real verification and review of measured timings. No
 numerical performance threshold or prediction authority is introduced.
+
+## P0-5 partial native receipt (2026-12-03)
+
+At candidate `88c685e00f2d0ba2cb5ae9724f7fb47f72b83155`, Linux Node v22.16.0 executed
+`node --test test/validation-*.test.mjs` on six recovered source/test
+files; all six Git blob SHAs matched the candidate. Native result: 6/6
+PASS, zero failures/skips, including the benchmark receipt regressions
+and large-log/timeout/error handling. This is an isolated verification
+of the release infrastructure, not a full checkout or a full engine
+receipt. GitHub clone failed with DNS resolution; no push-triggered CI
+run was returned for this SHA. The full native suite, compiler, measured
+benchmark and both consumer checks remain open. Run the existing final
+verification command from a clean current checkout; do not freeze or
+migrate based on this partial receipt. No runtime or policy change.
