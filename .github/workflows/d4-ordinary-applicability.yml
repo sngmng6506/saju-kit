@@ -1,0 +1,30 @@
+name: D4 ordinary applicability native
+on:
+  push:
+    branches: [work/d4-ordinary-applicability-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Run D3 native research tests
+        run: node --test research/special-formation/*.test.mjs
+      - name: Replay D4 ordinary applicability
+        run: |
+          node research/special-formation/ordinary-applicability-audit-v1.mjs > "$RUNNER_TEMP/d4.json"
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/d4.json")); console.log(JSON.stringify({baseline:r.baseline,special:r.special,provisional:r.provisional},null,2));'
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d4-ordinary-applicability
+          path: ${{ runner.temp }}/d4.json
+          if-no-files-found: error
