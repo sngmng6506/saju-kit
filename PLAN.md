@@ -1057,6 +1057,63 @@ duplicate H8 capacity solver or F3 selection gate. Production,
 consumer pins, H7/H8 and release gates unchanged.
 Reproduce: `node --test research/special-formation/useful-element-compatibility-v1.test.mjs`.
 
+### D5-4 — conditional compatibility countermodels and closeout
+
+Frozen [synthetic countermodels](research/special-formation/useful-element-conditional-countermodels-v1.json)
+at `8416178ef03e982c891d8154819224118bd40942`, before executable
+replay. Four stipulated propositional models (supply, shared actor,
+context, bound remedy), 22 cases with expected completion counts.
+These are fixed hypothetical context satisfaction questions, not
+existential intervention search, a calibrated force model, classical
+necessity/sufficiency, or empirical predictions. No H8 solver duplicated.
+Supply assumes a closed exact-stem eligible inventory for one
+requirement: P AND (NOT N OR (R AND ((A AND NOT D) OR (eligibleOther
+AND B)))). P pattern satisfaction, N active requirement, R other
+group requirements satisfied, A initial adequate supply, D disabling
+contact, B adequate alternate supply. Opposite polarity does not meet
+the stipulated exact requirement, not a universal climate veto.
+Even with fixed P,N,R,A,D true and an observed eligible alternate,
+B=true/false yields opposite outcomes. Replacing one supply does not
+satisfy remaining group requirements. Inactive needs are not proof of
+necessity. Shared actor identity imposes no implication between
+objective effects. Different witness contexts do not establish
+exclusivity; explicitly exclusive contexts exclude joint satisfaction
+in that simplified model. Nonexclusive contexts alone do not prove
+joint realizability. Bound remedy effect cannot discharge another
+threat/target's requirement by identity substitution; independently
+stipulated other relief may suffice. Each countermodel admits latent
+assignments by assumption, not as demonstrated realizable charts.
+
+[Tests](research/special-formation/useful-element-conditional-countermodels-v1.test.mjs)
+at `1efecb06eb60b29a9e94f014775f577e521ffaa5`; native Node 22.16.0
+CI `8523117c1e7a06bab37b09e8ae1f1bee08e6b783`,
+[run 47088790283](https://github.com/sngmng6506/saju-kit/actions/runs/47088790283),
+job 144191899970 success. 136/136 tests, zero failed/skipped,
+8902.894812 ms, clean worktree. 22 frozen cases, 230 Boolean
+completions (89 satisfying,141 not), 12 underdetermined,4 excluded,
+6 entailed under assumptions; all expected counts/witnesses passed.
+Counts are not probabilities. D5-3 full 96-test suite replayed with
+identical totals; existing priority and supplementary-link controls
+also passed, including the synthetic other-exact-occurrence control.
+No new natural positive alternate-supply chart or independent method
+gold obtained. Countermodels establish limits within stipulated
+models, not universal nonidentification in real natal charts.
+
+D5 closed at descriptive/conditional research boundary. Do not
+promote method overlap, absent contact, identical stem, bound route
+or symbolic satisfaction to actual usefulness/compatibility. Further
+authority requires independently adjudicated method-specific need,
+effect and source applicability predicates, justified observation-to-
+effect bridge and joint realizability/precedence validation. Existing
+F3, public production, consumers, H7/H8 and release gates unchanged.
+Next D6-1: audit existing natal-to-transit evidence and conditional
+outcome projection (decadal/annual/month/day scope, exact arrival
+identity, temporal contact and unresolved natal assumptions), reuse
+existing transit owners; distinguish new observed context from
+retroactive natal confirmation and actual fortune. Avoid duplicate
+calendar/transit algorithms or scoring. Reproduce:
+`node --test research/special-formation/useful-element-conditional-countermodels-v1.test.mjs research/special-formation/useful-element-compatibility-v1.test.mjs test/useful-element-priority.test.mjs test/useful-element-synthesis-p1.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
