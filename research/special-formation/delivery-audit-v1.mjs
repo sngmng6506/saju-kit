@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {auditArchitecture} from '../../scripts/audit-architecture.mjs';
+import {auditDeadCode} from '../../scripts/audit-dead-code.mjs';
 import {auditOrdinaryApplicability} from './ordinary-applicability-audit-v1.mjs';
 import {auditStrengthDirections} from './strength-direction-diagnostics-v1.mjs';
 import {auditModelDependence} from './strength-model-dependence-v1.mjs';
@@ -22,7 +23,11 @@ assert.equal(run('git',['status','--porcelain']),'');
 const changed=run('git',['diff','--name-only',sha,'HEAD']).split('\n').filter(Boolean);
 assert.ok(changed.every(p=>p==='PLAN.md'||p.startsWith('docs/')||p.startsWith('research/special-formation/')||p.startsWith('.github/workflows/')));
 const architecture=auditArchitecture(root);
-for(const k of ['missing','violations','cycles','dynamicUnknown','unreachableFromPublic'])assert.deepEqual(architecture[k],[],k);
+for(const k of ['missing','violations','cycles','dynamicUnknown'])assert.deepEqual(architecture[k],[],k);
+assert.deepEqual(architecture,auditArchitecture(base),'exact baseline graph and reachability');
+const compatibility=auditDeadCode(root).compatibility,baselineCompatibility=auditDeadCode(base).compatibility;
+for(const k of ['unreachableCompatibility','unreachableNonShims','researchReferencedNonShims','unclassifiedNonShims'])assert.deepEqual(compatibility[k],baselineCompatibility[k],k);
+assert.deepEqual(compatibility.unclassifiedNonShims,[],'unclassified unreachable non-shims');
 const tmp=mkdtempSync(join(tmpdir(),'saju-delivery-'));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 function manifest(dir){
@@ -62,7 +67,7 @@ try{
  packageEvidence={entries:b.p.entryCount,compressedBytes:b.p.size,unpackedBytes:b.p.unpackedSize,matchingFileHashes:Object.keys(b.manifest).length,
   baselineArchiveDigest:a.archiveDigest,currentArchiveDigest:b.archiveDigest,archiveIdentical:a.archiveDigest===b.archiveDigest,...JSON.parse(smoke)};
 }finally{rmSync(tmp,{recursive:true,force:true});}
-console.log('D7_DELIVERY_PACKAGE '+JSON.stringify({head:run('git',['rev-parse','HEAD']),baseline:sha,changedPaths:changed.length,architecture:{sourceFiles:architecture.sourceFiles,edges:architecture.edges,violations:architecture.violations.length,cycles:architecture.cycles.length,missing:architecture.missing.length,unreachable:architecture.unreachableFromPublic.length},package:packageEvidence}));
+console.log('D7_DELIVERY_PACKAGE '+JSON.stringify({head:run('git',['rev-parse','HEAD']),baseline:sha,changedPaths:changed.length,architecture:{sourceFiles:architecture.sourceFiles,edges:architecture.edges,violations:architecture.violations.length,cycles:architecture.cycles.length,missing:architecture.missing.length,unreachable:architecture.unreachableFromPublic.length,unreachableCompatibility:compatibility.unreachableCompatibility.length,researchReferencedNonShims:compatibility.researchReferencedNonShims.length,unclassifiedNonShims:compatibility.unclassifiedNonShims.length},package:packageEvidence}));
 const a=auditOrdinaryApplicability();
 const b=await auditStrengthDirections();
 const c=await auditModelDependence();
