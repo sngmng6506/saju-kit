@@ -40,7 +40,7 @@ export function analyzeKinship({saju,birthBasis,policy,convention}={}){
   limitations:['traditional-symbolic-assignment-not-person-identification','principal-male-chart-clause-only','no-substitute-star-or-fallback','presence-not-effective-support','no-life-event-or-family-outcome']};
  if(out.status==='unavailable')return out;
  out.actors=actors;
- out.palaces=POSITIONS.map(position=>({position,roleIds:POLICIES[policy].palaces[position],available:p[position]!==null,
+ out.palaces=POSITIONS.map(position=>({position,roleIds:[...POLICIES[policy].palaces[position]],available:p[position]!==null,
   branch:p[position]?.branch??null,actorIds:actors.filter(a=>a.position===position&&!a.isSelf).map(a=>a.id),
   contacts:p[position]?relations.pairs.filter(q=>q.left===position||q.right===position).map(q=>({left:q.left,right:q.right,stemSignals:q.stemSignals,branchSignals:q.branchSignals,effect:null})):null}));
  out.roles=ROLES.map(role=>{
