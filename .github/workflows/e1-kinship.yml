@@ -1,0 +1,22 @@
+name: E1 kinship source comparison
+on:
+  push:
+    branches: [work/e1-kinship-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Kinship and existing natal contracts
+        run: |
+          node --test research/semantic-interpretation/kinship-v1.test.mjs test/natal.test.mjs test/compatibility.test.mjs
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
