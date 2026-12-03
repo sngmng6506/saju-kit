@@ -1381,6 +1381,77 @@ Do not publish or migrate consumers without required release gates
 and rights/owner approval. Reproduce:
 `node --test research/special-formation/temporal-witness-changes-v1.test.mjs research/special-formation/temporal-witnesses-v1.test.mjs research/special-formation/temporal-changes-v1.test.mjs research/special-formation/temporal-objectives-v1.test.mjs research/special-formation/transit-scope-audit-v1.test.mjs test/pattern-outcome-v3.test.mjs test/pattern-outcome-v4.test.mjs test/pattern-outcome-v6.test.mjs test/pattern-outcome-v7.test.mjs`.
 
+### D7-1 — measured research bundle and package baseline
+
+[benchmark-research-bundles-v1](research/special-formation/benchmark-research-bundles-v1.mjs)
+at `ee694dea2fbdc500ef280015ccf206e78259060a`; corrected undeclared
+comparison endpoint `to` to explicit target at
+`d297de537ae9416fb7b05cb48982ba349d83610c`. First isolated
+[run 47105502060](https://github.com/sngmng6506/saju-kit/actions/runs/47105502060)
+failed at changes worker with ReferenceError; no partial receipt
+treated as complete. Corrected native Node 22.16.0 AMD EPYC 7763
+CI `3a529d2c12c7a48626b43549ac7f2ee01c956439`,
+[run 47105577112](https://github.com/sngmng6506/saju-kit/actions/runs/47105577112),
+job 144250375436 success, clean worktree. Artifact 15716668925
+(5664-byte ZIP), SHA256
+cbe6132f1f89886bc36e58bbb2ed28ca5d70b657e2ce69d570c066d02a56d1b8;
+actual job log read, artifact not separately downloaded.
+Six workloads x five synthetic fixtures (three complete, one partial,
+one provisional), 30 fresh processes, five warm executions each.
+First/result JSON hash parity for every worker. Warm metric below
+is mean of three per-fixture medians (15 complete samples per mode),
+not pooled P50. Memory is post-GC retained-heap delta and process
+maxRSS before serialization/duplicate scan, not isolated peak
+allocation; no browser/device or SLA claim. JSON and gzip decimal
+bytes measured separately. Different output scopes are not
+semantically interchangeable and latency differences are not speedups.
+
+| Workload | import mean ms | first mean ms | warm mean P50 ms | JSON mean bytes | gzip mean bytes | heap delta mean bytes | maxRSS mean KiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| calendar | 21.37 | 1.74 | 0.318 | 331 | 202 | 1304 | 58960 |
+| temporal | 18.27 | 5.89 | 1.531 | 11032 | 1750 | 23155 | 61004 |
+| combined strength/pattern/usefulElement | 114.38 | 251.50 | 101.153 | 2894135 | 144514 | 2091584 | 148799 |
+| temporal objectives | 104.14 | 264.40 | 109.679 | 435165 | 22084 | 304483 | 138513 |
+| temporal witnesses | 103.95 | 264.61 | 107.097 | 467465 | 23261 | 340083 | 135977 |
+| witness changes | 103.77 | 414.19 | 193.822 | 353267 | 8860 | 309632 | 157639 |
+
+Greedy nonoverlapping repeated exact serialized object/array
+subtrees >=128 bytes: combined mean 1251204 (43.2%), objectives
+203411 (46.7%), witnesses 225555 (48.3%), changes 95806 (27.1%).
+These are repeat occurrence bytes, not attainable savings or
+duplicate computation. Combined pattern component mean 2646579
+bytes (~91.4%); serialization alone mean 15.23ms. Witness bundle
+contains mean natal 327285, temporal 11032, review 96817,
+witnessReview 32303 bytes. Changes range 166749–681269 bytes
+across complete fixtures; repeated long context/contact IDs are
+a projection candidate, not a measured optimization. Partial/
+provisional JSON: combined 1404832/6199, objectives 200423/4703,
+witnesses 226187/5249, changes 245260/520. Provisional small
+results are expected scope suppression, not evidence loss.
+Prior S5 benchmark different cohort/host run; do not infer
+regression from comparing its 66.710ms to this run.
+
+npm pack dry-run: private true, seven unchanged export entries,
+326 files,386186 compressed/1422927 unpacked bytes, zero research
+files. Matches S5 notice-bearing package size/manifest count;
+not byte digest or renewed release verification. D1–D6 research
+cannot currently be imported through installed package exports.
+Do not expose or publish it without release/rights approval.
+
+D7-2 next: keep production unchanged; implement research-only
+lossless compact witness-delta transport using local table indices
+for repeated interval/actor/contact identities and shared endpoint
+records. Require exact roundtrip including partial/provisional,
+candidate/alternative/exception scope, unknowns and source refs;
+measure JSON/gzip and encode/decode cost against this baseline.
+Separate optional consumer summary view (explicit information loss,
+no implied final verdict) from lossless evidence transport.
+Do not count compression as faster inference. D7-3 may consider
+request-local shared natal reuse for two endpoints only after
+parity, with no global cache or new authority. Full release gate
+and independent adjudication remain pending.
+Reproduce: `node research/special-formation/benchmark-research-bundles-v1.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
