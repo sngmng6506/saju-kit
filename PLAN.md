@@ -182,6 +182,66 @@ evaluation, and remain distinct from synthetic controls. No thresholds or
 decision authority changed. D1 record cross-audit complete; current-HEAD
 native diagnosis and independent gold remain open.
 
+### D2-1 — reconcile existing sufficient-force research before development
+
+Audited main `f6dd5250567348749f875102e89580a649b15acd`, S5 candidate
+`50ef94737f9d71c404add98ffe402827a19100d6`, H7
+`ee39b3d1e35c8ee26edf94de9324a66bb6e35bce` and H8
+`51a690e2de20f5c07883333ec77ea7f73e73cb19`. Complete recursive tree
+comparison (no truncation): all 316 src paths/blob SHAs match the S5
+candidate in both research branches; package.json and types/index.d.ts
+differ. Research H8 contains 34 files under research/force-sufficiency.
+Do not treat source equality as package or consumer acceptance or merge
+the divergent research branches wholesale.
+
+Existing main implementation already has 27 chart-level diagnostic owners
+in buildActionDiagnostics, exact R02/K02 role objectives, role demand,
+resource/output/officer conditions, root/command contexts, grounded supply,
+interposition, joint proofs and research action-purpose checks. In
+assessRoleObjectives, conditionalStatus combines projected premises;
+unresolvedRequirements remain separate and actualDemand/effectConfirmed
+are null. Do not interpret a supported conditional as sufficient effect.
+No new parallel capacity or role-demand engine needed.
+
+Downloaded original S5 artifact 15671969358; SHA-256 matches recorded
+f610d9bd232608709529fd8fc46bbc8540d3e51741a14d2236d2e81ee1b81734.
+Native summary exact candidate, clean before/after, 47/47 receipts passed,
+including action purpose, root-independent operation, supply preservation,
+strength source conditions, modeled coverage, control synthesis and role
+flow; 187 native test paths include role objectives/demand and dependency
+tests. The archive contains summary, package and benchmark only, not
+per-job diagnostic stdout; the detailed role-policy-source CLI is not
+among the 47 jobs. No fresh native execution; local git DNS still fails.
+
+H8 already developed and tested interval/symbolic allocation, order-cone
+entailment, joint feasibility, cyclic flow and observation boundary.
+[H8 closure](https://github.com/sngmng6506/saju-kit/blob/51a690e2de20f5c07883333ec77ea7f73e73cb19/research/force-sufficiency/RESEARCH-HANDOFF.md)
+and corrected [CI](https://github.com/sngmng6506/saju-kit/actions/runs/46653542223)
+show final research run success. Archived H8 identification audit: 121
+complete + 108 partial known chart inputs, 883 actions, 0 quantitative
+premises. H8 role replay: 8 labeled charts, 11 labels (4 abstained,
+6 unsupported, 1 not comparable), no actual agreement estimate.
+Normalized exact four-pillar cross-join of the 12-case main role packet
+and 10-entry H8 contrast packet finds four matches: X01/pure-yin-food-killing,
+X02/zhou-killing, X09/tuo-killing-output and X10/cheng-killing.
+Two matches are quarantined in H8. No independence follows from the
+remaining nonmatches. This is a new cross-inventory check, not a native
+replay or new primary-source annotation.
+
+Decision: D2 mathematical sufficiency is already covered by H8; do not
+restart that research. Actual efficacy remains unidentifiable from the
+available structural observations under the existing assumptions. Narrow
+next work to one explicitly author-scoped role axis (killing control
+degree: excessive/shallow, distinct from output or element excess),
+cross-family eligibility independent of the month candidate, and
+prospective independently adjudicated contrasting cases. Role direction
+and structural route existence are not substitute labels. Use existing
+blinded review and exposure tooling; only propose a new observation-to-
+predicate rule if independently justified. D3 special-formation research
+must first reconcile H7 existing research contracts and results. No
+production change or authority promotion. D2-1 cross-audit complete;
+D2 efficacy identification and independent review remain open.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
