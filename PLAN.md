@@ -242,6 +242,63 @@ must first reconcile H7 existing research contracts and results. No
 production change or authority promotion. D2-1 cross-audit complete;
 D2 efficacy identification and independent review remain open.
 
+### D2-2 — author-scoped killing-control-degree intake
+
+At main `90683d33082aac680eb94954604534870e6f18eb`, inspected the
+existing role-demand, role-capacity and mechanism owners and H8-9/10.
+Demand is already occurrence-specific, but degree of killing restraint
+has no direct output; neither a relative profile nor a food route proves it.
+
+Read Ren Tieqiao's 官殺 sections 三曰食神制殺格 and 六曰制殺太過格
+in [electronic witness](https://shuyuan.zhiming.life/read/%E6%BB%B4%E5%A4%A9%E9%AB%93%E9%98%90%E5%BE%AE/21);
+the last three overcontrol charts also match the [parallel witness](https://www.chenshupaipan.com/books/11719/9054.html).
+Freeze the following collector intake before any engine prediction.
+O = overcontrol chapter context, F = food-control chapter comparison,
+not a binary gold label or independent edition authentication.
+Month principal and visibility are structural classifications using
+the existing Korean hidden-stem convention, not candidate decisions.
+
+| ID | Four pillars | Context | Month principal role | Killing visibility |
+| --- | --- | --- | --- | --- |
+| RAN-C1 | 辛卯 戊戌 丙辰 己亥 | O | food | hidden |
+| RAN-C2 | 辛卯 戊戌 丙辰 壬辰 | O | food | visible |
+| RAN-C3 | 壬辰 丙午 丙午 壬辰 | O | peer | visible |
+| RAN-C4 | 甲寅 戊辰 壬辰 壬寅 | O | killing | both |
+| RAN-C5 | 庚申 戊寅 戊寅 庚申 | O | killing | hidden |
+| RAN-C6 | 戊辰 戊午 壬辰 甲辰 | F | wealth | both |
+| RAN-C7 | 庚申 庚辰 甲戌 丙寅 | F | wealth | both |
+| RAN-C8 | 壬子 壬子 丙戌 戊戌 | F | officer | both |
+| RAN-C9 | 壬申 丙午 庚午 丙戌 | F | officer | both |
+
+Executed a limited normalized Han/Korean pillar join over 229 main exposure
+charts, 178 H7 exposure rows, 37 H8 qualitative rows, 10 H8 role contrast
+rows and 100 strength decision rows (overlapping inventories). All 9
+charts pass sexagenary pillar parity. C3 = H8 X04 and C4 = H8 X05;
+C7 differs by one pillar from W16; six have no exact or one-pillar match
+in those inventories. This is not exhaustive exposure screening.
+C1/C2 differ only in the hour pillar: the author's comparison explicitly
+concerns a change in protective context; keep the pair together in any
+split. Seven of nine have non-killing month principal, including all
+four F comparisons. C1 and C5 have killing only in hidden stems.
+A month-principal-only eligibility rule or visible-only restriction
+therefore loses source-relevant cases; neither observation establishes
+a runtime family classification or effective restraint.
+
+Hypothesis for next D2 slice: distinguish chart-level role-degree inquiry
+eligibility (visible or hidden killing and output observed), exact
+occurrence access, demand, retention/protection and actual restraint degree.
+Use existing neutral graph and role-demand owners; do not sum occurrences,
+equate control with elimination, or infer degree from day strength.
+Independent annotators must record author-scoped excessive/shallow/adequate
+only with explicit textual warrant, otherwise unresolved/disputed;
+chapter F is not an automatic negative. Annotate natal vs transit scope,
+exact actors where text supports them, and separate source disagreement.
+No model outputs consulted for the new intake; no new native execution,
+independent labels, production code, license or authority changes.
+Next: prospective exposure check and blinded annotation, then research-only
+eligibility replay of the existing engine (including hidden-access and
+cross-family scope gaps). Do not reopen H8 sufficiency mathematics.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
