@@ -1660,6 +1660,93 @@ Close research implementation where evidence warrants; separate
 remaining empirical/classical validation and release obligations.
 Reproduce: `node --test research/special-formation/research-summary-v1.test.mjs research/special-formation/compact-witness-delta-v1.test.mjs`.
 
+### D7-5 — final research delivery audit and stop boundary
+
+Compared the complete Git trees at S5 notice-bearing candidate
+`50ef94737f9d71c404add98ffe402827a19100d6` and D7-4
+`18e3fe0a7f13fbbfb160a20a6f47fd50fbb3e9ab`: all 316 src files,
+types, package and test contracts unchanged. Changes are docs and
+research files only. D1/D2 retrospective evidence and separate H7/H8
+research remain as recorded; no claim of new independent adjudication
+or a fresh H7/H8 branch replay. Do not merge those branches.
+
+Native Node 22.16.0 [run 47128426357](https://github.com/sngmng6506/saju-kit/actions/runs/47128426357)
+at CI `fcd9bde65caf67c862133408e337dc254f167c29`: research job
+144331121867, 16 D3-D7 test files, 449/449, 35254.912881 ms;
+public job 144331122641, test/*.test.mjs after npm ci --ignore-scripts,
+1295/1295, 39253.938785 ms. Total 1744 passed, 0 failed/skipped,
+clean worktrees; exact detached D7-2 baseline used for reuse parity.
+Artifact 15733542204 (12094-byte ZIP) SHA256
+de8de6331fad1a63028c7a6d272f2a14fe2d83c490cab613462200b3e1b41915;
+15732892579 (51116 bytes) SHA256
+6f1ed94f565eb21fb664cf53c8523f16f44247fe6bca2b7188010a1b6cc634ea.
+Actual job logs read, archives not separately downloaded.
+Paired reuse medians averaged 193.107 to 110.076 ms (structural)
+and 188.926 to 97.062 ms (witness); timing remains cohort/host-
+specific and retained heap noisy, no production SLA claim.
+
+[delivery-audit-v1](research/special-formation/delivery-audit-v1.mjs)
+`f5b2a2111b6257d1a62730cf7d26a52642eddc3a`, corrected
+`f08c0826b87771c45f214c17473dc73f9a1b53c0`. Initial package
+job 144331122371 falsely reported success: incorrect assertion of
+zero non-public-reachable files and shell tee masked nonzero exit;
+empty receipt rejected. Corrected gate compares the exact baseline
+graph and existing compatibility classification and requires both
+actual receipts, with failure propagated. [Run 47128765626](https://github.com/sngmng6506/saju-kit/actions/runs/47128765626),
+CI `1d6f67ba647ee4b126bc5f6d7a5e72345af8fc17`, job 144332348906
+success, clean worktrees. Artifact 15734551970 (1057-byte ZIP)
+SHA256 a46272e1c0a648c45723e10226a42c8b1ee7b93764c297e7b309923a965ef2fd.
+Exact graph 316 files/778 edges, zero cycles/missing/violations;
+34 not reachable from public exports (32 compatibility shims,
+2 research-referenced non-shims), zero unclassified non-shims,
+unchanged from S5. Actual npm tarballs byte-identical, SHA256
+85efbebfdb38dc34ca5869ecde9c0c75a7e83176905f950bad71d672abf74205;
+326/326 extracted file hashes match, 386186 compressed/1422927
+unpacked bytes, all seven installed entry points import, research
+subpath rejected, private=true, zero runtime dependencies.
+This is package parity and smoke testing, not release authorization.
+
+Five standalone D4/D5 diagnostics replayed: 100 strength cases
+48 agree/2 disagree/50 abstain; post-hoc suppression 47/0/53
+not a new validated policy; 18 contrast inputs,14 unmatched,
+8 labeled unmatched, not independent gold; 144 complete and
+29 partial scope records plus one provisional, D5 counts unchanged.
+D1-D7 implementation cycle closed at structural/conditional
+boundary, not all theoretical questions resolved.
+
+Delivery decision: keep existing public calendar, neutral natal,
+temporal and other versioned APIs unchanged. D3-D7 modules remain
+research-only. D7 summary is a lossy display projection, references
+resolve only with same-request detail, no selection or scoring;
+D7 codec is lossless only for witness delta, not an authenticated
+network transport. No automatic public export, consumer migration,
+or source/license decision. Future opt-in promotion requires a
+separately specified stable contract (typed schema, input/error
+boundary, privacy and payload limits, actual consumer/browser
+integration), plus release/rights approval; it cannot grant
+interpretation authority. For further effective-force, special
+formation, useful-element or temporal outcome research, first
+obtain independent source-adjudicated observations/labels and
+a justified observation-to-effect bridge, not additional wrappers
+or synthetic test counts.
+
+Current consumer heads re-read: friends
+`c9aaa67f636d190bfca02b914b0ca5ee75547ba1`, rent
+`878e037abce50c2ca6d21fea6d5086d4a01cfb14`, unchanged from S5
+handoff. Last single-run S5 private CI remains failed preflight
+(run 47027587921); no new three-checkout receipt. Owner must
+configure restricted SAJU_RENT_READ_TOKEN secret in friends
+repository (rent Contents read-only), rerun exact S5 gate, retain
+receipts offline, and resolve source/data rights and migration
+approval. No deployment. Research implementation complete within
+stated scope; next work is owner-gated validation, not D8 by default.
+
+Reproduce combined tests with D7_BASELINE pointing to exact
+1812d99 checkout: `node --expose-gc --test research/special-formation/*.test.mjs`;
+public `npm ci --ignore-scripts` then `node --test test/*.test.mjs`;
+D7_PACKAGE_BASELINE pointing to exact 50ef947 checkout:
+`node research/special-formation/delivery-audit-v1.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
