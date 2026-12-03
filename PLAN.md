@@ -1114,6 +1114,56 @@ retroactive natal confirmation and actual fortune. Avoid duplicate
 calendar/transit algorithms or scoring. Reproduce:
 `node --test research/special-formation/useful-element-conditional-countermodels-v1.test.mjs research/special-formation/useful-element-compatibility-v1.test.mjs test/useful-element-priority.test.mjs test/useful-element-synthesis-p1.test.mjs`.
 
+### D6-1 — four-layer temporal scope and existing arrival owner audit
+
+The fixed annual Transit V4 projects Authority V3 source candidates,
+V2 conditional alternatives and Pattern V3 roles over daeun/seun.
+S3 temporal-context-v1 already computes daeun/seun/wolun/ilun
+pair and group observations but does not compose those arrival
+projections. V4 is not V10/F3/D3/D5; no assumed equivalence.
+Reuse existing layerArrivals, observeSourceArrivals,
+observeConditionalArrivals, observePatternTransit and
+observeTransitLayers rather than recalculate any calendar or relations.
+
+[Audit](research/special-formation/transit-scope-audit-v1.test.mjs)
+at `3a82552a325f4d24e1903be6aea4b4a2a1cd13aa` exercises three
+synthetic calendar births, six targets each (minute before/at
+Ipchun, another solar month boundary, civil midnight). Native
+Node 22.16.0 isolated CI `1837eaaf670e3d3c9610f0415007a400700b870d`,
+[run 47095270872](https://github.com/sngmng6506/saju-kit/actions/runs/47095270872),
+job 144214439697 success. 19/19 tests, zero failed/skipped,
+961.321591 ms, clean worktree, including existing temporal,
+transit refactor and climate/source tests. 18 four-layer targets,
+396 unique-within-target pair records, eight new group membership
+records,17 required-layer refs checked by deleting a layer and
+reusing owner; membership not transformation. Source projection:
+264 stem/layer checks,109 exact and110 same-element other-stem
+arrival records,270 root contacts,6 visible combination contacts.
+648 role/layer checks. All natal authority/role and input snapshots
+unchanged, effects unresolved. Conditional source calendar
+predicate retains natal value. Fifteen post-Ipchun target annual
+pair/decade/pillar parity checks (strip repetition metadata and
+legacy cross-layer self-punishment); three pre-Ipchun targets have
+prior solar year, current civil-year decade policy. Never identify
+whole V4 row by solar year alone. Missing decade request,
+missing-hour and provisional scopes verified separately, no
+fabricated layer. No exact daeun transition or empirical prediction.
+Small synthetic cohort; counts repeated records, not independent
+effects. Native tests demonstrate internal arrival functions accept
+four layers; not a new public integrated API or dynamic V10 outcome.
+
+Next D6-2: research-only composition of target temporal layers with
+fixed natal F3/V10/D5 objectives, scoped by exact occurrence,
+candidate and time interval. Preserve birth-dependent source
+conditions, explicit missing hour and decade scope, separate
+arrival from natal identity and compare temporal contexts without
+rerunning natal inference on a fabricated expanded chart. Reuse
+existing transit pair/group/arrival owners, do not silently replace
+V4 role namespaces with V10. No actual force, rescue success,
+usefulness or fortune promotion. Production, H7/H8, consumer pins
+and release gates unchanged. Reproduce:
+`node --test research/special-formation/transit-scope-audit-v1.test.mjs test/temporal-context.test.mjs test/transit-refactor.test.mjs test/useful-element-source-transit-v3.test.mjs test/climate-v3-authority-transit.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
