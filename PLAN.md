@@ -1747,6 +1747,84 @@ public `npm ci --ignore-scripts` then `node --test test/*.test.mjs`;
 D7_PACKAGE_BASELINE pointing to exact 50ef947 checkout:
 `node research/special-formation/delivery-audit-v1.mjs`.
 
+## E — source-scoped semantic interpretation (owner-approved new direction)
+
+D1–D7 closure remains unchanged. Add research-only semantic layers
+over the frozen descriptive/conditional engine, not new authority
+for force, formation or final useful element. Roadmap: E1 kinship
+and palaces, E2 ten-god contextual manifestation, E3 domain-specific
+traditional meanings, E4 two-chart relationship interpretation,
+E5 temporal semantic contexts, E6 integrated presentation contract.
+Do not infer actual family membership, personality, profession,
+health, relationship quality or events as facts from natal symbols.
+Separate source convention, observed structure, conditional meaning
+and unverified real-world outcomes. No production exports or consumer
+migration until independent validation and owner-gated release.
+
+### E1-1 — kinship source comparison and structural observation
+
+Read electronic editions of [Zi Ping Zhen Quan, 論宮分用神配六親](https://changxianyi.com/guji/ziping/wz-20260914/chapter-024/)
+(parallel [Dongli](https://www.donglishuzhai.net/chapter/3736.html),
+search excerpt only; direct open unavailable) and [San Ming Tong Hui,
+vol. 7 論六親](https://www.shidianguji.com/book/SK1610/chapter/1kf5v7msifytl)
+with [CTP transcription](https://ctext.org/wiki.pl?chapter=548506&if=gb&remap=gb).
+Electronic editions not independently collated against historical
+printed witnesses. Zi Ping passage maps father to indirect wealth,
+mother to direct resource, siblings to peer, wife to direct wealth,
+children to officer/killing. San Ming principal passage instead
+uses absolute yang controlled stem for father, yin producing stem
+for mother, same element for siblings, yin controlled stem for wife,
+controlling stems for children; its Jia/Yi example explicitly
+distinguishes absolute polarity from relative ten-god polarity.
+Generalization across other stems follows the passage's analogical
+extension. The San Ming chapter itself also presents alternative
+relative-polarity and substitute-star clauses; not merged or
+discarded as false. These are two narrow clause-scoped policies,
+not exhaustive school models. Historical male-chart convention
+requires explicit opt-in; not inferred from actual gender, sexuality
+or relationship status. Female-chart, substitute-star, sibling
+seniority, grandparent stars, additional author/edition contrasts
+and normative/event assertions excluded.
+
+Implemented [kinship-v1](research/semantic-interpretation/kinship-v1.mjs)
+`5fa0193e878e540c63ca787a24eb299cedbebb85`, independent palace arrays
+`1446842fa0d38b0aee1d4430e8452ce5808b68ed`. Explicit source policy,
+convention and birth basis; reuse natal structure, context and pair
+owners. Separate role-star mapping from palace-position mapping
+(Zi Ping year ancestor/month parents/day spouse/hour children;
+San Ming also month siblings). Preserve literal visible/hidden actor
+IDs, exclude day stem self from kinship matches, exact same-palace
+co-occurrence and root/pair contacts without effect promotion.
+Unspecified mapping (e.g. ancestor star) is unknown; missing hour
+zero match is unknown; provisional suppresses inventories. No
+physical-person mapping, final relationship quality or selection.
+No claim that palace and star agreement proves a real relationship.
+
+Tests `d1f230f3989f40b19bca8fab7eafc6722f5f5d83`, native Node
+22.16.0 CI `3d5e6b11c4a0657261a1a1f23ebe0a1d422d47ef`,
+[run 47130369360](https://github.com/sngmng6506/saju-kit/actions/runs/47130369360),
+job 144338078033 success: 30/30 tests, zero failed/skipped,
+326.432636 ms, clean worktree. Ten synthetic day-stem contrasts:
+father, mother and spouse mappings differ on all five yin day
+stems and agree on all five yang day stems. 160 role/actor refs
+across 20 policy/chart runs; eight partial unknown role records.
+Counts repeated symbolic matches, not people or empirical
+accuracy. Structural fixtures validate individual pillar parity,
+not all inter-pillar calendar constraints; separate calendar-
+generated control tests deterministic output and policy isolation.
+No independent expert adjudication or real outcome data.
+
+Next E1-2: source-first compare female-chart role conventions and
+alternative/substitute-star clauses, including source conflicts and
+unknown scope, before implementing any extension. Keep palace,
+role correspondence, structural contact, conditional meaning and
+actual relationship distinct; no forced family inference. Evaluate
+whether D3-D6 existing exact actor and effect obligations can be
+reused for a later kinship-context review without duplicating
+calculation. Preserve frozen public engine and previous release
+blockers. Reproduce:
+`node --test research/semantic-interpretation/kinship-v1.test.mjs test/natal.test.mjs test/compatibility.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
