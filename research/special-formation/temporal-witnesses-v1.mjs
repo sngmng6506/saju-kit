@@ -59,7 +59,12 @@ function project(saju,p,{natal,temporal:t,review:r}){
     need(threat&&ws.has(id(rule.threatRuleId,w.threatWitnessId)),'unbound rescue');
     threatId=id(q.candidateId,rule.threatRuleId,w.threatWitnessId);
    }
-   out.witnesses.push({id:witnessId,candidateId:q.candidateId,ruleId:rule.id,witnessId:w.id,kind:rule.kind,impact:rule.impact??null,
+   // Source exception auxiliary observations are not mandatory actors or
+   // a confirmed exception. Preserve the natal predicate, not a transit rewrite.
+   const exceptionContext=rule.kind==='exception'?{source:w.source??null,contextScreen:w.contextScreen??null,conditions:w.conditions??null,
+    visibleHurtingActorIds:bind(w.visibleHurtingIds??[]),wealthActorIds:bind(w.wealthIds??[]),resourceActorIds:bind(w.resourceIds??[]),
+    climatePolicy:w.climatePolicy??null,exceptionApplied:null}:null;
+   out.witnesses.push({id:witnessId,candidateId:q.candidateId,ruleId:rule.id,witnessId:w.id,kind:rule.kind,impact:rule.impact??null,exceptionContext,
     roles:w.roles,edges:w.edges,mandatoryActorIds,alternatives,threatId,unresolvedConditions:rule.unresolvedConditions??[],effective:null});
    c.witnessIds.push(witnessId);
   }
