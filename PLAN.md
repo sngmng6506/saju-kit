@@ -1871,6 +1871,61 @@ duplicating calculations. If only redundant wrappers result,
 close E1 and proceed to E2 source-scoped ten-god meanings.
 Reproduce: `node --test research/semantic-interpretation/*.test.mjs test/natal.test.mjs test/compatibility.test.mjs`.
 
+### E1-3 — exact role-star and palace context binding
+
+Implemented [kinship-context-v1](research/semantic-interpretation/kinship-context-v1.mjs)
+`3b25a6698d1f5e0bf04171ebe1caa811eeea8b14`. Explicit one-source
+policy/convention per request. Reuse E1 and D3 formation owners;
+return source/formation companions unchanged and join exact visible
+position or hidden position/stem/role IDs, verify ten-god and
+self identity, require complete actor inventory bijection.
+Role rows retain source owner/index, clause, condition, observed
+state and actor refs; palace contexts retain separate position and
+pair references, including missing-hour null. Directed incoming/
+outgoing action refs resolve to existing grounded-supply observations;
+no new action, force, or inference from a palace contact.
+Shared actor across clauses and exact substantial root slots across
+distinct actors identified separately; contested state retained,
+independent supply null. Unresolved parent wording remains null,
+fallback not activated. Provisional suppresses joined inventories.
+Same request companions required for reference resolution.
+Separate upstream calculations still execute; no latency claim.
+
+Tests `53ec0c91eba3a85b1195ff67731ea7026ed178e3`, initial
+[run 47226879572](https://github.com/sngmng6506/saju-kit/actions/runs/47226879572)
+104/105: the intended absent spouse-star control used Wu branch
+with hidden Ji. Corrected to Yin branch and asserted actual
+branch signal, not merely a pair record, at
+`7d04eb1add1bbeb3136f62e2e0ab21722e2a63dc`.
+Native Node 22.16.0 CI `08af9b9f2a92124811f53576d290b51f0dd80e6f`,
+[run 47227044162](https://github.com/sngmng6506/saju-kit/actions/runs/47227044162),
+job 144683984030 success: 105/105 tests, zero failed/skipped,
+762.5896 ms, clean worktree. Fifty nonprovisional policy/chart
+runs (ten stems x four policy/convention combinations plus
+controls), four provisional controls; 683 actor links,
+541 role refs,139 same-palace refs,68 shared actor records,
+209 shared root-slot records,122 contested shared-root refs,
+10 missing-palace records,25 null mapping records. Counts
+repeated across requests and clauses, not actual people,
+independent forces or accuracy. Source/formation deep equality,
+same-root sharing, palace contact without matching spouse star,
+star outside palace, fallback/unknown, partial and actual
+calendar controls passed. E1-1/E1-2 and D3 scope regressions
+passed unchanged. No new production or package exports.
+
+E1 structural scope closed; further semantic effect/relationship
+judgment requires source-specific conditional predicates and
+independent validation, not more context wrappers. Next E2-1:
+source-first ten-god contextual manifestation, compare explicit
+classical clauses on the same ten-god category under different
+roles (e.g. food/output as generation, regulation, or obstruction)
+and preserve necessary conditions and opposing cases. Audit
+existing V10/D3-D5 owners before implementing new rules; distinguish
+literal source role, structural condition and unverified real-world
+manifestation. No personality/health/profession inference or final
+fortune verdict. Release gates unchanged.
+Reproduce: `node --test research/semantic-interpretation/*.test.mjs research/special-formation/formation-scope-v1.test.mjs test/natal.test.mjs test/compatibility.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
