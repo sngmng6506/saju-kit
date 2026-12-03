@@ -1219,6 +1219,65 @@ weights or presumed duration/causal hierarchy. Existing production,
 H7/H8, consumers and release gates unchanged.
 Reproduce: `node --test research/special-formation/temporal-objectives-v1.test.mjs research/special-formation/transit-scope-audit-v1.test.mjs test/temporal-context.test.mjs`.
 
+### D6-3 — endpoint change identities and minimal group supports
+
+Implemented [temporal-changes-v1](research/special-formation/temporal-changes-v1.mjs)
+at `25629275fec517331f0c7dc317d6f59543d6eddf`. Research-only comparison
+computes two D6-2 endpoints from the same birth and basis, rejects
+reversed target order and requires identical natal bundle. Retained,
+entering and exiting interval IDs, arrivals, pair endpoints, physical
+role/day-root contacts, and objective/arrival references remain
+separate from semantic group membership. Retained groups report
+physical constituent and minimal support ID deltas. No continuous
+history or causal/effective change inferred. Partial/missing decade
+scope retained; provisional returns no delta.
+
+Enumerate up to 16 subsets of observed transit layers through the
+existing branch-group membership owner, with natal branches fixed.
+Inclusion-minimal support sets, not necessarily minimum-cardinality;
+intersection equals original leave-one-out required layers. Synthetic
+control: natal Zi, two Shen layers and two Chen layers yields four
+minimal pairs and zero mandatory individual layers. Other controls
+cover a mandatory layer with redundant alternatives, natal-only
+empty support and same-stem/different-layer identity. Missing layers
+are not evidence of absence; membership not transformation.
+
+Initial tests `a42b425e1995cae5c525709476966812f2e1186e`,
+[run 47097775653](https://github.com/sngmng6506/saju-kit/actions/runs/47097775653):
+20/21 passed. The failed assertion incorrectly expected a V10
+group damage obstacle in F3's assistant-participant list.
+Corrected at `e2083ab326673b3267d9c30e479b7793c27a11c9`: explicitly
+verify the actual V10 group damage witness, omission from F3
+assistant list, and separately versioned group support extension.
+Added real calendar retained-group/changed-daily-member control
+with unchanged empty minimal support. D6-2 groupAnchorRefs positive
+path still not exercised; do not claim complete witness coverage.
+
+Native Node 22.16.0 corrected CI
+`475129adc591483c8b7246985ce7d7be13839c9b`,
+[run 47098111466](https://github.com/sngmng6506/saju-kit/actions/runs/47098111466),
+job 144224398831 test step success: 22/22, zero failed/skipped,
+5036.399875 ms, clean worktree. Nine boundary comparisons on
+three synthetic births: entered/exited layer IDs 12/12, arrivals
+48/48, contacts 44/65, objective arrival refs 439/421, group
+membership 1/7. No retained group or alternative minimal support
+in those nine comparisons; separate retained-group calendar
+control and synthetic alternative-set controls passed. D6-1/D6-2
+totals replayed unchanged. No natural independent source cases or
+actual effect validation.
+
+Next D6-4: address the verified scope gap, not by altering F3:
+bind full V10 candidate-local support/damage/rescue witness roles
+and exact branch group constituent slots to temporal contacts.
+Retain rule/witness identity, mandatory vs alternative bindings,
+bound damage and rescue; distinguish group slot contact from
+group transformation and constituent stems. Keep separate
+assistant-extension policy explicit, no silent merger. Reuse
+existing request-local pattern computation where possible.
+No new favorable scores or effective outcome, production,
+consumer pins, H7/H8 and release gates unchanged.
+Reproduce: `node --test research/special-formation/temporal-changes-v1.test.mjs research/special-formation/temporal-objectives-v1.test.mjs research/special-formation/transit-scope-audit-v1.test.mjs test/temporal-context.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
