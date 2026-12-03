@@ -206,7 +206,9 @@ freezing. Preserve raw archives outside seven-day CI retention.
 ### Exact-snapshot execution (PowerShell)
 
 From the common parent of three existing, authenticated clones. Use
-new worktree/report paths; do not delete or reset existing checkouts.
+Node 22.16.0 (matching the recorded CI), Git and npm. Install the pinned
+engine development dependency with npm ci --ignore-scripts, as in CI.
+Use new worktree/report paths; do not delete or reset existing checkouts.
 The release target below is the already tested notice-bearing candidate;
 the subsequent three commits through `71599f8` modify only PLAN.md
 and two docs. Running a documentation HEAD instead would require
@@ -243,6 +245,12 @@ foreach ($item in $inputs) {
 }
 Push-Location (Join-Path $base 's5-kit')
 try {
+    npm ci --ignore-scripts
+    if ($LASTEXITCODE -ne 0) { throw 'Engine test dependency installation failed' }
+    foreach ($item in $inputs) {
+        $dirty = git -C (Join-Path $base $item.Work) status --porcelain
+        if ($LASTEXITCODE -ne 0 -or $dirty) { throw 'Unclean verification checkout' }
+    }
     npm run verify:release -- $report (Join-Path $base 's5-friends') (Join-Path $base 's5-rent')
     if ($LASTEXITCODE -ne 0) { throw 'Release gate failed; preserve logs' }
 } finally { Pop-Location }
