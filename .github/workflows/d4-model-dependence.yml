@@ -1,0 +1,28 @@
+name: D4 model dependence
+on:
+  push:
+    branches: [work/d4-model-dependence-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Replay model dependence
+        run: |
+          node research/special-formation/strength-model-dependence-v1.mjs > "$RUNNER_TEMP/d4-dependence.json"
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/d4-dependence.json")); const {rows,...summary}=r; console.log(JSON.stringify(summary,null,2));'
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d4-model-dependence
+          path: ${{ runner.temp }}/d4-dependence.json
+          if-no-files-found: error
