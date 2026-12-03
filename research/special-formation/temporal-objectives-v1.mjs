@@ -3,7 +3,7 @@ import {evaluateTemporalContext,TEMPORAL_CONTEXT_VERSION} from '../../src/featur
 import {layerArrivals} from '../../src/features/transit/arrivals.js';
 import {observeConditionalArrivals} from '../../src/features/transit/conditional-arrivals.js';
 import {observePatternTransit} from '../../src/features/transit/pattern-arrivals.js';
-import {analyzeUsefulElementObjectives} from './useful-element-objectives-v1.mjs';
+import {buildUsefulElementObjectivesBundle} from './useful-element-objectives-v1.mjs';
 
 const id=(...parts)=>JSON.stringify(parts);
 const need=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -20,12 +20,15 @@ const interval=(t,layer)=>{
  }
 };
 // A single chart owner; target data never enters natal inference.
-export function analyzeTemporalObjectives({birth,birthBasis,target,gender}={}){
+export function analyzeTemporalObjectives(input){
+ return buildTemporalObjectivesBundle(input).result;
+}
+export function buildTemporalObjectivesBundle({birth,birthBasis,target,gender}={}){
  const saju=getSaju(birth);
  const normalized={...saju.solar,hh:birth.hh??null,mm:birth.mm??null,calendar:'solar',timezone:birth.timezone??'Asia/Seoul'};
  const temporal=evaluateTemporalContext({chart:saju,birth:normalized,birthBasis,target,gender,policy:TEMPORAL_CONTEXT_VERSION});
- const natal=analyzeUsefulElementObjectives({saju,birth:normalized,birthBasis});
- return {natal,temporal,review:project(natal,temporal)};
+ const {result:natal,pattern}=buildUsefulElementObjectivesBundle({saju,birth:normalized,birthBasis});
+ return {saju,pattern,result:{natal,temporal,review:project(natal,temporal)}};
 }
 function project({synthesis:s,formation:f,objectiveReview:o},t){
  const out={...base(),status:t.status,natalStatus:o.status,completeHour:t.completeHour,decadeStatus:t.daeun.status,
