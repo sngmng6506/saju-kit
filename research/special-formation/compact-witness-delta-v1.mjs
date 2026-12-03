@@ -88,12 +88,14 @@ export function decodeCompactWitnessDelta(packet){
  const left=from.map(c=>c.id),right=to.map(c=>c.id);distinct(left);distinct(right);
  need(new Set([...left,...right]).size===records.length,'unused contact records');
  const physical=join(d.physical,ref);checkPartition(physical,left,right);
+ const byActor=rows=>{const m=new Map();for(const c of rows){if(!m.has(c.actorId))m.set(c.actorId,[]);m.get(c.actorId).push(c.id);}return m;};
+ const leftActors=byActor(from),rightActors=byActor(to);
  const contexts=array(d.contexts).map(row=>{
   need(array(row).length===6,'context row width');
   const [w,c,s,k,a,delta]=row,witnessId=str(w),candidateId=str(c),scope=str(s),scopeId=k===null?null:str(k),actorIds=array(a).map(str);
   need(scopes.has(scope)&&(scope==='mandatory')===(scopeId===null),'context scope');distinct(actorIds);
-  const contacts=join(delta,ref),actorSet=new Set(actorIds);
-  checkPartition(contacts,left.filter((_,i)=>actorSet.has(from[i].actorId)),right.filter((_,i)=>actorSet.has(to[i].actorId)));
+  const contacts=join(delta,ref);
+  checkPartition(contacts,actorIds.flatMap(k=>leftActors.get(k)??[]),actorIds.flatMap(k=>rightActors.get(k)??[]));
   return {id:id(witnessId,scope,scopeId),witnessId,candidateId,scope,scopeId,actorIds,contacts,effectiveChange:null};
  });
  distinct(contexts.map(c=>c.id));
