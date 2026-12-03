@@ -642,6 +642,57 @@ prediction. Review source scope, disagreements and exposure before
 implementing a bridge; stop at unresolved if none is warranted.
 Existing runtime, package exports, H7/H8 and release gates unchanged.
 
+### D3-6 — cross-author formation contrasts and identification limit
+
+Frozen [cross-author intake](research/special-formation/cross-author-following-intake-v1.json)
+at `96ab6b28b60996a4e4e9b72b4f9eb75f6bef9c0c` before replay.
+Wei Qianli six positive examples (wealth 2, officer/killing 1, output 1,
+prosperity 1, strong 1); Xu Lewu five explicit exclusions (wealth 2,
+officer/killing 3). Eleven four-pillar parity checks passed. Six-inventory
+exposure scan: two exact matches (W-O1/O01 and W-P1/F06), two variant
+matches (W-S1, X-K2), seven without matches. Collector source readings,
+not independent gold; labels are confounded with author, and X-K1 has
+explicit contradictory base-text versus Xu commentary judgments.
+Wei's weak-day construction for following-output differs at rule level
+from Ren's lack of universal weak-day requirement. Shared W-O1/O01 is
+agreement, not a contrasting label. Zhang Nan and Sanming Tonghui
+have different scopes for yang-day following-killing. Do not merge
+school-specific conditions or use polarity as a universal veto.
+
+Replayed the exact 19-module formation-scope closure at 96ab6b2 in
+isolated V8, 22/22 complete and hour-null inputs, with unchanged input,
+status and closed force/formation/selection authority verified. Targeted
+structural contrasts:
+- All four wealth cases have zero uncontested substantial day roots.
+  W-F1/W-F2 each retain one contested root and one complete wealth
+  seasonal/triple group; X-F1/X-F2 have neither complete wealth group
+  nor contested substantial root. X-F1 has no literal peer/resource
+  but Xu explicitly rejects wealth-following; W-F1 has a visible
+  resource in a non-day stem combination. X-F1 has a day stem pair.
+- W-K1 visible peer but zero observed resource; all three Xu
+  officer/killing exclusions have a visible resource and hidden
+  resource occurrences (4/2/4). X-K1 has conflicting text labels.
+- Omitted-hour W-F2 loses its complete triple group; W-F1 retains
+  a complete seasonal group. No missing-hour negative verdict.
+
+These small post-intake descriptive separations are candidate contrasts,
+not identification of effective support or group formation; author,
+season and role confounding, H7 transformation uncertainty and H8
+magnitude limits remain. A strict complete-group proxy is not the
+same as classical Chengju; no new universal rule, score, claim of
+accuracy or inference bridge. Added 23 native tests at
+`6f86d8e07b5d76e20b733a58e1a8223925a32e94`; native runner pending.
+
+D3 structural/conditional research is complete at the non-authoritative
+boundary. Further classification requires independently authenticated
+and adjudicated source cases with both positive and negative labels
+within each author and explicit effective-support/flow predicates;
+do not add more symbolic wrappers or tune on these exposed examples.
+Next independently doable work: D4 ordinary-strength applicability
+audit with the D3 uncertainty boundary, preserving frozen runtime,
+H7/H8, consumers and release gates. Reproduce:
+`node --test research/special-formation/cross-author-following-intake-v1.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
