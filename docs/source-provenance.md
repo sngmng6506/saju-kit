@@ -6,7 +6,7 @@ clearance. The package remains private; no owner license is granted here.
 
 | Material | Exact repository evidence | External source / status |
 | --- | --- | --- |
-| Solar-term table, 1899–2101 | src/data/solar-terms.js; scripts/build-calendar-data.mjs | manseryeok 2.0.0, with lunar-javascript minute correction according to generator comments. MIT reported by upstream; exact incorporated lunar-javascript revision and license notice still need verification. |
+| Solar-term table, 1899–2101 | src/data/solar-terms.js; scripts/build-calendar-data.mjs | manseryeok 2.0.0, with lunar-javascript minute correction according to generator comments. Pinned upstream generator and lockfile identify lunar-javascript 1.7.7; exact historical generation not independently reproduced. See S0 lineage follow-up. |
 | Lunar month table | src/data/lunar-months.js; same generator | manseryeok 2.0.0; its pinned README distinguishes KASI lunar API data through 2049 from astronomical computation (6tail) in 2050–2100. Official API catalog lists no restriction on permitted use. Confirm extraction/coverage and downstream terms; see exact-package follow-up below. |
 | Build-only package | package-lock.json | manseryeok 2.0.0; MIT metadata; pinned npm integrity below. No runtime dependency. |
 | KASI reference fixtures | test/fixtures/kasi-solar-terms.json; kasi-lunar.json | Almanac cross-checks for selected years/dates, not an exhaustive independent calendar validation; exact almanac/fixture reuse terms still need review. Fixtures are not included by the package files allowlist. |
@@ -22,8 +22,8 @@ External evidence checked:
 
 Pinned archive integrity from package-lock.json:
 `sha512-h4YeuKP+vsAa01K72v/H+5MwxEZd1Sv7H2hC8YU7r05JjNaCDvVhGaIot0zxrktyZVU6SGN5Ed9d1coTWW8rpQ==`.
-Archive fetch in this execution environment failed DNS. No exact archive
-license text or generated-table reproduction was inspected here. Do not
+Initial archive fetch failed DNS. Subsequent isolated CI obtained the exact
+archive notice and reproduced the generated tables (see follow-up below). Do not
 invent a copyright holder/date or treat links as a substitute for required
 license notices. Before commercial/browser redistribution: retrieve exact
 upstream notices and revision lineage, resolve data/fixture/modern-text
@@ -84,8 +84,8 @@ with copyright (c) 2025 Yoohyojun. This is the upstream package's notice,
 not a license grant for saju-kit. The README in this exact version
 distinguishes lunar API data (1391–2049) from 6tail astronomical
 computation (2050–2100); do not characterize the whole generated table
-as direct KASI data. Exact 6tail revision/notice and data lineage remain
-unresolved.
+as direct KASI data. See the lineage follow-up below for the pinned development dependency and
+remaining historical data-generation uncertainty.
 
 The existing generator reproduced both checked-in tables byte-for-byte
 (203 solar-term years, 2,498 lunar month entries); git diff and clean
@@ -129,3 +129,42 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## S0 upstream lineage follow-up (2026-12-03)
+
+The annotated [manseryeok v2.0.0 tag](https://github.com/yhj1024/manseryeok/tree/fba3253d7305b8b61189bd78318a7a27ed8c9b09)
+resolves to `fba3253d7305b8b61189bd78318a7a27ed8c9b09`.
+At that immutable source revision:
+
+- [pnpm-lock.yaml](https://github.com/yhj1024/manseryeok/blob/fba3253d7305b8b61189bd78318a7a27ed8c9b09/pnpm-lock.yaml)
+  pins development dependency lunar-javascript 1.7.7, with integrity
+  `sha512-u/KYiwPIBo/0bT+WWfU7qO1d+aqeB90Tuy4ErXenr2Gam0QcWeezUvtiOIyXR7HbVnW2I1DKfU0NBvzMZhbVQw==`.
+- [Solar-term generator](https://github.com/yhj1024/manseryeok/blob/fba3253d7305b8b61189bd78318a7a27ed8c9b09/tools/gen-solar-terms.mjs)
+  uses 6tail solar-term instants to produce minute corrections to the
+  Meeus solver. This identifies the locked development environment;
+  it does not independently establish that the published correction table
+  was generated using exactly this lockfile.
+- [Lunar generator](https://github.com/yhj1024/manseryeok/blob/fba3253d7305b8b61189bd78318a7a27ed8c9b09/tools/build-lunar-kasi.mjs)
+  derives month lengths and leap-month placement from KASI Julian-day
+  differences for 1391–2049. It retains pre-existing values for
+  2050–2100 rather than regenerating them. The original creation version
+  of that tail cannot be inferred from the current lockfile.
+- [6tail v1.7.7](https://github.com/6tail/lunar-javascript/tree/4c45a59f79b856125516f31aefa8295035c16afd)
+  resolves to `4c45a59f79b856125516f31aefa8295035c16afd`.
+  Its [exact LICENSE](https://github.com/6tail/lunar-javascript/blob/4c45a59f79b856125516f31aefa8295035c16afd/LICENSE)
+  is MIT, copyright (c) 2018 6tail. The tagged notice was read; the
+  historical tail-generation dependency and exact npm archive of 6tail
+  were not independently recovered in this review.
+- [KASI official catalog](https://www.data.go.kr/catalog/15012679/openapi.json)
+  and [API terms](https://www.data.go.kr/data/15012679/openapi.do)
+  identify the permitted-use scope as unrestricted. This applies to that
+  API dataset, not every almanac, modern edition, translation or other
+  third-party material.
+
+Remaining rights gate: confirm owner licensing choice for saju-kit,
+review remaining modern-text/research fixture lineage and rights, and
+preserve applicable full notices in actual npm/browser distributions.
+The existing downstream byte-identical reproduction is unchanged.
+This review made no new API calls to KASI with credentials, no independent
+upstream table generation, no package publication and no consumer change.
+No new predictive authority or license clearance is asserted.
