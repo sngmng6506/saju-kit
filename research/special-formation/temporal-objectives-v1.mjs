@@ -24,11 +24,30 @@ export function analyzeTemporalObjectives(input){
  return buildTemporalObjectivesBundle(input).result;
 }
 export function buildTemporalObjectivesBundle({birth,birthBasis,target,gender}={}){
+ return createRequest({birth,birthBasis,gender}).evaluate(target);
+}
+// Internal research composition only. The evaluator never leaves this
+// module; the natal cache is local to one synchronous request. Validate
+// each temporal endpoint before projecting it, in original call order.
+function createRequest({birth,birthBasis,gender}){
  const saju=getSaju(birth);
  const normalized={...saju.solar,hh:birth.hh??null,mm:birth.mm??null,calendar:'solar',timezone:birth.timezone??'Asia/Seoul'};
- const temporal=evaluateTemporalContext({chart:saju,birth:normalized,birthBasis,target,gender,policy:TEMPORAL_CONTEXT_VERSION});
- const {result:natal,pattern}=buildUsefulElementObjectivesBundle({saju,birth:normalized,birthBasis});
- return {saju,pattern,result:{natal,temporal,review:project(natal,temporal)}};
+ let fixed;
+ function evaluate(target){
+  const temporal=evaluateTemporalContext({chart:saju,birth:normalized,birthBasis,target,gender,policy:TEMPORAL_CONTEXT_VERSION});
+  fixed??=buildUsefulElementObjectivesBundle({saju,birth:normalized,birthBasis});
+  const {result:natal,pattern}=fixed;
+  return {saju,pattern,result:{natal,temporal,review:project(natal,temporal)}};
+ }
+ return {saju,evaluate};
+}
+// Only internal read-only projectors may consume these request-owned
+// bundles. No caller-provided natal evidence, global cache, or public export.
+export function buildTemporalObjectivesPair({birth,birthBasis,gender,from,to}={},projectEndpoint=b=>b.result){
+ const request=createRequest({birth,birthBasis,gender});
+ const a=projectEndpoint(request.evaluate(from));
+ const b=projectEndpoint(request.evaluate(to));
+ return {saju:request.saju,a,b};
 }
 function project({synthesis:s,formation:f,objectiveReview:o},t){
  const out={...base(),status:t.status,natalStatus:o.status,completeHour:t.completeHour,decadeStatus:t.daeun.status,
