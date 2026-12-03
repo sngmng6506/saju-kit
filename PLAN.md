@@ -1583,6 +1583,83 @@ and D7_BASELINE pointing to it:
 Without baseline env, only local endpoint checks run and legacy
 error/measurement comparison is skipped.
 
+### D7-4 — explicit lossy consumer summary
+
+Implemented [research-summary-v1](research/special-formation/research-summary-v1.mjs)
+at `295d385d30cffa2d3bd999a4ce6b5e69fff1290e`, precise policy/count
+labels `f77c6efbb20ef0e34996d52e9c1ed5f0c407a8ab`. Research-only
+`analyzeResearchSummary({birth,birthBasis,target?,gender?})` returns
+the summary; internal `buildResearchSummaryBundle` returns
+{summary,detail} from the same request, so IDs and selectors resolve
+only in that companion. Target omitted means natal-only; gender
+without target rejected. Target explicitly supplied uses the existing
+temporal witness owner; no default date, no supplied evidence or
+global cache. Complete/partial/unavailable status, source policies,
+ordinary assumption, strength hypotheses, formation obligations,
+candidate IDs, conditional balance branches, exact climate stems,
+mediation/remedy observed counts, scenario IDs and unresolved
+conditions retained. Temporal summary includes interval/layer IDs,
+observed arrival and contact counts, group membership, candidate-local
+witness/alternative/threat refs and separate exception auxiliary
+refs. Missing temporal request is null; unavailable requested
+temporal result retains metadata with null inventories. Partial
+zero objective count is not observed absence (observed=null);
+unavailable natal methods/scenarios are null, not empty evidence.
+All actual outcomes, selection and usefulness remain null/closed.
+No birth input echoed in summary. Counts are repeated structural
+references, not unique forces, votes or scores. Detailed predicates,
+edges, action inventories and exact per-actor temporal contacts
+are intentionally omitted. Not reconstructible; D7-2 codec is
+separate, lossless and applies only to witness delta. No new
+inference shortcut; detailed computation still occurs before
+projection, no latency improvement claimed.
+
+Tests `6874b5edcd613246f4e3547b2e4c1adb2b438525`. Native Node
+22.16.0 isolated CI `42a1334824f3e40cc9fa70f6c6ef6ae04be0c707`,
+[run 47117085819](https://github.com/sngmng6506/saju-kit/actions/runs/47117085819),
+job 144290852060 success: 22/22 tests, zero failed/skipped,
+4537.198921 ms, clean worktree. Artifact 15724472916 (1813-byte ZIP),
+SHA256 b4cfd5b873eb74f7a9d8d8b11fabc7b9d5754fdff3b3b7ac69ce8a332034379f;
+actual job log read, archive not separately downloaded.
+Eleven summary fixtures (three D7 complete, partial, provisional,
+natal-only, natal-provisional, no decade, three D6-5 structural
+controls), one invalid-input test, ten D7-2 codec regressions.
+Source parity, reference resolution, partial/unavailable scope,
+bound rescue, exception and alternative identity, deterministic
+result and no input/companion mutation verified. Original
+temporal detail JSON sizes and D7-2 codec sizes unchanged.
+
+| Fixture | detailed JSON bytes | summary JSON bytes | detailed gzip | summary gzip |
+| --- | ---: | ---: | ---: | ---: |
+| complete-a | 479574 | 13450 | 24552 | 2921 |
+| complete-b | 449870 | 10235 | 22966 | 2644 |
+| complete-c | 472951 | 10380 | 22266 | 2587 |
+| partial | 226187 | 9890 | 14664 | 2506 |
+| provisional | 5249 | 1493 | 1650 | 661 |
+| natal-only | 310941 | 8616 | 16859 | 1957 |
+| natal-provisional | 2939 | 1140 | 950 | 533 |
+| no-decade | 446869 | 12962 | 23245 | 2832 |
+| secondary | 534158 | 15496 | 26433 | 3076 |
+| regulation | 394125 | 11967 | 21084 | 2804 |
+| winter | 464058 | 12199 | 25015 | 2948 |
+
+Three complete baseline means 467465 to 11355 raw bytes
+(97.57% reduction); gzip 23261.33 to 2717.33 (88.32% reduction).
+Different payload scope, not lossless or inference speedup.
+No public package exports, production, pinned consumer or
+release authority changes.
+
+Next D7-5: final research delivery audit against D1–D7, exact
+source and package boundary checks, native combined research
+regressions and consumer-facing integration contract review.
+Decide whether any research output is suitable for a separately
+versioned opt-in future release; do not promote automatically.
+Full release verification (three pinned clean checkouts) and
+rights/owner approval still blocked as previously recorded.
+Close research implementation where evidence warrants; separate
+remaining empirical/classical validation and release obligations.
+Reproduce: `node --test research/special-formation/research-summary-v1.test.mjs research/special-formation/compact-witness-delta-v1.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
