@@ -1,4 +1,4 @@
-import {analyzeTemporalWitnesses} from './temporal-witnesses-v1.mjs';
+import {buildTemporalWitnessPair} from './temporal-witnesses-v1.mjs';
 const id=(...xs)=>JSON.stringify(xs);
 const need=(ok,msg)=>{if(!ok)throw Error(msg);};
 const unique=xs=>[...new Set(xs)];
@@ -44,7 +44,7 @@ function snapshot(r){
 // Endpoints only. Shared physical observations remain one ledger entry;
 // each witness scope keeps independent references, never a pooled route.
 export function analyzeTemporalWitnessChanges({birth,birthBasis,gender,from,to}={}){
- const a=analyzeTemporalWitnesses({birth,birthBasis,gender,target:from}),b=analyzeTemporalWitnesses({birth,birthBasis,gender,target:to});
+ const {a,b}=buildTemporalWitnessPair({birth,birthBasis,gender,from,to});
  const x=a.witnessReview,y=b.witnessReview;
  need(stamp(a.temporal.calendar.target)<=stamp(b.temporal.calendar.target),'reversed temporal interval');
  need(JSON.stringify(a.natal)===JSON.stringify(b.natal)&&JSON.stringify(x.witnesses)===JSON.stringify(y.witnesses)&&JSON.stringify(x.candidates)===JSON.stringify(y.candidates),'natal witness scope changed');
