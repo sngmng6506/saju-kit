@@ -121,7 +121,8 @@
   "files": [
     "src",
     "README.md",
-    "types"
+    "types",
+    "NOTICE.md"
   ],
   "types": "./types/index.d.ts"
 }

@@ -210,3 +210,13 @@ No full comparison against every external edition, modern translation
 or text provider's terms was performed. No new runtime changes, native
 rerun or consumer deployment. Final monolithic verification and
 consumer-wide release failure remain separate outstanding gates.
+
+## S0 notice packaging follow-up
+
+The root NOTICE.md preserves both identified upstream MIT notices with
+their immutable source links and KASI attribution. The package allowlist
+and final release package-path contract require NOTICE.md. This is an
+attribution safeguard, not a new project license or clearance of the
+remaining text/data materials. Browser vendors must include the same
+applicable notice separately when a migration is explicitly approved;
+no existing consumer pin or snapshot is changed here.

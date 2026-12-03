@@ -32,3 +32,12 @@ test('metrics deduplicate cycles and reject incomplete graphs or invalid samples
  assert.deepEqual(summarizeSamples([5,1,3,2,4]),{samples:5,p50Ms:3,p95Ms:5,meanMs:3});
  assert.throws(()=>summarizeSamples([]));
 });
+
+test('calendar upstream notices are explicitly included without granting a project license',()=>{
+ const p=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
+ assert.ok(p.files.includes('NOTICE.md'));
+ assert.equal(p.private,true);
+ const notice=readFileSync(new URL('../NOTICE.md',import.meta.url),'utf8');
+ for(const literal of ['Copyright (c) 2025 Yoohyojun','Copyright (c) 2018 6tail','fba3253d7305b8b61189bd78318a7a27ed8c9b09','4c45a59f79b856125516f31aefa8295035c16afd','not a license grant for saju-kit itself','https://www.data.go.kr/data/15012679/openapi.do'])assert.ok(notice.includes(literal),literal);
+ assert.equal(notice.match(/The above copyright notice and this permission notice shall be included in all/g)?.length,2);
+});
