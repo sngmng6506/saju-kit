@@ -1,0 +1,281 @@
+{
+  "version": "ren-following-contrasts-v1",
+  "base": "b81e63a8f443a7b8d686cafb8dac1ec8ffb820f5",
+  "scope": "Collector re-reading of exposed electronic witnesses. Not independent adjudication. Natal claims only; no transit outcomes. Lines locate the 2026-12-03 retrieved text, not a verified printed edition.",
+  "sources": {
+    "C": {
+      "work": "滴天髓闡微",
+      "commentator": "任鐵樵",
+      "chapter": "從象",
+      "url": "https://www.diancangwang.cn/xuanxuewushu/d5b321f230c0/4f1256cc5208.html"
+    },
+    "J": {
+      "work": "滴天髓闡微",
+      "commentator": "任鐵樵",
+      "chapter": "假從",
+      "url": "https://www.diancangwang.cn/xuanxuewushu/d5b321f230c0/b3d64b11bdc5.html"
+    },
+    "O": {
+      "work": "滴天髓闡微",
+      "commentator": "任鐵樵",
+      "chapter": "順局",
+      "url": "https://taodial.com/zh-hans/learn/classics/di-tian-sui/read/050/"
+    }
+  },
+  "clauses": [
+    {
+      "id": "C-weak-follow",
+      "source": "C",
+      "locator": "55–61",
+      "meaning": "Effective inability to stand independently, wealth/officer predominance; do not translate into zero literal peer/root."
+    },
+    {
+      "id": "C-wealth-flow",
+      "source": "C",
+      "locator": "74–87",
+      "meaning": "Output can convey day/peer activity into wealth. Quality and subsequent luck claims separate."
+    },
+    {
+      "id": "J-residual-support",
+      "source": "J",
+      "locator": "57–60",
+      "meaning": "Residual peer/resource can be present without effective independent support; wealth control of resource and officer control of peer are distinct proposed mechanisms."
+    },
+    {
+      "id": "O-output",
+      "source": "O",
+      "locator": "253, 268",
+      "meaning": "Output-led month context and wealth reception; day strength is not a universal exclusion criterion. Month principal alone is an unvalidated interpretation of month command."
+    }
+  ],
+  "rows": [
+    {
+      "id": "F01",
+      "source": "C",
+      "locator": "70–74",
+      "family": "follow-wealth",
+      "quality": null,
+      "note": "Explicit ordinary-looking alternative; author chooses following despite retained roots.",
+      "independentGold": false
+    },
+    {
+      "id": "F02",
+      "source": "C",
+      "locator": "75–79",
+      "family": "follow-wealth",
+      "quality": null,
+      "note": "Visible resource described as ineffective; output supplies wealth.",
+      "independentGold": false
+    },
+    {
+      "id": "F03",
+      "source": "C",
+      "locator": "81–85",
+      "family": "follow-wealth",
+      "quality": "genuine",
+      "note": "Resource controlled; effective claim is not a literal edge.",
+      "independentGold": false
+    },
+    {
+      "id": "F04",
+      "source": "C",
+      "locator": "89–93",
+      "family": "follow-officer-killing",
+      "quality": "genuine",
+      "note": "Full fire group and non-day transformation invoked.",
+      "independentGold": false
+    },
+    {
+      "id": "F05",
+      "source": "C",
+      "locator": "94–98",
+      "family": "follow-officer-killing",
+      "quality": "genuine",
+      "note": "Full metal group; visible peer not categorical veto.",
+      "independentGold": false
+    },
+    {
+      "id": "F06",
+      "source": "C",
+      "locator": "100–104",
+      "family": "follow-prosperity",
+      "quality": null,
+      "note": "Explicit following prosperity.",
+      "independentGold": false
+    },
+    {
+      "id": "F07",
+      "source": "C",
+      "locator": "106–110",
+      "family": null,
+      "quality": null,
+      "note": "Extreme strong/prosperous wording, exact subtype unresolved.",
+      "independentGold": false
+    },
+    {
+      "id": "F08",
+      "source": "C",
+      "locator": "112–115",
+      "family": "follow-qi",
+      "quality": null,
+      "note": "Metal-water tendency; unsupported fire cited.",
+      "independentGold": false
+    },
+    {
+      "id": "F09",
+      "source": "C",
+      "locator": "117–121",
+      "family": "follow-mixed-tendency",
+      "quality": null,
+      "note": "Mixed burden context with officer priority; subtype is contextual, not an exclusive label.",
+      "independentGold": false
+    },
+    {
+      "id": "F10",
+      "source": "C",
+      "locator": "123–127",
+      "family": null,
+      "quality": null,
+      "note": "Metal-water tendency; qi versus mixed subtype not resolved.",
+      "independentGold": false
+    },
+    {
+      "id": "J01",
+      "source": "J",
+      "locator": "62–65",
+      "family": "follow-officer-killing",
+      "quality": "false",
+      "note": "Explicitly not genuine following; clashes and half-group contextual.",
+      "independentGold": false
+    },
+    {
+      "id": "J02",
+      "source": "J",
+      "locator": "67–71",
+      "family": "follow-officer-killing",
+      "quality": null,
+      "note": "Author claims root disruption; chapter alone does not establish quality.",
+      "independentGold": false
+    },
+    {
+      "id": "J03",
+      "source": "J",
+      "locator": "73–77",
+      "family": "follow-officer-killing",
+      "quality": null,
+      "note": "Author rejects ordinary weak reading.",
+      "independentGold": false
+    },
+    {
+      "id": "J04",
+      "source": "J",
+      "locator": "79–82",
+      "family": "follow-officer-killing",
+      "quality": null,
+      "note": "Branch transformation invoked.",
+      "independentGold": false
+    },
+    {
+      "id": "J05",
+      "source": "J",
+      "locator": "84–88",
+      "family": "follow-officer-killing",
+      "quality": null,
+      "note": "Resource control and wood group invoked.",
+      "independentGold": false
+    },
+    {
+      "id": "O01",
+      "source": "O",
+      "locator": "275–284",
+      "family": "follow-output",
+      "quality": null,
+      "note": "Output group and non-day transformation.",
+      "independentGold": false
+    },
+    {
+      "id": "O02",
+      "source": "O",
+      "locator": "289–297",
+      "family": "follow-output",
+      "quality": null,
+      "note": "Visible peer competes with wealth but following retained.",
+      "independentGold": false
+    },
+    {
+      "id": "O03",
+      "source": "O",
+      "locator": "299–308",
+      "family": "follow-output",
+      "quality": null,
+      "note": "Hidden wealth used; rooted peer is adverse without excluding following.",
+      "independentGold": false
+    },
+    {
+      "id": "O04",
+      "source": "O",
+      "locator": "310–318",
+      "family": "follow-output",
+      "quality": null,
+      "note": "Visible wealth not automatically more effective than hidden wealth.",
+      "independentGold": false
+    },
+    {
+      "id": "O05",
+      "source": "O",
+      "locator": "320–328",
+      "family": "follow-output",
+      "quality": null,
+      "note": "Rooted peer support expressly compatible; ordinary weak reading rejected.",
+      "independentGold": false
+    }
+  ],
+  "literalVetoTests": [
+    {
+      "id": "V1",
+      "families": [
+        "follow-wealth",
+        "follow-officer-killing",
+        "follow-output"
+      ],
+      "predicate": "any-uncontested-substantial-day-root",
+      "meaning": "Test blanket root veto, not author's effective autonomy condition."
+    },
+    {
+      "id": "V2",
+      "families": [
+        "follow-wealth",
+        "follow-officer-killing",
+        "follow-output"
+      ],
+      "predicate": "any-visible-peer-or-resource",
+      "meaning": "Test blanket visible support veto."
+    },
+    {
+      "id": "V3",
+      "families": [
+        "follow-output"
+      ],
+      "predicate": "no-visible-wealth",
+      "meaning": "Test visible wealth requirement; hidden wealth remains distinct."
+    },
+    {
+      "id": "V4",
+      "families": [
+        "follow-output"
+      ],
+      "predicate": "month-principal-not-output",
+      "meaning": "Test substitution of literal month principal for source month command."
+    }
+  ],
+  "negativeControls": {
+    "ids": [
+      "XU07",
+      "XU10",
+      "XU12",
+      "XU13",
+      "XU14"
+    ],
+    "scope": "ordinary weak references, not independently adjudicated non-follow labels"
+  }
+}
