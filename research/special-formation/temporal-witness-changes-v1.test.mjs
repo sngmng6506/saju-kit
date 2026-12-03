@@ -10,7 +10,9 @@ const at=(y,m,d,hh=0,mm=0)=>({y,m,d,hh,mm,timeBasis:'UTC+09:00'});
 // using the calendar owner rather than assume a synthetic chart is realizable.
 const fixtures=[
  {name:'secondary officer',pillars:'임진 을사 계사 신유',years:[1952,2012,2072],month:5,hour:17,rule:'wealth-secondary-officer-resource-rescue'},
- {name:'resource regulation',pillars:'무술 을묘 병오 을해',years:[1958,2018,2078],month:3,hour:21,rule:'resource-output-regulation'},
+ // V4's structural Eul-Hae hour is not calendar-realizable on a Bing day.
+ // Keep the Eul projection and use its legal Eul-Mi hour instead.
+ {name:'resource regulation',pillars:'무술 을묘 병오 을미',years:[1958,2018,2078],month:3,hour:13,rule:'resource-output-regulation'},
  {name:'winter exception',pillars:'무신 갑자 경오 정축',years:[1908,1968,2028,2088],month:12,hour:1,rule:'hurting-winter-metal-water-officer-exception'}
 ];
 function findBirth(f){
@@ -41,6 +43,7 @@ for(const f of fixtures)test(f.name+' actual witness scope and endpoint identiti
   }
  }else{
   assert.ok(target.some(w=>w.alternatives.length>0));
+  if(f.name==='resource regulation')assert.ok(target.some(w=>w.alternatives.length>1),'multiple literal anchor alternatives');
   for(const w of target)if(w.kind==='rescue'){
    const d=r.witnesses.find(x=>x.id===w.threatId);assert.ok(d);assert.equal(d.candidateId,w.candidateId);assert.deepEqual(w.alternatives.map(x=>x.binding),d.alternatives.map(x=>x.binding));
   }
