@@ -1327,6 +1327,60 @@ Keep separate assistant extension explicit and preserve H7/H8,
 production and release gates. Reproduce:
 `node --test research/special-formation/temporal-witnesses-v1.test.mjs research/special-formation/temporal-changes-v1.test.mjs research/special-formation/temporal-objectives-v1.test.mjs research/special-formation/useful-element-objectives-v1.test.mjs`.
 
+### D6-5 — alternative/exception coverage and witness delta closure
+
+Extended [temporal-witnesses-v1](research/special-formation/temporal-witnesses-v1.mjs)
+at `9046e654e849a1fc4b1e384db021c23fab6c4092`: preserve source exception
+conditions, context screen, climate policy and exact auxiliary actor
+refs separately from mandatory roles. Natal predicates stay fixed,
+exceptionApplied=null. [temporal-witness-changes-v1](research/special-formation/temporal-witness-changes-v1.mjs)
+at `cfc61a1a0e976a7141a32e51e72e9e208ddb3160` compares same-birth
+endpoints, requires identical natal witness identities, and retains
+one actor/interval/kind/evidence ledger entry with separate mandatory,
+anchor-alternative and exception-auxiliary context references.
+Deduplication is actor-scoped, not an independent supply count.
+No pooling, temporal route creation, effective change or continuous
+history inference. Provisional suppresses delta; partial scope retained.
+
+Tests `56e16f563fb6d51dbc084a34e80dfdf3bf833e6c`, first
+[run 47103394724](https://github.com/sngmng6506/saju-kit/actions/runs/47103394724)
+58/59: calendar realization failed for existing structural V4
+Wu-Xu/Yi-Mao/Bing-Wu/Yi-Hai fixture (Bing day cannot have Yi-Hai
+hour). Corrected temporal test only to legal Yi-Wei, retaining
+original structural fixture, at `43658ac9154cafbaa5e4f3ef425238869f640fd6`.
+Native Node 22.16.0 corrected CI `0b5e7f21b6f2cd9da72089c0222f7ebbeb07a78a`,
+[run 47103652927](https://github.com/sngmng6506/saju-kit/actions/runs/47103652927),
+job 144243611526 success: 59/59 tests, zero failed/skipped,
+13149.766931 ms, clean worktree. Three calendar-realizable
+synthetic fixtures, 15 mandatory, 12 alternative, 3 auxiliary
+contexts, two multi-alternative witnesses, one winter exception
+with two auxiliary actor refs. Midnight comparison: 242 retained,
+73 entered,76 exited actor-scoped records; 261/267 entering/exiting
+context refs. 310 distinct ledger keys referenced more than twice
+across both context inventories (shared references, not new actions).
+Exact predicate/alternative/rescue binding, context locality,
+same-endpoint idempotence, partial/provisional and reversed interval
+tests passed. D6-1 through D6-4 included in regression, totals
+unchanged. Neither synthetic chart realization nor positive
+structural coverage is independent source adjudication.
+
+D6 closed at structural/conditional boundary. Effective-force,
+actual temporal formation/rescue, utility and fortune remain
+unidentified; no authorized inference bridge or duration hierarchy.
+Separate assistant extension remains outside V10 temporal projection,
+not silently merged. No changes to public production or consumer pins.
+
+Next D7-1: measure exact main research bundle payload, component
+duplication, cold/warm execution and import/package exposure on
+representative complete/partial/provisional fixtures, with explicit
+denominators and prior S5 baseline distinguished. Identify minimal
+consumer-facing information needed for neutral observations vs
+conditional research evidence, design opt-in projection without
+changing frozen public payload or dropping uncertainty/provenance.
+Do not publish or migrate consumers without required release gates
+and rights/owner approval. Reproduce:
+`node --test research/special-formation/temporal-witness-changes-v1.test.mjs research/special-formation/temporal-witnesses-v1.test.mjs research/special-formation/temporal-changes-v1.test.mjs research/special-formation/temporal-objectives-v1.test.mjs research/special-formation/transit-scope-audit-v1.test.mjs test/pattern-outcome-v3.test.mjs test/pattern-outcome-v4.test.mjs test/pattern-outcome-v6.test.mjs test/pattern-outcome-v7.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
