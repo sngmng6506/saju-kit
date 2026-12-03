@@ -1,0 +1,28 @@
+name: D7 compact witness transport
+on:
+  push:
+    branches: [work/d7-compact-witness-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Verify compact roundtrip and measure codec
+        run: |
+          node --test research/special-formation/compact-witness-delta-v1.test.mjs > "$RUNNER_TEMP/d7-compact.log" 2>&1 || { cat "$RUNNER_TEMP/d7-compact.log"; exit 1; }
+          cat "$RUNNER_TEMP/d7-compact.log"
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d7-compact-witness
+          path: ${{ runner.temp }}/d7-compact.log
+          if-no-files-found: error
