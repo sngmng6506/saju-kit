@@ -794,6 +794,56 @@ not only coverage; freeze fresh author contrasts before any authority
 change. Existing V4, D3, production, H7/H8 and release gates unchanged.
 Native reproduction: `node research/special-formation/strength-direction-diagnostics-v1.mjs`.
 
+### D4-3 — model-dependence counterfactual abstention
+
+Implemented [strength-model-dependence-v1](research/special-formation/strength-model-dependence-v1.mjs)
+at `537eafd48cfd1eae3503cee2e34f19849d474de7`.
+Two retrospective diagnostic challenges, defined before this replay:
+A: fixed strong, inherited local-resource ground without central-root
+or bounded-route ground, at least one matched conditional burden
+margin <=0. B: fixed weak with weak ground and an uncontested peripheral
+principal day-root slot also referenced by a visible peer. Bind exact
+physical slot and peer identities; no independent capacity or force
+claim. Counterfactual output only suppresses challenged directions,
+never reverses or promotes. No threshold fitted to case scores.
+
+Native Node 22.16.0 CI `84165689ca554824957499046fa7d5fdbe487872`,
+[run 47083210914](https://github.com/sngmng6506/saju-kit/actions/runs/47083210914),
+job 144172291332 success, all 100 historical directions and 50
+abstention evidence rows reproduced by reused D4-2 audit. Input
+nonmutation, suppression-only and clean worktree assertions passed.
+Artifact 15707666099, ZIP 5035 bytes, SHA256
+e905c25e79109bda545a11aabc1d81bf9f0aea8ba96c2f9cc4f4e8b25c99c0a1;
+actual job log read, artifact not separately downloaded.
+
+| Diagnostic simulation | Agree | Disagree | Abstain |
+| --- | ---: | ---: | ---: |
+| Fixed | 48 | 2 | 50 |
+| A route | 47 | 1 | 52 |
+| B peer | 48 | 1 | 51 |
+| A or B | 47 | 0 | 53 |
+
+A eligible 2/100, both challenged: ZN02 mismatch withheld and W02
+matching strong lost; both officer margin nonpositive in at least one
+conditional scenario. B eligible 19/100, only L82 challenged (shared
+year Xin root; two visible peers); no matching hypothesis lost in
+this exposed sample. Combined answers 47/100, all agree with recorded
+references; not perfect accuracy, not correction of either direction.
+Primary 37/0/34, secondary 10/0/19. Explicitly post-hoc development:
+the failure cases motivated these challenges, no independent test or
+warranted effective-force predicate. Do not activate either veto.
+A exposes a real tradeoff; B may be too sparse to generalize.
+
+D4-4 next: freeze fresh primary-source contrasts enriched for peripheral
+principal root/visible peer support (both weak and strong) and local
+resource with conflicting pressure, including author-specific negatives.
+Keep case selection and annotation before engine replay, retain
+ambiguous/unmatched cases and check prior exposure. If independent
+validation remains unavailable, close directional-policy research at
+diagnostic boundary and proceed D5. No additional threshold search,
+no production policy/consumer/H7/H8/release-gate changes.
+Reproduce: `node research/special-formation/strength-model-dependence-v1.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
