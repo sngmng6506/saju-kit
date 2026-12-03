@@ -1,0 +1,41 @@
+name: F4 frozen native replay
+on:
+  push:
+    branches:
+      - work/f4-frozen-native-bbc6d4f
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bbc6d4fae918e2717c19a384465c39d7be555957
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Check exact historical revision
+        run: |
+          test "$(git rev-parse HEAD)" = "bbc6d4fae918e2717c19a384465c39d7be555957"
+          test -z "$(git status --porcelain)"
+          npm ci --ignore-scripts
+          test -z "$(git status --porcelain)"
+      - name: Replay original full native gate
+        run: npm run validate:pattern-outcome -- "$RUNNER_TEMP/f4-native"
+      - name: Confirm unchanged historical revision
+        if: always()
+        run: |
+          test "$(git rev-parse HEAD)" = "bbc6d4fae918e2717c19a384465c39d7be555957"
+          test -z "$(git status --porcelain)"
+      - name: Preserve historical replay evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f4-native-replay-bbc6d4f
+          path: ${{ runner.temp }}/f4-native/
+          if-no-files-found: warn
+          retention-days: 7
