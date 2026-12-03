@@ -32,7 +32,7 @@ function project({natal,temporal:t,review:r,witnessReview:w},birthBasis){
  need(s.selectionAuthority===false&&o.decisionAuthority===false&&f.decisionAuthority===false&&s.usefulElement===null&&s.favorableElements===null&&s.unfavorableElements===null,'authority boundary');
  const usable=['diagnostic','partial'].includes(s.status),complete=s.completeHour;
  const out={version:VERSION,projection:'lossy-summary',detailScope:'same-request-companion-only',
-  policies:{synthesis:s.version,formation:f.version,objectives:o.version,strength:s.balance?.policy??null,pattern:s.pattern?.policy??null,climate:s.climate?.policy??null,temporal:t?.version??null,witness:w?.version??null},
+  policies:{synthesis:s.version,formation:f.version,objectives:o.version,balance:s.balance?.policy??null,patternStrength:s.balance?.patternStrengthPolicy??null,pattern:s.pattern?.policy??null,climate:s.climate?.policy??null,temporal:t?.version??null,witness:w?.version??null},
   status:s.status,birthBasis,completeHour:complete,decisionAuthority:false,confirmedDirection:null,selectedPattern:null,selectedFamily:null,usefulElement:null,favorableElements:null,unfavorableElements:null,actualOutcome:null,score:null,
   reasons:[...s.reasons],blockers:[...s.selectionReview.blockers],
   strength:null,formation:null,pattern:null,methods:null,scenarios:null,temporal:null,
@@ -51,8 +51,8 @@ function project({natal,temporal:t,review:r,witnessReview:w},birthBasis){
    const source=s.supplementaryMethods[method],rows=o.objectives.filter(x=>x.method===method);
    return {policy:source.policy,status:source.status,observedObjectiveCount:rows.length,byElement:elements.map(element=>{
     const group=rows.filter(x=>(method==='mediation'?x.sourceRef.via:x.observations.remedyElement)===element);
-    const n=group.length,actorOrRouteCount=group.reduce((a,x)=>a+(method==='mediation'?x.observations.routeCount:x.observations.remedyNodeIds.length),0);
-    return {element,observedObjectiveCount:n,observed:observed(n,complete),actorOrRouteCount,effective:null};
+    const n=group.length,observedRouteOrRemedyRefCount=group.reduce((a,x)=>a+(method==='mediation'?x.observations.routeCount:x.observations.remedyNodeIds.length),0);
+    return {element,observedObjectiveCount:n,observed:observed(n,complete),observedRouteOrRemedyRefCount,effective:null};
    }),detailSelector:{owner:'natal.objectiveReview.objectives',method},effective:null};
   };
   out.methods={
