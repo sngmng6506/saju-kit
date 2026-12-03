@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {getWolun} from '../../src/index.js';
+import {getWolun,getSaju,getTemporalPillars,analyzePatternOutcomeV10,analyzePatternOutcomeAssistantExtension,PATTERN_OUTCOME_V10_VERSION,PATTERN_OUTCOME_ASSISTANT_EXTENSION_VERSION} from '../../src/index.js';
+import {analyzeBranchGroupsV2} from '../../src/core/extended-relations.js';
 import {analyzeTemporalChanges,observeMinimalGroupSupports} from './temporal-changes-v1.mjs';
 import {analyzeUsefulElementObjectives} from './useful-element-objectives-v1.mjs';
 const p=text=>({stem:text[0],branch:text[1],text});
@@ -27,11 +28,18 @@ test('one required layer and two alternatives; partial only describes observed i
  assert.deepEqual(g.minimalLayerSets,[['daeun','wolun'],['seun','wolun']]);assert.deepEqual(g.mandatoryLayers,['wolun']);assert.equal(g.scope,'observed-layer-inventory-only');
  assert.throws(()=>observeMinimalGroupSupports({saju,transits:[transits[0],transits[0]]}),/invalid temporal layer/);
 });
-test('natal group actor remains separate from physical stem actors in D5 context',()=>{
- const saju=chart(['기묘','신미','임인','신해']),b=analyzeUsefulElementObjectives({saju,birthBasis:'verified-chart'});
- const groups=b.synthesis.candidates.flatMap(c=>c.participants.filter(a=>a.layer==='group').map(a=>({candidateId:c.candidateId,actorId:a.occurrenceId})));
- assert.ok(groups.length>0);
- for(const g of groups){assert.ok(!b.formation.actors.some(a=>a.id===g.actorId));assert.ok(b.objectiveReview.objectives.some(o=>o.method==='pattern'&&o.sourceRef.candidateId===g.candidateId&&o.observations.roleRefs.some(r=>r.occurrenceId===g.actorId)));}
+test('separate group-witness and F3 participant namespaces',()=>{
+ const saju=chart(['기묘','신미','임인','신해']),args={saju,birthBasis:'verified-chart'};
+ const p=analyzePatternOutcomeV10({...args,policy:PATTERN_OUTCOME_V10_VERSION}),b=analyzeUsefulElementObjectives(args);
+ const g=p.access.groups.find(g=>g.element==='wood'&&g.kind==='complete-three');assert.ok(g);
+ assert.ok(p.reviews.some(q=>q.rules.some(r=>r.kind==='damage'&&r.witnesses.some(w=>w.roles.obstacle===g.id))));
+ assert.ok(!b.formation.actors.some(a=>a.id===g.id));
+ // F3 participants are assistant candidates, not every damage endpoint.
+ assert.ok(!b.synthesis.candidates.some(c=>c.participants.some(a=>a.occurrenceId===g.id)));
+ const s=chart(['병자','기해','계묘','기미']);
+ const e=analyzePatternOutcomeAssistantExtension({saju:s,birthBasis:'verified-chart',policy:PATTERN_OUTCOME_ASSISTANT_EXTENSION_VERSION});
+ const links=e.assistantExtension.candidates.flatMap(q=>q.branchDependencies.flatMap(d=>d.alternatives));
+ assert.ok(links.length>0);assert.ok(links.every(x=>x.groupId.startsWith('group:')&&x.transformationConfirmed===null));
 });
 const at=x=>({...x,timeBasis:'UTC+09:00'});
 const prev=x=>{const d=new Date(Date.UTC(x.y,x.m-1,x.d,x.hh,x.mm)-60000);return at({y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),hh:d.getUTCHours(),mm:d.getUTCMinutes()});};
@@ -55,6 +63,28 @@ for(const [i,birth] of births.entries())test('endpoint identities across calenda
   counts.groupRetainedChanged+=d.groups.retained.filter(g=>g.occurrenceDelta.entered.length||g.occurrenceDelta.exited.length).length;
   counts.alternateSupportRecords+=[...d.groups.from,...d.groups.to].filter(g=>g.alternativesObserved).length;
  }
+});
+test('real calendar natal membership persists while a daily member enters or exits',()=>{
+ let birth,group;
+ // Deterministic synthetic calendar search, not a source label or tuned policy.
+ for(let day=1;day<=28&&!birth;day++)for(const hh of [0,4,8,12,16,20]){
+  const b={y:2000,m:6,d:day,hh,mm:0},s=getSaju(b);
+  const g=analyzeBranchGroupsV2(Object.values(s.pillars).map(p=>p.branch)).find(g=>g.type==='branch.threeHarmony');
+  if(g){birth=b;group=g;break;}
+ }
+ assert.ok(birth&&group);
+ let to;
+ for(let day=2;day<=28;day++){
+  const a=at({y:2026,m:6,d:day,hh:0,mm:0});
+  const b=prev(a);
+  if(group.members.includes(getTemporalPillars(a).ilun.pillar.branch)!==group.members.includes(getTemporalPillars(b).ilun.pillar.branch)){to=a;break;}
+ }
+ assert.ok(to);
+ const r=analyzeTemporalChanges({birth,birthBasis:'verified-chart',gender:'남',from:prev(to),to}),id=JSON.stringify([group.type,group.members]);
+ const g=r.delta.groups.retained.find(x=>x.id===id);assert.ok(g);
+ assert.ok(g.occurrenceDelta.entered.length||g.occurrenceDelta.exited.length);
+ assert.deepEqual(g.minimalSupportDelta,{retained:['[]'],entered:[],exited:[]});
+ counts.retainedGroupControl=1;
 });
 test('same endpoint is idempotent and scope limitations stay explicit',()=>{
  const birth=births[0],to=at({y:2026,m:6,d:15,hh:12,mm:0}),args={birth,birthBasis:'verified-chart',from:to,to};
