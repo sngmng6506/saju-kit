@@ -1,0 +1,30 @@
+name: D5 useful-element scope
+on:
+  push:
+    branches: [work/d5-useful-element-scope-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Run existing synthesis tests
+        run: node --test test/useful-element-synthesis*.test.mjs test/useful-element-five-method-v4.test.mjs
+      - name: Replay D5 scope
+        run: |
+          node research/special-formation/useful-element-scope-audit-v1.mjs > "$RUNNER_TEMP/d5-scope.json"
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/d5-scope.json")); const {rows,...summary}=r; console.log(JSON.stringify(summary,null,2));'
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d5-useful-element-scope
+          path: ${{ runner.temp }}/d5-scope.json
+          if-no-files-found: error
