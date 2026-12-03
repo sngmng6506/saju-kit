@@ -252,3 +252,34 @@ original archives separately for long-term reproducibility. The
 original freeze remains, and this does not satisfy the additive
 candidate's separate single-run release requirement or outstanding
 rights/owner approvals. No runtime, pin, or deployment changes.
+
+## S0 targeted runtime text lineage follow-up (2026-12-03)
+
+At notice-bearing candidate `50ef94737f9d71c404add98ffe402827a19100d6`,
+read eight packaged source modules (four `src/features/climate/source-v*.js`
+and `src/features/pattern/{candidate-source,mixed-use-source,outcome-purity-source,outcome-source-effect-policy}.js`).
+A lexical scan of contiguous Han-character runs (including comments and URLs)
+found no run longer than seven characters in the first seven modules.
+Manual inspection identifies section labels, structured stem/branch tables
+and project-coded conditional motifs, not long verbatim passages. This is
+not a comparison against all modern source expressions or proof of independent
+creation; source-specific selection/arrangement and provider terms remain open.
+Climate v3 has a pinned electronic revision; other cited witnesses include
+mutable Wikisource, NCC, Dongli Shuzhai, Kaucim and Chenshu Paipan pages.
+
+The eighth module contains 25 short literal five-element clauses. Manual
+comparison against [the cited primary text](https://www.shidianguji.com/book/SK1610/chapter/1mecpy8lhe70z)
+(volume 1, final passage under 土, attributed to 徐大升) locates all 25,
+ignoring punctuation/spacing, with no missing clause. [Chinese Text Project,
+volume 1, paragraph 12](https://ctext.org/wiki.pl?chapter=926860&if=en)
+provides a parallel traditional-character witness with orthographic variants.
+The existing volume 12 元理賦 reference is a parallel passage, not the
+primary chapter location; its full clause-by-clause match was not verified
+in this review. No source link or returned evidence was changed.
+
+This narrows the remaining review to edition/transcription rights, provenance
+of source-derived arrangements, other runtime text and research fixtures;
+it does not clear redistribution or validate the traditional propositions.
+No runtime edit, new release candidate, native rerun, license selection,
+or consumer migration. The single-run acceptance gate remains blocked by
+the missing private CI read credential or an authenticated local execution.
