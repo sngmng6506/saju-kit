@@ -1825,6 +1825,52 @@ calculation. Preserve frozen public engine and previous release
 blockers. Reproduce:
 `node --test research/semantic-interpretation/kinship-v1.test.mjs test/natal.test.mjs test/compatibility.test.mjs`.
 
+### E1-2 — female convention and bounded substitute-star contrast
+
+Existing source contrast implementation
+[kinship-source-contrasts-v1](research/semantic-interpretation/kinship-source-contrasts-v1.mjs)
+`3f5b03093a35236bceca3aca411968ca2e0362e7`, with shared inventory
+`5e948c9f19497c55815e88168b94e28c6217e710`, verified without
+reimplementing E1-1. Re-read [San Ming Tong Hui vol. 7, 論六親](https://www.shidianguji.com/book/SK1610/chapter/1kf5v7msifytl)
+and [CTP transcription](https://ctext.org/wiki.pl?chapter=548506&if=gb&remap=gb)
+(search excerpt; direct CTP open unavailable). CTP retains alternative
+clause attribution for spouse and child assignments and the Shen Bai
+Jing parent contrast. Electronic witnesses agree on the pertinent
+conflicting example/category wording; not a critical edition collation.
+Female principal uses absolute yang officer for spouse and absolute
+yang/yin output for son/daughter symbols. Relative spouse alternative
+explicit for Jia; extension to other stems is analogical. Relative
+food/hurting child clause kept separately. Neither a winner nor
+actual family/child sex predicted. Jia/Yi-only Wu/Gui/Ren fallback
+tests observed father and alternate mother, absent primary mother,
+with three-valued partial observation; no activation. Conflicting
+parent wording remains unresolved, no fabricated mapping.
+
+Tests `4721e8a5fee0d7c6748e325b358fe98914e55329`, native Node
+22.16.0 CI `82e3e2f5fcc2b0005ea6f492070fc8a6284392b7`,
+[run 47226237532](https://github.com/sngmng6506/saju-kit/actions/runs/47226237532),
+job 144681171400 success: 50/50 tests, zero failed/skipped,
+248.880659 ms, clean worktree. All ten day stems, twenty convention
+runs, 225 primary and 46 alternative actor refs; male principal
+parity with E1-1. Relative spouse differs on five yang stems;
+relative son and daughter each differ on five yin stems.
+Eight fallback controls: 3 satisfied, 4 opposed, 1 unresolved;
+hidden father evidence included. Partial/provisional and calendar
+control, source-array isolation, no authority checked. Counts
+symbolic repeated refs, not independent accuracy. Structural
+fixtures do not establish calendar realism for all charts.
+No production or package change. E1-2 structural verification complete.
+
+Next E1-3: investigate whether palace and role-star observations
+can be joined to existing exact occurrence/root/contact evidence
+without merging conflicting source conventions. Keep occurrence
+identity (including hidden slot), role and palace scope separate;
+do not infer actual people, relationship quality, family events,
+or effective force. Reuse neutral and D3-D6 owners rather than
+duplicating calculations. If only redundant wrappers result,
+close E1 and proceed to E2 source-scoped ten-god meanings.
+Reproduce: `node --test research/semantic-interpretation/*.test.mjs test/natal.test.mjs test/compatibility.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
