@@ -1,0 +1,43 @@
+name: S0 notice packaging
+on:
+  push:
+    branches:
+      - work/s0-notice-packaging
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 50ef94737f9d71c404add98ffe402827a19100d6
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: |
+          test "$(git rev-parse HEAD)" = "50ef94737f9d71c404add98ffe402827a19100d6"
+          node --test test/package-entries.test.mjs test/validation-provenance.test.mjs
+          npm run audit:layout
+      - name: Inspect actual tarball
+        run: |
+          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP" > "$RUNNER_TEMP/pack.json"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import {join} from 'node:path';
+          const [pack]=JSON.parse(readFileSync(join(process.env.RUNNER_TEMP,'pack.json'),'utf8'));
+          const p=JSON.parse(readFileSync('package.json','utf8'));
+          const files=pack.files.map(f=>f.path);
+          const expected=['NOTICE.md','README.md','package.json',...Object.values(p.exports).flatMap(e=>[e.import,e.types]).map(x=>x.slice(2))];
+          assert.ok(expected.every(x=>files.includes(x)));
+          assert.ok(files.every(x=>['NOTICE.md','README.md','package.json'].includes(x)||x.startsWith('src/')||x.startsWith('types/')));
+          assert.equal(p.private,true);
+          const actual=execFileSync('tar',['-xOf',join(process.env.RUNNER_TEMP,pack.filename),'package/NOTICE.md']);
+          assert.deepEqual(actual,readFileSync('NOTICE.md'));
+          console.log('NOTICE_PACK '+JSON.stringify({candidate:'50ef94737f9d71c404add98ffe402827a19100d6',files:files.length,noticeBytes:actual.length,noticeExact:true,private:p.private}));
+          JS
+          test -z "$(git status --porcelain)"
