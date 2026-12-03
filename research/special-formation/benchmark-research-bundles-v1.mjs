@@ -21,7 +21,7 @@ const modes={
  combined:['saju-kit/analysis',(api,f)=>api.analyzeSaju({...f,modules:['strength','pattern','usefulElement']}).modules],
  objectives:['./temporal-objectives-v1.mjs',(api,f)=>api.analyzeTemporalObjectives({...f,target})],
  witnesses:['./temporal-witnesses-v1.mjs',(api,f)=>api.analyzeTemporalWitnesses({...f,target})],
- changes:['./temporal-witness-changes-v1.mjs',(api,f)=>api.analyzeTemporalWitnessChanges({...f,from,to})]
+ changes:['./temporal-witness-changes-v1.mjs',(api,f)=>api.analyzeTemporalWitnessChanges({...f,from,to:target})]
 };
 const bytes=s=>Buffer.byteLength(s);
 const digest=s=>createHash('sha256').update(s).digest('hex');
