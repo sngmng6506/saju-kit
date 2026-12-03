@@ -259,3 +259,21 @@ measured benchmark results before any additive freeze. This command
 sequence is a handoff, not an executed receipt: local git ls-remote
 still fails DNS and PowerShell execution has not been tested here.
 No source, consumer pin, license or deployment changes.
+
+### Evidence preservation (2026-12-03)
+
+Downloaded seven original CI ZIP archives (F4 engine + both consumers,
+S5 engine + both consumers, S0 provenance). All SHA-256 digests match
+recorded engine hashes or GitHub artifact metadata; all ZIP CRC checks
+passed. Both native summaries have matching before/after engine SHAs and
+47 successful receipts (181 F4 / 187 S5 native paths). The four consumer
+PASS receipts name the exact two consumer main snapshots above, with
+respective F4/S5 candidate SHAs. Thus the proposed inputs already have
+scoped distributed evidence, not a single-run acceptance receipt.
+A user-downloadable offline bundle with original ZIPs and a manifest
+(run/artifact IDs, hashes, sizes) was created; SHA-256:
+`276dcba7603cc13c03b86df42c24998dae8b0365c4d5ae3b980f3031976fddf7`.
+The bundle contains private consumer logs; retain offline and do not
+commit or publish them. Long-term retention requires user-side storage.
+No new native execution, release freeze, license clearance or migration.
+Local GitHub git transport still fails DNS.
