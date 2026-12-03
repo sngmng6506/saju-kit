@@ -1,0 +1,76 @@
+name: S0 pinned calendar source provenance
+on:
+  push:
+    branches:
+      - work/s0-source-provenance-6e8ab10
+permissions:
+  contents: read
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: UTC
+      REPORT_DIR: ${{ runner.temp }}/saju-provenance
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6e8ab106812a9af04cb3ac41134601ab1344f1d1
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Verify exact candidate and locked source package
+        run: |
+          test "$(git rev-parse HEAD)" = "6e8ab106812a9af04cb3ac41134601ab1344f1d1"
+          test -z "$(git status --porcelain)"
+          mkdir -p "$REPORT_DIR"
+          npm ci --ignore-scripts
+          npm pack manseryeok@2.0.0 --ignore-scripts --json --pack-destination "$REPORT_DIR" > "$REPORT_DIR/npm-pack.json"
+      - name: Record pinned upstream notice and archive integrity
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {join} from 'node:path';
+          const dir=process.env.REPORT_DIR;
+          const lock=JSON.parse(readFileSync('package-lock.json','utf8')).packages['node_modules/manseryeok'];
+          const [pack]=JSON.parse(readFileSync(join(dir,'npm-pack.json'),'utf8'));
+          const installed='node_modules/manseryeok';
+          const metadata=JSON.parse(readFileSync(join(installed,'package.json'),'utf8'));
+          const sha='sha512-'+createHash('sha512').update(readFileSync(join(dir,pack.filename))).digest('base64');
+          assert.equal(pack.name,'manseryeok');
+          assert.equal(pack.version,lock.version);
+          assert.equal(metadata.version,lock.version);
+          assert.equal(sha,lock.integrity);
+          assert.equal(pack.integrity,lock.integrity);
+          const noticeFiles=readdirSync(installed).filter(n=>/^(license|licence|copying|notice)(\.|$)/i.test(n));
+          for(const n of noticeFiles)writeFileSync(join(dir,'upstream-'+n),readFileSync(join(installed,n)));
+          const readme=readdirSync(installed).find(n=>/^readme(\.|$)/i.test(n));
+          const sourceReferences=readme?readFileSync(join(installed,readme),'utf8').split(/\r?\n/).filter(s=>/lunar-javascript|KASI|한국천문연구원|6tail|copyright/i.test(s)).slice(0,40):[];
+          const report={candidate:'6e8ab106812a9af04cb3ac41134601ab1344f1d1',package:pack.name,version:lock.version,lockIntegrity:lock.integrity,archiveIntegrity:sha,integrityMatched:true,licenseMetadata:metadata.license??null,repository:metadata.repository??null,noticeFiles,sourceReferences,licenseCleared:false};
+          writeFileSync(join(dir,'upstream-source.json'),JSON.stringify(report,null,2)+'\n');
+          console.log('S0_SOURCE '+JSON.stringify(report));
+          JS
+      - name: Reproduce checked-in calendar tables
+        run: |
+          sha256sum src/data/solar-terms.js src/data/lunar-months.js > "$REPORT_DIR/before.sha256"
+          npm run build-data
+          sha256sum src/data/solar-terms.js src/data/lunar-months.js > "$REPORT_DIR/after.sha256"
+          diff -u "$REPORT_DIR/before.sha256" "$REPORT_DIR/after.sha256"
+          git diff --exit-code -- src/data/solar-terms.js src/data/lunar-months.js
+          test -z "$(git status --porcelain)"
+          echo 'S0_CALENDAR_REPRODUCTION PASS'
+      - name: Preserve source evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s0-source-provenance-6e8ab10
+          path: |
+            ${{ runner.temp }}/saju-provenance/*.json
+            ${{ runner.temp }}/saju-provenance/*.sha256
+            ${{ runner.temp }}/saju-provenance/upstream-*
+          if-no-files-found: warn
+          retention-days: 7
