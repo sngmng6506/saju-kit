@@ -494,6 +494,53 @@ freeze of positive/negative/disputed labels. Keep H7/H8 and all consumer
 release gates unchanged. Reproduce with
 `node --test research/special-formation/formation-scope-v1.test.mjs`.
 
+### D3-3 — formation arguments and independent quality axis
+
+Implemented [formation-arguments-v1](research/special-formation/formation-arguments-v1.mjs)
+at `ca75309c59a1eb583973b6dc7f503987b6ea354f`. Reuse D3-2's
+request-local evidence without a parallel force engine. Nine family
+inquiries (ordinary, seven following, huaqi); seven separately bound
+genuine/false-following quality reviews. Keep the frozen V1 projection
+unchanged. No source-derived classification or priority is authorized.
+
+Premises carry explicit actor/action/root-slot/formation IDs on two
+observation sides. States are positive-observed, negative-observed,
+both-observed, neither-observed (complete) or unknown (partial).
+These are literal/context observations, not classical truth signs:
+coexistence is not logical contradiction, no observation is not a
+classical refutation, and effective sufficiency is always unresolved.
+Obligations bind to contextual premise IDs or explicitly remain
+unbound. Family selection, quality values and ordinary override remain
+closed. H7 actual transformation not evaluated; no numeric weights.
+
+Executed the committed exact 20-module closure at ca75309 in isolated
+V8 with named ESM binding adaptation. Used all 20 frozen intake charts
+plus five previously exposed weak ordinary Xu comparators (XU07/10/
+12/13/14); each complete and hour-null. All 50 scope, mutation,
+reference, observation-state and authority assertions passed. 450 family
+arguments, 350 quality reviews, 2050 premise records: both 1281,
+positive-only 414, negative-only 186, neither 78, unknown 91.
+Complete: 679/178/90/78/0; partial: 602/236/96/0/91 respectively.
+Of 1200 family obligations, 1100 context-bound and 100 unbound
+(huaqi source-specific sufficiency and maintenance/rescue, 50 each).
+All five weak comparators exhibit both sides of at least one
+officer-follow premise; not independently adjudicated non-follow
+labels. Four rooted output-context charts retain unresolved
+formation. Provisional suppresses arguments and quality. These counts
+are repeated local records, not accuracy or validation of classical
+sufficiency. Added 51 native test cases at
+`71c77f14fb8bc6f6f91b63c840768ff8e41a1903`; native runner pending.
+
+Next D3-4: prioritize source-scoped falsifiable conditions with
+explicit distinction between literal presence, contextual support,
+and effective necessity. Freeze a contrast review of Congxiang versus
+Jiacong and Shunju, including exact author scope, contradictory
+ordinary alternatives, and no-label cases; compare only warranted
+predicates and preserve disagreements. Avoid treating the current
+generic two-sided questions as source-validated arguments. H7/H8,
+production package and existing release gates remain unchanged.
+Reproduce: `node --test research/special-formation/formation-arguments-v1.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
