@@ -1,0 +1,28 @@
+name: D7 research bundle benchmark
+on:
+  push:
+    branches: [work/d7-research-benchmark-corrected]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Measure research bundles
+        run: |
+          node research/special-formation/benchmark-research-bundles-v1.mjs > "$RUNNER_TEMP/d7-benchmark.json"
+          cat "$RUNNER_TEMP/d7-benchmark.json"
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d7-research-benchmark
+          path: ${{ runner.temp }}/d7-benchmark.json
+          if-no-files-found: error
