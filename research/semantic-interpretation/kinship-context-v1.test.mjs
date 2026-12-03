@@ -56,11 +56,12 @@ test('repeated visible stems and shared physical root are not independent supply
  assert.ok(r.sharedRootSlots.some(x=>x.refs.filter(a=>wood.some(w=>w.actorId===a.actorId)).length>=2));
 });
 test('palace contact without role-star and role-star outside palace remain distinct',()=>{
- const saju=chart(['무인','임신','갑오','병인']),{review:r}=inspect(saju,...policies[2]);
+ // Wu contains hidden Ji, the male Jia spouse symbol; use Yin instead.
+ const saju=chart(['무인','임신','갑인','병인']),{review:r,source}=inspect(saju,...policies[2]);
  const fallback=r.roles.find(x=>x.clause==='jia-yi-ren-mother-fallback');assert.equal(fallback.condition,true);
  assert.equal(fallback.effective,null);assert.ok(fallback.actorIds.length);
  const conflict=r.roles.find(x=>x.clause==='same-polarity-parent-alternative');assert.equal(conflict.actorIds,null);assert.equal(conflict.samePalaceActorIds,null);
- const spouse=r.roles.find(x=>x.role==='spouse'&&x.scope==='primary');assert.ok(spouse.palaceContexts[0].contactRefs.length);assert.equal(spouse.observed,false);assert.deepEqual(spouse.actorIds,[]);
+ const spouse=r.roles.find(x=>x.role==='spouse'&&x.scope==='primary');assert.ok(spouse.palaceContexts[0].contactRefs.some(c=>source.palaces.find(p=>p.position===c.position).branchContacts[c.index].signals.length));assert.equal(spouse.observed,false);assert.deepEqual(spouse.actorIds,[]);
  const father=r.roles.find(x=>x.role==='father');assert.ok(father.actorIds.some(k=>!father.samePalaceActorIds.includes(k)));
 });
 test('partial, provisional, actual calendar and explicit policy',()=>{
