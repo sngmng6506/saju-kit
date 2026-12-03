@@ -1,0 +1,31 @@
+name: D7 temporal request reuse
+on:
+  push:
+    branches: [work/d7-temporal-reuse-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Compare frozen baseline and shared request
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/d7-baseline" 1812d99ddca6e3e091806f337ea45878cab2ec13
+          export D7_BASELINE="$RUNNER_TEMP/d7-baseline"
+          node --expose-gc --test research/special-formation/temporal-request-reuse-v1.test.mjs research/special-formation/compact-witness-delta-v1.test.mjs research/special-formation/temporal-witness-changes-v1.test.mjs research/special-formation/temporal-witnesses-v1.test.mjs research/special-formation/temporal-changes-v1.test.mjs research/special-formation/temporal-objectives-v1.test.mjs research/special-formation/transit-scope-audit-v1.test.mjs > "$RUNNER_TEMP/d7-reuse.log" 2>&1 || { cat "$RUNNER_TEMP/d7-reuse.log"; exit 1; }
+          cat "$RUNNER_TEMP/d7-reuse.log"
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d7-temporal-reuse
+          path: ${{ runner.temp }}/d7-reuse.log
+          if-no-files-found: error
