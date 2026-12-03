@@ -1278,6 +1278,55 @@ No new favorable scores or effective outcome, production,
 consumer pins, H7/H8 and release gates unchanged.
 Reproduce: `node --test research/special-formation/temporal-changes-v1.test.mjs research/special-formation/temporal-objectives-v1.test.mjs research/special-formation/transit-scope-audit-v1.test.mjs test/temporal-context.test.mjs`.
 
+### D6-4 — full V10 witness projection onto temporal context
+
+Research-only [temporal-witnesses-v1](research/special-formation/temporal-witnesses-v1.mjs)
+at `b829f014b163716aa7e206048b28a2c2ad08a5c7` addresses D6-3's
+assistant-only scope gap. Internal research bundle helpers
+`205e3521ce39ec368845d640b89dedd54af6e25a` and
+`88a7f7e2c9dec08e3cda0966e3302fddbd24b1d0` retain the already computed
+V10 and one chart while preserving existing D5/D6 result shapes.
+All observed in-scope V10 witnesses are projected by candidate/rule/
+witness identity; mandatory roles and edge endpoints separate from
+anchor-binding alternatives. Rescue references require existing
+compound topology coverage of the exact bound damage. No new route,
+no splicing or inference from shared actors. Separate assistant
+extension not included. Physical visible/hidden actors reuse exact
+arrival and root-context owners; group actors retain actual natal
+branch slots and their contacts, not fictitious stem or independent
+force. All effective outcomes and selection authority remain closed.
+Provisional emits no witnesses or actors.
+
+Tests `a3f258d5578e71e67ada7839c4eb40cda3d42653`. Native Node
+22.16.0 isolated CI `9e01cbcd9dff5134fdf4473950f743326e629867`,
+[run 47102232330](https://github.com/sngmng6506/saju-kit/actions/runs/47102232330),
+job 144238680316 success. 114/114 tests, zero failed/skipped,
+14276.182925 ms, clean worktree; D5-2, D6-2 and D6-3 totals
+unchanged. D6-4: seven complete, one partial, one provisional;
+31 witness records (12 support,13 damage,6 rescue), six bound
+rescue checks,31 actor records including one group, nine group
+constituent contacts, two damage witnesses referencing a group,
+88 literal root contacts,445 arrival refs. Three witness and
+candidate invariance comparisons across targets passed. Calendar-
+realizable synthetic group-damage fixture (not a source-labeled
+case) verifies the scope missed by F3. No anchor alternatives or
+exception witnesses observed in this cohort; their positive
+projection paths remain unverified. Counts repeated observations,
+not independent effects or empirical accuracy. No production/API
+or consumer changes.
+
+Next D6-5: close remaining positive coverage gaps using existing
+source/structural fixtures for anchor alternatives and exception
+witnesses; verify exact source references and no cross-candidate
+or cross-alternative pooling. Compare witness-scoped temporal
+contact changes using D6-3 interval identity. Assess whether any
+further dynamic inference is warranted without effective-force
+or adjudicated temporal source predicates; if not, close D6 at
+structural boundary and proceed to D7 measured payload/API audit.
+Keep separate assistant extension explicit and preserve H7/H8,
+production and release gates. Reproduce:
+`node --test research/special-formation/temporal-witnesses-v1.test.mjs research/special-formation/temporal-changes-v1.test.mjs research/special-formation/temporal-objectives-v1.test.mjs research/special-formation/useful-element-objectives-v1.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
