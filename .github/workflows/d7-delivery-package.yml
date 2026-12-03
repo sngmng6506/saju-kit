@@ -1,0 +1,34 @@
+name: D7 delivery package corrected
+on:
+  push:
+    branches: [work/d7-delivery-package-corrected]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Exact package parity and standalone diagnostic replays
+        run: |
+          set -o pipefail
+          git worktree add --detach "$RUNNER_TEMP/s5-baseline" 50ef94737f9d71c404add98ffe402827a19100d6
+          export D7_PACKAGE_BASELINE="$RUNNER_TEMP/s5-baseline"
+          node research/special-formation/delivery-audit-v1.mjs > "$RUNNER_TEMP/d7-package.log" 2>&1 || { cat "$RUNNER_TEMP/d7-package.log"; exit 1; }
+          cat "$RUNNER_TEMP/d7-package.log"
+          grep -q '^D7_DELIVERY_PACKAGE ' "$RUNNER_TEMP/d7-package.log"
+          grep -q '^D7_DELIVERY_REPLAY ' "$RUNNER_TEMP/d7-package.log"
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d7-delivery-package
+          path: ${{ runner.temp }}/d7-package.log
+          if-no-files-found: error
