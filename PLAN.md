@@ -394,6 +394,64 @@ scope and C1/C2 paired context), or proceed to D3 H7 reconciliation
 without reopening unresolved H8 magnitude research. Existing runtime,
 frozen releases, consumer pins and approval gates unchanged.
 
+### D3-1 — reconcile H7 and freeze following-pattern research intake
+
+H7 closed at `ee39b3d1e35c8ee26edf94de9324a66bb6e35bce`; read its
+[handoff](https://github.com/sngmng6506/saju-kit/blob/ee39b3d1e35c8ee26edf94de9324a66bb6e35bce/research/transformation/RESEARCH-HANDOFF.md),
+special-pattern, interpretation-boundary and V5 policy. Archived 991/991
+extended parity and 593/593 frozen manifest integrity; exposed formation
+26/0/9 and modern Jia-Ji 1/3/6 agreement/disagreement/abstention.
+The H7 special-pattern owner reviews day-involving pair candidates only,
+leaves chart-wide coherence, source sufficiency, ordinary alternative
+and pattern injury/rescue unresolved, and never overrides ordinary.
+Pair formation, pair maintenance, quality and chart-level transformation
+pattern are separate. Do not merge H7 or retrain its frozen V5 on exposed
+failures. Non-day transformation is context, not sufficient for huaqi.
+
+Ren Tieqiao's Congxiang, Jiacong and Shunju passages distinguish
+follow-wealth/officer, prosperity, strong, qi, mixed tendency and output.
+Follow-output does not require weak day or absence of rooted peers;
+hidden wealth may be relevant. Genuine/false following depends on
+available support, not its literal absence alone. Preserve author
+scope and overlaps; no universal necessary/sufficient formula.
+Frozen [20-case intake](research/special-formation/following-intake-v1.json)
+at `ea2b006ed7fd015dfc11f2527e65fd2f22002759` before engine replay:
+10 Congxiang, 5 Jiacong, 5 Shunju; all four-pillar parity valid.
+Limited five-inventory screening: F06 exact, F09 one-pillar variant,
+18 without such matches; O03/O04 differ by one pillar within intake.
+No independent gold or binary genuine labels inferred from chapter alone.
+
+After freeze, actual pinned 14-module closure of legacy hybrid V1 and
+ordinary V2 ran on all 20 complete charts in isolated V8, with named
+import/export binding adaptation only. This is a diagnostic baseline,
+not native Node, current V4, H7 invocation or accuracy evaluation.
+
+| Source context | n | V1 possible-special flag | V1 any review-required | V2 ordinary candidate |
+| --- | ---: | ---: | ---: | ---: |
+| Congxiang | 10 | 7 | 9 | 9 |
+| Jiacong | 5 | 2 | 5 | 4 |
+| Shunju | 5 | 2 | 4 | 4 |
+| Total | 20 | 11 | 18 | 17 |
+
+V1 specific flag misses F04/F08/F09/J02/J03/J05/O03/O04/O05.
+F08 and O05 have no V1 review flags at all. V2 all 20 explicitly
+specialPatternAssessment=not-assessed; 17 ordinary candidates (15 weak
+or very-weak, 2 strong or very-strong), 3 unresolved. Ordinary conditional
+direction is not a wrong special-family prediction. F01/J03/O03/O04/O05
+have substantial day-root observations; literal root exclusion would
+lose source-relevant contexts. No runtime policy changed.
+
+Next D3-2: implement a research-only formation-scope evidence projection
+over existing natal/role/formation observations with exact occurrence
+identities. Separate chart completeness, day self-support and access,
+role-flow and opposition, formation context, and H7 day pair hypotheses.
+Do not add a categorical decision rule or new weights; no ranking,
+ordinary override or production export. First tests should include
+rooted following-output contrasts O03/O05, weak ordinary controls,
+mixed-role F08, and genuine/false ambiguity; then independently
+source-adjudicated contrasts before any authority. Keep D2 and H8
+sufficiency boundary; empirical prediction remains unvalidated.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
