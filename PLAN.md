@@ -541,6 +541,54 @@ generic two-sided questions as source-validated arguments. H7/H8,
 production package and existing release gates remain unchanged.
 Reproduce: `node --test research/special-formation/formation-arguments-v1.test.mjs`.
 
+### D3-4 — Ren source contrasts and falsification of literal vetoes
+
+Re-read the electronic witnesses for Congxiang, Jiacong and Shunju.
+Freeze [source contrasts](research/special-formation/ren-following-contrasts-v1.json)
+at `4ce36c3006137b5052fe659c20f79facf2750098` before the targeted
+veto replay. All 20 exposed intake charts have locators and author-scoped
+notes; F07/F10 exact subtype unresolved, F09 mixed context with officer
+priority (not exclusive family). Explicit genuine quality F03/F04/F05,
+explicit non-genuine J01; other quality labels remain null. No chapter
+membership inferred as binary quality. Electronic readings are not
+independent printed-edition authentication or blinded review.
+
+Executed the existing formation-scope owner and its exact 19-module
+closure at 4ce36c3 in isolated V8, named ESM binding adaptation.
+25 complete inputs (20 intake and five Xu weak ordinary comparators).
+Four deliberately simplistic blanket veto hypotheses tested against
+the frozen source-family contexts:
+
+| Veto hypothesis | Source-context counterexamples / eligible |
+| --- | --- |
+| V1 any uncontested substantial day root | 6/15 (F01,J03,O02–O05) |
+| V2 any visible peer/resource | 11/15 (F02,F03,F05,J02–J05,O01–O03,O05) |
+| V3 no visible wealth in following-output | 2/5 (O03,O05) |
+| V4 month principal not output in following-output | 1/5 (O05) |
+
+O03/O05 have literal hidden wealth. O05 month principal is wealth;
+the author still describes following-output. This challenges a
+principal-only proxy, not the source's month-command requirement.
+F03/F05 explicitly genuine in this reading despite visible support.
+F01/J03 and the output cases distinguish literal roots from actual
+independent self-support. The exposed examples falsify these literal
+exclusion proxies under the author's reading, not the effective
+necessity or sufficiency of a classical formation. Weak ordinary
+comparators: one has V1, five V2, one V3, five V4; not independently
+adjudicated non-follow labels. No accuracy, independence or universal
+school agreement claimed. Added reproducible two-test native replay
+at `3f227ccc29a44e7e938086832d8bb11832373f7f`; native runner pending.
+
+Decision: do not implement any of these four vetoes or invert them
+as sufficient conditions. Next D3-5 should build a source-scoped
+conditional obligation contract for effective self-support versus
+role-flow (wealth/officer versus output), with separate quality,
+source conflict and missing evidence. Use H8's existing sufficiency
+boundary, no new weights or case-specific exceptions. Obtain new
+positive and explicit non-follow contrasts plus independent adjudication
+before enabling any categorical prediction. Production and H7/H8 unchanged.
+Reproduce: `node --test research/special-formation/ren-following-contrasts-v1.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
