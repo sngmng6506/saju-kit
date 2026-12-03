@@ -7,10 +7,15 @@ const need=(condition,message)=>{if(!condition)throw Error(message);};
 const index=(rows,key)=>{const m=new Map(rows.map(x=>[key(x),x]));need(m.size===rows.length,'duplicate objective source identity');return m;};
 // Research-only companion; source references are local to this returned
 // bundle. No arbitrary caller-provided evidence or formation verdict.
-export function analyzeUsefulElementObjectives({saju,birthBasis,birth}={}){
+export function analyzeUsefulElementObjectives(input){
+ return buildUsefulElementObjectivesBundle(input).result;
+}
+// Internal research composition: retain the exact pattern owner without
+// adding its large payload to the existing objective review result.
+export function buildUsefulElementObjectivesBundle({saju,birthBasis,birth}={}){
  const {result:synthesis,pattern}=buildSynthesisBundle({saju,birthBasis,birth,policy:USEFUL_ELEMENT_SYNTHESIS_VERSION});
  const formation=reviewFormationScope({saju,birthBasis});
- return {synthesis,formation,objectiveReview:project(synthesis,pattern,formation)};
+ return {pattern,result:{synthesis,formation,objectiveReview:project(synthesis,pattern,formation)}};
 }
 function project(s,p,f){
  const out={...base(),status:s.status,formationApplicability:null,objectives:[],conditions:[],contacts:[],scenarios:[],
