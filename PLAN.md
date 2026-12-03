@@ -1164,6 +1164,61 @@ usefulness or fortune promotion. Production, H7/H8, consumer pins
 and release gates unchanged. Reproduce:
 `node --test research/special-formation/transit-scope-audit-v1.test.mjs test/temporal-context.test.mjs test/transit-refactor.test.mjs test/useful-element-source-transit-v3.test.mjs test/climate-v3-authority-transit.test.mjs`.
 
+### D6-2 — fixed natal objectives and interval-scoped arrivals
+
+Implemented [temporal-objectives-v1](research/special-formation/temporal-objectives-v1.mjs)
+at `10d941aeefd24d9a6fe14e060f1d262591334c3c`, day-root contact
+extension `c3229b09acfda609aec14539c465f9715c6cb93e`.
+Research-only entry accepts birth/birthBasis/target/optional gender,
+computes one chart, normalizes solar birth for existing temporal
+and D5-2 owners, never passes target into natal inference. Uses
+existing layerArrivals, observeConditionalArrivals and
+observePatternTransit on F3 physical actor refs (not V4 roles).
+Arrivals have interval/layer/location/stem/hidden-role identity,
+disjoint from natal actor IDs; interval keys refer to civil-year
+decade band, solar-year/month and civil day, not exact decade
+transition instants. Day direct contacts and substantial natal
+root-slot contacts reuse pair owner, without root loss or force
+inference. Candidate-local role references preserve rule/witness
+scope; group actors kept separately, never aliased to stems.
+Climate exact versus other-stem arrivals retain natal alternatives
+and timing predicates; no retroactive resolution. Balance,
+mediation and remedy contexts only element membership, not new
+paths, remedy success or effective supply. All final force,
+outcome, usefulness and authority withheld; provisional no
+personal temporal contexts, no fabricated decade/hour.
+
+[Tests](research/special-formation/temporal-objectives-v1.test.mjs)
+at `61a905ad35d76b504cb3a700279c0f37bef22368`. Native Node
+22.16.0 isolated CI `739365cbd4be42d10d87846f6616dffeb740feab`,
+[run 47096216964](https://github.com/sngmng6506/saju-kit/actions/runs/47096216964),
+job 144217760389 success. 13/13 tests, zero failed/skipped,
+3818.788955 ms, clean worktree. Four synthetic birth inputs
+(including Tokyo), six boundary targets each; 26 complete,
+one partial, one provisional execution overall. 20 full natal
+bundle equality comparisons across targets, exact temporal owner
+parity, interval changes, identity and nonmutation passed.
+405 arrival records,1224 objective contexts (84 balance,56
+pattern,84 climate,123 mediation,877 remedy),103 physical role
+actor records,137 candidate role refs,360 role-root/local-slot
+contacts,115 day-root contacts,158 exact and136 other-stem
+climate arrival refs. No group anchors observed in this cohort;
+group projection remains unexercised. D6-1 18-target totals
+reproduced unchanged. No independent source adjudication, actual
+force or fortune validation. These are repeated structural records,
+not independent samples or proven effects. Full release gate not run.
+
+Next D6-3: compare adjacent temporal contexts using interval-scoped
+identity and exact source refs; separate retained, entering, exiting
+layers, contacts and group membership; audit redundant alternative
+group support (individual leave-one-out necessity is not sufficient
+support-set enumeration), and distinguish actual effects from
+structural differences. Include synthetic group-anchor and
+same-stem/different-layer controls, avoid arbitrary temporal
+weights or presumed duration/causal hierarchy. Existing production,
+H7/H8, consumers and release gates unchanged.
+Reproduce: `node --test research/special-formation/temporal-objectives-v1.test.mjs research/special-formation/transit-scope-audit-v1.test.mjs test/temporal-context.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
