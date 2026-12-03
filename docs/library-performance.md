@@ -179,3 +179,29 @@ its summary or treat scoped consumer passes as a distribution license.
 Original descriptive freeze remains intact. No additive freeze,
 publication, migration, owner license choice, or consumer deployment
 is performed. Further theory expansion is out of scope.
+
+
+## S5 final-run input handoff (2026-12-03)
+
+At engine documentation HEAD `c1df658dfd732448b820116e9e03af3e7e60c902`,
+the comparison against notice-bearing candidate `50ef94737f9d71c404add98ffe402827a19100d6`
+contains only PLAN.md and two documentation changes (no source, package
+or verifier changes). Current consumer main identities and live pins
+were read directly, not inferred from earlier acceptance receipts:
+
+| Consumer | Observed main snapshot | Existing engine pin |
+| --- | --- | --- |
+| friends | `c9aaa67f636d190bfca02b914b0ca5ee75547ba1` | `4097b81451b348040421b40895f7152ca7bf9e65` |
+| rent | `878e037abce50c2ca6d21fea6d5086d4a01cfb14` | `8df498cfd18d5ef364a280514ee56fdfc814be51` |
+
+Rent's current pin manifest has 25 files. These observed consumer
+snapshots are proposed inputs for the pending single-run gate, not new
+compatibility passes. Use detached consumer worktrees at these exact
+SHAs and a clean engine checkout at the intended release SHA. Run the
+existing six-stage command with a new external report directory;
+retain the real release-summary.json, native summary and stage logs.
+Confirm both consumer receipt SHAs match the intended snapshots and
+engine before/after HEAD matches the intended release SHA before
+freezing. Preserve raw archives outside seven-day CI retention.
+Local GitHub clone is DNS-blocked; no new execution or receipt claimed.
+No source, consumer pin, license or deployment changes.
