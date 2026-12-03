@@ -1926,6 +1926,38 @@ manifestation. No personality/health/profession inference or final
 fortune verdict. Release gates unchanged.
 Reproduce: `node --test research/semantic-interpretation/*.test.mjs research/special-formation/formation-scope-v1.test.mjs test/natal.test.mjs test/compatibility.test.mjs`.
 
+### E2-1a — source scope before ten-god manifestation
+
+Source comparison (electronic transcriptions, not independent critical editions):
+- Ziping zhenquan, [Lun yongshen](https://donglishuzhai.net/chapter/3721.html):
+  distinguish food generating wealth in food versus wealth family; food
+  appearing in resource family is not automatically owl injury. Same literal
+  relation does not imply same role demand.
+- [Lun shishen](https://www.donglishuzhai.net/chapter/3750.html) and
+  [success/failure/rescue](https://www.donglishuzhai.net/chapter/3722.html):
+  rooted wealth, killing alternatives, and wealth rescue from resource injury
+  require separate conditions.
+- Sanming tonghui [Lun shishen](https://www.shidianguji.com/zh/book/HY1521/chapter/1mgq6imhfjdwb)
+  and [Lun daoshi](https://www.shidianguji.com/book/SK1610/chapter/1mecpymm3r8rv):
+  output/day vitality, resource obstruction, and restraint/combination
+  exceptions; no unconditional adverse interpretation.
+
+Inspected existing outcome-role-flow, outcome-regulation,
+outcome-generation-synthesis, outcome-semantic-bridges and D3
+formation-arguments owners. They already separate literal edges,
+candidate context, regulation vs rescue, shared supply and unresolved
+effective reception. Do not duplicate these calculations or promote
+a structural screen to actual effect. Proposed semantic unit:
+(source clause, candidate family, exact actor/edge IDs, role demand,
+condition evidence, opposing conditions). Distinguish food as source,
+controller or injured recipient; retain alternative candidate families.
+Next audit exact rule IDs in V10 and D3-D5 and construct paired controls
+(same edge, different family; absent/unknown actor; rescue against exact
+injury; competing generation/control). Use existing witnesses if complete;
+only add source-specific gaps. Source comparison and code reading only,
+no new implementation, native run or empirical validation. Frozen
+production and consumer policies unchanged.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
