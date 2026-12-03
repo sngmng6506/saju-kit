@@ -168,3 +168,45 @@ The existing downstream byte-identical reproduction is unchanged.
 This review made no new API calls to KASI with credentials, no independent
 upstream table generation, no package publication and no consumer change.
 No new predictive authority or license clearance is asserted.
+
+## S0 research material and distribution boundary (2026-12-03)
+
+Inventory at `8fe2112cae9282ce1123b325248ff1b9972e33da`. The 712 tracked runtime, type, test, script,
+README, package and lockfile blobs are identical to the tested candidate
+`6e8ab106812a9af04cb3ac41134601ab1344f1d1`. The original
+[npm pack receipt](https://github.com/sngmng6506/saju-kit/actions/runs/47002946424/artifacts/15669289569)
+was read directly: 325 files (316 src, 7 types, README and package.json).
+No test fixture, research document, or research JSON result is packaged.
+The source repository is a different distribution surface; package
+exclusions do not remove material from GitHub or source archives.
+
+All 34 JSON fixtures under test/fixtures were parsed for a source
+metadata inventory (not a line-by-line copyright review). 27 contain
+external URL references; seven do not: the two calendar controls,
+four baseline result snapshots, and pattern-outcome-role-contrast-v1.
+There are also 43 JSON documents/results under docs. Those result
+documents were counted, not individually rights-reviewed.
+
+| Material | Observed examples | Remaining review |
+| --- | --- | --- |
+| Classical chart transcription and labels | pattern-classical-v1/v2, strength-ditiansui-v1 | Separate chart data and project annotations from edition-specific expression; check each witness and any corrections. |
+| Historical commentary and scanned books | ordinary-xu, lin, ran-yuan, wei, zhang, zou and yuan families | Confirm edition, author and commentator, source terms, short excerpts/reasons and any personal details; links and dates alone are not permission. |
+| Source-derived probes and method controls | pattern-outcome reference/mechanism/role fixtures, useful-element and month-command controls | Separate source-derived cases from constructed contrasts, hypotheses and computed baselines; do not describe a corpus as independent empirical ground truth. |
+| Runtime relation and interpretation tables | src/core/hidden-stems.js; src/features/pattern/candidate-source.js; src/features/climate/source-v4.js | Reviewed examples encode a versioned convention or selective source abstractions. Verify any edition-specific expression, selection or arrangement separately. |
+| Literal classical clauses returned as evidence | src/features/pattern/outcome-source-effect-policy.js | 25 short element-specific clauses attributed to 三命通會, with a parallel edition link. Review source edition and text lineage; not an exhaustive inventory of all runtime text. |
+
+The captured npm pack manifest contains neither LICENSE nor NOTICE.
+The upstream MIT notices already identified must be considered in any
+actual distribution, including browser vendor snapshots; documenting
+provenance alone is not a substitute for carrying applicable notices.
+The owner must explicitly choose the project's own licensing policy
+and confirm rights in original code. No new project license is assigned
+by this inventory. Keep private package publication disabled, preserve
+the original frozen engine and both deployed pins, and do not expand
+research policy while the final acceptance gates remain open.
+
+This is a source/packaging inventory, not a legal determination.
+No full comparison against every external edition, modern translation
+or text provider's terms was performed. No new runtime changes, native
+rerun or consumer deployment. Final monolithic verification and
+consumer-wide release failure remain separate outstanding gates.
