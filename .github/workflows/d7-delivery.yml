@@ -1,0 +1,76 @@
+name: D7 delivery audit
+on:
+  push:
+    branches: [work/d7-delivery-native]
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: All D3-D7 research test files
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/d7-baseline" 1812d99ddca6e3e091806f337ea45878cab2ec13
+          export D7_BASELINE="$RUNNER_TEMP/d7-baseline"
+          node --expose-gc --test research/special-formation/*.test.mjs > "$RUNNER_TEMP/d7-research.log" 2>&1 || { cat "$RUNNER_TEMP/d7-research.log"; exit 1; }
+          grep -E '^# (tests|pass|fail|skipped|duration_ms|D[367]_)' "$RUNNER_TEMP/d7-research.log" || true
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d7-research-regression
+          path: ${{ runner.temp }}/d7-research.log
+          if-no-files-found: error
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Exact package parity and standalone diagnostic replays
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/s5-baseline" 50ef94737f9d71c404add98ffe402827a19100d6
+          export D7_PACKAGE_BASELINE="$RUNNER_TEMP/s5-baseline"
+          node research/special-formation/delivery-audit-v1.mjs | tee "$RUNNER_TEMP/d7-package.log"
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d7-delivery-package
+          path: ${{ runner.temp }}/d7-package.log
+          if-no-files-found: error
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm ci --ignore-scripts
+      - name: Public test directory regression
+        run: |
+          node --test test/*.test.mjs > "$RUNNER_TEMP/d7-public.log" 2>&1 || { cat "$RUNNER_TEMP/d7-public.log"; exit 1; }
+          tail -n 9 "$RUNNER_TEMP/d7-public.log"
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d7-public-regression
+          path: ${{ runner.temp }}/d7-public.log
+          if-no-files-found: error
