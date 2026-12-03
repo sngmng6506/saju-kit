@@ -21,7 +21,7 @@ function targets(day,role,policy){
  return STEMS.filter((s,i)=>absolute.slice(0,2).includes(tenGodForStem(day,s))&&(absolute[2]===null||i%2===absolute[2]));
 }
 const id=(...x)=>JSON.stringify(x);
-function inventory(saju){
+export function observeKinshipInventory(saju){
  const n=analyzeNatalStructure({saju}),p=validateNatalPillars(saju),c=analyzeNatalContext({saju}),relations=analyzeNatalRelations({saju});
  const actors=POSITIONS.flatMap(position=>{
   if(!p[position])return [];
@@ -34,7 +34,7 @@ export function analyzeKinship({saju,birthBasis,policy,convention}={}){
  if(!Object.hasOwn(POLICIES,policy))throw Error('unsupported kinship source policy');
  if(convention!=='classical-male-chart')throw Error('explicit classical-male-chart convention required');
  if(!['verified-chart','provisional-chart'].includes(birthBasis))throw Error('invalid birth basis');
- const {n,p,c,relations,actors}=inventory(saju),completeHour=n.metadata.completeHour;
+ const {n,p,c,relations,actors}=observeKinshipInventory(saju),completeHour=n.metadata.completeHour;
  const out={version:KINSHIP_VERSION,policy,source:POLICIES[policy].source,convention,birthBasis,completeHour,status:birthBasis==='provisional-chart'?'unavailable':completeHour?'diagnostic':'partial',
   decisionAuthority:false,actualFamily:null,relationshipQuality:null,palaces:null,actors:null,roles:null,
   limitations:['traditional-symbolic-assignment-not-person-identification','principal-male-chart-clause-only','no-substitute-star-or-fallback','presence-not-effective-support','no-life-event-or-family-outcome']};
