@@ -1,4 +1,4 @@
-import {buildTemporalObjectivesBundle} from './temporal-objectives-v1.mjs';
+import {buildTemporalObjectivesBundle,buildTemporalObjectivesPair} from './temporal-objectives-v1.mjs';
 import {observePatternTransit} from '../../src/features/transit/pattern-arrivals.js';
 import {stemInfo} from '../../src/core/elements.js';
 
@@ -8,8 +8,13 @@ const need=(ok,message)=>{if(!ok)throw Error(message);};
 const index=(xs,key)=>{const m=new Map(xs.map(x=>[key(x),x]));need(m.size===xs.length,'duplicate source identity');return m;};
 const base=()=>({version:'temporal-witnesses-research-v1',patternPolicy:'pattern-outcome-decision-v10',decisionAuthority:false,formed:null,broken:null,rescued:null,actualForce:null,actualOutcome:null,score:null});
 export function analyzeTemporalWitnesses(input){
- const {saju,pattern,result}=buildTemporalObjectivesBundle(input);
+ return projectEndpoint(buildTemporalObjectivesBundle(input));
+}
+function projectEndpoint({saju,pattern,result}){
  return {...result,witnessReview:project(saju,pattern,result)};
+}
+export function buildTemporalWitnessPair(input){
+ return buildTemporalObjectivesPair(input,projectEndpoint);
 }
 function project(saju,p,{natal,temporal:t,review:r}){
  const out={...base(),status:r.status,completeHour:r.completeHour,decadeStatus:r.decadeStatus,
