@@ -1515,6 +1515,74 @@ runtime/heap after parity, no global cache or false equivalence
 with public V4. Only then consider summary schema / release candidate.
 Reproduce: `node --test research/special-formation/compact-witness-delta-v1.test.mjs`.
 
+### D7-3 — request-local natal reuse across temporal endpoints
+
+Refactored only research modules: temporal objective owner
+`2ad298a2f272d1c8b390f51d26acaaf2db86542d`,
+witness composition `470b3a297c850fda0e45d34e5f681a1e5a981285`,
+witness comparison `277469d7805524ee595a5bfdbe460bf3b10eb231`,
+and structural comparison `2f875ff87a580c505b01307d802c5e418966b6de`.
+One request-owned chart and birth-aware D5/V10 natal bundle, lazily
+computed after first target validation; each target independently
+evaluated and projected in original order. No global cache,
+caller evidence injection into comparison functions, or change
+to production owners. Pair helpers internal research-only, share
+read-only natal references within request; separate requests
+produce separate objects. Internal calendar consistency checks
+remain. No claim that every nested calendar calculation runs once.
+
+Tests `119fe83a387c99a2850fcc935395ed0474e7d459`.
+Native Node 22.16.0 CI `827c64ebac10426659af312806445b892791dc01`,
+[run 47108942205](https://github.com/sngmng6506/saju-kit/actions/runs/47108942205),
+job 144262145204 success: 51/51 tests, zero failed/skipped,
+44267.762431 ms, clean worktree. Artifact 15718414522 (3487 bytes),
+SHA256 de2daa3ebe7803217f26492b25f4cb6b21ce00a707c360b56a7c1fbca73ab824;
+actual job log read, archive not separately downloaded.
+Independent detached checkout of exact previous main
+`1812d99ddca6e3e091806f337ea45878cab2ec13`, not a reimplemented oracle.
+13 fixtures: three complete baseline, partial, provisional,
+no decade, same endpoint, Ipchun/solar-month boundaries,
+before first decade, decade entry, lunar, Tokyo. All four
+endpoint projections and both comparisons per fixture have
+byte-identical JSON and deep equality to previous owner.
+Six invalid inputs for both comparisons preserve error
+name/code/message (including reversed endpoints and validation
+order). Request identity and input preservation verified.
+D6 regressions and D7-2 exact sizes unchanged.
+
+Paired warm timings on three complete fixtures, five calls each
+per mode, alternating old/new order, mean of per-fixture medians:
+
+| Comparison | legacy ms | reuse ms | time reduction |
+| --- | ---: | ---: | ---: |
+| structural changes | 229.088 | 120.980 | 47.19% |
+| witness changes | 241.975 | 125.807 | 48.01% |
+
+Individual witness medians old/new: A 343.959/179.786,
+B 171.529/91.033, C 210.437/106.602 ms. Same-process benchmark
+concurrent with regression files; relative measurement only,
+not isolated production latency, throughput or SLA. Post-GC
+retained heap deltas noisy (negative sample included): mean
+structural old/new 85251/151669 bytes, witness 169691/207251
+bytes; no memory reduction established. Peak RSS not isolated.
+Do not claim lower memory or compare absolute timing to D7-1.
+Only research files changed, public package, release gates,
+consumer pins and interpretation authority unchanged.
+
+Next D7-4: design and implement small explicit consumer-facing
+summary projection in research scope, retaining policy, status,
+unknown vs observed absence, candidate/context identity and
+traceable detailed references. Separate lossy summary from D7-2
+lossless transport, no new scores or verdicts. Measure bytes and
+test source parity, partial/provisional, and no authority promotion.
+Then review whether research API promotion is warranted versus
+keeping internal; full release verification and rights/owner
+approval still required. Reproduce with detached baseline checkout
+and D7_BASELINE pointing to it:
+`node --expose-gc --test research/special-formation/temporal-request-reuse-v1.test.mjs`.
+Without baseline env, only local endpoint checks run and legacy
+error/measurement comparison is skipped.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
