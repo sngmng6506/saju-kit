@@ -83,3 +83,41 @@ run was returned for this SHA. The full native suite, compiler, measured
 benchmark and both consumer checks remain open. Run the existing final
 verification command from a clean current checkout; do not freeze or
 migrate based on this partial receipt. No runtime or policy change.
+
+## P0-8 distributed engine receipt (2026-12-03)
+
+Candidate: `6e8ab106812a9af04cb3ac41134601ab1344f1d1`. [Engine CI run](https://github.com/sngmng6506/saju-kit/actions/runs/47002946424)
+checked out this exact SHA on Linux / Node 22.16.0. TypeScript 5.8.3,
+package entries, full native/audit gate (47/47 jobs, 187 manifest entries),
+and the three-round library benchmark passed. Clean HEAD unchanged.
+[Original engine receipt archive](https://github.com/sngmng6506/saju-kit/actions/runs/47002946424/artifacts/15669289569)
+SHA-256: `7fd51b1a15bd186b989f76dac03494568967e14c6afb9c129411f8205dac0511`.
+Archive retained by CI for seven days; actual JSON receipts inspected.
+Package: 325 entries, 384860 compressed bytes, 1419669 unpacked bytes.
+
+AMD EPYC 7763 runner; four charts, 12 timed samples per workload/entry.
+All six root/narrow result digests and combined/separate digest matched.
+Observed cold-import and execution P50 (ms; root / narrow):
+
+| Workload | Import | P50 |
+| --- | ---: | ---: |
+| calendar | 156.54 / 12.18 | 0.170 / 0.180 |
+| natal | 153.29 / 8.56 | 0.304 / 0.390 |
+| shinsal | 166.84 / 15.25 | 0.319 / 0.350 |
+| temporal | 149.11 / 16.06 | 0.952 / 0.777 |
+| movement | 147.92 / 18.86 | 5.387 / 6.231 |
+| combined | 148.58 / 114.22 | 91.050 / 87.022 |
+
+Combined facade P50 87.02 ms versus separate 174.41 ms (ratio 0.499).
+Mean combined JSON 2975395 bytes. Narrow imports materially reduce
+cold import costs on this host, not uniformly workload execution.
+These measurements are not production browser or latency guarantees.
+No timing threshold or policy change.
+
+Separate private consumer CI receipts for the same candidate were
+inspected and passed the existing scoped consumer verifiers. Keep
+private logs in the respective consumer repositories. A separate
+consumer-wide release check remains blocked outside the engine scope.
+The monolithic verify:release runner was not executed; do not fabricate
+its summary from separate runs. This records distributed evidence, not
+a new frozen release, rights clearance or deployment authorization.
