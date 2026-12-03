@@ -35,8 +35,9 @@ is authorized by this review.
 ## Frozen validation receipts
 
 The intended frozen revision has 181 native test files and 47 full-profile
-jobs. The user reported all checks passed; final raw summary and both
-consumer PASS lines have not been supplied. Earlier failures and
+jobs. The user reported all checks passed; the original historical raw summary
+and consumer PASS lines have not been supplied. Independent replay evidence
+is now available (see F4 follow-up below). Earlier failures and
 infrastructure fixes are retained as history, not counted as final receipts.
 
 If already available, reuse the original files. Otherwise reproduce on a
@@ -220,3 +221,34 @@ attribution safeguard, not a new project license or clearance of the
 remaining text/data materials. Browser vendors must include the same
 applicable notice separately when a migration is explicitly approved;
 no existing consumer pin or snapshot is changed here.
+
+## F4 independent replay (2026-12-03)
+
+Original frozen engine `bbc6d4fae918e2717c19a384465c39d7be555957`
+remains unchanged. [Native replay](https://github.com/sngmng6506/saju-kit/actions/runs/47007020207)
+passed 1,283/1,283 native tests, 181 distinct test paths and 47/47 full
+profile jobs on Linux / Node 22.16.0. Clean before/after HEAD matches.
+[Raw archive](https://github.com/sngmng6506/saju-kit/actions/runs/47007020207/artifacts/15673765671)
+contains all 95 report files; SHA-256
+`f7c0dd4fcc5f6786a56cdd3a7185a9fb9ccc4d972f3963be8739258ce6bf3e34`.
+
+Both current consumer snapshots passed their scoped compatibility
+replay for the exact frozen candidate: friends (22 baseline + 22
+candidate tests, typecheck/build), rent (133 + 133 tests, vendor
+integrity). The initial historical rent verifier failed on a stale
+adapter identity because it replaced the short path without the full
+commit SHA. The corrected verifier at `50ef947` passed without changing
+the frozen source or production pins. Original failure retained in
+the consumer CI history. Private consumer archives remain in their
+respective repositories. The existing frozen-release receipt inspector
+was executed against the three actual receipts using the exact
+repository blob `9d956ca112a085da40c1534fb3e3dcc01bfb42a3`;
+passed=true, errors=[], decisionAuthority=false, licenseCleared=false.
+
+These are fresh independent replays with current consumer snapshots,
+not recovery of the original November receipts or proof of the
+original consumer SHAs. Archive retention is seven days; preserve
+original archives separately for long-term reproducibility. The
+original freeze remains, and this does not satisfy the additive
+candidate's separate single-run release requirement or outstanding
+rights/owner approvals. No runtime, pin, or deployment changes.

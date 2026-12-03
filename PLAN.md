@@ -33,7 +33,7 @@ sufficiency model are required for a descriptive first release.
 | F1 | Freeze strength-multiaxis-v4 as representative conditional strength policy; retain fixed strength-decision-v1 parity | Frozen; final pass user-reported |
 | F2 | Freeze V10; expose conditional routes, threat-bound rescue and assistant dependencies without authority | Frozen; final pass user-reported |
 | F3 | Freeze five-method synthesis; preserve conditional contexts, exact conflicts and review dependencies without selection | Frozen; final pass user-reported |
-| F4 | Clean-HEAD native, layout, P3 audits, independent literature review for any promoted decision, and both consumer worktrees | Pass user-reported; raw final receipts not supplied |
+| F4 | Clean-HEAD native, layout, P3 audits, independent literature review for any promoted decision, and both consumer worktrees | Original pass user-reported; independent replay passed (current consumer snapshots) |
 | F5 | Freeze engine SHA and document consumer pinning | Engine frozen; consumer deployment separate |
 
 Release target is an ordinary-chart descriptive/conditional traditional
@@ -56,6 +56,11 @@ user-reported acceptance, not an independently reproduced certification.
 The final raw full summary and successful consumer receipt SHAs are not
 in the conversation. Preserve them separately for formal reproducibility.
 
+Independent replay on 2026-12-03 passed 1,283 native tests, 47 jobs,
+and both scoped current consumer checks. The exact frozen receipt
+inspector passed. See [F4 replay evidence](docs/source-provenance.md).
+Original historical receipts and consumer revisions remain unavailable.
+
 Freeze this exact engine SHA; later documentation-only commits do not
 replace it. Do not move live consumer pins or publish an npm package
 implicitly. Consumer migration and deployment remain separately explicit
@@ -71,7 +76,7 @@ judgment authority. [S0 provenance and receipt checks](docs/source-provenance.md
 
 | Gate | Scope | State |
 | --- | --- | --- |
-| S0 | Source/data rights inventory and frozen release receipt check | Pinned package integrity, MIT notice and calendar reproduction verified; other rights and original frozen receipts pending |
+| S0 | Source/data rights inventory and frozen release receipt check | Pinned package integrity, MIT notices, calendar reproduction and independent frozen replay verified; original historical receipts and remaining rights pending |
 | S1 | Opt-in unified API and result contract | Implemented; candidate native gate passed |
 | S2 | TypeScript public types and API guide | Implemented; candidate compiler and native gate passed |
 | S3 | Month/day temporal observations | Implemented; candidate native gate passed |
