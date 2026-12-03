@@ -1,0 +1,22 @@
+name: D5 method objectives
+on:
+  push:
+    branches: [work/d5-objectives-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Test method objective dependencies
+        run: |
+          node --test research/special-formation/useful-element-objectives-v1.test.mjs
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
