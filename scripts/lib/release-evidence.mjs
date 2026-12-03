@@ -8,7 +8,16 @@ export function inspectReleaseEvidence({head,stages,full,benchmark,pack,consumer
  if(!Array.isArray(stages)||!sameSet(stages.map(r=>r.name),RELEASE_STAGES)||stages.some(r=>r.passed!==true||r.exitCode!==0||r.signal!==null||r.error!==null))errors.push('stages');
  if(full?.schemaVersion!==2||full.profile!=='full'||full.head!==head||full.finalHead!==head||full.passed!==true||full.decisionAuthority!==false||!clean(full.provenance?.before)||!clean(full.provenance?.after)||full.provenance.nativeFileCount!==nativeFiles.length||!sameSet(full.provenance.nativeFiles,nativeFiles)||!Array.isArray(full.receipts)||!sameSet(full.receipts.map(r=>r.name),jobNames)||full.receipts.some(r=>r.passed!==true||r.exitCode!==0||r.signal!==null||r.error!==null))errors.push('native-full');
  const workloads=['calendar','natal','shinsal','temporal','movement','combined'];
- if(benchmark?.schemaVersion!==1||benchmark.head!==head||benchmark.passed!==true||benchmark.rounds!==3||!Array.isArray(benchmark.results)||!sameSet(benchmark.results.map(r=>r.name),workloads)||benchmark.results.some(r=>r.parity!==true||!r.root?.sha256||r.root.sha256!==r.narrow?.sha256)||benchmark.reuse?.parity!==true||!benchmark.reuse.combined?.sha256||benchmark.reuse.combined.sha256!==benchmark.reuse.separate?.sha256)errors.push('benchmark');
+ // Three rounds over four fixed charts; verify that the parity receipt also
+ // contains actual measurements. No speed or memory budget is imposed.
+ const measured=m=>m!=null&&/^[0-9a-f]{64}$/.test(m.sha256??'')&&m.samples===12
+  &&['importMs','p50Ms','p95Ms','meanMs'].every(k=>Number.isFinite(m[k])&&m[k]>=0)
+  &&m.p50Ms<=m.p95Ms
+  &&['importHeapDeltaBytes','importRssDeltaBytes'].every(k=>Number.isSafeInteger(m[k]))
+  &&Number.isSafeInteger(m.peakRssKiB)&&m.peakRssKiB>0
+  &&Number.isFinite(m.meanJsonBytes)&&m.meanJsonBytes>0
+  &&Number.isSafeInteger(m.maxJsonBytes)&&m.maxJsonBytes>=m.meanJsonBytes;
+ if(benchmark?.schemaVersion!==1||benchmark.head!==head||benchmark.passed!==true||benchmark.rounds!==3||!Array.isArray(benchmark.results)||!sameSet(benchmark.results.map(r=>r.name),workloads)||benchmark.results.some(r=>r.parity!==true||!measured(r.root)||!measured(r.narrow)||r.root.sha256!==r.narrow.sha256)||benchmark.reuse?.parity!==true||!measured(benchmark.reuse.combined)||!measured(benchmark.reuse.separate)||benchmark.reuse.combined.sha256!==benchmark.reuse.separate.sha256)errors.push('benchmark');
  if(!Array.isArray(pack)||pack.length!==1||pack[0]?.name!=='saju-kit'||!Array.isArray(pack[0]?.files)||packagePaths.some(p=>!pack[0].files.some(f=>f.path===p)))errors.push('package');
  const scopes={friends:'baseline and candidate tests/typecheck/build',rent:'baseline and candidate native tests and vendor integrity'};
  for(const mode of ['friends','rent']){

@@ -61,7 +61,11 @@ three-round performance/parity benchmark, friends and rent checks in
 sequence. Stops at first failed process. Output logs stay on disk, and
 release-summary.json checks matching clean HEAD, exact native file and job
 coverage, package entry/type presence, measured digest parity and consumer
-receipts. It is a consistency check, not authentication or rights clearance.
+receipts. Benchmark receipts must also contain the 12 samples per workload,
+finite timings, memory and payload measurements, and valid matching SHA-256
+digests. Missing measurements cannot pass on digest parity alone. This
+checks measurement presence and basic consistency, not performance budgets.
+It is a consistency check, not authentication or rights clearance.
 The original frozen release remains unchanged. Only freeze this candidate
 after successful real verification and review of measured timings. No
 numerical performance threshold or prediction authority is introduced.
