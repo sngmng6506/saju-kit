@@ -734,6 +734,66 @@ representative V4 and all production sources, H7/H8, consumer pins and
 release gates unchanged. D3 native research suite verified; full engine
 and consumer release gate not rerun in this CI.
 
+### D4-2 — native directional failure and support-identity diagnosis
+
+Implemented [strength-direction-diagnostics-v1](research/special-formation/strength-direction-diagnostics-v1.mjs)
+at `12b13cc9a8dd5ef470e11c8c47a8207cdfcba04a`. Reuse the existing
+abstention evaluator, separated strength and D3 neutral evidence; no
+new directional policy. Native Node 22.16.0 replay at isolated CI
+`0b7c8d744f8e11d86e9d2b9d841e6b0b4a840699`,
+[run 47082682142](https://github.com/sngmng6506/saju-kit/actions/runs/47082682142),
+job 144170435288: success, 100/100 historical directions, all 50 prior
+abstention rows deep-equal, input evidence unchanged and clean worktree.
+Artifact 15707800954, 23188-byte ZIP, SHA256
+9b2c9c30f83195e29aec023b5f59f498dd1356fd7f431fcba4039797ce7dd933;
+actual job log read, artifact not downloaded separately.
+
+Abstention counts: 41 absent grounds (20 pressure-all: 6 strong/14 weak;
+8 low-root: 4/4; 13 other: 11/2), 9 conflicts (1/8).
+Three each concentrated-pressure-versus-support, local-resource-versus-weak
+and season-sensitive-resource-support. Exact matched-scenario margins
+use existing nominal policy units divided by 1e6, not actual force.
+
+- ZN02 reference weak, fixed strong: only local-resource-and-robust-support
+  ground; neutral-season confirmation passes. Root capacity 17.5–29.25,
+  one uncontested year middle root, month middle root clash-exposed.
+  Local wood branch resource at month/day; month alone passes the
+  unchallenged-resource screen (that screen excludes local anchored
+  wealth only, not all disruption). Officer margin nominal +9.55 to
+  +39.10 across 24 scenarios, conditional -14.45 to +11.80 across 48
+  route scenarios. Integrated bounded-route ground absent. Inherited
+  V2 resource ground persists despite mixed conditional officer margin;
+  season robustness is not route robustness. This is a model difference,
+  not proof that actual resource support fails.
+- L82 reference strong, fixed weak: only low-root-capacity-and-dominant-pressure.
+  Root capacity 10–15, one peripheral year principal root; year/month
+  visible peers reference the same uncontested year Xin slot as day.
+  No unchallenged local resource. Output nominal margin -25.4 to -9.705,
+  conditional -26.6 to -12.905. Existing peripheral authority requires
+  minimum 40 and cannot override weak; that experiment cannot address
+  L82. Shared root is not three independent capacities. A source
+  explanation may involve support accessibility rather than additive
+  capacity; not yet an identified predicate.
+
+Pressure-all no-ground subgroup (20): strong/weak references 6/14.
+Any rooted visible support 4/6 versus 4/14; shared day-root identity
+4/6 versus 6/14; distinct support root 4/6 versus 8/14; unchallenged
+local resource 2/6 versus 5/14; contested day root 3/6 versus 9/14.
+H01/W03 strong references lack uncontested support-root observations;
+these features do not separate the directions. No new threshold,
+count-based capacity, or automatic conflict veto. Historical references
+remain exposed; no independent accuracy or actual strength measurement.
+
+D4-3 next: test two explicit *diagnostic* model-dependence hypotheses
+on the full frozen corpus (not case-fitted): whether inherited local
+resource strong authority remains consistent across existing matched
+route scenarios, and whether peripheral-root/peer-access observations
+challenge weak ground without treating shared slots as independent
+supply. Report lost matching hypotheses and protected mismatches,
+not only coverage; freeze fresh author contrasts before any authority
+change. Existing V4, D3, production, H7/H8 and release gates unchanged.
+Native reproduction: `node research/special-formation/strength-direction-diagnostics-v1.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
