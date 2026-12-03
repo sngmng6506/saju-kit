@@ -1005,6 +1005,58 @@ premises or independent source adjudication; no new universal veto,
 priority or numerical score. Reproduce:
 `node --test research/special-formation/useful-element-objectives-v1.test.mjs`.
 
+### D5-3 — exact cross-method witness and supply-context review
+
+Implemented [useful-element-compatibility-v1](research/special-formation/useful-element-compatibility-v1.mjs)
+at `2d9a71beae1161bcff000f5d1f80e475a165555c`. Reuse D5-2 bundle
+and existing F3 supplementary/priority links. Project literal mediation
+path links and bound remedy links; retain candidate, rule, witness,
+anchor alternative and full literal occurrence bindings. Remedy joins
+require the same bound threat identity and compatible damage/rescue
+binding, without claiming effective rescue. Climate joins require
+the exact visible occurrence, not elemental membership or branch
+aggregate aliases. Other exact visible occurrences are only candidate
+supply observations, never confirmed replacements. Baseline and
+conditional climate objectives stay separate. Contact/link joins
+preserve separate witnesses, mandatory/alternative contexts and
+anchor+edge context (not full binding identity because the contact
+lacks target/basis); no pooling of alternatives into a joint plan.
+No-contact does not establish noninterference. No inferred actual
+compatibility, antagonism, adequacy, necessity or precedence.
+
+Tests at `68167ead1f7103bd8ece542903dff78fcc4217be`; native Node
+22.16.0 isolated CI `4058864d95cd1cc4a57a106cdc2da456ce69e194`,
+[run 47087957677](https://github.com/sngmng6506/saju-kit/actions/runs/47087957677),
+job 144188982008, success. 96/96 tests, zero failed/skipped,
+8086.085061 ms. Same 47 distinct D3/D4-intake charts complete and
+hour-null (94 executions), one provisional and one synthetic
+witness-scope test. 43 linked contexts on 21 inputs (25 mediation,
+18 remedy), 29 links share exact climate actors (40 group-actor
+references). 18 supply reviews on 10 inputs (16 baseline,2
+conditional); 15 no other exact visible occurrence observed in
+complete scope,3 unknown in partial scope, zero observed alternate
+exact visible suppliers. 29 contact/link joins on six inputs:
+9 same mandatory witness,20 separate witness contexts.
+Alternative-scope comparisons exercised synthetically, not observed
+in those joins. Exact identity, source references, nonmutation and
+clean worktree assertions passed. These are repeated structural
+records, not independent verified effects. No natural positive
+alternate-supply example in this cohort; no replacement or actual
+compatibility validation claimed.
+
+Next D5-4: evaluate conditional compatibility identifiability rather
+than expanding descriptive wrappers. Freeze synthetic boundary
+contrasts for other exact supply, polarity-only membership, same
+actor with different effect/need premises, mutually exclusive
+contexts and bound threat alternatives; use a small symbolic
+countermodel analysis only where the assumed predicates are explicit.
+Distinguish a feasible review context from a necessary or sufficient
+effective intervention; consider independent method-specific source
+adjudication and close D5 if no warranted bridge exists. Do not
+duplicate H8 capacity solver or F3 selection gate. Production,
+consumer pins, H7/H8 and release gates unchanged.
+Reproduce: `node --test research/special-formation/useful-element-compatibility-v1.test.mjs`.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
