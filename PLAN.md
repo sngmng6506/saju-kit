@@ -2187,6 +2187,34 @@ No upstream graph generation or V10 native replay this run; no public
 engine/export change. Next audit E2 pending native receipts and stop
 expansion unless actual chart-level benefit is shown.
 
+### E2-5 — audit gate and corrected execution evidence
+
+Independent actual replay at 25c84e696f3242fe54d417223c808fbffe87a666:
+Node v22.16.0, isolated ESM directory; git hash-object matched all
+four reconstructed files:
+outcome-assistant.js 458d1212cbc9c78ccc18b1a7313c2b4cf10edc65
+assistant-triple-v1.mjs f6bc949f38742fad56ed2b0777e6aa6c92aa5af1
+assistant-triple-v1.test.mjs b8e8c42508b42f5548f0ddaad9b1c21caaae4fd8
+assistant-triple-integration-v1.test.mjs 40b93a35a23e443ea5f398d9b6aa53bd43eaa5ad
+Command: node --test research/semantic-interpretation/assistant-triple*.test.mjs
+11 tests, 11 pass, 0 fail, 0 skipped, 92.570914 ms.
+Actual shell execution and hash output obtained. Direct git ls-remote
+failed with Could not resolve host: github.com; no full checkout.
+
+Correction: preceding assistant-reported local timing/PASS/hash receipts
+in E2-3b/c, E2-4b/c, E2-4k/l/m/n and root-sharing are not backed by
+independently available execution logs in this audit. Do not count those
+historical claims as verified receipts. The actual 11-test replay above
+supersedes the earlier triple-module receipts, not the other tests.
+Remaining native gate: classical natal/root sharing/contest/supply,
+food placement, objective compatibility, shared-root alternative/cut,
+assistant mask boundary, blade V4 and chart-level V10. No aggregate PASS
+claim. Source-conditioned explanations are a plausible consumer use;
+no user-value measurement or empirical predictive validation.
+Stop adding E2 inference modules pending native tests and independent
+source/chart-level review. Keep triple projection research-only; no
+exports, production rules, consumer pins or decision authority changed.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
