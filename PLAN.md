@@ -2802,6 +2802,44 @@ Next examine role-preservation obligation alongside relief:
 loss of threat and loss of necessary supply can coexist.
 Do not equate fewer pressures with improved outcome.
  
+### E5-6 — joint pressure relief and supply preservation
+
+At 717e6bd, compare from uploaded c7cd18e archive: PLAN.md only.
+Actual Node v22.16.0 /tmp/e56-audit.mjs. Reuse E5-5 deduplicated
+123 chart/cut scenarios across 42 charts. Build residual proof packet,
+append compileIndependentSupply projection for day:stem; keep all
+observation guards true except explicitly removed slot-retained facts.
+Evaluate baseline and post-cut. Compare ordinary replenishment and
+recipient-excluded supply to independent graph closure (exclude day
+as seed/relay for latter): 330/330 parity. E5-5 pressure/coverage
+counts 246/246 parity. Verify monotonicity and external=>ordinary.
+Baseline both day basis and external-origin basis present in all
+123 scenarios. Day basis lost 28, external-origin basis lost 29.
+87 pressure-count decreases (28 day losses, 29 external losses);
+54 uncovered-count decreases (28 day losses, 28 external losses).
+Post-cut classification (scenarios/day-loss/external-loss):
+no pressure 12/11/11, all active covered 1/0/0,
+partial 47/0/0, no coverage 63/17/18.
+96 baseline protected generation-action occurrences across scenarios,
+31 lost in 29 scenarios (dedup exact action within scenario).
+H06 甲申 壬申 乙巳 戊寅: six-slot cut removes 8 pressures
+(3 covered), day/external basis and month-to-day generation.
+W23 戊戌 辛酉 戊申 丁巳: cut hidden:hour:병, hidden:year:정;
+day basis remains but external origin and hour-to-day generation
+lost, pressure 6->5, coverage 2->0. Counterexamples to using
+pressure count as quality, not actual traditional damage.
+Actual node --test test/outcome-supply-preservation.test.mjs
+test/outcome-joint-residual-pressure.test.mjs: 10/10, 248.282402 ms.
+Local blobs independent supply 718d0c261c645bc6f5dc2c89c577fd931f2f0601,
+residual pressure a0458d69ecbb9d0de20c09876e102b6c2ca5bdd9,
+argumentation 859c65d6cd2972d65e1040d9f70688b83f354073.
+External-origin not independent physical quantity; preservation of
+basis not preservation of required role or actual capacity. All-true
+guards are hypothetical, no source validity/empirical confirmation.
+Temporary audit not committed; no public engine or consumer changes.
+Next bind source-specific required roles, not blanket supply demand;
+distinguish explicit preservation conditions from unreviewed need.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
