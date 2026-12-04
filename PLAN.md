@@ -3313,6 +3313,37 @@ route failure vs alternate relief can be distinguished without
 global reactivation; require exact route identity and explicit
 coverage, avoid equating local opposition with net clash effect.
 
+### E6-9 — coverage-aware alternative relief and route failure
+
+At 35fb38e, c7cd18e archive compare: PLAN and four research files
+only; argumentation and E6-8 test local blobs match current head
+(859c65d6cd2972d65e1040d9f70688b83f354073,
+36f9198c8041c28170cef259311baff81c9d3410).
+New research/semantic-interpretation/multi-route-clash-relief-v1.test.mjs
+(3e56e01; tested local and remote blob
+00c6333d1a6bca5136182ec19b5e04e18dd00f40).
+Lu Zongyu source-shaped chart from E6-7: exact 午戌 and 子辰
+cardinal pair contacts of 子午 clash, both transformation null.
+Only first is the previously authored source relief claim;
+second is a structural contact used as hypothetical alternative,
+not newly source-authorized. Route premises explicitly sufficient
+for the same clash within the test model. Aggregate positive if
+any route positive; negative only when both explicitly opposed
+AND coverage positively supplied. Prior relief positive required
+for reactivation-review: aggregate negative supports it, aggregate
+positive opposes it. Conflicting premises retain both signs,
+including coverage and prior-relief gates; no priority or negation
+by failure. No actual coverage, sufficiency, prior relief, or
+clash effect inferred from contact. No synergy or unlisted route
+inference. Actual Node 22.16.0 tests 4^4 x 2 scopes = 512/512
+(360.389662 ms), reversal parity and effect abstention; existing
+nested-clash, clash-residual and root-context 79/79
+(615.407537 ms), no fail/skip. No new source reading or independent
+adjudication; no production/API/consumer changes, full suite not run.
+Next examine whether routes may be jointly required rather than
+individually sufficient, using minimal sets of route propositions;
+avoid claiming true coverage from candidate inventory.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
