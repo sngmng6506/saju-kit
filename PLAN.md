@@ -3344,6 +3344,31 @@ Next examine whether routes may be jointly required rather than
 individually sufficient, using minimal sets of route propositions;
 avoid claiming true coverage from candidate inventory.
 
+### E6-10 — joint sufficiency and minimal cut semantics
+
+At f7c9efa archive compare: PLAN and research files only. Actual
+Node v22.16.0 on extracted c7cd18e archive; new research test
+joint-relief-frontier-v1.test.mjs committed f59899b, tested local
+and remote blob d3b1456b7c856a13a4bb9728a596758af89a89fd.
+Two synthetic models (not source claims): (a AND b) OR c, and
+(a AND b) OR (a AND c). Reuse positiveProofFrontier for positive
+terms; independently enumerate all subsets to verify minimal
+terms and cuts. Cuts respectively {a,c}/{b,c}, {a}/{b,c}.
+Signed opposition requires positively supplied coverage and a
+contrary premise in every sufficient term. Explicit conflict
+retains both signs; no negation by absence. 2 models x 4^4
+assignments x 2 scopes = 1024 signed tests, plus 2 minimal
+term/cut tests: 1026/1026 pass, 498.937335 ms. Existing root-context
+and clash-residual 15/15 pass, 573.10949 ms, no skips/failures.
+Actual-effect stays unresolved, reversal parity holds. Existing
+local argumentation/frontier blobs 859c65d6cd2972d65e1040d9f70688b83f354073
+and c6e029a6725e394756c1c4d707ad8b7fe480e9d3.
+Cut rules explicitly specified, not a new general cut compiler.
+No new source review, independently validated sufficiency,
+production/API changes, or full-suite run. Next prioritize
+source-supported joint sufficiency claims and existing research
+overlap audit; stop expanding synthetic examples without evidence.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
