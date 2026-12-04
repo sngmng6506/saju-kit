@@ -2470,6 +2470,28 @@ for a discriminating contrast (needed resource vs excess moderation),
 then prioritize actual native replay. No new source reading, code,
 test execution, independent labels or production changes in this step.
 
+### E4-2 — R02 source contrast and non-isolated conditions
+
+At 96a96ac, rechecked electronic 論印綬 at
+https://www.donglishuzhai.net/chapter/3748.html and
+https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yin-shou.
+Original distinguishes 身旺印強，不愁太過 in pure officer context
+from 印重身強，透財以抑太過 with deep roots in wealth context.
+Dongli notes a variant in the deep-root clause; do not silently
+merge textual witnesses. Existing role-policy fixture already
+contains Wang (辛酉 丙申 壬申 辛亥) moderation, Zhexi
+(庚申 戊寅 丙申 乙未) injury and Zhang officer disputed context.
+Existing R02 objectives already encode heavy/light, effective
+regulation and necessary resource preservation. Wang has Bing-Xin
+combination correspondence with two visible Xin alternatives;
+Zhexi has Yi-Geng distant correspondence and two Shen/Yin contacts.
+Neither chart isolates resource magnitude. Exact combination effect
+and root loss remain unresolved. Prior fixture commentary summaries
+not independently revalidated in full this step. Do not infer
+strong=>excess or count these as new holdout. No new code, native
+execution, gold or production changes. Next gate existing objective
+test replay and exact source-predicate coverage before new design.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
