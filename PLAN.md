@@ -2609,6 +2609,32 @@ algorithmic bottlenecks. No public engine, policy or consumer changes.
 Next inventory tests outside domain manifest and profile V10 packet
 replays if useful; independent source adjudication still pending.
 
+### E4-10 — complete test inventory and special-formation replay
+
+At 8e22e3a, GitHub compare from uploaded archive c7cd18e shows
+two intervening commits, only PLAN.md modified. Actual container
+Node v22.16.0, archive SHA256
+7256dc48f3c170f1e3262fd6993a52a8da2f1806c76dccb0d52f64fd156b859d.
+Inventory: 187 unique domain files (185 .mjs, 2 .js), 14 semantic
+research files and 16 special-formation files; 217 total matching
+*.test.js/mjs/cjs. No uncovered .mjs files under test/.
+Rechecked stored E4-8/9 logs: 1313 domain passes, no failures;
+E4-7 semantic log 98 passes, zero skips.
+Actual new command: node --test --test-concurrency=4
+--test-reporter=spec research/special-formation/*.test.mjs.
+449 tests, 448 pass, 0 fail, 0 cancelled, 1 skipped, 19653.281548 ms.
+Skipped 'error order matches independent original calls' in
+temporal-request-reuse-v1.test.mjs requires D7_BASELINE legacy
+checkout; current archive alone cannot establish legacy parity.
+Aggregate distinct suites: 1860 tests, 1859 pass, 1 skip, 0 fail.
+Partitioned coverage, not single npm test completion; no claim of
+independent traditional validity or empirical efficacy. No production
+code, policy or consumer changes. Close current software regression
+gate with explicit baseline-comparison exception. Next prioritize
+source-conditioned adequacy of strength/excess/preservation, without
+adding arbitrary scores or duplicating existing role-demand policies;
+external source adjudication remains outstanding.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
