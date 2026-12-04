@@ -2772,6 +2772,36 @@ Temporary audit not committed; procedure recorded above. Next audit
 exact pressure coverage under shared cuts and distinguish relief,
 alternative supply, and changed objective; no new scoring.
 
+### E5-5 — joint residual pressure under shared root cuts
+
+Actual Node 22.16.0 on uploaded c7cd18e archive. At 316489c
+compare shows PLAN.md only. Local blobs joint-residual-pressure
+20b57ea49430a094e7e4756de5979e009c24a8c3 and residual-pressure
+a0458d69ecbb9d0de20c09876e102b6c2ca5bdd9.
+node scripts/audit-pattern-joint-residual-pressure.mjs:
+53/53 diagnostic, 319 pressure rows, 278 viable, 57 locally
+relievable, 1045 queries, 815 feasible; 52 charts with viable
+pressure, 3 all-viable fully-relievable, 28 partial coverage.
+Actual /tmp/e55-audit.mjs: reuse E5-4 cuts deduplicated by chart
+and sorted slot IDs (123). Build existing residual proof packet
+and positive frontier. Set all observation guards for except
+cut slot-retained against; compare pressure/full-relief support
+to existence of disjoint positive term for every row.
+1672/1672 comparisons agree. Counts across scenario-pressure
+pairs (not unique pressures): baseline active 773, covered 209;
+232 pressures disappear, 541 survive: 98 covered, 36 lose prior
+coverage, 407 previously uncovered remain uncovered. By scenario:
+1 all remaining pressures covered, 47 partial coverage, 63 no
+coverage, 12 no active pressure. Guards assumed true, therefore
+optimistic upper envelope for this positive model, not actual
+pressure or full relief; missing coverage is not actual harm.
+Actual node --test test/outcome-joint-residual-pressure.test.mjs:
+4 pass, zero fail/skip, 242.391388 ms. No new engine code or
+source labels. Temporary script not committed; procedure above.
+Next examine role-preservation obligation alongside relief:
+loss of threat and loss of necessary supply can coexist.
+Do not equate fewer pressures with improved outcome.
+ 
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
