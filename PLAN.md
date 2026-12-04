@@ -3551,6 +3551,21 @@ No independent labels, actual relief, full suite or production
 changes. Next project existing food-control strategy and exact
 same-anchor comparison, preserving shared pressure and interference.
 
+### T3-14 — exact K01 food/mediation comparison projection
+
+At 60c5e26, reused existing K01 food witness, mediation projection,
+role demand and same-anchor comparison rows. Research-only
+killing-strategy-semantics-v1 binds exact day-drain and food-control
+legs, retains common pressure once per comparison, and validates
+the specific resource-to-food contact. Conditional comparison
+states and review preference are copied, not recalculated.
+V8 synthetic execution: 16 signed-state pairs and eight invalid
+mutations, 104 assertions passed. Native tests added but not run;
+actual V10 comparison coverage, partial scope and missing-row
+coverage remain to be audited. No competition/coexistence or net
+relief confirmation, public API or consumer changes. Next native
+fixture replay and explicit comparison inventory completeness.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
