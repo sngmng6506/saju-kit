@@ -3400,6 +3400,40 @@ restriction vs net role restoration; inspect existing policy before
 adding any module, and prioritize external adjudication over synthetic
 expansion.
 
+### E7-2 — purpose-dependent consequences of the same combination
+
+At 3a28ccd, archive comparison showed PLAN and research additions
+only. Rechecked indexed electronic passages of 論相神緊要:
+https://donglishuzhai.net/chapter/3728.html and
+https://www.chenshupaipan.com/books/5/3884.html ; 論十干合而不合:
+https://www.donglishuzhai.net/chapter/3718.html.
+The same 戊癸 combination may protect food control of killing
+(乙/酉) or injure resource protection of officer (甲/酉).
+Existing partial-source adjudication entries and assistant-extension
+fixtures already cover both; no new independent examples.
+Actual Node 22.16.0 on uploaded c7cd18e archive: compare existing
+fixture completions 丁卯 癸酉 乙丑 戊寅 vs 丁卯 癸酉 甲子 戊辰
+(not authenticated historical births, not single-variable contrast).
+Both bind pair ["visible:hour","visible:month"] and exact control
+visible:month>visible:year; both intervening-control-review.
+Killing resource-blocks-food threat has exact combine-resource
+rescue; officer resource-rescue has exact combinationInjury.
+All 3 combination policy applicability/effect states unresolved
+in both; original action retained with no actual undercut.
+New research cross-layer test
+combination-purpose-contrast-v1.test.mjs (53b7b96), local/remote
+blob b25dc86d59a5a3ac868bda815b150d9e0b6c5018.
+Actual node --test research/semantic-interpretation/combination-purpose-contrast-v1.test.mjs:
+1/1 pass, 698.841615 ms; assistant-extension and v10 tests 22/22,
+817.777995 ms; no fail/skip. Existing pair-restricts-leg bridge
+remains review-only: source describes role-specific restriction,
+not blanket deletion, quantitative capacity or automatic retention.
+No production edits, authenticated source scans or independent
+labels; full suite not run. Next bind source statements at exact
+pair-edge level in review packet, separating literal source claim
+from interpreted occurrence binding and preservation requirements;
+do not duplicate combination policy or promote actual effect.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
