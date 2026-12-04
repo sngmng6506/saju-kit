@@ -2701,6 +2701,38 @@ Next distinguish shared slot-retention cut sets from operation cuts
 using existing frontier constraints; avoid new scoring and independent
 effect claims.
 
+### E5-3 — minimal structural cut sets and shared dependencies
+
+At 605b76a, compare from uploaded c7cd18e archive shows PLAN.md only;
+local positive frontier blob c6e029a6725e394756c1c4d707ad8b7fe480e9d3
+matches GitHub. Actual Node 22.16.0 /tmp/e53-audit.mjs reconstructed
+E5-2 frontiers (53 charts, 157 bound contexts, 121 reachable).
+For each reachable frontier, project each term onto one variable
+kind, enumerate inclusion-minimal hitting sets by incremental
+antichain expansion; empty projected term means no cut in that
+kind. Independently exhaust all subsets of the projected universe
+and compare complete minimal-cut families (363 comparisons).
+Root-retention cuts: 187 sets; minimum cut size distribution across
+121 contexts: 1:86, 2:8, 3:13, 4:10, 5:4. Largest inclusion-minimal
+root cut 6 (not minimum size). Operation cuts: 388 sets, all 121
+have a singleton cut. Root-access cuts: 187 sets, 82 have singleton.
+Actual signed engine replay /tmp/e53-replay.mjs: 53 all-true
+baseline packets agree with reachability; all 187 root cuts block
+support, all 328 single-element restoration checks recover support.
+No errors. Operation/access cuts checked by exhaustive subset
+parity only, not separate signed replays. 36 initially unreachable
+contexts excluded. All remaining observations held true in replay.
+23 chart-local singleton roots cut multiple contexts in 15 charts;
+18 roots span multiple template types. XU25 (己卯 丁丑 丙寅 庚寅):
+hidden:month:신 retention cuts 6 candidates (2 wealth interference,
+4 peer protection). This is a shared structural dependency, not
+6 distinct events, independent capacity, or actual harm.
+No source rereading, production changes or new scoring. Temporary
+audit scripts not committed; reconstruction as E5-2 plus algorithm
+above. Next examine simultaneous role requirements and shared
+cut consequences; keep loss of support separate from refutation
+or actual favorable/adverse effects.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
