@@ -2840,6 +2840,45 @@ Temporary audit not committed; no public engine or consumer changes.
 Next bind source-specific required roles, not blanket supply demand;
 distinguish explicit preservation conditions from unreviewed need.
 
+### E5-7 — objective-specific preservation obligation audit
+
+At f1436fe, compare from c7cd18e archive: PLAN.md only.
+Actual Node 22.16.0: node scripts/audit-pattern-outcome-role-policy-source.mjs
+exit 0, 24/24 variants, 13/13 full probes observed (10 interpreted
+endpoints, 3 literal), independent gold 0. Complete variants:
+17 in-scope candidates, 89 objectives, 168 obligations, 57 hidden
+bindings, 6 unbound, 0 unmapped. Partial variants: 15/38/70/34/2/0.
+Complete axes: necessity 17, deficiency 31, excess 31, preservation
+38, control-preservation 1, alternative-supply 9, alternative-review
+6, purity 6, throughput 6, pressure-relief 6, burden 13, supply 1,
+relative-balance 3. Actual /tmp/e57-obligations.mjs reran full V10 on
+12 fixture charts, iterated candidate.rolePriority.demandReview
+objectives (via efficacyReview.mechanismReview), checked all 168
+obligations demand/preservation null. Preservation axes 39:
+resource 27, output 8, killing 4; visible structural context 30,
+hidden access 9; all originalState unresolved. No confirmed need.
+18 distinct objective IDs; 89 rows are not independent judgments.
+Six unbound obligations all wealth alternative-review in
+killing-supply-with-both-day-and-resource-heavy; do not bind a
+different wealth actor by role alone. Chang food family outside
+resource/killing demand owner, not no demand. Wang R02 preservation
+binds hidden month Geng in current candidate, not automatically
+visible Xin; He mediation binds exact hour Xin in multiple
+candidate rows. Existing conditional-outcome all-family rescue
+requires support-preserved and no-decisive-collateral-injury but
+not proof of those conditions. No new family rules.
+Actual node --test test/pattern-outcome-role-demand.test.mjs
+test/pattern-outcome-role-objectives.test.mjs: 22/22, 933.533478 ms.
+Three local source blobs matched GitHub (role-demand
+1caad15811a7d53a613af8ecb124aeabcccc91d8, role-priority
+7ef65af017bbd668984d12ec8d0e6dd116c86228, conditional-interpretation
+42266ae08478b7b360eb85ab41597f8d64f741e5).
+Next audit exact role/route preservation under cut only for bound
+source-conditioned objectives; do not treat generic supply as
+required or map hidden actor to visible same-element actor.
+Temporary audit not committed; replay procedure above. No new primary
+source review, independent labels, production code or consumer pins.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
