@@ -2129,6 +2129,26 @@ Next execute the actual blade rule with literal chart inventory and
 verify three distinct witnesses before any optional higher-order
 projection. Other authored E2 tests still require native receipts.
 
+### E2-4l — isolated blade graph replay
+
+At e9498f02065758aab6405d9947841763a151fab6, Node 22.16.0
+replayed assistant-mask-boundary-v1: 5/5 PASS, 106.047175 ms.
+Original assistant and test blob hashes matched prior receipt.
+Copied exact outcome-graph.js (d419fb50435160de048def74864ea9119e97c549)
+and exercised its rule generator plus original outcome-assistant.js.
+Isolated probe.mjs: 2/2 PASS, 97.520268 ms.
+Probe used manually supplied visible actor/edge inventory, extracted
+blade rules, empty compound contacts, and a fail-fast stemCombination
+stub (not invoked). Three distinct controller witnesses, three candidates,
+two remaining after each singleton mask, no pair-only dependency;
+hour omission yields two witnesses and one pair dependency, partial
+status and unresolved necessity. Formation/effect not asserted.
+This is not V10/native chart replay; no upstream chart generation,
+full rule module or calendar validation tested. No production change.
+Next retain a repository-native probe using actual modules and
+verify it before optional bounded higher-order dependency projection.
+Direct git clone still blocked by DNS.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
