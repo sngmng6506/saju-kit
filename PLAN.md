@@ -3533,6 +3533,24 @@ remain open. No production, public API or consumer changes.
 Next run native integration, including hidden killing access and
 missing hour; do not claim coverage from synthetic fixtures.
 
+### T3-13 — native K01 mediation projection verification
+
+At 98d545d, archive comparison from c7cd18e shows only PLAN and
+research changes. Native Node 22.16.0 on extracted archive; local
+functional and mediation blobs match remote 42bed24... and 5684f6e...
+New mediation-semantics-native-v1.test.mjs tested blob
+95252608659fd0fd63a09fbf86419f02ab70bd30. 12 exposed source charts
+x full/partial: 45 candidate reviews (7 diagnostic, 7 partial,
+31 out-of-scope); all 8 mediation objective instances linked,
+6 unique chart/scope/path tuples, 4 hidden-killing instances,
+2 partial instances. All three conditional states unresolved
+in observed paths; exact legs, pressure, obligations and input
+parity retained. Native integration plus existing killing-strategy
+and role-demand tests 21/21 pass, 3254 ms, no fail/skip.
+No independent labels, actual relief, full suite or production
+changes. Next project existing food-control strategy and exact
+same-anchor comparison, preserving shared pressure and interference.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
