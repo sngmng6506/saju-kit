@@ -2581,6 +2581,34 @@ Native regression tests establish software contracts, not traditional
 effect accuracy or independent gold. Historical receipts should not
 be counted again separately from current completed suites.
 
+### E4-8/9 — partitioned domain regression completed
+
+Archive c7cd18e SHA256
+7256dc48f3c170f1e3262fd6993a52a8da2f1806c76dccb0d52f64fd156b859d,
+Node v22.16.0. At 5757141 compare API shows archive ancestor,
+one intervening commit changing PLAN.md only. Argumentation test
+blob 9c4e658eb000129ef71013c00f38436c7ad16a17 matches current GitHub.
+Existing completed E4-8 logs: calendar 21, core 49, movement 60,
+strength 123, useful-element 93, engineering 32; pattern first 65
+manifest files in three batches (31/17/17): 400/138/154 passes.
+E4-9 actual native execution: manifest pattern.slice(65) excluding
+pattern-outcome-argumentation.test.mjs, 29 files, node --test
+--test-concurrency=4 --test-reporter=spec: 185/185, 6157.790575 ms.
+Argumentation file: 58 named tests, exact anchored test-name regex
+partitions [0,15),[15,30),[30,38),[38,39),[39,42),[42,43),
+[43,44),[44,48),[48,54),[54,58); passes 15,15,8,1,3,1,1,4,6,4.
+All completed summaries zero failures, cancellations, skips.
+Earlier larger partitions timed out at 8s; no code/test edits.
+Pattern manifest total 935, all seven domains 1313/1313 across
+187 manifest files (partitioned, not a single npm test run).
+Do not add overlapping V10, prior targeted runs or timed-out counts.
+Research semantic suite 98/98 is separately recorded in E4-7;
+other files outside domain manifest not certified here.
+Slow repeated native packet replays need profiling before attributing
+algorithmic bottlenecks. No public engine, policy or consumer changes.
+Next inventory tests outside domain manifest and profile V10 packet
+replays if useful; independent source adjudication still pending.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
