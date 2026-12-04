@@ -1978,6 +1978,26 @@ over new wrappers. Require same-actor and same-edge paired controls,
 without treating unknown sufficiency as false or a source label as
 effective action. No new runtime code, exports or empirical claims.
 
+### E2-2 — necessity boundary and next discriminating case
+
+Static audit: outcome-assistant already masks exact actors and pairs across
+general families; loss of observed alternatives is not classical necessity.
+V10 conditional interpretation already lists support, injury, rescue and
+regulation obligations. Output/officer supply inventories are chart-wide;
+their demand scenarios, role priority/interactions/dependencies are scoped
+to existing resource/killing objectives. No need for another mask or graph.
+Prioritize blade: same food->killing and killing->day edges can appear
+in blade-controller-damage and blade-food-regulation; latter additionally
+requires day->food, killing excess, food/day capacity and preservation of
+necessary controller. Match damage obstacle=regulation helper, controller
+identity and damage target=regulation day; do not join merely by ten-god.
+This is a proposed exact contrast, not a new source-certified policy.
+Food/wealth: existing food-owl rescue binds its specific injury; wealth-food
+mediation binds specific peer/wealth injury; do not infer global need from
+loss of an observed route. Next verify blade classical source and existing
+paired controls, then add only missing contrast tests or source-specific
+obligations. No native rerun or runtime changes in this audit.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
