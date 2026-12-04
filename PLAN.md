@@ -2994,6 +2994,33 @@ Next use exact gate counterexamples to distinguish root robustness
 from full conditional substitution; source adjudication required
 before production policy expansion.
 
+### E5-11 — substitution reversals under access and operation cuts
+
+At 198c0d2, archive compare showed PLAN.md only. Reused E5-10
+exact occurrence-local one-hop projection for Mao and He, not the
+entire native chart graph. Actual Node v22.16.0:
+node research/semantic-interpretation/audit-directed-substitution.mjs
+(script committed f1ffd8c; tested local and remote blob both
+f150374b4bce37d96db2a92e832d0012f19bca27; output identical to temporary
+audit). Enumerated all retention/access/operation Boolean assignments:
+Mao 8 variables (2/3/3), 256 masks; He 11 (3/4/4), 2048 masks.
+Counts both/visible-only/hidden-only/neither: Mao 9/35/23/189;
+He 79/357/177/1435. Frontier/evaluator parity 4608/4608 target checks,
+independent graph closure 2304/2304 paired checks, authority false
+and effective null throughout. Single cut of visible:hour>visible:day
+operation gives hidden-only in both charts; shared root cut gives
+visible-only in both. Access-only cuts also admit hidden-only (one
+each, multiple access gates). Root-only masks never hidden-only.
+Thus root-conditional dominance is not global delivery dominance.
+Arbitrary Boolean assignments are hypothetical, not jointly
+established classical conditions, probabilities or actual effects.
+All delivery gates unresolved in E5-10. No source rereading,
+independent adjudication, production changes or consumer pins;
+no new full regression run. Next stop expanding hypothetical masks:
+identify source evidence for hidden access and exact delivery under
+specific role objectives, then distinguish constraint-supported
+scenarios from unconstrained assignments.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
