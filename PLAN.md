@@ -2518,6 +2518,25 @@ Next replay existing root/supply preservation and role-objective tests
 where exact dependencies can be obtained; full native checkout still
 blocked. No source labels, production code or consumer pin changes.
 
+### E4-5 — preservation replay dependency gate
+
+At 3628f5b, fetched both preservation test sources and followed
+relative static imports: 21 files including two tests and the
+strength-guard-contract leaf. Node v22.16.0 available; actual
+git ls-remote failed DNS. Push workflow lookup for this head
+returned no runs. Exact dependency transfer not completed;
+root preservation (4 tests) and supply preservation (6 tests)
+remain NOT EXECUTED. Do not count static inspection as PASS.
+Actual local replay of existing objective compatibility at
+/tmp/e4-audit: git hash-object matched argumentation
+859c65d6cd2972d65e1040d9f70688b83f354073 and test
+d30bd69a797c24f2a1f09fc30fb8da3ef25b1931.
+node --test research/semantic-interpretation/objective-compatibility-v1.test.mjs:
+8 pass, 0 fail, 0 skipped, 92.28514 ms. Same eight scenarios,
+not additional coverage; confirms prior receipt for these files only.
+Next obtain exact checkout or verified dependency transfer and execute
+the two existing preservation tests. No policy or consumer changes.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
