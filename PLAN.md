@@ -2663,6 +2663,44 @@ witnesses and use existing guard sensitivity/independent review
 protocol to identify discriminating premises, not arbitrary weights.
 No new primary-text review, native production changes or consumer pins.
 
+### E5-2 — minimal structural proof assumptions
+
+At 3709d4a, compare from c7cd18e archive: PLAN.md only.
+Actual Node 22.16.0 run of temporary /tmp/e52-audit.mjs using
+E5-1 packet/source JSON, rebuilding literal input for all 53 charts.
+Verified local Git blob hashes against current GitHub:
+positive frontier c6e029a6725e394756c1c4d707ad8b7fe480e9d3,
+source conditions 6b2af0d76e787cc0ce444267c943be65589c9271,
+strength replay 7b5b617bfbe7caa7e39c13dd184e66719b6da8c2.
+Reconstruct each source-context candidate and complete-only positive
+rule from its existing actionIds mapped to burden action propositions
+(as in auditBurdenSourceConditions); append to burden.packet.
+Compute positiveProofFrontier, then intersect all minimal terms per
+reachable candidate. No intersection claim for empty frontier.
+53 charts, 157 occurrence-bound contexts, 121 reachable, 36 empty,
+0 frontier errors; all reachability flags agree with E5-1. All 121
+require every declared operation variable. 41 single minimal term,
+80 multiple terms; min term length 5–11, max alternatives 13.
+86 have at least one individually mandatory slot-retained variable;
+35 have none (not rootless: alternative roots may be required).
+9 require additional operation variable(s) beyond template legs.
+By template (contexts/reachable/multiple/mandatory-slot):
+mediation 34/22/8/22; restraint 32/31/20/15;
+wealth interference 31/23/15/23; peer protection 17/11/4/11;
+output-wealth 43/34/33/15.
+H06 restraint (day:branch:fire, month:stem) has 7 terms, all
+3 template operations mandatory, no individual mandatory root.
+W08 peer protection (day:branch:fire, month:stem, hour:stem)
+has 10 terms and mandatory hidden:day:병 retention/access plus
+peer-path day:stem to visible:hour, beyond 4 template operations.
+This is necessity/minimal sufficiency in a positive Horn structural
+model only, not traditional magnitude/role adequacy, empirical truth,
+or actual loss. No new source review, code or consumer changes.
+Temporary audit script not committed; reconstruction procedure above.
+Next distinguish shared slot-retention cut sets from operation cuts
+using existing frontier constraints; avoid new scoring and independent
+effect claims.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
