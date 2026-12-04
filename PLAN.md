@@ -3250,6 +3250,36 @@ research-only directed source claim with exact clash/formation IDs
 and explicit competing relation, then verify distinct counterexamples
 rather than expanding universal relief policy.
 
+### E6-7 — occurrence-bound directed source claims
+
+At 2917b76, archive compare: PLAN and two research audits only.
+Directly reopened Xu commentary electronic editions:
+https://www.mastervt.com/books/zipingzhenquanpingzhu/juan-1/chapter-009
+and https://taoly.app/library/bazi/zi-ping-zhen-quan/009/.
+Research-only audit-directed-clash-claims.mjs (f96cfad).
+Actual Node v22.16.0 local archive run; tested blob
+d175c0cde5b72223fc01c159b00c87286f0f1343 matches remote.
+9 charts, 11 authored source claims, 8 exact occurrence bindings,
+3 ambiguous (Yang, Zhou, Zhang Guogan repeated branches).
+Kinds: relief 2, conditional-relief 2, disruption 2, reactivation 5.
+No Cartesian-product expansion of ambiguous endpoints. Zhang Ji
+explicit year-hour half-pair -> month-day clash; Lu Zongyu second
+clash -> original clash, disjoint endpoint sets in both cases.
+Thus overlap cannot be required for all higher-order claims.
+Zhao/other mediated competition not separately asserted without
+exact source support. All 11 hour-omitted claims partial, no edge;
+absent relation reference and reversed relief type negative checks
+pass. All actual effects null and selection authority false.
+Actual node --test test/pattern-outcome-clash-residual.test.mjs
+test/pattern-outcome-root-context.test.mjs: 15/15, 735.420298 ms.
+Binding only verifies presence of authored endpoint IDs; not a
+general source parser, claim truth, priority or effect inference.
+Electronic editions not authenticated scans; no independent review.
+No production/API/consumer changes. Next represent the explicitly
+conditional relief and reactivation claims as mediated arguments
+without forcing net effects; distinguish source statements from
+inferred intermediate suppression, and retain ambiguous groups.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
