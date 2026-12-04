@@ -2733,6 +2733,45 @@ above. Next examine simultaneous role requirements and shared
 cut consequences; keep loss of support separate from refutation
 or actual favorable/adverse effects.
 
+### E5-4 — alternatives after root cuts and exact relief boundary
+
+At 1e3b342, archive compare PLAN.md only; verified blobs
+source-conditions 6b2af0d76e787cc0ce444267c943be65589c9271,
+supply-preservation 53023c00079cb381501d18291df172593b5fa8bc,
+residual-pressure a0458d69ecbb9d0de20c09876e102b6c2ca5bdd9.
+Actual Node 22.16.0 /tmp/e54-audit.mjs: rebuild E5-3 packets,
+for each reachable candidate and each minimal root cut, set cut
+retention observations against, all others for. Compare all chart
+candidate judgments with existence of a minimal positive term
+disjoint from cut. 187 candidate-cut pairs (123 unique chart/cuts),
+943/943 candidate comparisons match, no errors.
+48 pairs have same-template alternative; 49 only other templates;
+90 no surviving candidate in five-template scope. 13 of 48 retain
+same anchor: controller for mediation, output for restraint or
+output-wealth, exact wealth/resource pair for interference/protection.
+Same anchor is necessary screen proposed here, NOT equivalent role
+or verified substitution. Counts by template (pairs/same-template/
+same-anchor/other-only/none): mediation 31/10/4/8/13; restraint
+31/6/3/14/11; output-wealth 49/7/0/3/39; interference 46/15/0/13/18;
+peer protection 30/10/6/11/9.
+R11 癸酉 甲子 丙寅 乙未: hypothetical cut hidden:day:갑 and
+hidden:hour:을 removes hour:stem resource restraint of day:branch:earth;
+month:stem restraint of same output survives in model. Not actual
+restoration. All 17 peer-protection candidates bind an exact
+interference candidate; 11 reachable; each protection term contains
+an interference term (0 violations). This is template entailment
+not proof of benefit; protection cannot restore that same lost
+structural threat/supply premise. Existing residual-pressure owner
+requires explicit effective-pressure and exact full-relief guards;
+supply-preservation distinguishes cut survival from independent origin.
+Actual node --test test/outcome-residual-pressure.test.mjs
+test/outcome-joint-residual-pressure.test.mjs
+test/outcome-supply-preservation.test.mjs: 15/15, 242.011056 ms.
+No new production changes, source rereading or independent validation.
+Temporary audit not committed; procedure recorded above. Next audit
+exact pressure coverage under shared cuts and distinguish relief,
+alternative supply, and changed objective; no new scoring.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
