@@ -2068,6 +2068,27 @@ Next prioritize chart-level replay of placement and Chang Guogong,
 rather than proliferating assumption-only wrappers. Blade and placement
 native receipts still pending. No production change.
 
+### E2-4b/c — reproducible classical natal replay
+
+2318aca7200738f5b82e63d6efdc9745736cd170 adds
+research/semantic-interpretation/classical-objective-natal-v1.test.mjs.
+Isolated Node 22.16.0 replay: 5/5 PASS, 91.517092 ms, zero failures.
+Git blob hashes matched all five core files (ganji/elements/natal/
+hidden-stems/error) and test a9b1804376a0e277b49f5e0e11cded71a87d6a67.
+Fixture reduced to exact three id/pillars pairs from existing dataset
+(zp-3750-10, zp-3750-06, zp-3756-04); not full fixture hash or full CI.
+Pillar correspondence, literal directed relations, distinct resources/
+killings, residual wealth and missing hour checked. No effective force
+or source interpretation certified.
+Static next-layer audit: stem-force already separates exact/same-element
+substantial roots, residual roots, clash exposure, seasonal context,
+physical graph identity and mediation; root-dynamics keeps proximity
+and paths without efficacy. Reuse these owners. Next run native
+stem-force on three cases, retaining shared root IDs and clash exposure;
+do not infer loss from clash or independent supply from duplicate roots.
+Direct git DNS unavailable; native V10/placement/blade receipts pending.
+No production code changes.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
