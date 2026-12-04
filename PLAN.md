@@ -2448,6 +2448,28 @@ effect authority stays closed without independent validation.
 No new implementation, tests executed, source labels or production
 changes. E3 design expansion on hold pending reproducible evidence.
 
+### E4-1 — strength versus objective-relative excess
+
+Static audit at 878c353: element-context model has 13 observation axes
+and narrow strong/weak structural hypotheses (including resource-specific
+alternative), not classical definitions. Resource-demand scenarios R01-R03
+already distinguish excess, deficiency, necessity and preservation;
+heavy/light predicates remain unresolved. Role-demand maps exact
+occurrence obligations for resource/killing candidates, not role totals.
+Regulation-strength projects day direction only, leaves excess and
+deficiency null. Reuse these owners.
+Research hypothesis: distinguish actor capacity, objective-specific
+necessity, and excess relative to a named role/recipient. Source-element
+excess clauses also exist; do not redefine every classical 多/重 as
+objective-relative harm or equate counts, strong, heavy and excessive.
+No scalar threshold or inference strong=>excess. For R02, resource-heavy,
+wealth regulation effectiveness and preservation of needed resource
+are separate obligations, even under strong-day hypothesis.
+Next inspect R02 primary text/commentary and existing objective policy
+for a discriminating contrast (needed resource vs excess moderation),
+then prioritize actual native replay. No new source reading, code,
+test execution, independent labels or production changes in this step.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
