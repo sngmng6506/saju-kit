@@ -2957,6 +2957,43 @@ donor-to-recipient pathways can be represented by existing
 conditional supply graph without hidden-access promotion;
 source-supported necessity remains independent review gate.
 
+### E5-10 — directed substitution under conditional delivery projection
+
+At ce1f91c, archive compare changes PLAN.md only. Actual Node
+v22.16.0 .e510-audit.mjs used E5-9 result pairs, reran V10 on Mao
+and He. Project each exact resource occurrence with its uncontested
+direct roots, and only groundedPathIds' observed one-hop donor
+nodes with their own grounded roots. Keep donor IDs distinct from
+recipient occurrence IDs. Add a separate terminal for each exact
+literal resource-to-day generate edge (no merged day node or
+unobserved extra paths). Reuse compileReplenishmentNetwork,
+positiveProofFrontier and evaluateArguments. All four delivery
+screens unresolved, hidden access unresolved. Exhaust root subsets
+under optimistic all-access/all-operation assumptions and a
+screen-gated variant disabling unresolved delivery gates for
+sensitivity only (not negative real-world evidence).
+Mao 2 roots, hidden/visible delivery minimal terms 1/2;
+4 optimistic masks: both 2, visible only 1, neither 1.
+He 3 roots, term counts 1/3; 8 masks: both 4, visible only 3,
+neither 1. No hidden-only root mask. Shared-root removal retains
+visible delivery only in optimistic projection for both charts.
+Screen-gated masks all lack delivery support. 24 evaluations,
+48/48 frontier/evaluator agreement; only root retention varied,
+not arbitrary access/operation cuts. Projection excludes contested
+roots and unobserved paths; no claim of full native post-cut
+chart effect, global dominance or actual replacement.
+Actual node --test research/semantic-interpretation/shared-root-alternative-v1.test.mjs
+research/semantic-interpretation/shared-root-cut-v1.test.mjs
+test/outcome-supply-preservation.test.mjs: 14/14, 170.5248 ms.
+Local blobs grounded-supply 2cd5901b199ebf506f530263f0c51bb713c1d166,
+replenishment-network 37661668c90e8b1e4f1fc36f3dfa5d4d9d2daea8,
+positive-frontier c6e029a6725e394756c1c4d707ad8b7fe480e9d3 match GitHub.
+Temporary script not committed; reconstruction above. No source
+rereading, actual role necessity, hidden access or selection authority.
+Next use exact gate counterexamples to distinguish root robustness
+from full conditional substitution; source adjudication required
+before production policy expansion.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
