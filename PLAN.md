@@ -2332,6 +2332,31 @@ existing corpus overlap for second chart and source-specific action
 clauses before considering paired research probes. No new code, gold,
 native execution or production change.
 
+### E3-6 — climate relief as edge-condition review
+
+At 84aa81d, static audit: source-effect-policy owns 25 conditional
+Sanming clauses, including 火多土焦; climate/motifs already represents
+Gui->Ji moisten for Ji/Mao. Semantic bridges distinguish pressure
+relief, leg operation and recipient capacity. Reuse these owners;
+no new graph or unconditional climate veto.
+Rechecked Ditiansui Chanwei 出身, 癸未 己未 庚子 甲申:
+https://guoxue3000.com/tw/books/378/chapters/64
+https://www.tianyashuku.com/yijing/9642/814096.html
+Ren commentary names day Zi water and exposed year source in the
+moistening/nourishing account. Exact named donor-recipient edge
+binding remains interpretive. Electronic transcriptions, not independent
+editions. Exact Korean pillar array absent from eight inspected
+fixtures: classical v1/v2, mechanism-source v1/v2, outcome prospective
+v1/reference v1, useful-element priority source v1, yuan-electronic
+prospective v1. Not an exhaustive repository-wide deduplication or
+blind holdout. Compare with existing dry-earth case without claiming
+single-variable causality. Proposed obligation: moisture action may
+relieve a specific dryness obstruction, not establish entire generation;
+retain donor capacity, recipient capacity and other blockers separately.
+No new code, gold labels, test execution or public engine changes.
+Next map exact occurrences and source-scope obligations for both
+charts before considering an opt-in probe.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
