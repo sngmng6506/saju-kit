@@ -3485,6 +3485,20 @@ exact existing objective/witness references without inventing
 demand or merging distinct occurrences; peer support remains
 outside literal generate/control projection.
 
+### T3-10 — primary-contact functional objective bridge
+
+At cf6dbf8, read role demand and R02/K02 source objective policies.
+Research-only functional-objectives-v1 projects four existing
+objectives onto their exact primary witness control edge; retains
+related witness references without treating them as objective
+contacts. Other objective collections explicitly unlinked. V8
+synthetic R02 checks: 32 signed-state/scope combinations plus
+five invalid mutations, 133 assertions passed. Native tests added
+but not executed; K02 real-chart and V10 integration not verified.
+No new source claims, efficacy, necessity, public API or consumer
+changes. Next verify native source fixtures and role binding,
+then extend to multi-leg purposes only with explicit evidence.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
