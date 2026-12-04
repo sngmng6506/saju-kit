@@ -1958,6 +1958,26 @@ only add source-specific gaps. Source comparison and code reading only,
 no new implementation, native run or empirical validation. Frozen
 production and consumer policies unchanged.
 
+### E2-1b — existing rule and test ownership audit
+
+Static audit: outcome-rules already owns food-wealth, wealth-food,
+food-owl, food-wealth-rescue, wealth-food-mediation, killing-food,
+killing-resource-blocks-food and blade-controller-damage; regulation
+owns resource-output-regulation and blade-food-regulation. Blade food
+regulation explicitly retains alternativeDamageRuleId and unresolved
+necessary-controller preservation. Do not add duplicate role classifier.
+V10 keeps decision authority closed. Role-demand review currently
+restricts its objective projection to resource and killing candidates;
+this is a scoped gap, not evidence of absent demand logic elsewhere.
+Existing role-flow, role-demand and killing-strategies tests cover
+shared roots, exact rescue, alternative anchors, missing hour, unbound
+roles, strategy interference and wealth dual roles. Inspected tests,
+not rerun. Next inspect food/wealth/blade-specific demand owners and
+source obligations; prioritize exact role necessity/preservation gaps
+over new wrappers. Require same-actor and same-edge paired controls,
+without treating unknown sufficiency as false or a source label as
+effective action. No new runtime code, exports or empirical claims.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
