@@ -2554,6 +2554,33 @@ or policy changes. Root/supply preservation 10 cases remain pending.
 Next obtain source archive at fixed commit or equivalent verified
 checkout; do not repeat isolated 8 tests as research progress.
 
+### E4-7 — uploaded archive native verification
+
+User supplied archive c7cd18e4d53d531df8c18954478c89bc3d8ddf88.
+Extracted under /tmp/saju-e46; Node v22.16.0. Git hash-object
+matched previously retrieved root-preservation test
+85afce4aaa06676e56a9c0af13d4153b6fdecf83, supply-preservation test
+8eb4fb88bb03e2198d7b8aa3d8f3f91f2fd853ca, argumentation
+859c65d6cd2972d65e1040d9f70688b83f354073. Not full tree hash verification.
+Actual node --test test/outcome-root-preservation.test.mjs
+test/outcome-supply-preservation.test.mjs: 10/10, 192.0143 ms.
+Actual node --test research/semantic-interpretation/*.test.mjs:
+98/98, 842.257967 ms.
+Actual node --test test/pattern-outcome-role-objectives.test.mjs
+test/outcome-generation-synthesis.test.mjs
+test/outcome-conditional-joint-review.test.mjs: 67/67, 1766.827341 ms.
+No failures, skips or cancellations in these completed suites.
+npm test timed out at 200s; log contained 1124 ok and no not ok,
+no terminal summary; not a complete PASS, counts overlap targeted runs.
+Architecture and dead-code audits exit 0: 316 source files, 778 edges,
+0 missing/cycles/violations/dynamicUnknown. Static dead-code candidates
+are not confirmed unused. No production or consumer changes.
+Next partition remaining full suite by test file/domain and isolate
+slow V10/integration work; retain fixed archive identity.
+Native regression tests establish software contracts, not traditional
+effect accuracy or independent gold. Historical receipts should not
+be counted again separately from current completed suites.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
