@@ -2047,6 +2047,27 @@ killing/resource objective; do not conflate structural route with
 source necessity. Electronic source cross-check only, no new runtime
 implementation or test execution here. Frozen exports unchanged.
 
+### E2-3b/c — objective compatibility receipt and transition boundary
+
+Local Node 22.16.0 isolated replay: 8/8 passed, 0 failures,
+108.296133 ms. Both copied files verified by git hash-object against
+GitHub blob SHA at 5f914797614e7e06771d688ce4177877a827b1e9:
+outcome-argumentation.js 859c65d6cd2972d65e1040d9f70688b83f354073;
+objective-compatibility-v1.test.mjs d30bd69a797c24f2a1f09fc30fb8da3ef25b1931.
+Command: node --test research/semantic-interpretation/objective-compatibility-v1.test.mjs
+in isolated ESM directory containing those exact two files.
+This is not full native repository CI, chart-level evidence or empirical
+validation. Signed assumed incompatibility and joint conditions are
+independent; shared contact alone is not incompatibility. Actual joint
+effect remains unresolved. No negative-by-failure.
+Transition proposal: opposition to original objective and support of
+alternative do not establish precedence; require exact source clause,
+independent alternative route and explicit switching condition.
+Do not assert effect or selection through v1 structural argumentation.
+Next prioritize chart-level replay of placement and Chang Guogong,
+rather than proliferating assumption-only wrappers. Blade and placement
+native receipts still pending. No production change.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
