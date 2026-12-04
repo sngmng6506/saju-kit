@@ -1998,6 +1998,31 @@ loss of an observed route. Next verify blade classical source and existing
 paired controls, then add only missing contrast tests or source-specific
 obligations. No native rerun or runtime changes in this audit.
 
+### E2-2a/b — blade regression and food-family source boundary
+
+Blade exact damage/regulation pairing regression added at
+b74fda90e4bba5854331dd28b555018148c9188d (V4 existing classical chart).
+Push workflow lookup returned no runs; native receipt pending, not PASS.
+Food source intake: [success/failure/rescue](https://changxianyi.com/guji/ziping/nlc-yongshen-review-20261005/yongshen-chengbai-jiuying/)
+distinguishes wealth protecting food from abandoning food for killing;
+[food chapter transcription](https://mediumslateblue-tarsier-426352.hostingersite.com/guji/ziping/nlc-continuation-text-review-20261005/shishen/)
+also gives wealth-before-killing with intervening food as a placement
+exception. Do not make wealth->killing automatically harmful, or turn
+placement into proven blockage. Electronic transcriptions only.
+Existing food-wealth-rescue binds exact owl injury; compound motifs
+has killing-family wealth dual-role but no food-family definition;
+secondary outcome excludes food. Chart-wide output supply already
+records food->wealth->officer and direct food control. Reuse those
+observations, not another force graph or cross-candidate join.
+Important cardinality: distinct day, food, wealth, owl and killing
+require five actors, so a four-visible-stem-only fixture cannot realize
+the complete motif; at least one nonvisible actor is necessary.
+Hidden anchor/access and actual efficacy must remain separate. Next
+inspect food-family hidden-anchor witnesses and placement owner,
+construct realizable controls and verify whether source exception has
+existing exact coverage before adding research-only rule. No new
+runtime code or native test receipt in this step.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
