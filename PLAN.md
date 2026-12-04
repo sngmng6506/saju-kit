@@ -2281,6 +2281,30 @@ summaries only; not re-read in this step. No label promotion, test
 execution or engine changes. Next inspect clarity/turbidity cases for
 source-specific distinctions before any evaluation-policy expansion.
 
+### E3-4 — clarity, turbidity and depleted clarity
+
+At 0b746cf, cross-read the six prospective chart rows against electronic
+transcriptions of Ditiansui Chanwei, Qingqi
+https://luckclub.cn/zhongyi/027/023/ and Zhuoqi
+https://www.gushici.net/books/42/16284.html. All six pillar sequences
+match. Ren commentary separates role order/placement, adequate vitality,
+and later transit relief. Qingqi third chart differs from first at
+year branch AND hour stem/branch; not a single-variable control.
+Zhuoqi third chart 丁卯 丁未 庚午 己卯 explicitly describes apparent
+wealth-officer-resource-day generation but hot fire/dry earth failing
+to nourish metal, and calls it 清枯 rather than mere turbidity.
+Do not label all Zhuoqi chapter rows turbid or Qingqi rows clear.
+Existing outcome-clarity is candidate-local role accounting, retaining
+support/injury/rescue/dual roles with verdicts null. Purity owners cover
+monthly-use pair clauses, distinct from chart clarity. Climate structural
+review already has literal source predicates; no automatic force verdict.
+Hypothesis: role alignment and adequate operation are separate axes;
+depleted clarity needs source-specific root/vitality and climate
+conditions, not merely failed supply or absence of conflict. Next audit
+existing climate requirements, root/operation and synthesis owners for
+the Geng/Wei case before adding any rule. No new labels, code, native
+tests or empirical validation. Electronic transcriptions only.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
