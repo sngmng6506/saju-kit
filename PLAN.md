@@ -2404,6 +2404,28 @@ source-scoped chart-level annotation can preserve the claim without
 forcing exact endpoints; prefer existing climate motif and review
 obligation owners over a new inference graph.
 
+### E3-9 — multidimensional source evidence (design)
+
+At 2eabbd0, reviewed existing desk-review fixture and independent
+review protocol. Replace proposed ordinal S0-S4 with independent
+scope (chart/element/stem/occurrence/edge), explicitness (asserted/
+interpreted), binding (unbound/partial/exact), agreement (unreviewed/
+agreement/disputed), and validation provenance. No numeric aggregate:
+specificity does not establish truth or resolve textual disagreement.
+Dry Geng/Wei: chart-level asserted obstruction, exact donor edge
+unbound. Moist Geng/Wei: chart-level asserted moisture/nourishment,
+named year Gui/day Zi context partially bound, exact donor edge
+unresolved. Mao combination: identifiable Yi/Geng pair, disputed
+removal; keep contact and claimed removal distinct. These are
+retrospective classifications from existing desk notes, not new
+primary-source readings or independent labels. Preserve existing
+frozen fixtures and 20-task packet digest; proposed annotation is
+research-only, not a public API or effect assertion. No implementation,
+native execution, new gold, or production change this step.
+Next prioritize existing native verification and external source
+review rather than expanding another annotation schema without
+demonstrated consumer or evaluation benefit.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
