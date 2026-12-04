@@ -2233,6 +2233,29 @@ Next gate: existing native test workflow and independent source review;
 use existing packet/template rather than inventing labels or another
 review system. Preserve frozen production and consumer contracts.
 
+### E3-2 — source mismatch attribution protocol (design)
+
+Static audit at 9db08c0: adjudication owner separates historical
+positive retrieval, synthetic controls, exceptions and authority
+violations; independent-review owner separates field agreement,
+disagreement and unresolved labels. Prospective audit checks literal
+pillar validity and exact duplicates. Reuse these owners.
+Proposed mismatch attribution: E0 input/calendar, E1 structural
+witness, E2 source-clause applicability/coverage, E3 conditional
+operation/strength, E4 aggregate decision; U unresolved evidence,
+D source disagreement, X runtime/contract failure. Record first
+demonstrable failed prerequisite per axis, not assumed causality;
+retain secondary defects and exact source/witness references.
+Do not count U/D as negative labels; report source label coverage,
+engine decision coverage on determinate labels, selective accuracy,
+fixed-denominator correct decisions, and runtime failures separately.
+Zero denominators produce null. No empirical accuracy claim from
+traditional text agreement. No verified external reviews available.
+Design only; no test execution or runtime changes this step.
+Next use existing 20-task packet to establish determinate source
+labels before adding an evaluation implementation; external reviewer
+independence remains an explicit prerequisite.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
