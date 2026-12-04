@@ -2537,6 +2537,23 @@ not additional coverage; confirms prior receipt for these files only.
 Next obtain exact checkout or verified dependency transfer and execute
 the two existing preservation tests. No policy or consumer changes.
 
+### E4-6 — execution environment and historical CI provenance
+
+At 2bc37c8, actual container check: Node v22.16.0; /mnt/data
+contains no source archive; git ls-remote HTTPS failed DNS (128).
+Existing /tmp/e4-audit two source blobs match Git hashes recorded
+in E4-5; node --test objective-compatibility-v1.test.mjs (full
+research path) 8 pass, 0 fail, 99.850489 ms. Repeat, not new coverage.
+GitHub tree has no current .github/workflows entries. Retrieved
+actual job 144683984030 logs, run 47227044162, head 08af9b9:
+105/105 pass for research semantic tests, formation-scope, natal,
+compatibility. Compare API reports diverged (42 ahead, 1 behind);
+that command omits the two preservation tests. Historical CI only,
+not a current main or preservation receipt. No new CI configuration
+or policy changes. Root/supply preservation 10 cases remain pending.
+Next obtain source archive at fixed commit or equivalent verified
+checkout; do not repeat isolated 8 tests as research progress.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
