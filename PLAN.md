@@ -2256,6 +2256,31 @@ Next use existing 20-task packet to establish determinate source
 labels before adding an evaluation implementation; external reviewer
 independence remains an explicit prerequisite.
 
+### E3-3 — source evidence granularity audit
+
+At 93178b0, inspected independent-review CLI and its three input
+fixtures plus existing mechanism desk review. 20 tasks = 10 effects,
+6 charts, 4 method/selection. Existing ten effect readings partition
+into 4 explicit action/removal, 5 interpreted endpoints (including
+2 hidden-month recipients), 1 disputed removal. This is an inventory
+of prior annotations, not new independent labels.
+Electronic source spot-check: Mao (論財) original
+https://www.donglishuzhai.net/chapter/3746.html treats combination as
+preserving wealth; Xu commentary
+https://orasage.com/en/daozang/docs/zh-cn/3_1_2 explicitly retains killing.
+Keep contact distinct from role removal; no binary gold.
+Zhou (論偏官) https://changxianyi.com/guji/ziping/nlc-continuation-text-review-20261005/pianguan/
+names Jia restraining Wu and exposed Geng relieving output obstruction
+and nourishing insufficient killing. Parallel transcription
+https://www.tianyashuku.com/yijing/9643/814140.html omits Jia in that
+phrase. Exact Geng->Jia and hidden Gui endpoints remain interpretations;
+Wu is hurting officer for Ding by literal ten-god mapping. Do not infer
+actual effect, equivalence of textual editions or physical force.
+Six chart candidates and four priority charts retain prior source
+summaries only; not re-read in this step. No label promotion, test
+execution or engine changes. Next inspect clarity/turbidity cases for
+source-specific distinctions before any evaluation-policy expansion.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
