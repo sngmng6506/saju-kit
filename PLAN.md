@@ -3021,6 +3021,46 @@ identify source evidence for hidden access and exact delivery under
 specific role objectives, then distinguish constraint-supported
 scenarios from unconstrained assignments.
 
+### E6-1 — hidden access: source scope versus literal inventory
+
+At 2d89f99, compare from uploaded c7cd18e archive shows only PLAN
+and research audit-directed-substitution added. Checked electronic
+texts: https://donglishuzhai.net/chapter/3729.html (search excerpt;
+direct open failed), https://donglishuzhai.net/chapter/3719.html,
+https://www.donglishuzhai.net/chapter/3721.html,
+https://luckclub.cn/zhongyi/027/008/ and
+https://sanqing.com.tw/en/子平真詮評注/. Distinguish original
+from Xu and Ren commentary; electronic editions not authenticated scans.
+Mixed-qi month selection uses exposure/assembly; original Bing/Chen,
+Gui officer and exposed Yi resource describes restraining concealed
+earth. This supports concealed target relevance in that context,
+not universal exact hidden-to-visible transport, not a hidden-source
+delivery rule. Xu's exposure language is in mixed-qi discussion;
+do not extrapolate to all hidden actions. Ren prioritizes principal
+qi, not a numerical weight. Root depth and seasonal support differ;
+root evidence does not establish actual operation. Existing
+hidden-access owner separates exact projection, same-element,
+day match, disrupted context, local branch node and within-branch
+non-action. Keep all effect/access/substitution authority null.
+Actual Node 22.16.0 on archive: node --test
+test/pattern-outcome-hidden-access.test.mjs
+test/pattern-outcome-root-context.test.mjs
+test/pattern-outcome-grounded-supply.test.mjs: 23/23, zero fail/skip,
+662.536231 ms. node scripts/audit-pattern-outcome-role-policy-source.mjs
+exit 0, hidden access 24/24 variants, no errors. Complete 12:
+132 slots, 38 projected, 12 day-only; contexts 37 substantial,
+22 residual, 19 exact projection, 54 disrupted (19 of projected
+slots are disrupted); 725 relations/859 literal actions, 136 with
+visible alternatives, 106 within-branch non-actions, 103 observed
+paths. Partial 12: 97 slots all partial, 354 relations/436 actions.
+Local Git blob hashes verified against head hidden-access
+c7508913f6b7bbbaa2b73b1094b729b74cd5b807 and audit
+4b706a7e883dcdcf27822a9ab7f0b963575474dd.
+No new independent labels, source-authorized exact edge policy,
+or production changes. Next study exact source contrasts for
+hidden actor as donor versus recipient versus aggregate branch;
+retain source scope and original/commentary disagreement.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
