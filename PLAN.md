@@ -3434,6 +3434,37 @@ pair-edge level in review packet, separating literal source claim
 from interpreted occurrence binding and preservation requirements;
 do not duplicate combination policy or promote actual effect.
 
+### E7-3 — source-scoped pair-leg binding and coverage boundary
+
+At fc0e7ac, read existing semantic bridge registry, combination
+purpose contrast and source adjudication fixture. Directly read
+https://www.kaucim.ai/bazi/ziping-zhenquan/lun-xiang-shen-jin-yao
+(paragraphs on assistant and assistant injury), cross-checked
+indexed Dongli https://donglishuzhai.net/chapter/3728.html.
+Three existing partial clauses, not independent labels: 乙/酉
+戊癸 limiting 癸→丁 (positions explicitly stated); 甲/酉 戊癸
+limiting 癸→丁; 丁/酉 甲己 limiting 己→癸 (latter two positions
+not stated). No claim of blanket role removal or sufficient restoration.
+Actual Node v22.16.0 on extracted c7cd18e archive: new research
+pair-leg-source-binding-v1.test.mjs (15af38c; local and remote
+Git blob 96fcf6f409a5fa66d13ed59f41dd31ad188aaae6).
+Three existing fixture completions, all exact pair/edge and rescue
+or injury witness bindings present; one source-explicit order,
+two completion-only order. All 3 source adjudications pending.
+Registry describes pair-restricts-leg with no direct sources,
+review-only; exact bridge assumption absent from conditionalJoint
+in all three completions (joint status diagnostic). Existing
+joint-constraints creates such gates only for required legs of
+source-policy-bound interposition paths. Wealth case has observed
+protection path with this leg but sourcePolicyId null.
+No actual undercut or final effect. 3/3 new tests pass (784.41647 ms);
+existing assistant-extension, combination-context and
+combination-residual tests 22/22 (739.706292 ms), zero fail/skip.
+No public code changes, authenticated full births, independent
+adjudication or full suite. Next consider scoped review projection
+for exact rescue/injury witnesses outside current interposition
+scope; avoid broadening generic bridge authority or forcing effects.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
