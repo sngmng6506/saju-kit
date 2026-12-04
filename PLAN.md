@@ -2089,6 +2089,27 @@ do not infer loss from clash or independent supply from duplicate roots.
 Direct git DNS unavailable; native V10/placement/blade receipts pending.
 No production code changes.
 
+### E2-4i/j — bounded higher-order assistant dependency
+
+84d227ae108a83adfde95cde5f93b21683498f0f adds synthetic assistant
+mask boundary tests (5 authored, not executed). Current owner
+outcome-assistant groups ordinary support by exact rule and target,
+rescue by exact threat; checks singleton and pair masks only.
+outcome-graph selects ordinary non-anchor role participants from
+visible non-day stems; distinct position/layer required. Thus ordinary
+stem-only assistant candidates are bounded by three, not arbitrary n.
+Constructed structural probe 辛酉 辛卯 甲子 庚午 (not date-validated,
+not a classical source case): Jia/Mao blade candidate, two proper
+officers and one killing, three literal blade-controller witnesses
+expected on the fixed day target. A three-actor mask can remove all
+observed alternatives while each pair leaves one. This is a rule-group
+coverage statement, not equivalence of officer/killing, effectiveness,
+global necessity or selected assistant. Group/branch extension outside
+this bound. Before adding a higher-order API, execute native probe
+and existing pending E2 tests; if needed, bounded subset masks on
+the existing owner suffice. No general cut solver justified.
+Static derivation only, no native execution or production change.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
