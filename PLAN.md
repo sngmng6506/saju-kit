@@ -3280,6 +3280,39 @@ conditional relief and reactivation claims as mediated arguments
 without forcing net effects; distinguish source statements from
 inferred intermediate suppression, and retain ambiguous groups.
 
+### E6-8 — nested clash relief, explicit signed gates
+
+At 0d63421, archive comparison: PLAN and three research audits only.
+Directly reopened Xu commentary at
+https://www.mastervt.com/books/zipingzhenquanpingzhu/juan-1/chapter-009
+(Lu Zongyu 午戌 potential relief of 子午, interrupted by 辰戌;
+Qi Yaolin 午未 potential relief of 丑未, interrupted by 子午).
+No independent source adjudication. Reused exact E6-7 claim bindings
+(local blob d175c0cde5b72223fc01c159b00c87286f0f1343).
+Added research/semantic-interpretation/nested-clash-claims-v1.test.mjs
+(761591b, tested local and remote blob
+36f9198c8041c28170cef259311baff81c9d3410).
+For each of two cases, evaluateArguments with two authored source
+binding observations, two hypothetical signed gates (relief
+available and mediated interruption), route-specific relief and
+reactivation structural hypotheses. Positive relief gate plus
+explicit negative interruption supports route relief; positive
+interruption opposes that route and supports route reactivation.
+Unknown interruption never implies relief. Conflicting interruption
+can support and oppose relief simultaneously. No recursive undercut,
+priority, global net effect, or negative reactivation inference.
+Negative relief gate alone deliberately supplies no derived verdict;
+a conflicting relief gate still supplies its positive premise.
+Intermediate mechanism is authored hypothesis, not independent
+source claim. All 4x4 gate assignments x 2 cases x 2 scopes:
+64/64 node tests pass, including evidence/rule reversal parity,
+null effects and partial abstention (Node v22.16.0, 212.557919 ms).
+Existing clash-residual/root-context tests 15/15, 654.733988 ms.
+No production changes, full suite not run. Next investigate whether
+route failure vs alternate relief can be distinguished without
+global reactivation; require exact route identity and explicit
+coverage, avoid equating local opposition with net clash effect.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
