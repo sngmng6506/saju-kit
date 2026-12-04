@@ -2149,6 +2149,24 @@ Next retain a repository-native probe using actual modules and
 verify it before optional bounded higher-order dependency projection.
 Direct git clone still blocked by DNS.
 
+### E2-4m — bounded triple support projection
+
+Research-only assistant-triple-v1.mjs (d4c4a1e) and test (46ee769).
+Node 22.16.0 isolated unit run: 6/6 PASS, 106.512629 ms.
+Remote blob hashes matched actual local files:
+bc0f3dbf3a13f92cd14f572307642205ed76dcd9 and
+b8e8c42508b42f5548f0ddaad9b1c21caaae4fd8.
+For a fixed ordinary support group without anchor alternatives, union
+of canonical singleton lost witness sets equals combined-mask loss.
+All three must cover the group and no pair may cover it. Only three
+nonanchor visible candidates, no rescue/regulation, no target masking;
+anchor-binding groups explicitly skipped. No new force or selection.
+Tests use synthetic mask fixtures, not canonical owner integration.
+Projector assumes trusted canonical masks; checks group identities and
+witness partitions, not independent semantic correctness of masks.
+Next add native owner parity test on literal blade graph and review
+complete group inventory binding. No public export or consumer change.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
