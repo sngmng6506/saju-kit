@@ -2379,6 +2379,31 @@ No new policy, labels, native test execution or production changes.
 Next distinguish source-level chart claim from exact edge attribution;
 only add an opt-in probe if source evidence supports the latter.
 
+### E3-8 — source claim scope and edge attribution
+
+Static audit at 386a2aa: semantic bridges already describe unresolved
+source-context/leg-operation/recipient-capacity/pressure-relief obligations.
+Proof-obligation inspector replays signed argument DAG and distinguishes
+missing observations, inactive alternatives and absent effect authority.
+Mechanism-source evaluator accepts only generate/control/combine,
+explicit-stems/interpreted-endpoints, and exact occurrence IDs tied to
+development charts; it is not a climate modifier evaluator. Do not
+coerce moisten into an ordinary generation/control edge.
+Distinguish chart-level, element-level, named-stem and exact-occurrence
+claims. An existential reading of a positive aggregate claim cannot
+justify a universal set of occurrence-level edges; some aggregate
+claims do not establish even an existential pair without interpretation.
+For Gui/Wei Ji/Wei Geng/Zi Jia/Shen retain visible year Gui and day Zi
+branch water context separately, candidate month Ji->day Geng generation,
+and year/month hidden Ji alternatives. No Cartesian-product effect
+assertions, branch-to-hidden identity substitution or inferred independent
+supply. Exact modifier target and sufficiency remain unresolved.
+Research design only; no newly inspected primary text, gold labels,
+native execution or production changes. Next evaluate whether a
+source-scoped chart-level annotation can preserve the claim without
+forcing exact endpoints; prefer existing climate motif and review
+obligation owners over a new inference graph.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
