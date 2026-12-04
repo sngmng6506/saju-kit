@@ -42,6 +42,35 @@ test('blade food regulates each actual killing occurrence without summing shared
  }
  assert.equal(r.rescued,null);
 });
+test('blade regulation binds the same controller injury without resolving either',()=>{
+ const result=run(['갑인','경오','무신','갑인']);
+ const reviews=result.reviews.filter(q=>q.family==='blade');
+ assert.ok(reviews.length);
+ let matched=0;
+ for(const q of reviews){
+  const reg=q.rules.find(r=>r.id==='blade-food-regulation');
+  const damage=q.rules.find(r=>r.id==='blade-controller-damage');
+  if(!reg?.witnesses.length)continue;
+  assert.ok(damage);
+  for(const w of reg.witnesses){
+   const ds=damage.witnesses.filter(d=>d.roles.obstacle===w.roles.helper&&
+    d.roles.controller===w.roles.controller&&d.roles.target===w.roles.day);
+   assert.ok(ds.length);
+   for(const d of ds){
+    assert.ok(d.edges.every(e=>w.edges.some(v=>v.from===e.from&&v.to===e.to&&v.kind===e.kind)));
+    assert.equal(d.effective,null);
+   }
+   assert.equal(w.alternativeDamageRuleId,damage.id);
+   assert.equal(w.regulation.conditions.excess,null);
+   assert.equal(w.regulation.conditions.controllerPreserved,null);
+   assert.equal(w.effective,null);
+   matched++;
+  }
+ }
+ assert.ok(matched>=2);
+ assert.equal(result.broken,null);
+ assert.equal(result.rescued,null);
+});
 test('missing hour does not imply no regulation, and provisional chart does not run strength',()=>{
  const r=run(['갑인','무오','무신',null]);
  const q=rules(r,'blade','blade-food-regulation');assert.ok(q.length);assert.ok(q.every(x=>x.observed===null));
