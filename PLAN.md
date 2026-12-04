@@ -2492,6 +2492,32 @@ strong=>excess or count these as new holdout. No new code, native
 execution, gold or production changes. Next gate existing objective
 test replay and exact source-predicate coverage before new design.
 
+### E4-3 — objective compatibility actual isolated replay
+
+At f0490a0, retrieved exact existing argumentation and objective
+compatibility test files. Actual container Node v22.16.0, isolated
+ESM directory. Direct git ls-remote failed DNS (exit 128); no
+full checkout. git hash-object matched both retrieved blobs:
+src/features/pattern/outcome-argumentation.js
+859c65d6cd2972d65e1040d9f70688b83f354073
+research/semantic-interpretation/objective-compatibility-v1.test.mjs
+d30bd69a797c24f2a1f09fc30fb8da3ef25b1931
+Actual command: node --test research/semantic-interpretation/objective-compatibility-v1.test.mjs
+TAP: 8 tests, 8 pass, 0 fail, 0 skipped, 124.586672 ms.
+Cases cover support alone, shared contact, incompatible requirements,
+compatibility without joint conditions, conditional coexistence,
+conflicting evidence, missing replacement, partial scope.
+All actual-joint-effect unresolved, effective null, no authority.
+This new receipt supersedes the unverified historical objective
+compatibility execution claim in E2-3b/c, not other receipts.
+Scope is synthetic food-role assumption scenarios, not actual R02
+moderation or classical chart integration. Reduction of excess and
+preservation of needed function are separate obligations; no promotion
+from objective compatibility to successful regulation.
+Next replay existing root/supply preservation and role-objective tests
+where exact dependencies can be obtained; full native checkout still
+blocked. No source labels, production code or consumer pin changes.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
