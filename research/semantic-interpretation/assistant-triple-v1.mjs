@@ -1,3 +1,4 @@
+import {observeAssistantNecessity} from '../../src/features/pattern/outcome-assistant.js';
 // Research projection of canonical singleton masks. Without alternative
 // anchor bindings, a witness lost under a union is lost under some singleton.
 const visible=['visible:year','visible:month','visible:hour'];
@@ -13,6 +14,8 @@ export function projectTripleSupportDependencies(review,assistant){
  if(!same(cs.map(c=>c.occurrenceId),visible)||cs.some(c=>c.anchorAlias))return empty('out-of-scope','three-nonanchor-visible-candidates-required');
  const groups=cs[0].mask?.supportGroups;
  if(!Array.isArray(groups)||new Set(groups.map(g=>g.id)).size!==groups.length||cs.some(c=>!Array.isArray(c.mask?.supportGroups)||!same(c.mask.supportGroups.map(g=>g.id),groups.map(g=>g.id))))return empty('invalid-evidence','group-inventory');
+ const expected=[...new Set(review.rules.filter(r=>r.kind==='support'&&r.impact!=='conditional-regulation-not-confirmed-support').flatMap(r=>r.witnesses.map(w=>JSON.stringify([r.id,w.roles.target??null]))))];
+ if(!same(groups.map(g=>g.id),expected))return empty('invalid-evidence','incomplete-group-inventory');
  const dependencies=[],skippedGroups=[];
  for(const g of groups){
   const r=review.rules.find(r=>r.id===g.ruleId);
@@ -28,4 +31,15 @@ export function projectTripleSupportDependencies(review,assistant){
   if(covers([0,1,2])&&![[0,1],[0,2],[1,2]].some(covers))dependencies.push({groupId:g.id,ruleId:g.ruleId,target:g.target,occurrenceIds:[...visible],dependencyOrder:3,allObservedAlternativesLost:true,necessityConfirmed:null});
  }
  return {...base,status:'diagnostic',reason:null,dependencies,skippedGroups};
+}
+
+// Prefer canonical masks generated from the same review; do not accept caller-supplied
+// mask partitions as proof of semantic correctness through this entry point.
+export function reviewTripleSupportDependencies(review,compound,completeHour){
+ try{
+  if(typeof completeHour!=='boolean')throw Error('scope');
+  return projectTripleSupportDependencies(review,observeAssistantNecessity(review,compound,completeHour));
+ }catch{
+  return {version:'assistant-triple-support-v1',selectionAuthority:false,necessityConfirmed:null,status:'invalid-evidence',reason:'canonical-mask-contract',dependencies:[],skippedGroups:[]};
+ }
 }
