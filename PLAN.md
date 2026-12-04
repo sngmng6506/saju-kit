@@ -3465,6 +3465,26 @@ adjudication or full suite. Next consider scoped review projection
 for exact rescue/injury witnesses outside current interposition
 scope; avoid broadening generic bridge authority or forcing effects.
 
+### T3-8 — research-only functional semantics projection
+
+At b7da990, archive comparison from c7cd18e shows only PLAN and
+research changes. Added functional-semantics-v1.mjs and its test
+under research/semantic-interpretation. Exact occurrence/action
+identity retained, food and hurting control of killing distinct.
+Resource-to-peer and peer-to-output labels close observed coverage.
+Actual Node v22.16.0 on extracted archive: 27/27 new tests and
+22/22 role capacity, grounded supply and role demand tests pass,
+zero fail/skip. 12 exposed source charts x full/partial: 919/919
+and 465/465 literal actions classified, no input mutation or
+selection/effect promotion. Local tested Git blobs
+42bed24fb8bc1a046311b8d2cf6cd20050c5f12b and
+5efaf33852b4ca8023cbd15bd2bbd8fc09c70574.
+Coverage is not classical accuracy or efficacy. No public API,
+consumer or production changes. Full suite not run. Next bind
+exact existing objective/witness references without inventing
+demand or merging distinct occurrences; peer support remains
+outside literal generate/control projection.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
