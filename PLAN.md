@@ -3137,6 +3137,44 @@ exact relief alternatives with competing formations. Do not
 interpret exposure, opposed edges, or remaining root inventory
 as actual injury, equal strength, cancellation or effect.
 
+### E6-4 — clash relief and incomplete formation competition
+
+At 9203e7e, archive compare changes PLAN and research substitution
+audit only. Source: https://www.mingyisidao.cn/classics/bazi/elucidating-the-subtleties-of-the-dripping-heavenly-marrow/
+(Ren, four reversal contexts: 午/木/no金, 卯/火/no土, 寅/火,
+巳/木, each with 旺提綱); not numerical dominance rules.
+https://www.kaucim.ai/bazi/ziping-zhenquan/lun-xing-chong-hui-he-xie-fa
+directly opened, text describes 子午, 子丑 relief and 時逢巳酉
+competing meeting, also relief by other punishment/clash.
+Do not assume 巳 or 酉 individually sufficient: wording needs
+commentary adjudication. Electronic texts only.
+Actual Node v22.16.0 temporary .e64-audit.mjs on archive:
+construct pillar arrays [갑자,경오,기축,hour] with hour null,
+기사, 계유, 갑술; [경신,무인,병오,갑술] and
+[갑인,경신,병오,갑술]. These are structural inputs, not verified
+birth charts. Build analyzeStemForceEvidence, observeRelativeForce,
+analyzeFormationEvidence, observeRootContext, observeGroundedSupply,
+observeClashResidualContext. All six valid diagnostic/partial,
+all relief/effect null. First partial case has 子丑 six-harmony
+candidate; 巳 and 酉 variants each observe 丑-hour metal three-pair
+(noncardinal/cardinal respectively), yet competingFormationIds
+empty and hypothesis relief-contact-review. 戌 comparison also
+relief-contact-review with 午戌 fire pair. Existing owner deliberately
+restricts both relief and competitors to structurally complete
+formations; partial competitor is an observation gap for source
+review, not a proven wrong effect. 寅-month and 申-month contrast
+both have complete fire triple and relief candidate, not isolated
+season effect; no direction verdict derived. Actual node --test
+test/pattern-outcome-clash-residual.test.mjs
+test/pattern-outcome-root-context.test.mjs: 15/15, 594.056869 ms.
+Local git blobs match remote root-context
+1195b7ca6087f83de3315e81d1565004c2ed0fa0 and clash-residual
+6c020337ed7c7ece3caeddb10575643f9af03eea.
+No engine changes, no independent labels, temporary audit uncommitted.
+Next E6-5: audit cardinal/noncardinal incomplete competitors and
+source meaning of 時逢巳酉 before considering a separate diagnostic
+projection; keep relief, transformation, and root preservation null.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
