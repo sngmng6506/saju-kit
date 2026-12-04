@@ -3100,6 +3100,43 @@ independent labels or production changes. Next examine source-scoped
 clash interaction versus net root injury: opposed controls may
 coexist without assuming equal strength, cancellation or total loss.
 
+### E6-3 — opposed clash controls and root exposure
+
+At 3d61d9b, compare from c7cd18e: PLAN and research substitution
+audit only. Rechecked electronic source search passages:
+https://guoxue3000.com/tw/books/378/chapters/11 (Ren, four 寅申
+controls), https://taodial.com/zh-hant/learn/classics/di-tian-sui/read/008/
+(寅旺提綱 and fire support may reverse direction),
+https://www.ncc.com.tw/fate/paleo/bg/bg_032.htm and
+https://www.kaucim.ai/bazi/ziping-zhenquan/lun-xing-chong-hui-he-xie-fa
+(competing meetings can prevent clash relief). Direct find on
+TaoDial did not locate passages; Dongli mobile page inaccessible.
+Electronic excerpts, not authenticated scans or independent labels.
+Actual Node v22.16.0 .e63-audit.mjs on uploaded archive: V10 on 12
+role-policy source fixtures and 12 hour-omitted variants. Enumerate
+rootContext.clashes, assert all slots at involved positions exactly
+clash-exposed, effectiveRoot/access null. For every actor with
+clash-exposed non-residual root, assert anySubstantial true or null,
+not false, and rootPreservedConfirmed null. Full/partial: clash
+charts 5/5, clash pairs 11/8, exposed slots 40/34, affected actor
+rows 51/40. Visible affected 14/11, other uncontested substantial
+basis true 7/5, unresolved 7/6. 寅申 pairs 4/3 (Zhexi and Ma);
+all 28/28 named exact control edges present, effective null and
+hidden access blocker. Seven additional literal 甲→戊 cross-branch
+edges are elemental observations, not named by Ren in that clause.
+No relief alternatives in these 12 full charts; do not claim
+general absence. Actual node --test test/pattern-outcome-root-context.test.mjs
+test/pattern-outcome-clash-residual.test.mjs
+test/pattern-outcome-hidden-access.test.mjs: 22/22, 567.0504 ms,
+zero fail/skip. Local blob hashes match remote root-context
+1195b7ca6087f83de3315e81d1565004c2ed0fa0, hidden-access
+c7508913f6b7bbbaa2b73b1094b729b74cd5b807.
+No production edits; temporary audit not committed. Next use
+matched source-scoped seasonal/support contrasts and examine
+exact relief alternatives with competing formations. Do not
+interpret exposure, opposed edges, or remaining root inventory
+as actual injury, equal strength, cancellation or effect.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
