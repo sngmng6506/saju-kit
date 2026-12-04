@@ -3369,6 +3369,37 @@ production/API changes, or full-suite run. Next prioritize
 source-supported joint sufficiency claims and existing research
 overlap audit; stop expanding synthetic examples without evidence.
 
+### E7-1 — source-grounded compound rescue coverage
+
+At e221936, existing compound motifs, conditional interpretation and
+assistant extension already cover joint conditions and combination rescue.
+Reopened electronic texts directly:
+https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yong-shen-cheng-bai-jiu-ying
+and https://www.kaucim.ai/bazi/ziping-zhenquan/lun-xiang-shen-jin-yao .
+Dongli direct open failed; indexed excerpts agree on relevant clauses.
+The 乙/酉, 年丁月癸時戊 clause is already in adjudication fixture
+assistant-killing-remove-resource, not new holdout; missing full
+branches must not be invented as historical data. Existing source
+combination rescue is implemented by killing-combine-resource in V10.
+Actual Node v22.16.0 on extracted c7cd18e archive. Reused existing
+structural completion 丁卯 癸酉 乙丑 戊寅, contrasted 己卯 hour and
+unknown hour. In 戊 case both control and combination rescue bind
+same helper, obstacle, food, target and threat; shared-participant
+alternatives not confirmed independent. Same helper-to-killing
+generation remains uncovered damage candidate, not confirmed harm.
+己 contrast retains control only; unknown hour retains route-unknown.
+New research test killing-combination-coverage-v1.test.mjs
+(0c56db2; local and remote blob bacb9772bf4af7f155f86a69be0a65d515185c0f).
+Actual node --test research/semantic-interpretation/killing-combination-coverage-v1.test.mjs:
+3/3 pass, 714.589484 ms. Existing assistant-extension, v7,
+desk-review and adjudication test files: 33/33, 471.582897 ms.
+No fail/skip. Archive compare through 0c56db2 only PLAN/research.
+No new production changes, independent source labels, actual sufficiency
+or authenticated full charts. Next focus exact source-scoped combination
+restriction vs net role restoration; inspect existing policy before
+adding any module, and prioritize external adjudication over synthetic
+expansion.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
