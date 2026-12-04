@@ -2305,6 +2305,33 @@ existing climate requirements, root/operation and synthesis owners for
 the Geng/Wei case before adding any rule. No new labels, code, native
 tests or empirical validation. Electronic transcriptions only.
 
+### E3-5 — climate-conditioned generation boundary
+
+Static audit at b5a93fa: generation-synthesis-v2 explicitly leaves
+recipient-capacity-model-supported unresolved; release, reception,
+benefit and effective supply are separate. Mechanism climate projection
+records exact visible/root requirements and route participant overlap,
+not an edge veto. Semantic bridge recipient-capacity already requires
+recipient context, adverse excess and actual reception. Climate V5
+textual motifs cover four named day/month cases, not Geng/Wei.
+Electronic Ditiansui contrast:
+https://www.hamama.cn/content/zhuoqi.html (丁卯 丁未 庚午 己卯:
+hot fire/dry earth does not nourish metal, 清枯);
+https://83943.cn/index/guji/read?cid=431&id=6 (癸未 己未 庚子 甲申:
+water moistens earth and nourishes metal). Both Geng/Wei, but multiple
+other differences including metal root; not a controlled intervention
+or independent edition check. Qiongtong commentary at
+https://taoly.app/library/bazi/qiong-tong-bao-jian/070/ also describes
+varying Geng/Wei conditions; no unconditional seasonal veto.
+Research hypothesis: exact source-edge operation needs distinct
+donor condition, recipient condition, climate obstruction and relief
+evidence. Missing water is not sufficient evidence of dryness or failed
+generation. Do not infer adequate supply from water presence. Retain
+literal generation edge and unresolved actual reception. Next check
+existing corpus overlap for second chart and source-specific action
+clauses before considering paired research probes. No new code, gold,
+native execution or production change.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
