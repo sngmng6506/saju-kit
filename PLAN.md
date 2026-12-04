@@ -3518,6 +3518,21 @@ full suite or synthetic bridge test rerun in this step. Next
 multi-leg mediation: bind exact existing path context, not merely
 matching roles; retain unlinked objectives where evidence absent.
 
+### T3-12 — exact K01 mediation semantics projection
+
+At ff2a6e3, reused assessKillingStrategies mediation contexts and
+role-demand objective rows. Research-only mediation-semantics-v1
+binds the exact two generation legs, same visible resource and
+retained killing-to-day control; requires matching premise edge
+IDs and objective identity, preserves transfer, full and weak-day
+conditional states separately. No synthetic witness or pressure
+relief inference. V8 synthetic execution: 32 scope/state pairs
+and eight invalid mutations, 200 assertions passed. Native tests
+added but not executed here; native source coverage and full suite
+remain open. No production, public API or consumer changes.
+Next run native integration, including hidden killing access and
+missing hour; do not claim coverage from synthetic fixtures.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
