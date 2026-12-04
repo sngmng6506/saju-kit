@@ -2879,6 +2879,43 @@ required or map hidden actor to visible same-element actor.
 Temporary audit not committed; replay procedure above. No new primary
 source review, independent labels, production code or consumer pins.
 
+### E5-8 — occurrence-specific substitution screen
+
+At b91ab7f, compare from c7cd18e archive: PLAN.md only.
+Restored supplied archive; actual Node v22.16.0 .e58-audit.mjs
+ran V10 on 12 role-policy-source fixture charts, iterated 39
+preservation/control-preservation obligations. For each bound actor,
+enumerate other non-day occurrences in role family (resource:
+정인/편인; output: 식신/상관; killing: 편관), and exact ten-god matches.
+Then find objective rows of same candidate, collection, objectiveId,
+role keys, unchanged other role IDs, and same obligation label with
+substituted actor. Counts (obligations/family alt/exact god alt/
+objective match): resource 27/26/19/6; output 8/8/8/0;
+killing 4/2/2/0; total 39/36/29/6. Six matches are directed
+obligation rows, not six independent substitutions: Mao projected
+Geng light-resource supply (2), He projected Xin excess moderation
+(2) and light-resource supply (2). He moderation hidden/visible
+objectives differ in conditional status (unresolved/conflicting).
+Existing resourceSupplyContext.alternatives yields 74 directed
+alternative occurrences across 26 resource obligations, all
+hidden-access-review, no generation-screen-met or distinct-root
+coverage, no substitution/independent-supply confirmation.
+Wang principal Geng: five same-family alternatives, two same-god
+alternatives, no matching objective. All 39 actualDemand and
+preservationConfirmed null. This screen tests exact existing
+objective bindings, not necessity of same ten-god, actual replacement
+or loss after cut; no negative inference from absent objective rows.
+Actual node --test test/pattern-outcome-role-demand.test.mjs
+test/pattern-outcome-role-objectives.test.mjs: 22/22, 994.251154 ms.
+Local hashes matched remote resource-demand
+3b1f10bd0babda7d2fdca586e1a84cf9e09fb92c, role-demand
+1caad15811a7d53a613af8ecb124aeabcccc91d8, fixture
+b56b92bc78fec4a987edae6c77dafe9d63e50dcc.
+Temporary audit not committed; procedure above. No source reread,
+independent validation or public code changes. Next compare exact
+matched routes' root/donor overlap and hidden access; seek source
+support for replacement before asserting functional equivalence.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
