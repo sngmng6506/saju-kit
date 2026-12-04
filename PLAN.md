@@ -3499,6 +3499,25 @@ No new source claims, efficacy, necessity, public API or consumer
 changes. Next verify native source fixtures and role binding,
 then extend to multi-leg purposes only with explicit evidence.
 
+### T3-11 — native primary-contact source-fixture verification
+
+At 8f06282, archive comparison c7cd18e..HEAD only PLAN and research
+files. Node 22.16.0 actual native integration on extracted archive,
+with functional module blobs 42bed24fb8bc1a046311b8d2cf6cd20050c5f12b
+and 44d535a43b26dd07641df8e078dbc0b76f68e353 matching remote.
+New functional-objectives-native-v1.test.mjs local/remote blob
+dd90fa7c13519d62f40151eec1e915afa366a8c7. 12 development charts
+x complete/partial, 45 candidates (17 diagnostic, 15 partial,
+13 out-of-scope), 14/14 scoped objectives linked (12 R02, 2 K02),
+113 other objectives explicitly unlinked. Exact contact, signed
+state, obligation and inventory parity; no input mutation or
+authority promotion. Native integration and existing role demand
+and role objective tests 23/23 pass, zero fail/skip, 3562.532966 ms.
+No independent source labels, actual efficacy, public API changes,
+full suite or synthetic bridge test rerun in this step. Next
+multi-leg mediation: bind exact existing path context, not merely
+matching roles; retain unlinked objectives where evidence absent.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
