@@ -2635,6 +2635,34 @@ source-conditioned adequacy of strength/excess/preservation, without
 adding arbitrary scores or duplicating existing role-demand policies;
 external source adjudication remains outstanding.
 
+### E5-1 — role adequacy identifiability and native source-context audit
+
+At ebde50f, compare from archive c7cd18e shows PLAN.md only.
+Reused existing five strength guards and role-capacity/demand, burden
+and conditional-interpretation owners; no new H8 solver.
+Actual Node v22.16.0 on uploaded archive: node scripts/review-pattern-strength-guards.mjs
+packet retrospective: 53 charts, 265 tasks (53 per guard), digest
+db5d40d13ca552f102d6a7efcb174f088971efd2c5c8b226b883c0ae38ff50ef.
+node scripts/audit-pattern-strength-source-conditions.mjs exit 0,
+53 diagnostic rows, 0 invalid. Literal/rooted-possible chart counts
+by existing template: control-resource-mediation 22/17,
+output-resource-restraint 20/19, wealth-resource-interference 19/15,
+peer-protects-resource 10/7, output-wealth-chain 26/23.
+157 literal contexts, 121 rooted-possible; distinct charts 47/42.
+All 265 template guard states unresolved; no independent gold.
+Counts across templates overlap; rooted possibility is existential
+under assumptions, not actual operation or sufficiency.
+Formal research distinction: for fixed structural observation O,
+if admissible completions contain both sufficient and insufficient
+role operation, no deterministic O-only classifier can identify it.
+A hypothetical magnitude countermodel with same observed topology
+and varying supply/demand illustrates this, not a classical scale.
+Separate support existence, sufficiency for exact objective, and
+preservation under intervention. Next inspect actual unresolved
+witnesses and use existing guard sensitivity/independent review
+protocol to identify discriminating premises, not arbitrary weights.
+No new primary-text review, native production changes or consumer pins.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
