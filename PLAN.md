@@ -3175,6 +3175,41 @@ Next E6-5: audit cardinal/noncardinal incomplete competitors and
 source meaning of 時逢巳酉 before considering a separate diagnostic
 projection; keep relief, transformation, and root preservation null.
 
+### E6-5 — incomplete triple contact inventory for clash relief
+
+At 9858ede archive comparison: PLAN and directed-substitution audit only.
+Electronic source: San Ming Tong Hui 論支元三合
+https://www.001h.cn/dianji/三命通会/第3段/ distinguishes missing
+member from completed transformation; Zi Ping Zhen Quan commentary
+https://www.mastervt.com/books/zipingzhenquanpingzhu/juan-1/chapter-009
+describes cardinal half-combinations and competing meetings; modern
+Xiao Ding Huo commentary https://www.suanzhun.net/book/2471_2.html
+explicitly interprets all two-member combinations as potential relief.
+Do not conflate that modern interpretation with original author or
+assert individual 巳/酉 sufficient. Direct reading of electronic modern
+commentary; Xu half-combination passage from indexed excerpt.
+Actual Node v22.16.0: node
+research/semantic-interpretation/audit-incomplete-relief-competition.mjs
+(committed 4945e98, local/remote blob d2c45c73f3231bf2b77667e460926e002328a1db).
+13 source-shaped structural variants [갑자,경오,기축,hour], all 12
+hour branches and missing-hour. Existing exact 子午 clash / 子丑
+relief preserved. Separate inventory of incomplete triple pairs sharing
+an exact position with relief and extending beyond its participants.
+4/12 complete variants have contacts: 辰/申 share 子 (cardinal water),
+酉 shares 丑 (cardinal metal), 巳 shares 丑 (noncardinal metal).
+午戌 pair in 戌 variant is not a shared-position competitor of 子丑.
+Existing hypotheses 7 relief-contact-review, 5 competing-relief-review,
+1 partial. All four incomplete-triple contacts absent from original
+complete-competitor IDs by design. All effects/relief/transformation
+null; not evidence of actual competition, priority, or failure.
+Actual node --test test/pattern-outcome-clash-residual.test.mjs
+test/pattern-outcome-root-context.test.mjs: 15/15, 594.046404 ms.
+Local source blobs formation-evidence 2de0ca40339b509c02b538cfeacbbf13329e12f9
+and clash-residual 6c020337ed7c7ece3caeddb10575643f9af03eea match head.
+No production changes or independent source adjudication. Next inspect
+all existing source-shaped relief cases and compare incomplete pairs
+in relief-candidate vs competitor roles; do not equate them.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
