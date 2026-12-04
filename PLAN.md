@@ -2110,6 +2110,25 @@ and existing pending E2 tests; if needed, bounded subset masks on
 the existing owner suffice. No general cut solver justified.
 Static derivation only, no native execution or production change.
 
+### E2-4k — assistant mask native isolated receipt
+
+At 6be269a922f956c6406b4a3454c6469e45948eef, copied exact files
+into isolated ESM directory and verified git hash-object:
+src/features/pattern/outcome-assistant.js
+458d1212cbc9c78ccc18b1a7313c2b4cf10edc65;
+research/semantic-interpretation/assistant-mask-boundary-v1.test.mjs
+e505ec6e3b060de9c839b49463ff1fc2ca48762c.
+Node v22.16.0, node --test research/semantic-interpretation/assistant-mask-boundary-v1.test.mjs:
+5/5 PASS, 0 failures, 106.578665 ms.
+Confirms singleton/pair behavior, synthetic three-alternative coverage
+boundary, exact rule grouping and partial abstention. Not a native
+chart/V10 replay. No production change. The local repo was not present
+at start; only these two source/test blobs reconstructed this run.
+Prior receipts remain historical, not independently replayed here.
+Next execute the actual blade rule with literal chart inventory and
+verify three distinct witnesses before any optional higher-order
+projection. Other authored E2 tests still require native receipts.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
