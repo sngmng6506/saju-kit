@@ -3061,6 +3061,45 @@ or production changes. Next study exact source contrasts for
 hidden actor as donor versus recipient versus aggregate branch;
 retain source scope and original/commentary disagreement.
 
+### E6-2 — direction and granularity of hidden participation
+
+At 9fcda45 archive compare: PLAN and research audit only.
+Reopened electronic original/commentary sources:
+https://www.kaucim.ai/bazi/ziping-zhenquan/lun-za-qi-ru-he-qu-yong
+and https://ncc.com.tw/fate/paleo/bg/bg_033.htm (mixed-qi);
+https://zh.wikisource.org/zh-hant/滴天髓闡微 (地支, 干支總論).
+Bing/Chen, exposed Yi restrains concealed earth: context-specific
+visible-to-concealed target, not arbitrary exact hidden slot.
+地生天者 and Ren's Jia/Zi example: branch-level support, not
+independent literal hidden donor. Ren's 寅申 clash names four
+cross-branch controls (申庚→寅甲, 寅丙→申庚, 申壬→寅丙,
+寅戊→申壬); does not establish all interbranch controls or
+within-branch independent actions. Ren also narrows original
+天合地 examples to four days; distinguish commentary and source
+scope; no generic hidden-stem combination promotion.
+Actual Node inline audit of 12 role-policy-source fixtures, complete
+and hour omitted, V10. Count groundedSupply.actions by endpoint
+layer/kind and hiddenAccessContext.relations by node direction;
+assert hidden blocker for every hidden action, null access/effect
+for every hidden relation, withinBranch graphEdge false and absent
+from literal actions. Full generate/control counts V→V 34/26,
+V→H 102/103, H→V 105/109, H→H 221/219. Hidden grouped relations
+V→H 180, H→V 195, H→H 350; observed incoming paths 37/26/40,
+visible alternatives 47/58/31; within-branch non-actions 106.
+Partial generate/control V→V 14/15, V→H 58/56, H→V 58/53,
+H→H 103/108; hidden relations 98/97/159; within-branch 73.
+All 1384 literal actions effective null, zero structural generation
+screens met in this fixture scope; 1295 hidden-participant actions
+retain access blocker. Tests: node --test
+test/pattern-outcome-hidden-access.test.mjs
+test/pattern-outcome-grounded-supply.test.mjs: 15/15, 564.124599 ms.
+Local hashes hidden-access c7508913f6b7bbbaa2b73b1094b729b74cd5b807,
+grounded-supply 2cd5901b199ebf506f530263f0c51bb713c1d166
+match remote. Electronic texts not authenticated scans; no new
+independent labels or production changes. Next examine source-scoped
+clash interaction versus net root injury: opposed controls may
+coexist without assuming equal strength, cancellation or total loss.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
