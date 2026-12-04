@@ -2426,6 +2426,28 @@ Next prioritize existing native verification and external source
 review rather than expanding another annotation schema without
 demonstrated consumer or evaluation benefit.
 
+### E3-10 — semantic obligation inventory and verification gate
+
+At 043dc37, inspected README, AGENTS, semantic bridge registry and
+stored proof-obligation replay (blob 420e6610849131908415ac15c9cfb56de714c74b).
+Registry has 12 unreviewed bridges: 3 element, 2 directed-edge,
+3 route, 2 pair/root-edge, 2 pressure. Pair-restricts-leg and
+external-pressure-relief have no direct source refs in registry.
+Stored replay reports 16 previously exposed charts, 286 targets:
+direct injury 0/35, residual injury 0/35, actual action 0/82,
+counterpressure 0/14, direct release 2/47, joint release 0/47,
+mediation 0/26. Only two structural hypotheses established.
+These are stored results, NOT newly executed or independently verified.
+Reason counts overlap; not accuracy, not missing-code counts.
+Separate software identity/coverage verification from structural
+predicate policy adequacy, source scope attribution, and actual effect
+authority. Do not loosen conjunctions just to increase coverage or
+fill missing source refs with inferred rules. Prioritize existing
+native regression and chart replay; review exact source clauses next;
+effect authority stays closed without independent validation.
+No new implementation, tests executed, source labels or production
+changes. E3 design expansion on hold pending reproducible evidence.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
