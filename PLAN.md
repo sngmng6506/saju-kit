@@ -2916,6 +2916,47 @@ independent validation or public code changes. Next compare exact
 matched routes' root/donor overlap and hidden access; seek source
 support for replacement before asserting functional equivalence.
 
+### E5-9 — shared roots in exact objective substitution candidates
+
+At bbdfd0a, compare from c7cd18e archive shows PLAN.md only.
+Actual Node v22.16.0 on newly extracted archive, temporary
+.e59-audit.mjs: V10 on 12 role-policy fixture charts, traverse
+39 preservation/control-preservation obligations, match another
+objective of same candidate, collection, objectiveId, role keys,
+unchanged other actor IDs and same obligation label/role with
+different actor. Six directed matches, two unordered chart/actor
+pairs, three objective-specific unordered pairs. All resource.
+Cross-check existing resourceSupplyContext.alternatives against
+set intersections of observedSupplyRootIds, supplyContextRootIds,
+observedSupplyDonorNodeIds: 6/6 each (18 checks).
+All six share observed and context roots, none share observed
+donor node IDs, all hidden-access-review; both delivery screens
+unresolved and independentSupplyConfirmed/substitutionConfirmed
+null. Mao projected Geng: hidden:month:경 vs visible:hour;
+shared observed hidden:month:신, shared contested hidden:year:경
+and hidden:hour:경. Hour-only observed donor root hidden:day:기.
+He projected Xin: hidden:month:신 vs visible:hour; shared observed
+hidden:hour:신, no contested roots; hour-only observed donor roots
+hidden:day:무 and hidden:hour:기. In both pairs subtracting shared
+observed roots removes both actors' direct-root inventory and
+all observed supply roots for the hidden actor, but visible actor
+has remaining donor-root IDs (1 Mao, 2 He). This is set subtraction
+of existing inventory, NOT native post-cut operation replay,
+not simultaneous loss, not independent capacity or confirmed
+substitution. Both roles' delivery edges remain unresolved.
+Actual node --test test/pattern-outcome-resource-demand.test.mjs
+test/pattern-outcome-grounded-supply.test.mjs
+test/outcome-supply-preservation.test.mjs: 25/25, 1065.00493 ms,
+0 fail/skip. Local Git blob hashes match current GitHub for
+resource-demand 3b1f10bd0babda7d2fdca586e1a84cf9e09fb92c,
+role-demand 1caad15811a7d53a613af8ecb124aeabcccc91d8,
+fixture b56b92bc78fec4a987edae6c77dafe9d63e50dcc.
+No new source reading or production changes. Temporary audit
+not committed. Next examine whether exact candidate-bound
+donor-to-recipient pathways can be represented by existing
+conditional supply graph without hidden-access promotion;
+source-supported necessity remains independent review gate.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
