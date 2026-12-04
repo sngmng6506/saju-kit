@@ -3210,6 +3210,46 @@ No production changes or independent source adjudication. Next inspect
 all existing source-shaped relief cases and compare incomplete pairs
 in relief-candidate vs competitor roles; do not equate them.
 
+### E6-6 — direct incomplete-triple contact is not relief direction
+
+At 3985bdb, inspected current clash-residual and E6-5 audit.
+Read Xu commentary, 論刑沖會合解法:
+https://www.mastervt.com/books/zipingzhenquanpingzhu/juan-1/chapter-009
+and https://taoly.app/library/bazi/zi-ping-zhen-quan/009/.
+Lu Zongyu 丙子 甲午 甲戌 戊辰 explicitly describes 午戌
+as potential relief of 子午, interrupted by 辰戌. Yang and Zhou
+describe the opposite direction (clash disrupts incomplete meeting).
+Do not label every partial pair touching a clash as relief.
+Actual Node v22.16.0 temporary .e66.mjs on c7cd18e archive:
+nine source-transcribed complete charts (Shao 壬午壬子庚辰甲申,
+Yang 丁巳己酉癸卯丁巳, Lu Rongting 戊午辛酉乙卯丙戌,
+Zhou 甲子丙子丙寅丙申, Zhang Guogan 丙子甲午丙午庚寅,
+Zhang Ji 壬午戊申壬寅壬寅, Zhao Tieqiao 丁亥乙巳丁酉甲辰,
+Lu Zongyu as above, Qi 乙丑癸未甲午甲子).
+Construct same core->root->supply->clash-residual chain as E6-5.
+For each clash, collect incomplete three-pair formations sharing
+exactly one clash position, and list other clashes touching pair
+and complete formations sharing position and extending beyond pair.
+13 clash rows, 6 existing complete relief alternatives, 13 direct
+partial-pair contacts across 9 clash rows (all 9 without existing
+alternative), all cardinal; one partial competitor of an existing
+alternative (Lu Rongting 午戌 vs 卯戌). Lu Zongyu has two direct
+contacts (午戌, 子辰) for each of its two clashes; only source-named
+午戌 against 子午 is explicit potential relief, not all four.
+Zhao 巳酉 touches 巳亥, competes with 辰酉; source describes
+reinstated clash. All nine diagnostic, effect/authority abstain;
+all direct partial contacts excluded by existing policy.
+Actual node --test test/pattern-outcome-clash-residual.test.mjs
+test/pattern-outcome-root-context.test.mjs: 15/15, 534.281553 ms,
+0 fail/skip. Local blobs 6c020337ed7c7ece3caeddb10575643f9af03eea
+(clash-residual), 2de0ca40339b509c02b538cfeacbbf13329e12f9
+(formation-evidence) match current GitHub. Temporary script not
+committed. Source transcriptions not authenticated birth records,
+no independent adjudication or production changes. Next implement
+research-only directed source claim with exact clash/formation IDs
+and explicit competing relation, then verify distinct counterexamples
+rather than expanding universal relief policy.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
