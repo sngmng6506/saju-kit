@@ -2357,6 +2357,28 @@ No new code, gold labels, test execution or public engine changes.
 Next map exact occurrences and source-scope obligations for both
 charts before considering an opt-in probe.
 
+### E3-7 — exact moisture and generation participant inventory
+
+Static inspection at 659917c of hidden-stems, climate/motifs and
+grounded-supply. Dry chart 丁卯 丁未 庚午 己卯: visible hour Ji;
+hidden month Ji principal and day Ji middle; no water or metal
+hidden slots under kr-residual-middle-principal-v1. Moist chart
+癸未 己未 庚子 甲申: visible month Ji and year Gui; hidden year/month
+Ji principal, day Gui principal and Ren residual, hour Ren middle,
+Geng principal and Wu residual. Literal visible generation targets:
+hour Ji -> day Geng in dry case; month Ji -> day Geng in moist case.
+Candidate moisture actors year Gui and day Zi water context, not
+independent quantities; exact hidden recipient assignment unestablished.
+The moist case also gains a substantial metal root, unlike the dry
+case. Multiple differences preclude causal attribution to moisture.
+Climate motifs locate stems as inventories, not exact action allocation.
+Grounded supply keeps exact occurrence IDs, branch aggregate context
+and actual supply null. Do not join a moisture observation to every
+earth donor or promote aggregate branch water to a named hidden actor.
+No new policy, labels, native test execution or production changes.
+Next distinguish source-level chart claim from exact edge attribution;
+only add an opt-in probe if source evidence supports the latter.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
