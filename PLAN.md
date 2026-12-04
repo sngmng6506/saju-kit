@@ -2167,6 +2167,26 @@ witness partitions, not independent semantic correctness of masks.
 Next add native owner parity test on literal blade graph and review
 complete group inventory binding. No public export or consumer change.
 
+### E2-4n — canonical assistant integration
+
+At e5696c0, existing local blobs assistant-triple-v1, its test,
+outcome-assistant and outcome-graph matched GitHub. Node 22.16.0
+baseline 6/6 PASS (84.382128 ms). Direct git ls-remote fails DNS.
+72de8cb adds complete group inventory validation and canonical
+reviewTripleSupportDependencies(review, compound, completeHour).
+7d74ded adds five integration tests with synthetic blade witnesses
+processed by the exact outcome-assistant.js owner. Combined isolated
+node --test research/semantic-interpretation/assistant-triple*.test.mjs:
+11/11 PASS (78.612981 ms), 0 failures. Remote blob hashes equal
+local tested f6bc949f38742fad56ed2b0777e6aa6c92aa5af1 and
+40b93a35a23e443ea5f398d9b6aa53bd43eaa5ad respectively.
+Uniform missing group now rejected; canonical wrapper prevents caller
+mask substitution. Raw projector still assumes trusted mask semantics.
+No input mutation; partial/anchor alternatives remain outside scope.
+No upstream graph generation or V10 native replay this run; no public
+engine/export change. Next audit E2 pending native receipts and stop
+expansion unless actual chart-level benefit is shown.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
