@@ -2023,6 +2023,30 @@ construct realizable controls and verify whether source exception has
 existing exact coverage before adding research-only rule. No new
 runtime code or native test receipt in this step.
 
+### E2-2c/e — placement probe and alternative role objective
+
+Food placement probe fac250b1933d65602d331600ac08961f875d6c8f
+uses existing locality and candidate references for Liu chart zp-3750-10;
+three tests, four inputs, native receipt pending (push run query empty).
+Synthetic permutations are not calendar-validated births.
+Next source contrast: [Lun shishen](https://www.donglishuzhai.net/chapter/3750.html)
+and [parallel commentary](https://ncc.com.tw/fate/paleo/bg/bg_035.htm)
+identify Chang Guogong 辛卯 辛卯 癸酉 己未, existing zp-3750-06.
+Source discusses using killing/resource rather than wealth; preserve
+month-food family independently from alternative role objective.
+Visible killing->resource->day, hidden monthly food and resource
+pressure context are separate evidence; no effective hidden access,
+automatic pattern conversion or selected useful element.
+Composition owner has five source-specific preservation clauses but
+no explicit food-abandonment clause. Existing chart-wide officer
+supply mediation inventory may cover the visible route; verify native
+coverage and exact actor bindings before creating another policy.
+Distinguish no visible wealth from absence of all wealth (Wei contains
+hidden Ding). Compare resource-protection, food-preservation and
+killing/resource objective; do not conflate structural route with
+source necessity. Electronic source cross-check only, no new runtime
+implementation or test execution here. Frozen exports unchanged.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
