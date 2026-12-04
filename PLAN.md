@@ -2215,6 +2215,24 @@ Stop adding E2 inference modules pending native tests and independent
 source/chart-level review. Keep triple projection research-only; no
 exports, production rules, consumer pins or decision authority changed.
 
+### E3-1 — independent review readiness audit
+
+At 4ab9db0, inspected independent-review protocol, adjudication
+protocol, two JSON fixtures and packet/response validation owner.
+Prospective: 6 eligible, 6 pending, 0 reviews. Adjudication:
+59 chart rows (45 eligible, 14 excluded), 7 partial clauses,
+all pending, 0 reviews. Eligible task-row sum 58, not unique charts
+or a blind holdout. Existing separate review packet defines 20 tasks.
+External reviewer independence and source labels remain unverified.
+No new engine rules, label promotion or evaluation accuracy claims.
+Actual shell check this turn: Node v22.16.0; /mnt/data empty;
+git ls-remote failed DNS (exit 128). No Node tests executed this turn.
+The E2-5 11-test receipt is a historical claim without independently
+available shell output here; keep pending replay, not verified.
+Next gate: existing native test workflow and independent source review;
+use existing packet/template rather than inventing labels or another
+review system. Preserve frozen production and consumer contracts.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
