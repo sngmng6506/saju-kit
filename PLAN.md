@@ -4410,6 +4410,26 @@ Next M2-3 combination restriction versus preserved function;
 reuse existing owners, preserve frozen H7. No full regression,
 independent labels, production policy or consumer change.
 
+### M2-3 — combination retention source boundary
+
+Reviewed electronic 論十干合而不合 and marked Xu commentary.
+Existing E7 and native combination owners already cover exact
+rescue/injury, self/external, local/remote and same-role alternatives.
+Actual Node 22.16.0: nine inputs x full/partial (18 probes);
+new regression seven inputs x full/partial (14 scenarios).
+Three repeated-role full contrasts retain exact competing remote
+pair and both role-to-day actions, with no proof of preservation.
+Gao and Zhu same pair topology, different roles; existing Gao
+officer-combine-killing 2 full / 1 partial bound witnesses,
+hidden officer access unresolved. Self scope remains distinct.
+27/27 pass (6 new, 21 existing), 1738.553204 ms, zero fail/skip.
+New test bc8c4bee73c3836ca6d11ee5903b3eaf30db03ca; three owner
+and five prior test blobs match remote. No new effect policy
+or projection; H7 unchanged. [Source scope and replay](research/INTERPRETATION-ROADMAP.md#m2-3--combination-restriction-versus-retained-function).
+Next M2-4 competing rescue alternatives and shared interventions,
+seek concrete source-grounded discriminator before adding module.
+Independent labels, full regression and release acceptance open.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

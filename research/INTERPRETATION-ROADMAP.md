@@ -111,9 +111,9 @@ extend their source-scoped policy rather than add a new layer.
 Keep the prior regression and consumer gates in INTEGRATION.md;
 do not repeat completed checks without changed inputs.
 
-Active next: M2-3 (combination restriction and role recovery).
-M2-2 directional food placement is implemented in research scope.
-Actual efficacy and independent validation remain open.
+Active next: M2-4 (competing rescue alternatives and shared interventions).
+M2-3 verifies existing combination boundaries; actual retained
+function and independent validation remain open.
 
 ## M1-1 — frozen discrimination baseline (completed problem selection)
 
@@ -857,3 +857,83 @@ transformation and preserved function. Do not revisit frozen H7
 or duplicate existing combination projections. If evidence cannot
 establish more than structural context, record the boundary rather
 than manufacture effect rules.
+
+## M2-3 — combination restriction versus retained function
+
+Electronic source review 2026-12-06, not independently adjudicated:
+- https://changxianyi.com/guji/ziping/nlc-peihe-review-20261005/rigan-he-er-buhe/
+  paragraphs 03-05 (transcribed printed witness, title and wording
+  variants documented by site): same-role retention, retaining
+  killing rather than officer, day-reference exception, separated
+  competing partners.
+- https://getziwei.com/library/ziping-zhenquan/4
+  marked Xu commentary, paragraphs 24-34, 41-66, 70-74:
+  repeated officer/killing, Wang Shizhen, mixed-role clearing,
+  self combination and direction, Gao and Zhu contrasts.
+  Commentary explicitly differs across traditions on removal
+  versus retention; do not generalize a universal removal policy.
+
+Existing E7-1/2/3 already bind exact combination rescue/injury and
+pair-leg obligations. Native combination context/residual/policy
+owners already distinguish self from external contact, nearby vs
+remote partner, other same-ten-god candidates, original supply and
+transformation context. No new general policy, effect rule or
+projection is justified by those observations. H7 remains unchanged.
+
+Actual Node 22.16.0 archive probe: nine chart inputs x full/partial,
+18 scenarios, all V10 integrity consistent. New source boundary
+regression covers seven of these inputs x full/partial (14 scenarios):
+1. 丙寅 辛卯 甲子 辛未: structural completion of the partial
+   repeated-officer clause; not an authenticated historical birth.
+2. 辛酉 丙申 庚子 丙戌: Wang Shizhen, commentary example
+   repeated killing. Do not convert the commentary's blade-pattern
+   wording into a forced engine family; native has peer candidates.
+3. 辛卯 丙寅 甲子 辛未: structural permutation control.
+4. 丙寅 辛卯 甲子 丁卯: structural single-visible-officer control.
+5. 庚午 乙酉 甲子 乙亥: Gao.
+6. 庚申 乙酉 癸未 乙卯: Zhu.
+7. 庚寅 乙酉 乙未 丙子: existing self/external scope contrast.
+Additional probe only: E7 fixture completions 丁卯 癸酉 甲子 戊辰
+and 丁卯 癸酉 乙丑 戊寅, not historical births.
+
+In three repeated-role complete inputs (1-3), local external
+pair has farther competitor, remaining visible officer/killing
+occurrence has other-contact-review, not free access, and the
+corresponding remote pair has closer competitor. Both exact
+role-to-day control actions remain in the owner, effects null.
+Single-role control has no second visible officer; every partial
+repeated-role input lacks the hour occurrence, not a proof of
+absence of the complete-chart alternative. Gao/Zhu have the same
+near/far pair topology but different role assignments. Gao's
+existing officer-combine-killing binds two full / one partial
+rescue witnesses to the hidden month 辛 officer; exact officer-to-day
+control remains hidden-access-review (partial when incomplete),
+not proven preservation. Zhu's role assignment differs. Self
+combination's external-removal applicability opposed on complete
+input and unresolved on partial, even with closer external partner;
+no actual effect. All inspected actual restriction/retention/
+transformation states unresolved. No chart selection or reclassification.
+A remaining occurrence is not proof of required function after
+restriction, or proof of independent supply or excess before restriction.
+
+Executed node --test research/semantic-interpretation/combination-retention-source-v1.test.mjs research/semantic-interpretation/combination-purpose-contrast-v1.test.mjs research/semantic-interpretation/pair-leg-source-binding-v1.test.mjs research/semantic-interpretation/killing-combination-coverage-v1.test.mjs test/pattern-outcome-combination-context.test.mjs test/pattern-outcome-combination-residual.test.mjs:
+27/27 pass, 6 new + 21 existing; 1738.553204 ms, zero fail/skip/cancel.
+New test blob bc8c4bee73c3836ca6d11ee5903b3eaf30db03ca.
+Three native owners and five existing test file hashes match remote
+a79e2b6 (combination context 8e489349, residual a415e17c, policy
+aa28d231; tests 0bb14221, 6c280d90, b25dc86d, 96fcf6f4, bacb9772).
+No new production code, full regression, independent labels or
+consumer changes. Existing representations cover the tested structural
+distinctions; quantitative or categorical retention remains unproved.
+This step is a source-scope regression and boundary, not a new
+categorical interpretation capability.
+
+Next M2-4: compare exact competing rescue alternatives and shared
+interventions across candidate-local objectives. Start from existing
+joint allocation/obligation/preservation owners and the M1 food
+alternatives; find a concrete source-backed missing objective or
+grounded discriminator before adding any module. Distinguish a
+single intervention satisfying multiple obligations from alternative
+interventions competing for the same actor; separate effects and
+target-specific preservation. No forced priorities or duplicate
+inventories. If no gap is found, record boundary and proceed.
