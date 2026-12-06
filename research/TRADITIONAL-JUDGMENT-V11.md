@@ -199,3 +199,92 @@ exception knowledge into actual primary role judgments, then
 compact LLM judgment packet and special-pattern applicability.
 Use existing owners and concrete output changes, not further
 standalone inventories. Retain explicit alternative readings.
+
+## V11.3 — functional role and exception judgments
+
+`analyzeFunctionalJudgment`, policy
+`traditional-judgment-v11.3-preview`, in
+`research/semantic-interpretation/traditional-judgment-v11-3.mjs`.
+Repository-only, no production export. Reuse one synthesis bundle
+through a new internal composition path; existing V11/V11.2
+result contracts remain unchanged. The canonical new result is
+`judgment`; `baseline` preserves prior primary and synthesis
+for comparison and must not be presented as a second final verdict.
+`roles` reports actual visible/hidden actor identities, stems,
+ten gods, elements and candidate-local purposes. `tenGods` groups
+all ten gods by actor IDs, not additive force or a single universal
+good/bad label. Day reference excluded. Stances distinguish
+preferred, support, adverse, tradeoff, mixed, anchor, conditional,
+unassigned, partial and alternative-only. Primary scopes use only
+selected family candidate IDs; alternative evidence remains separate.
+
+Policy changes reuse existing objective/priority and food projectors:
+- Resource regulation: if all active damage routes are nonconflicting
+  and covered by exact moderation alternatives whose required-resource
+  injury hypothesis is opposed, with source-context review-first
+  resource-excess-assessment, prefer the regulation reading.
+  This is a practical strong-day/root-context heuristic, not proof
+  of excess, preserved supply or effective wealth.
+- Food transition: all active damage routes nonconflicting and covered
+  by exact visible killing/resource transition rows, no exposed
+  wealth and no nonopposed same-threat food-protection route, no
+  nonopposed ordinary support, and day strength not known strong.
+  Unknown strength is permitted by this provisional convention,
+  not interpreted as proven weak. Hidden wealth, mediation efficacy,
+  resource preservation and excess-food alternative remain unresolved.
+- Food placement: distinguish matched directional exception from
+  nonuniform/nonmatched visible triads on formation-favored candidates.
+  Outside the exception is a pressure review, not proven injury.
+- If all primary candidates agree on a selected functional reading,
+  use a unique preferred role element in the absence of other
+  adverse roles on that element; report exact possible assistant
+  actors. Covered original damage roles become tradeoff evidence,
+  not erased. For changed functional readings, withhold generic
+  favorable/adverse element sets rather than carry incompatible old
+  labels; mixed and exact roles remain visible. No automatic
+  reassessment of all cross-method or special-pattern conditions.
+  Baseline pattern anchors remain the monthly origin, not necessarily
+  the chosen functional mechanism.
+
+Actual Node 22.16.0 archive execution with nine matching dependency/
+fixture blobs (synthesis 0e6cea4c, role priority 7ef65af0, contract
+d8fde9ce, locality 34fdf786, audit 46315ebb, capacity fda576b1,
+fixture aac7a464, food transition cd8d7971, placement a7fb07c7).
+67 exposed eligible charts: 49 primary families retained; 37 preferred
+elements vs 36 in V11.2. Four changed primary readings:
+| Case | Old reading / element | New reading / element |
+| --- | --- | --- |
+| zp-3744-06 丁丑 壬寅 己巳 丙寅 | damage / metal | regulation / water |
+| zp-3748-08 辛酉 丙申 壬申 辛亥 | damage / wood | regulation / fire |
+| zp-3750-06 辛卯 辛卯 癸酉 己未 | damage / null | transition / metal |
+| zp-3750-10 癸酉 辛酉 己卯 乙亥 | formation / water | positioned formation / water |
+
+Chang has two preferred resource actors (year/month 辛), no unique
+assistant; Tuo and synthetic exposed-wealth contrast do not select
+transition. Reverse/nonintervening layouts do not match placement.
+Wang's month 丙 and the first regulation case's month 壬 become
+preferred helper candidates under the explicit convention.
+No independent correctness or life-event validity established.
+
+```sh
+node --test research/semantic-interpretation/traditional-judgment-v11-3.test.mjs research/semantic-interpretation/traditional-judgment-v11-2.test.mjs research/semantic-interpretation/traditional-judgment-v11.test.mjs test/pattern-outcome-v10.test.mjs test/useful-element-synthesis.test.mjs
+```
+
+Actual 32/32 pass (4 added, 28 existing), 19444.661431 ms,
+zero failure/skip/cancel. New test includes full development cohort,
+exact role identities and grouped ten gods, transition/wealth and
+placement contrasts, three baseline parity/determinism comparisons,
+three partial and one provisional input. Executed blobs:
+V11 internal composition 3b2c69faaab5153913989efd47f138d4018c2bc2,
+V11.2 helper export 79e477a660f9d1837b08c4f57b7ade018c36c24c,
+V11.3 4074b65410036eb2861023d220094faa200bd836,
+test ebbd74730b52b330718f5828a00e4e8e33ec0204.
+No fresh full checkout, full regression, independent adjudication,
+runtime package export or consumer changes.
+
+Next V11.4: add special-pattern applicability before ordinary
+fallback and compact whole-chart judgment for LLM. Reuse existing
+special-formation and strength owners; prioritize concrete output
+changes and explicit alternative handling. Do not restart M-series
+premise inventories. Later V11.5 domain roles, V11.6 temporal change,
+V11.7 package/API acceptance.

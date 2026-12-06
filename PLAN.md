@@ -4471,6 +4471,23 @@ No gold accuracy, full regression, package export or consumer
 change. Next integrate regulation and food exceptions, compact
 LLM packet and special applicability.
 
+### V11.3 — functional role and exception judgment
+
+Single synthesis execution; canonical judgment and separate
+V11.2 baseline. Exact actor roles plus ten-god groups, purpose-
+specific tradeoff rather than global favorable/adverse labels.
+Integrate existing R02 moderation, food transition and directed
+placement as conventional preferences. 67 exposed cases: 49
+family selections retained, useful preference 36 -> 37;
+4 changed readings (2 regulation, 1 transition, 1 placement).
+Two element changes, one newly selected. Actual Node 22.16.0
+32/32 pass, 19444.661431 ms; nine dependency/fixture blob matches.
+New module 4074b65410036eb2861023d220094faa200bd836,
+test ebbd74730b52b330718f5828a00e4e8e33ec0204.
+[Contract and comparisons](research/TRADITIONAL-JUDGMENT-V11.md#v113--functional-role-and-exception-judgments).
+No independent accuracy, full regression, public API or migration.
+Next V11.4 special-pattern gate and compact whole-chart judgment.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

@@ -9,7 +9,7 @@ const distinctRoles=xs=>[...new Map(xs.map(x=>[JSON.stringify([x.candidateId,x.a
 const empty=()=>({status:'unresolved',method:null,element:null,reason:'no-discriminating-preference',candidateElements:[],matchingClimateStems:[]});
 // An explicit ordinary-chart engineering convention, not a universal
 // priority of classical schools. Non-membership is not a negative sign.
-function synthesize(r,day){
+export function synthesize(r,day){
  const chosen=r.candidateReadings.filter(c=>r.primary?.candidateIds.includes(c.candidateId));
  const active=r.primary?chosen:r.candidateReadings;
  const positives=distinctRoles(active.flatMap(c=>c.elementReading.positive.map(x=>({...x,candidateId:c.candidateId})))),negatives=distinctRoles(active.flatMap(c=>c.elementReading.negative.map(x=>({...x,candidateId:c.candidateId}))));
