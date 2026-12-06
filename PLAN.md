@@ -3674,6 +3674,34 @@ c7fd13d25708aa3e6d75498ed023ecb6bae0e7fc. Next investigate exact
 threat/rescue witness identity versus type stability; add compact
 partial-chart interpretation only after evidence coverage review.
 
+### T3-19 — fixed-three-pillar structural witness sensitivity
+
+At 3d80f51, archive comparison c7cd18e..HEAD (46 commits) shows
+only PLAN/research changes. Research module reuses V10 structural
+reviews and conditional interpretation, binding rule, candidate,
+named role occurrences, directed edges and exact rescue threat.
+Group participants retain member branch positions and branches,
+not a transformed element verdict. Candidate anchors, alternate
+anchor bindings, edge screens/blockers and hypothesis are context,
+not identity. Partial structural rows retained without conditional
+hypothesis; absence is not negation. Actual Node 22.16.0 on
+extracted c7cd18e archive: four previous dates x 13 scenarios,
+separate public V10 replay checks exact union, context and coverage,
+threat reference, no mutation and invalid-input rejection.
+Unique structural rows / all-completion: ordinary support 45/5,
+damage 70/6, rescue 23/0, regulation 39/6; total 177/17.
+All 17 vary in selected context; no partial-only rows in probes.
+Counts are not probabilities or general classical invariants.
+New tests plus existing V10 and joint tests 38/38 pass,
+23129.54566 ms, zero fail/skip. Tested blobs
+ebb1bd126374a69efd6f119c135c6788dc1f1a87 and
+a31f831a1a440098efb53cd587afaaebda86a1eb.
+No full regression, independent source labels, actual efficacy,
+civil-time boundary coverage or public engine/consumer changes.
+Next assess exact-threat alternative coverage across completions,
+separate identity invariance from coverage invariance; investigate
+a compact summary only after measured payload size and validation.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
