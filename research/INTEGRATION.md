@@ -214,3 +214,23 @@ memory reduction is claimed.
 Four new summary tests plus four integration tests passed.
 Production exports and consumer pins unchanged. Full regression,
 source rights and opt-in public boundary review remain open.
+
+## T4-4 internal API checkpoint
+
+Eight tested research implementations now have one owner in
+src/features/hour-analysis. Historical research import paths are
+compatibility re-exports, not duplicate implementations.
+The analysis subpath exposes analyzeHourUncertainty and
+HOUR_ANALYSIS_VERSION; the root and analyzeSaju contracts are
+unchanged. See [API contract](../docs/analysis-facade.md).
+Summary is the default and detailed retains the original proof bundle.
+The existing typed summary is available with optional module fields;
+individual detailed rows require narrowing. No separate Evidence API.
+
+Actual local Node v22.16.0 targeted 17/17 pass, including old-output
+hashes, summary parity, new boundary errors, architecture, entrypoint
+and declaration surface. TypeScript 5.8.3 noEmit passed; layout clean.
+Source files 325, internal edges 799, no missing/cycles/violations.
+Pack dry-run 336 entries, 395200 compressed bytes, 1456524 unpacked,
+zero research entries. No publication or consumer migration. Source
+rights and full same-candidate acceptance still open.

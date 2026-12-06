@@ -4137,6 +4137,36 @@ test 59b050f3 match remote. No full regression, public
 API/policy or consumer change. Next T4-4 assess public
 opt-in types, source rights and boundary before integration.
 
+### T4-4 — opt-in hour uncertainty API candidate
+
+At 9a11f27, c7cd18e..HEAD comparison (61 commits) shows only
+research and PLAN changes. Move eight tested hour implementations
+into src/features/hour-analysis, with legacy research re-exports.
+No runtime import of research or public barrel; use the same
+V10 owner directly. Add analyzeHourUncertainty and
+HOUR_ANALYSIS_VERSION to the existing analysis subpath only.
+Require policy hour-analysis-v1, verified fixed three pillars,
+null hour; summary default or detailed, optional unique known
+modules. No separate duplicate Evidence API. Existing root and
+analyzeSaju contracts unchanged. Detailed proof rows deliberately
+opaque in TS; typed summary and discriminated detail envelope.
+Preserve null efficacy, no inferred hour, no probability.
+Actual local Node 22.16.0 tests: package entries, public types,
+architecture, integration and summary tests 17/17 pass
+(11570.751 ms), including original output hashes and wrapper
+validation. TypeScript 5.8.3 tsc noEmit passed. Architecture
+325 src files, 799 edges, zero missing/cycles/violations,
+seven package entries. Layout audit clean (187 native files).
+Pack dry-run 336 entries, 395200 compressed bytes, 1456524
+unpacked, zero research entries; no publication. All changed
+runtime, shim, type and test blobs match tested local hashes.
+Existing source rights, private distribution and same-candidate
+consumer acceptance gates remain unresolved; no license change,
+migration or independent outcome validation. This is an internal
+candidate, not authorization to redistribute. Next T4-5 full
+native/research regression, package acceptance and pinned
+consumer checks; record any unavailable dependency/build.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

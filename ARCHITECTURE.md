@@ -112,3 +112,15 @@ The pre-V10 assistant extension is an opt-in augmentation of V9; branch-slot mas
 ## Unified analysis facade (S1)
 
 `features/analysis.js` owns opt-in module orchestration and envelope projection. It imports leaf policies, not the public barrel. It shares request-local method evidence and reuses the birth-aware V10 result inside synthesis, preserving the independent legacy policy contracts. Transit retains its separate authority context. See [facade contract](docs/analysis-facade.md).
+
+## Hour uncertainty analysis candidate
+
+`src/features/hour-analysis/` owns the request-local structural-hour
+provider, five evidence projections, summary projection and separate
+versioned API envelope. The existing analysis subpath is the only
+public entry for analyzeHourUncertainty; the root and analyzeSaju
+remain unchanged. Research paths re-export the moved implementations
+for compatibility; no src-to-research dependency. The provider imports
+the V10 owner rather than the public barrel. The summary preserves
+uncertainty and search termination, but is deliberately lossy and does
+not change inference or compute cost. See [analysis facade contract](docs/analysis-facade.md).

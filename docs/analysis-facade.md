@@ -71,3 +71,62 @@ missing hour and provisional basis, plus input preservation. These are
 composition invariants, not evidence of traditional predictive validity.
 Native execution of the added cases is pending. No frozen engine SHA,
 consumer pin or decision authority is changed.
+
+## Opt-in hour uncertainty analysis (T4-4 candidate)
+
+The existing analysis subpath additionally exposes a separate policy:
+
+```ts
+import { getSaju } from 'saju-kit/calendar';
+import { analyzeHourUncertainty } from 'saju-kit/analysis';
+
+const saju = getSaju({ y: 1991, m: 7, d: 12 });
+const report = analyzeHourUncertainty({
+  saju,
+  birthBasis: 'verified-chart',
+  policy: 'hour-analysis-v1',
+  detail: 'summary',
+  modules: ['interpretation', 'witness', 'rescueCoverage']
+});
+```
+
+This is a synchronous, descriptive internal release candidate, not
+a new selection policy or a public distribution authorization.
+The root export set and existing analyzeSaju behavior are unchanged.
+
+- Required input: existing chart with independently established
+  year/month/day pillars and explicit null hour; caller asserts
+  verified-chart. It does not infer chart validity from a birth date,
+  enumerate civil clock times, cross calendar boundaries, infer hour,
+  assign probabilities, or establish actual effects. Use getSaju
+  independently and preserve its existing errors.
+- Explicit policy is mandatory. detail defaults to summary; detailed
+  returns the unchanged full research bundle including proof rows.
+  Omit modules for all five; otherwise unique, nonempty IDs from
+  sensitivity, interpretation, witness, rescueCoverage, jointCoverage.
+  Unknown, duplicate, sparse or empty module selections are rejected.
+- Versioned envelope: version, detail, scope, result, selectionAuthority
+  false, effective null, limitations. Results retain historical
+  inner policy IDs and ordering. Summary is lossy, generated after
+  analysis; detailed contains evidence, so there is no redundant
+  third API. Treat nested results as read-only.
+- TypeScript discriminates the two detail modes; requested-module
+  fields are optional because selections can be dynamic. Detailed
+  individual proof rows remain unknown and require narrowing.
+- SajuError codes: hour-analysis-input, hour-analysis-policy,
+  hour-analysis-detail, hour-analysis-modules, hour-analysis-scope.
+  Invalid pillar errors retain the natal validator's original codes.
+  Internal evidence failures are not silently converted into success.
+- The request-local engine evaluates partial plus twelve structural
+  hours exactly once per request. Interpretation triggers synthesis;
+  other modules do not. No global cache or user-provided proof input.
+  No birth object or chart is echoed; detailed structural evidence
+  may still reveal pillars and must be handled as sensitive data.
+- Internal-only candidate until source rights and release acceptance
+  are satisfied. Package private remains true; consumer pins and
+  deployments are unchanged. See [source provenance](source-provenance.md)
+  and [consumer contract](consumer-contract.md).
+
+Validation and measurements are recorded in [integration research](../research/INTEGRATION.md)
+and PLAN. This is implementation parity, not classical or empirical
+validation.

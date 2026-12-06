@@ -67,3 +67,23 @@ analyzeSaju({birth,birthBasis:'verified-chart',modules:['natal','strength','nata
 // Uncertain duplicate membership remains runtime-validated.
 analyzeSaju({birth,birthBasis:'verified-chart',modules:[uncertain,'natal']});
 analyzeSaju({birth,birthBasis:'verified-chart',modules:['natal','strength']});
+
+import {analyzeHourUncertainty,HOUR_ANALYSIS_VERSION,type HourDetail} from 'saju-kit/analysis';
+const fixed=getSaju({y:1991,m:7,d:12});
+const hourInput={saju:fixed,birthBasis:'verified-chart',policy:HOUR_ANALYSIS_VERSION} as const;
+const summary=analyzeHourUncertainty(hourInput);
+const invariant:number|undefined=summary.result.results.sensitivity?.actions.invariantContext;
+const full=analyzeHourUncertainty({...hourInput,detail:'detailed',modules:['witness']});
+const proofs:unknown[]|undefined=full.result.results.witness?.rows;
+const detail:HourDetail=Math.random()>0.5?'summary':'detailed';
+const either=analyzeHourUncertainty({...hourInput,detail});
+if(either.detail==='summary')either.result.results.witness?.coverage.allCompletions;
+// @ts-expect-error explicit policy required
+analyzeHourUncertainty({saju:fixed,birthBasis:'verified-chart'});
+// @ts-expect-error provisional fixed pillars are not permitted
+analyzeHourUncertainty({...hourInput,birthBasis:'provisional-chart'});
+// @ts-expect-error unknown module
+analyzeHourUncertainty({...hourInput,modules:['foreign']});
+// @ts-expect-error no final selection authority
+const chosen:true=summary.selectionAuthority;
+void [invariant,proofs];
