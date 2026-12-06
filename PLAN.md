@@ -4167,6 +4167,50 @@ candidate, not authorization to redistribute. Next T4-5 full
 native/research regression, package acceptance and pinned
 consumer checks; record any unavailable dependency/build.
 
+### T4-5 — native and research regression; consumer gate remains open
+
+Candidate c6df901df86be60f7097b27fec690e11304a1670.
+Linux Node 22.16.0, TypeScript 5.8.3. Archive reconstruction
+matched candidate Git trees for src aa9703f0, types c0417557,
+test d85d59b6 and scripts 427abd8b; package, lock, README,
+NOTICE and tsconfig blobs match. Native manifest 187 files,
+1314/1314 pass, 43521.625545 ms, zero fail/skip/cancel.
+Research: all 60 test files executed across four disjoint batches;
+48 existing files (621 tests, 620 pass, 1 skip), four restored
+(31/31), five restored (1034/1034), three restored (579/579).
+2265 tests, 2264 pass, one skip, zero fail/cancel. Restored
+test and needed module/script blobs match remote; local existing
+semantic file hash prefixes checked, special-formation subtree
+136cb8fb matches. No D7_BASELINE supplied: historical independent
+error-order comparison skipped; legacy-specific optional parity
+and benchmark branches not run. Two standalone semantic audit
+scripts absent locally; not part of the executed test inventory.
+Total 3579 tests, 3578 pass, one skip. No full 47-job release
+profile or clean detached Git checkout receipt asserted.
+Typecheck, architecture, layout, dead-code audit execution,
+pack dry-run exit 0. 325 src, 799 edges, zero missing/cycles/
+violations; seven package entries; 336 packed entries, 395200
+compressed and 1456524 unpacked bytes, zero research entries.
+Dead-code scan reports 4 local/14 export candidates for review,
+not proven unused.
+Current friends c9aaa67f636d190bfca02b914b0ca5ee75547ba1
+pin 4097b81451b348040421b40895f7152ca7bf9e65 agrees across
+package and lock root/resolved; integrity field present, not
+independently downloaded/verified. Rent 878e037abce50c2ca6d21fea6d5086d4a01cfb14
+pin 8df498cfd18d5ef364a280514ee56fdfc814be51, all 25 manifest
+blobs match pinned engine and consumer vendor tree; 17 match
+candidate unchanged, 8 differ. Remote trees not truncated.
+Neither consumer checkout available locally; git ls-remote
+failed DNS. No candidate consumer tests, install, typecheck
+or production build; no consumer pin/deployment change.
+Engineering candidate passes executed regressions; T4-5
+acceptance remains open for baseline-dependent test, full
+release profile, actual two-consumer receipts and source
+rights. No new authority or prediction validity. Do not
+start consumer migration or claim release approval.
+Next obtain exact D7 historical baseline and same-candidate
+full release/consumer receipts; keep rights gate separate.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

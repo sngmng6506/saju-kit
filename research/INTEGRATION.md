@@ -234,3 +234,67 @@ Source files 325, internal edges 799, no missing/cycles/violations.
 Pack dry-run 336 entries, 395200 compressed bytes, 1456524 unpacked,
 zero research entries. No publication or consumer migration. Source
 rights and full same-candidate acceptance still open.
+
+## T4-5 regression checkpoint (candidate c6df901)
+
+Actual Node v22.16.0 archive replay. The src, types, test and scripts
+Git trees match the candidate, as do package.json, package-lock.json,
+README.md, NOTICE.md and tsconfig.types.json blobs. Special-formation
+research subtree matches; semantic research tests and used modules
+checked against remote blob hashes/prefixes, with missing files restored
+for the test runs. Not a clean detached checkout of the candidate;
+two standalone research audit scripts were not restored.
+
+| Suite | Files | Tests | Pass | Fail | Skip |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Native manifest | 187 | 1314 | 1314 | 0 | 0 |
+| Research batch A | 48 | 621 | 620 | 0 | 1 |
+| Research batch B | 4 | 31 | 31 | 0 | 0 |
+| Research batch C | 5 | 1034 | 1034 | 0 | 0 |
+| Research batch D | 3 | 579 | 579 | 0 | 0 |
+| Total | 247 | 3579 | 3578 | 0 | 1 |
+
+Native wall time 43.522 s; research batch elapsed times 173.747,
+3.620, 3.592 and 0.949 s respectively (overlap possible, not summed
+as end-to-end latency). All five processes exit 0. The skip is
+temporal-request-reuse-v1: historical error-order comparison
+requires D7_BASELINE. Optional legacy-specific endpoint comparisons
+and benchmarks also do not run without that baseline.
+These are test execution and contract results, not independent
+classical or empirical accuracy. Full 47-job validation profile
+has not been executed against this candidate.
+
+Architecture 325 source files, 799 internal edges, no missing
+dependencies/cycles/violations, seven public entries. Layout and
+TypeScript 5.8.3 pass. Dead-code audit exits 0 with 4 local and 14
+export candidates for manual review. Pack dry-run: 336 entries,
+395200 compressed bytes, 1456524 unpacked bytes, no research
+entries. No actual distribution or publication.
+
+### Consumer boundary (static checks only)
+
+| Consumer HEAD | Current engine pin | Observation |
+| --- | --- | --- |
+| friends c9aaa67f636d190bfca02b914b0ca5ee75547ba1 | 4097b81451b348040421b40895f7152ca7bf9e65 | package/lock dependency and resolved URL match; integrity present |
+| rent 878e037abce50c2ca6d21fea6d5086d4a01cfb14 | 8df498cfd18d5ef364a280514ee56fdfc814be51 | 25/25 vendor manifest hashes match actual vendor and pinned source; 17/25 also match candidate |
+
+Rent's eight differing files: core/calendar.js, core/ganji.js,
+core/natal.js, core/year-signals.js, core/year-timeline.js,
+features/movement-v6/year-signals.js,
+features/movement-v6/year-timeline.js, index.js.
+This is expected across older pins, not evidence of behavioral
+equivalence or a failed migration. No pin update.
+
+No local consumer checkouts and GitHub DNS unavailable. Actual
+candidate install, tests/typecheck/Next build and rent vendor
+migration tests were not performed. No consumer PASS receipt.
+Run from a clean candidate checkout with both consumer checkouts:
+
+```sh
+npm run verify:release -- ../saju-t4-release ../saju-friends ../rent-or-buy-kr
+```
+
+Also run all 60 research test files with the exact D7 baseline
+available, using the documented D7 comparison procedure. Do not
+replace any consumer pin before successful receipts and required
+source/owner rights review. T4-5 is not a completed release gate.
