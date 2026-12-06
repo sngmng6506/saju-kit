@@ -3820,6 +3820,41 @@ Next investigate source-specific objective coverage for actual
 shared rescue witnesses and distinguish a missing obligation
 from an explicit satisfied obligation before any sufficiency policy.
 
+### T3-24 — bind existing rescue requirements to exact targets
+
+At 7d9cc5a, c7cd18e..HEAD comparison (51 commits) shows only
+PLAN/research changes. Reviewed electronic Zi Ping Zhen Quan
+https://www.chenshupaipan.com/books/5/3878.html and
+https://changxianyi.com/guji/ziping/nlc-continuation-text-review-20261005/shishen/
+(secondary transcription, no independent edition authentication).
+Research projection maps existing food-wealth, officer-resource
+and wealth/resource secondary-officer rescue requirements.
+Secondary-officer rules are engine extensions, not direct clauses.
+Effective intervention review deduplicates exact control relation
+within a sample; protected targets, bound threats and selected
+family-anchor preservation remain separate. These are bindings
+of existing unresolved requirements, not necessary/sufficient
+conditions established by source validation or force thresholds.
+Other rule conditions explicitly unmapped. Actual Node 22.16.0
+archive run; local T3-22 intervention blob 952ca09dc523fe70733183cb5a506bd2312954e6
+matches remote. Four dates x 13 scenarios, 56 allocation samples,
+28 rescue route occurrences (8 food-wealth, 20 secondary-officer,
+0 direct officer-resource); all 28 mapped in this cohort.
+64 per-sample deduplicated requirement occurrences versus 76
+route references; 12 shared intervention requirements across
+12 multi-rescue samples; all 64 unresolved. New 5 tests plus
+joint, joint-audit and role-demand regressions: 34/34 pass,
+13107.950959 ms, zero failures/skips. Initial negative test had
+a shadowed variable selecting original threat; corrected test
+rejects actual substituted threat and authority promotion.
+Tested blobs 7b3bf49978a15c0e5e21d9d4da78eee9587f54ee
+and f83275cec821624e339d7c1ed70c4cb9ba2b4980.
+Direct officer-resource branch unexercised natively in this cohort.
+No full regression, independent source labels, actual sufficiency
+or public policy changes. Next broaden direct-clause native coverage
+and bind signed evidence to each requirement without assuming that
+a shared effective intervention preserves every target.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
