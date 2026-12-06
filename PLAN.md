@@ -3730,6 +3730,34 @@ policy changes. Next distinguish shared-helper dependencies and
 joint coverage of multiple threats within each completion;
 do not infer global resolution from per-threat alternatives.
 
+### T3-21 — joint allocation sharing across hour completions
+
+At 9f0916d, archive comparison c7cd18e..HEAD (48 commits) shows
+only PLAN/research changes. New research projection reuses V10 joint
+allocation owner (no second allocation search). Separates observed
+threat coverage, structural allocation samples, supported-only
+samples, shared helpers across multiple rescues versus support/rescue,
+shared relation/contact counts, and exhaustive versus truncated
+search. No allocation grants independent supply or efficacy.
+Actual Node 22.16.0 archive run: four previous dates x 13 scenarios,
+104 candidate observations, 56 multi-threat, 3 with all threats
+having observed alternatives. These three have 12 structural
+allocation samples, all 12 share a helper across rescues, 4 also
+share the helper with support, zero supported-only samples.
+1991-07-12 08:00/10:00 projected:을: 2+2 samples sharing hour
+wealth across support and two food-owl rescue witnesses.
+1996-02-11 06:00 projected:병: 8 samples sharing year resource
+across two secondary-officer rescue witnesses. These are calendar
+probes, not independent source labels. Native replay parity, invalid
+foreign references and truncated-search distinction: 5/5 pass,
+23847.7 ms; existing joint regression 19/19 pass, 629.1 ms.
+Tested blobs 34a21287a2c82b788cb28d5e6331ea1d327ccf38 and
+7c724b36e2b2ae3405ee5e1e6a95f1ca72b1ffe5. No full regression,
+independent adjudication, real effect or public engine changes.
+Next separate shared intervention on the same threat actor from
+distinct interventions competing for a helper, using exact
+directed relation identities and inherited-threat exclusions.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
