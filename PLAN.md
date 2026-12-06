@@ -3702,6 +3702,34 @@ Next assess exact-threat alternative coverage across completions,
 separate identity invariance from coverage invariance; investigate
 a compact summary only after measured payload size and validation.
 
+### T3-20 — exact-threat alternative coverage across hour completions
+
+At 8d2f261, archive comparison c7cd18e..HEAD (47 commits) shows
+only PLAN/research changes. Reuses T3-19 exact witness identities;
+groups alternatives by candidate/family/target damage signature.
+Separates threat-absent hours from observed threat with no observed
+alternative. Coverage denominator is observed-threat hours, not
+all hours. Distinguishes common alternatives from rotating union
+coverage; partial-only observations kept separate. No efficacy,
+independence, substitution or exhaustive classical coverage claim.
+Actual Node 22.16.0 on extracted archive, matching witness blob
+ebb1bd126374a69efd6f119c135c6788dc1f1a87. Four previous dates x
+13 scenarios: 70 exact threats, 23 rescue identities; 58 no observed
+alternative, 6 some-threat-completions, 6 common-alternative,
+0 rotating alternatives. Common-alternative denominators 1 or 2
+hours only. Six all-completion threats have alternative coverage
+2,2,2,2,4,1 of 12, none complete. Rotation tested synthetically,
+not observed natively. Summary JSON payloads 15949/12632/23257/
+11102 bytes (no timing comparison). Native parity, invalid links,
+duplicate identity and partial reference guards; 5/5 new tests
+(23485 ms), V10 and joint regression 33/33 (920 ms), no failures
+or skips. Tested blobs 6e21f3964e335c0da48c46862522355ac0ff9ef0
+and ca3aae2bc9eb415ca1e35a0907ac0a78fea75758. No full regression,
+independent labels, civil-time boundary analysis or public
+policy changes. Next distinguish shared-helper dependencies and
+joint coverage of multiple threats within each completion;
+do not infer global resolution from per-threat alternatives.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
