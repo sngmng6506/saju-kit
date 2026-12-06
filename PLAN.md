@@ -4451,6 +4451,26 @@ Next integrate regulation and existing cross-family exceptions,
 bounded cross-method prioritization and compact LLM packet.
 Keep existing V10 and consumer pins unchanged.
 
+### V11.2 — practical useful-role synthesis
+
+Separate analyzeSynthesizedJudgment preview reuses previous
+judgment once. Ordinary-chart convention: pattern priority,
+agreed balance and unconditional climate intersection, balance
+fallback (strong output/weak resource), single baseline climate
+fallback; mediation/remedy context only. Exact assistant and
+pattern anchor distinct; favorable/adverse candidates scoped;
+mixed includes adverse/protected-anchor element overlap. 67
+development cases, 36 preferred roles vs prior 16 (all retained);
+pattern 17, balance 19, unresolved 31. Single assistant 13,
+favorable 9, adverse 22, mixed 11. Node 22.16.0: 28/28 pass,
+18091.416888 ms. Nine relevant local/remote blobs matched.
+New module 5ae2db7356137e1c7b9cf8f0afdf5f79b4392ae9, test
+0374cfb35092fe761ea809723df7d8ef5e25abad.
+[Policy and limits](research/TRADITIONAL-JUDGMENT-V11.md#v112--practical-synthesis-preview).
+No gold accuracy, full regression, package export or consumer
+change. Next integrate regulation and food exceptions, compact
+LLM packet and special applicability.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
