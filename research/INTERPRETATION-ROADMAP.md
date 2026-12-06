@@ -111,9 +111,10 @@ extend their source-scoped policy rather than add a new layer.
 Keep the prior regression and consumer gates in INTEGRATION.md;
 do not repeat completed checks without changed inputs.
 
-Active next: M1-K01-3 (discriminate food-use objectives).
-Research transition alternative implemented and tested; independent
-validation and actual adequacy remain open.
+Active next: M2-1 (compound action and shared intervention).
+M1 conditional models and food-family alternative are implemented
+in research scope; actual adequacy and independent validation
+remain open.
 
 ## M1-1 — frozen discrimination baseline (completed problem selection)
 
@@ -641,3 +642,72 @@ a source-scoped grounded discriminator and distinguish route
 competition from compatibility. If unavailable, record boundary
 rather than force a verdict. Review research policy integration
 only after meaningful discrimination and appropriate validation.
+
+## M1-K01-3 — plan-relative role necessity and joint feasibility
+
+Formal, test-local hypotheses only. Reuse evaluateArguments and the
+M1-K01-2 research transition projection; no new runtime policy.
+Necessity must refer to a role, objective and plan: food may be
+required in a preservation plan yet unnecessary after a feasible
+replacement. These are different propositions, not inconsistent
+signs of one global food-necessity proposition.
+
+Three signed conditional conjunctions, all gated by assumed
+applicability: transition requires feasible replacement, food not
+required after replacement, pressure/drain burden, mediation,
+retained resource, residual pressure addressed, compatible wealth
+and no decisive new injury. Protection requires necessity in its
+own plan, effective restraint, food retained and no new injury.
+Moderation requires excess, reduction of excess, necessary food
+and killing-control retained, and no new injury. Explicit contrary
+sign of a required term supports conditional opposition, never
+an opposite interpretation. The hypotheses are sufficient gates
+within the stipulated model, not established classical necessity.
+
+Transition and protection can both be individually supported as
+alternative plans. A competition claim requires both hypotheses,
+same joint plan, same food use and explicit incompatibility.
+Opposing incompatibility supports the negative competition sign;
+coexistence additionally requires positive joint feasibility.
+Explicit incompatibility or joint infeasibility opposes coexistence.
+This pairwise model compares transition/protection only, not all
+three pairs. Shared actor, shared control or a supported alternative
+does not prove incompatible use or feasible joint operation.
+Contradictory signed evidence is retained; partial scope withholds
+all conditional conclusions. A positive conditional result never
+authorizes actual effect or selection.
+
+Actual Node 22.16.0 archive run:
+node --test research/semantic-interpretation/food-objective-conditions-v1.test.mjs research/semantic-interpretation/food-role-transition-v1.test.mjs research/semantic-interpretation/objective-compatibility-v1.test.mjs
+26/26 pass, 2538.792676 ms, no failure/skip/cancel (8 new tests,
+10 transition and 8 compatibility). Pairwise premise variations
+with other terms satisfied: transition 576, protection 160,
+moderation 240, total 976 per scope and 1952 complete/partial
+evaluations. This is pairwise coverage, not exhaustive joint
+Cartesian coverage. Further 16 joint signed combinations plus
+targeted controls. All actual-effect outputs unresolved.
+Local blobs matched remote argumentation 859c65d6 and transition
+cd8d7971; new test 5accaa2bb38f0cfa7083c38b7c0051f6312459a8.
+Native Chang, Tuo and synthetic wealth full/partial replay:
+six scenarios, eight contexts (2/0, 4/1, 1/0), all native
+transition and competing requirements remain unresolved. Synthetic
+wealth rescue controls the exact same resource as the mediation
+alternative requires; this is a potential conflict, not proof
+of incompatible use or loss of necessary resource function.
+No native mapping from structural observations to hypothetical
+efficacy was introduced; empty hypothetical premises correctly
+yield unresolved. No new source review, independent labels,
+production policy, full regression or consumer changes.
+
+Boundary: this resolves logical representation, not objective
+identification on actual charts. Do not repeat assumption-only
+truth tables as gains in interpretation accuracy. Next M2-1:
+audit exact shared interventions and competing objectives using
+existing joint/argument owners; begin with food protection
+versus mediation preservation on the same resource and seek a
+source-grounded discriminating premise, including cases where
+one action supports multiple objectives. If no identifiable
+premise is available, retain conditional alternatives and move
+to another source-supported scope gap rather than add an
+unvalidated priority policy. M1 actual adequacy/independent
+validation remains open.

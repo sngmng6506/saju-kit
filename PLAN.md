@@ -4348,6 +4348,28 @@ consumer changes. [Implementation scope](research/INTERPRETATION-ROADMAP.md#m1-k
 Next M1-K01-3 discriminate abandoning, preserving and moderating
 food use with signed objective conditions; avoid forced judgment.
 
+### M1-K01-3 — plan-relative necessity and joint feasibility
+
+Test-local signed gates for transition, food protection and
+excess moderation. Necessity refers to role/objective/plan:
+required in protection and not required after feasible replacement
+are not contradictory. Transition/protection competition requires
+same joint plan/use and explicit incompatibility; coexistence
+additionally requires joint feasibility. Other objective pairs
+not modeled. No priority from individual support or shared edges.
+Actual Node 22.16.0: 26/26 pass, 2538.792676 ms (8 new,
+10 transition, 8 compatibility); 1952 pairwise evaluations
+complete/partial, 16 joint signed combinations plus controls.
+Six native scenarios, eight contexts unchanged; all actual
+conditions unresolved. Synthetic wealth rescue shares exact
+resource with mediation, not proof of loss. New test blob
+5accaa2bb38f0cfa7083c38b7c0051f6312459a8.
+[Conditions and limits](research/INTERPRETATION-ROADMAP.md#m1-k01-3--plan-relative-role-necessity-and-joint-feasibility).
+No new native judgment, independent labels, policy or consumer
+change. Next M2-1 existing joint/argument owner audit and
+source-grounded discriminator for exact shared intervention;
+M1 adequacy/validation open.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
