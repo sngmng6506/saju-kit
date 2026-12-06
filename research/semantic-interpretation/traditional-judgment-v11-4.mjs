@@ -1,5 +1,7 @@
 import {reviewFormationScope} from '../special-formation/formation-scope-v1.mjs';
 import {analyzeFunctionalJudgment,FUNCTIONAL_JUDGMENT_VERSION} from './traditional-judgment-v11-3.mjs';
+import {interpretSpecialUsefulRole} from './special-useful-role-v1.mjs';
+import {stemInfo} from '../../src/core/elements.js';
 import {SajuError} from '../../src/core/error.js';
 export const WHOLE_CHART_VERSION='traditional-judgment-v11.4-preview';
 
@@ -43,11 +45,13 @@ export function screenFormation(x){
 }
 export function analyzeWholeChartJudgment(input){
  if(!input||input.policy!==WHOLE_CHART_VERSION)throw new SajuError('pattern-policy','종합 해석 정책을 명시해야 합니다.');
- const formation=screenFormation(reviewFormationScope(input));
+ const scope=reviewFormationScope(input);
+ const formation=screenFormation(scope);
  const ordinary=analyzeFunctionalJudgment({...input,policy:FUNCTIONAL_JUDGMENT_VERSION});
  const j=ordinary.judgment;
  const selected=formation.family;
  const active=j&&ordinary.completeHour&&!selected;
- const packet={formation,pattern:active?j.primary:null,strength:active?j.dayStrength:null,useful:active?j.useful:null,assistant:active?j.assistant:null,favorableElements:active?j.favorableElements:[],unfavorableElements:active?j.unfavorableElements:[],mixedElements:active?j.mixedElements:[],tenGods:active?ordinary.tenGods:[],specialRoleDirection:selected?(['follow-prosperity','follow-strong'].includes(selected)?'support-led':'burden-or-output-led'):null};
- return {version:WHOLE_CHART_VERSION,status:ordinary.status,empiricallyValidated:false,independentlyValidated:false,packet,ordinaryAlternative:selected?j:null,limitations:['heuristic-principal-and-visible-screen','ordinary-fallback-not-confirmed-ordinary','special-useful-element-not-selected','huaqi-h7-not-evaluated','mixed-and-qi-following-not-screened','no-event-prediction']};
+ const special=selected?interpretSpecialUsefulRole({family:selected,dayElement:stemInfo(input.saju.pillars.day.stem).element,actors:scope.actors}):null;
+ const packet={formation,pattern:active?j.primary:null,strength:active?j.dayStrength:null,useful:special?.useful??(active?j.useful:null),assistant:active?j.assistant:null,favorableElements:special?.favorableElements??(active?j.favorableElements:[]),unfavorableElements:special?.unfavorableElements??(active?j.unfavorableElements:[]),mixedElements:active?j.mixedElements:[],tenGods:active?ordinary.tenGods:[],specialInterpretation:special,specialRoleDirection:selected?(['follow-prosperity','follow-strong'].includes(selected)?'support-led':'burden-or-output-led'):null};
+ return {version:WHOLE_CHART_VERSION,status:selected?'special-preferred':ordinary.status,empiricallyValidated:false,independentlyValidated:false,packet,ordinaryAlternative:selected?j:null,limitations:['heuristic-principal-and-visible-screen','ordinary-fallback-not-confirmed-ordinary','special-useful-element-conditional-not-effective','huaqi-h7-not-evaluated','mixed-and-qi-following-not-screened','no-event-prediction']};
 }
