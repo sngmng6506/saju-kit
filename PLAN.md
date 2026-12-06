@@ -4308,6 +4308,25 @@ review. [M1-4 evidence](research/INTERPRETATION-ROADMAP.md#m1-4--grounded-discri
 Next M1-K01-1 source verification and food-family alternative
 objective definition. No new policy, test suite or consumer change.
 
+### M1-K01-1 — food-family alternative source and replay
+
+Rechecked electronic 論用神成敗救應, 論食神, 論偏官 and marked
+Xu commentary/取運. Food-family formation alternative explicitly
+described; no forced family replacement. Chang has no exposed
+wealth but hidden:hour:정 (wealth), so no literal wealth count
+gate. Test-local narrow exact food-owl + visible killing/resource
++ four literal action joins: 8 exposed charts plus one synthetic
+wealth contrast x full/partial, 18 scenarios, 9/9 tests pass,
+1479.257 ms, zero fail/skip. Contexts Chang 2/0, Tuo 4/1,
+synthetic 1/0 (same-threat wealth rescue), six other cases 0/0.
+All effects null, no food-family mediation contexts in frozen owner.
+Tuo is a discriminating ambiguity, not confirmed transition.
+Test blob 19fe90c1d5e1a4e86f9af8fb4fedd813550f587d.
+[Source scope and implementation contract](research/INTERPRETATION-ROADMAP.md#m1-k01-1--source-scoped-food-use-transition).
+Next M1-K01-2 implement narrow research alternative objective,
+keep wealth/hidden/partial/preservation obligations distinct.
+No runtime, full regression, independent adjudication or migration.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

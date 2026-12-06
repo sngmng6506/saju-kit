@@ -111,9 +111,9 @@ extend their source-scoped policy rather than add a new layer.
 Keep the prior regression and consumer gates in INTEGRATION.md;
 do not repeat completed checks without changed inputs.
 
-Active next: M1-K01-1 (food-family transition to mediation).
-R02 adequacy is bounded by unavailable premises; independent
-validation remains open. Preserve M1-3 conditional model.
+Active next: M1-K01-2 (implement narrow food-family alternative).
+M1-K01-1 source scope and native contrasts recorded below.
+Independent validation and actual adequacy remain open.
 
 ## M1-1 — frozen discrimination baseline (completed problem selection)
 
@@ -472,3 +472,109 @@ existing food-owl threat and its exact wealth rescue; check competing
 objectives and negative cases before implementation. Advance only
 if the source justifies the added objective. No independent labels,
 new code, software test suite or consumer changes in M1-4.
+
+## M1-K01-1 — source-scoped food-use transition
+
+Electronic text review 2026-12-06; no independent adjudicator or
+authenticated printed edition review.
+Sources:
+- https://changxianyi.com/guji/ziping/nlc-yongshen-review-20261005/yongshen-chengbai-jiuying/
+  (transcription of a printed witness, formation paragraph; site
+  reports editorial corrections and AI-assisted reading notes;
+  use transcribed text, not the site's interpretive notes).
+- https://www.diancangwang.cn/xuanxuewushu/03cf53eede8a/fad0eea062e7.html
+  (論食神, Chang, Hu, Shu, Qian, Liu and food-preservation clause).
+- https://www.shicihui.com/book/zipingzhenquanpingzhu/224485
+  (論偏官 original and marked Xu commentary, Tuo/He/Chang).
+- https://book.taiyi.me/命/子平推命/子平真诠(下)
+  (論食神取運, marked Xu commentary, separation of mediation,
+  wealth rescue and climate-conditioned uses).
+
+The formation paragraph explicitly includes abandoning food use in
+favor of killing with exposed resource as a food-pattern formation
+alternative in the no-wealth context. 論食神 distinguishes Chang's
+killing-resource use from Hu without exposed resource, and wealth
+rescue of food from owl injury. Xu describes Chang as switching to
+resource because the day cannot tolerate both pressure and drain;
+the temporal chapter retains the food-month origin while applying
+killing-resource usage. This supports a separate functional
+objective on a food candidate, not a forced family replacement,
+automatic successful rescue, or universal prohibition on food.
+
+Important source-scope contrast: Chang has no visible wealth but
+does contain 丁 in 未 (hidden:hour:정, 편재). Thus reading no wealth
+as absence of every literal wealth occurrence would reject the
+named example. No exposed wealth is a structural observation, not
+proof that hidden wealth cannot operate. Do not infer actual
+absence of wealth interference from lack of a visible actor.
+Tuo is a competing interpretation of resource moderating excessive
+food, not a label for the same transition. Distinguish chart-level
+source claims from exact occurrence assignments.
+
+### Native contrasts and frozen eligibility probe
+
+Actual Node 22.16.0 on archive with matching relevant owner blobs
+role flow 71b6df2974d7f91561c46ca70408bfcbf52be1b6,
+rules c758f243782e9c30270e34f66b1ca4d5445b6d2e,
+grounded supply 2cd5901b199ebf506f530263f0c51bb713c1d166.
+Eight exposed source charts plus synthetic wealth perturbation
+(丁卯 辛卯 癸酉 己未; a structural control, not a verified civil
+birth), full and partial (18 scenarios). Existing integrity
+consistent. New test-local source-shaped eligibility probe joins
+a food candidate's exact food-owl witness (visible resource to
+food anchor) to a visible killing and the same resource/day via
+four additional literal edges: food controls killing, killing
+generates resource, resource generates day, killing controls day.
+This is intentionally narrow, not necessary for every classical
+transition, and not proof of actual blockage or mediation.
+Bind candidate, anchor, witness and actor identities. Do not
+construct a killing candidate or bypass original K01 family guard.
+
+| Case | Full contexts | Partial contexts | Scope contrast |
+| --- | ---: | ---: | --- |
+| Chang | 2 | 0 | source example, hidden wealth retained |
+| Hu | 0 | 0 | no exposed resource |
+| Shu | 0 | 0 | climate-conditioned use, no exposed resource |
+| Qian | 0 | 0 | climate-conditioned resource, no visible killing |
+| Liu | 0 | 0 | exposed wealth, no exposed resource |
+| Liang | 0 | 0 | food-wealth context |
+| He | 0 | 0 | existing non-food mediation owner |
+| Tuo | 4 | 1 | two full food candidates, competing excess-food reading |
+| Synthetic wealth | 1 | 0 | exact same-threat wealth rescue also observed |
+
+All eight contexts (seven complete, one partial) are structural,
+not selected transitions. Counts are candidate-local, not
+independent charts. Chang has two exact resource alternatives;
+Tuo's four rows include repeated actor combinations across two
+candidate IDs. Tuo partial retains a path but cannot establish
+complete no-exposed-wealth scope; Chang partial loses visible
+killing. Synthetic wealth has one exact food-wealth-rescue bound
+to the same owl threat, so both objectives need review. Existing
+food-family mediation contexts remain empty in all nine cases.
+
+Executed node --test research/semantic-interpretation/food-role-transition-source-v1.test.mjs:
+9/9 pass, zero fail/skip, 1479.256906 ms. Tested blob
+19fe90c1d5e1a4e86f9af8fb4fedd813550f587d. No runtime change,
+full regression or independent labels.
+
+### M1-K01-2 implementation contract
+
+Add the smallest research-only conditional alternative for a food
+candidate. Reuse exact existing food-owl and grounded action owners;
+same-resource pairing is a conservative initial scope, not a
+universal classical premise. Preserve all native food-wealth and
+same-threat rescue routes. Keep visible wealth observed/not
+observed/unknown (partial) separate from hidden wealth inventory
+and actual interference. Do not treat visible wealth as unconditional
+opposition because placement and usable function matter. Return
+the candidate-local alternative objective with explicit unresolved
+food non-use, day burden, effective killing-resource-day mediation,
+remaining pressure, resource preservation and wealth-interference
+conditions; no effective/formation/selection promotion. Compare
+against excess-food moderation and same-threat food protection.
+The tangible new capability is the discovery of an alternative
+functional interpretation absent in the frozen food-family owner,
+not greater categorical accuracy. Test Chang positive structural
+eligibility, Tuo ambiguity, Hu/Shu/Qian scope contrasts,
+synthetic wealth rescue coexistence, exact binding, partial and
+malformed evidence. No additional generic graph engine.
