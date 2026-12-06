@@ -288,3 +288,37 @@ special-formation and strength owners; prioritize concrete output
 changes and explicit alternative handling. Do not restart M-series
 premise inventories. Later V11.5 domain roles, V11.6 temporal change,
 V11.7 package/API acceptance.
+
+## V11.4 — whole-chart and special-formation preview
+
+Repository-only policy `traditional-judgment-v11.4-preview`,
+`analyzeWholeChartJudgment` in `semantic-interpretation/traditional-judgment-v11-4.mjs`.
+Reuse formation-scope observations. A conservative heuristic requires
+monthly principal focus, at least two principal focus slots, four
+compatible principal slots, compatible visible actors, and no rooted
+opposition; wealth/officer following additionally excludes an
+uncontested day root. These are screening conventions, not validated
+classical necessary or sufficient conditions. Peer-led prosperity takes
+precedence over its nested joint-support alternative. Day-stem pair
+presence blocks automatic special selection; H7 is not yet invoked.
+Nonselected candidates leave ordinary reading conditional, not confirmed.
+Missing hour and provisional inputs cannot select a special family.
+
+V11.4b projects five role profiles into useful, favorable, adverse and
+conditional elements through the existing elementRelation function.
+Joint support retains two useful candidates without forcing a unique one.
+Selected special reading excludes ordinary strength/useful/assistant
+from the primary packet and retains the ordinary judgment separately.
+Actor IDs indicate observed occurrences, not effective force. No
+special assistant selection, huaqi, genuine/false distinction,
+follow-qi or mixed-tendency selection yet. No life-event prediction.
+
+Commits: 8d45647, 55daf68 (screen and tests), ebb9a1b, c8a42d9,
+08c28a0 (role policy, integration and tests). New tests include
+synthetic opposition contrasts, F06 integration expectation, partial
+and provisional guards, and five families × five day elements.
+Native full-chart tests not executed: fresh checkout DNS unavailable
+and no archive mounted. No new cohort counts or accuracy claims.
+Next: run the native V11.4 tests, replay the existing special corpus
+and ordinary controls, investigate false promotions, then integrate
+H7 and genuine/false distinctions before domain/temporal extension.
