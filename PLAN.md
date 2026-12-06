@@ -3789,6 +3789,37 @@ Next audit shared incoming generation and required preservation
 conditions in broader source-grounded cohorts; avoid treating
 same-action reuse as proof of sufficient rescue.
 
+### T3-23 — shared helper supply and preservation context
+
+At 5b0e67b, c7cd18e..HEAD comparison (50 commits) shows only
+PLAN/research changes. Local grounded supply, capacity and demand
+owner blobs match remote 2cd5901b, fda576b1, 1caad1581.
+Expose exact selected intervention inventory from T3-22 and bind
+shared helpers to existing direct-root, grounded local generation,
+literal incoming/outgoing generation/control and role obligations.
+Keep selected intervention references separate from other observed
+relations; unrepresented selected contacts retained explicitly.
+Obligations retain exact selected-reference overlap, not implied
+requirements merely from common actors. No force arithmetic,
+independent supply, sufficiency or preservation inference.
+Actual Node 22.16.0 archive run: four previous dates x 13 scenarios,
+56 samples, 12 shared-helper sample occurrences (not unique actors),
+10 direct root observed, 2 no direct root with grounded indirect
+path, 0 screened local path, no unmapped helper; 12 selected
+incoming and 12 selected outgoing literal action rows. 16 existing
+actor obligations, zero selected-route overlap. Twelve exposed
+source charts x full/partial: 24 scenarios, 24 allocation samples,
+zero shared helpers (does not validate shared-helper source cases).
+Three new tests + T3-22 five + existing joint, grounded supply
+and role demand tests: 42/42 pass, 16005.487102 ms, zero fail/skip.
+Tested blobs 952ca09dc523fe70733183cb5a506bd2312954e6,
+cc4946da917cc839273d8968e25c2a433f4032a2,
+4c89d75b5e913a7b1c2d663d7d038086e31b3aae. No full regression,
+independent classical labels, public API or policy change.
+Next investigate source-specific objective coverage for actual
+shared rescue witnesses and distinguish a missing obligation
+from an explicit satisfied obligation before any sufficiency policy.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

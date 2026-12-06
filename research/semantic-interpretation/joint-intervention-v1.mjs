@@ -47,5 +47,5 @@ export function projectJointInterventions(review,sample){
   if(a===b||!byRoute.get(a)?.has(k)||!byRoute.has(b)||c.effectConfirmed!==null)fail();
   return {action:k,fromRoute:a,toRoute:b,classification:byRoute.get(b).has(k)?'shared-intervention-contact':'distinct-cross-route-contact',effectConfirmed:null};
  });
- return {groups,sharedActionCount:shared.length,contacts,competitionConfirmed:null,netEffectConfirmed:null,selectionAuthority:false};
+ return {groups,interventions:[...inventory.values()].map(x=>({edge:x.edge,routeIds:[...x.refs].sort()})),sharedActionCount:shared.length,contacts,competitionConfirmed:null,netEffectConfirmed:null,selectionAuthority:false};
 }
