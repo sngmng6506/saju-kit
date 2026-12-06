@@ -3988,6 +3988,40 @@ hidden access. Existing policy/API unchanged. Next use exact
 endpoint alternative inventory in selected rescue paths;
 review disruption/seasonal scope without granting equivalence.
 
+### T3-29 — coherent visible alternatives to hidden role routes
+
+At 8cd5e35, c7cd18e..HEAD comparison (56 commits) contains
+PLAN/research changes only. Local hidden expression blob matches
+540e55c04512617165bb49dfef95b7adda72b474. Research projection
+enumerates exact visible stem mappings of selected food-control,
+wealth rescue and resource-mediation routes with mandatory
+directed relations and inherited exact threat edges. Visible
+occurrences fixed; distinct original actors cannot collapse
+(hypothetical conservative mapping constraint). Verify mapped
+roles, bound-threat roles and edges against same-candidate owner
+witnesses. Keep root slot provenance; anchor options, combination
+or group routes, actual access, independent supply and effective
+substitution not evaluated. Actual Node 22.16.0 archive run,
+12 exposed source cases full/partial + four calendar probes x13:
+76 scenarios, 168 scoped hidden route rows, 23 with consistent
+visible mappings (23 mapping samples, all owner-matched),
+145 missing an edge alternative, zero edgewise-only natively.
+Source cohort 9 rows/2 mappings; calendar 159/21. Rule counts
+and rows with mappings: killing-food 47/6, regulation 47/6,
+mediation 54/8, killing wealth rescue 9/0, food wealth rescue
+2/2, wealth secondary officer 1/0, resource secondary officer
+8/1. No disrupted mapped slots in cohort. Edgewise incompatible
+mapping and actor collapse tested synthetically; exhaustive
+Cartesian replay, source witness parity, input immutability.
+Three new plus hidden access, role flow and killing strategies
+regressions 35/35 pass, 16565.622774 ms, zero failures/skips.
+Tested blobs 7d4bc676bb826c1274cd88ac685e53734e8c43b8 and
+1214094154d4263a0e0459109a1dd35fbf871ff0.
+No full regression, independent classical labels, public API
+changes or proof of functional equivalence. Next compare exact
+matched routes' anchor binding, conditional states and root
+sharing; consolidate research modules before public exposure.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
