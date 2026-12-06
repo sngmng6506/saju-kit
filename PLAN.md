@@ -4022,6 +4022,36 @@ changes or proof of functional equivalence. Next compare exact
 matched routes' anchor binding, conditional states and root
 sharing; consolidate research modules before public exposure.
 
+### T3-30 — context differences in matched hidden/visible routes
+
+At b18159d, c7cd18e..HEAD comparison (57 commits) contains
+PLAN/research changes only. Local T3-29 and expression blobs
+match remote; role-priority 7ef65af0, mechanism 198232b0 and
+root context 1195b7ca match remote. Reuse exact route mappings
+and compare owner mechanism states (mediation uses its own
+conditional status), selected literal action bases/blockers,
+shared uncontested root IDs and mapped anchor option signatures.
+Anchors outside mandatory mappings remain unchanged. No force
+inference, independent supply, policy changes or substitution.
+Actual Node 22.16.0 archive run: prior 76 scenarios, 23 mapping
+samples and 23 owner matches, 11 unchanged states (9 unresolved,
+2 conflicting), 12 changed (4 unresolved to opposed, 8 unresolved
+to conflicting). All 23 root pairs share uncontested root IDs.
+68 directed action comparisons: 30 source bases differ, 45
+blocker lists differ. Fifteen rule matches have equal mapped
+anchor option lists (including empty lists), eight mediation
+matches not applicable. No claim of anchor efficacy or causal
+effect of projection. Two new plus T3-29 three and existing
+role-flow/killing-strategy regressions 30/30 pass, 17240 ms,
+zero fail/skip. Tested blobs 55956c291b11e06c9a7566074cf75a282af5570d
+and 5e65b76cfc2cce87bd0d468fe6ce316998a7256a.
+No full regression, independent source validation, new
+classical policy or consumer change. T3 checkpoint: consolidate
+evidence projections and measure integration cost before any
+public exposure; avoid another layer of repeated projections.
+Prioritize source-backed unresolved preservation, role demand,
+and hidden access gaps over additional counting.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
