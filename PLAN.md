@@ -4211,6 +4211,20 @@ start consumer migration or claim release approval.
 Next obtain exact D7 historical baseline and same-candidate
 full release/consumer receipts; keep rights gate separate.
 
+## M — interpretation capability (active research direction)
+
+The owner redirected the next work toward interpretation rather than
+further release/architecture expansion. See [M roadmap](research/INTERPRETATION-ROADMAP.md).
+M1-M4 prioritize objective-relative adequacy, compound action,
+conditional ten-god function and pattern outcome; M5-M9 extend
+applicability, useful-element synthesis, temporal, domain and overall
+interpretation. Use existing owners and discriminating source cases;
+no new projection without an identifiable interpretation benefit.
+Active: M1-1 R02/K01 baseline and unresolved source question.
+T4-5 release acceptance remains separately open. No code, test,
+source adjudication, decision authority or consumer changes in
+this planning step.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
