@@ -3589,6 +3589,32 @@ and hidden-killing comparison cases; retain unresolved effect.
 Birth-time questionnaire and product scoring remain consumer-side
 future work; do not promote unverified semantic scores.
 
+### T3-16 — hidden killing and hour-completion action context
+
+At 6c9aba4, archive comparison c7cd18e..HEAD (43 commits)
+contains only PLAN and research changes; existing projection blobs
+match remote. Calendar-derived structural probes: 1991-07-12,
+1993-06-19, 1996-02-11, each hour omitted and 12 even-hour
+representatives (Korean default). Not historical birth labels.
+Preserve grounded sourceBasis, targetAccess and contextBlockers
+once per referenced edge in research-only actionEvidence;
+missing metadata remains null. Visible target does not imply
+accessible hidden source. Actual Node v22.16.0 on archive:
+39 charts, 59 comparisons (53 hidden killing, 3 hour-omitted,
+overlapping counts), 303 per-candidate action rows. Each partial
+pair remains observable in all 12 completions for these probes;
+no general monotonicity theorem. All partial states unresolved,
+shared pressure counted once within each candidate, exact
+blocker parity and no input mutation or authority. Native
+hour-sensitivity, existing native comparison, killing-strategies
+and role-demand tests 22/22 pass, 10216 ms, zero fail/skip.
+Tested blobs d234a6e6494d233dcf014a61dcae6b2f067743c2
+and 9b186718b704cf121205515ba9f6109acdd01c14.
+No full suite, independent labels, new classical source review,
+actual efficacy or public engine/consumer change. Next distinguish
+stable observed relation identity from hour-sensitive conditional
+interpretation before considering any public partial-chart API.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

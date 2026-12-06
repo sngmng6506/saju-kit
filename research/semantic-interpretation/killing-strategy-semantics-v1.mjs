@@ -7,7 +7,7 @@ const refKey=r=>key(r?.ruleId,r?.witnessId);
 const edgeMatches=(e,a)=>!!e&&!!a&&e.edgeId===a.actionId&&e.from===a.actorId&&e.to===a.targetId&&e.kind===a.relation&&e.effective===null;
 export function projectKillingStrategySemantics(capacity,supply,review,strategies,demand){
  const base={version:'killing-strategy-semantics-research-v1',selectionAuthority:false,effective:null};
- const empty=status=>({...base,status,food:[],mediation:[],comparisons:[]});
+ const empty=status=>({...base,status,food:[],mediation:[],comparisons:[],actionEvidence:[]});
  const m=projectMediationSemantics(capacity,supply,strategies,demand);
  if(m.status==='invalid-evidence'||!review||review.candidateId!==strategies?.candidateId||strategies.preferredStrategy!==null)return empty('invalid-evidence');
  if(m.status==='out-of-scope')return empty(m.status);
@@ -53,5 +53,17 @@ export function projectKillingStrategySemantics(capacity,supply,review,strategie
  for(const a of food.values())for(const b of contexts.values()){
   if(a.killingId===b.killingId&&a.dayId===b.dayId&&new Set([a.foodId,b.resourceId,a.killingId,a.dayId]).size===4&&!seen.has(key(a.contextId,b.id)))return empty('invalid-evidence');
  }
- return {...base,status:f.status,food:[...food.values()],mediation:m.paths,comparisons};
+ // Preserve existing grounded action context once per referenced edge.
+ // Visible target alone does not establish access to a hidden source.
+ const ids=new Set();
+ for(const p of [...food.values(),...m.paths])for(const id of [...p.actionIds,p.pressureActionId])ids.add(id);
+ for(const c of comparisons)if(c.crossContactActionId!==null)ids.add(c.crossContactActionId);
+ const grounded=new Map(supply.actions.map(a=>[a.edgeId,a]));
+ const actionEvidence=[...ids].map(id=>{
+  const a=grounded.get(id);
+  return {actionId:id,sourceBasis:a.sourceBasis??null,targetAccess:a.targetAccess??null,
+   contextBlockers:Array.isArray(a.contextBlockers)?[...a.contextBlockers]:null,
+   effective:null,selectionAuthority:false};
+ });
+ return {...base,status:f.status,food:[...food.values()],mediation:m.paths,comparisons,actionEvidence};
 }
