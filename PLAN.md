@@ -4052,6 +4052,28 @@ public exposure; avoid another layer of repeated projections.
 Prioritize source-backed unresolved preservation, role demand,
 and hidden access gaps over additional counting.
 
+### T4-1 — research integration audit
+
+At 8189468, remote tree inventory 106 research files (43 non-test
+MJS, 58 tests, 5 JSON), 512075 raw bytes. 58 commits after
+c7cd18e contain only PLAN/research changes. Static relative imports
+of 43 non-test files: 37 internal pairs, 56 src pairs, 9 script
+pairs, no missing relative imports/cycles. 39 local module blob
+prefixes match; four additional remote files inspected. Local
+pack dry-run 326 entries, 386186 compressed bytes, zero research
+entries. No literal src-to-research import observed.
+Five independent hour wrappers imply 65 V10 evaluations (52
+direct, 13 synthesis builds); design target 13, not measured
+speedup. Actual Node 22.16.0 timing for one fixed chart, three
+calls each: sensitivity median 4028.466 ms / 337509 JSON bytes;
+interpretation median 4034.396 ms / 49742 bytes. Command timed
+out before remaining three functions completed; no overall
+runtime or memory estimate. [Integration audit](research/INTEGRATION.md)
+defines owner mapping and T4 gates. No code/policy/API changes,
+full regression or independent labels. Next T4-2 shared
+request-local scenario provider with exact legacy parity;
+reuse existing summary/bundle owners rather than new engines.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
