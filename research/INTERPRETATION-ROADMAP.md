@@ -111,10 +111,10 @@ extend their source-scoped policy rather than add a new layer.
 Keep the prior regression and consumer gates in INTEGRATION.md;
 do not repeat completed checks without changed inputs.
 
-Active next: M2-1 (compound action and shared intervention).
-M1 conditional models and food-family alternative are implemented
-in research scope; actual adequacy and independent validation
-remain open.
+Active next: M2-2 (food-family directional placement objective).
+M2-1 confirms existing K03 and identifies the test-local placement
+condition as the next narrow interpretation target; actual efficacy
+and independent validation remain open.
 
 ## M1-1 — frozen discrimination baseline (completed problem selection)
 
@@ -711,3 +711,91 @@ premise is available, retain conditional alternatives and move
 to another source-supported scope gap rather than add an
 unvalidated priority policy. M1 actual adequacy/independent
 validation remains open.
+
+## M2-1 — shared intervention audit and directional placement contrast
+
+Electronic source review 2026-12-06, not independent adjudication:
+- https://changxianyi.com/guji/ziping/nlc-continuation-text-review-20261005/pianguan/
+  paragraph 06, Zhou: wealth removes resource obstruction to output
+  while supplying insufficient killing. The printed-witness transcription
+  notes variants concerning the resource/甲 wording. Do not infer
+  that the two actual effects hold from the four edges.
+- https://changxianyi.com/guji/ziping/nlc-continuation-text-review-20261005/shishen/
+  paragraph 12, Liu: an exception for wealth before killing with
+  food intervening. The source explicitly describes non-support of
+  killing in that context; positional observation alone does not
+  establish the actual non-support predicate. Paragraph 10 retains
+  whole-chart context for protection by wealth. These are exposed
+  sources already discussed in E2, not newly independent evidence.
+
+Existing owners: observeKillingWealthDualRole and assessKillingWealth
+(K03) already bind one wealth occurrence to exact resource
+restraint and killing supply, with separate favorable/adverse
+objectives. joint-rescue-obligations and joint-preservation keep
+shared intervention and target-specific preservation distinct.
+Do not duplicate any of these owners. M1-K01-2 binds food protection
+to the same resource used by mediation; actual retained function
+is unresolved, even when the same wealth restraint is observed.
+
+Actual Node 22.16.0 archive replay, 7 chart inputs x complete/partial,
+14 scenarios, all V10 integrity consistent. Inputs:
+Zhou 戊戌 甲子 丁未 庚戌; Liu 癸酉 辛酉 己卯 乙亥;
+reverse 乙亥 辛酉 己卯 癸酉; nonintervening 辛酉 癸酉 己卯 乙亥;
+Chang 辛卯 辛卯 癸酉 己未; Tuo 壬辰 甲辰 丙戌 戊戌;
+synthetic wealth 丁卯 辛卯 癸酉 己未. Permutations and synthetic
+control are structural inputs, not calendar-verified births.
+Zhou full has one K03 exact dual role (hour wealth, month
+resource, year hurting officer, hidden month 癸 killing).
+Objective states restoration conflicting, insufficient-killing
+supply unresolved, dangerous reinforcement unresolved.
+Partial has no dual role. Across Chang/Tuo/synthetic, existing
+transition counts 2/0, 4/1, 1/0; one synthetic same-threat wealth
+rescue exactly targets the resource required by mediation.
+No evidence of actual incompatibility or preservation.
+
+The discriminating scope gap is the food-family positional
+exception (E2-2 already noted, test-local only). For each native
+food-wealth witness with visible food and wealth, join visible
+killing on exact grounded actions food->wealth generate,
+wealth->killing generate, food->killing control. Read the
+wealth->killing locality relation order and exact intervenor.
+Liu, reverse, nonintervening full charts each have two candidate-local
+triads (principal/projected; not independent actor sets). Liu
+source-before-target and food intervenes; reverse source-after-target
+and food intervenes; nonintervening source-before-target but
+food does not intervene. All 18 action observations (6 triads x 3)
+have unresolved generation screen and null effective; locality
+effect null. Source basis in the same edge order for all triads:
+no-screened-source-basis, direct-root-observed, no-screened-source-basis.
+Only Liu's two triads match the exact directional placement
+condition. All seven partial scenarios have zero complete visible
+triads; this does not oppose the exception. No general beneficial
+effect is opposed merely by failing the placement match.
+
+Existing food-placement-v1.test.mjs already validates that exact
+condition; no new test module or runtime rule added in M2-1.
+Actual execution:
+node --test research/semantic-interpretation/food-placement-v1.test.mjs research/semantic-interpretation/food-role-transition-v1.test.mjs test/pattern-outcome-role-priority.test.mjs
+21/21 pass, 2147.437496 ms, no failure/skip/cancel.
+Local test blobs match remote: 5f07dadf5a9410556418226caa7ab7c85af6a45b,
+baab6b44acf422de4e7f6b27f56c8d0f90ec9040,
+054a09f57d05873c32d53a8ef67b654137754e6d.
+Compound motif owner 7daa71fcad917ac50e045116db5872b8a936833b,
+role priority 7ef65af017bbd668984d12ec8d0e6dd116c86228,
+grounded supply 2cd5901b199ebf506f530263f0c51bb713c1d166,
+food transition cd8d7971c5fff32d0c81365d0fc5d23833f6c8ff
+match prior/remote owner blobs. No full regression or independent labels.
+
+Next M2-2: turn the existing food-placement predicate into a narrow
+source-scoped conditional food-family objective, if no current owner
+already supplies it. Reuse native food-wealth witness and locality
+owner rather than another graph. Expose the ordinary wealth-to-killing
+pressure review and the directional exception separately. The
+observable discriminator is source-clause applicability (matched,
+not matched, partial unknown), not actual blocked supply. Actual
+required food function, controlled killing pressure, effective
+food-wealth supply, noninterference and preservation remain open.
+Reverse/nonintervening controls are outside the narrow exception,
+not proved harmful; use distinct candidate/actor bindings, do not
+merge principal/projected candidates or change the family.
+No arbitrary effect ranking, runtime promotion or consumer change.

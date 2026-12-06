@@ -4370,6 +4370,27 @@ change. Next M2-1 existing joint/argument owner audit and
 source-grounded discriminator for exact shared intervention;
 M1 adequacy/validation open.
 
+### M2-1 — shared intervention and directed food placement
+
+Rechecked electronic 論偏官 Zhou and 論食神 Liu. Existing K03
+already expresses exact wealth restraint and killing supply;
+joint preservation keeps target-specific conditions. No duplicate
+owner. Actual Node 22.16.0 14 complete/partial scenarios:
+Zhou full one dual role (restoration conflicting, two supply
+objectives unresolved); Chang/Tuo/synthetic transition contexts
+2/0, 4/1, 1/0, only synthetic has same-resource rescue.
+Liu/reverse/nonintervening full each 2 food-wealth-killing
+triads; same 3 relations, only Liu's 2 match directed placement
+clause. All action effects and locality effects null; no complete
+visible triad in partial inputs. Existing placement/transition/
+role-priority tests 21/21 pass, 2147.437496 ms, zero fail/skip,
+exact local test blobs verified. No new runtime rule or tests.
+[Sources and replay scope](research/INTERPRETATION-ROADMAP.md#m2-1--shared-intervention-audit-and-directional-placement-contrast).
+Next M2-2 source-scoped food-family positional alternative using
+existing locality and native witness owners; applicability is
+not efficacy, outside exception is not harm. Independent
+validation/full regression and release gates remain open.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
