@@ -3956,6 +3956,38 @@ Next compare hidden-slot projections vs same-element different
 stem membership and disruption in source-grounded cases;
 do not promote aggregate graph pressure into individual action.
 
+### T3-28 — exact hidden expression versus aggregate alternatives
+
+At 77abfac, c7cd18e..HEAD comparison (55 commits) shows only
+PLAN/research changes. Local archive hidden access, root, grounded
+supply and role capacity owner blobs match remote: c7508913,
+1195b7ca, 2cd5901b, fda576b1. Research-only projection retains
+exact non-day visible stem matches, same-element other stems,
+day-reference match separately, root slot state, seasonal and
+root axes of hidden and projected visible occurrences. Missing
+hour is unknown for absent observations. Refine existing aggregate
+alternativeVisibleActionIds into exact literal endpoint alternatives;
+check union parity, no automatic substitution, access or effect.
+Actual Node 22.16.0 archive run: 12 exposed source cases x full/
+partial (24 scenarios), four previous date probes x13 (52);
+790 hidden slot rows (130 partial), exact-only 217, exact and
+other 24, other-only 134, no external projection observed 415;
+79 day-reference matches, 212 clash/competing formation exposed.
+4914 hidden literal relations: 808 exact-endpoint alternatives,
+156 aggregate-only, 3950 none observed. Aggregate-only 156/964
+of relations with node-level alternative; not a population
+estimate or evidence of an error in the existing aggregate owner.
+Three new plus 23 existing hidden-access/root-context/supply
+tests 26/26 pass, 15829.841604 ms, zero fail/skip. Independent
+literal endpoint replay, owner parity and forged projection/
+omitted node alternative rejection. Tested blobs
+540e55c04512617165bb49dfef95b7adda72b474 and
+294f2c5a9796303dc56f8724f49c1daf229db4b8.
+No full regression, independent classical labels or effective
+hidden access. Existing policy/API unchanged. Next use exact
+endpoint alternative inventory in selected rescue paths;
+review disruption/seasonal scope without granting equivalence.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
