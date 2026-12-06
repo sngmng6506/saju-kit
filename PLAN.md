@@ -4287,6 +4287,27 @@ production policy, independent labels or full regression.
 Next M1-4 grounded premise discrimination gate; if not identifiable,
 retain boundary and advance to K01 rather than another projection.
 
+### M1-4 — R02 adequacy boundary; K01 cross-family gap
+
+Actual Node 22.16.0, relevant owner blobs match remote, runtime
+src/test trees unchanged. Five exposed charts x full/partial:
+10 scenarios, 22 R02 objective rows (17 unresolved, 3 opposed,
+2 conflicting), all required conditions unresolved. Eleven unique
+candidate-local controller contacts, 27 literal incoming output
+actions (6 visible, 21 hidden; all generation screens unresolved);
+27 alternative resource observations all hidden-access-review
+and shared root/context/donor, no independent supply or substitution.
+No justified new actual adequacy predicate; M1-5 independent
+validation blocked. Record R02 boundary rather than duplicate
+projections. Additional six scenarios Chang/He/Tuo full/partial:
+Chang full food candidate with two food-owl witnesses and two
+literal killing-resource-day paths, but roleFlow/K01 scope excludes
+food family. Exact killing anchor guard also prevents naive extension.
+Existing source fixture marks this cross-family gap; no fresh source
+review. [M1-4 evidence](research/INTERPRETATION-ROADMAP.md#m1-4--grounded-discriminator-boundary-shift-to-k01-family-scope).
+Next M1-K01-1 source verification and food-family alternative
+objective definition. No new policy, test suite or consumer change.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

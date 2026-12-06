@@ -111,9 +111,9 @@ extend their source-scoped policy rather than add a new layer.
 Keep the prior regression and consumer gates in INTEGRATION.md;
 do not repeat completed checks without changed inputs.
 
-Active next: M1-4 (grounded premise discrimination gate).
-M1-3 signed conditional models tested; actual adequacy and
-independent source adjudication remain open.
+Active next: M1-K01-1 (food-family transition to mediation).
+R02 adequacy is bounded by unavailable premises; independent
+validation remains open. Preserve M1-3 conditional model.
 
 ## M1-1 — frozen discrimination baseline (completed problem selection)
 
@@ -396,3 +396,79 @@ exact conditional explanations under explicitly named assumptions,
 not new categorical judgments. If no grounded discriminator
 exists, retain the formal boundary and advance to K01.
 No promotion merely because the truth table passes.
+
+## M1-4 — grounded discriminator boundary; shift to K01 family scope
+
+Actual Node 22.16.0 archive replay, runtime candidate remains c6df901
+(remote src/test trees unchanged). Local relevant owner blobs match
+resource demand 3b1f10bd, role priority 7ef65af0, role demand
+1caad158, grounded supply 2cd5901b, role flow 71b6df29,
+rules c758f243, efficacy review 1d711258e and argumentation 859c65d6.
+Five previously exposed charts (Wang, Zhexi, Niu, combined wealth,
+peer preservation) x complete/partial, ten scenarios. Existing V10
+integrity consistent. Inspect candidate.rolePriority.resourceDemandConditions
+contexts restricted to R02, deduplicate exact wealthControl edge per
+candidate within each scenario; read the exact resource and controller
+from existing resourceSupplyContext and groundedSupply, and enumerate
+literal generation actions from food/hurting actors to that controller.
+No actor remapping or new hypothesis promotion.
+
+22 objective rows: 17 unresolved, 3 opposed, 2 conflicting, zero
+supported; all unprovedConditions unresolved, preservation/effective
+null. Eleven candidate-local unique control contacts. Across contacts
+27 incoming output-generation observations (6 visible, 21 hidden;
+repetition across candidate/target contexts retained), source bases
+16 hidden-access-review, 4 direct-root-observed, 6 partial,
+1 indirect-path-context-review. All 27 generation screens unresolved.
+27 alternative resource observations across the same contacts:
+all hidden-access-review; all share at least one observed root,
+context root or donor node; all independentSupplyConfirmed and
+substitutionConfirmed null. Do not equate counts with independent
+paths, or absence of a supported screen with proof of failure.
+Wang's visible wealth directRoot.state false is a structural root
+observation, not a classical lightness label. No actual A_i, Q_i,
+C, P, E or loss attribution established by these probes. The
+existing owner deliberately does not establish them, so no new R02
+runtime decision rule is justified. M1-3 logical model remains
+hypothetical. The independent-validation gate M1-5 is blocked;
+R02 work reaches a documented boundary, not a capability gain.
+
+### Next tractable question: food-family transition to mediation
+
+Replayed existing Chang, He and Tuo fixture charts complete/partial
+(six additional scenarios; all consistent). Chang
+(辛卯 辛卯 癸酉 己未) has only the food candidate principal:을,
+monthly food anchor hidden:month:을. Two exact food-owl damage
+witnesses, visible:year and visible:month as resource actors.
+Both full and partial K01 policy are out-of-scope. Full roleFlow
+mediationContexts empty, even though groundedSupply includes the
+two literal three-edge contexts:
+visible:hour -> visible:year -> visible:day and
+visible:hour -> visible:month -> visible:day (generate),
+with visible:hour -> visible:day (control).
+Also hidden:month:을 -> visible:hour control and both visible
+resources -> hidden:month:을 control are observed. All effective
+values null. Hidden food access remains unresolved. This is not
+an efficacy verdict. In contrast He full has four candidate-local
+mediation contexts across two killing candidates; Tuo full has
+one same-anchor food/mediation comparison; Tuo partial has one
+mediation, no food witness. Native observeRouteFlow requires
+family killing and killing monthly anchor; assessKillingStrategies
+also requires family killing. Food family rules contain only food
+wealth/food owl/wealth rescue. Simply removing a family guard
+would be incorrect: food anchor is not a killing anchor.
+
+The existing source fixture already records Chang as a
+cross-family-scope-gap and Xu's transition interpretation; this
+step did not newly verify the primary passage. This is a concrete
+missing interpretive objective, unlike another supply projection.
+Next M1-K01-1: verify 論食神 and 論偏官 source scope, distinguish
+abandoning food use from protecting food, and define the smallest
+source-scoped alternative interpretation of a food candidate with
+killing-resource mediation. Bind exact food anchor, killing, resource
+and day, preserve hidden access and unresolved operation. No forced
+family switch or synthetic killing candidate. Compare against
+existing food-owl threat and its exact wealth rescue; check competing
+objectives and negative cases before implementation. Advance only
+if the source justifies the added objective. No independent labels,
+new code, software test suite or consumer changes in M1-4.
