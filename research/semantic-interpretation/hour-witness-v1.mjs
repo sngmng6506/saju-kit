@@ -1,12 +1,9 @@
 // Research-only structural witness identity, not effective classical action.
-import {hourPillar} from '../../src/core/calendar.js';
-import {validateNatalPillars} from '../../src/core/natal.js';
-import {analyzePatternOutcomeV10,PATTERN_OUTCOME_V10_VERSION} from '../../src/index.js';
+import {collectHourProjections} from './hour-scenarios-v1.mjs';
 const key=JSON.stringify;
 const sorted=xs=>xs.map(key).sort().map(x=>JSON.parse(x));
 const fail=()=>{throw new Error('Invalid witness evidence');};
-function observe(pillars){
- const r=analyzePatternOutcomeV10({saju:{pillars},birthBasis:'verified-chart',policy:PATTERN_OUTCOME_V10_VERSION});
+export function projectHourWitnessScenario(pillars,r){
  if(r.selectionAuthority!==false||r.integrity?.status!=='consistent')fail();
  const partial=pillars.hour===null;
  const p=r.decisionReview.conditionalInterpretation;
@@ -55,11 +52,7 @@ function observe(pillars){
  }
  return rows;
 }
-export function analyzeHourWitnessResearch({saju,birthBasis}={}){
- const pillars=validateNatalPillars(saju);
- if(pillars.hour!==null||birthBasis!=='verified-chart')throw new Error('Verified fixed three pillars with missing hour required');
- const partial=observe(pillars),hours=Array.from({length:12},(_,i)=>hourPillar(pillars.day.stem,i*2));
- const complete=hours.map(hour=>observe({...pillars,hour}));
+export function finishHourWitness({hours,partial,complete}){
  const ids=new Set([...partial.keys(),...complete.flatMap(x=>[...x.keys()])]);
  const rows=[...ids].sort().map(id=>{
   const variants=new Map();
@@ -71,4 +64,8 @@ export function analyzeHourWitnessResearch({saju,birthBasis}={}){
    variants:[...variants].map(([k,branchIndices])=>({context:JSON.parse(k),branchIndices})),effective:null,selectionAuthority:false};
  });
  return {version:'hour-witness-research-v1',scope:'fixed-three-pillar-structural-witnesses',completionBranches:hours.map(h=>h.branch),rows,effective:null,selectionAuthority:false};
+}
+
+export function analyzeHourWitnessResearch(args){
+ return finishHourWitness(collectHourProjections(args,{witness:projectHourWitnessScenario}).projections.witness);
 }

@@ -34,8 +34,11 @@ export function summarizeRescueCoverage(witnesses){
    resolutionConfirmed:null,selectionAuthority:false};
  });
 }
-export function analyzeHourRescueCoverageResearch(args){
- const w=analyzeHourWitnessResearch(args);
+export function finishHourRescueCoverage(w){
  return {version:'hour-rescue-coverage-research-v1',scope:w.scope,completionBranches:w.completionBranches,
   threats:summarizeRescueCoverage(w),effective:null,selectionAuthority:false};
+}
+
+export function analyzeHourRescueCoverageResearch(args){
+ return finishHourRescueCoverage(analyzeHourWitnessResearch(args));
 }

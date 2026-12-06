@@ -111,3 +111,34 @@ Known limitations: this audit inventories all research modules and
 static dependencies but does not re-run all 58 research test files.
 Independent classical labels and empirical prediction validation
 remain absent. Source distribution clearance remains a separate gate.
+
+## T4-2 implementation checkpoint
+
+Research entry point: `semantic-interpretation/hour-analysis-v1.mjs`.
+
+```js
+import { getSaju } from '../src/index.js';
+import { analyzeHourBundleResearch } from './semantic-interpretation/hour-analysis-v1.mjs';
+
+const saju = getSaju({ y: 1991, m: 7, d: 12 });
+const report = analyzeHourBundleResearch({
+  saju, birthBasis: 'verified-chart',
+  modules: ['sensitivity', 'interpretation', 'witness', 'rescueCoverage', 'jointCoverage']
+});
+```
+
+Omitting modules requests all five. Nonempty, unique known module
+IDs only. Results use canonical module order and retain each legacy
+contract. Partial plus 12 structural hours; no civil-time inference,
+no inferred birth hour, no new authority. Rescue-only implicitly
+computes witness projection without returning it. Pattern-only
+requests skip synthesis. Execution counters count completed
+request-local owner builds, not nested function invocations.
+Original five entry points remain usable independently.
+
+Two-chart pre-refactor byte parity and full V10 owner parity over
+26 scenarios verified; old-output digests recorded in integration
+tests. All five requested together: 65 to 13 V10 builds. Preliminary
+sequential timings in PLAN, not controlled latency measurements.
+T4-3 still needs repeated same-workload timing, memory and payload
+measurements. Research-only, not part of package exports.

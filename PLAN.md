@@ -4074,6 +4074,36 @@ full regression or independent labels. Next T4-2 shared
 request-local scenario provider with exact legacy parity;
 reuse existing summary/bundle owners rather than new engines.
 
+### T4-2 — shared hour scenario execution
+
+At 91517d2, c7cd18e..HEAD comparison (59 commits) shows no
+production changes. Split the five research hour wrappers into
+scenario projections and existing finishers; retain their exact
+result contracts. A request-local provider processes partial plus
+12 structural completions once; raw V10/synthesis payloads are
+not accumulated across hours. New analyzeHourBundleResearch
+selects modules in fixed order, reuses witness for rescue coverage,
+avoids synthesis when interpretation is absent and isolates the
+mutable rescue result from witness output. No persistent cache.
+Actual Node 22.16.0 comparison against copies of the five
+unmodified 91517d2 wrappers (matching original blobs), two
+calendar probes 1991-07-12 and 1996-02-11: all ten serialized
+results byte-identical, 26 full owner V10 JSON comparisons equal
+between standalone V10 and synthesis bundle. 65 to 13 V10
+builds for all five modules; 13 synthesis builds in both paths.
+Single sequential wall time samples old/new 20086.747/3920.714
+ms and 8631.601/1755.727 ms. Not a controlled benchmark or
+memory claim. Four new tests including old-output SHA256
+fixtures, selected modules, no synthesis, immutability,
+independent result mutation and invalid input. Six hour test
+files 29/29 pass, 84023.121 ms; after sparse module array
+guard, new four tests 4/4 pass, 11176.968 ms. Zero failures/skips.
+Final changed blobs f55b3c98, 64454a88, f006ec18, 47dfe26a,
+f2e51bee, d6fecbbb, 528047a8, 26511b48 match local.
+No full regression, public API, policy or consumer changes.
+Next T4-3 controlled repeated benchmark with memory and
+serialized size, same workload, parity and subset measurement.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

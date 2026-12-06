@@ -1,7 +1,5 @@
 // Research-only projection of the existing joint allocation owner.
-import {hourPillar} from '../../src/core/calendar.js';
-import {validateNatalPillars} from '../../src/core/natal.js';
-import {analyzePatternOutcomeV10,PATTERN_OUTCOME_V10_VERSION} from '../../src/index.js';
+import {collectHourProjections} from './hour-scenarios-v1.mjs';
 const key=r=>JSON.stringify([r.ruleId,r.witnessId]);
 const fail=()=>{throw new Error('Invalid joint allocation evidence');};
 function summarizeSearch(search,threats,supports){
@@ -34,15 +32,14 @@ export function summarizeJointCandidate(j){
  return {candidateId:j.candidateId,status:j.status,threatCount,coveredThreatCount,supportCount:j.supports.length,
   allThreatsHaveObservedAlternative:threatCount?coveredThreatCount===threatCount:null,modes,selectionAuthority:false,resolutionConfirmed:null};
 }
-export function analyzeHourJointCoverageResearch({saju,birthBasis}={}){
- const pillars=validateNatalPillars(saju);
- if(pillars.hour!==null||birthBasis!=='verified-chart')throw new Error('Verified fixed three pillars with missing hour required');
- const observe=hour=>{
-  const r=analyzePatternOutcomeV10({saju:{pillars:{...pillars,hour}},birthBasis,policy:PATTERN_OUTCOME_V10_VERSION});
-  if(r.selectionAuthority!==false||r.integrity?.status!=='consistent')fail();
-  return r.efficacyReview.mechanismReview.candidates.map(c=>summarizeJointCandidate(c.joint));
- };
- const hours=Array.from({length:12},(_,i)=>hourPillar(pillars.day.stem,i*2));
- return {version:'hour-joint-coverage-research-v1',scope:'fixed-three-pillar-joint-allocation-samples',partial:observe(null),
-  completions:hours.map(hour=>({branch:hour.branch,candidates:observe(hour)})),selectionAuthority:false,resolutionConfirmed:null};
+export function projectHourJointScenario(_pillars,r){
+ if(r.selectionAuthority!==false||r.integrity?.status!=='consistent')fail();
+ return r.efficacyReview.mechanismReview.candidates.map(c=>summarizeJointCandidate(c.joint));
+}
+export function finishHourJointCoverage({hours,partial,complete}){
+ return {version:'hour-joint-coverage-research-v1',scope:'fixed-three-pillar-joint-allocation-samples',partial,
+  completions:hours.map((hour,i)=>({branch:hour.branch,candidates:complete[i]})),selectionAuthority:false,resolutionConfirmed:null};
+}
+export function analyzeHourJointCoverageResearch(args){
+ return finishHourJointCoverage(collectHourProjections(args,{jointCoverage:projectHourJointScenario}).projections.jointCoverage);
 }

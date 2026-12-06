@@ -1,12 +1,9 @@
 // Research only: type-level coverage, not occurrence identity or effectiveness.
-import {hourPillar} from '../../src/core/calendar.js';
-import {validateNatalPillars} from '../../src/core/natal.js';
-import {buildSynthesisBundle,USEFUL_ELEMENT_SYNTHESIS_VERSION} from '../../src/features/useful-element/synthesis.js';
+import {collectHourProjections} from './hour-scenarios-v1.mjs';
 const key=x=>JSON.stringify(x);
 const sorted=xs=>[...new Set(xs)].sort();
 const fail=()=>{throw new Error('Invalid or unavailable interpretation evidence');};
-function observe(pillars){
- const {pattern,result}=buildSynthesisBundle({saju:{pillars},birthBasis:'verified-chart',policy:USEFUL_ELEMENT_SYNTHESIS_VERSION});
+export function projectHourInterpretationScenario(pillars,pattern,result){
  const p=pattern.decisionReview.conditionalInterpretation,s=result.selectionReview.conditionalInterpretation;
  const status=pillars.hour===null?'partial':'conditional';
  if(p.status!==status||s.status!==status||p.selectionAuthority!==false||s.selectionAuthority!==false||p.selectedPattern!==null||p.formed!==null||p.broken!==null||p.rescued!==null||s.usefulElement!==null||s.selectedMethod!==null||s.favorableElements!==null||s.unfavorableElements!==null)fail();
@@ -53,13 +50,13 @@ function summarize(partial,complete){
    typeStateInvariant:observedCount===12?variants.size===1:null};
  });
 }
-export function analyzeHourInterpretationResearch({saju,birthBasis}={}){
- const pillars=validateNatalPillars(saju);
- if(pillars.hour!==null||birthBasis!=='verified-chart')throw new Error('Verified fixed three pillars with missing hour required');
- const partial=observe(pillars),hours=Array.from({length:12},(_,i)=>hourPillar(pillars.day.stem,i*2));
- const complete=hours.map(hour=>observe({...pillars,hour}));
+export function finishHourInterpretation({hours,partial,complete}){
  const meta=({rows,...rest})=>rest;
  return {version:'hour-interpretation-research-v1',scope:'fixed-three-pillar-type-coverage',
   completionBranches:hours.map(h=>h.branch),partial:meta(partial),completions:complete.map(meta),
   rows:summarize(partial,complete),selectionAuthority:false,selectedPattern:null,usefulElement:null,effective:null};
+}
+
+export function analyzeHourInterpretationResearch(args){
+ return finishHourInterpretation(collectHourProjections(args,{interpretation:projectHourInterpretationScenario},true).projections.interpretation);
 }

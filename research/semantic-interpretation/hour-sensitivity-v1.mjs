@@ -1,16 +1,13 @@
 // Research-only fixed-three-pillar completion sensitivity. Counts are not probabilities.
-import {hourPillar} from '../../src/core/calendar.js';
-import {validateNatalPillars} from '../../src/core/natal.js';
-import {analyzePatternOutcomeV10,PATTERN_OUTCOME_V10_VERSION} from '../../src/index.js';
+import {collectHourProjections} from './hour-scenarios-v1.mjs';
 
 const hours=Array.from({length:12},(_,i)=>i*2);
 const key=x=>JSON.stringify(x);
 const fail=()=>{throw new Error('Incomplete or invalid hour sensitivity evidence');};
 const fields=['foodStatus','mediationStatus','weakDayMediationStatus','interferenceStatus','simultaneousStatus','preferenceHypothesis'];
 
-function inventory(pillars){
+export function projectHourSensitivityScenario(pillars,r){
  const partial=pillars.hour===null;
- const r=analyzePatternOutcomeV10({saju:{pillars},birthBasis:'verified-chart',policy:PATTERN_OUTCOME_V10_VERSION});
  const e=r.efficacyReview,m=e?.mechanismReview;
  if(e?.status!==(partial?'partial':'diagnostic')||e.selectionAuthority!==false||e.effective!==null||m?.groundedSupply?.status!==e.status)fail();
  // Occurrence IDs alone are not cross-chart identities: visible:hour can
@@ -64,15 +61,14 @@ function summarize(partial,complete){
 
 // Caller must establish the three pillars independently of the missing time.
 // No date, civil time, calendar boundary, inferred birth time or real efficacy.
-export function analyzeHourSensitivityResearch({saju,birthBasis}={}){
- const pillars=validateNatalPillars(saju);
- if(pillars.hour!==null||birthBasis!=='verified-chart')throw new Error('Verified fixed three pillars with missing hour required');
- const partial=inventory(pillars);
- const completions=hours.map(h=>hourPillar(pillars.day.stem,h));
- const complete=completions.map(hour=>inventory({...pillars,hour}));
+export function finishHourSensitivity({hours:completions,partial,complete}){
  return {version:'hour-sensitivity-research-v1',scope:'fixed-three-pillar-structural-completions',
   completionBranches:completions.map(h=>h.branch),completionCount:12,
   actions:summarize(partial.actions,complete.map(x=>x.actions)),
   killingComparisons:summarize(partial.comparisons,complete.map(x=>x.comparisons)),
   effective:null,selectionAuthority:false};
+}
+
+export function analyzeHourSensitivityResearch(args){
+ return finishHourSensitivity(collectHourProjections(args,{sensitivity:projectHourSensitivityScenario}).projections.sensitivity);
 }
