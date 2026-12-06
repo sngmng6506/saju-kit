@@ -3566,6 +3566,29 @@ coverage remain to be audited. No competition/coexistence or net
 relief confirmation, public API or consumer changes. Next native
 fixture replay and explicit comparison inventory completeness.
 
+### T3-15 — native K01 comparison coverage and missing-row rejection
+
+At d095ed3, archive comparison c7cd18e..HEAD shows only PLAN and
+research additions. Actual Node v22.16.0 on extracted c7cd18e
+archive, with exact remote module blobs 42bed24f, 5684f6e3 and
+120f02f8 before change. 12 exposed development charts x complete/
+partial, 45 candidate reviews (7 diagnostic, 7 partial, 31
+out-of-scope), 3 food and 8 mediation instances, 1 same-anchor
+comparison, no partial or hidden-killing comparison. Native
+projection preserves exact action IDs, shared pressure, cross
+contact, conditional states and non-authority. Found missing
+comparison rows silently accepted by research projection; require
+every distinct same-anchor pair already enumerated by the owner.
+Native deletion mutation now rejects. Tested module blob
+f7e203d574e07360f4a3444402b66c4a287b1d74 and new native test blob
+ec6736af5bbb222f9b5c64ec18230fdb3fc4b872. Native test plus existing
+killing-strategy and role-demand tests 21/21 pass, 2903 ms,
+zero fail/skip. No full suite, independent labels, new efficacy
+or public engine/consumer changes. Next prioritize actual partial
+and hidden-killing comparison cases; retain unresolved effect.
+Birth-time questionnaire and product scoring remain consumer-side
+future work; do not promote unverified semantic scores.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

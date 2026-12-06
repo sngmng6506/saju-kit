@@ -48,5 +48,10 @@ export function projectKillingStrategySemantics(capacity,supply,review,strategie
   if(c.interferenceStatus!==(f.status==='partial'?'partial':c.crossContact?'contact-'+c.crossContact.status:'contact-not-observed')||![...states,'interference-review'].includes(c.simultaneousStatus))return empty('invalid-evidence');
   comparisons.push({foodContextId:a.contextId,mediationContextId:b.contextId,sharedPressureActionId:a.pressureActionId,crossContactActionId:c.crossContact?.edgeId??null,foodStatus:c.foodStatus,mediationStatus:c.mediationStatus,weakDayMediationStatus:c.weakDayMediationStatus,interferenceStatus:c.interferenceStatus,simultaneousStatus:c.simultaneousStatus,preferenceHypothesis:c.preferenceHypothesis,unresolvedRequirements:[...c.unresolvedRequirements],competitionConfirmed:null,coexistenceConfirmed:null,pressureReliefConfirmed:null,effective:null,selectionAuthority:false});
  }
+ // The owner enumerates every distinct same-anchor pair. A missing row
+ // must not silently turn a comparable strategy into an isolated path.
+ for(const a of food.values())for(const b of contexts.values()){
+  if(a.killingId===b.killingId&&a.dayId===b.dayId&&new Set([a.foodId,b.resourceId,a.killingId,a.dayId]).size===4&&!seen.has(key(a.contextId,b.id)))return empty('invalid-evidence');
+ }
  return {...base,status:f.status,food:[...food.values()],mediation:m.paths,comparisons};
 }
