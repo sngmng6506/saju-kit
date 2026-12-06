@@ -3855,6 +3855,41 @@ or public policy changes. Next broaden direct-clause native coverage
 and bind signed evidence to each requirement without assuming that
 a shared effective intervention preserves every target.
 
+### T3-25 — exact rescue obligation argument binding
+
+At fe9fa07, c7cd18e..HEAD comparison (52 commits) shows only
+PLAN/research changes. Reuse T3-24 obligations and existing
+argumentReview owner; replay evaluateArguments and check judgment
+parity before binding exact visible directed control structural
+and actual-effect propositions. Structural dominance is not
+actual control or target preservation. Hidden/group actions
+outside visible scope remain explicitly unbound; no automatic
+preservation evidence or effect-sign transfer.
+Actual Node 22.16.0 archive run, local T3-24 blob
+7b3bf49978a15c0e5e21d9d4da78eee9587f54ee, intervention
+952ca09dc523fe70733183cb5a506bd2312954e6, argumentation
+859c65d6cd2972d65e1040d9f70688b83f354073, mechanism
+198232b0c6052de8934cc901554f14064524b4c4 match remote.
+Four previous dates x 13 plus existing officer same-obstacle
+fixture full/partial (丁卯 辛酉 甲子 癸酉): 54 scenarios, 60
+allocation samples across modes, 36 rescue occurrences including
+8 direct officer-resource, 76 deduplicated per-sample requirements.
+20 exact control argument bindings (8 supported, 12 unresolved
+structural judgments), 56 preservation obligations unmapped;
+all actual requirements unresolved, no native opposed/conflicting
+bindings in these probes. Six new and existing argumentation/
+mechanism tests 73/73 pass, 22364.960895 ms, zero fail/skip.
+Negative tests reject altered owner judgment and foreign effect
+reference; input immutability and exact owner parity checked.
+Tested blobs 6a646455731b19a88a23cb139f2d5a1357b55e4d and
+e3641d4f779bce30a185d90a2492180e6156405c.
+No full regression, new source adjudication, actual efficacy,
+public engine or consumer changes. Next audit existing
+pressureDependencyReview, interposition and conditionalJoint
+owners for exact target-specific preservation propositions before
+adding any new inference; require direct source evidence for
+bridging structural findings to role preservation.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
