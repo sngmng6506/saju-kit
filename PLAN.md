@@ -4225,6 +4225,27 @@ T4-5 release acceptance remains separately open. No code, test,
 source adjudication, decision authority or consumer changes in
 this planning step.
 
+### M1-1 — objective-relative adequacy discrimination baseline
+
+Actual Node 22.16.0 at cbee450, archive src aa9703f0 and
+test d85d59b6 exact tree parity with runtime c6df901.
+Existing 12 exposed role-policy cases x complete/partial:
+24 scenarios, 45 candidates. 12 R02 objectives (9 unresolved,
+1 opposed, 2 conflicting), 2 K02 (both conflicting), 3 K01
+food (2 unresolved, 1 opposed), 8 K01 mediation (all unresolved).
+All 25 effects null; one K01 comparison has no preference.
+Frozen full V10 digest over ordered case/partial/hash rows
+eaf9171aeb775f55cddfff2d6bb59c0d51da1995d129913ef39f394527fd61fd.
+Select R02 first: source-level moderation vs injury requires
+post-intervention preservation, not strong-day or dominance
+alone. Wang hidden resource moderation unresolved, injury
+opposed; Zhexi both unresolved; He resource candidate visible
+contact both conflicting. Source fixture reading is chart-level,
+not exact hidden-contact authority. See [M1 baseline and replay](research/INTERPRETATION-ROADMAP.md#m1-1--frozen-discrimination-baseline-completed-problem-selection).
+No new tests, primary text adjudication, independent labels,
+policy or consumer changes. Next M1-2 source verification and
+scope-matched discriminating case; stop if no new predicate.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

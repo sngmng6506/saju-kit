@@ -111,6 +111,108 @@ extend their source-scoped policy rather than add a new layer.
 Keep the prior regression and consumer gates in INTEGRATION.md;
 do not repeat completed checks without changed inputs.
 
-Active next: M1-1 (R02/K01 discriminating question and existing
-owner baseline). This document is a proposed engineering research
-plan, not a source adjudication or test run.
+Active next: M1-2 (R02 source verification and discriminating
+preservation contrast). The M1-1 baseline below is executed;
+new source adjudication and policy are pending.
+
+## M1-1 — frozen discrimination baseline (completed problem selection)
+
+Runtime candidate c6df901; at cbee450, only documentation changed
+since that candidate. Actual Node v22.16.0 archive replay matched
+remote src tree aa9703f033c935f55bcd341995c295242024b0ab and
+test tree d85d59b62c4256ed974afdec5845b60b98fc75fe.
+Existing development fixture blob b56b92bc78fec4a987edae6c77dafe9d63e50dcc.
+12 exposed charts, each complete then partial, fixture order;
+24 scenarios, 45 candidate observations. Counts are per candidate
+and objective/path, not independent charts or actual effects.
+
+| Owner objective/path | Unresolved | Opposed | Conflicting | Supported |
+| --- | ---: | ---: | ---: | ---: |
+| R02 required-resource-injury | 4 | 1 | 1 | 0 |
+| R02 excess-resource-moderation | 5 | 0 | 1 | 0 |
+| K02 required-food-control-obstruction | 0 | 0 | 1 | 0 |
+| K02 excess-food-moderation | 0 | 0 | 1 | 0 |
+| K01 food-control | 2 | 1 | 0 | 0 |
+| K01 resource-mediation | 8 | 0 | 0 | 0 |
+| Total | 19 | 2 | 4 | 0 |
+
+All 25 effectConfirmed values are null. One same-anchor K01
+comparison (Tuo, complete) food opposed, mediation unresolved,
+preference and preferredStrategy null. Do not convert opposition
+of a structural premise to actual harm.
+
+Full V10 baseline fingerprint: SHA-256 of the ordered JSON array
+of [caseId, partial, SHA-256(JSON.stringify(V10 output))] is
+eaf9171aeb775f55cddfff2d6bb59c0d51da1995d129913ef39f394527fd61fd.
+To replay from repository root (same fixture and runtime):
+
+```js
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {analyzePatternOutcomeV10} from './src/index.js';
+const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+const {cases}=JSON.parse(readFileSync('test/fixtures/pattern-outcome-role-policy-source-v1.json'));
+const rows=[];
+for(const c of cases)for(const partial of [false,true]){
+ const saju={pillars:Object.fromEntries(['year','month','day','hour'].map((p,i)=>[p,partial&&i===3?null:{stem:c.pillars[i][0],branch:c.pillars[i][1],text:c.pillars[i]}]))};
+ const r=analyzePatternOutcomeV10({saju,birthBasis:'verified-chart',policy:'pattern-outcome-decision-v10'});
+ rows.push([c.id,partial,hash(r)]);
+}
+console.log(hash(rows));
+```
+
+### Selected discriminating question
+
+R02 first, K01 deferred until this question is resolved or bounded.
+The existing E4/E5 research already established that strong day,
+rootedness and a resource-wealth control edge are not excess or
+adequacy. Do not repeat that inventory. The next unresolved question
+is whether a source supports an objective-specific, *post-intervention
+preservation* condition at the chart level, and whether it can be
+assigned to the exact occurrence rather than an aggregate role.
+
+Wang (辛酉 丙申 壬申 辛亥): exact R02 witness has wealth
+visible:month controlling resource hidden:month:경.
+Strong-day premise supported for moderation; all remaining
+moderation premises unresolved, including alternative supply.
+Injury status opposed (weak-day premise), moderation unresolved.
+Zhexi (庚申 戊寅 丙申 乙未): wealth visible:year controlling
+resource hidden:month:갑. Both objectives unresolved, day
+direction also unresolved. Source fixture's chart-level readings
+do not establish efficacy of these individual hidden contacts.
+He (丙寅 戊戌 壬戌 辛丑): resource candidate, not the sole
+killing candidate; visible wealth to hidden resource both
+unresolved; visible wealth to visible resource both conflicting.
+Do not use a source's killing-family interpretation as a resource
+candidate label. These contrasts reuse exposed fixture descriptions
+only, not newly reviewed texts or independent adjudication.
+
+Design target (hypothesis, not a new classical rule):
+For a bound intervention a and objective g, distinguish
+(1) need for the target's role, (2) effective restriction,
+(3) sufficient delivery remaining after a, (4) additional harm,
+and (5) reduction of genuine excess. Necessity is not equivalent
+to dependence on one occurrence. A remaining candidate delivery
+edge is not proof of sufficient replacement. Even when pre-action
+need and restriction hold, if preservation is unknown, do not
+infer moderation or injury from structural dominance alone.
+An abstract countermodel with the same pre-action topology but
+different retained delivery shows why a single dominance label
+cannot discriminate the outcomes; it is not a calibrated force model.
+
+Reuse rolePriority.objectiveReview (R02 source premises),
+resourceSupplyContext (exact deliveries, shared roots/donors),
+resourceDemandConditions (objective-specific open conditions),
+pressureDependencyReview/interposition (remaining pressure),
+and existing T3 exact hidden/visible and intervention reviews.
+No new projection, engine, score or decision authority in M1-1.
+
+M1-2 must first verify the actual R02 clauses and commentary and
+locate an independently scoped discriminating contrast for
+preservation versus damage. Freeze whether the source statement
+is chart-level, role-level or exact contact-level before labeling.
+If only aggregate role scope is justified, interpret at that scope;
+do not force a hidden contact verdict. If no source establishes
+the preservation distinction beyond existing premises, record
+the boundary and advance to K01 rather than manufacture a rule.
+No new primary text review or independent labels in M1-1.
