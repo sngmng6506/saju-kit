@@ -3758,6 +3758,37 @@ Next separate shared intervention on the same threat actor from
 distinct interventions competing for a helper, using exact
 directed relation identities and inherited-threat exclusions.
 
+### T3-22 — shared interventions versus distinct outgoing actions
+
+At e525f06, archive comparison c7cd18e..HEAD (49 commits) shows
+PLAN/research changes only; joint owner blob 805f9cb0cd48564ae08483820900ea2db15ec860
+matches local. Research projection reconstructs selected new
+interventions from exact witness and selected anchor edges; excludes
+bound-threat edges and inherited anchors. Directed edges retain
+direction; combination is symmetric. Cross-check shared new edges
+against owner inventory. Group each shared helper's outgoing actions
+across rescue routes; distinguish same, mixed, no common and incomplete
+inventory. Contacts reusing another route's intervention are not
+separate new actions. No competition or force inference.
+Actual Node 22.16.0 archive run, four prior dates x 13 scenarios,
+56 allocation samples across both search modes (not unique plans),
+12 multi-threat samples. All 12 have identical shared-helper
+outgoing action sets across rescues; 24 directed route-contact
+records reuse the same action in both routes, zero distinct contacts
+within these samples. Example 1991-07-12 08:00: hour wealth
+controls year resource once, referenced by two food-owl rescues;
+incoming generation differs by food target. Thus same outgoing
+action is not identical complete route. Mixed and distinct cases
+tested synthetically, not observed in this small native cohort.
+5 new plus 19 existing joint tests, 24/24 pass, 13274.207111 ms,
+zero failure/skip. Tested blobs 495512d50c1c5d005a9c25e007dc221792c32f09
+and 804831d52e9ab10d4e11154a9dcf0d53b4c16c52. Native tests
+are projection execution/immutability checks, not independent
+classical truth labels. No full regression or public policy change.
+Next audit shared incoming generation and required preservation
+conditions in broader source-grounded cohorts; avoid treating
+same-action reuse as proof of sufficient rescue.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
