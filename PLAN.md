@@ -4391,6 +4391,25 @@ existing locality and native witness owners; applicability is
 not efficacy, outside exception is not harm. Independent
 validation/full regression and release gates remain open.
 
+### M2-2 — directional food placement interpretation
+
+Research-only projectFoodPlacementObjectives(result) binds native
+food-wealth witness, exact visible actors/actions and locality audit.
+Ordinary wealth-killing pressure and source exception are separate
+objectives; matched/not-matched/no-visible-triad-observed/unknown-partial
+applicability is not efficacy. All conditional effects unresolved.
+Actual Node 22.16.0: 18/18 pass (8 new, 3 source, 7 native),
+1727.823808 ms, zero fail/skip. Fourteen chart scenarios, six
+complete triads (Liu 2 matched, reverse 2 and nonintervening 2
+not matched); no partial triads. Exact evidence, immutability,
+mutation isolation and seven invalid mutations tested.
+Module a7fb07c7f687266fbf415be203b42bf5f6c04696;
+test ef6e6762db0a0e9acc2ffacb4bbb1640ac7f5054.
+[Scope and verification](research/INTERPRETATION-ROADMAP.md#m2-2--directional-food-placement-objective).
+Next M2-3 combination restriction versus preserved function;
+reuse existing owners, preserve frozen H7. No full regression,
+independent labels, production policy or consumer change.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

@@ -111,10 +111,9 @@ extend their source-scoped policy rather than add a new layer.
 Keep the prior regression and consumer gates in INTEGRATION.md;
 do not repeat completed checks without changed inputs.
 
-Active next: M2-2 (food-family directional placement objective).
-M2-1 confirms existing K03 and identifies the test-local placement
-condition as the next narrow interpretation target; actual efficacy
-and independent validation remain open.
+Active next: M2-3 (combination restriction and role recovery).
+M2-2 directional food placement is implemented in research scope.
+Actual efficacy and independent validation remain open.
 
 ## M1-1 — frozen discrimination baseline (completed problem selection)
 
@@ -799,3 +798,62 @@ Reverse/nonintervening controls are outside the narrow exception,
 not proved harmful; use distinct candidate/actor bindings, do not
 merge principal/projected candidates or change the family.
 No arbitrary effect ranking, runtime promotion or consumer change.
+
+## M2-2 — directional food placement objective
+
+Research-only projectFoodPlacementObjectives(result), in
+research/semantic-interpretation/food-placement-objective-v1.mjs.
+Consumes trusted consistent V10 output, does not rerun analysis.
+Uses the native food-wealth witness, exact visible food, wealth
+and killing actors, literal generate/generate/control edges and
+existing locality context. Reuses createRoleEvidence and the
+independent summarizeLocalityContext audit rather than duplicating
+the positional graph. Preserves candidate and witness identities,
+original action evidence and null effects. The ordinary wealth
+supply/killing pressure review is separate from the source-scoped
+food-wealth-with-positioned-killing exception. The latter matches
+only source-before-target with the bound food intervenor and exact
+source-generation/target-control relations. Reverse and nonintervening
+are not matched, not opposed efficacy. Full candidates without a
+visible triad report no-visible-triad-observed; partial candidates
+report unknown-partial. No hidden-stem positional inference, no
+family replacement, new native support witness or selection authority.
+Actual food necessity, supply, control, noninterference, preservation
+and absence of decisive injury all remain unresolved. The source
+interpretation is from M2-1; no new source adjudication in M2-2.
+
+Actual Node 22.16.0 archive execution:
+node --test research/semantic-interpretation/food-placement-objective-v1.test.mjs research/semantic-interpretation/food-placement-v1.test.mjs test/pattern-outcome-locality-context.test.mjs
+18/18 pass (8 new, 3 source placement, 7 native locality);
+1727.823808 ms; zero fail/skip/cancel. Seven chart inputs x
+complete/partial (14 new test scenarios), six complete candidate-local
+triads: Liu 2 matched, reverse 2 and nonintervening 2 not matched;
+four other full inputs zero triads and all partial inputs zero
+triads. Principal/projected candidates are not independent charts.
+Actual effect and all conditional objective states unresolved.
+Verified exact native witness/action references, input immutability,
+output mutation isolation and seven invalid-evidence mutations
+(detached witness, deleted action, forged order, missing intervenor,
+promoted effect/authority and invalid integrity). Local owner hashes
+34fdf7861a512fa1fce4535fd8f9a875ad496a70 locality,
+d8fde9cec062cc32e1d790196c46c630aee148be role contract,
+2cd5901b199ebf506f530263f0c51bb713c1d166 supply,
+46315ebb8e143f6bf44d7c35eee5f0fe236b9550 locality audit
+match recorded remote hashes. Existing test hashes
+5f07dadf5a9410556418226caa7ab7c85af6a45b,
+811591f714ae7b744fd991cce7e38b1383bff04b match.
+New module a7fb07c7f687266fbf415be203b42bf5f6c04696,
+test ef6e6762db0a0e9acc2ffacb4bbb1640ac7f5054
+match locally executed blobs. No full regression, independent labels,
+production export or consumer changes. Observable gain is explicit
+source-clause applicability, not calibrated effect prediction.
+
+Next M2-3: source-scoped combination restriction and role recovery.
+Audit existing E7/T3 and H7 owners first. Seek a discriminating
+case in which restricting one actor removes one harmful function
+yet jeopardizes a necessary function or permits another role.
+Separate exact combination contact, binding/restriction,
+transformation and preserved function. Do not revisit frozen H7
+or duplicate existing combination projections. If evidence cannot
+establish more than structural context, record the boundary rather
+than manufacture effect rules.
