@@ -3922,6 +3922,40 @@ or public API changes. Next audit hidden occurrence-to-node
 provenance and ambiguity; distinguish structural hidden path
 coverage from authority to treat a hidden constituent as acting.
 
+### T3-27 — hidden occurrence and aggregate node preservation provenance
+
+At 855638d, c7cd18e..HEAD comparison (54 commits) contains
+PLAN/research changes only. Local previous preservation,
+argument, obligation, intervention and production root, supply,
+pressure, capacity blobs match remote. Add research-only hidden
+participant provenance to existing preservation requirements,
+including hidden anchor even if protection participants visible.
+Retain exact slot role, projection, clash/formation context,
+local membership, node root IDs, literal control actions and
+aggregate pressure rows separately. A shared node does not
+establish individual constituent action or supply. No expansion
+of the visible protection policy or hidden access authority.
+Actual Node 22.16.0 archive run: prior four dates x13 plus officer
+fixture full/partial, 54 scenarios, 60 allocation samples.
+36 hidden-involved preservation requirements (includes hidden
+anchor contexts), 42 hidden participant rows: 20 shared-node,
+14 own slot not a node grounding root, 34 exact projections
+observed, 4 clash/competing-formation exposed. Both control
+relations mapped to aggregate pressure rows in all 36
+requirements; 10 had additional incoming node pressures.
+Counts are repeated per-sample observations, not unique persons.
+Six new + interposition/pressure dependency tests: 39/39 pass,
+13741.00711 ms; existing hidden access 7/7 pass, 615.17153 ms.
+All 46 tests pass, zero failures/skips. Prior requirement parity,
+no mutation, and missing node membership rejection verified.
+Tested blobs a714804882f58f0611c88999b93f665ecd2ec9d0 and
+3057023519e95e88b11432624e21e48944754d8f.
+No full regression, independent source labels or actual hidden
+access, substitution, protection or efficacy conclusion.
+Next compare hidden-slot projections vs same-element different
+stem membership and disruption in source-grounded cases;
+do not promote aggregate graph pressure into individual action.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
