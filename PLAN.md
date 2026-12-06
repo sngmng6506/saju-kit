@@ -3890,6 +3890,38 @@ owners for exact target-specific preservation propositions before
 adding any new inference; require direct source evidence for
 bridging structural findings to role preservation.
 
+### T3-26 — exact target preservation context
+
+At 660b9d8, c7cd18e..HEAD comparison (53 commits) shows only
+PLAN/research changes. Local prior rescue argument, obligation,
+intervention and pressure/interposition owner blobs match remote:
+6a646455, 7b3bf499, 952ca09d, 2c34be22, ce57d10b, 82099c61.
+Project existing exact visible protection path and pressure
+dependency inventory into target preservation requirements.
+Retain direct roots, grounded/screened supply paths, all observed
+incoming controllers, alternative path IDs and selected sample
+contacts on the exact target. Anchor preservation is separate;
+hidden participants remain outside visible policy coverage.
+No new argument polarity, clearance, injury or effect inference.
+Actual Node 22.16.0 archive run, four previous dates x13 plus
+direct officer fixture full/partial: 54 scenarios, 60 samples,
+56 preservation requirements: 16 exact protection contexts,
+8 target-only anchor contexts, 32 outside visible scope.
+Of the 16 target contexts, 12 direct roots observed, 2 with
+additional incoming pressure, 0 selected cross-route contacts
+on target, 0 fully met original structural screens. Counts are
+per sample, not unique actors or population estimates. All
+preservation and residual effects remain null. Six new tests
+plus existing interposition and pressure dependency regressions:
+39/39 pass, 13305.15165 ms, zero fail/skip. Native replay parity,
+immutability and rejection of missing exact path.
+Tested blobs 3c1592658b910ae9ee0b3e0c9e3fbee0aad89348 and
+f2b7ffe16119001a77ee5efb6b5af816fe833458.
+No full regression, independent labels, expanded hidden policy
+or public API changes. Next audit hidden occurrence-to-node
+provenance and ambiguity; distinguish structural hidden path
+coverage from authority to treat a hidden constituent as acting.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
