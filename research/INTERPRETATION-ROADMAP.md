@@ -111,9 +111,9 @@ extend their source-scoped policy rather than add a new layer.
 Keep the prior regression and consumer gates in INTEGRATION.md;
 do not repeat completed checks without changed inputs.
 
-Active next: M2-4 (competing rescue alternatives and shared interventions).
-M2-3 verifies existing combination boundaries; actual retained
-function and independent validation remain open.
+M-series paused by owner direction. Active development is now the
+[practical V11 judgment preview](TRADITIONAL-JUDGMENT-V11.md).
+Prior conditional findings and validation boundaries remain available.
 
 ## M1-1 — frozen discrimination baseline (completed problem selection)
 

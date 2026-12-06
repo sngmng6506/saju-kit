@@ -4430,6 +4430,27 @@ Next M2-4 competing rescue alternatives and shared interventions,
 seek concrete source-grounded discriminator before adding module.
 Independent labels, full regression and release acceptance open.
 
+### V11.1–2 — practical traditional judgment preview
+
+Owner directs judgment engine -> structured output -> LLM explanation,
+rather than exhaustive M2-4/M-series verification. Pause M-series.
+Implemented analyzeTraditionalJudgment with shared synthesis bundle,
+inherited primary family, five conventional outcome readings,
+exact favorable/adverse/mixed pattern-role candidates and a unique
+nonmixed preferred role element when formation/rescue reading supports
+the heuristic. No global useful element or blanket good/bad element
+claim; balance/climate/mediation/remedy remain separate.
+Actual Node 22.16.0: 67 eligible development cases, 49 primary,
+41 chapter matches (83.7% selected, 61.2% overall); 16 pattern-role
+preferences (wood 5, fire 4, earth 3, metal 1, water 3).
+25/25 targeted tests pass, 17260.851719 ms, zero fail/skip.
+Tested archive source hashes match relevant current owners; DNS
+prevents fresh checkout. No independent accuracy or public export.
+[Preview contract and next work](research/TRADITIONAL-JUDGMENT-V11.md).
+Next integrate regulation and existing cross-family exceptions,
+bounded cross-method prioritization and compact LLM packet.
+Keep existing V10 and consumer pins unchanged.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
