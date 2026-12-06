@@ -4246,6 +4246,25 @@ No new tests, primary text adjudication, independent labels,
 policy or consumer changes. Next M1-2 source verification and
 scope-matched discriminating case; stop if no new predicate.
 
+### M1-2 — source-scoped controller replenishment contrast
+
+Rechecked electronic 論印綬 original/Xu commentary and 論用神成敗救應.
+Deep resource rooting vs light wealth rooting concern different
+actors; editorial variants retained. Output supplying wealth can
+alter light-controller context, with combination exceptions.
+Explicit peer protection of killing/resource is role-level, not
+proof of retained effective delivery. Existing owners already
+encode preservation and supply observations, not sufficiency.
+Actual Node 22.16.0 V10 probes of three full source-shaped
+charts (Niu, combined wealth, peer preservation), four resource
+candidates, integrity consistent; ten R02 rows: six unresolved,
+two opposed, two conflicting. Relevant five owner blobs match.
+No new tests, policy changes or independent source labels.
+[Source references, scope and probes](research/INTERPRETATION-ROADMAP.md#m1-2--source-scope-controller-replenishment-and-preservation).
+M1-3: discriminate effective vs blocked controller replenishment
+and remaining resource function with explicit signed conditions;
+reuse owners, no root-to-force inference or new inventory.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

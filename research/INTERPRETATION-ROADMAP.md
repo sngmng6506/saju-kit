@@ -111,9 +111,10 @@ extend their source-scoped policy rather than add a new layer.
 Keep the prior regression and consumer gates in INTEGRATION.md;
 do not repeat completed checks without changed inputs.
 
-Active next: M1-2 (R02 source verification and discriminating
-preservation contrast). The M1-1 baseline below is executed;
-new source adjudication and policy are pending.
+Active next: M1-3 (conditional controller replenishment and
+resource preservation). M1-1 baseline and M1-2 electronic
+source review and diagnostic probes are recorded below;
+independent adjudication and policy are pending.
 
 ## M1-1 — frozen discrimination baseline (completed problem selection)
 
@@ -216,3 +217,119 @@ do not force a hidden contact verdict. If no source establishes
 the preservation distinction beyond existing premises, record
 the boundary and advance to K01 rather than manufacture a rule.
 No new primary text review or independent labels in M1-1.
+
+## M1-2 — source scope, controller replenishment and preservation
+
+Electronic text review 2026-12-06 (not authenticated printed editions).
+Source locators:
+- https://luckclub.cn/bazi/002/037/ — 論印綬, original and
+  explicitly marked Xu commentary; Wang and Zhexi paragraphs, the
+  following output/wealth paragraph, Niu and combined-wealth cases,
+  and the final peer-preservation paragraph.
+- https://www.donglishuzhai.net/chapter/3748.html — 論印, indexed
+  text with editorial variant note on the deep-root sentence; direct
+  open unavailable. Do not merge uncorrected and corrected variants.
+- https://www.donglishuzhai.net/chapter/3722.html and
+  https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yong-shen-cheng-bai-jiu-ying
+  — 論用神成敗救應, resource-family formation clause.
+- https://www.suanzhun.net/book/347.html — corroborating Xu electronic
+  transcription of Wang/Zhexi. Transcriptions are not independent
+  adjudicators or independent chart labels.
+
+Findings, paraphrased:
+1. The formation chapter's resource-moderation clause includes
+   abundant resource and exposed wealth with light rooting. The
+   resource chapter describes deep roots; Xu specifies that the
+   deep roots belong to resource. These are different actors, not
+   contradictory thresholds. One electronic edition flags a variant
+   in the deep-root sentence. Do not derive numerical root measures.
+2. Weak resource, heavy wealth and unavailable peer rescue define
+   the adverse traditional context; Xu adds weak day and dependence
+   on resource. Wang has a combination qualification, and Zhexi
+   includes combination and clash claims. Those claims are not
+   established by the frozen engine's correspondence observations.
+3. The immediately following paragraph introduces output supplying
+   wealth as a reason that a previously light controller may no
+   longer be light. Combination can limit the supply path. The
+   Niu example is interpreted differently by Xu, who disputes loss
+   of resource via the combination and emphasizes output-to-wealth.
+   Do not assert a universal effective-combination or harm rule.
+4. The final resource example explicitly describes peer restraint
+   of wealth in order to retain killing and resource. This is a
+   source-scoped preservation objective, not proof of sufficient
+   remaining delivery to the day or preservation of a particular
+   hidden slot. Xu also emphasizes hidden output and its context.
+
+The source supports qualitative preservation and replenishment
+conditions at chart/role scope. It does not identify a numerical
+post-intervention capacity, per-occurrence hidden effect, or an
+independent sufficiency label. E4/E5 already establish the need
+for preservation; the new contrast in this step is controller
+replenishment and interruption, not discovery of preservation itself.
+
+### Three additional exposed source-case replays
+
+Actual Node v22.16.0 archive V10 diagnostic replay, three full
+structural charts transcribed from the above electronic source;
+not authenticated birth charts or held-out cases. Relevant local
+owner blobs match remote: resource demand 3b1f10bd, role priority
+7ef65af0, role demand 1caad158, grounded supply 2cd5901b,
+outcome rules c758f243. No new software tests.
+
+| Case | Pillars | Resource candidates | R02 objective rows (unresolved/opposed/conflicting) |
+| --- | --- | ---: | --- |
+| Niu | 庚寅 乙酉 癸亥 丙辰 | 2 | 2/2/2 |
+| Combined wealth, retaining output | 己未 甲戌 辛未 癸巳 | 1 | 2/0/0 |
+| Peer restraint preserving killing/resource | 庚戌 戊子 甲戌 乙亥 | 1 | 2/0/0 |
+
+All three integrity checks consistent. Niu: visible month output
+generates visible hour wealth; direct root basis observed for
+output, but generation screen unresolved; combination, local
+rooted control and nonadjacency blockers. Visible month/year
+combination restriction and transformation unresolved. Wealth
+has no screened source basis for its visible control of resource.
+Both resource candidates retained, not independent cases.
+Combined-wealth chart: visible hour output generates visible
+month wealth; indirect-path context review, generation unresolved,
+combination/local control/nonadjacency blockers; visible wealth
+direct root evidence for control of resource is observed but
+effect unresolved. Peer-preservation chart: visible hour peer
+controls visible month wealth, rooted source basis, generation
+screen not a control efficacy label; source has combination,
+nonadjacency blockers. Target resource is hidden in month.
+The native rule already has resource-peer-rescue with peer
+operation and resource-preserved conditions; do not duplicate it.
+Ten R02 objective observations in total, six unresolved, two
+opposed, two conflicting; no supported determinations. These
+are descriptive probe outcomes, not a new accuracy denominator.
+
+### Gap and next discriminating experiment
+
+assessRoleObjectives already requires resource-root-access,
+wealth-root-access, control and delivery for R02 moderation,
+plus open other-resource-or-rescue-access. Root access requires
+visible substantial rooting; non-observation is unresolved.
+assessResourceDemandConditions already requires wealth-heavy,
+rescue-unavailable or wealth-regulation-effective and
+needed-resource-preserved, but does not establish them. The
+grounded supply owner already observes indirect generation paths
+and blockers, including combination contexts. No need for
+another supply inventory or unconditional root-access relaxation.
+
+M1-3: formulate source-scoped signed gates for effective
+controller replenishment versus blocked replenishment, alongside
+resource preservation. Distinguish presence of a source path from
+operation of the path, and effective supply from excess relative
+to the objective. A light direct root and effective indirect
+supply can coexist. A root-present controller can be constrained.
+Use exact existing literal paths and combination obligations;
+compare conditional models where effective supply is explicitly
+assumed true, false, conflicting or unknown. Keep chart-level
+R02 scope separate from exact actor claims. The desired
+discriminator is a conditional explanation of why a light-root
+wealth controller may still require an excess/retention review,
+not an automatic final moderation/injury label. If existing
+owners already express the full distinction, retain them and
+move to K01 rather than duplicate rules. New independent
+adjudicated labels, effective supply conditions and actual
+preservation remain unavailable; runtime promotion blocked.
