@@ -3646,6 +3646,34 @@ Next extend only to established owner outputs for pattern and
 useful-element hypotheses; consider compact summaries after
 measured size/runtime and coverage tests.
 
+### T3-18 — fixed-three-pillar interpretation type sensitivity
+
+At 126d767, archive comparison c7cd18e..HEAD (45 commits) shows
+only PLAN/research changes. New research module reuses internal
+synthesis bundle to obtain existing V10 and synthesis projections
+once per scenario. Groups candidate/family/rule types, not exact
+occurrences: multiset of hypotheses/coverage states preserved;
+rescue keys include threat rule type, not exact threat identity.
+Element contexts keep method, role, assumed direction and candidate
+separate. Chart-level balance and climate retained without pattern
+scenarios. No method votes, final selections or probabilities.
+Actual Node 22.16.0 native archive run: four previous fixed-date
+probes x 13 scenarios; separate public V10/synthesis replay verifies
+type coverage, multiplicity, state variants, metadata and no mutation.
+5/5 tests pass, 34591 ms. Aggregate type counts / all-completion:
+pattern candidates 19/7, formation 16/4, breakage 19/5, rescue 9/0,
+regulation 13/6, balance 20/7, climate baseline 6/6. Common formation,
+breakage and regulation rows all vary in selected type-state multiset;
+climate baseline stems and conditional alternatives remain stable
+in these probes only. Each chart's family hypothesis varies or
+abstains across hours. No claims of exact witness persistence,
+actual efficacy, independent source validation, boundary-date
+coverage, full regression or public policy changes. Tested blobs
+751d6e923f8208a75629b3f7d8da9dcd0b98c69c and
+c7fd13d25708aa3e6d75498ed023ecb6bae0e7fc. Next investigate exact
+threat/rescue witness identity versus type stability; add compact
+partial-chart interpretation only after evidence coverage review.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
