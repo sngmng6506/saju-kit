@@ -4104,6 +4104,39 @@ No full regression, public API, policy or consumer changes.
 Next T4-3 controlled repeated benchmark with memory and
 serialized size, same workload, parity and subset measurement.
 
+### T4-3 — repeated benchmark and separate summary view
+
+At 9646a67, c7cd18e..HEAD comparison (60 commits) shows no
+production changes. Seven hour implementation blobs match the
+local archive. Added reproducible benchmark of current separate
+wrappers versus shared bundle, with same JSON results, plus
+rescue/joint subset. Linux Node 22.16.0, AMD EPYC 9V74,
+fresh worker per fixture/mode, first call then three warm calls
+(pre/post GC). Median ms separate/bundle/subset:
+1991-07-12 19665.743/3935.326/4006.230;
+1996-02-11 9061.630/1867.705/1867.696.
+All full and subset component digests agree. Peak RSS KiB
+separate/bundle 232420/157912 and 217264/147792. Last retained
+heap delta bytes 646584/1122728 and 974952/348112; no general
+heap reduction. Result-only JSON bytes 492209 and 508611,
+gzip 12990 and 13659, repeated non-overlapping subtrees
+>=128 bytes total 208267 and 210375. Subset skips synthesis
+but not materially faster in these two cases.
+Separate research summary preserves presence/invariance counts,
+type/kind groups, family hypotheses, partial metadata, exact
+threat coverage categories, per-completion candidate diagnostics
+and allocation search termination/mode counts. Omits detailed
+identities, witnesses and samples; not a replacement for evidence,
+not a new decision policy. Full wrapper JSON bytes
+492409->27468 and 508811->26009; gzip 13048->1558 and
+13718->1543. Summary is post-analysis, no claimed compute
+or peak memory reduction. Four summary and four existing
+integration tests: 8/8 pass, 10697.782 ms, zero failures/skips.
+Tested blobs benchmark 146a6c92, summary fecb3e40,
+test 59b050f3 match remote. No full regression, public
+API/policy or consumer change. Next T4-4 assess public
+opt-in types, source rights and boundary before integration.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

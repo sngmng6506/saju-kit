@@ -142,3 +142,75 @@ tests. All five requested together: 65 to 13 V10 builds. Preliminary
 sequential timings in PLAN, not controlled latency measurements.
 T4-3 still needs repeated same-workload timing, memory and payload
 measurements. Research-only, not part of package exports.
+
+## T4-3 measured performance and summary checkpoint
+
+Run from the repository root:
+
+```sh
+node research/semantic-interpretation/benchmark-hour-analysis-v1.mjs
+node --test research/semantic-interpretation/hour-summary-v1.test.mjs research/semantic-interpretation/hour-analysis-v1.test.mjs
+```
+
+Linux Node v22.16.0, AMD EPYC 9V74. Fresh processes for each
+fixture/mode; common imports; first call then three warm calls
+with pre/post GC; reverse full workload order on the second
+fixture. Separate calls use the current five individual wrappers,
+not copies of pre-refactor files. Full result JSON SHA-256 parity,
+determinism and selected subset component parity passed.
+Pattern build counts follow the executed wrapper structure
+(65 separate, 13 bundle/subset); synthesis 13/13/0.
+
+| Fixture | Mode | Warm samples (ms) | Median (ms) | Peak RSS (KiB) | Last retained heap delta (bytes) |
+| --- | --- | --- | ---: | ---: | ---: |
+| 1991-07-12 | Separate | 20193.564, 19665.743, 19468.220 | 19665.743 | 232420 | 646584 |
+| 1991-07-12 | Bundle | 3935.326, 3941.297, 3881.908 | 3935.326 | 157912 | 1122728 |
+| 1991-07-12 | Rescue/joint subset | 4006.230, 4034.803, 3969.813 | 4006.230 | 147516 | 60648 |
+| 1996-02-11 | Separate | 9061.630, 9114.116, 8759.556 | 9061.630 | 217264 | 974952 |
+| 1996-02-11 | Bundle | 1867.705, 1832.381, 1967.603 | 1867.705 | 147792 | 348112 |
+| 1996-02-11 | Rescue/joint subset | 1956.463, 1867.696, 1720.664 | 1867.696 | 149996 | 429312 |
+
+| Fixture | Result-only JSON bytes | Gzip bytes | Repeated subtree bytes | Subset JSON bytes |
+| --- | ---: | ---: | ---: | ---: |
+| 1991-07-12 | 492209 | 12990 | 208267 | 46499 |
+| 1996-02-11 | 508611 | 13659 | 210375 | 57829 |
+
+Repeated subtrees are greedy, non-overlapping exact JSON
+objects/arrays of at least 128 bytes, not an estimate of heap
+savings. Peak RSS is a process-lifetime measure; retained heap
+is one GC-dependent delta, not a precise allocation measure.
+Three samples and two fixtures are not a broad latency study.
+Subset latency did not materially improve over full bundle.
+Full raw evidence remains unchanged; no new compression format.
+
+Use the separate research summary entry:
+
+```js
+import { analyzeHourSummaryResearch } from './semantic-interpretation/hour-summary-v1.mjs';
+
+const summary = analyzeHourSummaryResearch({ saju, birthBasis: 'verified-chart' });
+```
+
+Or project an existing trusted bundle with
+`summarizeHourBundleResearch(bundle)`. Summary uses explicit
+`summary-only` detail level; it is deliberately lossy. It keeps
+partial and completion coverage distinct, invariant and varying
+contexts distinct, interpretation type and witness kind groups,
+existing per-hour family hypotheses and joint candidate/search
+diagnostics (including exhaustive/stopReason and observed vs
+supportedOnly). It does not retain individual row identities,
+argument proofs, alternatives or allocation samples. No final
+selection, inferred birth hour, probability or effect authority.
+The summary does not replace the detailed result or expose a
+public third-party payload validation contract. It is generated
+after full requested module analysis; no computational or peak
+memory reduction is claimed.
+
+| Fixture | Full bundle bytes | Summary bytes | Full gzip bytes | Summary gzip bytes |
+| --- | ---: | ---: | ---: | ---: |
+| 1991-07-12 | 492409 | 27468 | 13048 | 1558 |
+| 1996-02-11 | 508811 | 26009 | 13718 | 1543 |
+
+Four new summary tests plus four integration tests passed.
+Production exports and consumer pins unchanged. Full regression,
+source rights and opt-in public boundary review remain open.
