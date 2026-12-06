@@ -4327,6 +4327,27 @@ Next M1-K01-2 implement narrow research alternative objective,
 keep wealth/hidden/partial/preservation obligations distinct.
 No runtime, full regression, independent adjudication or migration.
 
+### M1-K01-2 — food-family conditional transition alternative
+
+Research-only projectFoodRoleTransitions(result) reuses exact
+food-owl witness, visible owl/killing, same resource and five
+literal actions; distinct slots, no family replacement. Preserve
+native food-wealth and bound rescue references, wealth pressure
+on the resource, visible wealth vs partial unknown and hidden
+inventory. Explicit transition, food protection and competing
+excess-food review objectives, all effect/selection null.
+Actual Node 22.16.0: 44/44 pass (10 new, 9 source contrast,
+25 native), 2246.993281 ms, zero fail/skip. 18 complete/partial
+scenarios, 8 alternative contexts (Chang 2/0, Tuo 4/1,
+synthetic wealth 1/0), six other charts 0/0. Exact evidence
+bindings, original V10 immutability, mutation isolation and nine
+invalid-evidence mutations verified. Module cd8d7971c5fff32d0c81365d0fc5d23833f6c8ff;
+test baab6b44acf422de4e7f6b27f56c8d0f90ec9040.
+No full regression, independent labels, runtime policy or
+consumer changes. [Implementation scope](research/INTERPRETATION-ROADMAP.md#m1-k01-2--conditional-food-family-transition-implementation).
+Next M1-K01-3 discriminate abandoning, preserving and moderating
+food use with signed objective conditions; avoid forced judgment.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.

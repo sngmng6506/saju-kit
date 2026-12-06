@@ -111,9 +111,9 @@ extend their source-scoped policy rather than add a new layer.
 Keep the prior regression and consumer gates in INTEGRATION.md;
 do not repeat completed checks without changed inputs.
 
-Active next: M1-K01-2 (implement narrow food-family alternative).
-M1-K01-1 source scope and native contrasts recorded below.
-Independent validation and actual adequacy remain open.
+Active next: M1-K01-3 (discriminate food-use objectives).
+Research transition alternative implemented and tested; independent
+validation and actual adequacy remain open.
 
 ## M1-1 — frozen discrimination baseline (completed problem selection)
 
@@ -578,3 +578,66 @@ not greater categorical accuracy. Test Chang positive structural
 eligibility, Tuo ambiguity, Hu/Shu/Qian scope contrasts,
 synthetic wealth rescue coexistence, exact binding, partial and
 malformed evidence. No additional generic graph engine.
+
+## M1-K01-2 — conditional food-family transition implementation
+
+Implemented research-only `projectFoodRoleTransitions(result)` in
+`research/semantic-interpretation/food-role-transition-v1.mjs`.
+Consumes a trusted, consistent diagnostic/partial V10 result; no
+new engine run, family switch, native support/rescue witness,
+public export, or change to frozen policy. Reuses role contract
+identity checks, exact food-owl witness, visible resource and
+killing, same resource across all five directed actions. Distinct
+slots required. Preserves native food-wealth and food-protection
+route references for each food candidate; new transition objective
+keeps food-family identity. Bound rescue alternatives use the
+same threat, and record the wealth helper. Existing direct wealth
+pressure on the exact resource is retained (including hidden
+actors), with source basis and blockers, not actual injury.
+Visible wealth observation, complete non-observation and partial
+unknown are distinct; hidden wealth retained, interference null.
+
+Transition has seven unresolved requirements: food-use not
+required, day pressure/drain burden, effective killing-resource-day
+mediation, remaining pressure addressed, resource preserved,
+compatible wealth interference and no decisive new injury.
+Food protection and excess-food moderation are competing review
+objectives, not inferred mutual exclusion or confirmed classical
+necessity. Moderation is a competing reading, not a new native
+K02 judgment for food. No route preference, effective mediation,
+food abandonment, formation or selection established. Narrow
+scope uses exposed owl and killing and the same resource; it is
+not exhaustive classical transition coverage.
+
+Actual Node 22.16.0 archive run:
+node --test research/semantic-interpretation/food-role-transition-v1.test.mjs research/semantic-interpretation/food-role-transition-source-v1.test.mjs test/pattern-outcome-role-flow.test.mjs test/pattern-outcome-killing-strategies.test.mjs
+44/44 pass (10 new, 9 source contrasts, 25 existing native),
+2246.993281 ms, zero fail/skip. Relevant local owner blobs match
+the previously recorded source baseline (role-flow 71b6df29,
+rules c758f243, grounded supply 2cd5901b); role-contract
+d8fde9cec062cc32e1d790196c46c630aee148be matches remote.
+Eight exposed charts and one synthetic contrast x complete/partial
+in the new tests; exact counts agree with the prior independent
+test-local eligibility probe: Chang 2/0, Tuo 4/1, synthetic
+1/0, six others 0/0. Seven full and one partial context,
+all conditional states unresolved. Existing food-wealth and
+rescue route references match native witness IDs/states.
+Tested exact directed bindings, native input immutability,
+output mutation isolation, wealth scope, competing objectives
+and nine malformed-evidence mutations (including missing exact
+action, missing witness and wrong bound threat).
+New module blob cd8d7971c5fff32d0c81365d0fc5d23833f6c8ff;
+test blob baab6b44acf422de4e7f6b27f56c8d0f90ec9040.
+No full regression, new independent labels, source adjudication
+or consumer changes. This extends the research interpretation
+vocabulary, not categorical accuracy or proof of actual effects.
+
+Next M1-K01-3: test the functional distinction between abandoning
+food use, preserving necessary food and reducing excess food.
+Define discriminating signed premises (role necessity, actual day
+burden, preservation under intervention and efficacy) using
+existing argumentation, not another evidence inventory. Seek
+a source-scoped grounded discriminator and distinguish route
+competition from compatibility. If unavailable, record boundary
+rather than force a verdict. Review research policy integration
+only after meaningful discrimination and appropriate validation.
