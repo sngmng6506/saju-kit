@@ -111,10 +111,9 @@ extend their source-scoped policy rather than add a new layer.
 Keep the prior regression and consumer gates in INTEGRATION.md;
 do not repeat completed checks without changed inputs.
 
-Active next: M1-3 (conditional controller replenishment and
-resource preservation). M1-1 baseline and M1-2 electronic
-source review and diagnostic probes are recorded below;
-independent adjudication and policy are pending.
+Active next: M1-4 (grounded premise discrimination gate).
+M1-3 signed conditional models tested; actual adequacy and
+independent source adjudication remain open.
 
 ## M1-1 — frozen discrimination baseline (completed problem selection)
 
@@ -333,3 +332,67 @@ owners already express the full distinction, retain them and
 move to K01 rather than duplicate rules. New independent
 adjudicated labels, effective supply conditions and actual
 preservation remain unavailable; runtime promotion blocked.
+
+## M1-3 — explicit signed adequacy conditions
+
+Formal hypothesis, not a new classical or effective-force policy.
+Reuse existing evaluateArguments (blob 859c65d6cd2972d65e1040d9f70688b83f354073,
+local hash verified). No new general solver. The executable model
+is test-local, using hypothetical premises only.
+
+For individual path i, let A_i mean operation, Q_i sufficient
+contribution to challenge light-wealth qualification, L light
+direct root, and V complete individual-path coverage.
+Positive qualification requires A_i+ and Q_i+; negative requires
+A_i- or Q_i-. Existential positive qualification requires one
+positive route; negative requires V+ and all enumerated routes
+negative. A coverage sign is an explicit assumption, not inferred
+from the path inventory. Light-root challenge requires L+ and
+the corresponding existential sign. Opposing the individual
+route challenge does not rule out joint subthreshold contribution,
+or imply wealth lightness, injury or moderation.
+
+For R02 at role/chart scope, let G applicable source context,
+C effective restriction, E actual excess reduced, P post-action
+adequate necessary resource function, H additional decisive harm,
+N required role, B adequate pre-action function, T loss attributable
+to the intervention. These are hypothetical predicates independent
+of observed structural edges. Positive narrow moderation requires
+G+, C+, E+, P+, H-. Positive necessary-function-loss requires
+G+, C+, N+, B+, P-, T+. The latter excludes further worsening of
+already insufficient function; it is not an exhaustive injury rule.
+For either conjunction an explicit contrary sign of any required
+term gives conditional opposition, gated by G+. Missing applicability
+or missing premises never supplies opposition. Contradiction may
+support both signs. No inference from opposing one objective to
+supporting the other. No hidden-slot conclusion from chart scope.
+
+Same assumed restriction, excess reduction and other prerequisites:
+post adequacy supported -> moderation supported/loss opposed;
+opposed -> moderation opposed/loss supported; absent -> both
+unresolved; conflicting -> both conflicting. These results are
+conditional on all other stipulated premises, including loss
+attribution. They are not new judgments of natal charts.
+
+Actual Node 22.16.0 run:
+node --test research/semantic-interpretation/role-adequacy-conditions-v1.test.mjs research/semantic-interpretation/objective-compatibility-v1.test.mjs
+16/16 pass (8 new, 8 existing), 793.204002 ms, zero fail/skip.
+Exhaustive independent truth-table checks: 4096 assignments
+each for complete/partial two-route supply (8192); 1024 each
+for moderation (2048); 4096 each for necessary-function-loss
+(8192), total 18432 assignments plus targeted controls.
+Irrelevant objective premises are unknown, not a joint exhaustive
+eight-variable test. Every actual-effect proposition remains
+unresolved and authority false. Test blob
+56f49343def2c151a1f7282b778327d00ec63750 matches local.
+No native chart reclassification, full regression, independent
+labels or primary-source review in this step.
+
+M1-4 gate: assess whether the existing grounded-supply and
+resource-demand owners can establish any of these premises
+without conflating structural screens and actual effect. Use
+M1-2's three charts and existing Wang/Zhexi probes; compare
+exact conditional explanations under explicitly named assumptions,
+not new categorical judgments. If no grounded discriminator
+exists, retain the formal boundary and advance to K01.
+No promotion merely because the truth table passes.

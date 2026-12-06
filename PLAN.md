@@ -4265,6 +4265,28 @@ M1-3: discriminate effective vs blocked controller replenishment
 and remaining resource function with explicit signed conditions;
 reuse owners, no root-to-force inference or new inventory.
 
+### M1-3 — signed role adequacy conditions
+
+Test-local R02 model of individual route operation and sufficient
+contribution; complete coverage required for negative existential.
+No inference of collective insufficiency or actual light/heavy
+wealth. Separate conditional moderation (effective restriction,
+excess reduced, adequate remaining function, no decisive new
+harm) and necessary-function-loss (need, adequate before,
+inadequate after, attributable restriction). Both require assumed
+applicability; explicit opposing premises retained; missing
+evidence not negation. Narrow loss definition excludes already
+insufficient function worsening. Reuse existing argumentation.
+Actual Node 22.16.0: 18432 exhaustive signed assignments across
+complete/partial scopes and targeted controls; 16/16 tests
+(8 new + 8 existing), 793.204002 ms, no fail/skip.
+Test blob 56f49343def2c151a1f7282b778327d00ec63750.
+All actual effects unresolved. No new chart classification,
+production policy, independent labels or full regression.
+[Formal conditions](research/INTERPRETATION-ROADMAP.md#m1-3--explicit-signed-adequacy-conditions).
+Next M1-4 grounded premise discrimination gate; if not identifiable,
+retain boundary and advance to K01 rather than another projection.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
