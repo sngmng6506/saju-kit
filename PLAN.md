@@ -3615,6 +3615,37 @@ actual efficacy or public engine/consumer change. Next distinguish
 stable observed relation identity from hour-sensitive conditional
 interpretation before considering any public partial-chart API.
 
+### T3-17 — fixed-three-pillar completion sensitivity
+
+At 20e099a, archive comparison c7cd18e..HEAD (44 commits)
+contains PLAN and research changes only. New research-only module
+reuses existing hourPillar, validateNatalPillars and V10 owner
+outputs; requires independently verified fixed year/month/day,
+hour null. Enumerates twelve structural completions, preserves
+partial observations separately, groups exact occurrence identities
+including owning pillar stem/branch (avoids merging hour slots).
+Counts are coverage, not probabilities. Presence and equality
+of selected diagnostic fields are separate; no efficacy/selection.
+Actual Node 22.16.0 on extracted c7cd18e archive, four calendar
+probes (1991-07-12, 1993-06-19, 1996-02-11, 2000-02-09),
+52 chart scenarios with separate native replay against getSaju
+hour representatives. Per-chart unique action rows 498/461/455/459,
+all-completion rows 45/41/41/41, all 168 have varying selected
+context. K01 comparison rows 7/9/7/0, all-completion 1/1/1/0,
+all three vary in selected context. No partial-only rows in these
+probes; not a universal monotonicity theorem. Hour participant
+identities occur in one completion only by definition. Exact
+union, missing indices, context variant coverage, input parity,
+invalid-input rejection; new test plus existing killing-strategies
+and role-demand tests 25/25, 23008.700052 ms, zero fail/skip.
+Tested blobs 6241670a58ebff7d1312522208bdd8288e7eeadf and
+f7e64a9bad7d35a553d36fe9bb72f909d66cd349.
+No civil-time/solar-term boundary analysis, independent classical
+labels, full regression, empirical prediction or public API changes.
+Next extend only to established owner outputs for pattern and
+useful-element hypotheses; consider compact summaries after
+measured size/runtime and coverage tests.
+
 ## Historical next steps after the refactoring gate
 
 1. Capture benchmark results and validate both pinned consumers in isolated worktrees; external acceptance remains pending. No automatic consumer migration.
