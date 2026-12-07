@@ -17,3 +17,4 @@ jobs:
       - run: npx --yes --package typescript@5.9.3 tsc -p tsconfig.types.json
       - run: npm run audit:architecture
       - run: npm run audit:layout
+      - run: node scripts/audit-knowledge-binding-v27.mjs
