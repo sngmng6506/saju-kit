@@ -8,11 +8,15 @@ const clone=structuredClone;
 // Domain selection limits domain projections, not the global natal evidence.
 export function analyzeKnowledge(input){
  if(!input||typeof input!=='object'||Array.isArray(input)||input.policy!==CHART_KNOWLEDGE_VERSION)throw new SajuError('knowledge-input','해석 지식 정책을 명시해야 합니다.');
+ return projectKnowledgeOutput(analyzeChartKnowledge(input),input);
+}
+// Request-owned projection; clone before domain selection.
+export function projectKnowledgeOutput(knowledge,input){
  const detail=input.detail===undefined?'summary':input.detail;
  if(!details.includes(detail))throw new SajuError('knowledge-detail','지원하지 않는 출력 수준입니다.');
  const ids=input.domains===undefined?domainIds:input.domains;
  if(!Array.isArray(ids)||ids.some(id=>!domainIds.includes(id))||new Set(ids).size!==ids.length)throw new SajuError('knowledge-domains','해석 영역을 확인해 주세요.');
- const k=analyzeChartKnowledge(input);
+ const k=clone(knowledge);
  k.profile.domains=k.profile.domains.filter(d=>ids.includes(d.id));
  k.domainKnowledge.domains=pick(k.domainKnowledge.domains,ids);
  if(k.temporalKnowledge)k.temporalKnowledge.domains=pick(k.temporalKnowledge.domains,ids);
