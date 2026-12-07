@@ -1,0 +1,38 @@
+name: V11 facade validation
+on:
+  push:
+    branches: [work/v11-facade-validation]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Runtime dependency closure
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {resolve,dirname,relative} from 'node:path';
+          const seen=new Set(), pending=['research/semantic-interpretation/interpretation-v1.mjs'];
+          while(pending.length){
+            const p=resolve(pending.pop());
+            if(seen.has(p))continue;
+            seen.add(p);
+            const source=readFileSync(p,'utf8');
+            for(const m of source.matchAll(/(?:from\s*|import\s*)['"]([^'"]+)['"]/g)){
+              if(m[1].startsWith('.'))pending.push(resolve(dirname(p),m[1]));
+              else console.log('EXTERNAL_IMPORT',relative(process.cwd(),p),m[1]);
+            }
+          }
+          const files=[...seen].map(p=>relative(process.cwd(),p)).sort();
+          console.log('RUNTIME_CLOSURE '+JSON.stringify({total:files.length,research:files.filter(p=>!p.startsWith('src/'))}));
+          JS
+      - name: Facade and summary validation
+        run: node --test research/semantic-interpretation/interpretation-v1.test.mjs
+      - name: Cumulative V11 regression
+        run: node --test research/semantic-interpretation/traditional-judgment-v11*.test.mjs research/semantic-interpretation/huaqi-alternative-v1.test.mjs research/semantic-interpretation/following-quality-v1.test.mjs research/semantic-interpretation/domain-*.test.mjs research/semantic-interpretation/temporal-*.test.mjs research/semantic-interpretation/interpretation-packet-v1.test.mjs test/temporal-context.test.mjs test/pattern-outcome-v10.test.mjs test/useful-element-synthesis.test.mjs
