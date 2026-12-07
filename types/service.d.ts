@@ -46,3 +46,12 @@ export interface ReferenceTimelineTransition {from:TemporalInstant;to:TemporalIn
 export interface ReferenceTransitTimelineResult {version:typeof REFERENCE_TRANSIT_TIMELINE_VERSION;scope:'sampled-observation-difference';referencePositions:ReferencePosition[];frames:ReferenceTimelineFrame[];transitions:ReferenceTimelineTransition[];selectionAuthority:false;empiricallyValidated:false;actualImpact:null;limitations:string[]}
 export function analyzeReferenceTransitService(input:ReferenceTransitServiceInput):ReferenceTransitServiceResult;
 export function analyzeReferenceTransitTimeline(input:ReferenceTransitTimelineInput):ReferenceTransitTimelineResult;
+
+export const CHART_PAIR_SERVICE_VERSION:'chart-pair-service-v1-preview';
+export type ChartPairSide='left'|'right';
+export interface ChartPairParticipant {birth:BirthInput;birthBasis:BirthBasis;gender?:Gender|null}
+export interface ChartPairServiceInput {left:ChartPairParticipant;right:ChartPairParticipant;policy:typeof CHART_PAIR_SERVICE_VERSION;target?:TemporalInstant;detail?:ReferenceDetail;referencePositions?:ReferencePosition[]}
+export interface ChartPairRoleCoverage {status:'restricted'|'observed'|'identity-unresolved'|'no-selected-role-observed';observed:number;unresolved:number}
+export interface ChartPairFunctionalView {side:ChartPairSide;sourceSide:ChartPairSide;judgmentStatus:InterpretationStatus;profile:ChartProfile;scope:string;actualImpact:null;elementMatches:Record<string,unknown>[];roleInteractions:Record<string,unknown>[];unresolvedRoleIds:string[];roleCoverage:ChartPairRoleCoverage}
+export interface ChartPairServiceResult {version:typeof CHART_PAIR_SERVICE_VERSION;detail:ReferenceDetail;status:'restricted'|'diagnostic'|'partial';completeHour:Record<ChartPairSide,boolean>;referencePositions:ReferencePosition[];actors:Record<string,unknown>[];pairs:Record<string,unknown>[];references:Record<string,unknown>[];contacts:Record<string,unknown>|null;graph:Record<string,unknown>|null;functional:Record<ChartPairSide,ChartPairFunctionalView>|null;temporal:Record<string,unknown>|null;full:Record<string,unknown>|null;selectionAuthority:false;empiricallyValidated:false;relationshipQuality:null;compatibilityScore:null;limitations:string[]}
+export function analyzeChartPairService(input:ChartPairServiceInput):ChartPairServiceResult;

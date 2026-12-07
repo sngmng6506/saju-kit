@@ -4,3 +4,4 @@ export {EXPLANATION_DATA_VERSION,explanationTopics} from '../features/service/ex
 export {getDetailConcept,listDetailConcepts,DETAIL_CATALOG_VERSION} from '../features/education/detail-catalog-v1.js';
 export {analyzeReferenceTransitService,REFERENCE_TRANSIT_SERVICE_VERSION} from '../features/reference/reference-transit-service-v1.js';
 export {analyzeReferenceTransitTimeline,REFERENCE_TRANSIT_TIMELINE_VERSION} from '../features/reference/reference-transit-timeline-v1.js';
+export {analyzeChartPairService,CHART_PAIR_SERVICE_VERSION} from '../features/compatibility/chart-pair-service-v1.js';
