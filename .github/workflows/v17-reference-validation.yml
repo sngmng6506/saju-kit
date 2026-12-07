@@ -1,0 +1,41 @@
+name: V17 reference validation
+on:
+  push:
+    branches: [work/v17-reference-validation]
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Focused reference tests
+        run: node --test research/semantic-interpretation/reference-*.test.mjs
+      - name: Architecture
+        run: node scripts/audit-architecture.mjs
+      - name: Multi-date graph audit
+        run: |
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict';
+          import {getSaju} from './src/core/calendar.js';
+          import {analyzeReferenceNetwork,REFERENCE_NETWORK_VERSION} from './src/features/reference/reference-network-v1.js';
+          const dates=[...Array.from({length:10},(_,i)=>({y:2000,m:2,d:9+i,hh:12,mm:0})),...Array.from({length:12},(_,i)=>({y:2001,m:i+1,d:15,hh:12,mm:0})),{y:2000,m:2,d:9}];
+          let nodes=0,edges=0,paths=0,sharedRoots=0,bytes=0,ms=0;
+          for(const birth of dates){
+            const saju=getSaju(birth),start=performance.now();
+            const a=analyzeReferenceNetwork({saju,policy:REFERENCE_NETWORK_VERSION});
+            ms+=performance.now()-start;
+            const g=a.network,n=new Set(g.nodes.map(x=>x.id)),e=new Set(g.edges.map(x=>x.id));
+            assert.equal(n.size,g.nodes.length);assert.equal(e.size,g.edges.length);
+            assert.equal(new Set(g.paths.map(x=>x.id)).size,g.paths.length);
+            assert.ok(g.edges.every(x=>n.has(x.from)&&n.has(x.to)));
+            assert.ok(g.paths.every(x=>x.edgeIds.every(id=>e.has(id))));
+            assert.ok(g.occurrenceEdgeLinks.every(x=>e.has(x.graphEdgeId)));
+            nodes+=g.nodes.length;edges+=g.edges.length;paths+=g.paths.length;sharedRoots+=g.sharedRoots.length;bytes+=Buffer.byteLength(JSON.stringify(a));
+          }
+          console.log('REFERENCE_PANEL '+JSON.stringify({cases:dates.length,nodes,edges,paths,sharedRoots,meanBytes:Math.round(bytes/dates.length),meanMs:ms/dates.length}));
+          EOF
