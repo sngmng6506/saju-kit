@@ -322,3 +322,21 @@ and no archive mounted. No new cohort counts or accuracy claims.
 Next: run the native V11.4 tests, replay the existing special corpus
 and ordinary controls, investigate false promotions, then integrate
 H7 and genuine/false distinctions before domain/temporal extension.
+
+### V11.4c — conditional huaqi alternatives
+
+H7 remains isolated at ee39b3d1e35c8ee26edf94de9324a66bb6e35bce.
+Its V5 source hypothesis is not actual transformation: exposed formation
+26/0/9, fresh modern formation 1/3/6 (agree/disagree/abstain).
+No H7 import, branch merge or promotion. The existing main formation
+observations now feed `huaqiAlternatives` in the V11.4 packet. Complete
+verified charts only; day-involving known-target stem pairs only.
+Each alternative exposes target, generating/controlling elements,
+conditional remainder, and external actor IDs with role directions.
+Exclude the participating visible stems from external actor context;
+retain hidden occurrences. All outcomes are hypothetical, with null
+actualTransformation, unresolved patternStatus and no selectionAuthority.
+No change to primary formation or useful-element selection.
+Commits 66eb0fe, 0695c94, 124dd85. Tests authored, not executed.
+Next: native V11.4 replay and separate H7 compatibility assessment;
+no merge of frozen H7 or promotion from pair evidence alone.
