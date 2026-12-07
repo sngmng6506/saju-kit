@@ -1,0 +1,57 @@
+name: V21 final validation
+on:
+  push:
+    branches: [work/v21-final-validation]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Focused V21 and V20 regression
+        run: node --test research/semantic-interpretation/interpretation-{units,conflict,methods,priority,synthesis-service}-v1.test.mjs research/semantic-interpretation/auxiliary-*.test.mjs test/public-types.test.mjs test/package-entries.test.mjs
+      - run: node scripts/audit-architecture.mjs
+        if: always()
+      - name: Installed package and TypeScript
+        if: always()
+        run: |
+          set -e
+          ROOT="$PWD"
+          PACK="$(npm pack --silent)"
+          DIR="$(mktemp -d)"
+          cd "$DIR"
+          npm init -y >/dev/null
+          npm install --ignore-scripts "$ROOT/$PACK" typescript@5.9.3
+          cat > smoke.mts <<'EOF'
+          import {analyzeInterpretationSynthesisService,INTERPRETATION_SYNTHESIS_SERVICE_VERSION,type InterpretationSynthesisServiceResult} from 'saju-kit/service';
+          const x: InterpretationSynthesisServiceResult=analyzeInterpretationSynthesisService({birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart',policy:INTERPRETATION_SYNTHESIS_SERVICE_VERSION});
+          if(x.version!==INTERPRETATION_SYNTHESIS_SERVICE_VERSION||!x.actors.length)throw Error('invalid service');
+          console.log('V21_INSTALLED_BYTES',JSON.stringify(x).length);
+          EOF
+          npx tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --noEmit smoke.mts
+          node --experimental-strip-types smoke.mts
+          cd "$ROOT"
+          "$DIR/node_modules/.bin/tsc" -p tsconfig.types.json
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test research/semantic-interpretation/*.test.mjs test/temporal-context.test.mjs test/pattern-outcome-v10.test.mjs test/useful-element-synthesis.test.mjs
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/v21-validation-panel.mjs
