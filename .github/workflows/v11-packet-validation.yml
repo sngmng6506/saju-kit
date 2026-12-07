@@ -1,0 +1,19 @@
+name: V11 packet validation
+on:
+  push:
+    branches: [work/v11-packet-validation]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Packet reconstruction and size
+        run: node --test research/semantic-interpretation/interpretation-packet-v1.test.mjs
+      - name: V11 native regression
+        run: node --test research/semantic-interpretation/traditional-judgment-v11*.test.mjs research/semantic-interpretation/huaqi-alternative-v1.test.mjs research/semantic-interpretation/following-quality-v1.test.mjs research/semantic-interpretation/domain-*.test.mjs research/semantic-interpretation/temporal-*.test.mjs test/temporal-context.test.mjs test/pattern-outcome-v10.test.mjs test/useful-element-synthesis.test.mjs
