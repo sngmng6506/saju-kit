@@ -72,3 +72,16 @@ export interface KnowledgeProvenance {
  independentlyReverified:false;empiricallyValidated:false;rightsCleared:false;limitations:string[];
 }
 export function getKnowledgeProvenance(query:KnowledgeProvenanceQuery):KnowledgeProvenance|null;
+
+export const KNOWLEDGE_GRAPH_VERSION:'knowledge-graph-v1-preview';
+export type KnowledgeGraphKind='ten-god'|'pattern'|'motif'|'mechanism'|'objective'|'review-method'|'useful-role-method'|'useful-role-reason';
+export type KnowledgeGraphQuery={kind:Exclude<KnowledgeGraphKind,'motif'>;id:string}|{kind:'motif';id:string;family:string};
+export interface KnowledgeGraphNode {key:string;kind:KnowledgeGraphKind;id:string;label:string;family?:string;data:Data}
+export interface KnowledgeGraphEdge {from:string;to:string;relation:'related-mechanism'|'anchor-classification'|'review-motif'|'clause-reference'|'editorial-mechanism'|'related-ten-god'|'editorial-motif';context:Data|null;entailmentConfirmed:false}
+export interface KnowledgeGraph {
+ version:typeof KNOWLEDGE_GRAPH_VERSION;nodes:KnowledgeGraphNode[];edges:KnowledgeGraphEdge[];
+ scope:'editorial-navigation';selectionAuthority:false;empiricallyValidated:false;limitations:string[];
+}
+export interface KnowledgeNeighbors extends Omit<KnowledgeGraph,'nodes'> {node:KnowledgeGraphNode;neighbors:KnowledgeGraphNode[]}
+export function getKnowledgeGraph():KnowledgeGraph;
+export function getKnowledgeNeighbors(query:KnowledgeGraphQuery):KnowledgeNeighbors|null;

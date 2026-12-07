@@ -142,3 +142,12 @@ const provenance=getKnowledgeProvenance({kind:'motif',family:'food',id:'food-gen
 if(provenance){const checked:false=provenance.independentlyReverified;void checked;}
 // @ts-expect-error motif identity requires family
 getKnowledgeProvenance({kind:'motif',id:'food-generates-wealth'});
+
+import {getKnowledgeGraph,getKnowledgeNeighbors,type KnowledgeGraphEdge} from 'saju-kit/knowledge';
+const knowledgeGraph=getKnowledgeGraph();
+const graphAuthority:false=knowledgeGraph.selectionAuthority;
+const graphEdges:KnowledgeGraphEdge[]=knowledgeGraph.edges;
+void [graphAuthority,graphEdges];
+getKnowledgeNeighbors({kind:'motif',family:'food',id:'food-generates-wealth'});
+// @ts-expect-error motif identity requires family
+getKnowledgeNeighbors({kind:'motif',id:'food-generates-wealth'});

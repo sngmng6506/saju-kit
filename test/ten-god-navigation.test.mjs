@@ -133,3 +133,29 @@ test('provenance does not promote related motif sources to direct textual proof'
  p.direct[0].source='changed';
  assert.equal(provenance({kind:'mechanism',id:'food-wealth'}).direct[0].source,null);
 });
+
+import {getKnowledgeGraph,getKnowledgeNeighbors} from 'saju-kit/knowledge';
+test('knowledge graph preserves identity, references, absence clauses and boundaries',()=>{
+ const graph=getKnowledgeGraph();
+ assert.equal(graph.nodes.length,135);
+ const keys=new Set(graph.nodes.map(n=>n.key));
+ assert.equal(keys.size,graph.nodes.length);
+ assert.equal(new Set(graph.edges.map(e=>JSON.stringify(e))).size,graph.edges.length);
+ assert.ok(graph.edges.every(e=>keys.has(e.from)&&keys.has(e.to)&&e.entailmentConfirmed===false));
+ assert.equal(graph.selectionAuthority,false);
+ const food=getKnowledgeNeighbors({kind:'motif',family:'food',id:'food-generates-wealth'});
+ const wealth=getKnowledgeNeighbors({kind:'motif',family:'wealth',id:'food-generates-wealth'});
+ assert.notEqual(food.node.key,wealth.node.key);
+ assert.ok(food.neighbors.some(n=>n.id==='food-wealth'));
+ assert.ok(!food.neighbors.some(n=>n.id==='wealth-food'));
+ const transition=getKnowledgeNeighbors({kind:'motif',family:'food',id:'food-to-killing-resource'});
+ assert.ok(transition.edges.some(e=>e.relation==='clause-reference'&&e.context.kind==='absent'));
+ assert.ok(transition.neighbors.some(n=>n.kind==='objective'));
+ const isolated=getKnowledgeNeighbors({kind:'review-method',id:'balance'});
+ assert.deepEqual(isolated.neighbors,[]);
+ assert.notEqual(isolated.node.key,getKnowledgeNeighbors({kind:'useful-role-method',id:'balance'}).node.key);
+ assert.equal(getKnowledgeNeighbors({kind:'motif',id:'food-generates-wealth'}),null);
+ assert.equal(getKnowledgeNeighbors({kind:'unknown',id:'food'}),null);
+ graph.nodes[0].data.label='changed';
+ assert.notEqual(getKnowledgeGraph().nodes[0].data.label,'changed');
+});

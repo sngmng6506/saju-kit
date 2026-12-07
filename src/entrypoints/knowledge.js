@@ -9,3 +9,5 @@ export {listFunctionalObjectiveNavigation,getFunctionalObjectiveNavigation,FUNCT
 export {getUsefulMethodNavigation,USEFUL_METHOD_NAVIGATION_VERSION} from '../features/education/useful-method-navigation-v1.js';
 
 export {getKnowledgeProvenance,KNOWLEDGE_PROVENANCE_VERSION} from '../features/education/knowledge-provenance-v1.js';
+
+export {getKnowledgeGraph,getKnowledgeNeighbors,KNOWLEDGE_GRAPH_VERSION} from '../features/education/knowledge-graph-v1.js';
