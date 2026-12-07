@@ -19,3 +19,5 @@ Use the existing V22/V24 ten-case panel and 45 native obligations as a developme
 Inspect actual V22 fixture builder and V25 example, implement and test the adapter and paired-input exporter in research. No new runtime APIs or engine changes until a measured need exists.
 
 V28-2: research adapter `supplementExplanation` and `pairedExplanationInputs` implemented; one K per selected node, exact E occurrence joins, missing/ambiguous join errors, original contract unchanged. Three native tests and focused CI authored; execution pending. No model calls or runtime package changes.
+
+V28-3: adapter CI 47778325312 passed. Reuse actual V22 panel exporter; new v28-export-panel.mjs requires exact 10 case IDs and 45 obligations, deep-equal native contracts, restricted empty, valid links. Export 60 isolated requests in reproducible hash order, separate evaluator key and hashes/byte summary; fixed common instructions and 600-code-point claim-text budget. CI artifact execution pending. No model calls; allocation order is reproducible, not concealed randomization. Keep evaluator key away from generator, remove arm labels for review.

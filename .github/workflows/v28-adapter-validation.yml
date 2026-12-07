@@ -19,3 +19,17 @@ jobs:
           node-version: '22'
       - run: node --test test/knowledge-explanation-adapter.test.mjs test/ten-god-navigation.test.mjs
       - run: npm run audit:layout
+      - run: node research/semantic-interpretation/v22-explanation-panel.mjs "$RUNNER_TEMP/v22"
+      - run: node research/semantic-interpretation/v28-export-panel.mjs "$RUNNER_TEMP/v22" "$RUNNER_TEMP/v28"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v28-model-requests
+          path: ${{ runner.temp }}/v28/requests.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v28-evaluator-key
+          path: |
+            ${{ runner.temp }}/v28/evaluator-key.json
+            ${{ runner.temp }}/v28/summary.json
+          if-no-files-found: error
