@@ -5,3 +5,5 @@ export {getDetailConcept,listDetailConcepts,DETAIL_CATALOG_VERSION} from '../fea
 export {analyzeReferenceTransitService,REFERENCE_TRANSIT_SERVICE_VERSION} from '../features/reference/reference-transit-service-v1.js';
 export {analyzeReferenceTransitTimeline,REFERENCE_TRANSIT_TIMELINE_VERSION} from '../features/reference/reference-transit-timeline-v1.js';
 export {analyzeChartPairService,CHART_PAIR_SERVICE_VERSION} from '../features/compatibility/chart-pair-service-v1.js';
+
+export {analyzeAuxiliaryService,AUXILIARY_SERVICE_VERSION} from '../features/auxiliary/auxiliary-service-v1.js';
