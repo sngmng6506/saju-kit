@@ -7,6 +7,9 @@ export const AUXILIARY_TEMPORAL_VERSION='auxiliary-temporal-v1-preview';
 export function analyzeAuxiliaryTemporal(input){
  if(!input||input.policy!==AUXILIARY_TEMPORAL_VERSION||!input.birth||!input.target||!['verified-chart','provisional-chart'].includes(input.birthBasis))throw new SajuError('auxiliary-temporal-input','보조 운세 정책과 출생 정보 및 시점을 확인해 주세요.');
  const bundle=buildChartKnowledge({...input,target:undefined,policy:CHART_KNOWLEDGE_VERSION});
+ return projectAuxiliaryTemporal(bundle,input);
+}
+export function projectAuxiliaryTemporal(bundle,input){
  const natal=projectAuxiliaryFunction(bundle,input);
  const transit=projectReferenceTransit(bundle.saju,input);
  const base={version:AUXILIARY_TEMPORAL_VERSION,status:transit.status,natal,transit,selectionAuthority:false,empiricallyValidated:false,actualImpact:null,limitations:['natal-reference-not-rebased','temporal-star-extension-not-independent-source-validation','day-only-and-pillar-local-rules-excluded','repetition-not-amplification','element-match-not-role-transfer','sampled-target-only']};

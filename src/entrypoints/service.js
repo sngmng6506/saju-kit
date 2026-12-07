@@ -7,3 +7,4 @@ export {analyzeReferenceTransitTimeline,REFERENCE_TRANSIT_TIMELINE_VERSION} from
 export {analyzeChartPairService,CHART_PAIR_SERVICE_VERSION} from '../features/compatibility/chart-pair-service-v1.js';
 
 export {analyzeAuxiliaryService,AUXILIARY_SERVICE_VERSION} from '../features/auxiliary/auxiliary-service-v1.js';
+export {analyzeInterpretationSynthesisService,INTERPRETATION_SYNTHESIS_SERVICE_VERSION} from '../features/service/interpretation-synthesis-service-v1.js';
