@@ -11,7 +11,10 @@ function category(rel){
 }
 export function analyzeReferenceTransit(input){
  if(!input||input.policy!==REFERENCE_TRANSIT_VERSION||!input.birth)throw new SajuError('reference-transit-policy','다중 관점 운세 정책과 출생 정보를 확인해 주세요.');
- const chart=getSaju(input.birth);
+ return projectReferenceTransit(getSaju(input.birth),input);
+}
+// Internal: the chart must be derived from this request's birth input.
+export function projectReferenceTransit(chart,input){
  const birth={...chart.solar,hh:input.birth.hh??null,mm:input.birth.mm??null,calendar:'solar',timezone:input.birth.timezone??'Asia/Seoul'};
  const temporal=evaluateTemporalContext({chart,birth,birthBasis:input.birthBasis,target:input.target,gender:input.gender,policy:TEMPORAL_CONTEXT_VERSION});
  const base={version:REFERENCE_TRANSIT_VERSION,status:temporal.status,completeHour:temporal.completeHour,canonicalReference:'day',calendar:temporal.calendar,daeun:{status:temporal.daeun.status,reason:temporal.daeun.reason,band:temporal.daeun.band},selectionAuthority:false,empiricallyValidated:false,actualImpact:null,limitations:[...temporal.limitations,'non-day-relative-ten-gods-not-rebased-judgment','transit-relationship-not-confirmed-effect','no-transit-root-or-effective-force-inference']};
