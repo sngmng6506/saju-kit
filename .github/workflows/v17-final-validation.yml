@@ -1,0 +1,86 @@
+name: V17 final validation
+on:
+  push:
+    branches: [work/v17-final-validation]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Focused V17 tests
+        run: node --test research/semantic-interpretation/reference-*.test.mjs
+      - name: Architecture
+        run: node scripts/audit-architecture.mjs
+      - name: Installed package and types
+        run: |
+          archive=$(npm pack --silent)
+          dir=$(mktemp -d)
+          npm install --prefix "$dir" "$PWD/$archive" --ignore-scripts --no-audit --no-fund
+          cd "$dir"
+          cat > smoke.mts <<'EOF'
+          import {analyzeChartService,CHART_SERVICE_VERSION,analyzeHypotheticalChart,HYPOTHETICAL_CHART_VERSION} from 'saju-kit/service';
+          import {analyzeHourThemeExploration,HOUR_THEME_EXPLORATION_VERSION} from 'saju-kit/hour-exploration';
+          const birth={y:2000,m:2,d:9};
+          const r=analyzeChartService({birth:{...birth,hh:12,mm:0},birthBasis:'verified-chart',policy:CHART_SERVICE_VERSION,include:['reference'],referencePositions:['year','month','day','hour'],referenceDetail:'summary'});
+          if(!r.modules.reference||r.modules.reference.views.length!==4||r.judgmentStatus!==null)throw Error('reference contract');
+          const q=analyzeHourThemeExploration({birth,policy:HOUR_THEME_EXPLORATION_VERSION});
+          const h=analyzeHypotheticalChart({birth,candidateId:q.candidates[0].candidateId,policy:HYPOTHETICAL_CHART_VERSION,include:['reference'],referencePositions:['hour']});
+          if(h.modules.reference?.provenance.birthTimeVerified!==false)throw Error('provenance');
+          console.log('REFERENCE_PACKAGE_SMOKE',JSON.stringify(r).length);
+          EOF
+          npx --yes --package typescript@5.9.3 tsc --strict --module nodenext --moduleResolution nodenext --target es2022 smoke.mts
+          node smoke.mjs
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Payload and canonical parity panel
+        run: |
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict';
+          import {analyzeChartService,CHART_SERVICE_VERSION} from 'saju-kit/service';
+          const dates=[...Array.from({length:10},(_,i)=>({y:2000,m:2,d:9+i,hh:12,mm:0})),...Array.from({length:12},(_,i)=>({y:2001,m:i+1,d:15,hh:12,mm:0})),{y:2000,m:2,d:9}];
+          const bytes=x=>Buffer.byteLength(JSON.stringify(x));
+          let totals={cases:0,summary:0,full:0,single:0,kinship:0,summaryMs:0,fullMs:0,canonicalParity:0};
+          for(const birth of dates){
+            const req={birth,birthBasis:'verified-chart',policy:CHART_SERVICE_VERSION};
+            const get=opts=>analyzeChartService({...req,include:['reference'],...opts}).modules.reference;
+            let start=performance.now();const s=get({});totals.summaryMs+=performance.now()-start;
+            start=performance.now();const f=get({referenceDetail:'full'});totals.fullMs+=performance.now()-start;
+            const a=get({referencePositions:['month']}),k=get({kinshipConvention:'classical-male-chart'});
+            assert.deepEqual(s.views,f.views);assert.deepEqual(s.graph,f.graph);
+            assert.ok(bytes(s)<bytes(f));
+            assert.deepEqual(a.views,s.views.filter(v=>v.position==='month'));
+            for(const v of s.views.filter(v=>v.available)){
+              const o=v.observations,es=new Set(s.graph.edges.map(e=>e.id)),ps=new Set(s.graph.paths.map(p=>p.id)),rs=new Set(s.graph.sharedRoots.map(r=>r.actorId));
+              assert.ok([...o.incomingEdgeIds,...o.outgoingEdgeIds].every(id=>es.has(id)));
+              assert.ok(o.pathIds.every(id=>ps.has(id)));assert.ok(o.sharedRootIds.every(id=>rs.has(id)));
+            }
+            const old=analyzeChartService({...req,include:['profile','deepReading']});
+            const mixed=analyzeChartService({...req,include:['profile','deepReading','reference']});
+            assert.deepEqual(old.modules.profile,mixed.modules.profile);
+            assert.deepEqual(old.modules.deepReading,mixed.modules.deepReading);
+            totals.canonicalParity++;totals.cases++;totals.summary+=bytes(s);totals.full+=bytes(f);totals.single+=bytes(a);totals.kinship+=bytes(k);
+          }
+          console.log('V17_FINAL_PANEL '+JSON.stringify(totals));
+          EOF
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Cumulative regression
+        run: node --test research/semantic-interpretation/*.test.mjs test/temporal-context.test.mjs test/pattern-outcome-v10.test.mjs test/useful-element-synthesis.test.mjs
