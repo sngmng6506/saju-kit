@@ -106,3 +106,8 @@ export interface ExplanationCoverage {version:typeof EXPLANATION_COVERAGE_VERSIO
 export interface ExplanationCoverageReview extends Omit<ExplanationCoverage,'groups'> {groups:(ExplanationCoverageGroup&{citedIds:string[];missingIds:string[]})[];structural:ExplanationResponseValidation;missingRequired:string[];requiredGroupsReferenced:boolean;requiresSemanticReview:true}
 export function buildExplanationCoverage(contract:ExplanationContract):ExplanationCoverage;
 export function reviewExplanationCoverage(contract:ExplanationContract,response:unknown):ExplanationCoverageReview;
+
+export const EXPLANATION_REPAIR_VERSION:'explanation-repair-v1-preview';
+export interface ExplanationRepairRequest {mode:'complete-missing-groups'|'regenerate';nextAttempt:1;missingGroups:{id:string;evidenceIds:string[]}[];structuralIssues:{code:string;index:number|null}[];instructions:string[]}
+export type ExplanationRepairPlan={version:typeof EXPLANATION_REPAIR_VERSION;attempt:0|1;maxRepairs:1;review:ExplanationCoverageReview;semanticValidation:false;requiresSemanticReview:true}&({status:'repair-requested';request:ExplanationRepairRequest}|{status:'ready-for-semantic-review'|'incomplete';request:null});
+export function planExplanationRepair(contract:ExplanationContract,response:unknown,options?:{attempt?:0|1}):ExplanationRepairPlan;

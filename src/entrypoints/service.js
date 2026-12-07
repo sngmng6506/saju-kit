@@ -14,3 +14,4 @@ export {routeExplanationQuestion,QUESTION_ROUTING_VERSION} from '../features/ser
 export {createExplanationContract,validateExplanationResponse,EXPLANATION_CONTRACT_VERSION} from '../features/service/explanation-contract-v1.js';
 export {createExplanationSession,EXPLANATION_SESSION_VERSION} from '../features/service/explanation-session-v1.js';
 export {buildExplanationCoverage,reviewExplanationCoverage,EXPLANATION_COVERAGE_VERSION} from '../features/service/explanation-coverage-v1.js';
+export {planExplanationRepair,EXPLANATION_REPAIR_VERSION} from '../features/service/explanation-repair-v1.js';
