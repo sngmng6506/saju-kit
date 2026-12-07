@@ -1,0 +1,25 @@
+name: V30 domain coverage audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/semantic-interpretation/v30-*'
+      - '.github/workflows/v30-domain-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/semantic-interpretation/v30-domain-audit.mjs "$RUNNER_TEMP/v30-domain.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v30-domain-audit
+          path: ${{ runner.temp }}/v30-domain.json
+          if-no-files-found: error

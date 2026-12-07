@@ -1,0 +1,71 @@
+// Research-only domain coverage audit; no new judgment or domain assignment.
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+import {getSaju,getDayPillar,hourPillar} from '../../src/core/calendar.js';
+import {pillarFromIndex} from '../../src/core/ganji.js';
+import {listMechanismRules} from '../../src/features/interpretation/mechanism-knowledge-v1.js';
+import {domainMechanismForRule} from '../../src/features/interpretation/domain-mechanisms-v1.js';
+import {analyzeInterpretationSynthesisService,INTERPRETATION_SYNTHESIS_SERVICE_VERSION} from 'saju-kit/service';
+const positions=['year','month','day','hour'];
+function realize(ps){
+ for(let y=1900;y<=2100;y++){
+  if(![y-1,y].some(z=>pillarFromIndex(z-1984).text===ps[0]))continue;
+  for(let m=1;m<=12;m++)for(let d=1;d<=new Date(Date.UTC(y,m,0)).getUTCDate();d++){
+   if(getDayPillar({y,m,d}).text!==ps[2])continue;
+   for(let hh=0;hh<=22;hh+=2){if(hourPillar(ps[2][0],hh).text!==ps[3])continue;const birth={y,m,d,hh,mm:0};
+    let s;try{s=getSaju(birth);}catch(e){if(['clock-policy-open','time-required'].includes(e.code))continue;throw e;}
+    if(positions.every((p,i)=>s.pillars[p]?.text===ps[i]))return birth;
+   }
+  }
+ }
+ return null;
+}
+const birth={y:2000,m:2,d:9,hh:12,mm:0};
+const cases=[
+ {id:'placement',birth:realize(['계유','신유','기묘','을해']),sourceFixture:'zp-3750-10'},
+ {id:'transition',birth:realize(['신묘','신묘','계유','기미']),sourceFixture:'zp-3750-06'},
+ {id:'role-tension',birth:realize(['기유','병자','갑신','경오'])},
+ {id:'basic',birth},
+ {id:'partial',birth:{y:2000,m:2,d:9}},
+ {id:'provisional',birth,birthBasis:'provisional-chart'},
+ {id:'temporal',birth,target:{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'},gender:'남'}
+];
+function packet(c){const {id,sourceFixture,...input}=c;return analyzeInterpretationSynthesisService({birthBasis:'verified-chart',...input,policy:INTERPRETATION_SYNTHESIS_SERVICE_VERSION});}
+const missing=new Set(['special','family-unresolved','ordinary']);
+outer:for(const m of [1,3,5,7,9,11,2,4,6,8,10,12])for(const hh of [2,14,8,20])for(const d of [15,3,24]){
+ const c={birth:{y:2000,m,d,hh,mm:0}},p=packet(c);
+ if(missing.has(p.status)){cases.push({...c,id:p.status==='ordinary'?'ordinary-selected':p.status});missing.delete(p.status);}
+ if(!missing.size)break outer;
+}
+
+assert.deepEqual([...missing],[]);
+assert.equal(cases.length,10);
+const panel=cases.map(c=>({...c,panel:'targeted'}));
+for(const y of [1980,1990,2000,2010,2020])for(const m of Array.from({length:12},(_,i)=>i+1))for(const hh of [0,6,12,18])panel.push({id:[y,m,hh].join('-'),panel:'calendar',birth:{y,m,d:15,hh,mm:0}});
+
+const catalog=listMechanismRules().map(x=>x.ruleId);
+const mapped=catalog.filter(id=>domainMechanismForRule(id)),missing=catalog.filter(id=>!domainMechanismForRule(id));
+assert.equal(new Set(catalog).size,catalog.length);
+const stats=new Map(),statuses={},counts={ordinary:0,routes:0,unmappedRoutes:0,chartsWithUnmapped:0,unknownRoutes:0};
+const rows=[];
+for(const c of panel){
+ const p=packet(c);statuses[p.status]=(statuses[p.status]??0)+1;
+ if(p.status!=='ordinary')continue;
+ counts.ordinary++;let unmapped=0;const seen=new Set(),selected=new Set(p.units.map(u=>u.candidateId));
+ for(const r of p.routes.filter(r=>selected.has(r.candidateId))){
+  counts.routes++;
+  const id=r.ruleId,known=catalog.includes(id),mapping=domainMechanismForRule(id);
+  if(!known)counts.unknownRoutes++;
+  if(!mapping){counts.unmappedRoutes++;unmapped++;}
+  const s=stats.get(id)??{ruleId:id,known,domains:mapping?.domains??[],rows:0,charts:0,states:{},kinds:{}};
+  s.rows++;s.states[r.state]=(s.states[r.state]??0)+1;s.kinds[r.kind]=(s.kinds[r.kind]??0)+1;
+  if(!seen.has(id)){s.charts++;seen.add(id);}
+  stats.set(id,s);
+ }
+ if(unmapped)counts.chartsWithUnmapped++;
+ rows.push({id:c.id,panel:c.panel,unmapped,observedRules:[...seen].sort()});
+}
+assert.equal(panel.length,250);assert.ok(counts.routes>0);
+const summary={catalog:catalog.length,mapped:mapped.length,missing,statuses,counts,rules:[...stats.values()].sort((a,b)=>b.rows-a.rows||a.ruleId.localeCompare(b.ruleId)),limitations:['editorial-domain-coverage-not-correctness','selected-ordinary-only','development-panel-not-population','unknown-rules-separate','no-new-assignment']};
+console.log('V30_DOMAIN '+JSON.stringify(summary));
+if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({summary,rows},null,2)+'\n',{flag:'wx'});
