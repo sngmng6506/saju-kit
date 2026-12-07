@@ -4668,3 +4668,5 @@ V21 final receipt: runtime 1400305, validation run 47754745773 all three jobs pa
 V22.1 evaluation design and paired V12/V21 packet panel authored; separate engine fidelity, source concordance, utility, efficiency. No native change. Panel execution and actual model answers pending. Source cases development-known, not independent gold.
 
 V22.2 run 47755702359: nine paired packets, no missing labels. Placement/transition match existing source motif annotations only (appendix-only; no independent gold). V12 already includes native objectives. V21 input substantially larger; no answer quality measured. Panel corrected basic vs selected ordinary case and added role-tension/competition obligations, rerun pending. Next source-scoped gap audit and paired answer evaluation.
+
+V22.3 corrected panel run 47755953694 passed 10 cases/45 obligations. Research-only field-size/repeated-object audit and exact roundtrip ID dictionary prototype added; no native changes. Quantitative audit pending. Next paired explanation generation and semantic evaluation; compression not yet validated for LLM use.
