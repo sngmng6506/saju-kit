@@ -1,4 +1,5 @@
 import {PATTERN_SOURCES} from '../pattern/candidate-source.js';
+import {projectPatternSubtype} from './pattern-subtype-v1.js';
 
 // General doctrinal descriptions, never evidence that a route exists in a chart.
 // These are editorial explanations of the existing candidate motifs.
@@ -37,6 +38,7 @@ export function projectPatternKnowledge(packet,routes=[]){
  }));
  return {version:PATTERN_KNOWLEDGE_VERSION,status:selected?'conditional-description':'unresolved',
   primary:selected?describePatternFamily(selected):null,
+  subtype:projectPatternSubtype(special?null:ordinary,routes),
   selection:{family:selected,ordinaryApplicability:p.ordinaryApplicability,reading:ordinary?.reading??null,grounds:structuredClone(ordinary?.grounds??[]),candidateIds:[...ids]},
   ordinaryEvidence:evidence,specialEvidence:special?structuredClone(p.candidates.filter(c=>c.family===special)):[],
   alternatives:p.candidates.filter(c=>c.family!==selected).map(c=>({knowledge:describePatternFamily(c.family),evidence:structuredClone(c)})),
