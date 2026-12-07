@@ -1,0 +1,55 @@
+name: V11 package validation
+on:
+  push:
+    branches: [work/v11-package-validation]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Architecture
+        run: node scripts/audit-architecture.mjs > architecture.json
+      - name: V11 native regression
+        run: node --test research/semantic-interpretation/traditional-judgment-v11*.test.mjs research/semantic-interpretation/huaqi-alternative-v1.test.mjs research/semantic-interpretation/following-quality-v1.test.mjs research/semantic-interpretation/domain-*.test.mjs research/semantic-interpretation/temporal-*.test.mjs research/semantic-interpretation/interpretation-*.test.mjs test/temporal-context.test.mjs test/pattern-outcome-v10.test.mjs test/useful-element-synthesis.test.mjs
+      - name: Installed package smoke
+        run: |
+          set -eu
+          root="$PWD"
+          dir="$(mktemp -d)"
+          npm pack --pack-destination "$dir"
+          cd "$dir"
+          npm init -y >/dev/null
+          npm install --ignore-scripts --no-audit --no-fund ./saju-kit-0.1.0.tgz
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {analyzeInterpretation,INTERPRETATION_VERSION} from 'saju-kit/interpretation';
+          import {getSaju} from 'saju-kit';
+          const birth={y:2000,m:2,d:9,hh:12,mm:0};
+          const input={birth,birthBasis:'verified-chart',policy:INTERPRETATION_VERSION};
+          assert.ok(getSaju(birth).pillars.day);
+          const summary=analyzeInterpretation(input);
+          assert.equal(summary.detail,'summary');
+          assert.equal(summary.result.empiricallyValidated,false);
+          const temporal=analyzeInterpretation({...input,target:{y:2027,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'},gender:'남'});
+          assert.equal(temporal.scope,'temporal');
+          assert.ok(temporal.result.temporal);
+          console.log('INSTALLED_INTERPRETATION_PASS');
+          JS
+          cat > consumer.mts <<'TS'
+          import {analyzeInterpretation,INTERPRETATION_VERSION} from 'saju-kit/interpretation';
+          import type {InterpretationSummary,InterpretationCompact,InterpretationTemporalFull} from 'saju-kit/interpretation';
+          const input={birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart',policy:INTERPRETATION_VERSION} as const;
+          const a:InterpretationSummary=analyzeInterpretation(input).result;
+          const b:InterpretationCompact=analyzeInterpretation({...input,detail:'compact'}).result;
+          const c:InterpretationTemporalFull=analyzeInterpretation({...input,detail:'full',target:{y:2027,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}}).result;
+          // @ts-expect-error unsupported detail
+          analyzeInterpretation({...input,detail:'invalid'});
+          TS
+          npx --yes --package typescript@5.9.3 tsc --strict --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext consumer.mts
+          echo INSTALLED_TYPES_PASS
