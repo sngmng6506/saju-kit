@@ -130,6 +130,11 @@
       "types": "./types/education.d.ts",
       "import": "./src/entrypoints/education.js",
       "default": "./src/entrypoints/education.js"
+    },
+    "./hour-exploration": {
+      "types": "./types/hour-exploration.d.ts",
+      "import": "./src/entrypoints/hour-exploration.js",
+      "default": "./src/entrypoints/hour-exploration.js"
     }
   },
   "main": "./src/index.js",
