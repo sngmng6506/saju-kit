@@ -263,3 +263,22 @@ for (const c of domainContext.candidates) {
 ```
 
 The new domain context is an opt-in natal, selected-ordinary-candidate view. Domain associations are editorial topics, not validated life predictions. Native route state, conditions, source and threat are retained. Legacy domain outputs are unchanged. See [V30 research](docs/domain-interpretation-v30.md).
+
+### Temporal explanation preview (V31)
+
+```js
+import { analyzeTemporalExplanation, TEMPORAL_EXPLANATION_VERSION } from 'saju-kit/service';
+const result = analyzeTemporalExplanation({
+  birth: { y: 1990, m: 5, d: 15, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart', gender: '남',
+  target: { y: 2026, m: 6, d: 1, hh: 12, mm: 0, timeBasis: 'UTC+09:00' },
+  policy: TEMPORAL_EXPLANATION_VERSION
+});
+```
+
+The V30 packet, compound and domainContext remain intact. The added temporalContext
+indexes existing, single-layer and joint-layer evidence by editorial domain.
+Dependency and alternative links reference the same candidate and row indices;
+they do not establish actual loss, replacement, efficacy or predictions.
+Non-diagnostic charts return empty temporal context. Target required.
+Preview validation pending; existing consumer pins unchanged.

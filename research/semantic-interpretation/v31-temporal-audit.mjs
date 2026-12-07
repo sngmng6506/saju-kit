@@ -4,7 +4,7 @@ import {linkTemporalAlternatives} from './v31-temporal-alternatives.mjs';
 import {linkTemporalDependencies} from './v31-temporal-dependencies.mjs';
 import {projectTemporalDomainContext} from './v31-temporal-domain-context.mjs';
 import {writeFileSync} from 'node:fs';
-import {analyzeDomainExplanation,DOMAIN_EXPLANATION_VERSION} from 'saju-kit/service';
+import {analyzeTemporalExplanation,TEMPORAL_EXPLANATION_VERSION,analyzeDomainExplanation,DOMAIN_EXPLANATION_VERSION} from 'saju-kit/service';
 import {domainMechanismForRule} from '../../src/features/interpretation/domain-mechanisms-v1.js';
 import {editorialDomainLink} from '../../src/features/interpretation/domain-editorial-links-v1.js';
 const counts={cases:0,ordinary:0,diagnostic:0,existing:0,created:0,joint:0,legacyUnmapped:0,expandedUnmapped:0,exactNatalMatches:0,unmatchedNatal:0};
@@ -20,6 +20,9 @@ for(const y of [1980,1990,2000,2010,2020])for(const m of [1,4,7,10])for(const hh
  const view=projectTemporalDomainContext(packet);
  const links=linkTemporalDependencies(compound,view);
  const alt=linkTemporalAlternatives(packet,compound,view);
+ const publicResult=analyzeTemporalExplanation({birth,target,gender:'남',birthBasis:'verified-chart',policy:TEMPORAL_EXPLANATION_VERSION});
+ assert.deepEqual(publicResult,{version:TEMPORAL_EXPLANATION_VERSION,packet,compound,domainContext,temporalContext:{...view,dependencies:links,alternatives:alt}});
+
  if(view.status!=='diagnostic')assert.deepEqual(alt,[]);
  for(const x of alt){const r=view.rows[x.rowIndex],e=r.evidence;assert.notEqual(r.kind,'existing');assert.deepEqual(x.requiredTransitLayers,r.layers);assert.equal(x.actualImpact,null);assert.equal(x.replacementConfirmed,null);alternatives.dependencyLinks+=x.dependencies.length;if(x.kind==='rescue-threat'){alternatives.rescue++;if(!x.threat){alternatives.unmatchedThreat++;continue;}const t=x.threat.kind==='natal'?packet.routes.find(n=>n.id===x.threat.routeId):view.rows[x.threat.rowIndex].evidence;assert.equal(t.candidateId,e.candidateId);assert.equal(t.ruleId,e.threat.ruleId);assert.equal(t.witnessId,e.threat.witnessId);alternatives[x.threat.kind==='natal'?'natalThreat':'temporalThreat']++;}else{alternatives.support++;if(x.natalRouteIds.length)alternatives.supportWithNatal++;for(const id of x.natalRouteIds){const n=packet.routes.find(r=>r.id===id);assert.equal(n.candidateId,e.candidateId);assert.equal(n.ruleId,e.ruleId);assert.equal(n.participants.target.id,e.participants.find(p=>p.role==='target').actorId);}}}
  // Independently enumerate every expected alternative and its dependency references.
@@ -81,6 +84,8 @@ for(const y of [1980,1990,2000,2010,2020])for(const m of [1,4,7,10])for(const hh
  projection.rows+=view.rows.length;
  rows.push(row);
 }
+assert.throws(()=>analyzeTemporalExplanation({policy:DOMAIN_EXPLANATION_VERSION}));
+assert.throws(()=>analyzeTemporalExplanation({policy:TEMPORAL_EXPLANATION_VERSION}));
 assert.equal(counts.cases,160);assert.ok(counts.diagnostic>0&&counts.existing+counts.created+counts.joint>0);
 assert.equal(projection.rows,counts.existing+counts.created+counts.joint);
 const summary={counts,rules,projection,dependency,alternatives,limitations:['development-panel-male-convention-only','two-sampled-targets-not-transition-tracking','native-candidates-not-effective-change','no-new-judgment','unmatched-references-reported-not-inferred']};

@@ -134,3 +134,11 @@ export interface DomainCompoundIndex {routeIds:string[];dependencies:number[];pa
 export interface DomainExplanationCandidate {candidateId:string;routes:DomainRouteContext[];domains:Partial<Record<DomainExplanationTopic,DomainCompoundIndex>>;effective:null}
 export interface DomainExplanationResult {version:typeof DOMAIN_EXPLANATION_VERSION;packet:CompoundExplanationResult['packet'];compound:CompoundExplanationResult['compound'];domainContext:{scope:'natal-selected-ordinary-candidates';status:'diagnostic'|'out-of-scope';candidates:DomainExplanationCandidate[];selectionAuthority:false;actualOutcome:null;limitations:string[]}}
 export function analyzeDomainExplanation(input:DomainExplanationInput):DomainExplanationResult;
+
+export const TEMPORAL_EXPLANATION_VERSION:'temporal-explanation-v1-preview';
+export interface TemporalExplanationInput extends Omit<DomainExplanationInput,'policy'|'target'> {policy:typeof TEMPORAL_EXPLANATION_VERSION;target:TemporalInstant}
+export interface TemporalDomainRow {kind:'existing'|'single'|'joint';layers:string[];natalRouteId:string|null;evidence:Record<string,unknown>;domains:DomainExplanationTopic[];actualImpact:null}
+export interface TemporalDependencyLink {candidateId:string;kind:'single'|'pair';dependencyIndex:number;contacts:{rowIndex:number;signalIndices:number[]}[];necessityConfirmed:null;actualImpact:null}
+export type TemporalAlternativeLink={rowIndex:number;candidateId:string;requiredTransitLayers:string[];actualImpact:null;replacementConfirmed:null;dependencies:{kind:'single'|'pair';index:number}[]}&({kind:'rescue-threat';threat:{kind:'natal';routeId:string}|{kind:'temporal';rowIndex:number}|null}|{kind:'same-rule-target-support';natalRouteIds:string[]});
+export interface TemporalExplanationResult extends Omit<DomainExplanationResult,'version'> {version:typeof TEMPORAL_EXPLANATION_VERSION;temporalContext:{scope:'selected-ordinary-temporal-context';status:'diagnostic'|'out-of-scope';rows:TemporalDomainRow[];domains:Partial<Record<DomainExplanationTopic,{existing:number[];single:number[];joint:number[]}>>;unmapped:number[];dependencies:TemporalDependencyLink[];alternatives:TemporalAlternativeLink[];actualImpact:null;selectionAuthority:false;limitations:string[]}}
+export function analyzeTemporalExplanation(input:TemporalExplanationInput):TemporalExplanationResult;

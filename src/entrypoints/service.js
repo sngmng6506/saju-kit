@@ -18,3 +18,5 @@ export {planExplanationRepair,EXPLANATION_REPAIR_VERSION} from '../features/serv
 export {analyzeCompoundExplanation,COMPOUND_EXPLANATION_VERSION} from '../features/service/interpretation-synthesis-service-v1.js';
 
 export {analyzeDomainExplanation,DOMAIN_EXPLANATION_VERSION} from '../features/service/domain-explanation-v1.js';
+
+export {analyzeTemporalExplanation,TEMPORAL_EXPLANATION_VERSION} from '../features/service/temporal-explanation-v1.js';
