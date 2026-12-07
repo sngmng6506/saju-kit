@@ -1,0 +1,16 @@
+name: V21 targeted validation
+on:
+  push:
+    branches: [work/v21-targeted-validation]
+permissions:
+  contents: read
+jobs:
+  targeted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/v21-targeted-panel.mjs
