@@ -4,7 +4,10 @@ import {analyzeAuxiliaryContext,AUXILIARY_CONTEXT_VERSION} from './auxiliary-con
 export const AUXILIARY_FUNCTION_VERSION='auxiliary-function-v1-preview';
 export function analyzeAuxiliaryFunction(input){
  if(!input||input.policy!==AUXILIARY_FUNCTION_VERSION||!input.birth||!['verified-chart','provisional-chart'].includes(input.birthBasis))throw new SajuError('auxiliary-function-input','보조 기능 해석 정책과 출생 정보를 확인해 주세요.');
- const {saju,knowledge}=buildChartKnowledge({...input,target:undefined,policy:CHART_KNOWLEDGE_VERSION});
+ return projectAuxiliaryFunction(buildChartKnowledge({...input,target:undefined,policy:CHART_KNOWLEDGE_VERSION}),input);
+}
+// Internal: bundle belongs to the same request.
+export function projectAuxiliaryFunction({saju,knowledge},input){
  const context=analyzeAuxiliaryContext({saju,birthBasis:input.birthBasis,convention:input.convention,policy:AUXILIARY_CONTEXT_VERSION});
  const u=knowledge.usefulRoleKnowledge;
  const restricted=context.status!=='diagnostic'||u.scope==='restricted'||knowledge.tenGodKnowledge.scope==='restricted';
