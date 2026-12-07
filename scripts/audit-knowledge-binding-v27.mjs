@@ -26,3 +26,43 @@ for(const y of [1980,1990,2000,2010,2020])for(let m=1;m<=12;m++)for(const hh of 
 }
 const summary={panelSize:240,counts,restricted,checks,total,mapped,coverage:total?mapped/total:null,unmapped,routes,families,graphNodes:graph.nodes.length,graphEdges:graph.edges.length,graphBytes:bytes(graph),medianPacketBytes:median(sizes.map(s=>s.packet)),medianBindingBytes:median(sizes.map(s=>s.binding)),medianSelectedNodesBytes:median(sizes.map(s=>s.nodes)),medianBindingToGraphRatio:median(sizes.map(s=>s.binding/bytes(graph))),medianBindingMicroseconds:median(durations),limitations:['synthetic-calendar-panel-not-population-sample','exact-id-coverage-not-semantic-validity','UTF8-JSON-bytes-not-model-tokens','binding-is-additional-to-native-packet','timing-includes-graph-reconstruction','no-LLM-evaluation']};
 console.log('V27_PANEL '+JSON.stringify(summary));
+assert.equal(total,3795,'baseline evidence count drift');
+assert.equal(mapped,total,'baseline catalog coverage');
+assert.equal(checks,480,'baseline checks');
+assert.deepEqual(unmapped,{});
+assert.deepEqual(counts,{'ordinary':154,'family-unresolved':86});
+assert.equal(Object.keys(families).length,8);
+
+// Reuse the bounded calendar search from the V22 explanation panel.
+let special=null;
+outer:for(const m of [1,3,5,7,9,11,2,4,6,8,10,12])for(const hh of [2,14,8,20])for(const d of [15,3,24]){
+ const birth={y:2000,m,d,hh,mm:0};
+ const packet=analyze({birth,birthBasis:'verified-chart',policy});
+ if(packet.status==='special'){special=packet;break outer;}
+}
+assert.ok(special,'V22 special fixture must remain reachable');
+{
+ const packet=special,b=bindChartKnowledge(packet);
+ const expected=[...packet.actors.map(a=>['ten-god',a.tenGod,'actor',a.actorId,a.stance??null]),...packet.units.map(u=>['pattern',u.family,'candidate',u.candidateId,null]),...packet.routes.map(r=>['mechanism',r.ruleId,'route',r.id,r.state??null]),...packet.objectives.map(o=>['objective',o.mechanism,'objective',o.id,o.priority??null]),...(packet.status==='special'&&packet.special?[['pattern',packet.special.family,'special-family',packet.special.family,null]]:[])];
+ const rows=[...b.bindings,...b.unmapped];
+ const tuple=x=>JSON.stringify(x);
+ assert.deepEqual(rows.map(x=>tuple([x.kind,x.id,x.evidenceKind,x.evidenceId,x.state])).sort(),expected.map(tuple).sort());
+ assert.ok(rows.every(x=>x.actualEffect===null));
+
+ assert.ok(packet.special?.family);
+ assert.ok(b.bindings.some(x=>x.evidenceKind==='special-family'&&x.id===packet.special.family));
+ assert.deepEqual(b.unmapped,[],'special catalog coverage');
+ assert.ok(b.bindings.every(x=>b.nodes.some(n=>n.key===x.nodeKey)));
+ console.log('V27_SPECIAL '+JSON.stringify({family:packet.special.family,total:expected.length,mapped:b.bindings.length,unmapped:b.unmapped.length}));
+}
+for(const input of [
+ {birth:{y:2000,m:2,d:9},birthBasis:'verified-chart'},
+ {birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'provisional-chart'}
+]){
+ const packet=analyze({...input,policy}),b=bindChartKnowledge(packet);
+ assert.equal(packet.status,'restricted');
+ assert.equal(b.status,'restricted');
+ assert.deepEqual([b.nodes,b.bindings,b.unmapped],[[],[],[]]);
+}
+console.log('V27_RESTRICTED '+JSON.stringify({cases:2,passed:2}));
+
