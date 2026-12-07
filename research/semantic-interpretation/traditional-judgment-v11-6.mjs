@@ -2,6 +2,7 @@ import {getSaju} from '../../src/core/calendar.js';
 import {SajuError} from '../../src/core/error.js';
 import {evaluateTemporalContext,TEMPORAL_CONTEXT_VERSION} from '../../src/features/transit/temporal-context.js';
 import {buildDomainJudgment,DOMAIN_JUDGMENT_VERSION} from './traditional-judgment-v11-5.mjs';
+import {projectTemporalSpecialFormation} from './temporal-special-formation-v1.mjs';
 import {projectTemporalNewRoutes} from './temporal-new-routes-v1.mjs';
 import {projectTemporalMechanismChanges} from './temporal-mechanism-change-v1.mjs';
 import {projectTemporalRoleInteractions} from './temporal-role-interactions-v1.mjs';
@@ -23,9 +24,10 @@ export function analyzeTemporalJudgment(input){
  const interactions=projectTemporalRoleInteractions(natal,temporal,arrivals);
  const mechanismChanges=projectTemporalMechanismChanges(natal,arrivals,interactions);
  const newRoutes=projectTemporalNewRoutes(natal,chart,arrivals,anchorBindings);
+ const specialFormation=projectTemporalSpecialFormation(natal.packet,arrivals,interactions);
  const o=temporal.observations;
  return {version:TEMPORAL_JUDGMENT_VERSION,status:temporal.status==='unavailable'||natal.status==='unavailable'?'unavailable':temporal.status==='partial'||natal.status==='partial'?'partial':'diagnostic',
-  natal,temporal:{status:temporal.status,calendar:temporal.calendar,daeun:{status:temporal.daeun.status,reason:temporal.daeun.reason},arrivals,interactions,mechanismChanges,newRoutes,
+  natal,temporal:{status:temporal.status,calendar:temporal.calendar,daeun:{status:temporal.daeun.status,reason:temporal.daeun.reason},arrivals,interactions,mechanismChanges,newRoutes,specialFormation,
    pairs:o?structuredClone(o.pairs):[],groups:o?structuredClone(o.groups):null,actualImpact:null},
   empiricallyValidated:false,independentlyValidated:false,limitations:['natal-role-match-not-effective-impact','mechanism-change-candidates-not-confirmed-formation-change','no-temporal-score-or-event-prediction','no-exact-daeun-transition']};
 }
