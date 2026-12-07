@@ -49,15 +49,15 @@ export function analyzeWholeChartJudgment(input){
  return buildWholeChartJudgment(input).result;
 }
 // Internal request composition: preserve exact V11.4 public preview output.
-export function buildWholeChartJudgment(input){
+export function buildWholeChartJudgment(input,{captureMethods=false}={}){
  if(!input||input.policy!==WHOLE_CHART_VERSION)throw new SajuError('pattern-policy','종합 해석 정책을 명시해야 합니다.');
  const scope=reviewFormationScope(input);
  const formation=screenFormation(scope);
- const {result:ordinary,routes}=buildFunctionalJudgment({...input,policy:FUNCTIONAL_JUDGMENT_VERSION});
+ const {result:ordinary,routes,methodEvidence}=buildFunctionalJudgment({...input,policy:FUNCTIONAL_JUDGMENT_VERSION},{captureMethods});
  const j=ordinary.judgment;
  const selected=formation.family;
  const active=j&&ordinary.completeHour&&!selected;
  const special=selected?interpretSpecialUsefulRole({family:selected,dayElement:stemInfo(input.saju.pillars.day.stem).element,actors:scope.actors}):null;
  const packet={formation,followingQuality:reviewFollowingQuality(scope,formation),huaqiAlternatives:projectHuaqiAlternatives(scope,input.saju),pattern:active?j.primary:null,strength:active?j.dayStrength:null,useful:special?.useful??(active?j.useful:null),assistant:active?j.assistant:null,favorableElements:special?.favorableElements??(active?j.favorableElements:[]),unfavorableElements:special?.unfavorableElements??(active?j.unfavorableElements:[]),mixedElements:active?j.mixedElements:[],tenGods:active?ordinary.tenGods:[],specialInterpretation:special,specialRoleDirection:selected?(['follow-prosperity','follow-strong'].includes(selected)?'support-led':'burden-or-output-led'):null};
- return {roles:ordinary.roles,routes,functionalReadings:j?.candidateReadings??[],result:{version:WHOLE_CHART_VERSION,status:selected?'special-preferred':ordinary.status,empiricallyValidated:false,independentlyValidated:false,packet,ordinaryAlternative:selected?j:null,limitations:['heuristic-principal-and-visible-screen','ordinary-fallback-not-confirmed-ordinary','special-useful-element-conditional-not-effective','huaqi-h7-not-evaluated','mixed-and-qi-following-not-screened','no-event-prediction']}};
+ return {roles:ordinary.roles,routes,...(captureMethods?{methodEvidence}:{}),functionalReadings:j?.candidateReadings??[],result:{version:WHOLE_CHART_VERSION,status:selected?'special-preferred':ordinary.status,empiricallyValidated:false,independentlyValidated:false,packet,ordinaryAlternative:selected?j:null,limitations:['heuristic-principal-and-visible-screen','ordinary-fallback-not-confirmed-ordinary','special-useful-element-conditional-not-effective','huaqi-h7-not-evaluated','mixed-and-qi-following-not-screened','no-event-prediction']}};
 }

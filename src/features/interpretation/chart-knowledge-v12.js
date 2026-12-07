@@ -14,15 +14,15 @@ export const CHART_KNOWLEDGE_VERSION='chart-knowledge-v12-preview';
 // Separate additive policy; no changes to V11 public results.
 export function analyzeChartKnowledge(input){return buildChartKnowledge(input).knowledge;}
 // Internal only: return the request-owned chart for education projections.
-export function buildChartKnowledge(input){
+export function buildChartKnowledge(input,{captureMethods=false}={}){
  if(!input||input.policy!==CHART_KNOWLEDGE_VERSION||!input.birth||!['verified-chart','provisional-chart'].includes(input.birthBasis))throw new SajuError('knowledge-input','해석 지식 정책과 출생 정보가 필요합니다.');
  const b=input.birth;
  const saju=getSaju({y:b.y,m:b.m,d:b.d,hh:b.hh,mm:b.mm,calendar:b.calendar,leapMonth:b.leapMonth,timezone:b.timezone,options:b.options});
  const birth={...saju.solar,hh:b.hh??null,mm:b.mm??null,calendar:'solar',timezone:b.timezone??'Asia/Seoul'};
- const bundle=buildWholeChartJudgment({saju,birth,birthBasis:input.birthBasis,policy:WHOLE_CHART_VERSION});
+ const bundle=buildWholeChartJudgment({saju,birth,birthBasis:input.birthBasis,policy:WHOLE_CHART_VERSION},{captureMethods});
  const {result,routes,roles,functionalReadings}=bundle;
  const mechanismKnowledge=projectMechanismKnowledge(result.packet,routes,functionalReadings,roles,result.status);
  const temporalKnowledge=input.target===undefined?null:projectTemporalKnowledge(projectTemporalBundle({chart:saju,birth,birthBasis:input.birthBasis,target:input.target,gender:input.gender,domainBundle:projectDomainBundle(bundle)}));
  const knowledge={version:CHART_KNOWLEDGE_VERSION,status:result.status,judgment:result.packet,patternKnowledge:projectPatternKnowledge(result.packet,routes),tenGodKnowledge:projectTenGodKnowledge(result.packet,roles,result.status),usefulRoleKnowledge:projectUsefulRoleKnowledge(result.packet,roles,routes,result.status,saju.pillars.day.stem),mechanismKnowledge,temporalKnowledge,domainKnowledge:projectDomainKnowledge(result,roles,mechanismKnowledge),empiricallyValidated:false,independentlyValidated:false,limitations:[...result.limitations,'knowledge-is-traditional-symbolic-description']};
- return {saju,knowledge:{...knowledge,profile:projectChartProfile(knowledge)}};
+ return {saju,...(captureMethods?{methodEvidence:bundle.methodEvidence}:{}),knowledge:{...knowledge,profile:projectChartProfile(knowledge)}};
 }

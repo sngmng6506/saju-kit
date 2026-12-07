@@ -26,13 +26,13 @@ export function analyzeTraditionalJudgment(input){
  return buildTraditionalJudgment(input).judgment;
 }
 // Internal composition path for subsequent preview policies.
-export function buildTraditionalJudgment(input){
+export function buildTraditionalJudgment(input,{captureMethods=false}={}){
  if(!input||input.policy!==TRADITIONAL_JUDGMENT_VERSION)throw new SajuError('pattern-policy','전통 해석 정책을 명시해야 합니다.');
  const {pattern:r,result:s}=buildSynthesisBundle({saju:input.saju,birthBasis:input.birthBasis,birth:input.birth,policy:USEFUL_ELEMENT_SYNTHESIS_VERSION});
  const d=r.decisionReview,ci=d.conditionalInterpretation;
  const base={version:TRADITIONAL_JUDGMENT_VERSION,judgmentType:'experimental-traditional-policy',empiricallyValidated:false,independentlyValidated:false,completeHour:r.completeHour,specialPatternsAssessed:false};
  const empty=status=>({...base,status,primary:null,familySelectionReason:null,candidateReadings:[],alternativeCandidateIds:[],dayStrength:null,methods:null});
- if(d.status!=='abstained'||r.integrity?.status!=='consistent'||!['conditional','partial'].includes(ci.status)||!['diagnostic','partial'].includes(s.status))return {pattern:r,judgment:empty('unavailable')};
+ if(d.status!=='abstained'||r.integrity?.status!=='consistent'||!['conditional','partial'].includes(ci.status)||!['diagnostic','partial'].includes(s.status))return {pattern:r,...(captureMethods?{methodEvidence:s}:{}),judgment:empty('unavailable')};
  const actors=new Map(r.efficacyReview.mechanismReview.roleCapacity.occurrences.map(a=>[a.id,a]));
  const actor=id=>{const a=actors.get(id);return a?{id:a.id,tenGod:a.tenGod,element:a.element,layer:a.layer}:{id,tenGod:null,element:null,layer:'group-or-other'};};
  const candidateReadings=ci.candidates.filter(c=>['conditional','partial'].includes(c.status)).map(c=>{
@@ -59,7 +59,7 @@ export function buildTraditionalJudgment(input){
  const preference=selected&&chosen[0].elementReading.preferredElement&&chosen.every(x=>x.elementReading.preferredElement===chosen[0].elementReading.preferredElement)?chosen[0].elementReading.preferredElement:null;
  const primary=selected?{family:h.family,candidateIds:[...h.candidateIds],grounds:[...h.grounds],reading:chosen.every(x=>x.reading===chosen[0].reading)?chosen[0].reading:'mixed',patternAnchorCandidates:chosen.flatMap(x=>x.patternAnchors),preferredPatternRoleElement:preference}:null;
  const methods=s.selectionReview.conditionalInterpretation.methods;
- return {pattern:r,judgment:{...base,status:!r.completeHour?'partial':primary?'interpreted':'family-unresolved',primary,familySelectionReason:primary?null:r.preference?.reason??'no-usable-family-hypothesis',candidateReadings,alternativeCandidateIds:candidateReadings.filter(c=>!primary?.candidateIds.includes(c.candidateId)).map(c=>c.candidateId),dayStrength:r.regulationStrength?.direction??null,
+ return {pattern:r,...(captureMethods?{methodEvidence:s}:{}),judgment:{...base,status:!r.completeHour?'partial':primary?'interpreted':'family-unresolved',primary,familySelectionReason:primary?null:r.preference?.reason??'no-usable-family-hypothesis',candidateReadings,alternativeCandidateIds:candidateReadings.filter(c=>!primary?.candidateIds.includes(c.candidateId)).map(c=>c.candidateId),dayStrength:r.regulationStrength?.direction??null,
   methods:{balance:methods.balance,climate:methods.climate,mediation:methods.mediation,remedy:methods.remedy,strengthComparison:s.selectionReview.conditionalInterpretation.strengthComparison},
   limitations:['ordinary-pattern-scope-only','heuristic-source-route-reading-not-effective-force','non-observation-not-absence','formation-favored-not-confirmed-formation','rescue-favored-not-confirmed-rescue','pattern-role-preference-not-global-useful-element','cross-method-priority-not-selected','cross-family-exceptions-not-integrated']}};
 }
