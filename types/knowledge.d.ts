@@ -16,3 +16,13 @@ export function analyzeKnowledge(input:KnowledgeInput & {detail:'profile'}):Enve
 export function analyzeKnowledge(input:KnowledgeInput & {detail:'compact'}):Envelope<'compact',KnowledgeCompact>;
 export function analyzeKnowledge(input:KnowledgeInput & {detail:'full'}):Envelope<'full',KnowledgeFull>;
 export function analyzeKnowledge(input:KnowledgeInput):KnowledgeResult;
+
+export const TEN_GOD_NAVIGATION_VERSION:'ten-god-navigation-v1-preview';
+export type NavigationTenGod='비견'|'겁재'|'식신'|'상관'|'정재'|'편재'|'정관'|'편관'|'정인'|'편인';
+export interface TenGodMechanismNavigation {
+ version:typeof TEN_GOD_NAVIGATION_VERSION;
+ knowledge:{tenGod:NavigationTenGod;group:string;meaning:string;constructiveThemes:string;pressureThemes:string;scope:'general-symbolic-context'};
+ mechanisms:{ruleId:string;label:string;meaning:string;scope:'traditional-structural-description';conceptId:string;matchedScopes:{tenGods:NavigationTenGod[];scope:'specific-ten-god'|'ten-god-group'}[];actualEffect:null}[];
+ scope:'editorial-navigation';empiricallyValidated:false;limitations:string[];
+}
+export function getTenGodMechanismNavigation(tenGod:string):TenGodMechanismNavigation|null;
