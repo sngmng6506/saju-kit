@@ -7,7 +7,7 @@ export const CHART_SERVICE_VERSION:'chart-service-v1-preview';
 export const HYPOTHETICAL_CHART_VERSION:'hypothetical-chart-v1-preview';
 export const EXPLANATION_DATA_VERSION:'explanation-data-v1-preview';
 export const DETAIL_CATALOG_VERSION:'detail-catalog-v1-preview';
-export type ServiceModule='structure'|'profile'|'knowledge'|'education'|'explanation'|'detailEducation'|'relationship';
+export type ServiceModule='structure'|'profile'|'knowledge'|'education'|'explanation'|'detailEducation'|'relationship'|'deepReading';
 export type ExplanationTopic='overview'|'pattern'|'useful'|'temporal'|InterpretationDomain;
 export const explanationTopics:readonly ExplanationTopic[];
 export interface DetailConcept {id:string;category:string;label:string;definition:string;parentConceptId:string;details:Record<string,unknown>;scope:'traditional-concept';empiricallyValidated:false}
@@ -21,7 +21,8 @@ export interface RelationshipKnowledge {version:'relationship-knowledge-v1-previ
 interface Options {kinshipConvention?:KinshipConvention;relationshipTopic?:RelationshipTopic;include?:ServiceModule[];detail?:KnowledgeDetail;domains?:InterpretationDomain[];conceptIds?:string[];detailConceptIds?:string[];topic?:ExplanationTopic}
 export interface ChartServiceInput extends Options {birth:BirthInput;birthBasis:BirthBasis;policy:typeof CHART_SERVICE_VERSION;target?:TemporalInstant;gender?:Gender|null}
 export interface HypotheticalChartInput extends Options {birth:Omit<BirthInput,'hh'|'mm'>;candidateId:string;policy:typeof HYPOTHETICAL_CHART_VERSION}
-interface Modules {structure:Record<string,unknown>;profile:ChartProfile;knowledge:KnowledgeResult;education:EducationResult;explanation:ExplanationData;detailEducation:DetailEducation;relationship:RelationshipKnowledge}
+export interface DeepReading {version:'deep-reading-v1-preview';status:ChartProfile['status'];headline:string;pattern:Record<string,unknown>|null;useful:Record<string,unknown>|null;objectives:Record<string,unknown>[];routes:{id:string;candidateId:string;ruleId:string;witnessId:string;kind:string;state:string;group:string;label:string;meaning:string|null;participants:Record<string,unknown>;conditions:unknown[];source:unknown;threat:unknown;effective:null}[];groups:Record<string,string[]>;recoveryLinks:{recoveryId:string;threatId:string|null;status:'linked'|'ambiguous'|'unresolved';threatState:string|null;recoveryState:string;effective:null}[];alternatives:Record<string,unknown>[];conditions:{routeId:string;index:number;condition:unknown;routeState:string;satisfied:null}[];empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+interface Modules {structure:Record<string,unknown>;profile:ChartProfile;knowledge:KnowledgeResult;education:EducationResult;explanation:ExplanationData;detailEducation:DetailEducation;relationship:RelationshipKnowledge;deepReading:DeepReading}
 export interface ChartServiceResult {version:typeof CHART_SERVICE_VERSION;birthBasis:BirthBasis;completeHour:boolean;pillars:Record<'year'|'month'|'day'|'hour',Pillar|null>;included:ServiceModule[];judgmentStatus:InterpretationStatus|null;modules:Partial<Modules>;empiricallyValidated:false;limitations:string[]}
 export interface HypotheticalProvenance {kind:'hypothetical-hour-candidate';candidateId:string;birthTimeVerified:false;calculationBasis:'fully-specified-hypothetical-chart';intervals:HourInterval[]}
 type Marked<T>=T&{provenance:HypotheticalProvenance;limitations:string[]};

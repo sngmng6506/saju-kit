@@ -8,8 +8,9 @@ import {projectEducationOutput} from '../education/education-api-v1.js';
 import {projectExplanationData} from './explanation-data-v1.js';
 import {projectDetailEducation} from '../education/detail-education-v1.js';
 import {projectRelationshipKnowledge} from '../kinship/relationship-knowledge-v1.js';
+import {projectDeepReading} from './deep-reading-v1.js';
 export const CHART_SERVICE_VERSION='chart-service-v1-preview';
-const allowed=['structure','profile','knowledge','education','explanation','detailEducation','relationship'];
+const allowed=['structure','profile','knowledge','education','explanation','detailEducation','relationship','deepReading'];
 export function analyzeChartService(input){
  if(!input||input.policy!==CHART_SERVICE_VERSION||!input.birth||!['verified-chart','provisional-chart'].includes(input.birthBasis))throw new SajuError('chart-service-input','명식 서비스 정책 및 출생 정보를 확인해 주세요.');
  const include=input.include===undefined?['structure','profile']:input.include;
@@ -28,5 +29,6 @@ export function analyzeChartService(input){
  if(include.includes('explanation'))modules.explanation=projectExplanationData(knowledge,saju,{topic:input.topic});
  if(include.includes('detailEducation'))modules.detailEducation=projectDetailEducation(saju,knowledge,input.detailConceptIds);
  if(include.includes('relationship'))modules.relationship=projectRelationshipKnowledge(saju,knowledge,{birthBasis:input.birthBasis,convention:input.kinshipConvention,topic:input.relationshipTopic});
+ if(include.includes('deepReading'))modules.deepReading=projectDeepReading(knowledge);
  return {version:CHART_SERVICE_VERSION,birthBasis:input.birthBasis,completeHour:saju.pillars.hour!==null,pillars:structuredClone(saju.pillars),included:[...include],judgmentStatus:knowledge?.status??null,modules,empiricallyValidated:false,limitations:['birth-basis-is-caller-declared','traditional-interpretation-not-prediction','no-birth-time-inference','no-personal-input-echo']};
 }
