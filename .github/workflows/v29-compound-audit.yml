@@ -1,0 +1,25 @@
+name: V29 compound inference audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/semantic-interpretation/v29-*'
+      - '.github/workflows/v29-compound-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/semantic-interpretation/v29-compound-audit.mjs "$RUNNER_TEMP/v29-audit.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v29-compound-audit
+          path: ${{ runner.temp }}/v29-audit.json
+          if-no-files-found: error

@@ -56,3 +56,5 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 - [service-orchestration-v23.md](../service-orchestration-v23.md)
 
 - [knowledge-explanation-v28.md](../knowledge-explanation-v28.md)
+
+- [compound-inference-v29.md](../compound-inference-v29.md)
