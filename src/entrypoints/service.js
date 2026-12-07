@@ -12,3 +12,4 @@ export {analyzeFocusedExplanation,FOCUSED_EXPLANATION_VERSION,focusedExplanation
 export {prepareInterpretation,PREPARED_INTERPRETATION_VERSION} from '../features/service/prepared-interpretation-v1.js';
 export {routeExplanationQuestion,QUESTION_ROUTING_VERSION} from '../features/service/question-routing-v1.js';
 export {createExplanationContract,validateExplanationResponse,EXPLANATION_CONTRACT_VERSION} from '../features/service/explanation-contract-v1.js';
+export {createExplanationSession,EXPLANATION_SESSION_VERSION} from '../features/service/explanation-session-v1.js';

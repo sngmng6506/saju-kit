@@ -4680,3 +4680,5 @@ V22 final receipt: 2093/2093 cumulative, all 3 jobs passed at 526cffa; scoped pr
 V23.3 adds conservative multilingual question-routing preview, explicit lexical candidates and abstention for selected ambiguous/pair/outside-scope cases; target confirmation even with fixed snapshot, no date resolution or raw question retention. Four tests authored, runtime and independent language evaluation pending. Next grounded explanation contract and multi-turn consistency.
 
 V23.4 adds grounded explanation contract and structural model-response validator with packet-local evidence paths, kind/reference and limitation checks. Explicitly not semantic validation; four tests authored, execution pending. No native change or LLM call. Next multi-turn consistency and integration verification.
+
+V23.5 adds fixed-chart caller-owned explanation session, one pending turn, detached trusted contract and exact turn identity validation; explicit topic confirmation, no implicit history or new judgment. Four tests authored, runtime pending. Next V23.6 integrated regression/package/type, multi-turn and measured performance. No consumer migration or independent LLM semantic evaluation.
