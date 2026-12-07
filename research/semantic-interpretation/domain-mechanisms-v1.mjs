@@ -24,6 +24,10 @@ const mapping={
  'officer-resource-rescue':['resource-protects-officer',['career','learning']],
  'food-wealth-rescue':['wealth-protects-food',['wealth','career']]
 };
+export function domainMechanismForRule(ruleId){
+ if(!Object.hasOwn(mapping,ruleId))return null;
+ const [mechanism,domains]=mapping[ruleId];return {mechanism,domains:[...domains]};
+}
 export function projectDomainMechanisms(packet,routes,roles){
  const ids=new Set(packet.pattern?.candidateIds??[]);
  if(packet.specialInterpretation||!ids.size)return [];
