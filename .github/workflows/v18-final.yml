@@ -1,0 +1,109 @@
+name: V18 final validation
+on:
+  push:
+    branches: [work/v18-final-validation]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Focused tests
+        run: node --test research/semantic-interpretation/reference-*.test.mjs test/temporal-context.test.mjs
+      - name: Architecture
+        run: node scripts/audit-architecture.mjs
+      - name: Installed package and types
+        run: |
+          archive=$(npm pack --silent)
+          dir=$(mktemp -d)
+          npm install --prefix "$dir" "$PWD/$archive" --ignore-scripts --no-audit --no-fund
+          cd "$dir"
+          cat > smoke.mts <<'EOF'
+          import {analyzeReferenceTransitService,REFERENCE_TRANSIT_SERVICE_VERSION,analyzeReferenceTransitTimeline,REFERENCE_TRANSIT_TIMELINE_VERSION,analyzeChartService,CHART_SERVICE_VERSION} from 'saju-kit/service';
+          import type {TemporalInstant} from 'saju-kit';
+          const birth={y:2000,m:2,d:9,hh:12,mm:0};
+          const target:TemporalInstant={y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'};
+          const r=analyzeReferenceTransitService({birth,birthBasis:'verified-chart',gender:'남',target,policy:REFERENCE_TRANSIT_SERVICE_VERSION,referencePositions:['month'],referenceDetail:'summary'});
+          const t=analyzeReferenceTransitTimeline({birth,birthBasis:'verified-chart',gender:'남',targets:[target,{...target,m:7}],policy:REFERENCE_TRANSIT_TIMELINE_VERSION});
+          const c=analyzeChartService({birth,birthBasis:'verified-chart',policy:CHART_SERVICE_VERSION,include:['reference']});
+          if(!r.graph||r.references.length!==1||t.frames.length!==2||!c.modules.reference)throw Error('service contract');
+          console.log('V18_PACKAGE_SMOKE',r.status,t.frames.length);
+          EOF
+          npx --yes --package typescript@5.9.3 tsc --strict --module nodenext --moduleResolution nodenext --target es2022 smoke.mts
+          node smoke.mjs
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test research/semantic-interpretation/*.test.mjs test/temporal-context.test.mjs test/pattern-outcome-v10.test.mjs test/useful-element-synthesis.test.mjs
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Payload, reference integrity and dependency panel
+        run: |
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict';
+          import {analyzeReferenceTransitService,REFERENCE_TRANSIT_SERVICE_VERSION,analyzeReferenceTransitTimeline,REFERENCE_TRANSIT_TIMELINE_VERSION} from 'saju-kit/service';
+          import {analyzeReferenceTransitJoint,REFERENCE_TRANSIT_JOINT_VERSION} from './src/features/reference/reference-transit-joint-v1.js';
+          import {getSaju} from './src/core/calendar.js';
+          import {observeTransitLayers} from './src/features/transit/evidence.js';
+          const bytes=x=>Buffer.byteLength(JSON.stringify(x));
+          let totals={cases:0,summary:0,full:0,single:0,kinship:0,subsets:0,jointPaths:0,jointFamilies:0,jointGroups:0,timelineBytes:0,timelineFrames:0};
+          const births=[{y:2000,m:2,d:9,hh:12,mm:0},{y:1988,m:8,d:22,hh:8,mm:0},{y:1995,m:11,d:17,hh:16,mm:0},{y:2000,m:2,d:9}];
+          for(const birth of births){
+            const chart=getSaju(birth);
+            const targets=Array.from({length:12},(_,i)=>({y:2026,m:i+1,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}));
+            for(const target of targets){
+              const req={birth,birthBasis:'verified-chart',gender:'남',target};
+              const get=o=>analyzeReferenceTransitService({...req,policy:REFERENCE_TRANSIT_SERVICE_VERSION,...o});
+              const s=get({}),f=get({referenceDetail:'full'}),a=get({referencePositions:['month']}),k=get({referencePositions:['month'],convention:'classical-female-chart'});
+              assert.deepEqual(s.references,f.references);assert.deepEqual(s.graph,f.graph);
+              assert.ok(bytes(s)<bytes(f));
+              for(const x of [s,a,k]){
+                const es=new Set(x.graph.edges.map(e=>e.id)),ps=new Set(x.graph.paths.map(p=>p.id)),ns=new Set(x.graph.nodes.map(n=>n.id)),qs=new Set(x.pairs.map(p=>p.id));
+                for(const e of x.graph.edges)assert.ok(ns.has(e.from)&&ns.has(e.to));
+                for(const p of x.graph.paths)assert.ok(p.edgeIds.every(id=>es.has(id)));
+                for(const p of x.families)assert.ok(p.pathIds.every(id=>ps.has(id)));
+                for(const r of x.references)assert.ok(r.pairIds.every(id=>qs.has(id)));
+                for(const v of x.kinship?.views??[])for(const r of [...v.primary,...v.alternatives]){
+                  assert.ok(r.palaceContactIds.every(id=>qs.has(id)));
+                  assert.ok([...r.rolePathIds,...r.palacePathIds].every(id=>ps.has(id)));
+                  assert.ok(r.arrivalRelations.every(z=>z.graphEdgeIds.every(id=>es.has(id))));
+                }
+              }
+              const j=f.full, layers=j.joint.availableLayers.map(id=>({id,pillar:id==='daeun'?j.daeun.band:j.calendar[id].pillar}));
+              const key=g=>JSON.stringify([g.type,g.members]);
+              for(const sc of j.joint.scenarios){
+                const native=observeTransitLayers(chart,layers.filter(l=>sc.activeLayers.includes(l.id)),{crossLayerRepetitionOnly:true});
+                assert.deepEqual(j.joint.groups.filter(g=>sc.groupIds.includes(g.id)).map(key).sort(),native.groups.combined.map(key).sort());
+                totals.subsets++;
+              }
+              totals.jointPaths+=j.pathChanges.newPaths.filter(p=>p.requiredTransitLayers.length>1).length;
+              totals.jointFamilies+=j.joint.pathFamilies.filter(p=>p.jointOnly).length;
+              totals.jointGroups+=j.joint.groups.filter(p=>p.jointOnly).length;
+              totals.cases++;totals.summary+=bytes(s);totals.full+=bytes(f);totals.single+=bytes(a);totals.kinship+=bytes(k);
+            }
+            const t=analyzeReferenceTransitTimeline({birth,birthBasis:'verified-chart',gender:'남',targets,policy:REFERENCE_TRANSIT_TIMELINE_VERSION,referencePositions:['month']});
+            for(let i=0;i<t.transitions.length;i++){
+              const d=t.transitions[i],ids=new Set(t.frames[i].features.map(f=>f.id));
+              for(const id of d.disappeared)ids.delete(id);for(const id of d.appeared)ids.add(id);
+              assert.deepEqual(ids,new Set(t.frames[i+1].features.map(f=>f.id)));
+            }
+            totals.timelineBytes+=bytes(t);totals.timelineFrames+=t.frames.length;
+          }
+          console.log('V18_FINAL_PANEL '+JSON.stringify(totals));
+          EOF
