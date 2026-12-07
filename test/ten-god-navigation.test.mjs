@@ -57,3 +57,23 @@ test('pattern navigation preserves native motif clauses and catalog references',
  food.motifs[0].clauses.length=0;
  assert.ok(pattern('food').motifs[0].clauses.length);
 });
+
+test('family-local motif navigation is complete and deliberately non-equivalent',()=>{
+ let total=0,linked=0;
+ for(const family of listPatternFamilies()){
+  const p=pattern(family.family);
+  assert.deepEqual(p.motifMechanismLinks.map(x=>x.motifId),p.motifs.map(x=>x.id));
+  for(const row of p.motifMechanismLinks){
+   total++;assert.equal(row.equivalenceConfirmed,false);
+   assert.equal(row.status,row.mechanisms.length?'editorially-related':'not-linked');
+   if(row.mechanisms.length)linked++;
+   for(const m of row.mechanisms){assert.ok(m.knowledge);assert.ok(getDetailConcept(m.conceptId));}
+  }
+ }
+ assert.equal(total,45);assert.equal(linked,36);
+ const find=(family,id)=>pattern(family).motifMechanismLinks.find(x=>x.motifId===id);
+ assert.equal(find('food','food-generates-wealth').mechanisms[0].ruleId,'food-wealth');
+ assert.equal(find('wealth','food-generates-wealth').mechanisms[0].ruleId,'wealth-food');
+ assert.equal(find('food','food-to-killing-resource').status,'not-linked');
+ assert.deepEqual(pattern('huaqi').motifMechanismLinks,[]);
+});

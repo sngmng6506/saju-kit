@@ -35,6 +35,7 @@ export interface PatternKnowledgeNavigation {
  conceptId:string;
  anchorTenGods:{tenGod:NavigationTenGod;conceptId:string;knowledge:TenGodMechanismNavigation['knowledge']}[];
  motifCoverage:'textual-review-motifs'|'not-in-motif-catalog';
+ motifMechanismLinks:{motifId:string;status:'editorially-related'|'not-linked';mechanisms:{ruleId:string;conceptId:string;knowledge:{label:string;meaning:string;scope:'traditional-structural-description'}}[];equivalenceConfirmed:false}[];
  motifs:{kind:'support'|'damage'|'rescue';id:string;clauses:PatternReviewClause[];source:string;actualEffect:null}[];
  scope:'editorial-navigation';selectionAuthority:false;empiricallyValidated:false;limitations:string[];
 }
