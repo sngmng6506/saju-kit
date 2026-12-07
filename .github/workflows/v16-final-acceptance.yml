@@ -1,0 +1,40 @@
+name: V16 final service acceptance
+on:
+  push:
+    branches: [work/v16-final-acceptance]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Kinship and deep reading acceptance
+        run: node --test research/semantic-interpretation/kinship*.test.mjs research/semantic-interpretation/relationship-knowledge-v1.test.mjs research/semantic-interpretation/deep-reading-v1.test.mjs research/semantic-interpretation/service-acceptance-v16.test.mjs
+      - name: Cumulative regression
+        run: node --test research/semantic-interpretation/*.test.mjs test/temporal-context.test.mjs test/pattern-outcome-v10.test.mjs test/useful-element-synthesis.test.mjs
+      - name: Architecture
+        run: node scripts/audit-architecture.mjs
+      - name: Installed package and type contract
+        run: |
+          archive=$(npm pack --silent)
+          dir=$(mktemp -d)
+          npm install --prefix "$dir" "$PWD/$archive" --ignore-scripts --no-audit --no-fund
+          cd "$dir"
+          cat > smoke.mts <<'EOF'
+          import {analyzeChartService,CHART_SERVICE_VERSION,analyzeHypotheticalChart,HYPOTHETICAL_CHART_VERSION} from 'saju-kit/service';
+          import {analyzeHourThemeExploration,HOUR_THEME_EXPLORATION_VERSION} from 'saju-kit/hour-exploration';
+          const birth={y:2000,m:2,d:9};
+          const r=analyzeChartService({birth:{...birth,hh:12,mm:0},birthBasis:'verified-chart',policy:CHART_SERVICE_VERSION,include:['relationship','deepReading'],relationshipTopic:'marriage',kinshipConvention:'classical-female-chart'});
+          const q=analyzeHourThemeExploration({birth,policy:HOUR_THEME_EXPLORATION_VERSION});
+          const h=analyzeHypotheticalChart({birth,candidateId:q.candidates[0].candidateId,policy:HYPOTHETICAL_CHART_VERSION,include:['relationship','deepReading'],kinshipConvention:'classical-male-chart'});
+          if(!r.modules.relationship||!r.modules.deepReading||h.modules.relationship?.provenance.birthTimeVerified!==false||h.modules.deepReading?.provenance.birthTimeVerified!==false)throw Error('service contract');
+          if(h.modules.relationship.sources.some(s=>s.birthBasis!=='hypothetical-chart'))throw Error('nested provenance');
+          console.log('FINAL_SERVICE_SMOKE',q.questions.length,JSON.stringify(r).length);
+          EOF
+          npx --yes --package typescript@5.9.3 tsc --strict --module nodenext --moduleResolution nodenext --target es2022 smoke.mts
+          node smoke.mjs
