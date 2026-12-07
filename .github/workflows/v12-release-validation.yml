@@ -1,0 +1,50 @@
+name: V12 public knowledge validation
+on:
+  push:
+    branches: [work/v12-release-validation]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: V12 and V11 targeted tests
+        run: node --test research/semantic-interpretation/*.test.mjs test/temporal-context.test.mjs test/pattern-outcome-v10.test.mjs test/useful-element-synthesis.test.mjs
+      - name: Architecture
+        run: node scripts/audit-architecture.mjs
+      - name: Installed package smoke and output sizes
+        run: |
+          archive=$(npm pack --silent)
+          dir=$(mktemp -d)
+          npm install --prefix "$dir" "$PWD/$archive" --ignore-scripts --no-audit --no-fund
+          cd "$dir"
+          cat > smoke.mjs <<'EOF'
+          import assert from 'node:assert/strict';
+          import {analyzeKnowledge,CHART_KNOWLEDGE_VERSION} from 'saju-kit/knowledge';
+          import {analyzeInterpretation,INTERPRETATION_VERSION} from 'saju-kit/interpretation';
+          const input={birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart',policy:CHART_KNOWLEDGE_VERSION};
+          for(const request of [input,{...input,target:{y:2027,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'},gender:'남'}]){
+            const full=analyzeKnowledge({...request,detail:'full'});
+            const old=analyzeInterpretation({...request,policy:INTERPRETATION_VERSION,detail:'full'}).result;
+            assert.deepEqual(full.result.judgment,(old.natal??old).packet);
+            for(const detail of ['profile','summary','compact','full']){
+              const result=analyzeKnowledge({...request,detail});
+              console.log(result.scope,detail,Buffer.byteLength(JSON.stringify(result)));
+            }
+          }
+          EOF
+          node smoke.mjs
+          cat > smoke.mts <<'EOF'
+          import {analyzeKnowledge,CHART_KNOWLEDGE_VERSION} from 'saju-kit/knowledge';
+          const request={birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart' as const,policy:CHART_KNOWLEDGE_VERSION};
+          const title:string=analyzeKnowledge({...request,detail:'profile'}).result.headline;
+          const summary:string=analyzeKnowledge(request).result.headline;
+          const full=analyzeKnowledge({...request,detail:'full'}).result.judgment;
+          console.log(title,summary,full);
+          EOF
+          npx --yes --package typescript@5.9.3 tsc --strict --noEmit --module nodenext --moduleResolution nodenext --target es2022 smoke.mts
