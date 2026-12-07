@@ -1,0 +1,47 @@
+name: V20 auxiliary validation
+on:
+  push:
+    branches: [work/v20-auxiliary-validation]
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Auxiliary and native observation tests
+        run: node --test research/semantic-interpretation/life-stage-matrix-v1.test.mjs research/semantic-interpretation/shinsal-knowledge-v1.test.mjs research/semantic-interpretation/auxiliary-context-v1.test.mjs test/shinsal.test.mjs
+      - name: Architecture
+        run: node scripts/audit-architecture.mjs
+      - name: Context coverage
+        run: |
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict';
+          import {getSaju} from './src/core/calendar.js';
+          import {analyzeAuxiliaryContext,AUXILIARY_CONTEXT_VERSION} from './src/features/auxiliary/auxiliary-context-v1.js';
+          const totals={cases:0,cells:0,rules:0,observations:0,groups:0,links:0,kinshipLinks:0,primaryRoleLinks:0,alternativeRoleLinks:0,bytes:0};
+          for(let m=1;m<=12;m++)for(const hh of [null,2,14])for(const convention of ['classical-male-chart','classical-female-chart']){
+            const birth={y:2000,m,d:15,...(hh===null?{}:{hh,mm:0})};
+            const a=analyzeAuxiliaryContext({saju:getSaju(birth),birthBasis:'verified-chart',convention,policy:AUXILIARY_CONTEXT_VERSION});
+            const cells=new Map(a.stages.references.flatMap(r=>r.relations).map(c=>[c.id,c]));
+            const actors=new Map(a.actors.map(x=>[x.id,x])),groups=new Map(a.shinsal.targetGroups.map(g=>[g.id,g]));
+            assert.equal(cells.size,hh===null?9:16);
+            for(const l of a.links){
+              assert.equal(groups.get(l.groupId).target.position,l.position);
+              assert.ok(l.actorIds.every(id=>actors.get(id).position===l.position));
+              assert.ok(l.stageCellIds.every(id=>cells.get(id).targetPosition===l.position));
+              for(const k of l.kinship){
+                const s=a.kinship.find(x=>x.sourceId===k.sourceId);
+                assert.ok(k.coLocatedPrimaryRoleIds.every(id=>s.primary.some(r=>r.id===id)));
+                assert.ok(k.coLocatedAlternativeRoleIds.every(id=>s.alternatives.some(r=>r.id===id)));
+                totals.kinshipLinks++;totals.primaryRoleLinks+=k.coLocatedPrimaryRoleIds.length;totals.alternativeRoleLinks+=k.coLocatedAlternativeRoleIds.length;
+              }
+            }
+            totals.cases++;totals.cells+=cells.size;totals.rules+=a.shinsal.rules.length;totals.observations+=a.shinsal.observations.length;totals.groups+=groups.size;totals.links+=a.links.length;totals.bytes+=Buffer.byteLength(JSON.stringify(a));
+          }
+          console.log('V20_CONTEXT_PANEL '+JSON.stringify(totals));
+          EOF
