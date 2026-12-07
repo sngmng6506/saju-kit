@@ -87,3 +87,28 @@ analyzeHourUncertainty({...hourInput,modules:['foreign']});
 // @ts-expect-error no final selection authority
 const chosen:true=summary.selectionAuthority;
 void [invariant,proofs];
+
+import {analyzeInterpretationSynthesisService,INTERPRETATION_SYNTHESIS_SERVICE_VERSION,analyzeFocusedExplanation,FOCUSED_EXPLANATION_VERSION,type InterpretationUnit,type InterpretationConflictReview} from 'saju-kit/service';
+const synthesis=analyzeInterpretationSynthesisService({birth,birthBasis:'verified-chart',policy:INTERPRETATION_SYNTHESIS_SERVICE_VERSION});
+const legacyUnits:Record<string,unknown>[]=synthesis.units;
+const typedUnits:InterpretationUnit[]=synthesis.units;
+const conflicts:InterpretationConflictReview[]=synthesis.conflictReview;
+for(const unit of typedUnits){const ids:string[]=unit.routeIds;const effective:null=unit.effective;void [ids,effective];}
+for(const conflict of conflicts){
+ const joint:null=conflict.jointFeasibility;
+ for(const tension of conflict.roleTensions){const actor:string=tension.actorId;const effect:null=tension.effectiveInterference;void [actor,effect];}
+ for(const threat of conflict.threats){const recovery:null=threat.effectiveRecovery;void recovery;}
+ void joint;
+}
+if(synthesis.priority.status!=='restricted'){
+ const authority:false=synthesis.priority.selectionAuthority;
+ for(const section of synthesis.priority.sections)if(section.id==='structural-evidence'){const ids:string[]=section.routeIds;void ids;}
+ void authority;
+}
+const focused=analyzeFocusedExplanation({birth,birthBasis:'verified-chart',policy:FOCUSED_EXPLANATION_VERSION});
+const sharedUnits:InterpretationUnit[]=focused.core.units;
+// @ts-expect-error no confirmed effectiveness
+const confirmed:true=synthesis.units[0].effective;
+// @ts-expect-error no confirmed interference
+const interference:boolean=synthesis.conflictReview[0].roleTensions[0].effectiveInterference;
+void [legacyUnits,sharedUnits,confirmed,interference];

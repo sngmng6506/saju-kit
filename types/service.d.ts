@@ -63,7 +63,46 @@ export function analyzeAuxiliaryService(input:AuxiliaryServiceInput):AuxiliarySe
 
 export const INTERPRETATION_SYNTHESIS_SERVICE_VERSION:'interpretation-synthesis-service-v1-preview';
 export interface InterpretationSynthesisServiceInput {birth:BirthInput;birthBasis:BirthBasis;policy:typeof INTERPRETATION_SYNTHESIS_SERVICE_VERSION;target?:TemporalInstant;gender?:Gender|null;convention?:KinshipConvention;detail?:ReferenceDetail}
-export interface InterpretationSynthesisServiceResult {version:typeof INTERPRETATION_SYNTHESIS_SERVICE_VERSION;detail:ReferenceDetail;status:'restricted'|'ordinary'|'special'|'family-unresolved';judgmentStatus:InterpretationStatus;judgment:Record<string,unknown>;priority:Record<string,unknown>;units:Record<string,unknown>[];routes:DeepReading['routes'];objectives:Record<string,unknown>[];actors:Record<string,unknown>[];conflictReview:Record<string,unknown>[];recoveryLinks:DeepReading['recoveryLinks'];conditions:DeepReading['conditions'];special:Record<string,unknown>|null;alternatives:Record<string,unknown>[];methodReview:Record<string,unknown>|null;domains:Record<string,unknown>|null;auxiliary:Record<string,unknown>|null;temporal:Record<string,unknown>|null;full:Record<string,unknown>|null;selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+/** Candidate-local evidence, not a confirmed effective function. */
+export interface InterpretationUnit extends Record<string,unknown> {
+ id:string;candidateId:string;family:string|null;anchors:unknown[];routeIds:string[];objectiveIds:string[];
+ preferredObjectiveIds:string[];candidateLocalObjectiveIds:string[];alternativeObjectiveIds:string[];
+ groups:Record<string,string[]>;effective:null;
+}
+export interface InterpretationRoleTension extends Record<string,unknown> {
+ actorId:string;positiveRouteId:string;positiveRole:'helper'|'controller'|'wealth';positiveState:string;
+ damageRouteId:string;damageState:string;effectiveInterference:null;
+}
+export interface InterpretationThreatReview extends Record<string,unknown> {
+ threatId:string;state:string;status:'threat-opposed'|'threat-conflicting'|'threat-unclassified'|'conditional-recovery-observed'|'conflicting-recovery-only'|'opposed-recovery-only'|'no-eligible-bound-recovery-observed';
+ targetActorId:string|null;obstacleActorId:string|null;recoveryIds:string[];eligibleRecoveryIds:string[];
+ opposedRecoveryIds:string[];conflictingRecoveryIds:string[];conditionIndices:number[];effectiveRecovery:null;
+}
+export interface InterpretationCompetition extends Record<string,unknown> {
+ objectiveId:string;alternativeIndex:number;alternative:Record<string,unknown>;priority:string;
+ alternativeRouteBindings:{reference:Record<string,unknown>;routeId:string|null;status:'linked'|'ambiguous'|'unresolved'}[];
+ selection:null;
+}
+export interface InterpretationConflictReview extends Record<string,unknown> {
+ candidateId:string;threats:InterpretationThreatReview[];
+ coverage:'no-eligible-threat-observed'|'all-eligible-threats-have-conditional-recovery'|'partial-conditional-recovery-coverage'|'no-conditional-recovery-coverage';
+ unboundRecoveryIds:string[];roleTensions:InterpretationRoleTension[];competitions:InterpretationCompetition[];
+ jointFeasibility:null;effective:null;
+}
+/** Presentation precedence, not an effect ranking. */
+export type InterpretationPrioritySection =
+ | {id:'native-judgment';basis:'existing-judgment';fields:('judgment'|'special'|'alternatives')[]}
+ | {id:'functional-objectives';basis:'native-preference-labels';preferredObjectiveIds:string[];candidateLocalObjectiveIds:string[];alternativeObjectiveIds:string[]}
+ | {id:'structural-evidence';basis:'candidate-local-witnesses';unitIds:string[];routeIds:string[];includesCounterevidence:true}
+ | {id:'review-conditions';basis:'unresolved-dependencies';fields:('conflictReview'|'conditions'|'methodReview')[]}
+ | {id:'occurrence-context';basis:'native-role-observations';actorIds:string[]}
+ | {id:'auxiliary-context';basis:'secondary-symbolic-context';field:'auxiliary'};
+export type InterpretationPriority = Record<string,unknown> & (
+ | {status:'restricted';sections:[];withinSectionOrder:null}
+ | {status:'native-preference-present'|'no-explicit-objective-preference';sections:InterpretationPrioritySection[];withinSectionOrder:null;methodOrder:null;selectionAuthority:false}
+);
+
+export interface InterpretationSynthesisServiceResult {version:typeof INTERPRETATION_SYNTHESIS_SERVICE_VERSION;detail:ReferenceDetail;status:'restricted'|'ordinary'|'special'|'family-unresolved';judgmentStatus:InterpretationStatus;judgment:Record<string,unknown>;priority:InterpretationPriority;units:InterpretationUnit[];routes:DeepReading['routes'];objectives:Record<string,unknown>[];actors:Record<string,unknown>[];conflictReview:InterpretationConflictReview[];recoveryLinks:DeepReading['recoveryLinks'];conditions:DeepReading['conditions'];special:Record<string,unknown>|null;alternatives:Record<string,unknown>[];methodReview:Record<string,unknown>|null;domains:Record<string,unknown>|null;auxiliary:Record<string,unknown>|null;temporal:Record<string,unknown>|null;full:Record<string,unknown>|null;selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
 export function analyzeInterpretationSynthesisService(input:InterpretationSynthesisServiceInput):InterpretationSynthesisServiceResult;
 
 export const FOCUSED_EXPLANATION_VERSION:'focused-explanation-v1-preview';
