@@ -2,6 +2,7 @@ import {reviewFormationScope} from '../special-formation/formation-scope-v1.mjs'
 import {analyzeFunctionalJudgment,FUNCTIONAL_JUDGMENT_VERSION} from './traditional-judgment-v11-3.mjs';
 import {interpretSpecialUsefulRole} from './special-useful-role-v1.mjs';
 import {projectHuaqiAlternatives} from './huaqi-alternative-v1.mjs';
+import {reviewFollowingQuality} from './following-quality-v1.mjs';
 import {stemInfo} from '../../src/core/elements.js';
 import {SajuError} from '../../src/core/error.js';
 export const WHOLE_CHART_VERSION='traditional-judgment-v11.4-preview';
@@ -53,6 +54,6 @@ export function analyzeWholeChartJudgment(input){
  const selected=formation.family;
  const active=j&&ordinary.completeHour&&!selected;
  const special=selected?interpretSpecialUsefulRole({family:selected,dayElement:stemInfo(input.saju.pillars.day.stem).element,actors:scope.actors}):null;
- const packet={formation,huaqiAlternatives:projectHuaqiAlternatives(scope,input.saju),pattern:active?j.primary:null,strength:active?j.dayStrength:null,useful:special?.useful??(active?j.useful:null),assistant:active?j.assistant:null,favorableElements:special?.favorableElements??(active?j.favorableElements:[]),unfavorableElements:special?.unfavorableElements??(active?j.unfavorableElements:[]),mixedElements:active?j.mixedElements:[],tenGods:active?ordinary.tenGods:[],specialInterpretation:special,specialRoleDirection:selected?(['follow-prosperity','follow-strong'].includes(selected)?'support-led':'burden-or-output-led'):null};
+ const packet={formation,followingQuality:reviewFollowingQuality(scope,formation),huaqiAlternatives:projectHuaqiAlternatives(scope,input.saju),pattern:active?j.primary:null,strength:active?j.dayStrength:null,useful:special?.useful??(active?j.useful:null),assistant:active?j.assistant:null,favorableElements:special?.favorableElements??(active?j.favorableElements:[]),unfavorableElements:special?.unfavorableElements??(active?j.unfavorableElements:[]),mixedElements:active?j.mixedElements:[],tenGods:active?ordinary.tenGods:[],specialInterpretation:special,specialRoleDirection:selected?(['follow-prosperity','follow-strong'].includes(selected)?'support-led':'burden-or-output-led'):null};
  return {version:WHOLE_CHART_VERSION,status:selected?'special-preferred':ordinary.status,empiricallyValidated:false,independentlyValidated:false,packet,ordinaryAlternative:selected?j:null,limitations:['heuristic-principal-and-visible-screen','ordinary-fallback-not-confirmed-ordinary','special-useful-element-conditional-not-effective','huaqi-h7-not-evaluated','mixed-and-qi-following-not-screened','no-event-prediction']};
 }
