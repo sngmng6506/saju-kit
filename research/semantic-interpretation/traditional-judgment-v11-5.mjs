@@ -43,6 +43,9 @@ export function projectDomainJudgments(result,roles){
  }));
 }
 export function analyzeDomainJudgment(input){
+ return buildDomainJudgment(input).result;
+}
+export function buildDomainJudgment(input){
  if(!input||input.policy!==DOMAIN_JUDGMENT_VERSION)throw new SajuError('pattern-policy','영역별 해석 정책을 명시해야 합니다.');
  const {result,roles,routes,functionalReadings}=buildWholeChartJudgment({...input,policy:WHOLE_CHART_VERSION});
  const domains=projectDomainJudgments(result,roles);
@@ -52,5 +55,5 @@ export function analyzeDomainJudgment(input){
   domain.mechanisms=mechanisms.filter(m=>m.domains.includes(id));
   domain.functionalObjectives=objectives.filter(m=>m.domains.includes(id));
  }
- return {...result,version:DOMAIN_JUDGMENT_VERSION,domains,limitations:[...result.limitations,'domain-themes-are-symbolic-not-personality-or-life-predictions','no-domain-score-or-occupation-selection','no-gendered-kinship-assignment']};
+ return {anchorBindings:routes.map(c=>({candidateId:c.candidateId,family:c.family,anchorIds:c.patternAnchors.map(a=>a.id)})),result:{...result,version:DOMAIN_JUDGMENT_VERSION,domains,limitations:[...result.limitations,'domain-themes-are-symbolic-not-personality-or-life-predictions','no-domain-score-or-occupation-selection','no-gendered-kinship-assignment']}};
 }
