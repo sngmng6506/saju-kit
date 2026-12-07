@@ -16,3 +16,5 @@ export {createExplanationSession,EXPLANATION_SESSION_VERSION} from '../features/
 export {buildExplanationCoverage,reviewExplanationCoverage,EXPLANATION_COVERAGE_VERSION} from '../features/service/explanation-coverage-v1.js';
 export {planExplanationRepair,EXPLANATION_REPAIR_VERSION} from '../features/service/explanation-repair-v1.js';
 export {analyzeCompoundExplanation,COMPOUND_EXPLANATION_VERSION} from '../features/service/interpretation-synthesis-service-v1.js';
+
+export {analyzeDomainExplanation,DOMAIN_EXPLANATION_VERSION} from '../features/service/domain-explanation-v1.js';

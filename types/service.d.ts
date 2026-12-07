@@ -125,3 +125,12 @@ export interface CompoundAllocation {status:string;assumption?:unknown;searchSta
 export interface CompoundCandidate {candidateId:string;dependencies:CompoundDependency[];pairDependencies:CompoundPairDependency[];allocation:{observed:CompoundAllocation|null;supportedOnly:CompoundAllocation|null};routeDictionary:CompoundRouteRef[];obligationDictionary:unknown[];effective:null}
 export interface CompoundExplanationResult {version:typeof COMPOUND_EXPLANATION_VERSION;packet:InterpretationSynthesisServiceResult;compound:{version:typeof COMPOUND_EXPLANATION_VERSION;scope:'natal-selected-ordinary-candidates';status:'diagnostic'|'out-of-scope';candidates:CompoundCandidate[];selectionAuthority:false;effective:null;limitations:string[]}}
 export function analyzeCompoundExplanation(input:CompoundExplanationInput):CompoundExplanationResult;
+
+export const DOMAIN_EXPLANATION_VERSION:'domain-explanation-v1-preview';
+export type DomainExplanationTopic='wealth'|'career'|'social'|'relationships'|'disposition'|'learning';
+export interface DomainExplanationInput extends Omit<CompoundExplanationInput,'policy'> {policy:typeof DOMAIN_EXPLANATION_VERSION}
+export interface DomainRouteContext {routeId:string;candidateId:string;ruleId:string;domains:DomainExplanationTopic[];mechanism:string;label:string;meaning:string;kind:string;state:string;stateMeaning:string;functionMeaning:string;conditions:unknown[];threat:unknown;source:unknown;mappingAuthority:'editorial-topic-association';effective:null;actualOutcome:null}
+export interface DomainCompoundIndex {routeIds:string[];dependencies:number[];pairDependencies:number[];observedPlans:number[];supportedPlans:number[]}
+export interface DomainExplanationCandidate {candidateId:string;routes:DomainRouteContext[];domains:Partial<Record<DomainExplanationTopic,DomainCompoundIndex>>;effective:null}
+export interface DomainExplanationResult {version:typeof DOMAIN_EXPLANATION_VERSION;packet:CompoundExplanationResult['packet'];compound:CompoundExplanationResult['compound'];domainContext:{scope:'natal-selected-ordinary-candidates';status:'diagnostic'|'out-of-scope';candidates:DomainExplanationCandidate[];selectionAuthority:false;actualOutcome:null;limitations:string[]}}
+export function analyzeDomainExplanation(input:DomainExplanationInput):DomainExplanationResult;

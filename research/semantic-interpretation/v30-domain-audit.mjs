@@ -1,7 +1,7 @@
 // Research-only domain coverage audit; no new judgment or domain assignment.
 import assert from 'node:assert/strict';
 import {projectDomainCompound} from './v30-domain-compound.mjs';
-import {analyzeCompoundExplanation,COMPOUND_EXPLANATION_VERSION} from 'saju-kit/service';
+import {analyzeDomainExplanation,DOMAIN_EXPLANATION_VERSION,analyzeCompoundExplanation,COMPOUND_EXPLANATION_VERSION} from 'saju-kit/service';
 import {interpretDomainRoute} from './v30-domain-context.mjs';
 import {proposedDomainLink,proposedRuleIds} from './v30-domain-proposals.mjs';
 import {writeFileSync} from 'node:fs';
@@ -51,13 +51,16 @@ const catalog=listMechanismRules().map(x=>x.ruleId);
 const mapped=catalog.filter(id=>domainMechanismForRule(id)),unmappedCatalog=catalog.filter(id=>!domainMechanismForRule(id));
 assert.equal(new Set(catalog).size,catalog.length);
 const stats=new Map(),statuses={},counts={ordinary:0,routes:0,unmappedRoutes:0,chartsWithUnmapped:0,unknownRoutes:0};
+assert.throws(()=>analyzeDomainExplanation({birth,birthBasis:'verified-chart',policy:COMPOUND_EXPLANATION_VERSION}),e=>e.code==='domain-explanation-policy');
 const rows=[];
 const compoundCounts={charts:0,dependencyLinks:0,pairLinks:0,planLinks:0};
 const context={rows:0,states:{},kinds:{},conditionsPreserved:0,threatsPreserved:0};
 for(const c of panel){
  const {id,sourceFixture,panel:panelName,...input}=c;
  const envelope=analyzeCompoundExplanation({birthBasis:'verified-chart',...input,policy:COMPOUND_EXPLANATION_VERSION});
- const p=envelope.packet,view=projectDomainCompound(envelope);
+ const result=analyzeDomainExplanation({birthBasis:'verified-chart',...input,policy:DOMAIN_EXPLANATION_VERSION});
+ assert.equal(result.version,DOMAIN_EXPLANATION_VERSION);assert.deepEqual(result.packet,envelope.packet);assert.deepEqual(result.compound,envelope.compound);assert.deepEqual(result.domainContext,projectDomainCompound(envelope));
+ const p=result.packet,view=result.domainContext;
  assert.equal(view.status,p.status==='ordinary'?'diagnostic':'out-of-scope');
  assert.equal(view.candidates.length,envelope.compound.candidates.length);
  if(view.candidates.length)compoundCounts.charts++;
