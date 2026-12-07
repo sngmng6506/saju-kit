@@ -380,3 +380,23 @@ native execution and full-chart regression not performed in this turn.
 Next: test V11.4/V11.5, then add purpose-specific mechanism themes
 (e.g. food-wealth, killing-resource) rather than only role mappings,
 before temporal interpretation. Frozen H7/H8/V10 and package unchanged.
+
+### V11.5b — domain mechanism projection
+
+Carry exact V11 base candidate routes through request-local V11.3/4
+composition helpers; public prior preview objects unchanged by design.
+Map 23 existing native rule IDs to symbolic domain mechanisms.
+Preserve candidate, witness, actor, source, structural state, unresolved
+conditions and exact rescue threat. Opposed routes remain opposed;
+never infer success from presence or count. Only selected ordinary
+candidate IDs are included; special and unresolved family packets
+receive no ordinary mechanism judgments. No new force or prediction.
+Commits ff6b5ce, eba33b2, 2a2f60d, 50e550b, ac60c81.
+Actual isolated V8 execution: 3/3 test bodies passed with a minimal
+assertion adapter, module blob f3ecf37f4def3745be3c4c083405361ce0d0b979,
+test blob f5f38ef01ecd32dc87de57010150faaedbacee10. Not native Node,
+not full-chart integration or prior-output parity verification.
+Functional transition/regulation objectives are not yet projected
+as separate domain mechanisms; do not equate base routes with their
+functional reinterpretation. Next: integrate these exact objectives,
+then temporal change judgment. Frozen H7/H8/V10 and package unchanged.
