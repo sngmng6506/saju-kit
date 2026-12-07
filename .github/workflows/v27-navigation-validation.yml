@@ -18,3 +18,74 @@ jobs:
       - run: npm run audit:architecture
       - run: npm run audit:layout
       - run: node scripts/audit-knowledge-binding-v27.mjs
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm test
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install tarball outside repository and exercise public API
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm pack --json --pack-destination "$RUNNER_TEMP" > "$RUNNER_TEMP/pack.json"
+          tarball=$(node -p 'JSON.parse(require("fs").readFileSync(process.env.RUNNER_TEMP+"/pack.json","utf8"))[0].filename')
+          mkdir "$RUNNER_TEMP/v27-consumer"
+          cd "$RUNNER_TEMP/v27-consumer"
+          npm init -y
+          npm install --ignore-scripts --offline "$RUNNER_TEMP/$tarball"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync,existsSync} from 'node:fs';
+          import {resolve} from 'node:path';
+          import * as knowledge from 'saju-kit/knowledge';
+          import {analyzeInterpretationSynthesisService as analyze,INTERPRETATION_SYNTHESIS_SERVICE_VERSION as policy} from 'saju-kit/service';
+          const root=resolve('node_modules/saju-kit');
+          const pkg=JSON.parse(readFileSync(resolve(root,'package.json'),'utf8'));
+          for(const [key,entry] of Object.entries(pkg.exports)){
+            assert.ok(existsSync(resolve(root,entry.types)),key+' types');
+            assert.ok(existsSync(resolve(root,entry.import)),key+' runtime');
+            await import(key==='.'?'saju-kit':'saju-kit/'+key.slice(2));
+          }
+          const graph=knowledge.getKnowledgeGraph();
+          assert.equal(graph.nodes.length,144);
+          assert.equal(graph.edges.length,400);
+          assert.equal(graph.selectionAuthority,false);
+          assert.ok(knowledge.getTenGodMechanismNavigation('식신').mechanisms.length);
+          assert.ok(knowledge.getPatternKnowledgeNavigation('food'));
+          assert.ok(knowledge.listFunctionalObjectiveNavigation().length);
+          assert.ok(knowledge.getUsefulMethodNavigation());
+          assert.ok(knowledge.getKnowledgeProvenance({kind:'mechanism',id:'food-wealth'}));
+          assert.ok(knowledge.getKnowledgeNeighbors({kind:'mechanism',id:'food-wealth'}));
+          const packet=analyze({birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart',policy});
+          const before=structuredClone(packet),binding=knowledge.bindChartKnowledge(packet);
+          assert.deepEqual(packet,before);
+          assert.ok(binding.bindings.length);
+          assert.deepEqual(binding.unmapped,[]);
+          assert.equal(binding.selectionAuthority,false);
+          assert.ok(binding.bindings.every(b=>b.actualEffect===null));
+          console.log('V27_PACKAGE '+JSON.stringify({exports:Object.keys(pkg.exports).length,nodes:graph.nodes.length,edges:graph.edges.length,bindings:binding.bindings.length,unmapped:binding.unmapped.length}));
+          JS
+          cat > smoke.mts <<'TS'
+          import {getKnowledgeGraph,bindChartKnowledge,getKnowledgeNeighbors} from 'saju-kit/knowledge';
+          import {analyzeInterpretationSynthesisService,INTERPRETATION_SYNTHESIS_SERVICE_VERSION} from 'saju-kit/service';
+          const graph=getKnowledgeGraph();
+          const packet=analyzeInterpretationSynthesisService({birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart',policy:INTERPRETATION_SYNTHESIS_SERVICE_VERSION});
+          const binding=bindChartKnowledge(packet);
+          const authority:false=binding.selectionAuthority;
+          const nodes=graph.nodes.map(n=>getKnowledgeNeighbors(n.kind==='motif'?{kind:'motif',family:n.family!,id:n.id}:{kind:n.kind,id:n.id}));
+          void [authority,nodes];
+          TS
+          npx --yes --package typescript@5.9.3 tsc --strict --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext smoke.mts
