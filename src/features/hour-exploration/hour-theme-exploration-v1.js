@@ -1,4 +1,4 @@
-import {analyzeHourExploration,HOUR_EXPLORATION_VERSION} from './hour-exploration-v1.js';
+import {enumerateHourCandidates,HOUR_CANDIDATES_VERSION} from './hour-candidates-v1.js';
 import {tenGodForStem} from '../../core/natal.js';
 import {getHiddenStems} from '../../core/hidden-stems.js';
 import {SajuError} from '../../core/error.js';
@@ -39,6 +39,6 @@ export function projectHourThemeExploration(exploration,answers=[]){
 }
 export function analyzeHourThemeExploration(input){
  if(!input||input.policy!==HOUR_THEME_EXPLORATION_VERSION)throw new SajuError('hour-theme-policy','시주 주제 탐색 정책을 명시해 주세요.');
- const exploration=analyzeHourExploration({birth:input.birth,policy:HOUR_EXPLORATION_VERSION});
+ const exploration=enumerateHourCandidates({birth:input.birth,policy:HOUR_CANDIDATES_VERSION});
  return projectHourThemeExploration(exploration,input.answers);
 }
