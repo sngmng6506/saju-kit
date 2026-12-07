@@ -28,12 +28,14 @@ const subtypeProfiles={
  '월겁격': ['동류 세력과 협력·경쟁·자원 배분','식상으로의 발산과 관성의 조절','비겁의 재성 극제 여부'],
  '양인격': ['강한 동류 세력과 관살의 제어 관계','관살 제어 및 제어 역할의 보호','제어 역할의 부재·손상 여부']
 };
-function describeSubtype(label){
+export function describeSubtype(label){
  if(!Object.hasOwn(subtypeProfiles,label))return null;
  const [meaning,maintenance,pressure]=subtypeProfiles[label];
  return {label,meaning,maintenance,pressure,scope:'general-symbolic-context',independentlyValidated:false};
 }
 
+export function listPatternFamilies(){return Object.keys(profiles).map(describePatternFamily);}
+export function listPatternSubtypes(){return Object.keys(subtypeProfiles).map(describeSubtype);}
 export const PATTERN_KNOWLEDGE_VERSION='pattern-knowledge-v1-preview';
 export function describePatternFamily(family){
  if(!Object.hasOwn(profiles,family))return null;

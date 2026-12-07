@@ -54,6 +54,7 @@ function describe(table,key){
  if(!Object.hasOwn(table,key))return null;
  const [label,meaning]=table[key];return {label,meaning,scope:'traditional-structural-description'};
 }
+export function listMechanismRules(){return Object.keys(profiles).map(ruleId=>({ruleId,...describeMechanismRule(ruleId)}));}
 export function describeMechanismRule(ruleId){return describe(profiles,ruleId);}
 export function projectMechanismKnowledge(packet,routes,readings,roles,status){
  const restricted=['partial','unavailable','provisional'].includes(status)||packet.formation.ordinaryApplicability==='unavailable';
