@@ -7,7 +7,7 @@ export const CHART_SERVICE_VERSION:'chart-service-v1-preview';
 export const HYPOTHETICAL_CHART_VERSION:'hypothetical-chart-v1-preview';
 export const EXPLANATION_DATA_VERSION:'explanation-data-v1-preview';
 export const DETAIL_CATALOG_VERSION:'detail-catalog-v1-preview';
-export type ServiceModule='structure'|'profile'|'knowledge'|'education'|'explanation'|'detailEducation';
+export type ServiceModule='structure'|'profile'|'knowledge'|'education'|'explanation'|'detailEducation'|'relationship';
 export type ExplanationTopic='overview'|'pattern'|'useful'|'temporal'|InterpretationDomain;
 export const explanationTopics:readonly ExplanationTopic[];
 export interface DetailConcept {id:string;category:string;label:string;definition:string;parentConceptId:string;details:Record<string,unknown>;scope:'traditional-concept';empiricallyValidated:false}
@@ -15,10 +15,13 @@ export function getDetailConcept(id:string):DetailConcept|null;
 export function listDetailConcepts():DetailConcept[];
 export interface DetailEducation {version:'detail-education-v1-preview';concepts:(DetailConcept&{examples:{kind:'observation'|'conditional-judgment';data:unknown}[];exampleStatus:'available'|'restricted'|'not-projected'})[];selectedConceptIds:string[];empiricallyValidated:false;limitations:string[]}
 export interface ExplanationData {version:typeof EXPLANATION_DATA_VERSION;topic:ExplanationTopic;judgmentStatus:InterpretationStatus;scope:'restricted'|'conditional-symbolic-description';pillars:Record<'year'|'month'|'day'|'hour',Pillar|null>;common:Record<string,unknown>|null;topicData:Record<string,unknown>|null;temporal:Record<string,unknown>|null;actualOutcome:null;empiricallyValidated:false;independentlyValidated:false;limitations:string[]}
-interface Options {include?:ServiceModule[];detail?:KnowledgeDetail;domains?:InterpretationDomain[];conceptIds?:string[];detailConceptIds?:string[];topic?:ExplanationTopic}
+export type KinshipConvention='classical-male-chart'|'classical-female-chart';
+export type RelationshipTopic='romance'|'marriage'|'parents'|'siblings'|'children'|'family';
+export interface RelationshipKnowledge {version:'relationship-knowledge-v1-preview';topic:RelationshipTopic;label:string;convention:KinshipConvention|null;status:'restricted'|'diagnostic'|'partial';palaces:Record<string,unknown>[];sources:Record<string,unknown>[];actorLinks:Record<string,unknown>[];context:Record<string,unknown>|null;actualFamily:null;relationshipQuality:null;empiricallyValidated:false;limitations:string[]}
+interface Options {kinshipConvention?:KinshipConvention;relationshipTopic?:RelationshipTopic;include?:ServiceModule[];detail?:KnowledgeDetail;domains?:InterpretationDomain[];conceptIds?:string[];detailConceptIds?:string[];topic?:ExplanationTopic}
 export interface ChartServiceInput extends Options {birth:BirthInput;birthBasis:BirthBasis;policy:typeof CHART_SERVICE_VERSION;target?:TemporalInstant;gender?:Gender|null}
 export interface HypotheticalChartInput extends Options {birth:Omit<BirthInput,'hh'|'mm'>;candidateId:string;policy:typeof HYPOTHETICAL_CHART_VERSION}
-interface Modules {structure:Record<string,unknown>;profile:ChartProfile;knowledge:KnowledgeResult;education:EducationResult;explanation:ExplanationData;detailEducation:DetailEducation}
+interface Modules {structure:Record<string,unknown>;profile:ChartProfile;knowledge:KnowledgeResult;education:EducationResult;explanation:ExplanationData;detailEducation:DetailEducation;relationship:RelationshipKnowledge}
 export interface ChartServiceResult {version:typeof CHART_SERVICE_VERSION;birthBasis:BirthBasis;completeHour:boolean;pillars:Record<'year'|'month'|'day'|'hour',Pillar|null>;included:ServiceModule[];judgmentStatus:InterpretationStatus|null;modules:Partial<Modules>;empiricallyValidated:false;limitations:string[]}
 export interface HypotheticalProvenance {kind:'hypothetical-hour-candidate';candidateId:string;birthTimeVerified:false;calculationBasis:'fully-specified-hypothetical-chart';intervals:HourInterval[]}
 type Marked<T>=T&{provenance:HypotheticalProvenance;limitations:string[]};

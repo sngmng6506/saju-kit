@@ -10,7 +10,7 @@ export function analyzeHypotheticalChart(input){
  const enumeration=enumerateHourCandidates({birth:input.birth,policy:HOUR_CANDIDATES_VERSION});
  const c=enumeration.candidates.find(x=>x.id===input.candidateId);
  if(!c)throw new SajuError('hypothetical-candidate','현재 날짜와 역법 정책에서 지원되는 후보가 아닙니다.');
- const result=analyzeChartService({birth:{...input.birth,...c.representative},birthBasis:'verified-chart',policy:CHART_SERVICE_VERSION,include:input.include,detail:input.detail,domains:input.domains,conceptIds:input.conceptIds,detailConceptIds:input.detailConceptIds,topic:input.topic});
+ const result=analyzeChartService({birth:{...input.birth,...c.representative},birthBasis:'verified-chart',policy:CHART_SERVICE_VERSION,include:input.include,detail:input.detail,domains:input.domains,conceptIds:input.conceptIds,detailConceptIds:input.detailConceptIds,topic:input.topic,kinshipConvention:input.kinshipConvention,relationshipTopic:input.relationshipTopic});
  const provenance={kind:'hypothetical-hour-candidate',candidateId:c.id,birthTimeVerified:false,calculationBasis:'fully-specified-hypothetical-chart',intervals:structuredClone(c.intervals)};
  // Verified-chart is an internal calculation gate only. It must not be exposed
  // as the user's birth basis, even when a consumer extracts a single module.
