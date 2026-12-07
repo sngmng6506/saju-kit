@@ -18,6 +18,7 @@ export function enumerateTemporalRoutes({family,candidateId,actors,anchorIds,arr
   const r=elementRelation(a.element,b.element);return r.type===k&&r.direction==='left-to-right';
  };
  const results=new Map(),out=[];
+ const natalRules=new Set();
  for(const def of outcomeRules(family)){
   const seeds=def.kind==='rescue'?(results.get(def.threat)??[]):[{bindings:{},witnessId:null}];
   const witnesses=[];
@@ -29,13 +30,13 @@ export function enumerateTemporalRoutes({family,candidateId,actors,anchorIds,arr
     const witnessId=def.id+':'+Object.entries(row).map(([k,a])=>k+'='+a.id).join('|');
     const layers=[...new Set(Object.values(row).filter(a=>a.transit).map(a=>a.position))];
     witnesses.push({bindings:row,witnessId});
-    if(!layers.length)continue;
+    if(!layers.length){natalRules.add(def.id);continue;}
     out.push({candidateId,family,ruleId:def.id,witnessId,kind:def.kind,participants:Object.entries(row).map(([role,a])=>({role,actorId:a.id,stem:a.stem,tenGod:a.tenGod,element:a.element})),edges:def.edges.map(([a,b,kind])=>({from:row[a].id,to:row[b].id,kind,effective:null})),requiredTransitLayers:layers,threat:def.threat?{ruleId:def.threat,witnessId:seed.witnessId}:null,conditions:[...def.unresolved],source:OUTCOME_SOURCE,status:'new-structural-witness',effective:null});
    }
   }
   results.set(def.id,witnesses);
  }
- return out;
+ return out.map(w=>({...w,novelty:natalRules.has(w.ruleId)?'additional-binding':'new-rule-type'}));
 }
 export function projectTemporalNewRoutes(natal,chart,arrivals,anchorBindings){
  if(!arrivals.length||natal.packet.specialInterpretation||!natal.packet.pattern)return [];
