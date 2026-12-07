@@ -54,3 +54,5 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 - [interpretation-v1.md](../interpretation-v1.md)
 - [service-handoff-v16.md](../service-handoff-v16.md)
 - [service-orchestration-v23.md](../service-orchestration-v23.md)
+
+- [knowledge-explanation-v28.md](../knowledge-explanation-v28.md)
