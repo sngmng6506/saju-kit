@@ -9,15 +9,16 @@ import {projectExplanationData} from './explanation-data-v1.js';
 import {projectDetailEducation} from '../education/detail-education-v1.js';
 import {projectRelationshipKnowledge} from '../kinship/relationship-knowledge-v1.js';
 import {projectDeepReading} from './deep-reading-v1.js';
+import {projectReferenceService} from '../reference/reference-service-v1.js';
 export const CHART_SERVICE_VERSION='chart-service-v1-preview';
-const allowed=['structure','profile','knowledge','education','explanation','detailEducation','relationship','deepReading'];
+const allowed=['structure','profile','knowledge','education','explanation','detailEducation','relationship','deepReading','reference'];
 export function analyzeChartService(input){
  if(!input||input.policy!==CHART_SERVICE_VERSION||!input.birth||!['verified-chart','provisional-chart'].includes(input.birthBasis))throw new SajuError('chart-service-input','명식 서비스 정책 및 출생 정보를 확인해 주세요.');
  const include=input.include===undefined?['structure','profile']:input.include;
  if(!Array.isArray(include)||!include.length||new Set(include).size!==include.length||include.some(id=>!allowed.includes(id)))throw new SajuError('chart-service-modules','분석 기능을 확인해 주세요.');
  const b=input.birth;
  const birth={y:b.y,m:b.m,d:b.d,hh:b.hh,mm:b.mm,calendar:b.calendar,leapMonth:b.leapMonth,timezone:b.timezone,options:b.options};
- const needsKnowledge=include.some(id=>id!=='structure');
+ const needsKnowledge=include.some(id=>!['structure','reference'].includes(id));
  const bundle=needsKnowledge?buildChartKnowledge({birth,birthBasis:input.birthBasis,target:input.target,gender:input.gender,policy:CHART_KNOWLEDGE_VERSION}):null;
  const saju=bundle?.saju??getSaju(birth);
  const knowledge=bundle?.knowledge;
@@ -30,5 +31,6 @@ export function analyzeChartService(input){
  if(include.includes('detailEducation'))modules.detailEducation=projectDetailEducation(saju,knowledge,input.detailConceptIds);
  if(include.includes('relationship'))modules.relationship=projectRelationshipKnowledge(saju,knowledge,{birthBasis:input.birthBasis,convention:input.kinshipConvention,topic:input.relationshipTopic});
  if(include.includes('deepReading'))modules.deepReading=projectDeepReading(knowledge);
+ if(include.includes('reference'))modules.reference=projectReferenceService(saju,{birthBasis:input.birthBasis,detail:input.referenceDetail,referencePositions:input.referencePositions,convention:input.kinshipConvention});
  return {version:CHART_SERVICE_VERSION,birthBasis:input.birthBasis,completeHour:saju.pillars.hour!==null,pillars:structuredClone(saju.pillars),included:[...include],judgmentStatus:knowledge?.status??null,modules,empiricallyValidated:false,limitations:['birth-basis-is-caller-declared','traditional-interpretation-not-prediction','no-birth-time-inference','no-personal-input-echo']};
 }

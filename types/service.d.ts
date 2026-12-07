@@ -7,7 +7,7 @@ export const CHART_SERVICE_VERSION:'chart-service-v1-preview';
 export const HYPOTHETICAL_CHART_VERSION:'hypothetical-chart-v1-preview';
 export const EXPLANATION_DATA_VERSION:'explanation-data-v1-preview';
 export const DETAIL_CATALOG_VERSION:'detail-catalog-v1-preview';
-export type ServiceModule='structure'|'profile'|'knowledge'|'education'|'explanation'|'detailEducation'|'relationship'|'deepReading';
+export type ServiceModule='structure'|'profile'|'knowledge'|'education'|'explanation'|'detailEducation'|'relationship'|'deepReading'|'reference';
 export type ExplanationTopic='overview'|'pattern'|'useful'|'temporal'|InterpretationDomain;
 export const explanationTopics:readonly ExplanationTopic[];
 export interface DetailConcept {id:string;category:string;label:string;definition:string;parentConceptId:string;details:Record<string,unknown>;scope:'traditional-concept';empiricallyValidated:false}
@@ -18,11 +18,14 @@ export interface ExplanationData {version:typeof EXPLANATION_DATA_VERSION;topic:
 export type KinshipConvention='classical-male-chart'|'classical-female-chart';
 export type RelationshipTopic='romance'|'marriage'|'parents'|'siblings'|'children'|'family';
 export interface RelationshipKnowledge {version:'relationship-knowledge-v1-preview';topic:RelationshipTopic;label:string;convention:KinshipConvention|null;status:'restricted'|'diagnostic'|'partial';palaces:Record<string,unknown>[];sources:Record<string,unknown>[];actorLinks:Record<string,unknown>[];context:Record<string,unknown>|null;actualFamily:null;relationshipQuality:null;empiricallyValidated:false;limitations:string[]}
-interface Options {kinshipConvention?:KinshipConvention;relationshipTopic?:RelationshipTopic;include?:ServiceModule[];detail?:KnowledgeDetail;domains?:InterpretationDomain[];conceptIds?:string[];detailConceptIds?:string[];topic?:ExplanationTopic}
+export type ReferencePosition='year'|'month'|'day'|'hour';
+export type ReferenceDetail='summary'|'full';
+export interface ReferenceService {version:'reference-service-v1-preview';detail:ReferenceDetail;status:'restricted'|'diagnostic'|'partial';completeHour:boolean;canonicalReference:'day';selectedPositions:ReferencePosition[];actors:Record<string,unknown>[];sources:Record<string,unknown>[];views:Record<string,unknown>[];graph:Record<string,unknown>|null;comparisons:Record<string,unknown>[];kinship:Record<string,unknown>|null;full:Record<string,unknown>|null;selectionAuthority:false;empiricallyValidated:false;limitations:string[]}
+interface Options {referenceDetail?:ReferenceDetail;referencePositions?:ReferencePosition[];kinshipConvention?:KinshipConvention;relationshipTopic?:RelationshipTopic;include?:ServiceModule[];detail?:KnowledgeDetail;domains?:InterpretationDomain[];conceptIds?:string[];detailConceptIds?:string[];topic?:ExplanationTopic}
 export interface ChartServiceInput extends Options {birth:BirthInput;birthBasis:BirthBasis;policy:typeof CHART_SERVICE_VERSION;target?:TemporalInstant;gender?:Gender|null}
 export interface HypotheticalChartInput extends Options {birth:Omit<BirthInput,'hh'|'mm'>;candidateId:string;policy:typeof HYPOTHETICAL_CHART_VERSION}
 export interface DeepReading {version:'deep-reading-v1-preview';status:ChartProfile['status'];headline:string;pattern:Record<string,unknown>|null;useful:Record<string,unknown>|null;objectives:Record<string,unknown>[];routes:{id:string;candidateId:string;ruleId:string;witnessId:string;kind:string;state:string;group:string;label:string;meaning:string|null;participants:Record<string,unknown>;conditions:unknown[];source:unknown;threat:unknown;effective:null}[];groups:Record<string,string[]>;recoveryLinks:{recoveryId:string;threatId:string|null;status:'linked'|'ambiguous'|'unresolved';threatState:string|null;recoveryState:string;effective:null}[];alternatives:Record<string,unknown>[];conditions:{routeId:string;index:number;condition:unknown;routeState:string;satisfied:null}[];empiricallyValidated:false;actualOutcome:null;limitations:string[]}
-interface Modules {structure:Record<string,unknown>;profile:ChartProfile;knowledge:KnowledgeResult;education:EducationResult;explanation:ExplanationData;detailEducation:DetailEducation;relationship:RelationshipKnowledge;deepReading:DeepReading}
+interface Modules {structure:Record<string,unknown>;profile:ChartProfile;knowledge:KnowledgeResult;education:EducationResult;explanation:ExplanationData;detailEducation:DetailEducation;relationship:RelationshipKnowledge;deepReading:DeepReading;reference:ReferenceService}
 export interface ChartServiceResult {version:typeof CHART_SERVICE_VERSION;birthBasis:BirthBasis;completeHour:boolean;pillars:Record<'year'|'month'|'day'|'hour',Pillar|null>;included:ServiceModule[];judgmentStatus:InterpretationStatus|null;modules:Partial<Modules>;empiricallyValidated:false;limitations:string[]}
 export interface HypotheticalProvenance {kind:'hypothetical-hour-candidate';candidateId:string;birthTimeVerified:false;calculationBasis:'fully-specified-hypothetical-chart';intervals:HourInterval[]}
 type Marked<T>=T&{provenance:HypotheticalProvenance;limitations:string[]};
