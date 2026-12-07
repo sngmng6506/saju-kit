@@ -1,5 +1,6 @@
 import {buildWholeChartJudgment,WHOLE_CHART_VERSION} from './traditional-judgment-v11-4.mjs';
 import {projectDomainMechanisms} from './domain-mechanisms-v1.mjs';
+import {projectFunctionalObjectives} from './domain-functional-objectives-v1.mjs';
 import {SajuError} from '../../src/core/error.js';
 export const DOMAIN_JUDGMENT_VERSION='traditional-judgment-v11.5-preview';
 const families={'비견':'peer','겁재':'peer','식신':'output','상관':'output','정재':'wealth','편재':'wealth','정관':'officer','편관':'officer','정인':'resource','편인':'resource'};
@@ -43,9 +44,13 @@ export function projectDomainJudgments(result,roles){
 }
 export function analyzeDomainJudgment(input){
  if(!input||input.policy!==DOMAIN_JUDGMENT_VERSION)throw new SajuError('pattern-policy','영역별 해석 정책을 명시해야 합니다.');
- const {result,roles,routes}=buildWholeChartJudgment({...input,policy:WHOLE_CHART_VERSION});
+ const {result,roles,routes,functionalReadings}=buildWholeChartJudgment({...input,policy:WHOLE_CHART_VERSION});
  const domains=projectDomainJudgments(result,roles);
  const mechanisms=projectDomainMechanisms(result.packet,routes,roles);
- for(const [id,domain] of Object.entries(domains))domain.mechanisms=mechanisms.filter(m=>m.domains.includes(id));
+ const objectives=projectFunctionalObjectives(result.packet,functionalReadings,roles);
+ for(const [id,domain] of Object.entries(domains)){
+  domain.mechanisms=mechanisms.filter(m=>m.domains.includes(id));
+  domain.functionalObjectives=objectives.filter(m=>m.domains.includes(id));
+ }
  return {...result,version:DOMAIN_JUDGMENT_VERSION,domains,limitations:[...result.limitations,'domain-themes-are-symbolic-not-personality-or-life-predictions','no-domain-score-or-occupation-selection','no-gendered-kinship-assignment']};
 }
