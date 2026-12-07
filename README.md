@@ -188,3 +188,29 @@ See [shinsal v1](docs/shinsal-v1.md) for independent traditional correspondence 
 ## Narrow imports (S5)
 
 Use `saju-kit/calendar`, `saju-kit/natal`, `saju-kit/shinsal`, `saju-kit/temporal`, `saju-kit/movement-v6` or `saju-kit/analysis` for the corresponding API. Root imports remain supported. See [package and performance contract](docs/library-performance.md).
+
+## Frozen V21–V23 service previews (2026-12-07)
+
+Validated runtime pin: [e794d4516aa8beb498782cc330aad5ded65433e0](https://github.com/sngmng6506/saju-kit/commit/e794d4516aa8beb498782cc330aad5ded65433e0). Scoped [CI receipt](https://github.com/sngmng6506/saju-kit/actions/runs/47758773008): 2109 cumulative tests passed, 54 focused tests (overlap), installed package/type and architecture checks, 100 direct/reused equality checks and 1807 reference checks. No full npm test or independent semantic/empirical validation. Existing frozen baseline and consumer pins remain unchanged.
+
+For new explicitly opted-in service integration, import from `saju-kit/service`:
+
+```js
+import {createExplanationSession, EXPLANATION_SESSION_VERSION} from 'saju-kit/service';
+const session = createExplanationSession({
+  birth: {y:2000,m:2,d:9,hh:12,mm:0},
+  birthBasis:'verified-chart', // independently confirmed chart only
+  policy:EXPLANATION_SESSION_VERSION,
+  language:'ko'
+});
+try {
+  const turn = session.ask('재물과 직업');
+  // If ready, use turn.contract as grounded model context alongside the
+  // question. With explicit consent and appropriate data handling, call
+  // the model in the application; validate with the original turn object.
+  // Structural validation is NOT semantic review.
+  if(turn.status==='ready') session.finish(turn.turn);
+} finally { session.dispose(); }
+```
+
+Use `analyzeInterpretationSynthesisService` for the complete packet, `analyzeFocusedExplanation` for a one-shot topic projection, or `prepareInterpretation` for reuse without model orchestration. See [V22 explanation evaluation](docs/explanation-quality-v22.md) and [V23 service contract](docs/service-orchestration-v23.md). Fixed chart/target, session-local derived personal data, no automatic model calls, no implied predictive validity. Release and consumer migration remain separate gates.
