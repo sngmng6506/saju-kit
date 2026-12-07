@@ -61,6 +61,7 @@ for(const c of panel){
  const result={panel:c.panel,id:c.id,status:publicPacket.status,selectedCandidates:publicPacket.units.length,metrics:{},retention:[],compoundBytes:Buffer.byteLength(JSON.stringify(preview.compound))};
  // Do not expose ordinary diagnostics as special or restricted judgments.
  if(publicPacket.status!=='ordinary'){rows.push(result);continue;}
+ result.compoundBreakdown=preview.compound.candidates.map(c=>({dependencies:Buffer.byteLength(JSON.stringify(c.dependencies)),pairDependencies:Buffer.byteLength(JSON.stringify(c.pairDependencies)),allocation:Buffer.byteLength(JSON.stringify(c.allocation)),dictionaries:Buffer.byteLength(JSON.stringify([c.routeDictionary,c.obligationDictionary]))}));
  const selected=new Set(publicPacket.units.map(u=>u.candidateId));
  const byCandidate=(xs,id)=>{const matches=(xs??[]).filter(x=>x.candidateId===id);assert.equal(matches.length,1);return matches[0];};
  const publicRefs=new Set(publicPacket.routes.map(r=>key(r.candidateId,r)));
@@ -80,7 +81,7 @@ for(const c of panel){
   const pc=byCandidate(preview.compound.candidates,id);
   assert.equal(pc.dependencies.length,a.candidates.filter(x=>x.observedRouteDependencyKeys.length).length);
   assert.equal(pc.pairDependencies.length,a.pairDependencies.length);
-  for(const mode of ['observed','supportedOnly']){const nativeAllocation=m.joint.search?.[mode]?.allocationReview;if(nativeAllocation){assert.equal(pc.allocation[mode].feasibleCount,nativeAllocation.feasibleCount);assert.equal(pc.allocation[mode].frontier.length,nativeAllocation.reviewFrontierIds.length);}}
+  for(const mode of ['observed','supportedOnly']){const nativeAllocation=m.joint.search?.[mode]?.allocationReview;if(nativeAllocation){assert.equal(pc.allocation[mode].feasibleCount,nativeAllocation.feasibleCount);assert.equal(pc.allocation[mode].frontier.length,nativeAllocation.reviewFrontierIds.length);const expected=nativeAllocation.samples.filter(p=>nativeAllocation.reviewFrontierIds.includes(p.id));const bind=r=>{const x=publicPacket.routes.find(x=>key(id,r)===key(x.candidateId,x));assert.ok(x);return {routeId:x.id,state:x.state};};const decode=p=>({support:pc.routeDictionary[p.support],rescues:p.rescues.map(i=>pc.routeDictionary[i]),obligations:Object.fromEntries(Object.entries(p.obligations).map(([k,indices])=>[k,indices.map(i=>pc.obligationDictionary[i])])),netEffectConfirmed:null});assert.deepEqual(pc.allocation[mode].frontier.map(decode),expected.map(p=>({support:bind(p.support),rescues:p.rescues.map(bind),obligations:p.obligations,netEffectConfirmed:null})));}}
   const raw=new Set(q.rules.flatMap(r=>r.witnesses.map(w=>key(id,{ruleId:r.id,witnessId:w.id}))));
   for(const r of publicPacket.routes.filter(r=>r.candidateId===id))assert.ok(raw.has(key(id,r)),'public route missing in native inventory');
   const scoped=xs=>(xs??[]).map(x=>({...x,candidateId:id}));
@@ -116,7 +117,7 @@ const retention={};for(const row of rows)for(const x of row.retention)for(const 
 assert.ok(retention.singleChecks>0&&retention.pairChecks>0);
 console.log('V29_RETENTION '+JSON.stringify(retention));
 const sizes=rows.filter(r=>r.status==='ordinary').map(r=>r.compoundBytes).sort((a,b)=>a-b);
-console.log('V29_PROJECTION '+JSON.stringify({packetParity:rows.length,ordinary:sizes.length,medianBytes:(sizes[78]+sizes[79])/2,maxBytes:sizes.at(-1)}));
+console.log('V29_PROJECTION '+JSON.stringify({packetParity:rows.length,ordinary:sizes.length,medianBytes:(sizes[Math.floor((sizes.length-1)/2)]+sizes[Math.floor(sizes.length/2)])/2,maxBytes:sizes.at(-1),p95Bytes:sizes[Math.ceil(sizes.length*.95)-1],largest:rows.filter(r=>r.status==='ordinary').sort((a,b)=>b.compoundBytes-a.compoundBytes).slice(0,3).map(r=>({id:r.id,bytes:r.compoundBytes,breakdown:r.compoundBreakdown}))}));
 const summary={retention,calendar:summarize('calendar'),targeted:summarize('targeted'),limitations:['separate-compositions-not-runtime-overhead-measurement','selected-ordinary-candidates-only','reference-availability-not-semantic-redundancy','native-diagnostics-not-effective-judgment','overlapping-development-panels-not-population-sample']};
 console.log('V29_AUDIT '+JSON.stringify(summary));
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({summary,rows},null,2)+'\n',{flag:'wx'});

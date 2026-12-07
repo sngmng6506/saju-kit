@@ -21,8 +21,15 @@ export function projectCompoundExplanation(packet,pattern){
    for(const t of c.mask.threats){const k='threat:'+JSON.stringify([t.threat.ruleId,t.threat.witnessId]);threats.set(k,{kind:'recovery',threat:route(t.threat),routes:[...t.lost,...t.remaining].map(route)});}
   }
   const pairDependencies=a.pairDependencies.map(p=>({actorIds:[...p.occurrenceIds],groups:p.jointOnlyDependencyKeys.map(k=>{const g=supportGroups.get(k)??threats.get(k);if(!g)throw Error('pair group binding');return g;}),necessityConfirmed:null}));
-  const allocation=s=>{if(!s)return null;const ar=s.allocationReview;return {status:s.status,assumption:m.joint.search.assumption,searchStatus:ar.status,exhaustive:ar.exhaustive,feasibleCount:ar.feasibleCount,stopReason:ar.stopReason??null,frontier:ar.samples.filter(p=>ar.reviewFrontierIds.includes(p.id)).map(p=>({support:route(p.support),rescues:p.rescues.map(route),obligations:structuredClone(p.obligations),netEffectConfirmed:null})),frontierScope:ar.frontierScope??null,selectedPlan:null};};
-  return {candidateId:id,dependencies,pairDependencies,allocation:{observed:allocation(m.joint.search?.observed),supportedOnly:allocation(m.joint.search?.supportedOnly)},effective:null};
+  // Exact dictionary encoding: repeated opaque route IDs and obligation strings
+  // are stored once per candidate, not truncated or semantically rewritten.
+  const routeDictionary=[],obligationDictionary=[],routeIndex=new Map(),obligationIndex=new Map();
+  const intern=(value,dict,index)=>{const k=JSON.stringify(value);if(!index.has(k)){index.set(k,dict.length);dict.push(value);}return index.get(k);};
+  const routeRef=r=>intern(route(r),routeDictionary,routeIndex);
+  const obligationRef=s=>intern(s,obligationDictionary,obligationIndex);
+  const allocation=s=>{if(!s)return null;const ar=s.allocationReview;return {status:s.status,assumption:m.joint.search.assumption,searchStatus:ar.status,exhaustive:ar.exhaustive,feasibleCount:ar.feasibleCount,stopReason:ar.stopReason??null,frontier:ar.samples.filter(p=>ar.reviewFrontierIds.includes(p.id)).map(p=>({support:routeRef(p.support),rescues:p.rescues.map(routeRef),obligations:Object.fromEntries(Object.entries(p.obligations).map(([k,values])=>[k,values.map(obligationRef)])),netEffectConfirmed:null})),frontierScope:ar.frontierScope??null,selectedPlan:null};};
+  const allocations={observed:allocation(m.joint.search?.observed),supportedOnly:allocation(m.joint.search?.supportedOnly)};
+  return {candidateId:id,dependencies,pairDependencies,allocation:allocations,routeDictionary,obligationDictionary,effective:null};
  });
  return {...base,status:'diagnostic',candidates};
 }

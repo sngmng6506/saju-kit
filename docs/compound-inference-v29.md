@@ -22,3 +22,6 @@ CI 47783525328 at faeff05 PASS: 3/3 prototype tests, 250-chart audit reproduced.
 
 ## V29-8 internal service projection
 Opt-in internal capture of the existing pattern bundle, no new judgment or second pattern computation. Compact native assistant dependencies, pair groups and observed/supported-only allocation review frontiers with exact public route IDs and states. Preserve native search completeness and obligations; no plan selection. Restricted, special and unresolved family outputs are empty. Legacy packet unchanged by design; panel equality, native count and reference checks pending. Not exposed as public API until validation.
+
+## V29-9 compact representation
+CI 47784214444 passed (250 packet parity, 158 ordinary, median 1667.5 B, max 85924 B). Repeated allocation frontier strings are a plausible size contributor, not yet measured attribution. Intern exact route objects and obligation strings per candidate across both search modes; decode must equal the original native frontier projection. No obligation or frontier row omitted. Measure p95 and largest case section bytes before public contract. Bytes are not tokens. CI pending.
