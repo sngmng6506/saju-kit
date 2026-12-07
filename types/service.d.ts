@@ -99,3 +99,10 @@ export interface ExplanationTurn {readonly sequence:number}
 export type ExplanationSessionQuestionResult={status:'ready';turn:ExplanationTurn;contract:ExplanationContract;route:QuestionRoutingResult|null}|{status:'needs-review';turn:null;contract:null;route:QuestionRoutingResult};
 export interface ExplanationSession {readonly version:typeof EXPLANATION_SESSION_VERSION;readonly disposed:boolean;readonly hasTarget:boolean;ask(question:string):ExplanationSessionQuestionResult;select(topics:FocusedExplanationTopic[]):Extract<ExplanationSessionQuestionResult,{status:'ready'}>;validate(turn:ExplanationTurn,response:unknown):ExplanationResponseValidation;finish(turn:ExplanationTurn):boolean;dispose():void}
 export function createExplanationSession(input:ExplanationSessionInput):ExplanationSession;
+
+export const EXPLANATION_COVERAGE_VERSION:'explanation-coverage-v1-preview';
+export interface ExplanationCoverageGroup {id:string;level:'required'|'conditional'|'optional';evidenceIds:string[]}
+export interface ExplanationCoverage {version:typeof EXPLANATION_COVERAGE_VERSION;groups:ExplanationCoverageGroup[];selectionAuthority:false;semanticValidation:false}
+export interface ExplanationCoverageReview extends Omit<ExplanationCoverage,'groups'> {groups:(ExplanationCoverageGroup&{citedIds:string[];missingIds:string[]})[];structural:ExplanationResponseValidation;missingRequired:string[];requiredGroupsReferenced:boolean;requiresSemanticReview:true}
+export function buildExplanationCoverage(contract:ExplanationContract):ExplanationCoverage;
+export function reviewExplanationCoverage(contract:ExplanationContract,response:unknown):ExplanationCoverageReview;

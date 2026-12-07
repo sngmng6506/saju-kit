@@ -1,0 +1,6 @@
+# V25 — explanation reference coverage preview
+
+V23 native runtime and interfaces remain frozen; additive presentation module only.
+V24 self-audit suggests missing competition/condition/core states but independent quality remains unverified.
+
+V25.2–3: buildExplanationCoverage and reviewExplanationCoverage use trusted same-turn V23 contract. Groups contain existing reference IDs only; no new judgments, data copies, ranking or model calls. Required = at least one matching-kind citation per available group, not exhaustive coverage; conditional/optional = advisory inventories, no inferred activation. Individual missing IDs remain visible. Missing group in packet is not evidence of absence. General topics require native judgment, special review, available objectives and nonempty conflict rows; requested domains/auxiliary/temporal/method group when available. Restricted charts only scope, limitations and pillars. Structural invalidity gives no credit. Even arbitrary text with matching citations can pass, so semantic review remains required. Caller retains trusted same-turn contract; no remote trust, no automatic publication, no personal data persistence. Four tests authored, runtime pending. Next bounded repair guidance, example and CI validation.
