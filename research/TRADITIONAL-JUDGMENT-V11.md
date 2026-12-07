@@ -340,3 +340,23 @@ No change to primary formation or useful-element selection.
 Commits 66eb0fe, 0695c94, 124dd85. Tests authored, not executed.
 Next: native V11.4 replay and separate H7 compatibility assessment;
 no merge of frozen H7 or promotion from pair evidence alone.
+
+### V11.4d — following quality hypothesis
+
+`followingQuality` separates family selection from purity. Per-family
+opposing roles are scoped; rooted peers do not automatically veto
+follow-output. A clean preferred screen with no observed opposing
+actors is a genuine-candidate, not confirmed genuine formation.
+A false-follow-candidate requires every observed opposing actor to
+lack uncontested substantial roots and have an incoming control edge
+from a nonopposing, non-day actor with grounded source basis, left
+relative evidence dominance and no context blockers. Retained roots
+prevent this heuristic; missing roots alone do not suffice. These
+are structural proxies, not proof of effective suppression or
+classical necessity. The candidate cannot override ordinary judgment.
+Actual quality remains null; partial/provisional charts return no
+quality rows. Huaqi quality is outside this policy.
+Commits 0ad5efc, 1ad6f6c, 24910a9. Five test bodies authored.
+Fresh git checkout attempted again; DNS resolution failed, no local
+archive. Full chart and new native tests not yet executed.
+Next: execute V11.4 regressions and corpus replay; then domain roles.
