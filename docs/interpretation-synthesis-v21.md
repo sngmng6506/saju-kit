@@ -1,6 +1,6 @@
 # V21 — synthesis of interpretation priorities
 
-Status: design only; preserve V20 and prior judgment policies. Do not activate until V20 validation closes.
+Status: V20 scoped validation closed; V21.1 audit complete. Preserve prior judgment policies. See [native priority audit](interpretation-priority-audit-v21.md).
 
 ## Gap
 V12 profile and V16 deep reading already summarize selected families, mechanisms, objectives, alternatives and candidate-local recovery links. V20 adds auxiliary correspondences. They do not rank the importance of competing explanations. Avoid a duplicate profile or another feature inventory.
