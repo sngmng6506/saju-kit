@@ -220,3 +220,25 @@ Use `analyzeInterpretationSynthesisService` for the complete packet, `analyzeFoc
 ## Frozen V25 explanation coverage and repair preview (2026-12-07)
 
 Validated runtime pin: [2bb1a1c7ca47f2a55e8b9f49b876e3836ae8dd19](https://github.com/sngmng6506/saju-kit/commit/2bb1a1c7ca47f2a55e8b9f49b876e3836ae8dd19). [Final CI receipt](https://github.com/sngmng6506/saju-kit/actions/runs/47763976131): 2122 cumulative and 67 focused tests passed (overlap), 150 panel assertions, installed package/types and architecture checks. Use `buildExplanationCoverage`, `reviewExplanationCoverage`, and `planExplanationRepair` from `saju-kit/service` with the original V23 same-turn contract. At most one caller-accounted repair; no automatic model call or semantic certification. See [V25 contract and performance receipt](docs/explanation-coverage-v25.md) and [application-side example](research/semantic-interpretation/v25-service-example.mjs) (not packaged). No full npm test, independent semantic/empirical validation or consumer migration. Engine and preview frozen within validated scope; product integration is the next task.
+
+### Compound explanation preview (V29)
+
+```js
+import { analyzeCompoundExplanation, COMPOUND_EXPLANATION_VERSION } from 'saju-kit/service';
+const { packet, compound } = analyzeCompoundExplanation({
+  birth: { y: 1990, m: 5, d: 15, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart', policy: COMPOUND_EXPLANATION_VERSION
+});
+// packet is the unchanged synthesis result. Compound diagnostics are natal-only.
+for (const c of compound.candidates) {
+  for (const p of c.allocation.observed?.frontier ?? []) {
+    const support = c.routeDictionary[p.support];
+    const rescues = p.rescues.map(i => c.routeDictionary[i]);
+    const obligations = Object.fromEntries(Object.entries(p.obligations)
+      .map(([k, indices]) => [k, indices.map(i => c.obligationDictionary[i])]));
+    // These are observed conditional structures, not confirmed outcomes.
+  }
+}
+```
+
+Only selected ordinary candidates receive compound diagnostics; other statuses abstain. Single and pair dependencies describe observed witness loss, not confirmed necessity. Allocation frontiers are bounded native review samples, not selected optimal plans. See [V29 research and verification](docs/compound-inference-v29.md).
