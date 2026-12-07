@@ -4608,3 +4608,5 @@ V17 final receipt: runtime 2c2d547, CI 1946766/run 47741046169 all jobs passed; 
 V18.2 immutable natal graph plus transit node/slot and directional edge overlay, explicit required transit layers, no assumed cross-layer locality or force. Shared request chart avoids repeated calendar calculation. Added 3 native tests; V18.1–2 execution pending. Next new protection/mediation paths with exact layer dependencies.
 
 V18.3 transit protection/mediation candidates use exact native/overlay edges, distinct physical slots and required layer unions. Separate existing/new threats, retain all natal paths, no invalidation or efficacy inference. Three native tests added; V18.1–3 focused CI pending. Next joint-layer dependency and group membership alternatives.
+
+V18.4 structural minimal layer sets for exact threat/target/path-kind families and branch-group membership witnesses; enumerate all available-layer subsets (max 16), distinguish necessary layers from alternative sufficient sets. No causal counterfactual or efficacy equivalence. Three tests added; focused CI pending.
