@@ -33,3 +33,12 @@ export function projectSynthesisPacket(r,{detail,temporalKnowledge,auxiliaryTemp
  const temporal=t?{status:t.status,knowledge:temporalKnowledge,calendar:t.transit.calendar,daeun:t.transit.daeun,layers:t.layers,arrivals:t.transit.arrivals,stageCells:t.stageCells,starGroups:t.starGroups,arrivalRoles:t.arrivalRoles,actualImpact:null,limitations:[...t.limitations,...(temporalKnowledge?.limitations??[])]}:null;
  return {...base,domains,auxiliary,temporal,full:detail==='full'?{interpretation:r,auxiliaryTemporal:t,temporalKnowledge,domains}:null};
 }
+
+// Separate preview policy; legacy synthesis is returned unchanged alongside
+// request-local compound evidence. No selection or effective-force promotion.
+export const COMPOUND_EXPLANATION_VERSION='compound-explanation-v1-preview';
+export function analyzeCompoundExplanation(input){
+ if(!input||input.policy!==COMPOUND_EXPLANATION_VERSION)throw new SajuError('compound-explanation-policy','복합 해설 정책을 명시해야 합니다.');
+ const {packet,compound}=buildSynthesisService({...input,policy:INTERPRETATION_SYNTHESIS_SERVICE_VERSION},true);
+ return {version:COMPOUND_EXPLANATION_VERSION,packet,compound};
+}

@@ -15,3 +15,4 @@ export {createExplanationContract,validateExplanationResponse,EXPLANATION_CONTRA
 export {createExplanationSession,EXPLANATION_SESSION_VERSION} from '../features/service/explanation-session-v1.js';
 export {buildExplanationCoverage,reviewExplanationCoverage,EXPLANATION_COVERAGE_VERSION} from '../features/service/explanation-coverage-v1.js';
 export {planExplanationRepair,EXPLANATION_REPAIR_VERSION} from '../features/service/explanation-repair-v1.js';
+export {analyzeCompoundExplanation,COMPOUND_EXPLANATION_VERSION} from '../features/service/interpretation-synthesis-service-v1.js';

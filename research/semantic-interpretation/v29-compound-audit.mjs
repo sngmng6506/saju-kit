@@ -1,7 +1,7 @@
 // Research-only: compare independently composed native and public packets.
 // Counts structural information, not semantic value or predictive accuracy.
 import assert from 'node:assert/strict';
-import {buildSynthesisService} from '../../src/features/service/interpretation-synthesis-service-v1.js';
+import {analyzeCompoundExplanation,COMPOUND_EXPLANATION_VERSION} from 'saju-kit/service';
 import {auditNativeRetention} from './v29-native-retention.mjs';
 import {writeFileSync} from 'node:fs';
 import {getSaju,getDayPillar,hourPillar} from '../../src/core/calendar.js';
@@ -45,11 +45,13 @@ assert.equal(cases.length,10);
 const panel=cases.map(c=>({...c,panel:'targeted'}));
 for(const y of [1980,1990,2000,2010,2020])for(const m of Array.from({length:12},(_,i)=>i+1))for(const hh of [0,6,12,18])panel.push({id:[y,m,hh].join('-'),panel:'calendar',birth:{y,m,d:15,hh,mm:0}});
 const key=(candidateId,r)=>JSON.stringify([candidateId,r.ruleId,r.witnessId]);
+assert.throws(()=>analyzeCompoundExplanation({birth,birthBasis:'verified-chart',policy:INTERPRETATION_SYNTHESIS_SERVICE_VERSION}),e=>e.code==='compound-explanation-policy');
 const rows=[];
 for(const c of panel){
  const publicPacket=packet(c),saju=getSaju(c.birth);
  const {id:fixtureId,sourceFixture,panel:panelName,...input}=c;
- const preview=buildSynthesisService({birthBasis:'verified-chart',...input,policy:INTERPRETATION_SYNTHESIS_SERVICE_VERSION},true);
+ const preview=analyzeCompoundExplanation({birthBasis:'verified-chart',...input,policy:COMPOUND_EXPLANATION_VERSION});
+ assert.equal(preview.version,COMPOUND_EXPLANATION_VERSION);
  assert.deepEqual(preview.packet,publicPacket);
  assert.equal(preview.compound.status,publicPacket.status==='ordinary'?'diagnostic':'out-of-scope');
  assert.equal(preview.compound.candidates.length,publicPacket.units.length);

@@ -25,3 +25,6 @@ Opt-in internal capture of the existing pattern bundle, no new judgment or secon
 
 ## V29-9 compact representation
 CI 47784214444 passed (250 packet parity, 158 ordinary, median 1667.5 B, max 85924 B). Repeated allocation frontier strings are a plausible size contributor, not yet measured attribution. Intern exact route objects and obligation strings per candidate across both search modes; decode must equal the original native frontier projection. No obligation or frontier row omitted. Measure p95 and largest case section bytes before public contract. Bytes are not tokens. CI pending.
+
+## V29-10 public preview
+Compact CI 47784653191 passed, maximum 16026 B versus 85924 B, median 1738 B, p95 5213 B. Largest case 2000-9-0: dependencies 4267 B, pair 2 B, allocation 3969 B, dictionaries 7326 B. Export via existing saju-kit/service: analyzeCompoundExplanation({...input,policy:COMPOUND_EXPLANATION_VERSION}) returns {version,packet,compound}. Decode sample support/rescues through candidate.routeDictionary; each obligation index through candidate.obligationDictionary. No expanded output mode yet; no LLM token claim. Ordinary natal scope only; packet may contain temporal data but compound does not infer transit effects. Public preview CI pending.

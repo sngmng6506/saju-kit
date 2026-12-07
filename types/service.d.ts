@@ -111,3 +111,17 @@ export const EXPLANATION_REPAIR_VERSION:'explanation-repair-v1-preview';
 export interface ExplanationRepairRequest {mode:'complete-missing-groups'|'regenerate';nextAttempt:1;missingGroups:{id:string;evidenceIds:string[]}[];structuralIssues:{code:string;index:number|null}[];instructions:string[]}
 export type ExplanationRepairPlan={version:typeof EXPLANATION_REPAIR_VERSION;attempt:0|1;maxRepairs:1;review:ExplanationCoverageReview;semanticValidation:false;requiresSemanticReview:true}&({status:'repair-requested';request:ExplanationRepairRequest}|{status:'ready-for-semantic-review'|'incomplete';request:null});
 export function planExplanationRepair(contract:ExplanationContract,response:unknown,options?:{attempt?:0|1}):ExplanationRepairPlan;
+
+export const COMPOUND_EXPLANATION_VERSION:'compound-explanation-v1-preview';
+export interface CompoundExplanationInput extends Omit<InterpretationSynthesisServiceInput,'policy'> {policy:typeof COMPOUND_EXPLANATION_VERSION}
+export interface CompoundRouteRef {routeId:string;state:string}
+export interface CompoundSupportLoss {groupId:string;targetId:string|null;state:'all-observed-alternatives-lost';lost:CompoundRouteRef[];remaining:CompoundRouteRef[]}
+export interface CompoundRecoveryLoss {threat:CompoundRouteRef;state:'all-observed-alternatives-lost';lost:CompoundRouteRef[];remaining:CompoundRouteRef[]}
+export interface CompoundDependency {actorId:string;anchorAlias:boolean;roles:(CompoundRouteRef&{role:string;kind:string})[];supportLosses:CompoundSupportLoss[];recoveryLosses:CompoundRecoveryLoss[];necessityConfirmed:null}
+export type CompoundPairGroup={kind:'support';groupId:string;targetId:string|null;routes:CompoundRouteRef[]}|{kind:'recovery';threat:CompoundRouteRef;routes:CompoundRouteRef[]};
+export interface CompoundPairDependency {actorIds:string[];groups:CompoundPairGroup[];necessityConfirmed:null}
+export interface CompoundAllocationSample {support:number;rescues:number[];obligations:Record<string,number[]>;netEffectConfirmed:null}
+export interface CompoundAllocation {status:string;assumption?:unknown;searchStatus?:string;exhaustive:boolean;feasibleCount?:number;stopReason:string|null;frontier:CompoundAllocationSample[];frontierScope:unknown;selectedPlan:null}
+export interface CompoundCandidate {candidateId:string;dependencies:CompoundDependency[];pairDependencies:CompoundPairDependency[];allocation:{observed:CompoundAllocation|null;supportedOnly:CompoundAllocation|null};routeDictionary:CompoundRouteRef[];obligationDictionary:unknown[];effective:null}
+export interface CompoundExplanationResult {version:typeof COMPOUND_EXPLANATION_VERSION;packet:InterpretationSynthesisServiceResult;compound:{version:typeof COMPOUND_EXPLANATION_VERSION;scope:'natal-selected-ordinary-candidates';status:'diagnostic'|'out-of-scope';candidates:CompoundCandidate[];selectionAuthority:false;effective:null;limitations:string[]}}
+export function analyzeCompoundExplanation(input:CompoundExplanationInput):CompoundExplanationResult;
