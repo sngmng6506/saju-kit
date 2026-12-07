@@ -1,5 +1,6 @@
 // Research-only domain coverage audit; no new judgment or domain assignment.
 import assert from 'node:assert/strict';
+import {interpretDomainRoute} from './v30-domain-context.mjs';
 import {proposedDomainLink,proposedRuleIds} from './v30-domain-proposals.mjs';
 import {writeFileSync} from 'node:fs';
 import {getSaju,getDayPillar,hourPillar} from '../../src/core/calendar.js';
@@ -49,12 +50,16 @@ const mapped=catalog.filter(id=>domainMechanismForRule(id)),unmappedCatalog=cata
 assert.equal(new Set(catalog).size,catalog.length);
 const stats=new Map(),statuses={},counts={ordinary:0,routes:0,unmappedRoutes:0,chartsWithUnmapped:0,unknownRoutes:0};
 const rows=[];
+const context={rows:0,states:{},kinds:{},conditionsPreserved:0,threatsPreserved:0};
 for(const c of panel){
  const p=packet(c);statuses[p.status]=(statuses[p.status]??0)+1;
  if(p.status!=='ordinary')continue;
  counts.ordinary++;let unmapped=0;const seen=new Set(),selected=new Set(p.units.map(u=>u.candidateId));
  for(const r of p.routes.filter(r=>selected.has(r.candidateId))){
   counts.routes++;
+  const view=interpretDomainRoute(r);
+  assert.ok(view);assert.equal(view.routeId,r.id);assert.equal(view.candidateId,r.candidateId);assert.equal(view.ruleId,r.ruleId);assert.equal(view.state,r.state);assert.equal(view.kind,r.kind);assert.equal(view.effective,null);assert.equal(view.actualOutcome,null);assert.deepEqual(view.conditions,r.conditions);assert.deepEqual(view.threat,r.threat);assert.deepEqual(view.source,r.source);
+  context.rows++;context.conditionsPreserved++;context.threatsPreserved++;context.states[r.state]=(context.states[r.state]??0)+1;context.kinds[r.kind]=(context.kinds[r.kind]??0)+1;
   const id=r.ruleId,known=catalog.includes(id),mapping=domainMechanismForRule(id);
   if(!known)counts.unknownRoutes++;
   if(!mapping){counts.unmappedRoutes++;unmapped++;}
@@ -73,5 +78,7 @@ assert.deepEqual([...proposedRuleIds].sort(),[...unmappedCatalog].sort());
 const recovered=summary.rules.filter(r=>proposedDomainLink(r.ruleId)).reduce((n,r)=>n+r.rows,0);
 assert.equal(recovered,counts.unmappedRoutes-counts.unknownRoutes);
 summary.proposal={rules:proposedRuleIds.length,recoveredRows:recovered,remainingUnmapped:counts.unmappedRoutes-recovered,projectedMappedRows:counts.routes-counts.unmappedRoutes+recovered,scope:'research-editorial-proposal-only'};
+assert.equal(context.rows,counts.routes);
+summary.context=context;
 console.log('V30_DOMAIN '+JSON.stringify(summary));
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({summary,rows},null,2)+'\n',{flag:'wx'});
