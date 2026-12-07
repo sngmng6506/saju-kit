@@ -159,3 +159,28 @@ test('knowledge graph preserves identity, references, absence clauses and bounda
  graph.nodes[0].data.label='changed';
  assert.notEqual(getKnowledgeGraph().nodes[0].data.label,'changed');
 });
+
+import {bindChartKnowledge} from 'saju-kit/knowledge';
+import {analyzeInterpretationSynthesisService,INTERPRETATION_SYNTHESIS_SERVICE_VERSION,analyzeFocusedExplanation,FOCUSED_EXPLANATION_VERSION} from 'saju-kit/service';
+test('chart binding preserves actual native IDs and restricted boundaries',()=>{
+ const birth={y:2000,m:2,d:9,hh:12,mm:0};
+ const packet=analyzeInterpretationSynthesisService({birth,birthBasis:'verified-chart',policy:INTERPRETATION_SYNTHESIS_SERVICE_VERSION});
+ const before=structuredClone(packet),result=bindChartKnowledge(packet);
+ assert.deepEqual(packet,before);
+ assert.ok(result.bindings.length);
+ const keys=new Set(result.nodes.map(n=>n.key));
+ assert.ok(result.bindings.every(b=>keys.has(b.nodeKey)&&b.actualEffect===null));
+ for(const r of packet.routes){
+  const b=[...result.bindings,...result.unmapped].find(b=>b.evidenceKind==='route'&&b.evidenceId===r.id);
+  assert.equal(b.id,r.ruleId);assert.equal(b.state,r.state);
+ }
+ const focused=analyzeFocusedExplanation({birth,birthBasis:'verified-chart',policy:FOCUSED_EXPLANATION_VERSION});
+ assert.deepEqual(bindChartKnowledge(focused).bindings,result.bindings);
+ const restricted=analyzeInterpretationSynthesisService({birth:{y:2000,m:2,d:9},birthBasis:'provisional-chart',policy:INTERPRETATION_SYNTHESIS_SERVICE_VERSION});
+ assert.equal(restricted.status,'restricted');
+ assert.deepEqual(bindChartKnowledge(restricted).nodes,[]);
+ assert.throws(()=>bindChartKnowledge({version:'unknown'}));
+ const altered=structuredClone(packet);
+ altered.routes.push({id:'opaque-test',ruleId:'unknown-test-rule',state:'opposed'});
+ assert.ok(bindChartKnowledge(altered).unmapped.some(b=>b.evidenceId==='opaque-test'&&b.state==='opposed'));
+});

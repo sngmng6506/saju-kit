@@ -4720,3 +4720,5 @@ V27-C1 CI 47771618598 succeeded. V27-C2: read-only five-method vocabulary naviga
 V27-C2 CI 47771946624 passed configured gates. V27-D1: provenance lookup separates repository description, explicit repository attribution and editorially related motif sources for five concept kinds. No primary-source reread, entailment, empirical validation or rights clearance. Tests authored, CI pending; main unchanged.
 
 V27-D1 CI 47772246683 passed configured gates. V27-E1: normalized graph of eight catalog kinds with family-scoped motif keys, typed directed navigation edges and one-hop neighborhood lookup. Expected 135 nodes; closure and identity tests authored, CI pending. Useful method/reason nodes intentionally isolated until supported links exist. No causal inference or main update.
+
+V27-E1 CI 47772724950 passed configured gates (135 graph nodes). V27-F1 exact natal catalog binding from synthesis/focused packets, preserving actor/candidate/route/objective IDs and native states, explicit unknown IDs and restricted gate. No birth input, no traversal inference, no authentication of caller packets. Tests authored; CI pending. Main unchanged.

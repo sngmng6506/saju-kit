@@ -151,3 +151,10 @@ void [graphAuthority,graphEdges];
 getKnowledgeNeighbors({kind:'motif',family:'food',id:'food-generates-wealth'});
 // @ts-expect-error motif identity requires family
 getKnowledgeNeighbors({kind:'motif',id:'food-generates-wealth'});
+
+import {bindChartKnowledge} from 'saju-kit/knowledge';
+import {analyzeInterpretationSynthesisService,INTERPRETATION_SYNTHESIS_SERVICE_VERSION} from 'saju-kit/service';
+const bindingPacket=analyzeInterpretationSynthesisService({birth,birthBasis:'verified-chart',policy:INTERPRETATION_SYNTHESIS_SERVICE_VERSION});
+const bindingResult=bindChartKnowledge(bindingPacket);
+const bindingAuthority:false=bindingResult.selectionAuthority;
+void bindingAuthority;

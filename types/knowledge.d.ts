@@ -85,3 +85,13 @@ export interface KnowledgeGraph {
 export interface KnowledgeNeighbors extends Omit<KnowledgeGraph,'nodes'> {node:KnowledgeGraphNode;neighbors:KnowledgeGraphNode[]}
 export function getKnowledgeGraph():KnowledgeGraph;
 export function getKnowledgeNeighbors(query:KnowledgeGraphQuery):KnowledgeNeighbors|null;
+
+export const CHART_KNOWLEDGE_BINDING_VERSION:'chart-knowledge-binding-v1-preview';
+type BindingPacket=import('./service.js').InterpretationSynthesisServiceResult|import('./service.js').FocusedExplanationResult;
+export interface ChartKnowledgeEvidence {kind:'ten-god'|'pattern'|'mechanism'|'objective';id:string;evidenceKind:'actor'|'candidate'|'route'|'objective'|'special-family';evidenceId:string;state:string|null;actualEffect:null}
+export interface ChartKnowledgeBinding {
+ version:typeof CHART_KNOWLEDGE_BINDING_VERSION;sourceVersion:BindingPacket['version'];status:BindingPacket['status'];scope:'natal-catalog-binding';
+ nodes:KnowledgeGraphNode[];bindings:(ChartKnowledgeEvidence & {nodeKey:string})[];unmapped:ChartKnowledgeEvidence[];
+ selectionAuthority:false;empiricallyValidated:false;limitations:string[];
+}
+export function bindChartKnowledge(packet:BindingPacket):ChartKnowledgeBinding;

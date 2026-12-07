@@ -11,3 +11,5 @@ export {getUsefulMethodNavigation,USEFUL_METHOD_NAVIGATION_VERSION} from '../fea
 export {getKnowledgeProvenance,KNOWLEDGE_PROVENANCE_VERSION} from '../features/education/knowledge-provenance-v1.js';
 
 export {getKnowledgeGraph,getKnowledgeNeighbors,KNOWLEDGE_GRAPH_VERSION} from '../features/education/knowledge-graph-v1.js';
+
+export {bindChartKnowledge,CHART_KNOWLEDGE_BINDING_VERSION} from '../features/education/chart-knowledge-binding-v1.js';
