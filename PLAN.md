@@ -4594,3 +4594,5 @@ V16 final receipt: runtime c51ce9e, CI 7859697 / run 47738376499 passed 53/53 fo
 V17.2 reference context reuses native roots, month principal and pair/group contacts; per-anchor directed relations, occurrence IDs and partial unknowns retained. No rebased strength or judgment. Native verification pending; next reuse existing force evidence rather than create weights.
 
 V17.3 per-anchor force projection reuses stem-force and relative-force evidence, all visible pair partial-order comparisons, explicit actor-to-graph-node mapping and existing protection/mediation paths. No new scores or rebased day-only triads. Tests pending; next unified network with graph-node identities and validation.
+
+V17.4 native graph projection preserves physical slots, graph/occurrence edge identity, per-anchor protection/mediation paths and exact shared hidden-root usage. No propagation or new force inference. V17.1–4 focused validation pending; next source scope and interpretation mapping.
