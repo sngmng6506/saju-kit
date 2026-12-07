@@ -19,6 +19,21 @@ const profiles={
  'follow-strong':['종강격 후보','인성·비겁 중심 생조 흐름 유지','인성과 비겁의 유지','재성과 관살의 반대 작용'],
  huaqi:['화기격 검토 후보','일간의 천간합과 화신 중심 구조에 대한 검토','실제 합화 및 명식 전체의 화신 일관성 확인','합의 존재만으로 화기격을 확정할 수 없음']
 };
+const subtypeProfiles={
+ '정재격': ['정해진 교환 관계와 자원 관리','정재의 생조 경로와 일간의 감당 조건','비겁의 쟁재 및 재성의 과중 여부'],
+ '편재격': ['다양한 교환 관계와 자원 운용','편재로 이어지는 식상 및 관성 경로','재성의 분산·손상 및 재생살 여부'],
+ '정인격': ['지식의 수용·보호·생조','관성의 생인과 적절한 식상 발산','필요한 인성의 손상 및 과중 여부'],
+ '편인격': ['선택적 수용과 전문적 탐구라는 상징','생조 필요성과 식신의 기능을 함께 검토','편인의 극식과 과중 여부'],
+ '건록격': ['월령에 기반한 일간의 독립적 활동','재관식상으로 연결되는 활용 경로','동류 세력에 치우치거나 활용 경로가 부족한지 검토'],
+ '월겁격': ['동류 세력과 협력·경쟁·자원 배분','식상으로의 발산과 관성의 조절','비겁의 재성 극제 여부'],
+ '양인격': ['강한 동류 세력과 관살의 제어 관계','관살 제어 및 제어 역할의 보호','제어 역할의 부재·손상 여부']
+};
+function describeSubtype(label){
+ if(!Object.hasOwn(subtypeProfiles,label))return null;
+ const [meaning,maintenance,pressure]=subtypeProfiles[label];
+ return {label,meaning,maintenance,pressure,scope:'general-symbolic-context',independentlyValidated:false};
+}
+
 export const PATTERN_KNOWLEDGE_VERSION='pattern-knowledge-v1-preview';
 export function describePatternFamily(family){
  if(!Object.hasOwn(profiles,family))return null;
@@ -36,9 +51,10 @@ export function projectPatternKnowledge(packet,routes=[]){
   support:structuredClone(r.support),damage:structuredClone(r.damage),rescue:structuredClone(r.rescue),
   regulation:structuredClone(r.regulation),exceptions:structuredClone(r.exceptions)
  }));
+ const subtype=projectPatternSubtype(special?null:ordinary,routes);
  return {version:PATTERN_KNOWLEDGE_VERSION,status:selected?'conditional-description':'unresolved',
   primary:selected?describePatternFamily(selected):null,
-  subtype:projectPatternSubtype(special?null:ordinary,routes),
+  subtype:{...subtype,descriptions:subtype.candidates.map(describeSubtype).filter(Boolean)},
   selection:{family:selected,ordinaryApplicability:p.ordinaryApplicability,reading:ordinary?.reading??null,grounds:structuredClone(ordinary?.grounds??[]),candidateIds:[...ids]},
   ordinaryEvidence:evidence,specialEvidence:special?structuredClone(p.candidates.filter(c=>c.family===special)):[],
   alternatives:p.candidates.filter(c=>c.family!==selected).map(c=>({knowledge:describePatternFamily(c.family),evidence:structuredClone(c)})),
