@@ -1,10 +1,9 @@
-import {getSaju} from '../../core/calendar.js';
 import {analyzeNatalStructure} from '../../core/natal.js';
 import {analyzeNatalContext} from '../../core/natal-context.js';
 import {analyzeNatalRelations} from '../../core/natal-relations.js';
 import {SajuError} from '../../core/error.js';
 import {listConcepts} from './concept-catalog-v1.js';
-import {analyzeChartKnowledge,CHART_KNOWLEDGE_VERSION} from '../interpretation/chart-knowledge-v12.js';
+import {buildChartKnowledge,CHART_KNOWLEDGE_VERSION} from '../interpretation/chart-knowledge-v12.js';
 
 export const CHART_CONCEPTS_VERSION='chart-concepts-v1-preview';
 const positions=['year','month','day','hour'];
@@ -57,6 +56,6 @@ export function analyzeChartConcepts(input){
  if(!input||input.policy!==CHART_CONCEPTS_VERSION||!input.birth||!['verified-chart','provisional-chart'].includes(input.birthBasis))throw new SajuError('concept-input','개념 정책과 출생 정보를 확인해 주세요.');
  const b=input.birth;
  const birth={y:b.y,m:b.m,d:b.d,hh:b.hh,mm:b.mm,calendar:b.calendar,leapMonth:b.leapMonth,timezone:b.timezone,options:b.options};
- const k=analyzeChartKnowledge({birth,birthBasis:input.birthBasis,target:input.target,gender:input.gender,policy:CHART_KNOWLEDGE_VERSION});
- return projectChartConcepts(getSaju(birth),k);
+ const {saju,knowledge}=buildChartKnowledge({birth,birthBasis:input.birthBasis,target:input.target,gender:input.gender,policy:CHART_KNOWLEDGE_VERSION});
+ return projectChartConcepts(saju,knowledge);
 }

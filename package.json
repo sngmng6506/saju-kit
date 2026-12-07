@@ -125,6 +125,11 @@
       "types": "./types/knowledge.d.ts",
       "import": "./src/entrypoints/knowledge.js",
       "default": "./src/entrypoints/knowledge.js"
+    },
+    "./education": {
+      "types": "./types/education.d.ts",
+      "import": "./src/entrypoints/education.js",
+      "default": "./src/entrypoints/education.js"
     }
   },
   "main": "./src/index.js",

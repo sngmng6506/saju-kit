@@ -4576,3 +4576,5 @@ SHA; no automatic deployment or confirmed predictive authority.
 ### V12–V15 service-independent knowledge expansion
 
 V12.1–5 targeted receipt: run 47731122012, 14/14 knowledge and 74/74 regression group (3 duplicated), architecture clean. V12.6–8 implemented; public `saju-kit/knowledge` supports profile/summary/compact/full and domain filtering. Package/type and cumulative validation pending (work/v12-release-validation). V13 adds concept catalog, learning graph, natal examples and education API. V14 adds time-candidate comparison and symbolic questionnaire fit, never inferred factual birth time. V15 composes service data contracts. Keep prompts and website implementation deferred; preserve existing APIs and distinguish traditional descriptions from empirical claims.
+
+V12 release candidate 4de360b: run 47733605613 passed 1958/1958 targeted native tests, architecture, installed package, TypeScript and V11 packet parity. V13 education subpath added with concept selection and prerequisite path; shares one calendar computation with V12. V13 native and package verification pending. Next V14 hour-candidate generation and comparisons.
