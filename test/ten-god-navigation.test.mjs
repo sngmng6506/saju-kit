@@ -33,3 +33,27 @@ test('specific vs group distinctions and detached results',()=>{
  const result=get('식신');result.mechanisms[0].matchedScopes[0].tenGods.length=0;
  assert.ok(get('식신').mechanisms[0].matchedScopes[0].tenGods.length);
 });
+
+import {getPatternKnowledgeNavigation as pattern,PATTERN_NAVIGATION_VERSION} from 'saju-kit/knowledge';
+import {listPatternFamilies} from '../src/features/interpretation/pattern-knowledge-v1.js';
+import {patternMotifs} from '../src/features/pattern/candidate-source.js';
+test('pattern navigation preserves native motif clauses and catalog references',()=>{
+ for(const f of listPatternFamilies()){
+  const row=pattern(f.family);
+  assert.equal(row.version,PATTERN_NAVIGATION_VERSION);
+  assert.ok(getDetailConcept(row.conceptId));
+  assert.deepEqual(row.motifs.map(({actualEffect,...m})=>m),patternMotifs(f.family));
+  assert.equal(row.selectionAuthority,false);
+  assert.ok(row.motifs.every(m=>m.actualEffect===null));
+  assert.ok(row.anchorTenGods.every(g=>getDetailConcept(g.conceptId)));
+ }
+ assert.equal(pattern('unknown'),null);
+ assert.equal(pattern('huaqi').motifCoverage,'not-in-motif-catalog');
+ assert.deepEqual(pattern('huaqi').anchorTenGods,[]);
+ assert.equal(pattern('blade').anchorTenGods.length,0);
+ assert.deepEqual(pattern('wealth').anchorTenGods.map(g=>g.tenGod),['정재','편재']);
+ const food=pattern('food');
+ assert.ok(food.motifs.some(m=>m.clauses.some(c=>c.kind==='absent')));
+ food.motifs[0].clauses.length=0;
+ assert.ok(pattern('food').motifs[0].clauses.length);
+});

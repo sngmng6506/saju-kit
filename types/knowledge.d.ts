@@ -26,3 +26,16 @@ export interface TenGodMechanismNavigation {
  scope:'editorial-navigation';empiricallyValidated:false;limitations:string[];
 }
 export function getTenGodMechanismNavigation(tenGod:string):TenGodMechanismNavigation|null;
+
+export const PATTERN_NAVIGATION_VERSION:'pattern-navigation-v1-preview';
+export type PatternReviewClause={kind:'present'|'visible'|'absent';gods:NavigationTenGod[]}|{kind:'contextual';name:string}|{kind:'month-disruption-absent'};
+export interface PatternKnowledgeNavigation {
+ version:typeof PATTERN_NAVIGATION_VERSION;
+ knowledge:{family:string;label:string;structuralMeaning:string;maintenanceThemes:string;pressureThemes:string;scope:'general-doctrinal-context';source:string|null;independentlyValidated:false};
+ conceptId:string;
+ anchorTenGods:{tenGod:NavigationTenGod;conceptId:string;knowledge:TenGodMechanismNavigation['knowledge']}[];
+ motifCoverage:'textual-review-motifs'|'not-in-motif-catalog';
+ motifs:{kind:'support'|'damage'|'rescue';id:string;clauses:PatternReviewClause[];source:string;actualEffect:null}[];
+ scope:'editorial-navigation';selectionAuthority:false;empiricallyValidated:false;limitations:string[];
+}
+export function getPatternKnowledgeNavigation(family:string):PatternKnowledgeNavigation|null;

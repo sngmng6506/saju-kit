@@ -1,3 +1,5 @@
 export {analyzeKnowledge,CHART_KNOWLEDGE_VERSION} from '../features/interpretation/knowledge-api-v1.js';
 
 export {getTenGodMechanismNavigation,TEN_GOD_NAVIGATION_VERSION} from '../features/education/ten-god-navigation-v1.js';
+
+export {getPatternKnowledgeNavigation,PATTERN_NAVIGATION_VERSION} from '../features/education/pattern-navigation-v1.js';

@@ -104,3 +104,19 @@ if(navigation){
 }
 // @ts-expect-error navigation is nullable
 getTenGodMechanismNavigation('unknown').mechanisms;
+
+import {getPatternKnowledgeNavigation,type PatternReviewClause} from 'saju-kit/knowledge';
+const patternNavigation=getPatternKnowledgeNavigation('food');
+if(patternNavigation){
+ const authority:false=patternNavigation.selectionAuthority;
+ for(const motif of patternNavigation.motifs){
+  const effect:null=motif.actualEffect;
+  for(const clause of motif.clauses){
+   const c:PatternReviewClause=clause;
+   if(c.kind==='contextual'){const name:string=c.name;void name;}
+   if(c.kind==='absent'){const absent:NavigationTenGod[]=c.gods;void absent;}
+  }
+  void effect;
+ }
+ void authority;
+}
