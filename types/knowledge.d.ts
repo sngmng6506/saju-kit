@@ -52,3 +52,13 @@ export interface FunctionalObjectiveNavigation {
 }
 export function listFunctionalObjectiveNavigation():FunctionalObjectiveNavigation[];
 export function getFunctionalObjectiveNavigation(objectiveId:string):FunctionalObjectiveNavigation|null;
+
+export const USEFUL_METHOD_NAVIGATION_VERSION:'useful-method-navigation-v1-preview';
+export interface UsefulMethodNavigation {
+ version:typeof USEFUL_METHOD_NAVIGATION_VERSION;
+ reviewMethods:{id:'balance'|'climate'|'pattern'|'mediation'|'remedy';label:string;nativeMeaning:string;meaning:string;evidenceFields:string[]}[];
+ usefulRoleMethods:{id:string;meaning:string}[];
+ usefulRoleReasons:{id:string;meaning:string}[];
+ scope:'editorial-navigation';methodOrder:null;selectionAuthority:false;empiricallyValidated:false;limitations:string[];
+}
+export function getUsefulMethodNavigation():UsefulMethodNavigation;

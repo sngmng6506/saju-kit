@@ -96,3 +96,20 @@ test('functional objective navigation is separate from mechanism witnesses',()=>
  row.tenGodScopes[0].length=0;
  assert.ok(getFunctionalObjectiveNavigation(id).tenGodScopes[0].length);
 });
+
+import {getUsefulMethodNavigation} from 'saju-kit/knowledge';
+import {compareFiveMethods} from '../src/features/useful-element/five-method-matrix.js';
+test('useful method navigation matches native review vocabulary without conflating role labels',()=>{
+ const row=getUsefulMethodNavigation();
+ const prior={review:{methods:{balance:{status:'conditional',branches:[]},mediation:{status:'conditional',pairs:[]},remedy:{status:'conditional',motifs:[]}}},sourceReview:{climate:{status:'conditional'},candidates:[]}};
+ const native=compareFiveMethods(prior,{status:'conditional'});
+ assert.deepEqual(row.reviewMethods.map(m=>[m.id,m.nativeMeaning]),native.methods.map(m=>[m.id,m.meaning]));
+ for(const m of row.reviewMethods)for(const field of m.evidenceFields)assert.ok(Object.hasOwn(native.elements[0],field));
+ assert.equal(row.usefulRoleMethods.length,5);
+ assert.equal(row.usefulRoleReasons.length,13);
+ assert.ok(row.usefulRoleMethods.some(m=>m.id==='special-formation'));
+ assert.ok(!row.usefulRoleMethods.some(m=>m.id==='mediation'));
+ assert.equal(row.methodOrder,null);assert.equal(row.selectionAuthority,false);
+ row.reviewMethods[0].evidenceFields.length=0;
+ assert.ok(getUsefulMethodNavigation().reviewMethods[0].evidenceFields.length);
+});

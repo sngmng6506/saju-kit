@@ -5,3 +5,5 @@ export {getTenGodMechanismNavigation,TEN_GOD_NAVIGATION_VERSION} from '../featur
 export {getPatternKnowledgeNavigation,PATTERN_NAVIGATION_VERSION} from '../features/education/pattern-navigation-v1.js';
 
 export {listFunctionalObjectiveNavigation,getFunctionalObjectiveNavigation,FUNCTIONAL_OBJECTIVE_NAVIGATION_VERSION} from '../features/education/objective-navigation-v1.js';
+
+export {getUsefulMethodNavigation,USEFUL_METHOD_NAVIGATION_VERSION} from '../features/education/useful-method-navigation-v1.js';

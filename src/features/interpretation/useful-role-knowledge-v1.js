@@ -23,6 +23,8 @@ const reasons={
  'preserve-selected-formation':'특수격 후보의 구조를 유지하는 목적',
  'no-discriminating-preference':'후보를 구분할 근거가 부족함'
 };
+export function listUsefulRoleMethodDescriptions(){return Object.entries(methods).map(([id,meaning])=>({id,meaning}));}
+export function listUsefulRoleReasonDescriptions(){return Object.entries(reasons).map(([id,meaning])=>({id,meaning}));}
 function roleFor(day,e){
  const r=elementRelation(day,e);
  return r.type==='same'?'동류':r.type==='generate'?(r.direction==='left-to-right'?'식상':'인성'):(r.direction==='left-to-right'?'재성':'관성');

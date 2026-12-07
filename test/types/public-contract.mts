@@ -130,3 +130,9 @@ for(const objective of listFunctionalObjectiveNavigation()){
 }
 // @ts-expect-error lookup may be null
 getFunctionalObjectiveNavigation('unknown').effective;
+
+import {getUsefulMethodNavigation} from 'saju-kit/knowledge';
+const methodNavigation=getUsefulMethodNavigation();
+const methodOrder:null=methodNavigation.methodOrder;
+const methodAuthority:false=methodNavigation.selectionAuthority;
+void [methodOrder,methodAuthority];
