@@ -42,7 +42,16 @@ const profiles={
  'peer-officer-hurting':['상관극관','상관이 일간을 제어하는 정관을 극하는 경로'],
  'peer-wealth-killing':['재생살','재성이 칠살을 생하고 칠살이 일간을 극하는 경로'],
  'peer-combine-hurting':['합상호관 검토','상관과의 합을 통한 정관 보존 후보'],
- 'peer-combine-killing':['합살호재 검토','칠살과의 합을 통한 재성 보존 후보']
+ 'peer-combine-killing':['합살호재 검토','칠살과의 합을 통한 재성 보존 후보'],
+ "resource-secondary-officer-damage":["인격의 부차적 정관 손상 검토","식상이 인성에 연결된 부차적 정관을 극하는 경로; 정관의 관련성과 지장간 접근 조건은 별도 검토"],
+ "wealth-secondary-officer-damage":["재격의 부차적 정관 손상 검토","식상이 재성에 연결된 부차적 정관을 극하는 경로; 실제 손상 여부는 미확정"],
+ "resource-secondary-officer-resource-rescue":["인격의 부차적 정관 보호 검토","인성이 식상을 극하여 인격과 관련된 부차적 정관을 보호하는 후보"],
+ "wealth-secondary-officer-resource-rescue":["재격의 부차적 정관 보호 검토","인성이 식상을 극하여 재격과 관련된 부차적 정관을 보호하는 후보"],
+ "resource-output-regulation":["인성 생조 이후 식상 발산 검토","인성이 일간을 생하고 일간이 식상을 생하는 경로; 신강 및 인성 과잉 조건 검토"],
+ "resource-wealth-regulation":["과중한 인성의 재성 조절 검토","재성이 일간을 생하는 인성을 극하는 경로; 필요한 인성의 보존과 과잉 조절을 구분"],
+ "killing-food-regulation":["칠살의 식신 조절 검토","식신이 일간을 극하는 칠살을 제어하는 경로; 필요한 제어 기능의 보존 여부 검토"],
+ "blade-food-regulation":["양인격의 칠살 조절 검토","식신이 양인 명식의 칠살을 제어하는 경로; 필요한 제인 기능을 제거하지 않는 조건 검토"],
+ "blade-hidden-controller-damage":["양인격 지장간 관살 손상 검토","식상이 일간을 제어하는 지장간 관살을 극하는 경로; 지장간 접근과 실제 제어력은 미확정"]
 };
 const objectiveProfiles={
  'killing-resource-functional-transition':['식신에서 살인으로의 기능 전환','식신 활용보다 칠살을 인성으로 연결하는 대안의 검토'],

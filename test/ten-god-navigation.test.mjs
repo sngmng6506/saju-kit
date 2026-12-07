@@ -137,7 +137,7 @@ test('provenance does not promote related motif sources to direct textual proof'
 import {getKnowledgeGraph,getKnowledgeNeighbors} from 'saju-kit/knowledge';
 test('knowledge graph preserves identity, references, absence clauses and boundaries',()=>{
  const graph=getKnowledgeGraph();
- assert.equal(graph.nodes.length,135);
+ assert.equal(graph.nodes.length,144);
  const keys=new Set(graph.nodes.map(n=>n.key));
  assert.equal(keys.size,graph.nodes.length);
  assert.equal(new Set(graph.edges.map(e=>JSON.stringify(e))).size,graph.edges.length);

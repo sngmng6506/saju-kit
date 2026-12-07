@@ -83,7 +83,16 @@ const links={
  "peer-officer-hurting": "H O",
  "peer-wealth-killing": "W K",
  "peer-combine-hurting": "H O",
- "peer-combine-killing": "K W"
+ "peer-combine-killing": "K W",
+ "resource-secondary-officer-damage": "E O I",
+ "wealth-secondary-officer-damage": "E O W",
+ "resource-secondary-officer-resource-rescue": "I E O",
+ "wealth-secondary-officer-resource-rescue": "I E O W",
+ "resource-output-regulation": "I E",
+ "resource-wealth-regulation": "W I",
+ "killing-food-regulation": "F K",
+ "blade-food-regulation": "F K",
+ "blade-hidden-controller-damage": "E C"
 };
 export function getTenGodMechanismNavigation(tenGod){
  const knowledge=describeTenGod(tenGod);
