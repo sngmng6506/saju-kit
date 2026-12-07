@@ -45,3 +45,15 @@ Reviewed V24.2 prose against pre-existing manifest in artifact 16032927564 (role
 | transition competition 3 moderate/month | P | M | focused omits explicit moderation alternative |
 
 Counts V12 F3/P15/M0/D0; focused F5/P11/M2/D0, 18 each. No composite score or winner. V12 better breadth on transition alternatives; focused better role binding. Both omit many conditions. Wording such as '정인격을 이루는' risks overstating conditional applicability, marked partial scope; no definitive efficacy or future outcome asserted. All these missing facts were available in both packets; no new native defect. Repeated objectives/competitions are manifest rows, not independent observations. Next improve answer organization with explicit main judgment, competing purpose, key condition, unresolved distinction; test actual outputs using independent generation/review rather than optimizing to self-scored examples.
+
+## V24.9 full illustrative answer audit
+Archived 40 previously authored answers and retrospective 180 row grades in `research/semantic-interpretation/v24-illustrative-audit.json`. Artifact SHA-256 verified against run 47758773008 manifest (10 fixtures/45 rows). The original planned 2x2 independent, isolated generation was NOT executed. All prose generated with knowledge of both inputs and earlier assessments; same author scored, nonblind, unequal lengths. All 40 transcribed answers satisfy <=600 Unicode code points, but different average lengths are a confounder. Grade rationale by case, manifest-order rows; no distortion count outside manifest, no safety or empirical validation. No native changes.
+
+| Arm | Full | Partial | Missing | Distorted (manifest only) | Mean characters |
+|---|---:|---:|---:|---:|---:|
+| A | 17 | 28 | 0 | 0 | 86.1 |
+| B | 22 | 14 | 9 | 0 | 90.1 |
+| C | 22 | 23 | 0 | 0 | 121.4 |
+| D | 33 | 11 | 1 | 0 | 150.7 |
+
+Descriptive weights only: full=1, partial=w, missing/distorted=0. At w=.5, A 68.89%, B 64.44%, C 74.44%, D 85.56%; data contrast +3.33pp, policy +13.33pp, interaction +15.56pp. At w=0, data +17.78pp and policy +17.78pp; at w=1, data -11.11pp and policy +8.89pp. Thus data effect sign depends on scoring weight. B missed four repeated transition competition rows and selected useful/family states; D still omitted temporal natal useful status and partial objective/route condition coverage. These are illustrative omissions, not independently measured LLM behavior. Correct next step: keep V23 frozen; independent generation using 40 isolated inputs, matched length budgets, two reviewers and disagreement record, then assess per-case contrasts and efficiency. No more self-authored answer expansion as evidence of superiority.

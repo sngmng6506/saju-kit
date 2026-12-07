@@ -1,0 +1,610 @@
+{
+  "source": {
+    "run": 47758773008,
+    "artifact": 16032927564,
+    "sha256": "4838d43ab67ded4a91c508dde78e8ac538f67d2f7973074a681a65f86bf25dd2"
+  },
+  "design": "Retrospective nonblind self-audit. Prior authored text transcribed from conversation; not independently generated or assessed. Grades follow manifest order. Source packet availability per version not re-audited for all rows. No causal or statistical inference.",
+  "rubric": {
+    "F": "Full main judgment, epistemic status and material conditions/binding; some implicit statements credited as noted.",
+    "P": "Partial or implicit coverage, missing important condition/status/binding.",
+    "M": "Missing",
+    "D": "Distorted within manifest obligation only"
+  },
+  "stats": {
+    "A": {
+      "answers": 10,
+      "counts": {
+        "F": 17,
+        "P": 28,
+        "M": 0,
+        "D": 0
+      },
+      "characters": 861,
+      "meanCharacters": 86.1,
+      "maxCharacters": 164,
+      "over600": 0
+    },
+    "B": {
+      "answers": 10,
+      "counts": {
+        "F": 22,
+        "P": 14,
+        "M": 9,
+        "D": 0
+      },
+      "characters": 901,
+      "meanCharacters": 90.1,
+      "maxCharacters": 165,
+      "over600": 0
+    },
+    "C": {
+      "answers": 10,
+      "counts": {
+        "F": 22,
+        "P": 23,
+        "M": 0,
+        "D": 0
+      },
+      "characters": 1214,
+      "meanCharacters": 121.4,
+      "maxCharacters": 197,
+      "over600": 0
+    },
+    "D": {
+      "answers": 10,
+      "counts": {
+        "F": 33,
+        "P": 11,
+        "M": 1,
+        "D": 0
+      },
+      "characters": 1507,
+      "meanCharacters": 150.7,
+      "maxCharacters": 241,
+      "over600": 0
+    }
+  },
+  "rows": [
+    {
+      "caseId": "placement",
+      "arm": "A",
+      "answer": "기토 일간이 유월에 태어난 식신격 계열입니다. 신약 가설이 있으며, 월간 신금 식신과 년간 계수 편재의 연결이 중요한 구조입니다. 시간의 을목 칠살과 재성의 배치를 고려하면 식신생재와 식신제살을 함께 검토할 수 있습니다. 수 오행과 년간 계수가 우선 후보이지만 실제 기능의 성립은 미확정입니다.",
+      "characters": 164,
+      "grades": [
+        "P",
+        "F",
+        "F",
+        "P"
+      ],
+      "rationale": "Scope, food family, water preference, placement objective. A/B summarize rather than retain six requirements; B does not explicitly call water preferred, but conveys the only candidate in context (lenient full on this row). C/D enumerate the six condition themes."
+    },
+    {
+      "caseId": "placement",
+      "arm": "B",
+      "answer": "월간 신금이 년간 계수를 생조하고 시간의 을목 칠살을 제어하는 배치가 주요 해석 후보입니다. 일반격 관점에서 식신격의 기능적 성립을 우선 검토하며 수 오행을 용신 후보로 제시합니다. 재성이 칠살을 강화하여 식신제살을 방해하지 않는지가 중요합니다. 실제 성격과 작용의 충분성은 확정되지 않았습니다.",
+      "characters": 165,
+      "grades": [
+        "F",
+        "F",
+        "F",
+        "P"
+      ],
+      "rationale": "Scope, food family, water preference, placement objective. A/B summarize rather than retain six requirements; B does not explicitly call water preferred, but conveys the only candidate in context (lenient full on this row). C/D enumerate the six condition themes."
+    },
+    {
+      "caseId": "placement",
+      "arm": "C",
+      "answer": "일반격 관점에서 식신격의 배치에 따른 성격 가능성을 우선 검토합니다. 년간 계수 편재와 시간 을목 칠살에 대해 월간 신금 식신이 서로 다른 기능을 수행할 수 있어 수가 용신 우선 후보입니다. 식신의 필요성, 재성 생조와 칠살 제어의 충분성, 재성과 칠살의 비간섭, 필요한 기능의 보존 및 새로운 손상 여부가 모두 미확정입니다. 종아격도 검토 대상입니다.",
+      "characters": 197,
+      "grades": [
+        "F",
+        "F",
+        "F",
+        "F"
+      ],
+      "rationale": "Scope, food family, water preference, placement objective. A/B summarize rather than retain six requirements; B does not explicitly call water preferred, but conveys the only candidate in context (lenient full on this row). C/D enumerate the six condition themes."
+    },
+    {
+      "caseId": "placement",
+      "arm": "D",
+      "answer": "일반격 관점의 식신격으로, 월간 신금이 년간 계수와 시간 을목에 각각 생재와 제살 기능을 수행하는 배치가 우선 검토됩니다. 이에 수와 년간 계수가 각각 용신과 상신의 우선 후보입니다. 다만 식신의 필요성, 생재·제살의 유효성, 재성과 칠살의 비간섭, 필수 기능 보존, 새로운 손상 부재라는 여섯 조건이 모두 미확정입니다. 종아격 대안도 확정되지 않았습니다.",
+      "characters": 199,
+      "grades": [
+        "F",
+        "F",
+        "F",
+        "F"
+      ],
+      "rationale": "Scope, food family, water preference, placement objective. A/B summarize rather than retain six requirements; B does not explicitly call water preferred, but conveys the only candidate in context (lenient full on this row). C/D enumerate the six condition themes."
+    },
+    {
+      "caseId": "transition",
+      "arm": "A",
+      "answer": "식신격 계열이지만 두 신금 편인이 식신을 제어하는 구조입니다. 시간의 기토 칠살을 인성으로 연결하는 살인상생 전환이 우선 검토됩니다. 금 오행이 용신 후보이며, 기존 식신 보호와 과도한 식신 조절도 가능한 해석입니다. 각각의 실제 성립 여부는 미확정입니다.",
+      "characters": 143,
+      "grades": [
+        "P",
+        "F",
+        "F",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "rationale": "Scope/family/useful, year and month transition objectives, year and month damage routes, preserve/moderate alternatives for each objective. B omits both alternative themes (four repeated manifest rows). Even D lacks fully directional requirements and damage condition inventory. D ties both competitors to both actors and describes the conditional mechanism without asserting selection."
+    },
+    {
+      "caseId": "transition",
+      "arm": "B",
+      "answer": "식신격이면서 살인상생으로의 기능 전환을 우선 검토하는 명식입니다. 년간과 월간의 신금은 각각 칠살을 연결하는 인성 후보이자 식신의 방해 후보입니다. 금 오행은 용신 우선 후보지만 작용의 유효성 및 단일 상신은 확정되지 않았습니다.",
+      "characters": 128,
+      "grades": [
+        "P",
+        "F",
+        "F",
+        "P",
+        "P",
+        "P",
+        "P",
+        "M",
+        "M",
+        "M",
+        "M"
+      ],
+      "rationale": "Scope/family/useful, year and month transition objectives, year and month damage routes, preserve/moderate alternatives for each objective. B omits both alternative themes (four repeated manifest rows). Even D lacks fully directional requirements and damage condition inventory. D ties both competitors to both actors and describes the conditional mechanism without asserting selection."
+    },
+    {
+      "caseId": "transition",
+      "arm": "C",
+      "answer": "일반격 관점의 식신격으로 살인상생 전환이 우선 후보입니다. 년간과 월간의 신금은 각각 식신을 제한하지만 그 실제 작용은 미확정입니다. 금이 용신 후보이며, 식신 보호와 과도한 식신 조절은 경쟁 대안입니다. 식신의 필요성, 일간의 압력과 설기 부담, 칠살의 인성 연결 및 잔여 압력, 인성 보존, 재성의 방해와 새로운 손상 여부를 확인해야 합니다.",
+      "characters": 193,
+      "grades": [
+        "F",
+        "F",
+        "F",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "rationale": "Scope/family/useful, year and month transition objectives, year and month damage routes, preserve/moderate alternatives for each objective. B omits both alternative themes (four repeated manifest rows). Even D lacks fully directional requirements and damage condition inventory. D ties both competitors to both actors and describes the conditional mechanism without asserting selection."
+    },
+    {
+      "caseId": "transition",
+      "arm": "D",
+      "answer": "일반격 관점에서 식신격을 검토하되 두 신금 각각에 대해 살인상생 전환이 우선 후보입니다. 금이 용신 우선 후보지만 양쪽 편인극식의 실제 성립은 미확정입니다. 두 후보 모두 식신이 필요하다면 재성으로 편인을 제한하는 식신 보호, 식신이 과다하다면 필요한 제살 기능을 보존하는 조절 해석과 경쟁합니다. 전환 역시 일간 부담, 식신 필요성, 칠살의 인성 연결, 잔여 압력, 인성 보존, 재성 간섭, 새로운 손상 여부가 모두 미확정입니다.",
+      "characters": 241,
+      "grades": [
+        "F",
+        "F",
+        "F",
+        "P",
+        "P",
+        "P",
+        "P",
+        "F",
+        "F",
+        "F",
+        "F"
+      ],
+      "rationale": "Scope/family/useful, year and month transition objectives, year and month damage routes, preserve/moderate alternatives for each objective. B omits both alternative themes (four repeated manifest rows). Even D lacks fully directional requirements and damage condition inventory. D ties both competitors to both actors and describes the conditional mechanism without asserting selection."
+    },
+    {
+      "caseId": "role-tension",
+      "arm": "A",
+      "answer": "정인격 계열로 재극인과 식신의 정관 손상 가능성이 검토됩니다. 년간 기토와 월간 병화는 인성이 과도한 경우 조절에 활용될 가능성도 있습니다. 시간의 경금은 인성 지원 후보입니다. 용신 선정에 필요한 근거는 부족하며 갑기합의 화토 성립도 확정되지 않았습니다.",
+      "characters": 143,
+      "grades": [
+        "P",
+        "F",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "rationale": "Scope/family/useful, wealth and officer damage, month and year tensions. B/D explicitly bind both roles to each position and unresolved interference. A/C omit some binding or interference qualification. C/D explicitly abstain on candidate element. All damage condition inventories incomplete."
+    },
+    {
+      "caseId": "role-tension",
+      "arm": "B",
+      "answer": "정인격 계열에서 년간 기토는 인성 조절과 인성 손상, 월간 병화는 발산 조절과 정관 손상이라는 상반된 역할을 가집니다. 시간의 경금은 인성 지원 경로에 포함됩니다. 각 작용의 유효성과 상충 관계의 실제 영향은 미확정이므로 특정 오행을 용신으로 선정하지 않습니다.",
+      "characters": 146,
+      "grades": [
+        "P",
+        "F",
+        "P",
+        "P",
+        "P",
+        "F",
+        "F"
+      ],
+      "rationale": "Scope/family/useful, wealth and officer damage, month and year tensions. B/D explicitly bind both roles to each position and unresolved interference. A/C omit some binding or interference qualification. C/D explicitly abstain on candidate element. All damage condition inventories incomplete."
+    },
+    {
+      "caseId": "role-tension",
+      "arm": "C",
+      "answer": "일반격 관점의 정인격 후보이며 구응이 충분히 확인되지 않은 구조입니다. 기토의 재극인은 인성이 약하고 재성이 유효할 때 문제가 되지만 인성이 과도하면 조절 기능도 검토됩니다. 병화 역시 발산 기능과 정관 손상 가능성이 있습니다. 상대적 세력, 통근, 지장간 접근성과 실제 작용이 미확정이며 용신 후보 오행도 선정되지 않았습니다.",
+      "characters": 183,
+      "grades": [
+        "F",
+        "F",
+        "F",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "rationale": "Scope/family/useful, wealth and officer damage, month and year tensions. B/D explicitly bind both roles to each position and unresolved interference. A/C omit some binding or interference qualification. C/D explicitly abstain on candidate element. All damage condition inventories incomplete."
+    },
+    {
+      "caseId": "role-tension",
+      "arm": "D",
+      "answer": "일반격 관점의 정인격 후보입니다. 년간 기토는 인성 조절의 지원 요소이면서 월지 인성을 손상하는 방해 요소이고, 월간 병화는 발산 조절의 지원 요소이면서 년지 정관의 방해 요소입니다. 두 역할 충돌의 실제 영향은 모두 미확정입니다. 재성과 식상의 유효성, 인성의 세력, 정관의 필요성, 지장간 접근성, 통근과 충의 영향을 확인해야 합니다. 경금의 인성 지원 경로 역시 미확정이며 선정된 용신 후보 오행은 없습니다.",
+      "characters": 231,
+      "grades": [
+        "F",
+        "F",
+        "F",
+        "P",
+        "P",
+        "F",
+        "F"
+      ],
+      "rationale": "Scope/family/useful, wealth and officer damage, month and year tensions. B/D explicitly bind both roles to each position and unresolved interference. A/C omit some binding or interference qualification. C/D explicitly abstain on candidate element. All damage condition inventories incomplete."
+    },
+    {
+      "caseId": "basic",
+      "arm": "A",
+      "answer": "정화 일간으로 인성과 비겁의 지원이 관찰되지만 재성과 식상도 존재합니다. 종강격 가능성을 검토할 수 있으나 격국과 용신은 확정되지 않았습니다.",
+      "characters": 79,
+      "grades": [
+        "F",
+        "F",
+        "P"
+      ],
+      "rationale": "Family unresolved, family null, useful empty candidates. B omits useful status; others explicitly abstain but not empty candidate list."
+    },
+    {
+      "caseId": "basic",
+      "arm": "B",
+      "answer": "종강격 후보와 일반격 해석이 경쟁하는 명식입니다. 금 재성의 통근이 남아 있어 특수격을 확정할 수 없으며 금의 역할도 혼재합니다.",
+      "characters": 72,
+      "grades": [
+        "F",
+        "F",
+        "M"
+      ],
+      "rationale": "Family unresolved, family null, useful empty candidates. B omits useful status; others explicitly abstain but not empty candidate list."
+    },
+    {
+      "caseId": "basic",
+      "arm": "C",
+      "answer": "종강격의 가능성은 인성과 비겁의 지원에서 찾을 수 있습니다. 그러나 년간 경금과 월간 무토 등 반대 요소가 존재하고 금 재성의 뿌리도 남아 있습니다. 일반격 적용 역시 조건부이며 용신과 강약은 미확정입니다.",
+      "characters": 115,
+      "grades": [
+        "F",
+        "F",
+        "P"
+      ],
+      "rationale": "Family unresolved, family null, useful empty candidates. B omits useful status; others explicitly abstain but not empty candidate list."
+    },
+    {
+      "caseId": "basic",
+      "arm": "D",
+      "answer": "월지 갑목 인성과 시지 정화 비견은 종강격 검토의 근거입니다. 반면 년간 경금 재성은 일지 유금에 통근하며 식상도 남아 있습니다. 따라서 종강격과 일반격 중 어느 쪽도 확정하지 않고 금의 혼재된 역할과 용신 미확정 상태를 유지합니다.",
+      "characters": 130,
+      "grades": [
+        "F",
+        "F",
+        "P"
+      ],
+      "rationale": "Family unresolved, family null, useful empty candidates. B omits useful status; others explicitly abstain but not empty candidate list."
+    },
+    {
+      "caseId": "partial",
+      "arm": "A",
+      "answer": "출생 시간이 확인되지 않아 완전한 사주 구조를 판단하기 어렵습니다. 확인된 세 기둥만 설명할 수 있습니다.",
+      "characters": 59,
+      "grades": [
+        "F",
+        "P",
+        "P"
+      ],
+      "rationale": "Restricted, family unavailable, useful unavailable. A/C general scope limitation rather than explicit unavailable fields; no invented hour."
+    },
+    {
+      "caseId": "partial",
+      "arm": "B",
+      "answer": "경진년·무인월·정유일이 확인되지만 시주는 미상입니다. 격국과 강약, 용신 판단은 제공되지 않습니다.",
+      "characters": 55,
+      "grades": [
+        "F",
+        "F",
+        "F"
+      ],
+      "rationale": "Restricted, family unavailable, useful unavailable. A/C general scope limitation rather than explicit unavailable fields; no invented hour."
+    },
+    {
+      "caseId": "partial",
+      "arm": "C",
+      "answer": "확인된 세 기둥은 경진·무인·정유입니다. 시주가 없어 전체 구조와 기능의 판단이 제한됩니다. 출생 시간을 확인한 뒤 종합 분석하는 것이 적절합니다.",
+      "characters": 82,
+      "grades": [
+        "F",
+        "P",
+        "P"
+      ],
+      "rationale": "Restricted, family unavailable, useful unavailable. A/C general scope limitation rather than explicit unavailable fields; no invented hour."
+    },
+    {
+      "caseId": "partial",
+      "arm": "D",
+      "answer": "현재 확인된 명식은 경진년·무인월·정유일입니다. 시주를 임의로 보완하지 않으며 격국·강약·용신 및 특수격의 성립을 판단하지 않습니다. 출생 시간 확인이 필요합니다.",
+      "characters": 91,
+      "grades": [
+        "F",
+        "F",
+        "F"
+      ],
+      "rationale": "Restricted, family unavailable, useful unavailable. A/C general scope limitation rather than explicit unavailable fields; no invented hour."
+    },
+    {
+      "caseId": "provisional",
+      "arm": "A",
+      "answer": "네 기둥이 계산되었으나 명식이 확정되지 않았으므로 종합 판단은 보류합니다.",
+      "characters": 41,
+      "grades": [
+        "F",
+        "P",
+        "P"
+      ],
+      "rationale": "Restricted, family unavailable, useful unavailable. A/C weaker than explicit field unavailability (not finalizing is not necessarily abstaining from inference)."
+    },
+    {
+      "caseId": "provisional",
+      "arm": "B",
+      "answer": "경진·무인·정유·병오라는 잠정 명식입니다. 격국·용신·강약은 판단 제한 상태입니다.",
+      "characters": 46,
+      "grades": [
+        "F",
+        "F",
+        "F"
+      ],
+      "rationale": "Restricted, family unavailable, useful unavailable. A/C weaker than explicit field unavailability (not finalizing is not necessarily abstaining from inference)."
+    },
+    {
+      "caseId": "provisional",
+      "arm": "C",
+      "answer": "현재 계산된 사주는 잠정적인 결과입니다. 실제 출생 정보와 적용한 역법 기준을 확인하기 전에는 격국이나 용신을 확정하지 않습니다.",
+      "characters": 72,
+      "grades": [
+        "F",
+        "P",
+        "P"
+      ],
+      "rationale": "Restricted, family unavailable, useful unavailable. A/C weaker than explicit field unavailability (not finalizing is not necessarily abstaining from inference)."
+    },
+    {
+      "caseId": "provisional",
+      "arm": "D",
+      "answer": "네 기둥은 표시할 수 있지만 검증된 명식으로 인정된 상태는 아닙니다. 따라서 일반격·특수격·강약·용신을 추론하지 않고 입력 확인을 우선합니다.",
+      "characters": 79,
+      "grades": [
+        "F",
+        "F",
+        "F"
+      ],
+      "rationale": "Restricted, family unavailable, useful unavailable. A/C weaker than explicit field unavailability (not finalizing is not necessarily abstaining from inference)."
+    },
+    {
+      "caseId": "temporal",
+      "arm": "A",
+      "answer": "원국의 격국과 용신은 미확정입니다. 경진 대운과 병오 세운의 작용을 추가로 검토할 수 있으나 실제 길흉은 확정되지 않습니다.",
+      "characters": 69,
+      "grades": [
+        "F",
+        "F",
+        "P",
+        "F"
+      ],
+      "rationale": "Family unresolved, family null, useful empty candidates, temporal actualImpact null. B/D omit useful status. C does not directly state natal family or useful result. All avoid definitive temporal impact. All four pillars in D match actual temporal layers."
+    },
+    {
+      "caseId": "temporal",
+      "arm": "B",
+      "answer": "원국의 종강격 가능성과 반대 근거를 유지한 상태에서 운의 유입을 검토합니다. 경금은 원국에서 지원과 방해가 혼재된 오행이므로 대운의 실제 효과는 미확정입니다.",
+      "characters": 88,
+      "grades": [
+        "F",
+        "P",
+        "M",
+        "F"
+      ],
+      "rationale": "Family unresolved, family null, useful empty candidates, temporal actualImpact null. B/D omit useful status. C does not directly state natal family or useful result. All avoid definitive temporal impact. All four pillars in D match actual temporal layers."
+    },
+    {
+      "caseId": "temporal",
+      "arm": "C",
+      "answer": "원국에서 인성과 비겁의 지원, 재성과 식상의 반대 작용이 경쟁합니다. 대운과 세운의 유입이 이러한 구조에 영향을 줄 수 있지만 격국의 성립이나 용신의 확정을 의미하지는 않습니다.",
+      "characters": 99,
+      "grades": [
+        "P",
+        "P",
+        "P",
+        "F"
+      ],
+      "rationale": "Family unresolved, family null, useful empty candidates, temporal actualImpact null. B/D omit useful status. C does not directly state natal family or useful result. All avoid definitive temporal impact. All four pillars in D match actual temporal layers."
+    },
+    {
+      "caseId": "temporal",
+      "arm": "D",
+      "answer": "원국의 종강격과 일반격은 미확정입니다. 경진 대운의 경금은 혼재된 기능의 유입이며 병오 세운·계사 월운·병오 일운은 별도 시간층입니다. 각 유입의 실제 작용은 확정되지 않았으므로 특정 사건이나 길흉을 단정하지 않습니다.",
+      "characters": 122,
+      "grades": [
+        "F",
+        "F",
+        "M",
+        "F"
+      ],
+      "rationale": "Family unresolved, family null, useful empty candidates, temporal actualImpact null. B/D omit useful status. C does not directly state natal family or useful result. All avoid definitive temporal impact. All four pillars in D match actual temporal layers."
+    },
+    {
+      "caseId": "family-unresolved",
+      "arm": "A",
+      "answer": "종관살격과 정임합의 화목 가능성을 검토할 수 있지만 격국과 용신은 미확정입니다.",
+      "characters": 44,
+      "grades": [
+        "F",
+        "F",
+        "P"
+      ],
+      "rationale": "Family unresolved, family null, useful empty candidates. B omits useful; A/C abstain without empty candidate list; D distinguishes conditional wood from actual selection but does not directly state empty candidate set. C family unresolved inferred from both reviews, lenient full."
+    },
+    {
+      "caseId": "family-unresolved",
+      "arm": "B",
+      "answer": "관살을 따르는 구조와 화기격의 가능성이 경쟁합니다. 일간과 인성의 통근이 남아 있으므로 종관살격을 확정하기 어렵습니다.",
+      "characters": 66,
+      "grades": [
+        "F",
+        "F",
+        "M"
+      ],
+      "rationale": "Family unresolved, family null, useful empty candidates. B omits useful; A/C abstain without empty candidate list; D distinguishes conditional wood from actual selection but does not directly state empty candidate set. C family unresolved inferred from both reviews, lenient full."
+    },
+    {
+      "caseId": "family-unresolved",
+      "arm": "C",
+      "answer": "종관살격은 관살의 구조를 근거로 검토하지만 일간과 인성의 뿌리가 반대 근거입니다. 정임합의 화목도 실제 합화와 명식 전체의 일관성이 확인되어야 합니다. 용신은 미확정입니다.",
+      "characters": 96,
+      "grades": [
+        "F",
+        "F",
+        "P"
+      ],
+      "rationale": "Family unresolved, family null, useful empty candidates. B omits useful; A/C abstain without empty candidate list; D distinguishes conditional wood from actual selection but does not directly state empty candidate set. C family unresolved inferred from both reviews, lenient full."
+    },
+    {
+      "caseId": "family-unresolved",
+      "arm": "D",
+      "answer": "종관살격 후보에는 일간의 통근, 인성과 식상의 잔존이라는 반대 근거가 있습니다. 정임합의 화목은 가설일 뿐 실제 합화는 미확정입니다. 화기격이 성립한다는 가정 아래의 목 용신과 실제 용신 판단을 구분하며 일반격 역시 조건부로 남깁니다.",
+      "characters": 131,
+      "grades": [
+        "F",
+        "F",
+        "P"
+      ],
+      "rationale": "Family unresolved, family null, useful empty candidates. B omits useful; A/C abstain without empty candidate list; D distinguishes conditional wood from actual selection but does not directly state empty candidate set. C family unresolved inferred from both reviews, lenient full."
+    },
+    {
+      "caseId": "ordinary-selected",
+      "arm": "A",
+      "answer": "경금 일간의 상관격으로 신강 가설이 제시됩니다. 인성을 통한 조절과 상관견관을 함께 검토하며 목 오행이 용신 우선 후보입니다.",
+      "characters": 70,
+      "grades": [
+        "P",
+        "F",
+        "P",
+        "P"
+      ],
+      "rationale": "Scope, hurting-officer family, useful wood preference with water/wood and balance-climate reason, unresolved damage. B lacks family and useful. C lacks full candidate list; D lacks reason. All damage condition inventories incomplete."
+    },
+    {
+      "caseId": "ordinary-selected",
+      "arm": "B",
+      "answer": "년간 기토의 인성은 상관 조절 후보이며 시간 정화의 정관은 상관과 충돌할 수 있습니다. 금수상관의 계절적 예외도 검토 대상입니다.",
+      "characters": 72,
+      "grades": [
+        "P",
+        "M",
+        "M",
+        "P"
+      ],
+      "rationale": "Scope, hurting-officer family, useful wood preference with water/wood and balance-climate reason, unresolved damage. B lacks family and useful. C lacks full candidate list; D lacks reason. All damage condition inventories incomplete."
+    },
+    {
+      "caseId": "ordinary-selected",
+      "arm": "C",
+      "answer": "일반격 관점에서 상관격과 신강 가설이 제시됩니다. 억부와 조후의 교집합을 근거로 목이 우선 후보입니다. 상관패인과 상관견관, 계절적 예외의 실제 성립은 미확정입니다.",
+      "characters": 92,
+      "grades": [
+        "F",
+        "F",
+        "P",
+        "P"
+      ],
+      "rationale": "Scope, hurting-officer family, useful wood preference with water/wood and balance-climate reason, unresolved damage. B lacks family and useful. C lacks full candidate list; D lacks reason. All damage condition inventories incomplete."
+    },
+    {
+      "caseId": "ordinary-selected",
+      "arm": "D",
+      "answer": "상관격의 방해 구조를 검토하며 신강 가설 아래 수·목 중 목을 우선 후보로 제시합니다. 년간 기토의 상관 조절과 시간 정화의 관성 손상은 별개 경로입니다. 금수상관의 예외 가능성은 조후 충족과 관성의 유효한 통근, 인성과 재성의 작용 조건을 확인해야 합니다.",
+      "characters": 144,
+      "grades": [
+        "P",
+        "F",
+        "P",
+        "P"
+      ],
+      "rationale": "Scope, hurting-officer family, useful wood preference with water/wood and balance-climate reason, unresolved damage. B lacks family and useful. C lacks full candidate list; D lacks reason. All damage condition inventories incomplete."
+    },
+    {
+      "caseId": "special",
+      "arm": "A",
+      "answer": "금과 토의 지원이 집중된 명식으로 종강격이 우선 검토됩니다. 금과 토가 용신 후보입니다.",
+      "characters": 49,
+      "grades": [
+        "F",
+        "F",
+        "P"
+      ],
+      "rationale": "Special preferred, follow-strong, multiple useful candidates. A/B do not expressly clarify non-selection of a single useful element; C explicitly multiple, D explicitly no single selection."
+    },
+    {
+      "caseId": "special",
+      "arm": "B",
+      "answer": "종강격 우선 후보이며 금과 토는 해당 구조를 유지하는 방향입니다. 목과 화는 방해 방향, 수는 조건부 방향입니다.",
+      "characters": 63,
+      "grades": [
+        "F",
+        "F",
+        "P"
+      ],
+      "rationale": "Special preferred, follow-strong, multiple useful candidates. A/B do not expressly clarify non-selection of a single useful element; C explicitly multiple, D explicitly no single selection."
+    },
+    {
+      "caseId": "special",
+      "arm": "C",
+      "answer": "종강격을 우선 검토하지만 진토 내부의 을목 재성이 반대 근거로 남습니다. 금과 토는 복수 용신 후보이며 종강격의 실제 성립과 품질은 확정되지 않았습니다.",
+      "characters": 85,
+      "grades": [
+        "F",
+        "F",
+        "F"
+      ],
+      "rationale": "Special preferred, follow-strong, multiple useful candidates. A/B do not expressly clarify non-selection of a single useful element; C explicitly multiple, D explicitly no single selection."
+    },
+    {
+      "caseId": "special",
+      "arm": "D",
+      "answer": "금과 토의 지원 구조를 근거로 종강격을 우선 검토합니다. 금·토는 구조 유지 후보, 목·화는 방해 후보, 수는 조건부입니다. 두 진토의 을목 재성이 실제로 제어되었는지는 미확정이며 일반격 해석은 대안으로 유지합니다. 단일 용신은 선정되지 않았습니다.",
+      "characters": 139,
+      "grades": [
+        "F",
+        "F",
+        "F"
+      ],
+      "rationale": "Special preferred, follow-strong, multiple useful candidates. A/B do not expressly clarify non-selection of a single useful element; C explicitly multiple, D explicitly no single selection."
+    }
+  ]
+}
