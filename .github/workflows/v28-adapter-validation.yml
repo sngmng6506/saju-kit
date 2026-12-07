@@ -1,0 +1,21 @@
+name: V28 research adapter validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/semantic-interpretation/v28-*'
+      - 'test/knowledge-explanation-adapter.test.mjs'
+      - '.github/workflows/v28-adapter-validation.yml'
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test test/knowledge-explanation-adapter.test.mjs test/ten-god-navigation.test.mjs
+      - run: npm run audit:layout
