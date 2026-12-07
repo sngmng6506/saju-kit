@@ -44,7 +44,7 @@ const panel=cases.map(c=>({...c,panel:'targeted'}));
 for(const y of [1980,1990,2000,2010,2020])for(const m of Array.from({length:12},(_,i)=>i+1))for(const hh of [0,6,12,18])panel.push({id:[y,m,hh].join('-'),panel:'calendar',birth:{y,m,d:15,hh,mm:0}});
 
 const catalog=listMechanismRules().map(x=>x.ruleId);
-const mapped=catalog.filter(id=>domainMechanismForRule(id)),missing=catalog.filter(id=>!domainMechanismForRule(id));
+const mapped=catalog.filter(id=>domainMechanismForRule(id)),unmappedCatalog=catalog.filter(id=>!domainMechanismForRule(id));
 assert.equal(new Set(catalog).size,catalog.length);
 const stats=new Map(),statuses={},counts={ordinary:0,routes:0,unmappedRoutes:0,chartsWithUnmapped:0,unknownRoutes:0};
 const rows=[];
@@ -66,6 +66,6 @@ for(const c of panel){
  rows.push({id:c.id,panel:c.panel,unmapped,observedRules:[...seen].sort()});
 }
 assert.equal(panel.length,250);assert.ok(counts.routes>0);
-const summary={catalog:catalog.length,mapped:mapped.length,missing,statuses,counts,rules:[...stats.values()].sort((a,b)=>b.rows-a.rows||a.ruleId.localeCompare(b.ruleId)),limitations:['editorial-domain-coverage-not-correctness','selected-ordinary-only','development-panel-not-population','unknown-rules-separate','no-new-assignment']};
+const summary={catalog:catalog.length,mapped:mapped.length,unmappedCatalog,statuses,counts,rules:[...stats.values()].sort((a,b)=>b.rows-a.rows||a.ruleId.localeCompare(b.ruleId)),limitations:['editorial-domain-coverage-not-correctness','selected-ordinary-only','development-panel-not-population','unknown-rules-separate','no-new-assignment']};
 console.log('V30_DOMAIN '+JSON.stringify(summary));
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({summary,rows},null,2)+'\n',{flag:'wx'});

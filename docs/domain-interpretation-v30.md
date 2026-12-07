@@ -5,3 +5,5 @@ V29 frozen at 0178c31. Existing domain judgments, mechanism mappings, functional
 First measure rule/state/kind frequencies on the same 250-case development panel as V29. Report selected ordinary candidate route counts, chart counts with unmapped routes, and unknown catalog IDs separately. No population inference. No new mapping until audit results; prioritize observed omissions, preserve native states, separate exceptions and conditional regulation from support, do not infer actual outcomes. Mapping additions are editorial topic associations, not classical proof or efficacy.
 
 CI pending.
+
+V30-2.1: initial audit CI 47786586426 failed at parse time (duplicate `missing` declaration copied from fixture selection). Rename catalog-level variable to `unmappedCatalog`; no measurements obtained on failed run. Retry pending; no runtime changes.

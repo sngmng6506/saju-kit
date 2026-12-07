@@ -4774,3 +4774,5 @@ V29-11: public preview at ca00b03 verified CI 47785249593 PASS: 250 packet parit
 V29 final freeze: runtime ca00b03, public audit CI 47785249593 PASS, release CI 47785249595 all jobs PASS; 3875 tests, 3874 passed, 0 failed/cancelled, 1 existing skip, 266898.83761 ms. Freeze existing judgment and compound preview contract; no consumer migration or empirical/LLM validation. V30 begins with coverage audit of existing domain/relationship knowledge, not duplicate interpretation logic.
 
 V30-2: static domain catalog audit 23/50 mapped, 27 missing, no extra mappings. Added research-only 250-case frequency audit by selected ordinary route, state, kind and chart; separate unknown IDs. CI pending; no judgment or mapping changes. See docs/domain-interpretation-v30.md.
+
+V30-2.1: initial audit CI 47786586426 failed at parse time (duplicate `missing` declaration copied from fixture selection). Rename catalog-level variable to `unmappedCatalog`; no measurements obtained on failed run. Retry pending; no runtime changes.
