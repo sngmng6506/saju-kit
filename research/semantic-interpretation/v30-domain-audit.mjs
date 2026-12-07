@@ -1,5 +1,6 @@
 // Research-only domain coverage audit; no new judgment or domain assignment.
 import assert from 'node:assert/strict';
+import {proposedDomainLink,proposedRuleIds} from './v30-domain-proposals.mjs';
 import {writeFileSync} from 'node:fs';
 import {getSaju,getDayPillar,hourPillar} from '../../src/core/calendar.js';
 import {pillarFromIndex} from '../../src/core/ganji.js';
@@ -67,5 +68,8 @@ for(const c of panel){
 }
 assert.equal(panel.length,250);assert.ok(counts.routes>0);
 const summary={catalog:catalog.length,mapped:mapped.length,unmappedCatalog,statuses,counts,rules:[...stats.values()].sort((a,b)=>b.rows-a.rows||a.ruleId.localeCompare(b.ruleId)),limitations:['editorial-domain-coverage-not-correctness','selected-ordinary-only','development-panel-not-population','unknown-rules-separate','no-new-assignment']};
+for(const id of proposedRuleIds){assert.ok(catalog.includes(id));assert.equal(domainMechanismForRule(id),null);const link=proposedDomainLink(id);assert.ok(link.domains.length&&link.domains.every(d=>['wealth','career','social','relationships','disposition','learning'].includes(d)));}
+const recovered=summary.rules.filter(r=>proposedDomainLink(r.ruleId)).reduce((n,r)=>n+r.rows,0);
+summary.proposal={rules:proposedRuleIds.length,recoveredRows:recovered,remainingUnmapped:counts.unmappedRoutes-recovered,projectedMappedRows:counts.routes-counts.unmappedRoutes+recovered,scope:'research-editorial-proposal-only'};
 console.log('V30_DOMAIN '+JSON.stringify(summary));
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({summary,rows},null,2)+'\n',{flag:'wx'});

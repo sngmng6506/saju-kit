@@ -4776,3 +4776,5 @@ V29 final freeze: runtime ca00b03, public audit CI 47785249593 PASS, release CI 
 V30-2: static domain catalog audit 23/50 mapped, 27 missing, no extra mappings. Added research-only 250-case frequency audit by selected ordinary route, state, kind and chart; separate unknown IDs. CI pending; no judgment or mapping changes. See docs/domain-interpretation-v30.md.
 
 V30-2.1: initial audit CI 47786586426 failed at parse time (duplicate `missing` declaration copied from fixture selection). Rename catalog-level variable to `unmappedCatalog`; no measurements obtained on failed run. Retry pending; no runtime changes.
+
+V30-4: audit CI 47786803712 PASS, 250 charts (158 ordinary, 89 unresolved, 2 restricted, 1 special), 396 selected ordinary routes, 205 unmapped in 73 charts, zero unknown catalog IDs. Top seven omissions 34+32+31+24+20+19+19=179 rows (87.3% of missing). Add research-only editorial proposals for those seven exact rule IDs, no runtime changes; next CI measures projected coverage, not semantic correctness. Preserve native state/kind; no efficacy claims.
