@@ -1,0 +1,50 @@
+name: V16 service validation
+on:
+  push:
+    branches: [work/v16-service-validation]
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Survey panel
+        run: node scripts/audit-hour-survey-coverage.mjs
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: V15 and theme tests
+        run: node --test research/semantic-interpretation/chart-service-v1.test.mjs research/semantic-interpretation/explanation-data-v1.test.mjs research/semantic-interpretation/detail-education-v1.test.mjs research/semantic-interpretation/hypothetical-chart-v1.test.mjs research/semantic-interpretation/hour-theme-exploration-v1.test.mjs
+      - name: Cumulative regression
+        run: node --test research/semantic-interpretation/*.test.mjs test/temporal-context.test.mjs test/pattern-outcome-v10.test.mjs test/useful-element-synthesis.test.mjs
+      - name: Architecture
+        run: node scripts/audit-architecture.mjs
+      - name: Installed service package and types
+        run: |
+          archive=$(npm pack --silent)
+          dir=$(mktemp -d)
+          npm install --prefix "$dir" "$PWD/$archive" --ignore-scripts --no-audit --no-fund
+          cd "$dir"
+          cat > smoke.mts <<'EOF'
+          import {analyzeChartService,CHART_SERVICE_VERSION,analyzeHypotheticalChart,HYPOTHETICAL_CHART_VERSION,listDetailConcepts} from 'saju-kit/service';
+          import {analyzeHourThemeExploration,HOUR_THEME_EXPLORATION_VERSION} from 'saju-kit/hour-exploration';
+          const birth={y:2000,m:2,d:9};
+          const a=analyzeChartService({birth:{...birth,hh:12,mm:0},birthBasis:'verified-chart',policy:CHART_SERVICE_VERSION,include:['structure','profile','knowledge','education','explanation','detailEducation'],topic:'career'});
+          const q=analyzeHourThemeExploration({birth,policy:HOUR_THEME_EXPLORATION_VERSION});
+          const h=analyzeHypotheticalChart({birth,candidateId:q.candidates[0].candidateId,policy:HYPOTHETICAL_CHART_VERSION,include:['explanation']});
+          const verified:false=h.birthTimeVerified;
+          if(!a.modules.explanation||!a.modules.detailEducation||!q.questions.length||h.modules.explanation?.provenance.birthTimeVerified!==false)throw Error('missing module or provenance');
+          console.log('service-smoke',listDetailConcepts().length,q.questions.length,verified);
+          EOF
+          npx --yes --package typescript@5.9.3 tsc --strict --module nodenext --moduleResolution nodenext --target es2022 smoke.mts
+          node smoke.mjs
