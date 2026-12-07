@@ -1,5 +1,7 @@
 // Research-only domain coverage audit; no new judgment or domain assignment.
 import assert from 'node:assert/strict';
+import {projectDomainCompound} from './v30-domain-compound.mjs';
+import {analyzeCompoundExplanation,COMPOUND_EXPLANATION_VERSION} from 'saju-kit/service';
 import {interpretDomainRoute} from './v30-domain-context.mjs';
 import {proposedDomainLink,proposedRuleIds} from './v30-domain-proposals.mjs';
 import {writeFileSync} from 'node:fs';
@@ -50,9 +52,17 @@ const mapped=catalog.filter(id=>domainMechanismForRule(id)),unmappedCatalog=cata
 assert.equal(new Set(catalog).size,catalog.length);
 const stats=new Map(),statuses={},counts={ordinary:0,routes:0,unmappedRoutes:0,chartsWithUnmapped:0,unknownRoutes:0};
 const rows=[];
+const compoundCounts={charts:0,dependencyLinks:0,pairLinks:0,planLinks:0};
 const context={rows:0,states:{},kinds:{},conditionsPreserved:0,threatsPreserved:0};
 for(const c of panel){
- const p=packet(c);statuses[p.status]=(statuses[p.status]??0)+1;
+ const {id,sourceFixture,panel:panelName,...input}=c;
+ const envelope=analyzeCompoundExplanation({birthBasis:'verified-chart',...input,policy:COMPOUND_EXPLANATION_VERSION});
+ const p=envelope.packet,view=projectDomainCompound(envelope);
+ assert.equal(view.status,p.status==='ordinary'?'diagnostic':'out-of-scope');
+ assert.equal(view.candidates.length,envelope.compound.candidates.length);
+ if(view.candidates.length)compoundCounts.charts++;
+ for(const v of view.candidates){const native=envelope.compound.candidates.find(x=>x.candidateId===v.candidateId);for(const d of Object.values(v.domains)){for(const i of d.dependencies)assert.ok(native.dependencies[i]);for(const i of d.pairDependencies)assert.ok(native.pairDependencies[i]);for(const i of d.observedPlans)assert.ok(native.allocation.observed.frontier[i]);for(const i of d.supportedPlans)assert.ok(native.allocation.supportedOnly.frontier[i]);compoundCounts.dependencyLinks+=d.dependencies.length;compoundCounts.pairLinks+=d.pairDependencies.length;compoundCounts.planLinks+=d.observedPlans.length+d.supportedPlans.length;}}
+ statuses[p.status]=(statuses[p.status]??0)+1;
  if(p.status!=='ordinary')continue;
  counts.ordinary++;let unmapped=0;const seen=new Set(),selected=new Set(p.units.map(u=>u.candidateId));
  for(const r of p.routes.filter(r=>selected.has(r.candidateId))){
@@ -80,5 +90,7 @@ assert.equal(recovered,counts.unmappedRoutes-counts.unknownRoutes);
 summary.proposal={rules:proposedRuleIds.length,recoveredRows:recovered,remainingUnmapped:counts.unmappedRoutes-recovered,projectedMappedRows:counts.routes-counts.unmappedRoutes+recovered,scope:'research-editorial-proposal-only'};
 assert.equal(context.rows,counts.routes);
 summary.context=context;
+summary.compound=compoundCounts;
+assert.ok(compoundCounts.dependencyLinks>0&&compoundCounts.pairLinks>0&&compoundCounts.planLinks>0);
 console.log('V30_DOMAIN '+JSON.stringify(summary));
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({summary,rows},null,2)+'\n',{flag:'wx'});
