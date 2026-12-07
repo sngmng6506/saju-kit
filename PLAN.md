@@ -4706,3 +4706,5 @@ Runtime pin: 2bb1a1c7ca47f2a55e8b9f49b876e3836ae8dd19; validation branch commit 
 
 
 V27-A8 candidate (branch only): editorial ten-god navigation over 40 existing mechanism descriptions; specific vs group scopes, existing concept IDs, no natal inference or efficacy. All ten gods and catalog closure test authored; execution pending. Objective descriptions and independent source validation excluded. V25 main frozen; no consumer migration.
+
+V27-A10: CI 47770447637 at 5b09bc4: focused/public exports 5/5, TS passed, architecture 422 files/1126 edges, zero missing/cycles/violations. Layout failed on new test and 11 existing uncatalogued documents. Register all reported omissions without changing audit rules. Recheck pending; no main update or semantic validation.

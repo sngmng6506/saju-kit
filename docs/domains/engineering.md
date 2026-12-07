@@ -39,3 +39,17 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 - [0012-integrated-strength.md](../adr/0012-integrated-strength.md)
 - [0013-domain-first-refactor.md](../adr/0013-domain-first-refactor.md)
 - [initial-plan.md](../history/initial-plan.md)
+
+## Interpretation and service contracts
+
+- [auxiliary-observation-audit-v20.md](../auxiliary-observation-audit-v20.md)
+- [chart-service-v1.md](../chart-service-v1.md)
+- [explanation-coverage-v25.md](../explanation-coverage-v25.md)
+- [explanation-quality-v22.md](../explanation-quality-v22.md)
+- [explanation-semantic-pilot-v24.md](../explanation-semantic-pilot-v24.md)
+- [hour-exploration-v1.md](../hour-exploration-v1.md)
+- [interpretation-priority-audit-v21.md](../interpretation-priority-audit-v21.md)
+- [interpretation-synthesis-v21.md](../interpretation-synthesis-v21.md)
+- [interpretation-v1.md](../interpretation-v1.md)
+- [service-handoff-v16.md](../service-handoff-v16.md)
+- [service-orchestration-v23.md](../service-orchestration-v23.md)
