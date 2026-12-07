@@ -6,7 +6,7 @@ Dependency-free ESM library for Korean Four Pillars calendar calculations and de
 
 ## Usage
 
-Service-oriented preview subpaths: `saju-kit/knowledge` (structured interpretation), `saju-kit/education` (chart-local concept examples), `saju-kit/hour-exploration` ([candidate and survey contracts](docs/hour-exploration-v1.md)), and `saju-kit/service` ([shared service projections](docs/chart-service-v1.md), including relationship and deep reading). These are traditional symbolic descriptions, not empirically validated predictions. V16.3 validation passed; V16.4–6 acceptance is pending. Existing consumer pins remain unchanged.
+Service-oriented preview subpaths: `saju-kit/knowledge` (structured interpretation), `saju-kit/education` (chart-local concept examples), `saju-kit/hour-exploration` ([candidate and survey contracts](docs/hour-exploration-v1.md)), and `saju-kit/service` ([shared service projections](docs/chart-service-v1.md), including relationship and deep reading; [V16 integration handoff](docs/service-handoff-v16.md)). These are traditional symbolic descriptions, not empirically validated predictions. V16.3 validation passed; V16.4–6 acceptance is pending. Existing consumer pins remain unchanged.
 
 The experimental [traditional interpretation preview](docs/interpretation-v1.md) is available through the opt-in packaged subpath `saju-kit/interpretation` for downstream LLM explanation. Existing frozen policies and consumer pins remain unchanged.
 

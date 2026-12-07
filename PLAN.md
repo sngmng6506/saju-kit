@@ -4586,3 +4586,5 @@ V13/V14 candidate f895bc4: run 47735533216 passed 53/53 focused and 1978/1978 cu
 V15.5–6: candidate handoff reconstructs calendar membership, carries hypothetical provenance on each module, blocks temporal input; service subpath and typed preview contract added. Validation pending. Next close zero-question gap and measure survey coverage before service acceptance.
 
 V16.3 receipt: run 47737145624, 1989/1989 cumulative, 11/11 focused (overlap), architecture/package/TS passed. Panel 31 dates, 30 eligible: functional 5/30, theme 30/30, pair coverage 2.37% vs 96.74%, upper-middle runtime 1943 vs 75 ms. No empirical birth-time accuracy claim. V16.4 promoted kinship source policies; V16.5 deepReading adds candidate-local threat links and separate conflicting/opposed evidence. Both pending cumulative validation. Next final service acceptance and provenance audit.
+
+V16.6 focused acceptance passed in run 47738376499; cumulative/package/type receipt pending. Added service handoff matrix, consumer acceptance and freeze gate. No engine or consumer migration; freeze pending actual final receipt.
