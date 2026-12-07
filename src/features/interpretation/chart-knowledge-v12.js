@@ -6,7 +6,8 @@ import {projectTenGodKnowledge} from './ten-god-knowledge-v1.js';
 import {projectUsefulRoleKnowledge} from './useful-role-knowledge-v1.js';
 import {projectMechanismKnowledge} from './mechanism-knowledge-v1.js';
 import {projectDomainKnowledge} from './domain-knowledge-v1.js';
-import {analyzeTemporalJudgment,TEMPORAL_JUDGMENT_VERSION} from './traditional-judgment-v11-6.js';
+import {projectTemporalBundle} from './traditional-judgment-v11-6.js';
+import {projectDomainBundle} from './traditional-judgment-v11-5.js';
 import {projectTemporalKnowledge} from './temporal-knowledge-v1.js';
 import {projectChartProfile} from './chart-profile-v1.js';
 export const CHART_KNOWLEDGE_VERSION='chart-knowledge-v12-preview';
@@ -16,9 +17,10 @@ export function analyzeChartKnowledge(input){
  const b=input.birth;
  const saju=getSaju({y:b.y,m:b.m,d:b.d,hh:b.hh,mm:b.mm,calendar:b.calendar,leapMonth:b.leapMonth,timezone:b.timezone,options:b.options});
  const birth={...saju.solar,hh:b.hh??null,mm:b.mm??null,calendar:'solar',timezone:b.timezone??'Asia/Seoul'};
- const {result,routes,roles,functionalReadings}=buildWholeChartJudgment({saju,birth,birthBasis:input.birthBasis,policy:WHOLE_CHART_VERSION});
+ const bundle=buildWholeChartJudgment({saju,birth,birthBasis:input.birthBasis,policy:WHOLE_CHART_VERSION});
+ const {result,routes,roles,functionalReadings}=bundle;
  const mechanismKnowledge=projectMechanismKnowledge(result.packet,routes,functionalReadings,roles,result.status);
- const temporalKnowledge=input.target===undefined?null:projectTemporalKnowledge(analyzeTemporalJudgment({birth:b,birthBasis:input.birthBasis,target:input.target,gender:input.gender,policy:TEMPORAL_JUDGMENT_VERSION}));
+ const temporalKnowledge=input.target===undefined?null:projectTemporalKnowledge(projectTemporalBundle({chart:saju,birth,birthBasis:input.birthBasis,target:input.target,gender:input.gender,domainBundle:projectDomainBundle(bundle)}));
  const knowledge={version:CHART_KNOWLEDGE_VERSION,status:result.status,judgment:result.packet,patternKnowledge:projectPatternKnowledge(result.packet,routes),tenGodKnowledge:projectTenGodKnowledge(result.packet,roles,result.status),usefulRoleKnowledge:projectUsefulRoleKnowledge(result.packet,roles,routes,result.status,saju.pillars.day.stem),mechanismKnowledge,temporalKnowledge,domainKnowledge:projectDomainKnowledge(result,roles,mechanismKnowledge),empiricallyValidated:false,independentlyValidated:false,limitations:[...result.limitations,'knowledge-is-traditional-symbolic-description']};
  return {...knowledge,profile:projectChartProfile(knowledge)};
 }

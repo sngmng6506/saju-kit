@@ -19,8 +19,13 @@ export function analyzeTemporalJudgment(input){
  const b=input.birth;
  const chart=getSaju(b);
  const birth={...chart.solar,hh:b.hh??null,mm:b.mm??null,calendar:'solar',timezone:b.timezone??'Asia/Seoul'};
- const temporal=evaluateTemporalContext({chart,birth,birthBasis:input.birthBasis,target:input.target,gender:input.gender,policy:TEMPORAL_CONTEXT_VERSION});
- const {result:natal,anchorBindings}=buildDomainJudgment({saju:chart,birth,birthBasis:input.birthBasis,policy:DOMAIN_JUDGMENT_VERSION});
+ const domainBundle=buildDomainJudgment({saju:chart,birth,birthBasis:input.birthBasis,policy:DOMAIN_JUDGMENT_VERSION});
+ return projectTemporalBundle({chart,birth,birthBasis:input.birthBasis,target:input.target,gender:input.gender,domainBundle});
+}
+// Internal only: share a chart and its own natal bundle within a request.
+export function projectTemporalBundle({chart,birth,birthBasis,target,gender,domainBundle}){
+ const temporal=evaluateTemporalContext({chart,birth,birthBasis,target,gender,policy:TEMPORAL_CONTEXT_VERSION});
+ const {result:natal,anchorBindings}=domainBundle;
  const arrivals=natal.status==='unavailable'||natal.status==='partial'?[]:projectTemporalRoleArrivals(natal.packet,temporal,chart.pillars.day.stem);
  const interactions=projectTemporalRoleInteractions(natal,temporal,arrivals);
  const mechanismChanges=projectTemporalMechanismChanges(natal,arrivals,interactions);

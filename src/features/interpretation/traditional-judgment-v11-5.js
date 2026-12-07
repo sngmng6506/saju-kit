@@ -47,7 +47,10 @@ export function analyzeDomainJudgment(input){
 }
 export function buildDomainJudgment(input){
  if(!input||input.policy!==DOMAIN_JUDGMENT_VERSION)throw new SajuError('pattern-policy','영역별 해석 정책을 명시해야 합니다.');
- const {result,roles,routes,functionalReadings}=buildWholeChartJudgment({...input,policy:WHOLE_CHART_VERSION});
+ return projectDomainBundle(buildWholeChartJudgment({...input,policy:WHOLE_CHART_VERSION}));
+}
+// Internal composition only; public callers cannot provide precomputed evidence.
+export function projectDomainBundle({result,roles,routes,functionalReadings}){
  const domains=projectDomainJudgments(result,roles);
  const mechanisms=projectDomainMechanisms(result.packet,routes,roles);
  const objectives=projectFunctionalObjectives(result.packet,functionalReadings,roles);
