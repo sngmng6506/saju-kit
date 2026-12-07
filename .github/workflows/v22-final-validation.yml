@@ -1,0 +1,59 @@
+name: V22 final validation
+on:
+  push:
+    branches: [work/v22-final-validation]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test research/semantic-interpretation/focused-explanation-v1.test.mjs research/semantic-interpretation/interpretation-{units,conflict,methods,priority,synthesis-service}-v1.test.mjs research/semantic-interpretation/auxiliary-*.test.mjs test/public-types.test.mjs test/package-entries.test.mjs
+      - run: node scripts/audit-architecture.mjs
+      - name: Installed package and types
+        run: |
+          set -e
+          ROOT="$PWD"
+          PACK="$(npm pack --silent)"
+          DIR="$(mktemp -d)"
+          cd "$DIR"
+          npm init -y >/dev/null
+          npm install --ignore-scripts "$ROOT/$PACK" typescript@5.9.3
+          cat > smoke.mts <<'EOF'
+          import {analyzeFocusedExplanation,FOCUSED_EXPLANATION_VERSION,type FocusedExplanationResult} from 'saju-kit/service';
+          const a:FocusedExplanationResult=analyzeFocusedExplanation({birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart',policy:FOCUSED_EXPLANATION_VERSION,topics:['wealth','career']});
+          if(!a.core.judgment||a.topics.length!==2)throw Error('invalid output');
+          console.log('V22_INSTALLED_BYTES',Buffer.byteLength(JSON.stringify(a)));
+          EOF
+          sed -i 's/Buffer.byteLength(JSON.stringify(a))/new TextEncoder().encode(JSON.stringify(a)).length/' smoke.mts
+          npx tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --noEmit smoke.mts
+          node --experimental-strip-types smoke.mts
+          cd "$ROOT"
+          "$DIR/node_modules/.bin/tsc" -p tsconfig.types.json
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test research/semantic-interpretation/*.test.mjs test/temporal-context.test.mjs test/pattern-outcome-v10.test.mjs test/useful-element-synthesis.test.mjs
+  panel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/semantic-interpretation/v22-explanation-panel.mjs
+      - run: node research/semantic-interpretation/v22-structure-audit.mjs
+      - run: node scripts/v22-topic-validation.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v22-final-panel
+          path: out/v22
