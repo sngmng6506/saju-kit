@@ -2,3 +2,5 @@ export {analyzeChartService,CHART_SERVICE_VERSION} from '../features/service/cha
 export {analyzeHypotheticalChart,HYPOTHETICAL_CHART_VERSION} from '../features/service/hypothetical-chart-v1.js';
 export {EXPLANATION_DATA_VERSION,explanationTopics} from '../features/service/explanation-data-v1.js';
 export {getDetailConcept,listDetailConcepts,DETAIL_CATALOG_VERSION} from '../features/education/detail-catalog-v1.js';
+export {analyzeReferenceTransitService,REFERENCE_TRANSIT_SERVICE_VERSION} from '../features/reference/reference-transit-service-v1.js';
+export {analyzeReferenceTransitTimeline,REFERENCE_TRANSIT_TIMELINE_VERSION} from '../features/reference/reference-transit-timeline-v1.js';

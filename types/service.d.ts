@@ -33,3 +33,16 @@ type MarkedKnowledge=Marked<KnowledgeResult>&{result:Marked<KnowledgeResult['res
 export interface HypotheticalChartResult extends Omit<ChartServiceResult,'version'|'birthBasis'|'modules'> {version:typeof HYPOTHETICAL_CHART_VERSION;birthBasis:'hypothetical-chart';birthTimeVerified:false;provenance:HypotheticalProvenance;modules:Partial<{[K in keyof Modules]:K extends 'knowledge'?MarkedKnowledge:Marked<Modules[K]>}>}
 export function analyzeChartService(input:ChartServiceInput):ChartServiceResult;
 export function analyzeHypotheticalChart(input:HypotheticalChartInput):HypotheticalChartResult;
+
+export const REFERENCE_TRANSIT_SERVICE_VERSION:'reference-transit-service-v1-preview';
+export const REFERENCE_TRANSIT_TIMELINE_VERSION:'reference-transit-timeline-v1-preview';
+interface ReferenceTemporalOptions {birth:BirthInput;birthBasis:BirthBasis;gender?:Gender|null;referencePositions?:ReferencePosition[];convention?:KinshipConvention}
+export interface ReferenceTransitServiceInput extends ReferenceTemporalOptions {policy:typeof REFERENCE_TRANSIT_SERVICE_VERSION;target:TemporalInstant;referenceDetail?:ReferenceDetail}
+export interface ReferenceTransitServiceResult {version:typeof REFERENCE_TRANSIT_SERVICE_VERSION;detail:ReferenceDetail;status:'unavailable'|'partial'|'diagnostic';completeHour:boolean;calendar:Record<string,unknown>;daeun:Record<string,unknown>;canonicalReference:'day';referencePositions:ReferencePosition[];actors:Record<string,unknown>[];arrivals:Record<string,unknown>[];references:Record<string,unknown>[];pairs:Record<string,unknown>[];graph:Record<string,unknown>|null;groups:Record<string,unknown>[];families:Record<string,unknown>[];kinship:Record<string,unknown>|null;full:Record<string,unknown>|null;selectionAuthority:false;empiricallyValidated:false;actualImpact:null;limitations:string[]}
+export interface ReferenceTransitTimelineInput extends ReferenceTemporalOptions {policy:typeof REFERENCE_TRANSIT_TIMELINE_VERSION;targets:TemporalInstant[]}
+export interface ReferenceTimelineFeature {id:string;kind:'edge'|'path'|'group'|'kinship-arrival';[key:string]:unknown}
+export interface ReferenceTimelineFrame {target:TemporalInstant;status:'unavailable'|'partial'|'diagnostic';daeun:Record<string,unknown>;calendar:Record<string,unknown>;anchors:{position:ReferencePosition;available:boolean;anchorId:string|null}[];features:ReferenceTimelineFeature[];kinship:Record<string,unknown>|null}
+export interface ReferenceTimelineTransition {from:TemporalInstant;to:TemporalInstant;status:'unavailable'|'partial'|'diagnostic';appeared:string[];disappeared:string[];retained:string[];modified:string[];effectiveChange:null}
+export interface ReferenceTransitTimelineResult {version:typeof REFERENCE_TRANSIT_TIMELINE_VERSION;scope:'sampled-observation-difference';referencePositions:ReferencePosition[];frames:ReferenceTimelineFrame[];transitions:ReferenceTimelineTransition[];selectionAuthority:false;empiricallyValidated:false;actualImpact:null;limitations:string[]}
+export function analyzeReferenceTransitService(input:ReferenceTransitServiceInput):ReferenceTransitServiceResult;
+export function analyzeReferenceTransitTimeline(input:ReferenceTransitTimelineInput):ReferenceTransitTimelineResult;
