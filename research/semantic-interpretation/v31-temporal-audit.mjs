@@ -1,16 +1,20 @@
 // V31 research: audit existing temporal evidence without modifying judgment.
 import assert from 'node:assert/strict';
+import {projectTemporalDomainContext} from './v31-temporal-domain-context.mjs';
 import {writeFileSync} from 'node:fs';
 import {analyzeDomainExplanation,DOMAIN_EXPLANATION_VERSION} from 'saju-kit/service';
 import {domainMechanismForRule} from '../../src/features/interpretation/domain-mechanisms-v1.js';
 import {editorialDomainLink} from '../../src/features/interpretation/domain-editorial-links-v1.js';
 const counts={cases:0,ordinary:0,diagnostic:0,existing:0,created:0,joint:0,legacyUnmapped:0,expandedUnmapped:0,exactNatalMatches:0,unmatchedNatal:0};
 const rules={},rows=[];
+const projection={rows:0,domainLinks:0,existing:0,single:0,joint:0,restricted:0};
 const key=r=>JSON.stringify([r.candidateId,r.ruleId,r.witnessId]);
 for(const y of [1980,1990,2000,2010,2020])for(const m of [1,4,7,10])for(const hh of [0,6,12,18])for(const targetYear of [2026,2036]){
  const birth={y,m,d:15,hh,mm:0},target={y:targetYear,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'};
  const {packet,domainContext}=analyzeDomainExplanation({birth,target,gender:'남',birthBasis:'verified-chart',policy:DOMAIN_EXPLANATION_VERSION});
  counts.cases++;
+ const view=projectTemporalDomainContext(packet);
+ if(view.status==='out-of-scope'){assert.deepEqual(view.rows,[]);assert.deepEqual(view.domains,{});projection.restricted++;}
  if(packet.status!=='ordinary')continue;
  counts.ordinary++;
  const t=packet.temporal?.knowledge;
@@ -33,9 +37,16 @@ for(const y of [1980,1990,2000,2010,2020])for(const m of [1,4,7,10])for(const hh
  };
  for(const l of t.layers){for(const r of l.existingChanges)observe(r,'existing');for(const r of l.newRoutes){assert.deepEqual(r.requiredTransitLayers,[l.layer]);observe(r,'created');}}
  for(const r of t.jointRoutes)observe(r,'joint');
+ assert.equal(view.status,'diagnostic');assert.deepEqual(view.unmapped,[]);
+ const expected=[...t.layers.flatMap(l=>[...l.existingChanges.map(r=>({kind:'existing',evidence:r,layers:[l.layer]})),...l.newRoutes.map(r=>({kind:'single',evidence:r,layers:r.requiredTransitLayers}))]),...t.jointRoutes.map(r=>({kind:'joint',evidence:r,layers:r.requiredTransitLayers}))];
+ assert.deepEqual(view.rows.map(({kind,evidence,layers})=>({kind,evidence,layers})),expected);
+ for(const [d,groups] of Object.entries(view.domains))for(const [kind,indices] of Object.entries(groups))for(const i of indices){assert.equal(view.rows[i].kind,kind);assert.ok(view.rows[i].domains.includes(d));projection.domainLinks++;}
+ for(const [i,r] of view.rows.entries()){assert.equal(r.actualImpact,null);for(const d of r.domains)assert.ok(view.domains[d][r.kind].includes(i));projection[r.kind]++;}
+ projection.rows+=view.rows.length;
  rows.push(row);
 }
 assert.equal(counts.cases,160);assert.ok(counts.diagnostic>0&&counts.existing+counts.created+counts.joint>0);
-const summary={counts,rules,limitations:['development-panel-male-convention-only','two-sampled-targets-not-transition-tracking','native-candidates-not-effective-change','no-new-judgment','unmatched-references-reported-not-inferred']};
+assert.equal(projection.rows,counts.existing+counts.created+counts.joint);
+const summary={counts,rules,projection,limitations:['development-panel-male-convention-only','two-sampled-targets-not-transition-tracking','native-candidates-not-effective-change','no-new-judgment','unmatched-references-reported-not-inferred']};
 console.log('V31_TEMPORAL '+JSON.stringify(summary));
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({summary,rows},null,2)+'\n',{flag:'wx'});
