@@ -1,0 +1,65 @@
+name: V23 final validation
+on:
+  push:
+    branches: [work/v23-final-validation]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test research/semantic-interpretation/{prepared-interpretation,question-routing,explanation-contract,explanation-session}-v1.test.mjs research/semantic-interpretation/focused-explanation-v1.test.mjs research/semantic-interpretation/interpretation-{units,conflict,methods,priority,synthesis-service}-v1.test.mjs research/semantic-interpretation/auxiliary-*.test.mjs test/public-types.test.mjs test/package-entries.test.mjs
+      - run: node scripts/audit-architecture.mjs
+      - name: Installed package and types
+        run: |
+          set -e
+          ROOT="$PWD"
+          PACK="$(npm pack --silent)"
+          DIR="$(mktemp -d)"
+          cd "$DIR"
+          npm init -y >/dev/null
+          npm install --ignore-scripts "$ROOT/$PACK" typescript@5.9.3
+          cat > smoke.mts <<'EOF'
+          import {createExplanationSession,EXPLANATION_SESSION_VERSION,type ExplanationResponse} from 'saju-kit/service';
+          const s=createExplanationSession({birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart',policy:EXPLANATION_SESSION_VERSION});
+          const a=s.ask('재물과 직업');
+          if(a.status!=='ready')throw Error('not ready');
+          const ref=a.contract.references.find(r=>r.kind==='limitation');
+          if(!ref)throw Error('missing limitation');
+          const response:ExplanationResponse={claims:[{kind:'limitation',text:'조건부 해석입니다.',evidenceIds:[ref.id]}],limitationsAcknowledged:true};
+          if(!s.validate(a.turn,response).valid||!s.finish(a.turn))throw Error('invalid response');
+          console.log('V23_INSTALLED_BYTES',new TextEncoder().encode(JSON.stringify(a.contract)).length);
+          s.dispose();
+          EOF
+          sed -i 's/Buffer.byteLength(JSON.stringify(a))/new TextEncoder().encode(JSON.stringify(a)).length/' smoke.mts
+          npx tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --noEmit smoke.mts
+          node --experimental-strip-types smoke.mts
+          cd "$ROOT"
+          "$DIR/node_modules/.bin/tsc" -p tsconfig.types.json
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test research/semantic-interpretation/*.test.mjs test/temporal-context.test.mjs test/pattern-outcome-v10.test.mjs test/useful-element-synthesis.test.mjs
+  panel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/semantic-interpretation/v22-explanation-panel.mjs
+      - run: node research/semantic-interpretation/v22-structure-audit.mjs
+      - run: node scripts/v23-session-benchmark.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v23-final-panel
+          path: out/v22
