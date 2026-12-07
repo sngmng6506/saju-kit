@@ -4592,3 +4592,5 @@ V16.6 focused acceptance passed in run 47738376499; cumulative/package/type rece
 V16 final receipt: runtime c51ce9e, CI 7859697 / run 47738376499 passed 53/53 focused and 1997/1997 cumulative (overlap), architecture violations/cycles 0, installed package and TS. Service smoke 5 themes; full service example 158539 bytes. V17 additive reference analysis requested: preserve day-based judgment and expose non-day relative correspondences only. V17.1 matrix implemented; native tests pending. Next per-anchor roots, seasonal context and directed relations.
 
 V17.2 reference context reuses native roots, month principal and pair/group contacts; per-anchor directed relations, occurrence IDs and partial unknowns retained. No rebased strength or judgment. Native verification pending; next reuse existing force evidence rather than create weights.
+
+V17.3 per-anchor force projection reuses stem-force and relative-force evidence, all visible pair partial-order comparisons, explicit actor-to-graph-node mapping and existing protection/mediation paths. No new scores or rebased day-only triads. Tests pending; next unified network with graph-node identities and validation.
