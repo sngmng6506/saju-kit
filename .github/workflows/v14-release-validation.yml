@@ -1,0 +1,54 @@
+name: V14 public exploration validation
+on:
+  push:
+    branches: [work/v14-release-validation]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: New V13 and V14 tests
+        run: node --test research/semantic-interpretation/concept-catalog-v1.test.mjs research/semantic-interpretation/chart-concepts-v1.test.mjs research/semantic-interpretation/education-api-v1.test.mjs research/semantic-interpretation/hour-*.test.mjs
+      - name: V11 and V12 regression
+        run: node --test research/semantic-interpretation/*.test.mjs test/temporal-context.test.mjs test/pattern-outcome-v10.test.mjs test/useful-element-synthesis.test.mjs
+      - name: Architecture
+        run: node scripts/audit-architecture.mjs
+      - name: Installed package and timing smoke
+        run: |
+          archive=$(npm pack --silent)
+          dir=$(mktemp -d)
+          npm install --prefix "$dir" "$PWD/$archive" --ignore-scripts --no-audit --no-fund
+          cd "$dir"
+          cat > smoke.mjs <<'EOF'
+          import assert from 'node:assert/strict';
+          import {performance} from 'node:perf_hooks';
+          import {analyzeEducation,CHART_CONCEPTS_VERSION,getLearningPath} from 'saju-kit/education';
+          import {analyzeHourExploration,HOUR_EXPLORATION_VERSION} from 'saju-kit/hour-exploration';
+          const birth={y:2000,m:2,d:9};
+          const a=analyzeEducation({birth:{...birth,hh:12,mm:0},birthBasis:'verified-chart',policy:CHART_CONCEPTS_VERSION});
+          assert.equal(a.concepts.length,25);
+          assert.equal(getLearningPath('pattern').at(-1).id,'pattern');
+          const start=performance.now();
+          const q=analyzeHourExploration({birth,policy:HOUR_EXPLORATION_VERSION});
+          console.log('exploration-ms',performance.now()-start,'questions',q.questionnaire.questions.length,'bytes',Buffer.byteLength(JSON.stringify(q)));
+          assert.equal(q.candidates.length,12);
+          assert.equal(q.birthTimeVerified,false);
+          assert.equal(q.fit.selectedCandidateId,null);
+          EOF
+          node smoke.mjs
+          cat > smoke.mts <<'EOF'
+          import {analyzeEducation,CHART_CONCEPTS_VERSION} from 'saju-kit/education';
+          import {analyzeHourExploration,HOUR_EXPLORATION_VERSION} from 'saju-kit/hour-exploration';
+          const birth={y:2000,m:2,d:9};
+          const a=analyzeEducation({birth:{...birth,hh:12,mm:0},birthBasis:'verified-chart',policy:CHART_CONCEPTS_VERSION});
+          const q=analyzeHourExploration({birth,policy:HOUR_EXPLORATION_VERSION});
+          const verified:false=q.birthTimeVerified;
+          console.log(a.concepts[0].label,verified);
+          EOF
+          npx --yes --package typescript@5.9.3 tsc --strict --noEmit --module nodenext --moduleResolution nodenext --target es2022 smoke.mts
