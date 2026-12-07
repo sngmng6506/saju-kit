@@ -1,0 +1,21 @@
+name: V12 domain knowledge validation
+on:
+  push:
+    branches: [work/v12-domain-validation]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: V12 knowledge tests
+        run: node --test research/semantic-interpretation/chart-knowledge-v12.test.mjs research/semantic-interpretation/*-knowledge-v1.test.mjs
+      - name: Architecture
+        run: node scripts/audit-architecture.mjs
+      - name: V11 regression
+        run: node --test research/semantic-interpretation/traditional-judgment-v11*.test.mjs research/semantic-interpretation/huaqi-alternative-v1.test.mjs research/semantic-interpretation/following-quality-v1.test.mjs research/semantic-interpretation/domain-*.test.mjs research/semantic-interpretation/temporal-*.test.mjs research/semantic-interpretation/interpretation-*.test.mjs test/temporal-context.test.mjs test/pattern-outcome-v10.test.mjs test/useful-element-synthesis.test.mjs
