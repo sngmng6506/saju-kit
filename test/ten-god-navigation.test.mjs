@@ -137,7 +137,8 @@ test('provenance does not promote related motif sources to direct textual proof'
 import {getKnowledgeGraph,getKnowledgeNeighbors} from 'saju-kit/knowledge';
 test('knowledge graph preserves identity, references, absence clauses and boundaries',()=>{
  const graph=getKnowledgeGraph();
- assert.equal(graph.nodes.length,144);
+ assert.equal(graph.nodes.length,145);
+ assert.equal(graph.edges.length,406);
  const keys=new Set(graph.nodes.map(n=>n.key));
  assert.equal(keys.size,graph.nodes.length);
  assert.equal(new Set(graph.edges.map(e=>JSON.stringify(e))).size,graph.edges.length);
@@ -183,4 +184,14 @@ test('chart binding preserves actual native IDs and restricted boundaries',()=>{
  const altered=structuredClone(packet);
  altered.routes.push({id:'opaque-test',ruleId:'unknown-test-rule',state:'opposed'});
  assert.ok(bindChartKnowledge(altered).unmapped.some(b=>b.evidenceId==='opaque-test'&&b.state==='opposed'));
+});
+
+test('winter officer exception is editorial context, not confirmed efficacy',()=>{
+ const id='hurting-winter-metal-water-officer-exception';
+ const entry=getKnowledgeNeighbors({kind:'mechanism',id});
+ assert.ok(entry);assert.equal(entry.selectionAuthority,false);
+ assert.deepEqual(entry.neighbors.filter(n=>n.kind==='ten-god').map(n=>n.id).sort(),['상관','정관','정재','편재','정인','편인'].sort());
+ assert.ok(getDetailConcept('mechanism:'+id));
+ assert.equal(get('상관').mechanisms.find(m=>m.ruleId===id).actualEffect,null);
+ assert.ok(!get('식신').mechanisms.some(m=>m.ruleId===id));
 });

@@ -73,6 +73,7 @@ const links={
  "hurting-wealth": "H W",
  "hurting-resource": "H I",
  "hurting-officer-conflict": "H O",
+ "hurting-winter-metal-water-officer-exception": "H O W I",
  "hurting-wealth-killing": "H W K",
  "hurting-combine-killing": "K W",
  "blade-controller": "C",

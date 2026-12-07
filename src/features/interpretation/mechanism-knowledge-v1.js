@@ -32,6 +32,7 @@ const profiles={
  'hurting-wealth':['상관생재','상관의 발산이 재성으로 이어지는 경로'],
  'hurting-resource':['상관패인 검토','인성이 상관의 발산을 조절하는 경로'],
  'hurting-officer-conflict':['상관견관','상관이 정관을 극하는 경로; 계절적 예외 검토'],
+ 'hurting-winter-metal-water-officer-exception':['금수상관 견관 예외 검토','겨울 금 일간의 월지 수 상관과 투출 정관의 조건부 예외 검토; 상관 투출 여부, 재성·인성의 실제 기능, 정관 통근 및 조후 적절성을 함께 검토하며 예외 성립은 미확정'],
  'hurting-wealth-killing':['상관생재·재생살','상관에서 재성을 거쳐 칠살로 이어지는 압력 경로'],
  'hurting-combine-killing':['합살호재 검토','칠살과의 합을 통한 재성 보존 후보'],
  'blade-controller':['관살제인 검토','관살이 양인 명식의 일간을 제어하는 경로'],

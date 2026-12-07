@@ -29,6 +29,13 @@ for(const c of manifest.cases){
  const refs=new Set(contract.references.map(r=>r.id)),nodes=new Set(knowledge.nodes.map(n=>n.id));
  assert.ok(knowledge.links.every(l=>refs.has(l.evidenceId)&&nodes.has(l.knowledgeId)&&l.actualEffect===null));
  assert.ok(knowledge.unmapped.every(l=>refs.has(l.evidenceId)));
+ assert.deepEqual(knowledge.unmapped,[],c.id+': known panel catalog coverage');
+ if(c.id==='ordinary-selected'){
+  const r=contract.references.find(r=>r.path[0]==='core'&&r.path[1]==='routes'&&packet.core.routes[r.path[2]]?.ruleId==='hurting-winter-metal-water-officer-exception');
+  assert.ok(r);const route=packet.core.routes[r.path[2]];
+  assert.equal(route.state,'unresolved');assert.equal(route.effective,null);
+  assert.ok(knowledge.links.some(l=>l.evidenceId===r.id&&l.actualEffect===null&&knowledge.nodes.some(n=>n.id===l.knowledgeId&&n.node.id===route.ruleId)));
+ }
  stats.push({caseId:c.id,status:packet.status,obligations:c.obligations.length,bytesA:bytes(A),bytesB:bytes(B),nodes:nodes.size,links:knowledge.links.length,unmapped:knowledge.unmapped.length});
  for(let repeat=1;repeat<=3;repeat++)for(const [arm,input] of Object.entries({A,B})){
   const id=hash(['v28-pilot-order-v1',c.id,repeat,arm]).slice(0,24);

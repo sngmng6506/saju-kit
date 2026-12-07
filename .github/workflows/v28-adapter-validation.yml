@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'research/semantic-interpretation/v28-*'
+      - 'src/features/interpretation/mechanism-knowledge-v1.js'
+      - 'src/features/education/ten-god-navigation-v1.js'
+      - 'test/ten-god-navigation.test.mjs'
       - 'test/knowledge-explanation-adapter.test.mjs'
       - '.github/workflows/v28-adapter-validation.yml'
 permissions:
@@ -19,6 +22,8 @@ jobs:
           node-version: '22'
       - run: node --test test/knowledge-explanation-adapter.test.mjs test/ten-god-navigation.test.mjs
       - run: npm run audit:layout
+      - run: npm run audit:architecture
+      - run: node scripts/audit-knowledge-binding-v27.mjs
       - run: node research/semantic-interpretation/v22-explanation-panel.mjs "$RUNNER_TEMP/v22"
       - run: node research/semantic-interpretation/v28-export-panel.mjs "$RUNNER_TEMP/v22" "$RUNNER_TEMP/v28"
       - uses: actions/upload-artifact@v4
