@@ -1,0 +1,36 @@
+name: V19 pair validation
+on:
+  push:
+    branches: [work/v19-pair-validation]
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Focused V19 tests and V17 reference regression
+        run: node --test research/semantic-interpretation/chart-pair-*.test.mjs research/semantic-interpretation/reference-*.test.mjs
+      - name: Architecture
+        run: node scripts/audit-architecture.mjs
+      - name: Pair panel
+        run: |
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict';
+          import {analyzeChartPairPaths,CHART_PAIR_PATHS_VERSION} from './src/features/compatibility/chart-pair-paths-v1.js';
+          const births=[{y:2000,m:2,d:9,hh:12,mm:0},{y:1995,m:11,d:17,hh:16,mm:0},{y:1988,m:8,d:22,hh:8,mm:0},{y:2001,m:7,d:15,hh:10,mm:0},{y:2000,m:2,d:9}];
+          const totals={cases:0,actors:0,pairs:0,contacts:0,groups:0,jointGroups:0,edges:0,paths:0,ownThreatPaths:0,crossThreatPaths:0,roles:0,unresolvedRoles:0,bytes:0};
+          for(let i=0;i<births.length;i++)for(let j=i;j<births.length;j++){
+            const a=analyzeChartPairPaths({left:{birth:births[i],birthBasis:'verified-chart'},right:{birth:births[j],birthBasis:'verified-chart'},policy:CHART_PAIR_PATHS_VERSION});
+            const g=a.network,nodes=new Map(g.nodes.map(n=>[n.id,n])),es=new Map([...g.ownEdgeLinks,...g.crossEdges].map(e=>[e.id,e]));
+            for(const p of a.pathAnalysis.paths){assert.ok(p.edgeIds.every(id=>es.has(id)));assert.equal(new Set([p.helper,p.threat,p.target].map(id=>nodes.get(id).physicalSlot)).size,3);assert.ok(p.crossEdgeIds.length);}
+            for(const f of Object.values(a.functional)){totals.roles+=f.roleInteractions.length;totals.unresolvedRoles+=f.unresolvedRoleIds.length;}
+            totals.cases++;totals.actors+=a.actors.length;totals.pairs+=a.pairs.length;totals.contacts+=a.contacts.pairs.length;totals.groups+=a.contacts.crossGroups.length;totals.jointGroups+=a.contacts.crossGroups.filter(x=>x.requiresBothCharts).length;totals.edges+=g.crossEdges.length;totals.paths+=a.pathAnalysis.paths.length;totals.ownThreatPaths+=a.pathAnalysis.paths.filter(x=>x.threatOrigin==='own-chart').length;totals.crossThreatPaths+=a.pathAnalysis.paths.filter(x=>x.threatOrigin==='other-chart').length;totals.bytes+=Buffer.byteLength(JSON.stringify(a));
+          }
+          assert.equal(totals.unresolvedRoles,0);
+          console.log('V19_PANEL '+JSON.stringify(totals));
+          EOF
