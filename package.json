@@ -115,6 +115,11 @@
       "types": "./types/movement-v6.d.ts",
       "import": "./src/entrypoints/movement-v6.js",
       "default": "./src/entrypoints/movement-v6.js"
+    },
+    "./interpretation": {
+      "types": "./types/interpretation.d.ts",
+      "import": "./src/entrypoints/interpretation.js",
+      "default": "./src/entrypoints/interpretation.js"
     }
   },
   "main": "./src/index.js",
