@@ -1,0 +1,46 @@
+name: V18 transit validation
+on:
+  push:
+    branches: [work/v18-transit-validation]
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reference and temporal regression
+        run: node --test research/semantic-interpretation/reference-*.test.mjs test/temporal-context.test.mjs
+      - name: Architecture
+        run: node scripts/audit-architecture.mjs
+      - name: Independent branch membership subset audit
+        run: |
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict';
+          import {getSaju} from './src/core/calendar.js';
+          import {observeTransitLayers} from './src/features/transit/evidence.js';
+          import {analyzeReferenceTransitJoint,REFERENCE_TRANSIT_JOINT_VERSION} from './src/features/reference/reference-transit-joint-v1.js';
+          const birth={y:2000,m:2,d:9,hh:12,mm:0};
+          const chart=getSaju(birth);
+          let cases=0,scenarios=0,groups=0,paths=0,jointFamilies=0,bytes=0;
+          for(let m=1;m<=12;m++){
+            const a=analyzeReferenceTransitJoint({birth,birthBasis:'verified-chart',gender:'남',target:{y:2026,m,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'},policy:REFERENCE_TRANSIT_JOINT_VERSION});
+            const all=a.joint.availableLayers.map(id=>({id,pillar:id==='daeun'?a.daeun.band:a.calendar[id].pillar}));
+            const key=g=>JSON.stringify([g.type,g.members]);
+            for(const s of a.joint.scenarios){
+              const direct=observeTransitLayers(chart,all.filter(l=>s.activeLayers.includes(l.id)),{crossLayerRepetitionOnly:true});
+              const expected=direct.groups.combined.map(key).sort();
+              const actual=a.joint.groups.filter(g=>s.groupIds.includes(g.id)).map(key).sort();
+              assert.deepEqual(actual,expected);
+              scenarios++;
+            }
+            cases++;groups+=a.joint.groups.length;paths+=a.pathChanges.newPaths.length;
+            jointFamilies+=a.joint.pathFamilies.filter(f=>f.jointOnly).length;
+            bytes+=Buffer.byteLength(JSON.stringify(a));
+          }
+          console.log('V18_PANEL '+JSON.stringify({cases,scenarios,groups,paths,jointFamilies,meanBytes:Math.round(bytes/cases)}));
+          EOF
