@@ -4590,3 +4590,5 @@ V16.3 receipt: run 47737145624, 1989/1989 cumulative, 11/11 focused (overlap), a
 V16.6 focused acceptance passed in run 47738376499; cumulative/package/type receipt pending. Added service handoff matrix, consumer acceptance and freeze gate. No engine or consumer migration; freeze pending actual final receipt.
 
 V16 final receipt: runtime c51ce9e, CI 7859697 / run 47738376499 passed 53/53 focused and 1997/1997 cumulative (overlap), architecture violations/cycles 0, installed package and TS. Service smoke 5 themes; full service example 158539 bytes. V17 additive reference analysis requested: preserve day-based judgment and expose non-day relative correspondences only. V17.1 matrix implemented; native tests pending. Next per-anchor roots, seasonal context and directed relations.
+
+V17.2 reference context reuses native roots, month principal and pair/group contacts; per-anchor directed relations, occurrence IDs and partial unknowns retained. No rebased strength or judgment. Native verification pending; next reuse existing force evidence rather than create weights.
