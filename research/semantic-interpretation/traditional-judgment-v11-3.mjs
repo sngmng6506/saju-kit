@@ -11,10 +11,13 @@ const clean=s=>['supported','unresolved'].includes(s);
 const live=s=>s!=='opposed';
 // Purpose-specific judgments; no promotion of upstream effective-force values.
 export function analyzeFunctionalJudgment(input){
+ return buildFunctionalJudgment(input).result;
+}
+export function buildFunctionalJudgment(input){
  if(!input||input.policy!==FUNCTIONAL_JUDGMENT_VERSION)throw new SajuError('pattern-policy','역할 해석 정책을 명시해야 합니다.');
  const {pattern,judgment:base}=buildTraditionalJudgment({...input,policy:TRADITIONAL_JUDGMENT_VERSION});
  const header={version:FUNCTIONAL_JUDGMENT_VERSION,status:base.status,judgmentType:base.judgmentType,completeHour:base.completeHour,empiricallyValidated:false,independentlyValidated:false,specialPatternsAssessed:false};
- if(!base.methods)return {...header,judgment:null,roles:[],tenGods:[],baseline:null};
+ if(!base.methods)return {routes:[],result:{...header,judgment:null,roles:[],tenGods:[],baseline:null}};
  const baseline=synthesize(base,stemInfo(input.saju.pillars.day.stem).element);
  const m=pattern.efficacyReview.mechanismReview,actors=new Map(m.roleCapacity.occurrences.map(a=>[a.id,a]));
  const transitions=pattern.reviews.some(q=>q.family==='food'&&q.status!=='out-of-scope')?projectFoodRoleTransitions(pattern).rows:[];
@@ -73,5 +76,5 @@ export function analyzeFunctionalJudgment(input){
   return {id:a.id,stem:a.layer==='visible'?input.saju.pillars[a.position].stem:a.id.split(':').at(-1),tenGod:a.tenGod,element:a.element,position:a.position,layer:a.layer,stance,evidence};
  });
  const tenGods=m.roleCapacity.tenGods.map(g=>({tenGod:g.tenGod,actorIds:[...g.visibleIds,...g.hiddenIds],stances:unique(roles.filter(a=>a.tenGod===g.tenGod).map(a=>a.stance))}));
- return {...header,judgment:{primary:base.primary?{family:base.primary.family,candidateIds:primaryIds,reading,grounds:base.primary.grounds}:null,useful,assistant,patternAnchors:baseline.patternUse.anchors,favorableElements:preferred.length?[]:baseline.favorableElements,unfavorableElements:preferred.length?[]:baseline.unfavorableElements,mixedElements:unique([...baseline.mixedElements,...(preferred.length?active.filter(a=>a.stance==='tradeoff').map(a=>actors.get(a.actorId).element):[])]),candidateReadings:readings,dayStrength:base.dayStrength,methods:base.methods,notes:[...baseline.notes,'functional-preference-is-conventional-not-effective','ordinary-chart-assumed']},roles,tenGods,baseline:{primary:base.primary,synthesis:baseline}};
+ return {routes:base.candidateReadings,result:{...header,judgment:{primary:base.primary?{family:base.primary.family,candidateIds:primaryIds,reading,grounds:base.primary.grounds}:null,useful,assistant,patternAnchors:baseline.patternUse.anchors,favorableElements:preferred.length?[]:baseline.favorableElements,unfavorableElements:preferred.length?[]:baseline.unfavorableElements,mixedElements:unique([...baseline.mixedElements,...(preferred.length?active.filter(a=>a.stance==='tradeoff').map(a=>actors.get(a.actorId).element):[])]),candidateReadings:readings,dayStrength:base.dayStrength,methods:base.methods,notes:[...baseline.notes,'functional-preference-is-conventional-not-effective','ordinary-chart-assumed']},roles,tenGods,baseline:{primary:base.primary,synthesis:baseline}}};
 }
