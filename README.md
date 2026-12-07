@@ -214,3 +214,7 @@ try {
 ```
 
 Use `analyzeInterpretationSynthesisService` for the complete packet, `analyzeFocusedExplanation` for a one-shot topic projection, or `prepareInterpretation` for reuse without model orchestration. See [V22 explanation evaluation](docs/explanation-quality-v22.md) and [V23 service contract](docs/service-orchestration-v23.md). Fixed chart/target, session-local derived personal data, no automatic model calls, no implied predictive validity. Release and consumer migration remain separate gates.
+
+## Frozen V25 explanation coverage and repair preview (2026-12-07)
+
+Validated runtime pin: [2bb1a1c7ca47f2a55e8b9f49b876e3836ae8dd19](https://github.com/sngmng6506/saju-kit/commit/2bb1a1c7ca47f2a55e8b9f49b876e3836ae8dd19). [Final CI receipt](https://github.com/sngmng6506/saju-kit/actions/runs/47763976131): 2122 cumulative and 67 focused tests passed (overlap), 150 panel assertions, installed package/types and architecture checks. Use `buildExplanationCoverage`, `reviewExplanationCoverage`, and `planExplanationRepair` from `saju-kit/service` with the original V23 same-turn contract. At most one caller-accounted repair; no automatic model call or semantic certification. See [V25 contract and performance receipt](docs/explanation-coverage-v25.md) and [application-side example](research/semantic-interpretation/v25-service-example.mjs) (not packaged). No full npm test, independent semantic/empirical validation or consumer migration. Engine and preview frozen within validated scope; product integration is the next task.
