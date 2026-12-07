@@ -23,7 +23,9 @@ test('every narrow entry has the exact runtime value declaration surface',async(
   assert.equal(entry.default,entry.import,key);
   const body=readFileSync(new URL('../'+entry.types.slice(2),import.meta.url),'utf8');
   const names=[
-   ...[...body.matchAll(/^export (?:function|class|const) (\w+)/gm)].map(m=>m[1]),
+   // Function overload signatures share one runtime export; other duplicates remain errors.
+   ...new Set([...body.matchAll(/^export function (\w+)/gm)].map(m=>m[1])),
+   ...[...body.matchAll(/^export (?:class|const) (\w+)/gm)].map(m=>m[1]),
    ...[...body.matchAll(/^export\s*\{([^}]+)\}\s*from\s*['"][^'"]+['"];/gm)].flatMap(m=>m[1].split(',').map(n=>n.trim()).filter(Boolean).map(n=>n.split(/\s+as\s+/).at(-1)))
   ];
   assert.equal(new Set(names).size,names.length,key+' duplicate declarations');
