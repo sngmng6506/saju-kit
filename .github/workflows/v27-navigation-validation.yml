@@ -1,7 +1,17 @@
-name: V27 navigation validation
+name: Knowledge release regression
 on:
   push:
-    branches: [v27-knowledge-navigation]
+    branches: [v27-knowledge-navigation, main]
+    paths:
+      - 'src/**'
+      - 'types/**'
+      - 'test/**'
+      - 'research/**'
+      - 'scripts/**'
+      - 'package*.json'
+      - 'tsconfig.types.json'
+      - '.github/workflows/v27-navigation-validation.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -60,8 +70,8 @@ jobs:
             await import(key==='.'?'saju-kit':'saju-kit/'+key.slice(2));
           }
           const graph=knowledge.getKnowledgeGraph();
-          assert.equal(graph.nodes.length,144);
-          assert.equal(graph.edges.length,400);
+          assert.equal(graph.nodes.length,145);
+          assert.equal(graph.edges.length,406);
           assert.equal(graph.selectionAuthority,false);
           assert.ok(knowledge.getTenGodMechanismNavigation('식신').mechanisms.length);
           assert.ok(knowledge.getPatternKnowledgeNavigation('food'));
@@ -76,6 +86,7 @@ jobs:
           assert.deepEqual(binding.unmapped,[]);
           assert.equal(binding.selectionAuthority,false);
           assert.ok(binding.bindings.every(b=>b.actualEffect===null));
+          assert.ok(knowledge.getKnowledgeNeighbors({kind:'mechanism',id:'hurting-winter-metal-water-officer-exception'}));
           console.log('V27_PACKAGE '+JSON.stringify({exports:Object.keys(pkg.exports).length,nodes:graph.nodes.length,edges:graph.edges.length,bindings:binding.bindings.length,unmapped:binding.unmapped.length}));
           JS
           cat > smoke.mts <<'TS'
