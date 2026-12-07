@@ -1,0 +1,129 @@
+name: V19 final validation
+on:
+  push:
+    branches: [work/v19-final-validation]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test research/semantic-interpretation/chart-pair-*.test.mjs research/semantic-interpretation/reference-*.test.mjs test/temporal-context.test.mjs
+      - run: node scripts/audit-architecture.mjs
+      - name: Installed package and types
+        run: |
+          archive=$(npm pack --silent)
+          dir=$(mktemp -d)
+          npm install --prefix "$dir" "$PWD/$archive" --ignore-scripts --no-audit --no-fund
+          cd "$dir"
+          cat > smoke.mts <<'EOF'
+          import {analyzeChartPairService,CHART_PAIR_SERVICE_VERSION} from 'saju-kit/service';
+          import type {ChartPairParticipant,ChartPairServiceInput} from 'saju-kit/service';
+          const left:ChartPairParticipant={birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart',gender:'남'};
+          const right:ChartPairParticipant={birth:{y:1995,m:11,d:17,hh:16,mm:0},birthBasis:'verified-chart',gender:'여'};
+          const req:ChartPairServiceInput={left,right,policy:CHART_PAIR_SERVICE_VERSION,target:{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}};
+          const a=analyzeChartPairService(req);
+          if(!a.graph||!a.temporal||!a.functional||a.references.length!==2)throw Error('service contract');
+          console.log('V19_PACKAGE_SMOKE',a.status,a.functional.left.roleCoverage.status);
+          EOF
+          npx --yes --package typescript@5.9.3 tsc --strict --module nodenext --moduleResolution nodenext --target es2022 smoke.mts
+          node smoke.mjs
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test research/semantic-interpretation/*.test.mjs test/temporal-context.test.mjs test/pattern-outcome-v10.test.mjs test/useful-element-synthesis.test.mjs
+  roles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Search actual calendar-generated charts with selected roles
+        run: |
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict';
+          import {buildChartKnowledge,CHART_KNOWLEDGE_VERSION} from './src/features/interpretation/chart-knowledge-v12.js';
+          import {analyzeChartPairService,CHART_PAIR_SERVICE_VERSION} from 'saju-kit/service';
+          const right={birth:{y:1995,m:11,d:17,hh:16,mm:0},birthBasis:'verified-chart',gender:'여'};
+          const candidates=[];
+          const counts={checked:0,scopes:{},families:{},eligible:0,observed:0,unresolved:0,roleTargets:0,rolePaths:0,temporalRoleLinks:0};
+          outer: for(const y of [2000,1988,1995,1990,2001,1963])for(let m=1;m<=12;m++)for(const d of [3,9,15,21,27])for(const hh of [2,8,14,22]){
+            const birth={y,m,d,hh,mm:0},left={birth,birthBasis:'verified-chart',gender:'남'};
+            const k=buildChartKnowledge({...left,policy:CHART_KNOWLEDGE_VERSION}).knowledge;
+            counts.checked++;const u=k.usefulRoleKnowledge;
+            counts.scopes[u.scope]=(counts.scopes[u.scope]??0)+1;
+            const family=k.patternKnowledge.selection.family??'none';counts.families[family]=(counts.families[family]??0)+1;
+            const roles=k.tenGodKnowledge.tenGods.flatMap(t=>t.occurrences).filter(r=>r.actorId===u.assistant?.preferredActorId||!['unassigned','partial','alternative-only'].includes(r.stance));
+            if(!roles.length||u.scope==='restricted')continue;
+            counts.eligible++;
+            const a=analyzeChartPairService({left,right,policy:CHART_PAIR_SERVICE_VERSION,target:{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}});
+            const f=a.functional.left,ids=new Set(f.roleInteractions.map(r=>r.nativeRoleId));
+            assert.deepEqual(f.profile,k.profile);
+            assert.deepEqual(ids,new Set(roles.map(r=>r.actorId)));
+            assert.equal(f.unresolvedRoleIds.length,0);
+            assert.equal(f.roleCoverage.status,'observed');
+            const edgeIds=new Set(a.graph.edges.map(e=>e.id));
+            for(const role of f.roleInteractions){
+              assert.ok(role.relations.length);
+              assert.ok(role.relations.every(r=>r.edgeIds.every(id=>edgeIds.has(id))));
+              assert.ok(a.graph.targets.some(t=>t.functionalRoles.some(r=>r.actorId===role.actorId)));
+            }
+            counts.observed+=f.roleInteractions.length;counts.unresolved+=f.unresolvedRoleIds.length;
+            const targets=a.graph.targets.filter(t=>t.side==='left'&&t.functionalRoles.length);
+            counts.roleTargets+=targets.length;counts.rolePaths+=targets.reduce((n,t)=>n+t.ownThreatPathIds.length+t.crossThreatPathIds.length,0);
+            counts.temporalRoleLinks+=a.temporal.views.left.arrivals.reduce((n,t)=>n+t.roleRelations.length,0);
+            candidates.push({birth,family,roles:roles.length});
+            if(candidates.length>=6)break outer;
+          }
+          console.log('V19_ROLE_COVERAGE '+JSON.stringify({counts,candidates}));
+          assert.ok(counts.observed>0,'No nonvacuous native role coverage');
+          assert.ok(counts.rolePaths>0&&counts.temporalRoleLinks>0,'No nonvacuous path/temporal role coverage');
+          EOF
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Payload and independent judgment parity
+        run: |
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict';
+          import {analyzeChartPairService,CHART_PAIR_SERVICE_VERSION,analyzeChartService,CHART_SERVICE_VERSION} from 'saju-kit/service';
+          const births=[{y:2000,m:2,d:9,hh:12,mm:0},{y:1995,m:11,d:17,hh:16,mm:0},{y:1988,m:8,d:22,hh:8,mm:0},{y:2001,m:7,d:15,hh:10,mm:0},{y:2000,m:2,d:9}];
+          const totals={cases:0,day:0,all:0,full:0,temporal:0,temporalFull:0,parity:0};
+          const bytes=x=>Buffer.byteLength(JSON.stringify(x));
+          for(let i=0;i<births.length;i++)for(let j=i;j<births.length;j++){
+            const left={birth:births[i],birthBasis:'verified-chart',gender:'남'},right={birth:births[j],birthBasis:'verified-chart',gender:'여'};
+            const get=o=>analyzeChartPairService({left,right,policy:CHART_PAIR_SERVICE_VERSION,...o});
+            const s=get({}),a=get({referencePositions:['year','month','day','hour']}),f=get({detail:'full'}),target={y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'},t=get({target}),tf=get({target,detail:'full'});
+            assert.deepEqual(s.graph,f.graph);assert.deepEqual(t.temporal,tf.temporal);
+            for(const x of [s,a,t]){
+              const es=new Set(x.graph.edges.map(e=>e.id)),ps=new Set(x.graph.paths.map(p=>p.id)),qs=new Set(x.pairs.map(p=>p.id)),ns=new Set(x.graph.nodes.map(n=>n.id)),cs=new Set(x.contacts.pairs.map(p=>p.id));
+              for(const e of x.graph.edges){assert.ok(ns.has(e.from)&&ns.has(e.to));assert.ok((e.actorPairIds??[]).every(id=>qs.has(id)));if(e.contactId)assert.ok(cs.has(e.contactId));}
+              for(const p of x.graph.paths)assert.ok(p.edgeIds.every(id=>es.has(id)));
+              for(const z of x.graph.targets){assert.ok([...z.ownThreatPathIds,...z.crossThreatPathIds].every(id=>ps.has(id)));assert.ok([...z.ownThreatEdgeIds,...z.crossThreatEdgeIds].every(id=>es.has(id)));}
+              for(const side of ['left','right'])for(const role of x.functional[side].roleInteractions)assert.ok(role.relations.every(r=>r.edgeIds.every(id=>es.has(id))));
+            }
+            for(const [side,input] of Object.entries({left,right})){
+              const p=analyzeChartService({birth:input.birth,birthBasis:input.birthBasis,policy:CHART_SERVICE_VERSION,include:['profile']}).modules.profile;
+              assert.deepEqual(s.functional[side].profile,p);assert.deepEqual(t.functional[side].profile,p);totals.parity++;
+            }
+            totals.cases++;totals.day+=bytes(s);totals.all+=bytes(a);totals.full+=bytes(f);totals.temporal+=bytes(t);totals.temporalFull+=bytes(tf);
+          }
+          console.log('V19_FINAL_PANEL '+JSON.stringify(totals));
+          EOF
