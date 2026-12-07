@@ -19,3 +19,29 @@ Source same actual artifact 16032927564, role-tension and transition V12/focused
 - Transition V12 answer: food pattern, year/month owl damage, killing-resource transition preferred, metal preferred, food preservation/moderation alternatives unresolved, hidden Ding wealth present despite no visible wealth. Focused answer: same native decision, separately binds both Xin candidates, metal mixed, food necessity, remaining killing pressure, hidden wealth interference and single assistant unresolved. V12 already exposes both purpose evidence entries and both competing objectives per entry, so no demonstrated superiority.
 - Correction to older illustrative role-tension wording: metal is supportive direction only, no useful candidate element selected. Neither answer establishes effective control or actual future outcome.
 Decision: paired prose examples are feasibility demonstrations, not measured model performance. No native changes. Next compare coverage against fixed obligations with equal instructions/length; explicitly separate missing evidence vs failure to utilize present evidence, and obtain independent outputs/review before quantitative quality claims. No numerical quality score or preference rate from self-authored examples.
+
+## V24.3 retrospective obligation audit
+Reviewed V24.2 prose against pre-existing manifest in artifact 16032927564 (role-tension 7 obligations; transition 11). Same author is assessor; exploratory, not blinded, no statistical inference. Full = main content plus epistemic status and specific binding; partial = main content but incomplete condition/scope/binding; missing = no identifiable coverage; distorted = conflicting native claim. Full does not require verbatim enumeration of every condition for tension rows; route/objective rows with explicit condition inventories remain partial if important conditions omitted.
+
+| case / obligation | V12 | focused | reason |
+|---|---|---|---|
+| role scope | P | P | ordinary applicability conditional not explicit |
+| role family | F | F | resource/정인 |
+| role useful | P | P | no single selection stated, empty candidate set not explicit |
+| role wealth damage | P | P | route mentioned; condition inventory incomplete |
+| role secondary officer damage | P | P | route mentioned; condition inventory incomplete |
+| role month tension | P | F | focused binds Bing helper/obstacle and unresolved interference |
+| role year tension | P | F | focused binds Ji helper/obstacle and unresolved interference |
+| transition scope | P | P | ordinary applicability conditional not explicit |
+| transition family | F | F | food |
+| transition useful | F | F | metal preferred as functional alternative |
+| transition year objective | P | P | priority present, seven requirements incomplete |
+| transition month objective | P | P | same |
+| transition year damage | P | P | unresolved effectiveness and detailed conditions not fully explicit |
+| transition month damage | P | P | same |
+| transition competition 0 preserve/year | P | P | V12 general alternative; focused food necessity hint only |
+| transition competition 1 moderate/year | P | M | focused omits explicit moderation alternative |
+| transition competition 2 preserve/month | P | P | same scope gap |
+| transition competition 3 moderate/month | P | M | focused omits explicit moderation alternative |
+
+Counts V12 F3/P15/M0/D0; focused F5/P11/M2/D0, 18 each. No composite score or winner. V12 better breadth on transition alternatives; focused better role binding. Both omit many conditions. Wording such as '정인격을 이루는' risks overstating conditional applicability, marked partial scope; no definitive efficacy or future outcome asserted. All these missing facts were available in both packets; no new native defect. Repeated objectives/competitions are manifest rows, not independent observations. Next improve answer organization with explicit main judgment, competing purpose, key condition, unresolved distinction; test actual outputs using independent generation/review rather than optimizing to self-scored examples.
