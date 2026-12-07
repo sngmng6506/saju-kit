@@ -54,13 +54,14 @@ function describe(table,key){
  if(!Object.hasOwn(table,key))return null;
  const [label,meaning]=table[key];return {label,meaning,scope:'traditional-structural-description'};
 }
+export function describeMechanismRule(ruleId){return describe(profiles,ruleId);}
 export function projectMechanismKnowledge(packet,routes,readings,roles,status){
  const restricted=['partial','unavailable','provisional'].includes(status)||packet.formation.ordinaryApplicability==='unavailable';
  const ids=new Set(packet.pattern?.candidateIds??[]);
  const active=!restricted&&!packet.specialInterpretation&&ids.size>0;
  const witnesses=[];
  if(active)for(const c of routes.filter(r=>ids.has(r.candidateId)&&r.family===packet.pattern.family)){
-  const add=(r,kind,threat=null)=>witnesses.push({candidateId:c.candidateId,kind,ruleId:r.ruleId,witnessId:r.witnessId,knowledge:describe(profiles,r.ruleId),
+  const add=(r,kind,threat=null)=>witnesses.push({candidateId:c.candidateId,kind,ruleId:r.ruleId,witnessId:r.witnessId,knowledge:describeMechanismRule(r.ruleId),
    structuralState:r.structuralState,conditions:structuredClone(r.conditions),participants:structuredClone(r.roles),source:r.source,threat:structuredClone(threat),effective:null});
   for(const r of c.support)add(r,'support');
   for(const r of c.damage)add(r,'damage');
