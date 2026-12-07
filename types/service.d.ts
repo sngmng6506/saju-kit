@@ -72,3 +72,8 @@ export const focusedExplanationTopics:readonly FocusedExplanationTopic[];
 export interface FocusedExplanationInput extends Omit<InterpretationSynthesisServiceInput,'policy'|'detail'> {policy:typeof FOCUSED_EXPLANATION_VERSION;topics?:FocusedExplanationTopic[]}
 export interface FocusedExplanationResult {version:typeof FOCUSED_EXPLANATION_VERSION;sourceVersion:typeof INTERPRETATION_SYNTHESIS_SERVICE_VERSION;topics:FocusedExplanationTopic[];status:InterpretationSynthesisServiceResult['status'];judgmentStatus:InterpretationStatus;pillars:Record<'year'|'month'|'day'|'hour',Pillar|null>;core:Pick<InterpretationSynthesisServiceResult,'judgment'|'units'|'routes'|'objectives'|'actors'|'conflictReview'|'recoveryLinks'|'conditions'|'special'|'alternatives'|'priority'>;methods:Record<string,unknown>|null;domains:Record<string,unknown>|null;auxiliary:Record<string,unknown>|null;temporal:Record<string,unknown>|null;coverage:Record<string,unknown>;selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
 export function analyzeFocusedExplanation(input:FocusedExplanationInput):FocusedExplanationResult;
+
+export const PREPARED_INTERPRETATION_VERSION:'prepared-interpretation-v1-preview';
+export interface PreparedInterpretationInput extends Omit<FocusedExplanationInput,'policy'|'topics'> {policy:typeof PREPARED_INTERPRETATION_VERSION}
+export interface PreparedInterpretation {readonly version:typeof PREPARED_INTERPRETATION_VERSION;readonly disposed:boolean;readonly hasTarget:boolean;explain(topics?:FocusedExplanationTopic[]):FocusedExplanationResult;dispose():void}
+export function prepareInterpretation(input:PreparedInterpretationInput):PreparedInterpretation;

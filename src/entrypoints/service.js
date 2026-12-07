@@ -9,3 +9,4 @@ export {analyzeChartPairService,CHART_PAIR_SERVICE_VERSION} from '../features/co
 export {analyzeAuxiliaryService,AUXILIARY_SERVICE_VERSION} from '../features/auxiliary/auxiliary-service-v1.js';
 export {analyzeInterpretationSynthesisService,INTERPRETATION_SYNTHESIS_SERVICE_VERSION} from '../features/service/interpretation-synthesis-service-v1.js';
 export {analyzeFocusedExplanation,FOCUSED_EXPLANATION_VERSION,focusedExplanationTopics} from '../features/service/focused-explanation-v1.js';
+export {prepareInterpretation,PREPARED_INTERPRETATION_VERSION} from '../features/service/prepared-interpretation-v1.js';
