@@ -22,6 +22,32 @@ for(const y of [1980,1990,2000,2010,2020])for(const m of [1,4,7,10])for(const hh
  const alt=linkTemporalAlternatives(packet,compound,view);
  if(view.status!=='diagnostic')assert.deepEqual(alt,[]);
  for(const x of alt){const r=view.rows[x.rowIndex],e=r.evidence;assert.notEqual(r.kind,'existing');assert.deepEqual(x.requiredTransitLayers,r.layers);assert.equal(x.actualImpact,null);assert.equal(x.replacementConfirmed,null);alternatives.dependencyLinks+=x.dependencies.length;if(x.kind==='rescue-threat'){alternatives.rescue++;if(!x.threat){alternatives.unmatchedThreat++;continue;}const t=x.threat.kind==='natal'?packet.routes.find(n=>n.id===x.threat.routeId):view.rows[x.threat.rowIndex].evidence;assert.equal(t.candidateId,e.candidateId);assert.equal(t.ruleId,e.threat.ruleId);assert.equal(t.witnessId,e.threat.witnessId);alternatives[x.threat.kind==='natal'?'natalThreat':'temporalThreat']++;}else{alternatives.support++;if(x.natalRouteIds.length)alternatives.supportWithNatal++;for(const id of x.natalRouteIds){const n=packet.routes.find(r=>r.id===id);assert.equal(n.candidateId,e.candidateId);assert.equal(n.ruleId,e.ruleId);assert.equal(n.participants.target.id,e.participants.find(p=>p.role==='target').actorId);}}}
+ // Independently enumerate every expected alternative and its dependency references.
+ const expectedAlternatives=[];
+ if(view.status==='diagnostic')for(const [i,row] of view.rows.entries()){
+  const e=row.evidence;if(row.kind==='existing')continue;
+  const c=compound.candidates.find(x=>x.candidateId===e.candidateId);
+  const same=(n,t)=>n.candidateId===e.candidateId&&n.ruleId===t.ruleId&&n.witnessId===t.witnessId;
+  const base={rowIndex:i,candidateId:e.candidateId,requiredTransitLayers:row.layers,actualImpact:null,replacementConfirmed:null};
+  let match,kind,extra;
+  if(e.kind==='rescue'&&e.threat){
+   const n=packet.routes.find(n=>same(n,e.threat));
+   const j=view.rows.findIndex(t=>t.kind!=='existing'&&same(t.evidence,e.threat));
+   const threat=n?{kind:'natal',routeId:n.id}:j>=0?{kind:'temporal',rowIndex:j}:null;
+   kind='rescue-threat';extra={threat};
+   match=(g)=>!!n&&g.threat?.routeId===n.id;
+  }else if(e.kind==='support'){
+   const target=e.participants.find(p=>p.role==='target')?.actorId;
+   const ids=packet.routes.filter(n=>target&&n.candidateId===e.candidateId&&n.kind==='support'&&n.ruleId===e.ruleId&&n.participants?.target?.id===target).map(n=>n.id);
+   kind='same-rule-target-support';extra={natalRouteIds:ids};
+   match=(g)=> (g.lost??g.routes??[]).some(x=>ids.includes(x.routeId));
+  }else continue;
+  const dependencies=[];
+  for(const [j,d] of c.dependencies.entries())if((kind==='rescue-threat'?d.recoveryLosses:d.supportLosses).some(match))dependencies.push({kind:'single',index:j});
+  for(const [j,d] of c.pairDependencies.entries())if(d.groups.filter(g=>g.kind===(kind==='rescue-threat'?'recovery':'support')).some(match))dependencies.push({kind:'pair',index:j});
+  expectedAlternatives.push({...base,kind,...extra,dependencies});
+ }
+ assert.deepEqual(alt,expectedAlternatives);
  if(view.status!=='diagnostic')assert.deepEqual(links,[]);
  for(const l of links){const c=compound.candidates.find(x=>x.candidateId===l.candidateId);const d=(l.kind==='single'?c.dependencies:c.pairDependencies)[l.dependencyIndex];const actors=l.kind==='single'?[d.actorId]:d.actorIds;const refs=l.kind==='single'?[...d.supportLosses.flatMap(g=>g.lost),...d.recoveryLosses.flatMap(g=>g.lost)]:d.groups.flatMap(g=>g.routes);assert.equal(l.actualImpact,null);assert.equal(l.necessityConfirmed,null);dependency[l.kind]++;for(const x of l.contacts){const r=view.rows[x.rowIndex];assert.equal(r.evidence.candidateId,l.candidateId);assert.ok(refs.some(q=>q.routeId===r.natalRouteId));for(const i of x.signalIndices){assert.ok(actors.includes(r.evidence.signals[i].actorId));dependency.signals++;}dependency.contacts++;}}
  if(view.status==='out-of-scope'){assert.deepEqual(view.rows,[]);assert.deepEqual(view.domains,{});projection.restricted++;}
