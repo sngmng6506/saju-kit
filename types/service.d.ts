@@ -77,3 +77,8 @@ export const PREPARED_INTERPRETATION_VERSION:'prepared-interpretation-v1-preview
 export interface PreparedInterpretationInput extends Omit<FocusedExplanationInput,'policy'|'topics'> {policy:typeof PREPARED_INTERPRETATION_VERSION}
 export interface PreparedInterpretation {readonly version:typeof PREPARED_INTERPRETATION_VERSION;readonly disposed:boolean;readonly hasTarget:boolean;explain(topics?:FocusedExplanationTopic[]):FocusedExplanationResult;dispose():void}
 export function prepareInterpretation(input:PreparedInterpretationInput):PreparedInterpretation;
+
+export const QUESTION_ROUTING_VERSION:'question-routing-v1-preview';
+export interface QuestionRoutingInput {policy:typeof QUESTION_ROUTING_VERSION;question:string;language?:'auto'|'ko'|'ja'|'en';hasTarget?:boolean}
+export interface QuestionRoutingResult {version:typeof QUESTION_ROUTING_VERSION;status:'suggested'|'clarification-required'|'requires-pair'|'outside-scope'|'target-confirmation-required';candidateTopics:FocusedExplanationTopic[];topics:FocusedExplanationTopic[];matches:{topic:FocusedExplanationTopic;language:'ko'|'ja'|'en';term:string}[];flags:string[];requiresTarget:boolean;hasTarget:boolean;selectionAuthority:false;limitations:string[]}
+export function routeExplanationQuestion(input:QuestionRoutingInput):QuestionRoutingResult;

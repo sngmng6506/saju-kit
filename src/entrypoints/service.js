@@ -10,3 +10,4 @@ export {analyzeAuxiliaryService,AUXILIARY_SERVICE_VERSION} from '../features/aux
 export {analyzeInterpretationSynthesisService,INTERPRETATION_SYNTHESIS_SERVICE_VERSION} from '../features/service/interpretation-synthesis-service-v1.js';
 export {analyzeFocusedExplanation,FOCUSED_EXPLANATION_VERSION,focusedExplanationTopics} from '../features/service/focused-explanation-v1.js';
 export {prepareInterpretation,PREPARED_INTERPRETATION_VERSION} from '../features/service/prepared-interpretation-v1.js';
+export {routeExplanationQuestion,QUESTION_ROUTING_VERSION} from '../features/service/question-routing-v1.js';
