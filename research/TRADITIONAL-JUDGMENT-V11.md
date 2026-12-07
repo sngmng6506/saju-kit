@@ -360,3 +360,23 @@ Commits 0ad5efc, 1ad6f6c, 24910a9. Five test bodies authored.
 Fresh git checkout attempted again; DNS resolution failed, no local
 archive. Full chart and new native tests not yet executed.
 Next: execute V11.4 regressions and corpus replay; then domain roles.
+
+## V11.5 — domain-role preview
+
+Repository-only `analyzeDomainJudgment`, policy
+`traditional-judgment-v11.5-preview`. Reuse one V11.4 request through
+an internal composition helper without changing its returned packet.
+Six domains: wealth, career, social, relationships, disposition,
+learning. Map exact ten-god actors to conventional symbolic themes;
+retain selected candidate purpose/reference and actor stance. Special
+formation role directions replace ordinary stances, not identities.
+Mixed/support/pressure are summaries of role evidence, not domain
+outcomes or additive scores. No primary family means unresolved
+ordinary themes; partial/provisional input yields no domain judgment.
+No actual wealth, career suitability, personality, family outcome,
+gendered kinship assignment or predictive accuracy is asserted.
+Commits 1da664d, 4a3c55f, 20e0d3f. Four test bodies authored;
+native execution and full-chart regression not performed in this turn.
+Next: test V11.4/V11.5, then add purpose-specific mechanism themes
+(e.g. food-wealth, killing-resource) rather than only role mappings,
+before temporal interpretation. Frozen H7/H8/V10 and package unchanged.
