@@ -9,6 +9,6 @@
     "types": []
   },
   "files": [
-    "test/types/public-contract.mts"
+    "scripts/type-contract/public-contract.mts"
   ]
 }

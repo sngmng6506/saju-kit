@@ -44,3 +44,5 @@ negative requests and missing/unknown module access. Native export-surface
 audit checks the declaration names against the actual runtime exports.
 Compiler success alone does not validate nested payloads or all runtime
 policies. Full regression and consumer checks remain required.
+
+The compile-only fixture lives at `scripts/type-contract/public-contract.mts`, outside Node's default `test/` discovery. It deliberately contains invalid runtime imports and calls guarded by `@ts-expect-error`; run it only through the TypeScript compiler.
