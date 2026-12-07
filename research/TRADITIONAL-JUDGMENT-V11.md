@@ -400,3 +400,51 @@ Functional transition/regulation objectives are not yet projected
 as separate domain mechanisms; do not equate base routes with their
 functional reinterpretation. Next: integrate these exact objectives,
 then temporal change judgment. Frozen H7/H8/V10 and package unchanged.
+
+### V11.5c — functional domain objectives
+
+V11.3 transitions, placement exceptions and excess-resource moderation
+are projected with exact candidate/actor references and requirements.
+Distinguish chart preference, candidate-local preference and conditional
+alternative. No efficacy promotion. Commits 3710a65, 2339446, 2682957,
+6946df3. Isolated V8 test execution 3/3 passed (module 7678b13,
+test 8aef573); no native integration replay.
+
+## V11.6 — temporal judgment preview
+
+Repository-only analyzeTemporalJudgment, explicit policy
+traditional-judgment-v11.6-preview. Construct one natal chart from birth
+and reuse native temporal-context-v1 with solar birth conversion.
+Keep layers, stem/hidden arrivals, natal role matches and native contacts.
+Compare arrivals to preferred/useful candidate elements and exact
+functional actors; no automatic strength or auspiciousness inference.
+Project existing mechanism participants as required/protected/obstacle/
+burden/capacity with directional maintenance/injury/recovery/pressure
+candidates. Opposed/conflicting routes are not promoted; mixed directions
+remain mixed. Actual impact and formation change remain null.
+Commits ffda369, f010ccb, c1dc9f8, 3e18208, a545647, 353c7da.
+Prior a-c native and isolated tests remain pending.
+
+### V11.6d — new temporal structural witnesses
+
+Reuse outcomeRules without modifying production. Exact selected natal
+candidate anchor IDs and natal day reference retained. Add transit
+visible stems to non-anchor participant pool; hidden transit arrivals
+are not eligible for these native visible-role clauses. Preserve
+literal directional relations, combine contacts, exact damage seed
+and required transit layer identities. Only witnesses containing an
+incoming actor are returned; this means new occurrence-level binding,
+not necessarily a previously absent mechanism type. Rescue conditions
+remain unresolved, including inherited threat efficacy; no replacement
+of natal chart, effect, or family selection. Special formations and
+unresolved ordinary family excluded from enumeration.
+Commits 924fcfe, 93a7824, b3dc033, 48ff34a. Actual isolated V8 execution
+4/4 passed using fetched native rule/element/combination modules and
+minimal assertion adapter. Module 2aefef01787e9173d97ef5d25ad7da7ef702fe45,
+test 690e82c0d1d2bfe6b1b9627d7e3c8959ea2936d3. No native ESM full-chart
+integration or prior packet parity run. V11.5b/c and V11.6d isolated
+cumulative test bodies 10/10; not a repository-wide regression.
+Next: distinguish new mechanism type vs new binding, special formation
+maintenance review, temporal domain summary, and cumulative native
+validation before service API acceptance. H7/H8/V10 and public exports
+unchanged.
