@@ -136,3 +136,9 @@ const methodNavigation=getUsefulMethodNavigation();
 const methodOrder:null=methodNavigation.methodOrder;
 const methodAuthority:false=methodNavigation.selectionAuthority;
 void [methodOrder,methodAuthority];
+
+import {getKnowledgeProvenance} from 'saju-kit/knowledge';
+const provenance=getKnowledgeProvenance({kind:'motif',family:'food',id:'food-generates-wealth'});
+if(provenance){const checked:false=provenance.independentlyReverified;void checked;}
+// @ts-expect-error motif identity requires family
+getKnowledgeProvenance({kind:'motif',id:'food-generates-wealth'});

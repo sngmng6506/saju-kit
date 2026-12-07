@@ -4716,3 +4716,5 @@ V27-B1 CI 47770996553 passed configured gates. V27-B2: family-scoped editorial m
 V27-B2 CI 47771317707 passed all configured gates. V27-C1: expose existing three functional objective descriptions and editorial links to ten-god scopes, family-local motifs and mechanism catalog. Add internal read-only description export; no existing projection change. Tests authored, CI pending. No main update, source revalidation or native efficacy claim.
 
 V27-C1 CI 47771618598 succeeded. V27-C2: read-only five-method vocabulary navigation, separate existing useful-role method/reason descriptions, native matrix field correspondence test. No method ranking or new selection. Tests authored; CI pending. Main unchanged.
+
+V27-C2 CI 47771946624 passed configured gates. V27-D1: provenance lookup separates repository description, explicit repository attribution and editorially related motif sources for five concept kinds. No primary-source reread, entailment, empirical validation or rights clearance. Tests authored, CI pending; main unchanged.

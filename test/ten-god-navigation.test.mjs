@@ -113,3 +113,23 @@ test('useful method navigation matches native review vocabulary without conflati
  row.reviewMethods[0].evidenceFields.length=0;
  assert.ok(getUsefulMethodNavigation().reviewMethods[0].evidenceFields.length);
 });
+
+import {getKnowledgeProvenance as provenance} from 'saju-kit/knowledge';
+test('provenance does not promote related motif sources to direct textual proof',()=>{
+ const p=provenance({kind:'mechanism',id:'food-wealth'});
+ assert.equal(p.direct[0].source,null);
+ assert.ok(p.related.some(x=>x.family==='food'&&x.motifId==='food-generates-wealth'));
+ assert.ok(p.related.every(x=>x.entailmentConfirmed===false));
+ const o=provenance({kind:'objective',id:'killing-resource-functional-transition'});
+ assert.equal(o.direct[0].source,null);
+ assert.ok(o.related.length);assert.equal(o.rightsCleared,false);
+ const m=provenance({kind:'motif',family:'food',id:'food-generates-wealth'});
+ assert.equal(m.direct[0].source,pattern('food').motifs.find(x=>x.id==='food-generates-wealth').source);
+ assert.equal(provenance({kind:'pattern',id:'huaqi'}).direct[0].source,null);
+ assert.equal(provenance({kind:'ten-god',id:'식신'}).direct[0].source,null);
+ assert.equal(provenance({kind:'motif',family:'blade',id:'food-generates-wealth'}),null);
+ assert.equal(provenance({kind:'unknown',id:'food'}),null);
+ assert.equal(provenance(null),null);
+ p.direct[0].source='changed';
+ assert.equal(provenance({kind:'mechanism',id:'food-wealth'}).direct[0].source,null);
+});

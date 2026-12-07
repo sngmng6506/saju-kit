@@ -7,3 +7,5 @@ export {getPatternKnowledgeNavigation,PATTERN_NAVIGATION_VERSION} from '../featu
 export {listFunctionalObjectiveNavigation,getFunctionalObjectiveNavigation,FUNCTIONAL_OBJECTIVE_NAVIGATION_VERSION} from '../features/education/objective-navigation-v1.js';
 
 export {getUsefulMethodNavigation,USEFUL_METHOD_NAVIGATION_VERSION} from '../features/education/useful-method-navigation-v1.js';
+
+export {getKnowledgeProvenance,KNOWLEDGE_PROVENANCE_VERSION} from '../features/education/knowledge-provenance-v1.js';

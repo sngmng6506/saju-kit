@@ -62,3 +62,13 @@ export interface UsefulMethodNavigation {
  scope:'editorial-navigation';methodOrder:null;selectionAuthority:false;empiricallyValidated:false;limitations:string[];
 }
 export function getUsefulMethodNavigation():UsefulMethodNavigation;
+
+export const KNOWLEDGE_PROVENANCE_VERSION:'knowledge-provenance-v1-preview';
+export type KnowledgeProvenanceQuery={kind:'ten-god'|'pattern'|'mechanism'|'objective';id:string}|{kind:'motif';id:string;family:string};
+export interface KnowledgeProvenance {
+ version:typeof KNOWLEDGE_PROVENANCE_VERSION;query:KnowledgeProvenanceQuery;
+ direct:{path:string;field:string;source:string|null;attribution:'repository-source-reference'|'repository-description';independentlyReverified:false}[];
+ related:{family:string;motifId:string;source:string;relationship:'editorially-related';entailmentConfirmed:false}[];
+ independentlyReverified:false;empiricallyValidated:false;rightsCleared:false;limitations:string[];
+}
+export function getKnowledgeProvenance(query:KnowledgeProvenanceQuery):KnowledgeProvenance|null;
