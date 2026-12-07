@@ -58,3 +58,4 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 - [knowledge-explanation-v28.md](../knowledge-explanation-v28.md)
 
 - [compound-inference-v29.md](../compound-inference-v29.md)
+- [domain-interpretation-v30.md](../domain-interpretation-v30.md)
