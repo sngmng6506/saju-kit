@@ -4797,3 +4797,5 @@ V31-3: temporal audit CI 47789958307 PASS; 160 sampled cases, 64 ordinary diagno
 
 V30 freeze receipt: runtime 5f38d2e, release baseline fcbfdef, public audit 47788519956 PASS, release 47789216777 all jobs PASS (3875 tests, 3874 pass, zero failures, one existing skip; strict types/layout/architecture/installed V29/V30 API). Freeze V30 preview; no consumer migration or empirical/semantic validation.
 V31-4: CI 47790296796 PASS, 634 intact rows, 1456 domain links, 96 out-of-scope cases. Add research-only exact overlap linking existing temporal route signals to V29 single/pair dependency actors and lost/group routes. No pair-wide loss inference, actual impact or new allocation; CI pending.
+
+V31-5: CI 47790691949 PASS, 30 single and 10 pair dependency links, 327 contacts, 1286 actor signals. Add research-only temporal alternatives: exact rescue threat binding to natal or temporal witness, same-rule exact target support overlap, dependency references only where native group matches. Preserve transit layers; no inferred replacement, actual loss, efficacy or new allocation. Unmatched threats counted explicitly. CI pending.
