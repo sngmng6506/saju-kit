@@ -87,3 +87,20 @@ analyzeHourUncertainty({...hourInput,modules:['foreign']});
 // @ts-expect-error no final selection authority
 const chosen:true=summary.selectionAuthority;
 void [invariant,proofs];
+
+import {getTenGodMechanismNavigation,TEN_GOD_NAVIGATION_VERSION,type NavigationTenGod} from 'saju-kit/knowledge';
+const navigation=getTenGodMechanismNavigation('식신');
+if(navigation){
+ const v:typeof TEN_GOD_NAVIGATION_VERSION=navigation.version;
+ const g:NavigationTenGod=navigation.knowledge.tenGod;
+ for(const m of navigation.mechanisms){
+  const id:string=m.conceptId;
+  const effect:null=m.actualEffect;
+  // @ts-expect-error navigation cannot establish effectiveness
+  const confirmed:true=m.actualEffect;
+  void [id,effect,confirmed];
+ }
+ void [v,g];
+}
+// @ts-expect-error navigation is nullable
+getTenGodMechanismNavigation('unknown').mechanisms;

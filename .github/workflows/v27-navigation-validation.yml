@@ -1,0 +1,19 @@
+name: V27 navigation validation
+on:
+  push:
+    branches: [v27-knowledge-navigation]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test test/ten-god-navigation.test.mjs test/public-types.test.mjs
+      - run: npx --yes --package typescript@5.9.3 tsc -p tsconfig.types.json
+      - run: npm run audit:architecture
+      - run: npm run audit:layout
