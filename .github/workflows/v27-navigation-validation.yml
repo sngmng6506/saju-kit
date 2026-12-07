@@ -7,6 +7,7 @@ on:
       - 'types/**'
       - 'test/**'
       - 'research/**'
+      - 'docs/**'
       - 'scripts/**'
       - 'package*.json'
       - 'tsconfig.types.json'
@@ -80,6 +81,11 @@ jobs:
           assert.ok(knowledge.getKnowledgeProvenance({kind:'mechanism',id:'food-wealth'}));
           assert.ok(knowledge.getKnowledgeNeighbors({kind:'mechanism',id:'food-wealth'}));
           const packet=analyze({birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart',policy});
+          const {analyzeDomainExplanation,DOMAIN_EXPLANATION_VERSION,analyzeCompoundExplanation,COMPOUND_EXPLANATION_VERSION}=await import('saju-kit/service');
+          const input={birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart'};
+          const v29=analyzeCompoundExplanation({...input,policy:COMPOUND_EXPLANATION_VERSION});
+          const v30=analyzeDomainExplanation({...input,policy:DOMAIN_EXPLANATION_VERSION});
+          assert.deepEqual(v30.packet,packet);assert.deepEqual(v30.compound,v29.compound);assert.equal(v30.domainContext.selectionAuthority,false);
           const before=structuredClone(packet),binding=knowledge.bindChartKnowledge(packet);
           assert.deepEqual(packet,before);
           assert.ok(binding.bindings.length);
@@ -97,6 +103,10 @@ jobs:
           const binding=bindChartKnowledge(packet);
           const authority:false=binding.selectionAuthority;
           const nodes=graph.nodes.map(n=>getKnowledgeNeighbors(n.kind==='motif'?{kind:'motif',family:n.family!,id:n.id}:{kind:n.kind,id:n.id}));
-          void [authority,nodes];
+          import {analyzeDomainExplanation,DOMAIN_EXPLANATION_VERSION} from 'saju-kit/service';
+          const domain=analyzeDomainExplanation({birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart',policy:DOMAIN_EXPLANATION_VERSION});
+          const noSelection:false=domain.domainContext.selectionAuthority;
+          const ids=domain.domainContext.candidates.flatMap(c=>c.domains.wealth?.routeIds??[]);
+          void [authority,nodes,noSelection,ids];
           TS
           npx --yes --package typescript@5.9.3 tsc --strict --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext smoke.mts

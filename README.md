@@ -242,3 +242,24 @@ for (const c of compound.candidates) {
 ```
 
 Only selected ordinary candidates receive compound diagnostics; other statuses abstain. Single and pair dependencies describe observed witness loss, not confirmed necessity. Allocation frontiers are bounded native review samples, not selected optimal plans. See [V29 research and verification](docs/compound-inference-v29.md).
+
+### Domain explanation preview (V30)
+
+```js
+import { analyzeDomainExplanation, DOMAIN_EXPLANATION_VERSION } from 'saju-kit/service';
+const { packet, compound, domainContext } = analyzeDomainExplanation({
+  birth: { y: 1990, m: 5, d: 15, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart', policy: DOMAIN_EXPLANATION_VERSION
+});
+for (const c of domainContext.candidates) {
+  const native = compound.candidates.find(x => x.candidateId === c.candidateId);
+  const wealth = c.domains.wealth;
+  if (!wealth) continue;
+  const routes = c.routes.filter(r => wealth.routeIds.includes(r.routeId));
+  const dependencies = wealth.dependencies.map(i => native.dependencies[i]);
+  const plans = wealth.observedPlans.map(i => native.allocation.observed.frontier[i]);
+  // Keep complete plans even when they span several domains.
+}
+```
+
+The new domain context is an opt-in natal, selected-ordinary-candidate view. Domain associations are editorial topics, not validated life predictions. Native route state, conditions, source and threat are retained. Legacy domain outputs are unchanged. See [V30 research](docs/domain-interpretation-v30.md).
