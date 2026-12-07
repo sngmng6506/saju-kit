@@ -6,7 +6,7 @@ Dependency-free ESM library for Korean Four Pillars calendar calculations and de
 
 ## Usage
 
-The experimental [traditional judgment V11 preview](research/TRADITIONAL-JUDGMENT-V11.md) is a repository-only decision policy for downstream LLM explanation; not a released package API.
+The experimental [traditional interpretation preview](docs/interpretation-v1.md) is available through the opt-in packaged subpath `saju-kit/interpretation` for downstream LLM explanation. Existing frozen policies and consumer pins remain unchanged.
 
 TypeScript 5+ consumers can use the [public type contract](docs/public-types.md) for calendar, stable observations and the unified facade. Historical research payloads remain opaque.
 

@@ -4565,3 +4565,10 @@ missing executable, file-open failure, timeout); a separate 130 MiB
 stdout stress run completed with exit 0 and 136314880 bytes on disk.
 No runtime policy or audit criterion changed. Windows full rerun and the
 previously interrupted modeled-coverage audit remain pending.
+
+### V11.7 — packaged interpretation preview
+
+Targeted native 71/71, architecture and installed package/type smoke passed.
+See [contract and receipt](docs/interpretation-v1.md). Next: isolated
+saju-friends integration, full regression and consumer acceptance at pinned
+SHA; no automatic deployment or confirmed predictive authority.

@@ -124,3 +124,11 @@ for compatibility; no src-to-research dependency. The provider imports
 the V10 owner rather than the public barrel. The summary preserves
 uncertainty and search termination, but is deliberately lossy and does
 not change inference or compute cost. See [analysis facade contract](docs/analysis-facade.md).
+
+## Interpretation preview
+
+`src/features/interpretation/` owns the 24 relocated V11 runtime modules.
+Historical research/audit paths re-export their implementations. Only the
+new `src/entrypoints/interpretation.js` exposes the opt-in facade, with
+separate declarations and no root changes or src-to-research dependency.
+See [contract](docs/interpretation-v1.md).

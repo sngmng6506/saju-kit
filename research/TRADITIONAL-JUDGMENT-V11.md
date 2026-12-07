@@ -448,3 +448,18 @@ Next: distinguish new mechanism type vs new binding, special formation
 maintenance review, temporal domain summary, and cumulative native
 validation before service API acceptance. H7/H8/V10 and public exports
 unchanged.
+
+## V11.6e–V11.7 — delivery and validation
+
+Temporal special maintenance and domain summaries integrated (0ef2899,
+4253110, 83ff8a5); native CI 47722468983 passed 67 tests including temporal
+integration. Compact evidence projection and summary/facade added (0633e29,
+71211ea, bfe43ee). CI 47722776050 passed 69 tests and reconstruction checks
+on four natal/temporal requests; CI 47728038088 passed 71 tests. Representative
+full/compact/summary bytes: natal 16721/11729/4076, temporal
+32252/27075/9128 (not token counts). Runtime relocation dfd43d6, f82a838,
+6d7557d, 4a003cf; opt-in subpath/types 9e5649d. Installed package validation
+CI 47728870544 passed architecture, 71 native tests, package API and types.
+See [current contract](../docs/interpretation-v1.md). Prior pending native
+notes are historical; full repository and real consumer gates remain open.
+No H7/H8/V10 policy edits or empirical validation.
