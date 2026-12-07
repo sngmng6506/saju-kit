@@ -1,0 +1,28 @@
+import type {BirthInput,BirthBasis,Gender,TemporalInstant,Pillar} from './index.js';
+import type {InterpretationStatus,InterpretationDomain} from './interpretation.js';
+import type {ChartProfile,KnowledgeResult,KnowledgeDetail} from './knowledge.js';
+import type {EducationResult} from './education.js';
+import type {HourInterval} from './hour-exploration.js';
+export const CHART_SERVICE_VERSION:'chart-service-v1-preview';
+export const HYPOTHETICAL_CHART_VERSION:'hypothetical-chart-v1-preview';
+export const EXPLANATION_DATA_VERSION:'explanation-data-v1-preview';
+export const DETAIL_CATALOG_VERSION:'detail-catalog-v1-preview';
+export type ServiceModule='structure'|'profile'|'knowledge'|'education'|'explanation'|'detailEducation';
+export type ExplanationTopic='overview'|'pattern'|'useful'|'temporal'|InterpretationDomain;
+export const explanationTopics:readonly ExplanationTopic[];
+export interface DetailConcept {id:string;category:string;label:string;definition:string;parentConceptId:string;details:Record<string,unknown>;scope:'traditional-concept';empiricallyValidated:false}
+export function getDetailConcept(id:string):DetailConcept|null;
+export function listDetailConcepts():DetailConcept[];
+export interface DetailEducation {version:'detail-education-v1-preview';concepts:(DetailConcept&{examples:{kind:'observation'|'conditional-judgment';data:unknown}[];exampleStatus:'available'|'restricted'|'not-projected'})[];selectedConceptIds:string[];empiricallyValidated:false;limitations:string[]}
+export interface ExplanationData {version:typeof EXPLANATION_DATA_VERSION;topic:ExplanationTopic;judgmentStatus:InterpretationStatus;scope:'restricted'|'conditional-symbolic-description';pillars:Record<'year'|'month'|'day'|'hour',Pillar|null>;common:Record<string,unknown>|null;topicData:Record<string,unknown>|null;temporal:Record<string,unknown>|null;actualOutcome:null;empiricallyValidated:false;independentlyValidated:false;limitations:string[]}
+interface Options {include?:ServiceModule[];detail?:KnowledgeDetail;domains?:InterpretationDomain[];conceptIds?:string[];detailConceptIds?:string[];topic?:ExplanationTopic}
+export interface ChartServiceInput extends Options {birth:BirthInput;birthBasis:BirthBasis;policy:typeof CHART_SERVICE_VERSION;target?:TemporalInstant;gender?:Gender|null}
+export interface HypotheticalChartInput extends Options {birth:Omit<BirthInput,'hh'|'mm'>;candidateId:string;policy:typeof HYPOTHETICAL_CHART_VERSION}
+interface Modules {structure:Record<string,unknown>;profile:ChartProfile;knowledge:KnowledgeResult;education:EducationResult;explanation:ExplanationData;detailEducation:DetailEducation}
+export interface ChartServiceResult {version:typeof CHART_SERVICE_VERSION;birthBasis:BirthBasis;completeHour:boolean;pillars:Record<'year'|'month'|'day'|'hour',Pillar|null>;included:ServiceModule[];judgmentStatus:InterpretationStatus|null;modules:Partial<Modules>;empiricallyValidated:false;limitations:string[]}
+export interface HypotheticalProvenance {kind:'hypothetical-hour-candidate';candidateId:string;birthTimeVerified:false;calculationBasis:'fully-specified-hypothetical-chart';intervals:HourInterval[]}
+type Marked<T>=T&{provenance:HypotheticalProvenance;limitations:string[]};
+type MarkedKnowledge=Marked<KnowledgeResult>&{result:Marked<KnowledgeResult['result']>};
+export interface HypotheticalChartResult extends Omit<ChartServiceResult,'version'|'birthBasis'|'modules'> {version:typeof HYPOTHETICAL_CHART_VERSION;birthBasis:'hypothetical-chart';birthTimeVerified:false;provenance:HypotheticalProvenance;modules:Partial<{[K in keyof Modules]:K extends 'knowledge'?MarkedKnowledge:Marked<Modules[K]>}>}
+export function analyzeChartService(input:ChartServiceInput):ChartServiceResult;
+export function analyzeHypotheticalChart(input:HypotheticalChartInput):HypotheticalChartResult;

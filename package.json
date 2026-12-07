@@ -135,6 +135,11 @@
       "types": "./types/hour-exploration.d.ts",
       "import": "./src/entrypoints/hour-exploration.js",
       "default": "./src/entrypoints/hour-exploration.js"
+    },
+    "./service": {
+      "types": "./types/service.d.ts",
+      "import": "./src/entrypoints/service.js",
+      "default": "./src/entrypoints/service.js"
     }
   },
   "main": "./src/index.js",

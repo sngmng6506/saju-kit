@@ -1,0 +1,7 @@
+# Service data API (V15 preview)
+
+Use `saju-kit/service` for one request-owned chart and judgment shared across independent projections. `analyzeChartService` accepts birth, birthBasis, explicit CHART_SERVICE_VERSION, optional target/gender, include (structure/profile/knowledge/education/explanation/detailEducation), detail, domains, conceptIds, detailConceptIds, topic. Default include is structure + profile. Structure alone skips judgment. All other projections share one V12 bundle. Selection filters output, not all upstream computation.
+
+`analyzeHypotheticalChart` accepts a date without time, candidateId returned by hour-exploration, HYPOTHETICAL_CHART_VERSION and the same projection options. Candidate membership is reconstructed under the current calendar policy. No external evidence or scores accepted. Every module carries hypothetical provenance, including nested knowledge result; no verified birth-time claim. Temporal targets and gender rejected for hypothetical charts; representative minute is not factual birth time.
+
+`getDetailConcept` / `listDetailConcepts` return editorial reference vocabulary without chart computation. Explanation topics: overview, pattern, useful, temporal, wealth, career, social, relationships, disposition, learning. No prompts, persistence, empirical predictions or actual kinship inference. Pin a package version across survey and candidate handoff. Native/package/type verification pending. Known service gap: a V14 smoke date produced zero questionnaire items; fallback requires separate policy and evaluation.
