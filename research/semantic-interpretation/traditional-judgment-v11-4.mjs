@@ -46,6 +46,10 @@ export function screenFormation(x){
  return {family,status:family?'special-preferred':candidates.length?'competing-review':'ordinary-fallback',candidates,ordinaryApplicability:family?'alternative-only':candidates.length?'conditional':'assumed'};
 }
 export function analyzeWholeChartJudgment(input){
+ return buildWholeChartJudgment(input).result;
+}
+// Internal request composition: preserve exact V11.4 public preview output.
+export function buildWholeChartJudgment(input){
  if(!input||input.policy!==WHOLE_CHART_VERSION)throw new SajuError('pattern-policy','종합 해석 정책을 명시해야 합니다.');
  const scope=reviewFormationScope(input);
  const formation=screenFormation(scope);
@@ -55,5 +59,5 @@ export function analyzeWholeChartJudgment(input){
  const active=j&&ordinary.completeHour&&!selected;
  const special=selected?interpretSpecialUsefulRole({family:selected,dayElement:stemInfo(input.saju.pillars.day.stem).element,actors:scope.actors}):null;
  const packet={formation,followingQuality:reviewFollowingQuality(scope,formation),huaqiAlternatives:projectHuaqiAlternatives(scope,input.saju),pattern:active?j.primary:null,strength:active?j.dayStrength:null,useful:special?.useful??(active?j.useful:null),assistant:active?j.assistant:null,favorableElements:special?.favorableElements??(active?j.favorableElements:[]),unfavorableElements:special?.unfavorableElements??(active?j.unfavorableElements:[]),mixedElements:active?j.mixedElements:[],tenGods:active?ordinary.tenGods:[],specialInterpretation:special,specialRoleDirection:selected?(['follow-prosperity','follow-strong'].includes(selected)?'support-led':'burden-or-output-led'):null};
- return {version:WHOLE_CHART_VERSION,status:selected?'special-preferred':ordinary.status,empiricallyValidated:false,independentlyValidated:false,packet,ordinaryAlternative:selected?j:null,limitations:['heuristic-principal-and-visible-screen','ordinary-fallback-not-confirmed-ordinary','special-useful-element-conditional-not-effective','huaqi-h7-not-evaluated','mixed-and-qi-following-not-screened','no-event-prediction']};
+ return {roles:ordinary.roles,result:{version:WHOLE_CHART_VERSION,status:selected?'special-preferred':ordinary.status,empiricallyValidated:false,independentlyValidated:false,packet,ordinaryAlternative:selected?j:null,limitations:['heuristic-principal-and-visible-screen','ordinary-fallback-not-confirmed-ordinary','special-useful-element-conditional-not-effective','huaqi-h7-not-evaluated','mixed-and-qi-following-not-screened','no-event-prediction']}};
 }
