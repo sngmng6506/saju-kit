@@ -3,3 +3,5 @@ export {analyzeKnowledge,CHART_KNOWLEDGE_VERSION} from '../features/interpretati
 export {getTenGodMechanismNavigation,TEN_GOD_NAVIGATION_VERSION} from '../features/education/ten-god-navigation-v1.js';
 
 export {getPatternKnowledgeNavigation,PATTERN_NAVIGATION_VERSION} from '../features/education/pattern-navigation-v1.js';
+
+export {listFunctionalObjectiveNavigation,getFunctionalObjectiveNavigation,FUNCTIONAL_OBJECTIVE_NAVIGATION_VERSION} from '../features/education/objective-navigation-v1.js';

@@ -40,3 +40,15 @@ export interface PatternKnowledgeNavigation {
  scope:'editorial-navigation';selectionAuthority:false;empiricallyValidated:false;limitations:string[];
 }
 export function getPatternKnowledgeNavigation(family:string):PatternKnowledgeNavigation|null;
+
+export const FUNCTIONAL_OBJECTIVE_NAVIGATION_VERSION:'functional-objective-navigation-v1-preview';
+export interface FunctionalObjectiveNavigation {
+ version:typeof FUNCTIONAL_OBJECTIVE_NAVIGATION_VERSION;
+ description:{objectiveId:string;label:string;meaning:string;scope:'traditional-structural-description'};
+ tenGodScopes:NavigationTenGod[][];
+ relatedMotifs:{family:string;motifId:string}[];
+ mechanisms:PatternKnowledgeNavigation['motifMechanismLinks'][number]['mechanisms'];
+ scope:'editorial-navigation';effective:null;selectionAuthority:false;empiricallyValidated:false;limitations:string[];
+}
+export function listFunctionalObjectiveNavigation():FunctionalObjectiveNavigation[];
+export function getFunctionalObjectiveNavigation(objectiveId:string):FunctionalObjectiveNavigation|null;

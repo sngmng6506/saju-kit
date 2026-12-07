@@ -56,6 +56,7 @@ function describe(table,key){
 }
 export function listMechanismRules(){return Object.keys(profiles).map(ruleId=>({ruleId,...describeMechanismRule(ruleId)}));}
 export function describeMechanismRule(ruleId){return describe(profiles,ruleId);}
+export function listFunctionalObjectiveDescriptions(){return Object.keys(objectiveProfiles).map(objectiveId=>({objectiveId,...describe(objectiveProfiles,objectiveId)}));}
 export function projectMechanismKnowledge(packet,routes,readings,roles,status){
  const restricted=['partial','unavailable','provisional'].includes(status)||packet.formation.ordinaryApplicability==='unavailable';
  const ids=new Set(packet.pattern?.candidateIds??[]);

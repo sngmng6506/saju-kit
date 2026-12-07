@@ -120,3 +120,13 @@ if(patternNavigation){
  }
  void authority;
 }
+
+import {listFunctionalObjectiveNavigation,getFunctionalObjectiveNavigation} from 'saju-kit/knowledge';
+for(const objective of listFunctionalObjectiveNavigation()){
+ const effect:null=objective.effective;
+ const authority:false=objective.selectionAuthority;
+ const gods:NavigationTenGod[][]=objective.tenGodScopes;
+ void [effect,authority,gods];
+}
+// @ts-expect-error lookup may be null
+getFunctionalObjectiveNavigation('unknown').effective;

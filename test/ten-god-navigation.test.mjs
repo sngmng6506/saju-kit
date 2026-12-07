@@ -77,3 +77,22 @@ test('family-local motif navigation is complete and deliberately non-equivalent'
  assert.equal(find('food','food-to-killing-resource').status,'not-linked');
  assert.deepEqual(pattern('huaqi').motifMechanismLinks,[]);
 });
+
+import {listFunctionalObjectiveNavigation,getFunctionalObjectiveNavigation} from 'saju-kit/knowledge';
+test('functional objective navigation is separate from mechanism witnesses',()=>{
+ const rows=listFunctionalObjectiveNavigation();
+ assert.equal(rows.length,3);
+ assert.equal(new Set(rows.map(x=>x.description.objectiveId)).size,3);
+ for(const row of rows){
+  assert.equal(row.effective,null);assert.equal(row.selectionAuthority,false);
+  assert.ok(row.tenGodScopes.flat().every(g=>get(g)));
+  for(const m of row.mechanisms)assert.ok(m.knowledge&&getDetailConcept(m.conceptId));
+  for(const m of row.relatedMotifs)assert.ok(pattern(m.family).motifs.some(x=>x.id===m.motifId));
+ }
+ assert.equal(getFunctionalObjectiveNavigation('food-wealth'),null);
+ const id='killing-resource-functional-transition';
+ const row=getFunctionalObjectiveNavigation(id);
+ assert.ok(row.relatedMotifs.some(x=>x.motifId==='food-to-killing-resource'));
+ row.tenGodScopes[0].length=0;
+ assert.ok(getFunctionalObjectiveNavigation(id).tenGodScopes[0].length);
+});
