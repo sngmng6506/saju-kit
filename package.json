@@ -120,6 +120,11 @@
       "types": "./types/interpretation.d.ts",
       "import": "./src/entrypoints/interpretation.js",
       "default": "./src/entrypoints/interpretation.js"
+    },
+    "./knowledge": {
+      "types": "./types/knowledge.d.ts",
+      "import": "./src/entrypoints/knowledge.js",
+      "default": "./src/entrypoints/knowledge.js"
     }
   },
   "main": "./src/index.js",
