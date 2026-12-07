@@ -4572,3 +4572,7 @@ Targeted native 71/71, architecture and installed package/type smoke passed.
 See [contract and receipt](docs/interpretation-v1.md). Next: isolated
 saju-friends integration, full regression and consumer acceptance at pinned
 SHA; no automatic deployment or confirmed predictive authority.
+
+### V12–V15 service-independent knowledge expansion
+
+V12.1–5 targeted receipt: run 47731122012, 14/14 knowledge and 74/74 regression group (3 duplicated), architecture clean. V12.6–8 implemented; public `saju-kit/knowledge` supports profile/summary/compact/full and domain filtering. Package/type and cumulative validation pending (work/v12-release-validation). V13 adds concept catalog, learning graph, natal examples and education API. V14 adds time-candidate comparison and symbolic questionnaire fit, never inferred factual birth time. V15 composes service data contracts. Keep prompts and website implementation deferred; preserve existing APIs and distinguish traditional descriptions from empirical claims.
