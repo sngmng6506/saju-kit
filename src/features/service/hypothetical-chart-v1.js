@@ -15,6 +15,6 @@ export function analyzeHypotheticalChart(input){
  // Verified-chart is an internal calculation gate only. It must not be exposed
  // as the user's birth basis, even when a consumer extracts a single module.
  const mark=x=>({...x,provenance:structuredClone(provenance),limitations:[...new Set([...(x.limitations??[]),'hypothetical-chart-not-verified-birth-time'])]});
- const modules=Object.fromEntries(Object.entries(result.modules).map(([id,v])=>[id,mark(id==='knowledge'?{...v,result:mark(v.result)}:v)]));
+ const modules=Object.fromEntries(Object.entries(result.modules).map(([id,v])=>[id,mark(id==='knowledge'?{...v,result:mark(v.result)}:id==='relationship'?{...v,sources:v.sources.map(s=>mark({...s,birthBasis:'hypothetical-chart'}))}:v)]));
  return {...result,version:HYPOTHETICAL_CHART_VERSION,birthBasis:'hypothetical-chart',provenance,modules,birthTimeVerified:false,limitations:[...result.limitations,'hypothetical-chart-not-verified-birth-time','representative-minute-not-actual-birth-time','natal-only-no-exact-temporal-transition']};
 }
