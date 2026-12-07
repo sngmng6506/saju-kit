@@ -82,3 +82,13 @@ export const QUESTION_ROUTING_VERSION:'question-routing-v1-preview';
 export interface QuestionRoutingInput {policy:typeof QUESTION_ROUTING_VERSION;question:string;language?:'auto'|'ko'|'ja'|'en';hasTarget?:boolean}
 export interface QuestionRoutingResult {version:typeof QUESTION_ROUTING_VERSION;status:'suggested'|'clarification-required'|'requires-pair'|'outside-scope'|'target-confirmation-required';candidateTopics:FocusedExplanationTopic[];topics:FocusedExplanationTopic[];matches:{topic:FocusedExplanationTopic;language:'ko'|'ja'|'en';term:string}[];flags:string[];requiresTarget:boolean;hasTarget:boolean;selectionAuthority:false;limitations:string[]}
 export function routeExplanationQuestion(input:QuestionRoutingInput):QuestionRoutingResult;
+
+export const EXPLANATION_CONTRACT_VERSION:'explanation-contract-v1-preview';
+export type ExplanationClaimKind='judgment'|'structural'|'conditional'|'symbolic'|'temporal'|'limitation';
+export interface ExplanationEvidenceReference {id:string;kind:ExplanationClaimKind;path:(string|number)[]}
+export interface ExplanationContract {version:typeof EXPLANATION_CONTRACT_VERSION;language:'ko'|'ja'|'en';status:FocusedExplanationResult['status'];instructions:string[];packet:FocusedExplanationResult;references:ExplanationEvidenceReference[];responseShape:Record<string,unknown>;allowedKinds:ExplanationClaimKind[];selectionAuthority:false;semanticValidation:false}
+export interface ExplanationClaim {kind:ExplanationClaimKind;text:string;evidenceIds:string[]}
+export interface ExplanationResponse {claims:ExplanationClaim[];limitationsAcknowledged:true}
+export interface ExplanationResponseValidation {valid:boolean;issues:{code:string;index:number|null}[];semanticValidation:false;requiresSemanticReview:true}
+export function createExplanationContract(input:{policy:typeof EXPLANATION_CONTRACT_VERSION;packet:FocusedExplanationResult;language?:'ko'|'ja'|'en'}):ExplanationContract;
+export function validateExplanationResponse(contract:ExplanationContract,response:unknown):ExplanationResponseValidation;
