@@ -9,3 +9,7 @@ Explicit `virtual-groups-v1-preview` policy, existing `sanming-gong-lu-gui-v1` c
 ## V45-3 concealed contacts
 
 Policy `virtual-concealed-v1-preview`, existing convention. Enumerate native five-combination correspondences with at least one hidden actor, separated by layer and position. Duan course transcription lists 寅丑, 午亥, 卯申; preserve as school contacts with actual hidden matches and other native relations, not transformation. 子遙巳祿 from 三命通會 卷六 is an ordered 甲子 day/hour candidate with symbolic 癸戊 and 丙辛 chain and separately observed contextual flags. No invented actors or confirmed formation. Other remote invitation variants deferred. Source edition collation incomplete.
+
+## V45-4 flying and reverse clash
+
+Policy `virtual-clash-v1-preview`. 三命通會 飛天祿馬 (庚子 壬子 辛亥 癸亥) and 倒沖祿 (丙午 丁巳) specify repeated day branches and symbolic officer in the opposite branch. Preserve repeated occurrences, season screen, visible officer/killing and wealth, binding/retention branch positions, literal filling and actual clash pairs separately. Two repetitions is a minimal editorial presence screen, not sufficient force. Hai-day seasonal variants and 丁巳/辛亥 exception remain unresolved; the exception is flagged, not adjudicated. Source sections identify the rules across volume numbering differences. No virtual force enters the chart. No personal fortune claims.

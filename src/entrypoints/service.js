@@ -126,3 +126,5 @@ export {VIRTUAL_BRANCHES_VERSION,VIRTUAL_BRANCHES_CONVENTION,listVirtualBranchRu
 export {VIRTUAL_GROUPS_VERSION,analyzeVirtualGroups,projectVirtualGroups} from '../features/service/virtual-groups-v1.js';
 
 export {VIRTUAL_CONCEALED_VERSION,analyzeVirtualConcealed,projectVirtualConcealed} from '../features/service/virtual-concealed-v1.js';
+
+export {VIRTUAL_CLASH_VERSION,listVirtualClashRules,analyzeVirtualClash,projectVirtualClash} from '../features/service/virtual-clash-v1.js';

@@ -406,6 +406,7 @@
         "UNIFIED_TOPIC_VERSION",
         "VIRTUAL_BRANCHES_CONVENTION",
         "VIRTUAL_BRANCHES_VERSION",
+        "VIRTUAL_CLASH_VERSION",
         "VIRTUAL_CONCEALED_VERSION",
         "VIRTUAL_GROUPS_VERSION",
         "WHOLE_CHART_PATTERNS_VERSION",
@@ -466,6 +467,7 @@
         "analyzeTemporalExplanationTimeline",
         "analyzeUnifiedExplanation",
         "analyzeVirtualBranches",
+        "analyzeVirtualClash",
         "analyzeVirtualConcealed",
         "analyzeVirtualGroups",
         "analyzeWholeChartPatterns",
@@ -507,6 +509,7 @@
         "listPillarImagery",
         "listSeasonalStemPatterns",
         "listVirtualBranchRules",
+        "listVirtualClashRules",
         "listWholeChartPatterns",
         "lookupNayin",
         "lookupXunVoid",
@@ -534,6 +537,7 @@
         "projectPillarImagery",
         "projectStemPerspectives",
         "projectVirtualBranches",
+        "projectVirtualClash",
         "projectVirtualConcealed",
         "projectVirtualGroups",
         "resolveComprehensiveTopicEvidence",
@@ -1021,7 +1025,10 @@
         "analyzeVirtualGroups",
         "projectVirtualGroups",
         "analyzeVirtualConcealed",
-        "projectVirtualConcealed"
+        "projectVirtualConcealed",
+        "listVirtualClashRules",
+        "analyzeVirtualClash",
+        "projectVirtualClash"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1121,7 +1128,10 @@
       "analyzeVirtualGroups",
       "projectVirtualGroups",
       "analyzeVirtualConcealed",
-      "projectVirtualConcealed"
+      "projectVirtualConcealed",
+      "listVirtualClashRules",
+      "analyzeVirtualClash",
+      "projectVirtualClash"
     ],
     "orchestration": [
       "routeExplanationQuestion",

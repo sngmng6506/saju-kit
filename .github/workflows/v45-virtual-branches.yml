@@ -22,5 +22,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test research/semantic-interpretation/virtual-branches-v1.test.mjs research/semantic-interpretation/virtual-groups-v1.test.mjs research/semantic-interpretation/virtual-concealed-v1.test.mjs research/semantic-interpretation/v41-capability-inventory.test.mjs test/architecture.test.mjs test/layout.test.mjs
+      - run: node --test research/semantic-interpretation/virtual-branches-v1.test.mjs research/semantic-interpretation/virtual-groups-v1.test.mjs research/semantic-interpretation/virtual-concealed-v1.test.mjs research/semantic-interpretation/virtual-clash-v1.test.mjs research/semantic-interpretation/v41-capability-inventory.test.mjs test/architecture.test.mjs test/layout.test.mjs
       - run: npx --yes --package typescript@5.9.3 tsc -p tsconfig.types.json
