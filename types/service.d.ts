@@ -365,3 +365,12 @@ export function listBodyUseContexts():BodyUseDefinition[];
 export function getBodyUseContext(id:BodyUseContextId):BodyUseDefinition|null;
 export function analyzeBodyUse(input:BodyUseOptions&{birth:BirthInput;birthBasis:BirthBasis}):BodyUseResult;
 export function projectBodyUse(result:ComprehensiveChartResult,options:BodyUseOptions):BodyUseResult;
+
+export const BODY_USE_REVIEW_VERSION:'body-use-review-v1-preview';
+export interface BodyUseReviewOptions extends Omit<BodyUseOptions,'policy'> {policy:typeof BODY_USE_REVIEW_VERSION}
+export interface BodyUsePressureReview {pressureEdgeId:string;paths:{kind:'protection'|'mediation';helperActorId:string;edgeIds:string[];effective:null}[];pathState:'observed'|'not-observed'|'undetermined';effectiveRecovery:null}
+export interface BodyUsePairReview {id:string;bodyActorId:string;useActorId:string;relation:StemPerspectiveRelation['elementRelation'];sharedPhysicalSlot:boolean;directEdgeId:string|null;comparison:Record<string,unknown>;bodySupportEdgeIds:string[];useSupportEdgeIds:string[];pressureEdgeIds:string[];pressureWithPathIds:string[];pressureWithoutObservedPathIds:string[];sourceCases:{id:'use-exceeds-body'|'body-use-opposition'|'body-use-stagnation';source:string;exampleScope:string;predicates:Record<string,unknown>;actualState:null}[];actualEffect:null}
+export interface BodyUseReviewScenario {id:string;assumption:string;bodyActorIds:string[];useActorIds:string[];pairIds:string[];conditionSatisfied:null;actualEffect:null}
+export interface BodyUseReviewResult {version:typeof BODY_USE_REVIEW_VERSION;convention:typeof BODY_USE_CONVENTION;status:BodyUseResult['status'];completeHour:boolean;selectedContextIds:BodyUseContextId[];body:BodyUseResult;profiles:Record<string,Record<string,unknown>>;pressureReviews:BodyUsePressureReview[];pairs:BodyUsePairReview[];contexts:{id:BodyUseContextId;status:BodyUseContext['status'];scenarios:BodyUseReviewScenario[];virtualCandidates:Record<string,unknown>[];obligations:BodyUseContext['obligations'];actualApplicability:null}[];darkSpirit:Record<string,unknown>|null;selectionAuthority:false;selectedContextId:null;selectedBody:null;selectedUse:null;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+export function analyzeBodyUseReview(input:BodyUseReviewOptions&{birth:BirthInput;birthBasis:BirthBasis}):BodyUseReviewResult;
+export function projectBodyUseReview(result:ComprehensiveChartResult,options:BodyUseReviewOptions):BodyUseReviewResult;

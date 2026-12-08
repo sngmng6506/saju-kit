@@ -23,3 +23,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Body/use contexts (V42-3 preview)
 
 `projectBodyUse(comprehensiveResult,{policy:BODY_USE_VERSION,convention:BODY_USE_CONVENTION})` exposes eight source-scoped 滴天髓 contexts, conditional native evidence and unresolved obligations without selecting a body or useful element. See [contract](docs/body-use-v1.md).
+
+### Conditional body/use functional review (V42-4 preview)
+
+`projectBodyUseReview(comprehensiveResult,{policy:BODY_USE_REVIEW_VERSION,convention:BODY_USE_CONVENTION})` connects conditional body/use scenarios to exact occurrence edges and protection paths, virtual transformation hypotheses and source-example predicates. See [contract](docs/body-use-review-v1.md).

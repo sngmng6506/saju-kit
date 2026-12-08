@@ -76,3 +76,5 @@ export {PALACE_STARS_VERSION,PALACE_STARS_CONVENTION,listPalaceStarDefinitions,a
 export {PALACE_STAR_KNOWLEDGE_VERSION,listPalaceStarKnowledge,getPalaceStarKnowledge,analyzePalaceStarKnowledge,projectPalaceStarKnowledge} from '../features/service/palace-star-knowledge-v1.js';
 
 export {BODY_USE_VERSION,BODY_USE_CONVENTION,listBodyUseContexts,getBodyUseContext,analyzeBodyUse,projectBodyUse} from '../features/service/body-use-v1.js';
+
+export {BODY_USE_REVIEW_VERSION,analyzeBodyUseReview,projectBodyUseReview} from '../features/service/body-use-review-v1.js';

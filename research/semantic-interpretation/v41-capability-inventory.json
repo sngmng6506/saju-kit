@@ -332,6 +332,7 @@
         "AUXILIARY_CYCLES_VERSION",
         "AUXILIARY_SERVICE_VERSION",
         "BODY_USE_CONVENTION",
+        "BODY_USE_REVIEW_VERSION",
         "BODY_USE_VERSION",
         "CHART_PAIR_SERVICE_VERSION",
         "CHART_SERVICE_VERSION",
@@ -381,6 +382,7 @@
         "analyzeAuxiliaryCycles",
         "analyzeAuxiliaryService",
         "analyzeBodyUse",
+        "analyzeBodyUseReview",
         "analyzeChartPairService",
         "analyzeChartService",
         "analyzeClassicalPatterns",
@@ -443,6 +445,7 @@
         "planExplanationRepair",
         "prepareInterpretation",
         "projectBodyUse",
+        "projectBodyUseReview",
         "projectPalaceStarKnowledge",
         "projectPalaceStars",
         "projectStemPerspectives",
@@ -599,7 +602,9 @@
         "listBodyUseContexts",
         "getBodyUseContext",
         "analyzeBodyUse",
-        "projectBodyUse"
+        "projectBodyUse",
+        "analyzeBodyUseReview",
+        "projectBodyUseReview"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -805,7 +810,9 @@
       "listBodyUseContexts",
       "getBodyUseContext",
       "analyzeBodyUse",
-      "projectBodyUse"
+      "projectBodyUse",
+      "analyzeBodyUseReview",
+      "projectBodyUseReview"
     ],
     "orchestration": [
       "routeExplanationQuestion",

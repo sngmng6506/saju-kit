@@ -43,6 +43,7 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 
 ## Interpretation and service contracts
 
+- [body-use-review-v1.md](../body-use-review-v1.md)
 - [body-use-v1.md](../body-use-v1.md)
 - [palace-star-knowledge-v1.md](../palace-star-knowledge-v1.md)
 - [palace-stars-v1.md](../palace-stars-v1.md)
