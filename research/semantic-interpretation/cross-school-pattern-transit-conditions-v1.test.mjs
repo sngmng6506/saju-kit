@@ -24,3 +24,28 @@ test('provisional scope does not invent actors',()=>{
  const r=analyzePatternTransitConditions({...opts,birthBasis:'provisional-chart',birth:{y:1990,m:3,d:15,hh:12,mm:0}});
  assert.deepEqual(r.candidates,[]);assert.deepEqual(r.frames[0].candidates,[]);assert.deepEqual(r.frames[0].arrivals,[]);
 });
+
+test('route exposure retains natal witnesses and exact rescue alternative dependencies',()=>{
+ let reviews=0,exposures=0;
+ for(let i=0;i<24;i++){
+ const r=analyzePatternTransitConditions({...opts,birth:{y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0}});
+ const f=r.frames[0],byActor=new Map(f.exposure.map(x=>[x.actorId,x])),arrivals=new Set(f.arrivals.map(a=>a.id));
+ assert.equal(byActor.size,r.natalActors.length);
+ for(const x of f.exposure){
+ assert.ok([...x.pressureArrivalIds,...x.supportArrivalIds,...x.combinationArrivalIds].every(id=>arrivals.has(id)));
+ assert.equal(x.actualRoleLoss,null);
+ if(x.reviewState==='exposure-observed')exposures++;
+ }
+ for(const c of f.candidates)for(const v of c.routeReviews){
+ const q=c.rules.find(x=>x.ruleId===v.ruleId),w=q.witnesses.find(x=>x.id===v.witnessId);
+ assert.equal(w.scope,'natal');
+ assert.deepEqual(v.exposedActorIds,v.actorIds.filter(id=>byActor.get(id).reviewState==='exposure-observed'));
+ for(const id of v.sameRuleArrivalAlternativeIds){
+ const a=q.witnesses.find(x=>x.id===id);assert.equal(a.scope,'arrival-assisted');
+ if(v.kind==='rescue')assert.equal(a.threatWitnessId,w.threatWitnessId);
+ }
+ assert.equal(v.actualFailure,null);reviews++;
+ }
+ }
+ assert.ok(reviews>0&&exposures>0);
+});

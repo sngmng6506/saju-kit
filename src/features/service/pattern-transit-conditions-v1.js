@@ -49,8 +49,8 @@ export function analyzePatternTransitConditions(input){
  const temporal=analyzeDynamicContacts({...input,policy:DYNAMIC_CONTACT_VERSION,convention:DYNAMIC_CONTACT_CONVENTION});
  const prior=analyzePatternPolicy({saju:chart,birthBasis:input.birthBasis,policy:'pattern-useful-element-v10'},10);
  const base={version:PATTERN_TRANSIT_CONDITIONS_VERSION,source:OUTCOME_SOURCE,status:temporal.status,completeHour:prior.completeHour,transitLayers:temporal.transitLayers,selectionAuthority:false,actualPatternChange:null,formed:null,broken:null,rescued:null,actualOutcome:null,limitations:['existing-structural-rule-registry-only','natal-anchors-fixed','visible-arrivals-only','transit-hidden-stems-not-role-participants','no-transit-strength-or-combination-effect','new-witness-not-effective-formation','no-new-family-selection','missing-layer-not-absence']};
- if(!prior.selection)return {...base,candidates:[],natalActors:[],frames:temporal.frames.map(f=>({target:f.target,status:f.status,layers:f.layers,missingLayers:f.missingLayers,arrivals:[],candidates:[],actualOutcome:null}))};
- const natalActors=prior.routeReview.occurrences.map(a=>({id:a.id,position:a.position,layer:a.layer,stem:a.stem,element:a.element,tenGod:a.tenGod,dayReference:a.dayReference,scope:'natal',transitLayer:null}));
+ if(!prior.selection)return {...base,candidates:[],natalActors:[],frames:temporal.frames.map(f=>({target:f.target,status:f.status,layers:f.layers,missingLayers:f.missingLayers,arrivals:[],candidates:[],exposure:[],actualOutcome:null}))};
+ const natalActors=prior.routeReview.occurrences.map(a=>({id:a.id,position:a.position,layer:a.layer,stem:a.stem,element:a.element,tenGod:a.tenGod,dayReference:a.dayReference,scope:'natal',transitLayer:null,rootPositions:a.layer==='visible'?unique(a.roots.map(r=>r.position)):[a.position]}));
  const byId=new Map(natalActors.map(a=>[a.id,a])),day=byId.get('visible:day');
  const candidates=prior.selection.candidates.flatMap(c=>{
  const rules=outcomeRules(c.family);if(!rules.length)return [];
@@ -73,15 +73,60 @@ export function analyzePatternTransitConditions(input){
  const arrivals=f.layers.filter(l=>l.pillar).map(l=>({id:'transit:'+l.id+':visible',position:null,layer:'visible',stem:l.pillar.stem,element:stemInfo(l.pillar.stem).element,tenGod:tenGodForStem(chart.pillars.day.stem,l.pillar.stem),dayReference:false,scope:'transit',transitLayer:l.id}));
  const complete=prior.completeHour&&!f.missingLayers.length&&f.status!=='unavailable';
  const actors=[...natalActors,...arrivals];
+ const exposure=observeRouteExposure(natalActors,arrivals,f.contacts,complete);
  const reviews=f.status==='unavailable'?[]:candidates.map(c=>{
  const all=enumerate(outcomeRules(c.family),actors,c.anchorIds.map(id=>byId.get(id)),day,available,complete);
  const rules=all.map(row=>{
  const baseline=c.rules.find(r=>r.ruleId===row.ruleId),natalIds=baseline.witnesses.map(w=>w.id),added=row.witnesses.filter(w=>w.scope==='arrival-assisted');
  return {...row,unresolvedConditions:baseline.unresolvedConditions,natalWitnessIds:natalIds,newWitnessIds:added.map(w=>w.id),newCondition:added.length?baseline.observed===false?'newly-observed':baseline.observed===true?'additional-witness':'arrival-observed-natal-unknown':complete?'not-observed':'unresolved'};
  });
- return {candidateId:c.candidateId,family:c.family,anchorIds:c.anchorIds,rules,formationCandidateRuleIds:rules.filter(r=>r.kind==='support'&&r.newWitnessIds.length).map(r=>r.ruleId),damageCandidateRuleIds:rules.filter(r=>r.kind==='damage'&&r.newWitnessIds.length).map(r=>r.ruleId),rescueCandidateRuleIds:rules.filter(r=>r.kind==='rescue'&&r.newWitnessIds.length).map(r=>r.ruleId),actualOutcome:null};
+ const routeReviews=reviewRouteExposure(rules,exposure,complete);
+ return {candidateId:c.candidateId,family:c.family,anchorIds:c.anchorIds,rules,routeReviews,formationCandidateRuleIds:rules.filter(r=>r.kind==='support'&&r.newWitnessIds.length).map(r=>r.ruleId),damageCandidateRuleIds:rules.filter(r=>r.kind==='damage'&&r.newWitnessIds.length).map(r=>r.ruleId),rescueCandidateRuleIds:rules.filter(r=>r.kind==='rescue'&&r.newWitnessIds.length).map(r=>r.ruleId),actualOutcome:null};
  });
- return {target:f.target,status:f.status,layers:f.layers,missingLayers:f.missingLayers,arrivals,candidates:reviews,actualOutcome:null};
+ return {target:f.target,status:f.status,layers:f.layers,missingLayers:f.missingLayers,arrivals,candidates:reviews,exposure,actualOutcome:null};
  });
  return {...base,natalActors,candidates,frames};
+}
+
+// Separate direct stem relations, root contacts and mere location context.
+// No exposure is allowed to erase a natal witness or confirm its failure.
+function observeRouteExposure(natal,arrivals,contacts,complete){
+ const disruptions=new Set(['branch.clash','branch.harm','branch.break','branch.punishmentCandidate','branch.mutualPunishment','branch.selfPunishment']);
+ return natal.map(a=>{
+ const pressure=[],support=[],combination=[],rootContacts=[];
+ for(const t of arrivals){
+ const r=elementRelation(t.element,a.element);
+ if(r.direction==='left-to-right'&&r.type==='control')pressure.push(t.id);
+ if(r.direction==='left-to-right'&&r.type==='generate')support.push(t.id);
+ if(a.layer==='visible'&&stemCombination(t.stem,a.stem))combination.push(t.id);
+ }
+ for(const c of contacts){
+ if(c.layer!=='branch'||!disruptions.has(c.type)&&!c.type.includes('Harmony'))continue;
+ const positions=a.rootPositions.filter(p=>c.slots.includes(p));
+ if(positions.length)rootContacts.push({contactId:c.id,kind:c.type,positions,requiredTransitLayers:c.requiredTransitLayers,scope:a.layer==='hidden'?'physical-branch-context':'natal-root-context',actualRootEffect:null});
+ }
+ const disruption=rootContacts.some(c=>disruptions.has(c.kind));
+ const exposed=!!(pressure.length||combination.length||disruption);
+ return {actorId:a.id,pressureArrivalIds:pressure,supportArrivalIds:support,combinationArrivalIds:combination,rootContacts,
+ reviewState:exposed?'exposure-observed':complete?'no-covered-exposure':'unresolved',actualRoleLoss:null,actualPreservation:null};
+ });
+}
+function reviewRouteExposure(rules,exposure,complete){
+ const byId=new Map(exposure.map(x=>[x.actorId,x]));
+ const rows=[];
+ for(const r of rules.filter(r=>r.kind==='support'||r.kind==='rescue')){
+ const existing=r.witnesses.filter(w=>w.scope==='natal'),newWitnesses=r.witnesses.filter(w=>w.scope==='arrival-assisted');
+ for(const w of existing){
+ // A rescue also contains the threat actors; exposure to the obstacle
+ // is not automatically injury to the protecting participant.
+ const protectedRoles=r.kind==='rescue'?Object.entries(w.roles).filter(([role])=>['helper','controller','target','day','food','wealth'].includes(role)&&role!=='obstacle'):Object.entries(w.roles);
+ const actorIds=unique(protectedRoles.map(([,id])=>id));
+ const exposedActorIds=actorIds.filter(id=>byId.get(id)?.reviewState==='exposure-observed');
+ const alternatives=newWitnesses.filter(x=>r.kind!=='rescue'||x.threatWitnessId===w.threatWitnessId);
+ rows.push({ruleId:r.ruleId,witnessId:w.id,kind:r.kind,actorIds,exposedActorIds,
+  reviewState:exposedActorIds.length?'exposure-observed':complete?'no-covered-exposure':'unresolved',
+  sameRuleArrivalAlternativeIds:alternatives.map(x=>x.id),actualFailure:null,actualReplacement:null});
+ }
+ }
+ return rows;
 }
