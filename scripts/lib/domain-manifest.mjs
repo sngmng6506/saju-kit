@@ -118,6 +118,7 @@ export const TEST_DOMAINS=Object.freeze(Object.fromEntries(Object.entries({
     "test/pattern-v10.test.mjs",
     "test/pattern-v2.test.mjs",
     "test/pattern-v3.test.mjs",
+    "test/ziping-transit-pattern.test.mjs",
     "test/pattern-v4.test.mjs",
     "test/pattern-v5.test.mjs",
     "test/pattern-v6.test.mjs",

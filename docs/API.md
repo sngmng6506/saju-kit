@@ -6,6 +6,7 @@
 - [만세력과 원국](#만세력과-원국)
 - [모듈별 분석](#모듈별-분석)
 - [용신 방법별 비교](#용신-방법별-비교)
+- [행운 성격·변격의 문헌 사례 조회](#행운-성격변격의-문헌-사례-조회)
 - [종합 해설과 주제별 근거](#종합-해설과-주제별-근거)
 - [궁성 진입·전입·도입](#궁성-진입전입도입)
 - [변궁 관찰](#변궁-관찰)
@@ -120,6 +121,27 @@ console.log(methods, climate, comparisons, decision.status);
 `matched`는 해당 조건의 관찰값이며, `null`은 판정에 필요한 근거가 없거나 경계에 걸렸음을 뜻합니다. `conditionResolved`는 조건의 적용 확정 여부를 별도로 표시합니다. 생시 미상과 잠정 명식에서는 각 방법의 `status`를 확인하세요.
 
 `comparisons`의 `overlap`과 `outsideBalanceCandidates`는 억부 후보와의 포함 관계입니다. `decision.status`는 판단 유보(`withheld`) 또는 근거 부족(`unavailable`)이며 최종 용신·희신·기신 값은 `null`입니다. [TypeScript 계약](../types/useful-element-authority-v4.d.ts) · [비교 정책과 근거](useful-element-five-method-v4.md)
+
+## 행운 성격·변격의 문헌 사례 조회
+
+`analyzeZipingTransitPattern`은 『자평진전』 「논행운성격변격」에서 **정화 일간·진월·임수 투출**을 전제로 한 정관격 사례를 조회하는 preview API입니다. 기준 시점의 대운은 기존 양력 연도 구간으로 찾습니다. [『자평진전』 원문](https://www.donglishuzhai.net/chapter/3739.html)
+
+```js
+import { analyzeZipingTransitPattern, ZIPING_TRANSIT_PATTERN_VERSION } from 'saju-kit/service';
+
+const result = analyzeZipingTransitPattern({
+  policy: ZIPING_TRANSIT_PATTERN_VERSION,
+  birth: { y: 1962, m: 4, d: 9, hh: 0, mm: 0 },
+  birthBasis: 'verified-chart',
+  gender: '남',
+  target: { y: 2000, m: 6, d: 15, hh: 12, mm: 0, timeBasis: 'UTC+09:00' },
+});
+console.log(result.natal?.renPositions, result.reviews?.change.status);
+```
+
+- `formation`은 대운 지지가 원국에 빠져 있던 신·자·진 중 하나를 채워 세 글자가 모두 관찰되는지를 보여줍니다. 원국에 세 글자가 이미 있으면 대운에 의한 완성은 `not-observed`입니다.
+- `change`는 대운 천간에 무토 상관이 보이는지 표시합니다. `counterevidence`는 같은 무토 대운에 원국 천간의 갑목이 있는지 보여줍니다. 지장간에만 갑목이 있으면 `unresolved`로 표시합니다.
+- 세 항목은 동시에 관찰될 수 있습니다. 생시 미상이나 대운 미조회 때 확인하지 못한 조건은 `unresolved`입니다. `actualPatternChange`와 `actualOutcome`은 `null`이며, `reviews`에서 문헌별 관찰 근거를 읽습니다.
 
 ## 종합 해설과 주제별 근거
 

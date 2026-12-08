@@ -430,6 +430,7 @@
         "VIRTUAL_SYNTHESIS_VERSION",
         "VIRTUAL_TIMELINE_VERSION",
         "WHOLE_CHART_PATTERNS_VERSION",
+        "ZIPING_TRANSIT_PATTERN_VERSION",
         "analyzeAuxiliaryCycles",
         "analyzeAuxiliaryService",
         "analyzeBodyUse",
@@ -509,6 +510,7 @@
         "analyzeVirtualSynthesis",
         "analyzeVirtualTimeline",
         "analyzeWholeChartPatterns",
+        "analyzeZipingTransitPattern",
         "bindCrossSchoolActor",
         "buildExplanationCoverage",
         "comprehensiveTopics",
@@ -1044,6 +1046,17 @@
       "limit": "source-specific roles, pair observations and group membership differences"
     },
     {
+      "id": "ziping-transit-pattern",
+      "label": "Ziping natal-pattern and decade source cases",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeZipingTransitPattern"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-decade-target",
+      "integration": "separate",
+      "limit": "Ding/Chen with visible Ren, water group, incoming Wu and natal Jia counterevidence"
+    },
+    {
       "id": "imagery",
       "label": "Classical imagery vocabulary",
       "entrypoint": "./service",
@@ -1339,6 +1352,9 @@
     "palaceEvidence": [
       "analyzeNatalPalaceEvidence",
       "selectPalaceTransitEvidence"
+    ],
+    "zipingTransitPattern": [
+      "analyzeZipingTransitPattern"
     ]
   },
   "gaps": [
