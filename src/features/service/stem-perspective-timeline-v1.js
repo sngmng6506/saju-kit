@@ -56,7 +56,7 @@ function review(anchor,m,index,complete){
 }
 function frame(r,natal,selected,catalog){
  const {calendar,daeun,status}=r;
- const base={target:calendar.target,calendar,daeun,status,availableLayers:[],arrivals:[],transitNodes:[],newEdges:[],newPaths:[],views:[],actualImpact:null};
+ const base={target:calendar.target,calendar,daeun,status,availableLayers:[],arrivals:[],transitNodes:[],newEdges:[],newPaths:[],pairs:[],branchGroups:null,views:[],actualImpact:null};
  if(!r.network)return base;
  const g=r.network;
  const index=makeIndex([...r.actors,...r.arrivals],[...g.natal.nodes,...g.transitNodes],[...g.natal.edges,...g.newEdges]);
@@ -75,7 +75,8 @@ function frame(r,natal,selected,catalog){
    ...paths,effectiveChange:null}};
  });
  const pathIds=new Set(views.flatMap(v=>v.change?[...v.change.newPathsForExistingThreatIds,...v.change.newPathsForNewThreatIds]:[]));
- return {...base,availableLayers,arrivals:r.arrivals,transitNodes:g.transitNodes,newEdges:g.newEdges,newPaths:r.pathChanges.newPaths.filter(p=>pathIds.has(p.id)),views};
+ const pairIds=new Set(views.flatMap(v=>v.pairIds));
+ return {...base,availableLayers,arrivals:r.arrivals,transitNodes:g.transitNodes,newEdges:g.newEdges,newPaths:r.pathChanges.newPaths.filter(p=>pathIds.has(p.id)),pairs:r.pairs.filter(p=>pairIds.has(p.id)),branchGroups:r.groups,views};
 }
 const layerPillar=(f,l)=>l==='daeun'?(f.daeun.band?f.daeun.band.stem+f.daeun.band.branch:null):f.calendar[l]?.pillar?.text??null;
 function transition(a,b){

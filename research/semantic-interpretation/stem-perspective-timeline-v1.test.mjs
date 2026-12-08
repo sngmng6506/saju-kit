@@ -21,7 +21,7 @@ test('native graph parity, natal invariance, exact tuple/layer oracle and path c
   }
   for(const f of r.frames){
    const old=analyzeReferenceTransitService({...input,policy:REFERENCE_TRANSIT_SERVICE_VERSION,target:f.target,referenceDetail:'full'});
-   assert.deepEqual(f.arrivals,old.arrivals);assert.deepEqual(f.newEdges,old.full.network.newEdges);assert.deepEqual(r.natal.graph,old.full.network.natal);
+   assert.deepEqual(f.arrivals,old.arrivals);assert.deepEqual(f.pairs,old.pairs);assert.deepEqual(f.branchGroups,old.full.groups);assert.ok(f.views.every(v=>v.pairIds.every(id=>f.pairs.some(p=>p.id===id))));assert.deepEqual(f.newEdges,old.full.network.newEdges);assert.deepEqual(r.natal.graph,old.full.network.natal);
    const actors=[...r.natal.actors,...f.arrivals],nodes=[...r.natal.graph.nodes,...f.transitNodes],edges=[...r.natal.graph.edges,...f.newEdges];
    const nodeBy=new Map(nodes.flatMap(n=>n.actorIds.map(id=>[id,n]))),byEdge=new Map(edges.map(e=>[key([e.from,e.to,e.type]),e])),edgeIds=new Set(edges.map(e=>e.id));
    for(const v of f.views){
@@ -74,7 +74,7 @@ test('restricted and missing hour; explicit scope and chronological targets',()=
  assert.equal(partial.status,'partial');assert.equal(partial.frames[0].views[0].available,false);assert.equal(partial.frames[0].daeun.status,'unavailable');
  const restricted=analyzeStemPerspectiveTimeline({...input,birthBasis:'provisional-chart'});
  assert.equal(restricted.status,'restricted');assert.equal(restricted.natal,null);
- for(const f of restricted.frames){assert.deepEqual(f.arrivals,[]);assert.deepEqual(f.views,[]);assert.deepEqual(f.newEdges,[]);}
+ for(const f of restricted.frames){assert.deepEqual(f.arrivals,[]);assert.deepEqual(f.views,[]);assert.deepEqual(f.newEdges,[]);assert.deepEqual(f.pairs,[]);assert.equal(f.branchGroups,null);}
  for(const t of restricted.transitions)assert.equal(t.status,'unavailable');
  for(const x of [{targets:[]},{targets:[target,target]},{targets:[targets[2],target]},{referencePositions:['month','month']},{target},{gender:'bad'}])assert.throws(()=>analyzeStemPerspectiveTimeline({...input,...x}));
  assert.throws(()=>analyzeStemPerspectiveTimeline({...input,targets:[{...target,timeBasis:undefined}]}),e=>e.code==='temporal-time-basis');
