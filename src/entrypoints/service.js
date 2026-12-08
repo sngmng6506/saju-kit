@@ -150,3 +150,5 @@ export {FLOW_ORIENTATION_VERSION,FLOW_ORIENTATION_CONVENTION,analyzeFlowOrientat
 export {FLOW_BOTTLENECK_VERSION,analyzeFlowBottleneck} from '../features/service/flow-bottleneck-v1.js';
 
 export {FLOW_CONFLICT_VERSION,analyzeFlowConflict} from '../features/service/flow-conflict-v1.js';
+
+export {FLOW_RECOVERY_VERSION,analyzeFlowRecovery} from '../features/service/flow-recovery-v1.js';

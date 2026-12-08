@@ -1,7 +1,9 @@
 import {observeWholeChartFlowEvidence} from './whole-chart-flow-evidence-v1.js';
 const key=(a,b,k)=>JSON.stringify([a,b,k]);
 export function observeWholeChartFlowRemedies(input){
- const evidence=observeWholeChartFlowEvidence(input);
+ return projectWholeChartFlowRemedies(observeWholeChartFlowEvidence(input));
+}
+export function projectWholeChartFlowRemedies(evidence){
  const base={version:'whole-chart-flow-remedies-v1-research',status:evidence.status,evidence,selectionAuthority:false,effectiveFlow:null,limitations:['control-contact-not-confirmed-obstruction','remedy-candidate-not-cancellation','same-endpoints-not-functional-equivalence','masked-slot-topology-not-counterfactual-chart','no-joint-remedy-feasibility','partial-absence-not-negative-evidence']};
  if(evidence.status==='restricted')return {...base,pressureReviews:[],endpointGroups:[]};
  const {flow}=evidence;

@@ -360,6 +360,7 @@
         "FLOW_EXPLANATION_VERSION",
         "FLOW_ORIENTATION_CONVENTION",
         "FLOW_ORIENTATION_VERSION",
+        "FLOW_RECOVERY_VERSION",
         "FOCUSED_EXPLANATION_VERSION",
         "FUNCTIONAL_PATTERNS_VERSION",
         "GEUNMYOHWASIL_TEACHING_AGE_SCHEME",
@@ -444,6 +445,7 @@
         "analyzeFlowConflict",
         "analyzeFlowExplanation",
         "analyzeFlowOrientation",
+        "analyzeFlowRecovery",
         "analyzeFocusedExplanation",
         "analyzeFunctionalPatterns",
         "analyzeGeunmyohwasil",
@@ -1089,7 +1091,8 @@
       "apis": [
         "analyzeFlowOrientation",
         "analyzeFlowBottleneck",
-        "analyzeFlowConflict"
+        "analyzeFlowConflict",
+        "analyzeFlowRecovery"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1206,7 +1209,8 @@
       "selectDynamicEvidence",
       "analyzeFlowOrientation",
       "analyzeFlowBottleneck",
-      "analyzeFlowConflict"
+      "analyzeFlowConflict",
+      "analyzeFlowRecovery"
     ],
     "orchestration": [
       "routeExplanationQuestion",
