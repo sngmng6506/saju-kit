@@ -154,3 +154,5 @@ export {FLOW_CONFLICT_VERSION,analyzeFlowConflict} from '../features/service/flo
 export {FLOW_RECOVERY_VERSION,analyzeFlowRecovery} from '../features/service/flow-recovery-v1.js';
 
 export {FLOW_TRANSIT_VERSION,analyzeFlowTransit} from '../features/service/flow-transit-v1.js';
+
+export {FLOW_SYNTHESIS_VERSION,analyzeFlowSynthesis,selectFlowEvidence} from '../features/service/flow-synthesis-v1.js';
