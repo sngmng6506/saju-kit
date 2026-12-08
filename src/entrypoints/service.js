@@ -27,3 +27,5 @@ export {analyzeMultiPerspectiveExplanation,MULTI_PERSPECTIVE_EXPLANATION_VERSION
 
 export {analyzePerspectiveSynthesisExplanation,PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION} from '../features/service/perspective-synthesis-explanation-v1.js';
 export {expandPerspectiveSynthesis} from '../features/service/perspective-compact-v1.js';
+
+export {analyzeUnifiedExplanation,restoreUnifiedTemporal,UNIFIED_EXPLANATION_VERSION} from '../features/service/unified-explanation-v1.js';

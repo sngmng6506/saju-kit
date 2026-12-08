@@ -348,3 +348,24 @@ tensions and linked recovery evidence. The decoder accepts trusted compact
 output from this API, including JSON round trips. Relative label changes are
 not competing judgments. No effective interference or rescue is inferred.
 No consumer migration or empirical validity claim.
+
+### Unified explanation (V35)
+
+```js
+import { analyzeUnifiedExplanation, restoreUnifiedTemporal, UNIFIED_EXPLANATION_VERSION } from 'saju-kit/service';
+const result = analyzeUnifiedExplanation({
+  birth: { y: 1990, m: 5, d: 15, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart',
+  gender: '남',
+  targets: [1, 6, 12].map(m => ({y:2026,m,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'})),
+  policy: UNIFIED_EXPLANATION_VERSION
+});
+const timeline = restoreUnifiedTemporal(result);
+```
+
+Omit targets for natal-only output. The chart contains native structure,
+natal preserves the V34 envelope, and optional temporal contains V32 data
+with identical shared fields referenced to natal by natalReferences.
+The trusted-output restoration helper reconstructs the V32 envelope.
+This is an evidence integration preview, not a prompt or new judgment.
+Validation pending; no consumer migration or empirical claim.

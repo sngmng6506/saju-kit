@@ -173,3 +173,9 @@ export interface ExpandedPerspectiveSynthesis extends PerspectiveSynthesisBase {
 export interface PerspectiveSynthesisExplanationResult extends Omit<MultiPerspectiveExplanationResult,'version'> {version:typeof PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION;synthesis:CompactPerspectiveSynthesis}
 export function analyzePerspectiveSynthesisExplanation(input:PerspectiveSynthesisExplanationInput):PerspectiveSynthesisExplanationResult;
 export function expandPerspectiveSynthesis(compact:CompactPerspectiveSynthesis):ExpandedPerspectiveSynthesis;
+
+export const UNIFIED_EXPLANATION_VERSION:'unified-explanation-v1-preview';
+export interface UnifiedExplanationInput extends Omit<PerspectiveSynthesisExplanationInput,'policy'> {policy:typeof UNIFIED_EXPLANATION_VERSION;targets?:TemporalInstant[]}
+export interface UnifiedExplanationResult {version:typeof UNIFIED_EXPLANATION_VERSION;scope:'integrated-native-evidence';chart:{pillars:ChartServiceResult['pillars'];completeHour:boolean;structure:Record<string,unknown>};natal:PerspectiveSynthesisExplanationResult;temporal:TemporalExplanationTimelineResult|null;natalReferences:{packet:(keyof InterpretationSynthesisServiceResult)[];sections:('compound'|'domainContext')[]};selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+export function analyzeUnifiedExplanation(input:UnifiedExplanationInput):UnifiedExplanationResult;
+export function restoreUnifiedTemporal(result:UnifiedExplanationResult):TemporalExplanationTimelineResult|null;
