@@ -43,10 +43,14 @@ test('summaries conserve witness coverage, every blocker, exact edges and recipr
    assert.deepEqual(link.uses.map(u=>u.role).sort(),e.kind==='generate'?['output','support']:['control','pressure']);
    counts.sharedRoles++;
   }
-  for(const link of s.sharedMotifEdges){
-   assert.equal(link.independentEvidence,false);assert.ok(link.uses.length>1);
-   for(const u of link.uses)assert.ok(raw.views.find(v=>v.position===u.position).motifs.find(m=>m.id===u.motifId).witnesses.some(w=>w.edgeIds.includes(link.edgeId)));
-   counts.sharedMotifEdges++;
+  const usage=new Map();
+  for(const v of raw.views)for(const m of v.motifs)for(const id of uniq(m.witnesses.flatMap(w=>w.edgeIds))){
+   if(!usage.has(id))usage.set(id,[]);usage.get(id).push(v.position+':'+m.id);
+  }
+  assert.deepEqual(s.sharedMotifEdgeIds,uniq([...usage].filter(([,u])=>u.length>1).map(([id])=>id)));
+  for(const id of s.sharedMotifEdgeIds){
+   const derived=s.views.flatMap(v=>v.motifs.filter(m=>m.evidenceGroups.some(g=>g.requiredEdgeIds.includes(id))).map(m=>v.position+':'+m.id));
+   assert.deepEqual(derived,usage.get(id));counts.sharedMotifEdges++;
   }
   counts.charts++;rawBytes.push(bytes(raw));summaryBytes.push(bytes(s));savings.push(1-bytes(s)/bytes(raw));
  }

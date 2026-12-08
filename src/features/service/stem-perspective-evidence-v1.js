@@ -21,7 +21,7 @@ export function summarizeStemPerspectives(source,{policy}={}){
  if(source?.version!==STEM_PERSPECTIVES_VERSION||policy!==STEM_PERSPECTIVE_EVIDENCE_VERSION)throw bad();
  const base={version:STEM_PERSPECTIVE_EVIDENCE_VERSION,sourceVersion:STEM_PERSPECTIVES_VERSION,status:source.status,completeHour:source.completeHour,canonicalReference:'day',selectedPositions:[...source.selectedPositions],
  selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:[...source.limitations,'editorial-guidance-not-classical-personality-doctrine','witness-group-summary-not-lossless-tuple-list','representative-first-not-best','edge-screen-not-confirmed-effect','same-edge-different-anchor-role-not-conflict','no-independent-vote-from-shared-evidence']};
- if(source.status==='restricted')return {...base,actors:[],edges:[],paths:[],views:[],pairs:[],sharedRoots:[],sharedEdgeRoles:[],sharedMotifEdges:[]};
+ if(source.status==='restricted')return {...base,actors:[],edges:[],paths:[],views:[],pairs:[],sharedRoots:[],sharedEdgeRoles:[],sharedMotifEdgeIds:[]};
  const byEdge=new Map(source.edges.map(e=>[e.id,e]));
  const edge=id=>{const e=byEdge.get(id);if(!e)throw bad();return e;};
  const usages=new Map(),motifUsage=new Map();
@@ -64,8 +64,9 @@ export function summarizeStemPerspectives(source,{policy}={}){
   return {...rest,reviewGuidance,review,coverage:{returnedMotifs:motifs.length,counts},motifs:rows};
  });
  const sharedEdgeRoles=[...usages].filter(([,rows])=>new Set(rows.map(r=>r.position)).size>1).map(([edgeId,uses])=>({edgeId,uses,independentEvidence:false,judgmentConflict:false}));
- const sharedMotifEdges=[...motifUsage].filter(([,uses])=>uses.size>1).map(([edgeId,uses])=>({edgeId,uses:[...uses.values()],independentEvidence:false}));
- return structuredClone({...base,actors:source.actors,edges:source.edges,paths:source.paths,views,pairs:source.pairs,sharedRoots:source.sharedRoots,sharedEdgeRoles,sharedMotifEdges});
+ // Motif memberships are already recoverable from every group's requiredEdgeIds.
+ const sharedMotifEdgeIds=unique([...motifUsage].filter(([,uses])=>uses.size>1).map(([edgeId])=>edgeId));
+ return structuredClone({...base,actors:source.actors,edges:source.edges,paths:source.paths,views,pairs:source.pairs,sharedRoots:source.sharedRoots,sharedEdgeRoles,sharedMotifEdgeIds});
 }
 // Consumer-facing bridge to the existing comprehensive topic workflow.
 // Optional canonical packet is kept separate, never treated as an
