@@ -5,6 +5,7 @@ on:
     paths:
       - 'src/**'
       - 'types/**'
+      - 'docs/**'
       - 'package.json'
       - 'scripts/audit-installed-comprehensive.mjs'
       - 'scripts/type-contract/comprehensive-consumer.mts'
