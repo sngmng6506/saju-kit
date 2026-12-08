@@ -1,12 +1,44 @@
 import assert from 'node:assert/strict';
+import {projectReferenceFunctionalContext} from './v33-reference-functional-context.mjs';
 import {analyzeDomainExplanation,DOMAIN_EXPLANATION_VERSION,analyzeChartService,CHART_SERVICE_VERSION} from 'saju-kit/service';
 import {projectReferenceRouteContext} from './v33-reference-route-context.mjs';
+const functional={direct:0,contextual:0,actorRoleLinks:0,sharedRoots:0,sharedRootUses:0,crossIndexRows:0};
 const counts={charts:0,ordinary:0,views:0,routes:0,bound:0,unbound:0,anchorRoles:0,relativeChanges:0,restricted:0};
 for(const y of [1980,1990,2000,2010,2020])for(const m of [1,4,7,10])for(const hh of [0,6,12,18]){
  const birth={y,m,d:15,hh,mm:0},birthBasis='verified-chart';
  const {packet}=analyzeDomainExplanation({birth,birthBasis,policy:DOMAIN_EXPLANATION_VERSION});
  const reference=analyzeChartService({birth,birthBasis,include:['reference'],policy:CHART_SERVICE_VERSION}).modules.reference;
  const p=projectReferenceRouteContext(packet,reference);
+ const f=projectReferenceFunctionalContext(packet,reference,p);
+ assert.equal(f.actualImpact,null);
+ for(const v of f.views){
+  if(!v.available)continue;
+  const prior=p.views.find(x=>x.position===v.position),native=reference.views.find(x=>x.position===v.position);
+  const c=v.context;
+  for(const k of ['generationReceived','controlReceived','generationGiven','controlGiven','peer'])assert.deepEqual(c[k],native.observations.groups[k].map(a=>a.actorId));
+  assert.deepEqual(c.roots,native.observations.roots);
+  assert.deepEqual(c.forceProfile,native.observations.forceProfile);
+  assert.deepEqual(c.pathIds,native.observations.pathIds);
+  for(const kind of ['direct','contextual']){
+   const actual=Object.values(c.routeGroups).flatMap(g=>g[kind]);
+   const expected=prior.routes.filter(r=>Boolean(r.anchorRoles.length)===(kind==='direct')).map(r=>r.routeId);
+   assert.deepEqual(new Set(actual),new Set(expected));assert.equal(actual.length,expected.length);
+   functional[kind]+=actual.length;
+  }
+  for(const [k,g] of Object.entries(c.routeGroups))for(const id of [...g.direct,...g.contextual]){
+   const row=prior.routes.find(r=>r.routeId===id);assert.equal(k,row.kind+':'+row.state);
+  }
+  const actual=Object.entries(c.actorGroups).flatMap(([relation,g])=>Object.entries(g).flatMap(([actorId,refs])=>refs.map(r=>JSON.stringify([relation,actorId,r.routeId,r.candidateId,r.role,r.kind,r.state]))));
+  const expected=prior.routes.flatMap(r=>r.participants.filter(x=>x.status==='bound').map(x=>JSON.stringify([x.relation,x.actorId,r.routeId,r.candidateId,x.role,r.kind,r.state])));
+  assert.deepEqual(actual.sort(),expected.sort());functional.actorRoleLinks+=actual.length;
+ }
+ for(const root of f.sharedRoots){const native=reference.graph.sharedRoots.find(r=>r.actorId===root.actorId);assert.deepEqual(root,native);assert.ok(root.uses.length>1);assert.equal(root.independentSupplyConfirmed,null);functional.sharedRoots++;functional.sharedRootUses+=root.uses.length;}
+ assert.deepEqual(f.routeCrossIndex.map(r=>r.routeId),packet.routes.map(r=>r.id));
+ for(const row of f.routeCrossIndex)for(const v of row.views){
+  const native=p.views.find(x=>x.position===v.position).routes.find(x=>x.routeId===row.routeId);
+  assert.deepEqual(v.anchorRoles,native.anchorRoles);assert.deepEqual(v.participantRelations,native.participants.map(({role,actorId,relation,relativeTenGod,canonicalTenGod,status})=>({role,actorId,relation,relativeTenGod,canonicalTenGod,status})));
+  functional.crossIndexRows++;
+ }
  counts.charts++;if(packet.status==='ordinary')counts.ordinary++;
  assert.equal(p.selectionAuthority,false);
  for(const v of p.views){
@@ -32,6 +64,6 @@ for(const y of [1980,1990,2000,2010,2020])for(const m of [1,4,7,10])for(const hh
 const birth={y:1990,m:5,d:15,hh:12,mm:0},birthBasis='provisional-chart';
 const {packet}=analyzeDomainExplanation({birth,birthBasis,policy:DOMAIN_EXPLANATION_VERSION});
 const reference=analyzeChartService({birth,birthBasis,include:['reference'],policy:CHART_SERVICE_VERSION}).modules.reference;
-assert.deepEqual(projectReferenceRouteContext(packet,reference).views,[]);counts.restricted++;
+assert.deepEqual(projectReferenceRouteContext(packet,reference).views,[]);assert.deepEqual(projectReferenceFunctionalContext(packet,reference,projectReferenceRouteContext(packet,reference)).views,[]);counts.restricted++;
 assert.ok(counts.ordinary>0&&counts.bound>0);
-console.log('V33_REFERENCE '+JSON.stringify(counts));
+console.log('V33_REFERENCE '+JSON.stringify({counts,functional}));
