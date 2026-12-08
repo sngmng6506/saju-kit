@@ -16,7 +16,7 @@ const separate=input=>{
 test('shared preparation preserves all three original module results exactly',()=>{
  let charts=0,partial=0,restricted=0,frames=0,patterns=0,derivedLinks=0;
  const combined=[],independent=[];
- const target={y:2026,m:6,d:15,hh:12,mm:0};
+ const target={y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'};
  for(let i=0;i<24;i++){
  const birth=birthFor(i);
  if(i%6===0){birth.hh=null;birth.mm=null;}
