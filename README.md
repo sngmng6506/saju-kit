@@ -443,3 +443,7 @@ No prompt or semantic validation; preview audit pending.
 ### Functional named patterns (V40-9 preview)
 
 `analyzeFunctionalPatterns({birth,birthBasis,policy:FUNCTIONAL_PATTERNS_VERSION})`, `listFunctionalPatterns()` and `getFunctionalPattern(id)` expose 14 ten-god motifs with distinct occurrence coexistence and exact candidate-scoped native route references. No new judgment or confirmed formation. See [contract](docs/functional-patterns-v1.md).
+
+### Named pattern literature (V40-10 preview)
+
+`listPatternLiterature()`, `getPatternLiterature(id)` and `PATTERN_LITERATURE_VERSION` from `saju-kit/service` provide source-scoped reviews of all 55 current named patterns, separating original catalog metadata, attested names, modern and editorial labels, selective excerpts, Korean glosses, historical evaluation and unresolved source conditions. See [contract](docs/pattern-literature-v1.md).
