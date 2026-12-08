@@ -39,7 +39,7 @@ kinship, strength, useful element and formation contracts unchanged.
 
 Validation: source example fixtures, 120 calendar charts, all ten day stems
 and twelve branches, exact occurrence/reference parity, restricted and
-missing hour, public projection parity. CI pending.
+missing hour, public projection parity. [CI 47991650274](https://github.com/sngmng6506/saju-kit/actions/runs/47991650274) passed: 120 charts, 10 missing-hour, 940 available palace cells, 1,770 occupant bindings, 108 subject correspondence differences, all 10 day stems and 12 branches. Source examples and targeted/inventory 4/4, architecture/layout 3/3 and TypeScript passed. Public inventory 12 entrypoints, 330 distinct symbols, 67 service functions. V41-4C release contract 47990973595 passed; its regression 47990973709 in_progress. V42-1 full regression 47991650260 not yet confirmed. No empirical personality validation or full source-method reconstruction.
 
 Next: original compositional 8x10 interpretive knowledge and exact native
 relationship evidence; then independently source-scope the eight body/use
