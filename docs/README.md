@@ -1,5 +1,9 @@
 # Documentation index
 
+[API guide / API 가이드](API.md) covers installation, input conventions, examples and all package entry points.
+
+## Maintainer references
+
 [Current architecture](../ARCHITECTURE.md) · [Active plan](../PLAN.md) · [Consumer contract](consumer-contract.md) · [Test workflow](../test/README.md).
 
 Canonical documents, research results and fixtures retain their existing paths. Domain catalogs link to them without duplicating specifications. A larger policy version does not imply production readiness or final selection authority.

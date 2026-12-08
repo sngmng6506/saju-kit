@@ -2,25 +2,7 @@
 
 ## Public workflow
 
-Pin an exact approved Git SHA. Package remains private, Git-only, ESM,
-Node >=18, no runtime package dependencies. Do not import internal src paths.
-
-```js
-import {
-  analyzeComprehensiveChart, COMPREHENSIVE_CHART_VERSION,
-  selectComprehensiveTopicEvidence, COMPREHENSIVE_TOPIC_VERSION,
-  resolveComprehensiveTopicEvidence
-} from 'saju-kit/service';
-const result = analyzeComprehensiveChart({
-  birth: {y: 1995, m: 5, d: 15, hh: 12, mm: 30},
-  birthBasis: 'verified-chart',
-  policy: COMPREHENSIVE_CHART_VERSION
-});
-const evidence = selectComprehensiveTopicEvidence(result, {
-  policy: COMPREHENSIVE_TOPIC_VERSION, topic: 'classical'
-});
-const first = resolveComprehensiveTopicEvidence(evidence, evidence.references[0].id);
-```
+See the [API guide](API.md) for Git SHA pinning and a runnable comprehensive-chart and topic-evidence workflow.
 
 Birth basis is caller-declared, not verified by this package. Missing hour:
 omit both hh and mm. Provisional: restricted; neutral chart remains available.

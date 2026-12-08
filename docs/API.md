@@ -1,0 +1,137 @@
+# saju-kit API 가이드
+
+만세력 계산부터 원국 관찰, 조건부 해석, 주제별 설명 근거 조회까지 용도에 맞는 API를 고르세요.
+
+- [설치](#설치)
+- [만세력과 원국](#만세력과-원국)
+- [모듈별 분석](#모듈별-분석)
+- [종합 해설과 주제별 근거](#종합-해설과-주제별-근거)
+- [전체 진입점](#전체-진입점)
+- [세부 계약과 기존 버전](#세부-계약과-기존-버전)
+
+## 설치
+
+Node.js 18 이상에서 ESM으로 사용합니다. TypeScript 사용 시 패키지에 포함된 선언을 사용하며, 모듈 선택의 리터럴 추론에는 TypeScript 5 이상이 필요합니다. 배포 방식은 Git 설치입니다. 연동할 기능을 검증한 **전체 커밋 SHA**를 고정하세요. [TypeScript 계약](public-types.md) · [소스 및 데이터 출처](source-provenance.md)
+
+```sh
+npm install 'github:sngmng6506/saju-kit#<검증한-전체-SHA>'
+```
+
+## 만세력과 원국
+
+```js
+import { getDayPillar, getSaju } from 'saju-kit/calendar';
+import { analyzeNatalStructure } from 'saju-kit/natal';
+
+const date = { y: 2000, m: 2, d: 9 };
+const day = getDayPillar(date);
+const chart = getSaju({ ...date, hh: 12, mm: 0 });
+const natal = analyzeNatalStructure({ saju: chart });
+
+console.log(day.text, chart.pillars, natal);
+```
+
+- **일주만 필요할 때**는 `getDayPillar({ y, m, d })`를 사용합니다. 양력 날짜와 자정 경계를 사용합니다.
+- **원국 전체**는 `getSaju(birth)`로 계산합니다. 결과에는 `pillars`, `solar`, `lunar`, `hourOmitted`가 있습니다. 양력이 기본값입니다. 한국 음력은 `calendar: 'lunar'`와 필요한 경우 `leapMonth: true`를 지정합니다.
+- **출생 범위**는 양력 환산 기준 1900~2100년입니다. 기본 시간대는 `Asia/Seoul`입니다. `Asia/Tokyo`는 1970~2100년의 양력 입력을 받으며, 반환되는 음력은 한국 달력 데이터 기준입니다.
+- **생시 미상**이면 `hh`와 `mm`를 함께 생략합니다. 계산 가능한 날짜에서는 `pillars.hour`가 `null`입니다. 시각이 필요한 절입일은 `time-required`, 23시대 입력은 `day-boundary` 오류가 발생합니다. 과거 한국 법정시 경계에서는 `clock-policy-open` 오류 또는 시주 생략이 발생할 수 있습니다.
+- **원국 관찰**은 `analyzeNatalStructure`로 오행·십신 등 구조를 조회하고, `analyzeNatalRelations`로 관계를 조회합니다. 일주 두 개의 관계는 `analyzeCompatibility({ left, right, scope: 'day' })`로 조회합니다. 결과는 전통 관계 신호로 제공됩니다.
+
+달력 입력 오류는 `SajuError.code`로 구분할 수 있습니다. [달력 데이터와 정책](domains/calendar.md) · [원국 관계 계약](extended-natal.md)
+
+## 모듈별 분석
+
+`analyzeSaju`는 한 번의 요청에서 필요한 분석을 선택하는 동기식 API입니다.
+
+```js
+import { analyzeSaju } from 'saju-kit/analysis';
+
+const result = analyzeSaju({
+  birth: { y: 2000, m: 2, d: 9, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart',
+  modules: ['natal', 'strength', 'pattern', 'usefulElement'],
+});
+
+console.log(result.chart.pillars);
+console.log(result.modules.strength.status, result.modules.strength.result);
+```
+
+`birthBasis`는 호출자가 알고 있는 명식의 확인 상태입니다. 독립적으로 확인된 입력에는 `verified-chart`를 사용하고 잠정 입력에는 `provisional-chart`를 사용합니다. 잠정 입력에는 제한된 근거가 제공됩니다. `modules`를 생략하면 원국 관찰만 요청하며, 원국 관찰만 요청할 때 `birthBasis` 기본값은 `provisional-chart`입니다. 그 외 모듈은 명시적인 `birthBasis`가 필요합니다.
+
+| 모듈 | 결과 | 추가 입력 |
+| --- | --- | --- |
+| `natal` | 원국 구조, 관계 및 맥락 | 없음 |
+| `strength` | 일반 명식의 조건부 강약 근거 | 없음 |
+| `pattern` | 격국 후보 및 조건별 근거 | 없음 |
+| `usefulElement` | 방법별 용신 후보와 판단 조건 | 없음 |
+| `transit` | 대운·세운 구간의 조건부 근거 | `gender`에 `'남'` 또는 `'여'`, `transit: { fromYear, toYear }` |
+| `temporal` | 지정 시점의 시간축 관찰 | `temporal: { target }`, 대상 시각에는 `timeBasis: 'UTC+09:00'` |
+| `shinsal` | 신살 대응 규칙 및 관찰 | 없음 |
+
+결과의 `chart`에서 원국을, `modules[이름]`에서 요청한 모듈의 `{ policy, status, result }`를 읽습니다. 생시가 없거나 근거가 부족하면 개별 상태와 `limitations`를 확인하세요. 해석 모듈은 조건부 근거를 제공하며 최종 격국·용신 선택이나 사건 예측은 지원 범위 밖입니다. [입력·출력과 시간축 계약](analysis-facade.md)
+
+## 종합 해설과 주제별 근거
+
+`analyzeComprehensiveChart`는 원국 해설, 보조 주기, 고전 격국 관찰을 함께 조회하는 **preview** API입니다. 화면이나 모델에 한 주제만 전달할 때는 같은 결과에서 근거 패킷을 만들 수 있습니다.
+
+```js
+import {
+  analyzeComprehensiveChart,
+  COMPREHENSIVE_CHART_VERSION,
+  selectComprehensiveTopicEvidence,
+  COMPREHENSIVE_TOPIC_VERSION,
+  resolveComprehensiveTopicEvidence,
+} from 'saju-kit/service';
+
+const result = analyzeComprehensiveChart({
+  birth: { y: 2000, m: 2, d: 9, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart',
+  policy: COMPREHENSIVE_CHART_VERSION,
+});
+
+const packet = selectComprehensiveTopicEvidence(result, {
+  topic: 'classical',
+  policy: COMPREHENSIVE_TOPIC_VERSION,
+});
+
+const [first] = packet.references;
+if (first) console.log(resolveComprehensiveTopicEvidence(packet, first.id));
+```
+
+- `result.modules`에서 `unified`, `cycles`, `classicalPatterns`를 읽습니다. `moduleStatuses`로 각 결과의 상태를 확인합니다.
+- 시기별 해설이 필요하면 `targets`에 시간순으로 정렬된 서로 다른 표본 시각을 1~120개 넣습니다. 각 시각에는 `timeBasis: 'UTC+09:00'`를 지정합니다. `cycleTarget`과 소운의 나이 순번 `age`는 개별 옵션입니다.
+- `classical`, `cycles`, `shinsal`, `wealth` 등 지원 주제는 `comprehensiveTopics`로 확인할 수 있습니다. 근거 ID는 해당 패킷에서만 해석합니다. 주제별 결과에는 선택 범위와 제한이 있으므로 누락을 부재 판정으로 사용하지 마세요.
+- 다른 시점이나 사람의 명식을 추측해 채우기보다 해당 시각이나 두 번째 명식을 명시해 요청하세요. 두 명식 비교는 `analyzeChartPairService`, 생시 후보 탐색은 `analyzeHourExploration`을 사용합니다.
+
+[종합 결과 계약](comprehensive-chart-v1.md) · [주제별 근거 계약](comprehensive-topic-v1.md) · [V41 검증 기록](v41-release-contract.md)
+
+## 전체 진입점
+
+표에 대표 함수와 해당 경로의 TypeScript 선언을 함께 연결했습니다. 선언에서 전체 함수 목록, 입력 형식, 반환 타입을 확인할 수 있습니다.
+
+| 가져오는 경로 | 용도 및 대표 API | 선언 |
+| --- | --- | --- |
+| `saju-kit` | 기존 루트 API와 버전별 연구 분석 | [index.d.ts](../types/index.d.ts) |
+| `saju-kit/calendar` | `getSaju`, `getDayPillar`, `lunarToSolar`, `solarToLunar`, `solarTermInstant` | [calendar.d.ts](../types/calendar.d.ts) |
+| `saju-kit/natal` | `analyzeNatalStructure`, `analyzeNatalRelations`, `analyzeCrossChartRelations`, `analyzeCompatibility` | [natal.d.ts](../types/natal.d.ts) |
+| `saju-kit/temporal` | `getWolun`, `getIlun`, `getTemporalPillars`, `analyzeTemporalContext` | [temporal.d.ts](../types/temporal.d.ts) |
+| `saju-kit/shinsal` | 독립적인 신살 관찰 · `analyzeShinsal` | [shinsal.d.ts](../types/shinsal.d.ts) |
+| `saju-kit/analysis` | 모듈 선택 분석과 시주 불확실성 · `analyzeSaju`, `analyzeHourUncertainty` | [analysis.d.ts](../types/analysis.d.ts) |
+| `saju-kit/movement-v6` | V6 대운·세운 이동 신호 · `getDaeun`, `analyzeMovementTimeline` | [movement-v6.d.ts](../types/movement-v6.d.ts) |
+| `saju-kit/interpretation` | 조건부 해석 preview · `analyzeInterpretation` | [interpretation.d.ts](../types/interpretation.d.ts) |
+| `saju-kit/knowledge` | 구조화된 해석과 지식 탐색 preview · `analyzeKnowledge`, `getTenGodMechanismNavigation` | [knowledge.d.ts](../types/knowledge.d.ts) |
+| `saju-kit/education` | 개념 검색·학습 경로와 명식 예시 preview · `getConcept`, `getLearningPath`, `analyzeEducation` | [education.d.ts](../types/education.d.ts) |
+| `saju-kit/hour-exploration` | 생시 후보와 설문용 구조 비교 preview · `analyzeHourExploration`, `analyzeHourThemeExploration` | [hour-exploration.d.ts](../types/hour-exploration.d.ts) |
+| `saju-kit/service` | 종합 명식, 근거 조회, 두 명식 비교, 설명 세션 preview | [service.d.ts](../types/service.d.ts) |
+
+기능에 필요한 서브패스를 사용하면 가져오는 범위를 줄일 수 있습니다. 기존 호출은 기존 패키지 경로와 정책 버전을 유지하고, 새 프로젝트에서 preview를 사용하면 해당 기능이 포함된 검증 SHA를 고정하세요. [패키지와 성능 기록](library-performance.md)
+
+## 세부 계약과 기존 버전
+
+- **천간별 시기 분석 preview** · `analyzeStemPerspectiveTimeline`은 시각 표본 1~120개에서 기준 천간별 도착 관계와 변화를 조회합니다. `STEM_PERSPECTIVE_TIMELINE_VERSION`을 지정하세요. [천간별 시기 분석 계약](stem-perspective-timeline-v1.md)
+- **팔궁 관찰 preview** · `analyzePalaceStars`로 명식에서 계산하거나 `projectPalaceStars`로 기존 종합 결과에서 조회합니다. `PALACE_STARS_VERSION`과 `PALACE_STARS_CONVENTION`을 명시하세요. [팔궁 관찰 계약](palace-stars-v1.md)
+
+- **시간축과 관계** · [시간축 관찰](temporal-context-v1.md) · [신살 관찰](shinsal-v1.md) · [이동수 V6](movement-v6.md)
+- **명식 서비스** · [두 명식 비교와 기존 서비스](chart-service-v1.md) · [생시 탐색과 가정 명식](hour-exploration-v1.md) · [지식 탐색](knowledge-navigation-v27.md)
+- **해설 근거 확장** · [설명 세션](service-orchestration-v23.md) · [근거 커버리지와 보완](explanation-coverage-v25.md) · [천간별 근거](stem-perspective-evidence-v1.md)
+- **버전 고정과 검증** · [기존 소비 앱 계약](consumer-contract.md) · [현재 검증 계획](../PLAN.md) · [연구·설계 문서 목록](README.md)
