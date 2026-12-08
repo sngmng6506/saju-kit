@@ -130,3 +130,5 @@ export {VIRTUAL_CONCEALED_VERSION,analyzeVirtualConcealed,projectVirtualConceale
 export {VIRTUAL_CLASH_VERSION,listVirtualClashRules,analyzeVirtualClash,projectVirtualClash} from '../features/service/virtual-clash-v1.js';
 
 export {VIRTUAL_TIMELINE_VERSION,analyzeVirtualTimeline} from '../features/service/virtual-timeline-v1.js';
+
+export {VIRTUAL_SYNTHESIS_VERSION,analyzeVirtualSynthesis,projectVirtualSynthesis,selectVirtualTarget} from '../features/service/virtual-synthesis-v1.js';

@@ -409,6 +409,7 @@
         "VIRTUAL_CLASH_VERSION",
         "VIRTUAL_CONCEALED_VERSION",
         "VIRTUAL_GROUPS_VERSION",
+        "VIRTUAL_SYNTHESIS_VERSION",
         "VIRTUAL_TIMELINE_VERSION",
         "WHOLE_CHART_PATTERNS_VERSION",
         "analyzeAuxiliaryCycles",
@@ -471,6 +472,7 @@
         "analyzeVirtualClash",
         "analyzeVirtualConcealed",
         "analyzeVirtualGroups",
+        "analyzeVirtualSynthesis",
         "analyzeVirtualTimeline",
         "analyzeWholeChartPatterns",
         "buildExplanationCoverage",
@@ -542,6 +544,7 @@
         "projectVirtualClash",
         "projectVirtualConcealed",
         "projectVirtualGroups",
+        "projectVirtualSynthesis",
         "resolveComprehensiveTopicEvidence",
         "resolveUnifiedEvidence",
         "restoreUnifiedTemporal",
@@ -553,6 +556,7 @@
         "selectIntegratedActorEvidence",
         "selectStemPerspectiveEvidence",
         "selectUnifiedTopicEvidence",
+        "selectVirtualTarget",
         "summarizeStemPerspectives",
         "unifiedExplanationTopics",
         "validateExplanationResponse"
@@ -1031,7 +1035,10 @@
         "listVirtualClashRules",
         "analyzeVirtualClash",
         "projectVirtualClash",
-        "analyzeVirtualTimeline"
+        "analyzeVirtualTimeline",
+        "analyzeVirtualSynthesis",
+        "projectVirtualSynthesis",
+        "selectVirtualTarget"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1135,7 +1142,10 @@
       "listVirtualClashRules",
       "analyzeVirtualClash",
       "projectVirtualClash",
-      "analyzeVirtualTimeline"
+      "analyzeVirtualTimeline",
+      "analyzeVirtualSynthesis",
+      "projectVirtualSynthesis",
+      "selectVirtualTarget"
     ],
     "orchestration": [
       "routeExplanationQuestion",

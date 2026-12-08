@@ -9,7 +9,7 @@ export const VIRTUAL_TIMELINE_VERSION='virtual-timeline-v1-preview';
 const layers=['daeun','seun','wolun','ilun'],positions=['year','month','day','hour'];
 const key=JSON.stringify;
 const bad=()=>new SajuError('virtual-timeline-input','허자 시간축 정책과 분석 시점을 확인해 주세요.');
-function candidates(natal,p){
+export function collectVirtualTimelineCandidates(natal,p){
  const concealed=natal.base,groups=concealed.base,branches=groups.base;
  const rows=[
  ...branches.candidates.map(c=>({id:'midpoint:'+c.id,kind:c.kind,branch:c.branch,anchors:c.positions,screen:'observed',binding:[],retention:[]})),
@@ -52,7 +52,7 @@ export function analyzeVirtualTimeline(input){
  const chart=getSaju(input.birth),p=chart.pillars;
  const natal=analyzeVirtualClash({birth:input.birth,birthBasis:input.birthBasis,policy:VIRTUAL_CLASH_VERSION,convention:input.convention});
  const birth={...chart.solar,hh:input.birth.hh??null,mm:input.birth.mm??null,calendar:'solar',timezone:input.birth.timezone??'Asia/Seoul'};
- const rows=natal.status==='restricted'?[]:candidates(natal,p);
+ const rows=natal.status==='restricted'?[]:collectVirtualTimelineCandidates(natal,p);
  const frames=targets.map(target=>frame(evaluateTemporalContext({chart,birth,birthBasis:input.birthBasis,target,gender:input.gender,policy:TEMPORAL_CONTEXT_VERSION}),rows,p,selected));
  return {version:VIRTUAL_TIMELINE_VERSION,convention:VIRTUAL_BRANCHES_CONVENTION,status:natal.status==='restricted'?'restricted':frames.some(f=>f.status!=='diagnostic')?'partial':'diagnostic',completeHour:natal.completeHour,transitLayers:[...selected],natal,candidates:rows,frames,transitions:frames.slice(1).map((f,i)=>transition(frames[i],f)),selectionAuthority:false,empiricallyValidated:false,actualImpact:null,
  limitations:['arrival-not-confirmed-filling-effect','half-group-completion-not-virtual-actor','duplicate-candidate-witnesses-not-independent','natal-unknown-hour-not-absence','missing-transit-layer-not-no-fill','binding-retention-not-effective','approximate-daeun-bands','sampled-not-continuous','no-event-prediction']};

@@ -6,3 +6,5 @@
 - [프로젝트 문서](docs/README.md) · 아키텍처, 데이터 출처, 테스트와 연구 기록
 
 Node.js 18 이상 · ESM · TypeScript 선언 포함 · Git으로 설치
+
+V45-6: `analyzeVirtualSynthesis` / `projectVirtualSynthesis` / `selectVirtualTarget` provide branch-keyed evidence groups, source references, pending-hour and unmet-repeat distinctions, concealed real actors, and optional sampled transit contacts for explanation consumers.

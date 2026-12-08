@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {analyzeVirtualTimeline,VIRTUAL_TIMELINE_VERSION,VIRTUAL_BRANCHES_CONVENTION} from 'saju-kit/service';
 import {getTemporalPillars} from '../../src/core/temporal-calendar.js';
-const opts={policy:VIRTUAL_TIMELINE_VERSION,convention:VIRTUAL_BRANCHES_CONVENTION,birthBasis:'verified-chart',targets:Array.from({length:12},(_,i)=>({y:2020+i,m:6,d:15,hh:12,mm:0})),transitLayers:['daeun','seun','wolun','ilun']};
+const opts={policy:VIRTUAL_TIMELINE_VERSION,convention:VIRTUAL_BRANCHES_CONVENTION,birthBasis:'verified-chart',targets:Array.from({length:12},(_,i)=>({y:2020+i,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'})),transitLayers:['daeun','seun','wolun','ilun']};
 test('60 charts and 12 years: literal arrival and all layer boundaries',()=>{
  let hits=0,nonvirtual=0,unknown=0;
  for(let i=0;i<60;i++){

@@ -17,3 +17,7 @@ Policy `virtual-clash-v1-preview`. 三命通會 飛天祿馬 (庚子 壬子 辛�
 ## V45-5 sampled filling and contact timeline
 
 Policy `virtual-timeline-v1-preview`. Reuse natal V45-1–4 and the native temporal context. Explicit ordered targets (1–120), selectable decade/year/month/day layers. Missing layer is unavailable, not a negative result. Distinguish existing natal filling, unknown-hour arrival, virtual target arrival and nonvirtual group completion. Retain source candidate IDs, all group occurrence witnesses, branch contacts with anchors and target, binding/retention clues, and sampled transitions. No automatic formation, cancellation, event prediction, or exact decade boundary. This is a structural extension of the source rules, not an exhaustive historical filling doctrine.
+
+## V45-6 synthesis
+
+Policy `virtual-synthesis-v1-preview`. One target per branch, exact underlying candidate details retained, shared anchor position sets grouped without independent evidence claims. Geometric screens, named rule screens, group arches, incomplete groups, pending hours and unmet repetitions are distinct. Only observed virtual screens are eligible for explanation as candidates; eligibility is not formation. Literal concealed actors and complete groups remain separate. Optional targets use the existing sampled timeline; pending gong rules have no temporal contacts because their required natal hour is unknown. The selector returns a defensive target-local packet. The V45-5 fixture now uses explicit UTC+09:00 timeBasis. No native engine changes.
