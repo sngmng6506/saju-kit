@@ -58,8 +58,8 @@ test('targeted real-calendar positive and missing-hour counterexample for shared
  let example=null;
  // Find a true calendar case where the *hour* branch alone supplies the
  // combination partner's Lu contact, and partner is in year/month.
- for(let i=0;i<1096&&!example;i++){
-  const d=new Date(Date.UTC(2024,0,1+i)),birth={y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),hh:12,mm:0};
+ for(let i=0;i<3653&&!example;i++)for(let hh=1;hh<24&&!example;hh+=2){
+  const d=new Date(Date.UTC(2020,0,1+i)),birth={y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),hh,mm:30};
   const p=getSaju(birth).pillars,partner=combines[p.day.stem];
   if(!['year','month'].some(k=>p[k].stem===partner))continue;
   if(lu[partner]!==p.hour.branch||!contact(p.day.branch,p.hour.branch))continue;
