@@ -8,3 +8,5 @@
 Node.js 18 이상 · ESM · TypeScript 선언 포함 · Git으로 설치
 
 V45-6: `analyzeVirtualSynthesis` / `projectVirtualSynthesis` / `selectVirtualTarget` provide branch-keyed evidence groups, source references, pending-hour and unmet-repeat distinctions, concealed real actors, and optional sampled transit contacts for explanation consumers.
+
+V46-1: `analyzeDynamicContacts` observes transit contacts on existing natal combinations and disruptions, with occurrence-specific endpoints and sampled changes. See [dynamic contact contract](docs/dynamic-contact-v1.md).

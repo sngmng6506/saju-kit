@@ -343,6 +343,8 @@
         "COMPREHENSIVE_TOPIC_VERSION",
         "DETAIL_CATALOG_VERSION",
         "DOMAIN_EXPLANATION_VERSION",
+        "DYNAMIC_CONTACT_CONVENTION",
+        "DYNAMIC_CONTACT_VERSION",
         "EXPLANATION_CONTRACT_VERSION",
         "EXPLANATION_COVERAGE_VERSION",
         "EXPLANATION_DATA_VERSION",
@@ -423,6 +425,7 @@
         "analyzeCompoundExplanation",
         "analyzeComprehensiveChart",
         "analyzeDomainExplanation",
+        "analyzeDynamicContacts",
         "analyzeFlowExplanation",
         "analyzeFocusedExplanation",
         "analyzeFunctionalPatterns",
@@ -1043,6 +1046,17 @@
       "inputScope": "single-natal",
       "integration": "optional",
       "limit": "ordered classical rules and editorial adjacent midpoint clues; no actual virtual actor or formation"
+    },
+    {
+      "id": "dynamic-contacts",
+      "label": "Dynamic natal contact observations",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeDynamicContacts"
+      ],
+      "inputScope": "single-natal",
+      "integration": "optional",
+      "limit": "sampled shared-endpoint topology; no actual activation or event timing"
     }
   ],
   "serviceFunctionGroups": {
@@ -1145,7 +1159,8 @@
       "analyzeVirtualTimeline",
       "analyzeVirtualSynthesis",
       "projectVirtualSynthesis",
-      "selectVirtualTarget"
+      "selectVirtualTarget",
+      "analyzeDynamicContacts"
     ],
     "orchestration": [
       "routeExplanationQuestion",

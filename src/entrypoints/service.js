@@ -132,3 +132,5 @@ export {VIRTUAL_CLASH_VERSION,listVirtualClashRules,analyzeVirtualClash,projectV
 export {VIRTUAL_TIMELINE_VERSION,analyzeVirtualTimeline} from '../features/service/virtual-timeline-v1.js';
 
 export {VIRTUAL_SYNTHESIS_VERSION,analyzeVirtualSynthesis,projectVirtualSynthesis,selectVirtualTarget} from '../features/service/virtual-synthesis-v1.js';
+
+export {DYNAMIC_CONTACT_VERSION,DYNAMIC_CONTACT_CONVENTION,analyzeDynamicContacts} from '../features/service/dynamic-contact-v1.js';
