@@ -12,7 +12,10 @@ export function palaceFromMonthHour(yearStem,monthOrdinal,hourBranch,kind){
 }
 export function analyzeMinggongShengong(input){
  if(!input||input.policy!==MINGGONG_SHENGONG_VERSION||!input.birth||!['verified-chart','provisional-chart'].includes(input.birthBasis))throw new SajuError('palace-input','명궁 신궁 정책과 출생 근거가 필요합니다.');
- const chart=getSaju(input.birth),p=chart.pillars;
+ return projectMinggongShengong(getSaju(input.birth),input);
+}
+export function projectMinggongShengong(chart,input){
+ const p=chart.pillars;
  const base={version:MINGGONG_SHENGONG_VERSION,selectionAuthority:false,actualOutcome:null,limitations:['month-basis-variants-not-source-adjudicated','lunar-leap-month-number-retained','year-stem-from-native-solar-year','shen-modern-convention-not-sanming-text','not-ziwei-palaces','no-judgment-effect']};
  if(input.birthBasis!=='verified-chart'||!p.hour)return {...base,status:'restricted',views:[],reason:input.birthBasis!=='verified-chart'?'provisional-chart':'hour-unavailable'};
  const views=[{id:'solar-term-month-v1',monthOrdinal:mod(BRANCHES.indexOf(p.month.branch)-2,12)+1,leap:null},{id:'lunar-numbered-month-v1',monthOrdinal:chart.lunar.month,leap:chart.lunar.leap}].map(v=>{

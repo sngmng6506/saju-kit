@@ -21,7 +21,10 @@ export function analyzeMultiGongmang(input){
  if(!input||input.policy!==MULTI_GONGMANG_VERSION||!input.birth||
  !['verified-chart','provisional-chart'].includes(input.birthBasis)||
  input.gender!==undefined&&!['남','여'].includes(input.gender))throw new SajuError('multi-gongmang-input','공망 정책과 출생 근거 및 운세 구분을 확인해 주세요.');
- const chart=getSaju(input.birth),p=validateNatalPillars(chart);
+ return projectMultiGongmang(getSaju(input.birth),input);
+}
+export function projectMultiGongmang(chart,input){
+ const p=validateNatalPillars(chart);
  const base={version:MULTI_GONGMANG_VERSION,canonicalReference:'day',completeHour:p.hour!==null,
  source:'https://taodial.com/zh-hant/learn/classics/san-ming-tong-hui/read/046/',
  selectionAuthority:false,empiricallyValidated:false,actualImpact:null,cancellationConfirmed:null,

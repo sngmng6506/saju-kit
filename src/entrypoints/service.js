@@ -45,3 +45,5 @@ export {analyzeMinggongShengong,MINGGONG_SHENGONG_VERSION} from '../features/aux
 export {analyzeMinorLuck,MINOR_LUCK_VERSION} from '../features/auxiliary/minor-luck-v1.js';
 
 export {analyzeMultiGongmang,lookupXunVoid,MULTI_GONGMANG_VERSION} from '../features/auxiliary/multi-gongmang-v1.js';
+
+export {analyzeAuxiliaryCycles,AUXILIARY_CYCLES_VERSION} from '../features/auxiliary/auxiliary-cycles-v1.js';

@@ -15,7 +15,11 @@ export function lookupNayin(pillar){
 const sources={nayin:'https://www.chenshupaipan.com/books/2/83.html',table:'https://cialloshushu.com/hant/tables/nayin.html',taiyuan:'https://zh.wikisource.org/zh-hant/三命通會_(四庫全書本)/卷02',shift:'https://www.mingyisidao.cn/zh-hant/classics/bazi/tracing-the-sources-of-destiny-theory/'};
 export function analyzeNayinTaiyuan(input){
  if(!input||input.policy!==NAYIN_TAIYUAN_VERSION||!input.birth||!['verified-chart','provisional-chart'].includes(input.birthBasis))throw new SajuError('nayin-taiyuan-input','납음 태원 정책과 출생 근거가 필요합니다.');
- const chart=getSaju(input.birth),p=validateNatalPillars(chart);
+ return projectNayinTaiyuan(getSaju(input.birth),input);
+}
+// Internal projection of a chart calculated from the same request.
+export function projectNayinTaiyuan(chart,input){
+ const p=validateNatalPillars(chart);
  const base={version:NAYIN_TAIYUAN_VERSION,sources:{...sources},completeHour:!!p.hour,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['nayin-not-stem-element','nayin-not-strength-input','taiyuan-not-medical-conception-date','civil-300-day-month-proxy-not-full-classical-reconstruction','no-convention-selection']};
  if(input.birthBasis==='provisional-chart')return {...base,status:'restricted',pillars:[],relations:[],taiyuan:[]};
  const pillars=Object.entries(p).filter(([,v])=>v).map(([position,v])=>({position,pillar:{...v},nayin:lookupNayin(v)}));

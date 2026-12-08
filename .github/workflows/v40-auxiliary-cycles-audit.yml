@@ -1,0 +1,27 @@
+name: V40 auxiliary cycles audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/features/auxiliary/**'
+      - 'src/entrypoints/service.js'
+      - 'types/service.d.ts'
+      - 'research/semantic-interpretation/auxiliary-cycles-v1.test.mjs'
+      - '.github/workflows/v40-auxiliary-cycles-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test research/semantic-interpretation/auxiliary-cycles-v1.test.mjs
+      - run: node --test research/semantic-interpretation/multi-gongmang-v1.test.mjs
+      - run: node research/semantic-interpretation/v40-nayin-taiyuan-audit.mjs
+      - run: node research/semantic-interpretation/v40-minggong-audit.mjs
+      - run: node research/semantic-interpretation/v40-minor-luck-audit.mjs
+      - run: node --test test/architecture.test.mjs

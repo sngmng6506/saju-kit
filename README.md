@@ -423,3 +423,7 @@ No prompt or semantic validation; preview audit pending.
 ### Multi-reference xun void (V40-4 preview)
 
 `lookupXunVoid(pillar)` and `analyzeMultiGongmang({birth,birthBasis,policy:MULTI_GONGMANG_VERSION,target?,gender?})` from `saju-kit/service` preserve the canonical day rule and separate year, month and hour structural views, directed and mutual contacts and optional sampled transit contacts. Missing evidence is null; no void cancellation or role removal. See [contract and validation](docs/multi-gongmang-v1.md).
+
+### Integrated symbolic auxiliary cycles (V40-5 preview)
+
+`analyzeAuxiliaryCycles({birth,birthBasis,policy:AUXILIARY_CYCLES_VERSION,age?,gender?,target?})` from `saju-kit/service` shares natal calendar calculation across six observation modules. Native envelopes and source variants remain intact; request-local links connect existing natal observations and derived pillars. Omitted age does not request minor luck. Target enables sampled gongmang transit only. See [contract](docs/auxiliary-cycles-v1.md); no native judgment rerun or combined score.
