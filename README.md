@@ -85,3 +85,5 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 `analyzeVirtualBranches` / `projectVirtualBranches` expose adjacent midpoint candidates, ten ordered classical Gong Lu / Gong Gui rules, filling, day-Xun void and contact observations. No virtual branch enters the natal force graph. See [contract](docs/virtual-branches-v1.md).
 
 `analyzeVirtualGroups` / `projectVirtualGroups` (V45-2) distinguish missing middle branch arch candidates, incomplete half groups and complete groups without introducing virtual actors.
+
+V45-3: `analyzeVirtualConcealed` / `projectVirtualConcealed` separate literal hidden-stem matches, three source-scoped Mangpai dark contacts, and the classical Zi Yao Si Lu invitation candidate.

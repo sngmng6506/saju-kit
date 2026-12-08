@@ -5,3 +5,7 @@ Explicit policy `virtual-branches-v1-preview` and convention `sanming-gong-lu-gu
 ## V45-2 group observation
 
 Explicit `virtual-groups-v1-preview` policy, existing `sanming-gong-lu-gui-v1` convention. The native three-harmony and seasonal definitions supply ordered members and associated element. Two observed members with a missing middle member give an editorial arch candidate; other missing members are incomplete-group observations only. All distinct occurrence combinations are retained and linked to matching V45-1 midpoint evidence. Complete groups never supply a virtual branch. Unknown birth hour does not establish absence. Missing-branch contacts and real anchor clashes are observations, not cancellation. The classical three-harmony source supports the group structure, not an automatic virtual actor doctrine.
+
+## V45-3 concealed contacts
+
+Policy `virtual-concealed-v1-preview`, existing convention. Enumerate native five-combination correspondences with at least one hidden actor, separated by layer and position. Duan course transcription lists 寅丑, 午亥, 卯申; preserve as school contacts with actual hidden matches and other native relations, not transformation. 子遙巳祿 from 三命通會 卷六 is an ordered 甲子 day/hour candidate with symbolic 癸戊 and 丙辛 chain and separately observed contextual flags. No invented actors or confirmed formation. Other remote invitation variants deferred. Source edition collation incomplete.
