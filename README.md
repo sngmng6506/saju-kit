@@ -71,3 +71,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Imagery day connections and common clues (V44-3B preview)
 
 `analyzeImageryRelationsV2` / `projectImageryRelationsV2` retain V1 results, add day-reference contacts within selected positions and group exact symbolic, canonical functional and elemental occurrences. Groups are editorial clues, not independent evidence or confirmed Mangpai interpretation. Hidden and visible layers are retained; the day self is excluded from functional grouping.
+
+### Composite imagery relations (V44-4 preview)
+
+`analyzeImageryComposition` / `projectImageryComposition` preserve V2 and expose surface generation/control, combinations, branch groups, Lu and overlapping clash evidence by occurrence. These are editorial structural composition candidates, not attested Huaxiang rules or selected composite images.

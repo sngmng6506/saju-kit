@@ -116,3 +116,5 @@ export {PILLAR_IMAGERY_VERSION,listPillarImagery,getPillarImagery,analyzePillarI
 export {IMAGERY_RELATIONS_VERSION,MANGPAI_IMAGERY_CONVENTION,analyzeImageryRelations,projectImageryRelations} from '../features/service/imagery-relations-v1.js';
 
 export {IMAGERY_RELATIONS_V2_VERSION,analyzeImageryRelationsV2,projectImageryRelationsV2} from '../features/service/imagery-relations-v2.js';
+
+export {IMAGERY_COMPOSITION_VERSION,analyzeImageryComposition,projectImageryComposition} from '../features/service/imagery-composition-v1.js';
