@@ -455,3 +455,7 @@ No prompt or semantic validation; preview audit pending.
 ### Comprehensive single-chart analysis (V41-2 preview)
 
 `analyzeComprehensiveChart({birth,birthBasis,policy:COMPREHENSIVE_CHART_VERSION})` from `saju-kit/service` composes unified explanation, auxiliary cycles and classical patterns with shared natal preparation. Optional `targets`, `cycleTarget` and `age` are explicit. See [contract](docs/comprehensive-chart-v1.md).
+
+### Comprehensive topic evidence (V41-3 preview)
+
+`selectComprehensiveTopicEvidence(result,{policy:COMPREHENSIVE_TOPIC_VERSION,topic:'classical'})` selects one of 14 evidence topics from a comprehensive chart, retaining native counterevidence, local references and exact shared-value storage. `resolveComprehensiveTopicEvidence(packet,id)` resolves a local reference. See [contract](docs/comprehensive-topic-v1.md).

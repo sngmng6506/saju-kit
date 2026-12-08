@@ -62,3 +62,5 @@ export {PATTERN_LITERATURE_VERSION,listPatternLiterature,getPatternLiterature} f
 export {CLASSICAL_PATTERNS_VERSION,analyzeClassicalPatterns,expandClassicalPatterns} from '../features/auxiliary/classical-patterns-v1.js';
 
 export {COMPREHENSIVE_CHART_VERSION,analyzeComprehensiveChart} from '../features/service/comprehensive-chart-v1.js';
+
+export {COMPREHENSIVE_TOPIC_VERSION,comprehensiveTopics,selectComprehensiveTopicEvidence,resolveComprehensiveTopicEvidence} from '../features/service/comprehensive-topic-v1.js';

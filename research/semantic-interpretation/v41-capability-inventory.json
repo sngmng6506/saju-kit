@@ -336,6 +336,7 @@
         "CLASSICAL_PATTERNS_VERSION",
         "COMPOUND_EXPLANATION_VERSION",
         "COMPREHENSIVE_CHART_VERSION",
+        "COMPREHENSIVE_TOPIC_VERSION",
         "DETAIL_CATALOG_VERSION",
         "DOMAIN_EXPLANATION_VERSION",
         "EXPLANATION_CONTRACT_VERSION",
@@ -399,6 +400,7 @@
         "analyzeUnifiedExplanation",
         "analyzeWholeChartPatterns",
         "buildExplanationCoverage",
+        "comprehensiveTopics",
         "createExplanationContract",
         "createExplanationSession",
         "createUnifiedEvidenceIndex",
@@ -422,10 +424,12 @@
         "lookupXunVoid",
         "planExplanationRepair",
         "prepareInterpretation",
+        "resolveComprehensiveTopicEvidence",
         "resolveUnifiedEvidence",
         "restoreUnifiedTemporal",
         "reviewExplanationCoverage",
         "routeExplanationQuestion",
+        "selectComprehensiveTopicEvidence",
         "selectUnifiedTopicEvidence",
         "unifiedExplanationTopics",
         "validateExplanationResponse"
@@ -700,7 +704,9 @@
         "selectUnifiedTopicEvidence",
         "createExplanationContract",
         "validateExplanationResponse",
-        "prepareInterpretation"
+        "prepareInterpretation",
+        "selectComprehensiveTopicEvidence",
+        "resolveComprehensiveTopicEvidence"
       ],
       "inputScope": "prepared-evidence",
       "integration": "separate",
@@ -757,7 +763,9 @@
       "planExplanationRepair",
       "createUnifiedEvidenceIndex",
       "resolveUnifiedEvidence",
-      "selectUnifiedTopicEvidence"
+      "selectUnifiedTopicEvidence",
+      "selectComprehensiveTopicEvidence",
+      "resolveComprehensiveTopicEvidence"
     ],
     "classical": [
       "listNamedPatterns",
@@ -786,8 +794,8 @@
     },
     {
       "id": "evidence-packet",
-      "status": "required",
-      "detail": "Cross-module references and LLM topic selection do not yet cover new cycles and classical rows."
+      "status": "implemented-pending-release-gate",
+      "detail": "V41-3 topic packet covers unified, cycles and classical evidence; final release gate pending."
     },
     {
       "id": "source-coverage",
