@@ -474,6 +474,8 @@ export type { PalaceCombinedTransitResult } from './palace-combined-transit.js';
 export {PALACE_TRANSIT_TIMELINE_VERSION, analyzePalaceTransitTimeline} from './palace-transit-timeline.js';
 export type { PalaceTransitTimelineResult, PalaceTransitTimelineTransition } from './palace-transit-timeline.js';
 export type { PalaceTransitContactChange, PalaceTransitTimelineChanges } from './palace-transit-timeline.js';
+export {PALACE_EVIDENCE_VERSION, analyzeNatalPalaceEvidence, selectPalaceTransitEvidence} from './palace-evidence.js';
+export type { PalaceEvidenceId, NatalPalaceEvidence, PalaceTransitEvidence } from './palace-evidence.js';
 
 export const IMAGERY_KNOWLEDGE_VERSION:'imagery-knowledge-v1-preview';
 export const IMAGERY_CONVENTION:'sanming-classical-symbols-v1';

@@ -15,6 +15,7 @@
 - [세운과 원국의 궁](#세운과-원국의-궁)
 - [대운과 세운의 궁성 관계 조회](#대운과-세운의-궁성-관계-조회)
 - [여러 시점의 궁성 타임라인 조회](#여러-시점의-궁성-타임라인-조회)
+- [궁 설명에 사용할 근거 조회](#궁-설명에-사용할-근거-조회)
 - [학파별 관찰 API](#학파별-관찰-api)
 - [전체 진입점](#전체-진입점)
 - [세부 계약과 기존 버전](#세부-계약과-기존-버전)
@@ -385,6 +386,40 @@ console.log(timeline.transitions[0].palaceChanges.annual.changes);
 비교 상태는 자료가 모두 있으면 `compared`, 생시 미상 등으로 일부 궁을 비교할 수 없으면 `partial`, 한쪽 시점에 해당 운의 관찰이 없으면 `unavailable`입니다. 비교할 수 없는 궁의 신호 차이는 `null`입니다. `beforeStatus`와 `afterStatus`는 각 시점의 관찰 상태를 보여줍니다. 옵션을 생략하거나 `false`로 지정하면 기본 응답 형식을 사용합니다.
 
 `palaceChanges`의 비교 범위는 운의 글자 하나와 원국 궁의 글자 하나 사이의 관계입니다. 방합·삼합 등 지지 그룹은 각 시점의 `annual.groupLinks`와 `decade.phases[].groupLinks`에서 읽고, 추가·제거가 필요하면 제품에서 두 시점의 그룹을 비교합니다.
+
+### 궁 설명에 사용할 근거 조회
+
+제품이나 LLM에 궁 하나의 설명 근거를 전달할 때 `analyzeNatalPalaceEvidence`와 `selectPalaceTransitEvidence`를 사용합니다. `palaceId`에는 `day-branch`처럼 기둥과 천간·지지 위치를 지정합니다.
+
+```js
+import {
+  analyzeNatalPalaceEvidence, analyzePalaceTransitTimeline, selectPalaceTransitEvidence,
+  PALACE_EVIDENCE_VERSION, PALACE_STARS_CONVENTION, PALACE_TRANSIT_TIMELINE_VERSION,
+} from 'saju-kit/service';
+
+const chart = {
+  birth: { y: 2000, m: 2, d: 9, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart',
+  convention: PALACE_STARS_CONVENTION,
+};
+const options = { palaceId: 'day-branch', policy: PALACE_EVIDENCE_VERSION };
+const natal = analyzeNatalPalaceEvidence({ ...chart, ...options, kinshipConvention: 'classical-male-chart' });
+const timeline = analyzePalaceTransitTimeline({
+  ...chart,
+  policy: PALACE_TRANSIT_TIMELINE_VERSION,
+  annualBasis: 'winter-solstice',
+  targets: [
+    { y: 2025, m: 12, d: 15, hh: 12, mm: 0, timeBasis: 'UTC+09:00' },
+    { y: 2026, m: 1, d: 15, hh: 12, mm: 0, timeBasis: 'UTC+09:00' },
+  ],
+});
+const change = selectPalaceTransitEvidence(timeline, { ...options, transitionIndex: 0 });
+console.log(natal.schoolPalace.starName, change.annual.contactStatus);
+```
+
+- 원국의 `schoolPalace`는 낭월 관례의 고정 궁 이름과 실제 글자의 십성을 담습니다. `kinship`의 `positionRoles`는 기둥 단위로 배속된 역할이며, `matchingOccupantIds`는 선택한 천간궁 또는 지지궁에 실제로 있는 후보 ID입니다. 육친 관례를 생략하면 `kinship.status`가 `convention-required`입니다.
+- 변화 조회의 `transitionIndex`는 0부터 시작하는 인접 시점의 순번입니다. `annual`과 `decade`에 해당 궁의 관계 차이와 참여 지지 그룹의 추가·제거가 담깁니다. 대운을 조회하려면 타임라인 생성 시 `gender`를 전달합니다.
+- 설명에는 조회 기준, 상태, `limitations`를 함께 사용합니다. `unchanged`는 비교한 관계가 유지됐다는 뜻이고, `unavailable`은 비교 자료가 부족하다는 뜻입니다. 그룹 변화는 관찰된 참여 조합의 차이입니다.
 
 ## 학파별 관찰 API
 

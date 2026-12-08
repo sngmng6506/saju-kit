@@ -394,6 +394,7 @@
         "PALACE_COMBINED_TRANSIT_VERSION",
         "PALACE_DECADE_TRANSIT_VERSION",
         "PALACE_ENTRY_VERSION",
+        "PALACE_EVIDENCE_VERSION",
         "PALACE_EXPLANATION_VERSION",
         "PALACE_PILLAR_PERIODS_VERSION",
         "PALACE_ROTATIONS_VERSION",
@@ -471,6 +472,7 @@
         "analyzeMultiGongmang",
         "analyzeMultiPerspectiveExplanation",
         "analyzeNamedPatterns",
+        "analyzeNatalPalaceEvidence",
         "analyzeNayinTaiyuan",
         "analyzePalaceAnnualTransit",
         "analyzePalaceChanges",
@@ -582,6 +584,7 @@
         "selectFlowEvidence",
         "selectImageryEvidence",
         "selectIntegratedActorEvidence",
+        "selectPalaceTransitEvidence",
         "selectStemPerspectiveEvidence",
         "selectUnifiedTopicEvidence",
         "selectVirtualTarget",
@@ -1022,6 +1025,18 @@
       "limit": "1 to 120 instants, adjacent sample comparisons, and opt-in palace pair signal differences"
     },
     {
+      "id": "palace-evidence",
+      "label": "Focused natal and transit palace evidence",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeNatalPalaceEvidence",
+        "selectPalaceTransitEvidence"
+      ],
+      "inputScope": "one-palace-and-natal-chart-or-adjacent-timeline-samples",
+      "integration": "separate",
+      "limit": "source-specific roles, pair observations and group membership differences"
+    },
+    {
       "id": "imagery",
       "label": "Classical imagery vocabulary",
       "entrypoint": "./service",
@@ -1295,6 +1310,10 @@
     ],
     "palaceTransitTimeline": [
       "analyzePalaceTransitTimeline"
+    ],
+    "palaceEvidence": [
+      "analyzeNatalPalaceEvidence",
+      "selectPalaceTransitEvidence"
     ]
   },
   "gaps": [
