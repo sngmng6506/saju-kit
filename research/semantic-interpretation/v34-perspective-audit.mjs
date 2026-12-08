@@ -1,10 +1,16 @@
 import assert from 'node:assert/strict';
+import {compactPerspectiveSynthesis,expandPerspectiveSynthesis} from './v34-perspective-compact.mjs';
 import {analyzeMultiPerspectiveExplanation,MULTI_PERSPECTIVE_EXPLANATION_VERSION} from 'saju-kit/service';
 import {projectPerspectiveSynthesis} from './v34-perspective-synthesis.mjs';
+const compression={expandedBytes:0,compactBytes:0,roundTrips:0};
+const bytes=x=>Buffer.byteLength(JSON.stringify(x));
 const counts={charts:0,pairs:0,pairRoutes:0,participantComparisons:0,relationChanges:0,tenGodChanges:0,sharedRootPairs:0,tensions:0,recoveries:0};
 for(const y of [1980,1990,2000,2010,2020])for(const m of [1,4,7,10])for(const hh of [0,6,12,18]){
  const result=analyzeMultiPerspectiveExplanation({birth:{y,m,d:15,hh,mm:0},birthBasis:'verified-chart',policy:MULTI_PERSPECTIVE_EXPLANATION_VERSION});
  const {packet,routeContext,functionalContext}=result,p=projectPerspectiveSynthesis(result);
+ const compact=compactPerspectiveSynthesis(result,p);
+ assert.deepEqual(expandPerspectiveSynthesis(JSON.parse(JSON.stringify(compact))),p);
+ compression.expandedBytes+=bytes(p);compression.compactBytes+=bytes(compact);compression.roundTrips++;
  counts.charts++;assert.equal(p.actualImpact,null);
  assert.equal(p.pairs.length,6);
  for(const pair of p.pairs){
@@ -37,5 +43,9 @@ const input={birth:{y:1990,m:5,d:15,hh:12,mm:0},birthBasis:'verified-chart',poli
 assert.equal(projectPerspectiveSynthesis(analyzeMultiPerspectiveExplanation({...input,referencePositions:['day']})).pairs.length,0);
 const restricted=projectPerspectiveSynthesis(analyzeMultiPerspectiveExplanation({...input,birthBasis:'provisional-chart'}));
 assert.deepEqual(restricted.pairs,[]);assert.deepEqual(restricted.tensions,[]);assert.deepEqual(restricted.recoveries,[]);
+for(const options of [{referencePositions:['day']},{referencePositions:['year','hour']},{birthBasis:'provisional-chart'}]){
+ const r=analyzeMultiPerspectiveExplanation({...input,...options}),p=projectPerspectiveSynthesis(r);
+ assert.deepEqual(expandPerspectiveSynthesis(compactPerspectiveSynthesis(r,p)),p);
+}
 assert.ok(counts.participantComparisons>0);
-console.log('V34_PERSPECTIVE '+JSON.stringify(counts));
+console.log('V34_PERSPECTIVE '+JSON.stringify({counts,compression}));
