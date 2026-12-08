@@ -354,6 +354,8 @@
         "HYPOTHETICAL_CHART_VERSION",
         "INTEGRATED_PERSPECTIVES_VERSION",
         "INTERPRETATION_SYNTHESIS_SERVICE_VERSION",
+        "MANGPAI_CONVENTION",
+        "MANGPAI_FOUNDATION_VERSION",
         "MINGGONG_SHENGONG_VERSION",
         "MINOR_LUCK_VERSION",
         "MULTI_GONGMANG_VERSION",
@@ -398,6 +400,7 @@
         "analyzeHypotheticalChart",
         "analyzeIntegratedPerspectives",
         "analyzeInterpretationSynthesisService",
+        "analyzeMangpaiFoundation",
         "analyzeMinggongShengong",
         "analyzeMinorLuck",
         "analyzeMultiGongmang",
@@ -431,6 +434,7 @@
         "getBodyUseContext",
         "getDetailConcept",
         "getFunctionalPattern",
+        "getMangpaiFoundationPolicy",
         "getNamedPattern",
         "getPalaceStarKnowledge",
         "getPatternLiterature",
@@ -452,6 +456,7 @@
         "projectBodyUse",
         "projectBodyUseReview",
         "projectIntegratedPerspectives",
+        "projectMangpaiFoundation",
         "projectPalaceStarKnowledge",
         "projectPalaceStars",
         "projectStemPerspectives",
@@ -768,6 +773,19 @@
       "inputScope": "prepared-evidence",
       "integration": "separate",
       "limit": "LLM calls and prompts remain consumer-owned"
+    },
+    {
+      "id": "mangpai",
+      "label": "맹파 빈주·체용·주공",
+      "entrypoint": "./service",
+      "apis": [
+        "getMangpaiFoundationPolicy",
+        "analyzeMangpaiFoundation",
+        "projectMangpaiFoundation"
+      ],
+      "inputScope": "single-natal",
+      "integration": "optional",
+      "limit": "explicit partition, conditional local roles; no confirmed work or full school"
     }
   ],
   "serviceFunctionGroups": {
@@ -825,7 +843,10 @@
       "projectBodyUse",
       "analyzeBodyUseReview",
       "projectBodyUseReview",
-      "analyzeBodyUseTimeline"
+      "analyzeBodyUseTimeline",
+      "getMangpaiFoundationPolicy",
+      "analyzeMangpaiFoundation",
+      "projectMangpaiFoundation"
     ],
     "orchestration": [
       "routeExplanationQuestion",

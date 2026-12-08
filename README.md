@@ -35,3 +35,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Sampled temporal body/use (V42-6 preview)
 
 `analyzeBodyUseTimeline` preserves natal body/use candidates and observes selected daeun/seun/wolun/ilun arrival edges and graph-level protection/mediation paths at explicit targets. See [contract](docs/body-use-timeline-v1.md).
+
+### Mangpai role structure (V43-1 preview)
+
+`analyzeMangpaiFoundation` / `projectMangpaiFoundation` require an explicit host/guest partition, preserving conditional body/use roles and directed native edges. See [contract](docs/mangpai-foundation-v1.md).

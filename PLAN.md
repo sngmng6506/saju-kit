@@ -4895,3 +4895,7 @@ See [capability inventory and integration scope](docs/v41-integration-scope.md).
 ## V42 source-scoped extensions before final freeze
 
 V42-1 eight-palace convention and occurrence binding; V42-2 palace-star knowledge and functional evidence; V42-3 body/use source contexts; V42-4 conditional candidate review; V42-5 separate-scope integration; V42-6 sampled temporal context. Preserve canonical engine and existing consumers. See [V42-1 scope](docs/palace-stars-v1.md).
+
+## V43 Mangpai extensions
+
+V43-1 explicit host/guest and body/use role structure; V43-2 work templates and consistent role assignments; V43-3 virtual/real, Lu and tomb; V43-4 aligned/opposed configurations and temporal work. Independent source-scoped policy, no canonical judgment changes. See [foundation](docs/mangpai-foundation-v1.md).
