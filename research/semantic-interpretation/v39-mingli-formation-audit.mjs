@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import {observeMingliFormation} from './mingli-formation-v1.mjs';
 import {getSaju} from 'saju-kit';
-const n={charts:0,restricted:0,one:0,two:0,earthPartial:0,hiddenAdmixture:0};
+const n={charts:0,calendarPartial:0,restricted:0,one:0,two:0,earthPartial:0,hiddenAdmixture:0};
 for(let i=0;i<360;i++){
  const birth={y:1963+(i*17)%59,m:1+(i*7)%12,d:2+(i*11)%25,hh:(i*5+3)%23,mm:(i*13+7)%60};
  const r=observeMingliFormation({birth,birthBasis:'verified-chart'});
+ if(r.status==='restricted'){assert.equal(getSaju(birth).pillars.hour,null);n.calendarPartial++;continue;}
  assert.equal(Object.values(r.two.counts).reduce((a,b)=>a+b),8);assert.equal(r.two.structuralCandidate,Object.values(r.two.counts).filter(x=>x===4).length===2);
  assert.equal(r.one.structuralCandidate,r.one.patterns.some(g=>g.scope!=='not-observed'));assert.equal(r.actualFormation,null);
  n.charts++;n.one+=Number(r.one.structuralCandidate);n.two+=Number(r.two.structuralCandidate);n.earthPartial+=r.one.patterns.filter(g=>g.scope==='earth-partial-review').length;n.hiddenAdmixture+=Number(r.two.structuralCandidate&&r.two.hiddenOtherElements.length>0);
