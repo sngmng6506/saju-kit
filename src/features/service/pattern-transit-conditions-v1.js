@@ -187,7 +187,7 @@ export function analyzePatternTransitConditions(input){
  const temporal=analyzeDynamicContacts({...input,policy:DYNAMIC_CONTACT_VERSION,convention:DYNAMIC_CONTACT_CONVENTION});
  const prior=analyzePatternPolicy({saju:chart,birthBasis:input.birthBasis,policy:'pattern-useful-element-v10'},10);
  const base={version:PATTERN_TRANSIT_CONDITIONS_VERSION,source:OUTCOME_SOURCE,status:temporal.status,completeHour:prior.completeHour,transitLayers:temporal.transitLayers,selectionAuthority:false,actualPatternChange:null,formed:null,broken:null,rescued:null,actualOutcome:null,limitations:['existing-structural-rule-registry-only','natal-anchors-fixed','visible-arrivals-only','transit-hidden-stems-not-role-participants','no-transit-strength-or-combination-effect','new-witness-not-effective-formation','no-new-family-selection','missing-layer-not-absence']};
- if(!prior.selection)return {...base,candidates:[],natalActors:[],frames:temporal.frames.map(f=>({target:f.target,status:f.status,layers:f.layers,missingLayers:f.missingLayers,arrivals:[],candidates:[],exposure:[],changeReview:null,actualOutcome:null}))};
+ if(!prior.selection)return {...base,candidates:[],natalActors:[],frames:temporal.frames.map(f=>({target:f.target,status:f.status,layers:f.layers,missingLayers:f.missingLayers,arrivals:[],candidates:[],exposure:[],rootContactEvidence:[],changeReview:null,actualOutcome:null}))};
  const natalActors=prior.routeReview.occurrences.map(a=>({id:a.id,position:a.position,layer:a.layer,stem:a.stem,element:a.element,tenGod:a.tenGod,dayReference:a.dayReference,scope:'natal',transitLayer:null,rootPositions:a.layer==='visible'?unique(a.roots.map(r=>r.position)):[a.position]}));
  const byId=new Map(natalActors.map(a=>[a.id,a])),day=byId.get('visible:day');
  const candidates=prior.selection.candidates.flatMap(c=>{
@@ -212,6 +212,8 @@ export function analyzePatternTransitConditions(input){
  const complete=prior.completeHour&&!f.missingLayers.length&&f.status!=='unavailable';
  const actors=[...natalActors,...arrivals];
  const exposure=observeRouteExposure(natalActors,arrivals,f.contacts,complete);
+ const rootContactIds=new Set(exposure.flatMap(e=>e.rootContacts.map(c=>c.contactId)));
+ const rootContactEvidence=f.contacts.filter(c=>rootContactIds.has(c.id));
  const reviews=f.status==='unavailable'?[]:candidates.map(c=>{
  const all=enumerate(outcomeRules(c.family),actors,c.anchorIds.map(id=>byId.get(id)),day,available,complete);
  const rules=all.map(row=>{
@@ -221,7 +223,7 @@ export function analyzePatternTransitConditions(input){
  const routeReviews=reviewRouteExposure(rules,exposure,complete);
  return {candidateId:c.candidateId,family:c.family,anchorIds:c.anchorIds,rules,routeReviews,conditionAssessment:assessConditions(rules,routeReviews,available,complete,prior.completeHour),formationCandidateRuleIds:rules.filter(r=>r.kind==='support'&&r.newWitnessIds.length).map(r=>r.ruleId),damageCandidateRuleIds:rules.filter(r=>r.kind==='damage'&&r.newWitnessIds.length).map(r=>r.ruleId),rescueCandidateRuleIds:rules.filter(r=>r.kind==='rescue'&&r.newWitnessIds.length).map(r=>r.ruleId),actualOutcome:null};
  });
- return {target:f.target,status:f.status,layers:f.layers,missingLayers:f.missingLayers,arrivals,candidates:reviews,exposure,changeReview:f.status==='unavailable'?null:connectChangeReview(observeChangeCandidates(chart,prior.selection,f,complete),reviews,natalActors,arrivals,complete),actualOutcome:null};
+ return {target:f.target,status:f.status,layers:f.layers,missingLayers:f.missingLayers,arrivals,candidates:reviews,exposure,rootContactEvidence,changeReview:f.status==='unavailable'?null:connectChangeReview(observeChangeCandidates(chart,prior.selection,f,complete),reviews,natalActors,arrivals,complete),actualOutcome:null};
  });
  return {...base,natalActors,candidates,frames};
 }
@@ -290,12 +292,16 @@ export function selectPatternTransitEvidence(result,query){
  const focused=candidateId!==undefined||changeId!==undefined;
  const actorIds=new Set(candidates.flatMap(c=>[...c.anchorIds,...c.rules.flatMap(r=>r.witnesses.flatMap(w=>Object.values(w.roles)))]));
  const exposure=f.exposure.filter(e=>!focused||actorIds.has(e.actorId));
+ const rootIds=new Set(exposure.flatMap(e=>e.rootContacts.map(c=>c.contactId)));
+ const rootContactEvidence=(f.rootContactEvidence??[]).filter(c=>rootIds.has(c.id));
+ const resolvedRootIds=new Set(rootContactEvidence.map(c=>c.id));
+ const rootContactEvidenceComplete=[...rootIds].every(id=>resolvedRootIds.has(id));
  // All actual actors are retained as a compact frame context; exposure
  // selection is explicit and root contact IDs are native references.
  return structuredClone({version:result.version,query:{frameIndex,...(candidateId===undefined?{}:{candidateId}),...(changeId===undefined?{}:{changeId}),includeScenarios},
  status:f.status,analysisStatus:result.status,target:f.target,completeHour:result.completeHour,source:result.source,transitLayers:result.transitLayers,layers:f.layers,missingLayers:f.missingLayers,
  candidates:reviews,changeReview:f.changeReview?{...f.changeReview,candidates:selectedChanges,branchClashes:focused?[...new Map(selectedChanges.flatMap(x=>x.branchClashes).map(c=>[key(c),c])).values()]:f.changeReview.branchClashes}:null,
- evidence:{natalActors:result.natalActors,arrivals:f.arrivals,exposure},
+ evidence:{natalActors:result.natalActors,arrivals:f.arrivals,exposure,rootContactEvidence,rootContactEvidenceComplete},
  selectionAuthority:false,actualPatternChange:null,formed:null,broken:null,rescued:null,actualOutcome:null,
- limitations:[...result.limitations,'frame-local-projection','unselected-records-not-negative-evidence','root-contact-ids-native-references','all-actors-context-not-all-participants','scenarios-optional']});
+ limitations:[...result.limitations,'frame-local-projection','unselected-records-not-negative-evidence',...(rootContactEvidenceComplete?[]:['root-contact-source-records-missing']),'all-actors-context-not-all-participants','scenarios-optional']});
 }

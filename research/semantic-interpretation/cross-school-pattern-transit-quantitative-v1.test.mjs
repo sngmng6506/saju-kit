@@ -27,9 +27,12 @@ test('V49 quantitative audit: 120 charts and 240 frame projections',()=>{
  const q=timed('fullSelect',()=>selectPatternTransitEvidence(r,{frameIndex}));
  assert.deepEqual(q.candidates,f.candidates.map(c=>{const {scenarios,...conditionAssessment}=c.conditionAssessment;return {...c,conditionAssessment};}));
  assert.deepEqual(q.changeReview,f.changeReview);
- assert.deepEqual(q.evidence,{natalActors:r.natalActors,arrivals:f.arrivals,exposure:f.exposure});
+ assert.deepEqual(q.evidence,{natalActors:r.natalActors,arrivals:f.arrivals,exposure:f.exposure,rootContactEvidence:f.rootContactEvidence,rootContactEvidenceComplete:true});
  expectedWitnesses+=witnessCount(f.candidates);selectedWitnesses+=witnessCount(q.candidates);
  expectedChangeRefs+=refs(f.changeReview?.candidates??[]).length;selectedChangeRefs+=refs(q.changeReview?.candidates??[]).length;
+ const rootIds=new Set(q.evidence.exposure.flatMap(e=>e.rootContacts.map(c=>c.contactId)));
+ assert.deepEqual(new Set(q.evidence.rootContactEvidence.map(c=>c.id)),rootIds);
+ assert.equal(q.evidence.rootContactEvidence.length,rootIds.size);
  const actors=new Set([...q.evidence.natalActors,...q.evidence.arrivals].map(a=>a.id));
  for(const c of q.candidates){
  const witnesses=c.rules.flatMap(r=>r.witnesses),ids=new Set(witnesses.map(w=>w.id));
@@ -42,6 +45,9 @@ test('V49 quantitative audit: 120 charts and 240 frame projections',()=>{
  const candidateId=f.candidates[0].candidateId,focus=timed('focusSelect',()=>selectPatternTransitEvidence(r,{frameIndex,candidateId}));
  assert.deepEqual(focus.candidates,q.candidates.filter(c=>c.candidateId===candidateId));
  assert.deepEqual(focus.changeReview?.candidates??[],(f.changeReview?.candidates??[]).filter(x=>x.patternReviews.some(p=>p.candidateId===candidateId&&related(p))).map(x=>({...x,patternReviews:x.patternReviews.filter(p=>p.candidateId===candidateId)})));
+ const focusedRootIds=new Set(focus.evidence.exposure.flatMap(e=>e.rootContacts.map(c=>c.contactId)));
+ assert.deepEqual(focus.evidence.rootContactEvidence,f.rootContactEvidence.filter(c=>focusedRootIds.has(c.id)));
+ assert.equal(focus.evidence.rootContactEvidenceComplete,true);
  const size=bytes(focus);m.focusBytes.push(size);m.focusReduction.push(1-size/sourceBytes);focusedFrames++;
  }
  }
@@ -69,4 +75,30 @@ test('selection contract, exact change focus, optional scenarios and copy isolat
  for(const query of [{frameIndex:-1},{frameIndex:2},{frameIndex:0,unknown:1},{frameIndex:0,includeScenarios:'yes'},{frameIndex:0,candidateId:''}])assert.throws(()=>selectPatternTransitEvidence(r,query),{code:'pattern-transit-evidence-query'});
  const restricted=analyzePatternTransitConditions({...opts,birth:birth(1),birthBasis:'provisional-chart'});
  const q=selectPatternTransitEvidence(restricted,{frameIndex:0});assert.deepEqual(q.candidates,[]);assert.equal(q.changeReview,null);assert.deepEqual(q.evidence.natalActors,[]);
+});
+
+test('root contact sources preserve native observations and legacy missing-source disclosure',async()=>{
+ const {analyzeDynamicContacts,DYNAMIC_CONTACT_VERSION,DYNAMIC_CONTACT_CONVENTION}=await import('saju-kit/service');
+ let count=0,legacyChecked=false;
+ for(let i=0;i<12;i++){
+ const input={...opts,birth:birth(i),gender:'남'};
+ const r=analyzePatternTransitConditions(input);
+ const native=analyzeDynamicContacts({...input,policy:DYNAMIC_CONTACT_VERSION,convention:DYNAMIC_CONTACT_CONVENTION});
+ for(const [frameIndex,f] of r.frames.entries()){
+ const ids=new Set(f.exposure.flatMap(e=>e.rootContacts.map(c=>c.contactId)));
+ assert.deepEqual(f.rootContactEvidence,native.frames[frameIndex].contacts.filter(c=>ids.has(c.id)));
+ const byId=new Map(f.rootContactEvidence.map(c=>[c.id,c]));
+ for(const e of f.exposure)for(const c of e.rootContacts){
+ const source=byId.get(c.contactId);assert.ok(source);assert.equal(source.layer,'branch');assert.equal(source.type,c.kind);
+ assert.deepEqual(source.requiredTransitLayers,c.requiredTransitLayers);assert.ok(c.positions.every(p=>source.slots.includes(p)));count++;
+ }
+ if(ids.size&&!legacyChecked){
+ const old=structuredClone(r);delete old.frames[frameIndex].rootContactEvidence;
+ const q=selectPatternTransitEvidence(old,{frameIndex});
+ assert.equal(q.evidence.rootContactEvidenceComplete,false);assert.deepEqual(q.evidence.rootContactEvidence,[]);
+ assert.ok(q.limitations.includes('root-contact-source-records-missing'));legacyChecked=true;
+ }
+ }
+ }
+ assert.ok(count>0&&legacyChecked);
 });
