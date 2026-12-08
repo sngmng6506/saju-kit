@@ -112,3 +112,5 @@ export {PALACE_TRANSIT_TIMELINE_VERSION, analyzePalaceTransitTimeline} from '../
 export {IMAGERY_KNOWLEDGE_VERSION,IMAGERY_CONVENTION,listImageryKnowledge,getImageryKnowledge,analyzeImageryKnowledge,projectImageryKnowledge} from '../features/service/imagery-knowledge-v1.js';
 
 export {PILLAR_IMAGERY_VERSION,listPillarImagery,getPillarImagery,analyzePillarImagery,projectPillarImagery} from '../features/service/imagery-pillar-v1.js';
+
+export {IMAGERY_RELATIONS_VERSION,MANGPAI_IMAGERY_CONVENTION,analyzeImageryRelations,projectImageryRelations} from '../features/service/imagery-relations-v1.js';

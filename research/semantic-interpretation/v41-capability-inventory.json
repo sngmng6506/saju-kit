@@ -356,12 +356,14 @@
         "HYPOTHETICAL_CHART_VERSION",
         "IMAGERY_CONVENTION",
         "IMAGERY_KNOWLEDGE_VERSION",
+        "IMAGERY_RELATIONS_VERSION",
         "INTEGRATED_PERSPECTIVES_VERSION",
         "INTERPRETATION_SYNTHESIS_SERVICE_VERSION",
         "MANGPAI_CONTROL_VERSION",
         "MANGPAI_CONVENTION",
         "MANGPAI_FOUNDATION_VERSION",
         "MANGPAI_GROUNDING_VERSION",
+        "MANGPAI_IMAGERY_CONVENTION",
         "MANGPAI_TIMELINE_VERSION",
         "MANGPAI_WORK_VERSION",
         "MINGGONG_SHENGONG_VERSION",
@@ -417,6 +419,7 @@
         "analyzeGeunmyohwasil",
         "analyzeHypotheticalChart",
         "analyzeImageryKnowledge",
+        "analyzeImageryRelations",
         "analyzeIntegratedPerspectives",
         "analyzeInterpretationSynthesisService",
         "analyzeMangpaiControl",
@@ -499,6 +502,7 @@
         "projectBodyUseReview",
         "projectGeunmyohwasil",
         "projectImageryKnowledge",
+        "projectImageryRelations",
         "projectIntegratedPerspectives",
         "projectMangpaiControl",
         "projectMangpaiFoundation",
@@ -970,7 +974,9 @@
         "listPillarImagery",
         "getPillarImagery",
         "analyzePillarImagery",
-        "projectPillarImagery"
+        "projectPillarImagery",
+        "analyzeImageryRelations",
+        "projectImageryRelations"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1054,7 +1060,9 @@
       "listPillarImagery",
       "getPillarImagery",
       "analyzePillarImagery",
-      "projectPillarImagery"
+      "projectPillarImagery",
+      "analyzeImageryRelations",
+      "projectImageryRelations"
     ],
     "orchestration": [
       "routeExplanationQuestion",
