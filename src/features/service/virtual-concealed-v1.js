@@ -3,7 +3,8 @@ import {validateNatalPillars,tenGodForStem} from '../../core/natal.js';
 import {getHiddenStems,HIDDEN_STEMS_VERSION} from '../../core/hidden-stems.js';
 import {stemCombination} from '../../core/relations.js';
 import {branchRelationsV2} from '../../core/extended-relations.js';
-import {analyzeVirtualGroups,projectVirtualGroups,VIRTUAL_GROUPS_VERSION,VIRTUAL_BRANCHES_CONVENTION} from './virtual-groups-v1.js';
+import {analyzeVirtualGroups,projectVirtualGroups,VIRTUAL_GROUPS_VERSION} from './virtual-groups-v1.js';
+import {VIRTUAL_BRANCHES_CONVENTION} from './virtual-branches-v1.js';
 import {SajuError} from '../../core/error.js';
 
 export const VIRTUAL_CONCEALED_VERSION='virtual-concealed-v1-preview';
