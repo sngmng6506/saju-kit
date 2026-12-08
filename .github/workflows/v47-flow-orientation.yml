@@ -7,6 +7,9 @@ on:
       - 'src/features/service/flow-bottleneck-v1.js'
       - 'src/features/service/flow-conflict-v1.js'
       - 'src/features/service/flow-recovery-v1.js'
+      - 'src/features/service/flow-transit-v1.js'
+      - 'src/features/reference/reference-transit*.js'
+      - 'src/features/service/dynamic-contact-v1.js'
       - 'src/features/service/whole-chart-flow*.js'
       - 'src/core/**'
       - 'src/entrypoints/service.js'
@@ -15,6 +18,7 @@ on:
       - 'research/semantic-interpretation/flow-bottleneck-v1.test.mjs'
       - 'research/semantic-interpretation/flow-conflict-v1.test.mjs'
       - 'research/semantic-interpretation/flow-recovery-v1.test.mjs'
+      - 'research/semantic-interpretation/flow-transit-v1.test.mjs'
       - 'docs/flow-orientation-v1.md'
       - '.github/workflows/v47-flow-orientation.yml'
   workflow_dispatch:
@@ -28,5 +32,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test research/semantic-interpretation/flow-orientation-v1.test.mjs research/semantic-interpretation/flow-bottleneck-v1.test.mjs research/semantic-interpretation/flow-conflict-v1.test.mjs research/semantic-interpretation/flow-recovery-v1.test.mjs research/semantic-interpretation/v41-capability-inventory.test.mjs test/architecture.test.mjs test/layout.test.mjs
+      - run: node --test research/semantic-interpretation/flow-orientation-v1.test.mjs research/semantic-interpretation/flow-bottleneck-v1.test.mjs research/semantic-interpretation/flow-conflict-v1.test.mjs research/semantic-interpretation/flow-recovery-v1.test.mjs research/semantic-interpretation/flow-transit-v1.test.mjs research/semantic-interpretation/v41-capability-inventory.test.mjs test/architecture.test.mjs test/layout.test.mjs
       - run: npx --yes --package typescript@5.9.3 tsc -p tsconfig.types.json
