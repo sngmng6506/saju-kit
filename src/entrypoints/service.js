@@ -90,3 +90,13 @@ export {MANGPAI_WORK_VERSION,listMangpaiWorkTemplates,analyzeMangpaiWork,project
 export {MANGPAI_GROUNDING_VERSION,getMangpaiGroundingPolicy,analyzeMangpaiGrounding,projectMangpaiGrounding} from '../features/service/mangpai-grounding-v1.js';
 
 export {MANGPAI_CONTROL_VERSION,getMangpaiControlPolicy,analyzeMangpaiControl,projectMangpaiControl} from '../features/service/mangpai-control-v1.js';
+
+export {PALACE_ENTRY_VERSION, analyzePalaceEntry, projectPalaceEntry, listPalaceEntrySituations} from '../features/service/palace-entry-v1.js';
+
+export {PALACE_CHANGES_VERSION, analyzePalaceChanges, projectPalaceChanges} from '../features/service/palace-changes-v1.js';
+
+export {PALACE_ROTATIONS_VERSION, analyzePalaceRotations, projectPalaceRotations, listPalaceRotationSources} from '../features/service/palace-rotations-v1.js';
+
+export {PALACE_PILLAR_PERIODS_VERSION, analyzePalacePillarPeriods, projectPalacePillarPeriods, listPalacePillarPeriods} from '../features/service/palace-pillar-periods-v1.js';
+
+export {GEUNMYOHWASIL_VERSION, GEUNMYOHWASIL_TEACHING_AGE_SCHEME, analyzeGeunmyohwasil, projectGeunmyohwasil} from '../features/service/geunmyohwasil-v1.js';

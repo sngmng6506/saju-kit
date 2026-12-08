@@ -435,3 +435,18 @@ export interface MangpaiControlResult {version:typeof MANGPAI_CONTROL_VERSION;co
 export function getMangpaiControlPolicy():{version:typeof MANGPAI_CONTROL_VERSION;sourceRefs:Record<string,string>;selfCombinationExamples:Record<string,string[]>;campDefinitions:[string,string[],string[]][];sourceEditionVerified:false};
 export function analyzeMangpaiControl(input:MangpaiControlOptions&{birth:BirthInput;birthBasis:BirthBasis}):MangpaiControlResult;
 export function projectMangpaiControl(result:ComprehensiveChartResult,input:MangpaiControlOptions):MangpaiControlResult;
+
+export {PALACE_ENTRY_VERSION, analyzePalaceEntry, projectPalaceEntry, listPalaceEntrySituations} from './palace-entry.js';
+export type { PalaceEntryOptions, PalaceEntryResult, PalaceEntrySituation, PalaceEntrySituationId } from './palace-entry.js';
+
+export {PALACE_CHANGES_VERSION, analyzePalaceChanges, projectPalaceChanges} from './palace-changes.js';
+export type { PalaceChange, PalaceChangeReview, PalaceChangesOptions, PalaceChangesResult } from './palace-changes.js';
+
+export {PALACE_ROTATIONS_VERSION, analyzePalaceRotations, projectPalaceRotations, listPalaceRotationSources} from './palace-rotations.js';
+export type { PalaceRotationOptions, PalaceRotationSources, PalaceRotationsResult } from './palace-rotations.js';
+
+export {PALACE_PILLAR_PERIODS_VERSION, analyzePalacePillarPeriods, projectPalacePillarPeriods, listPalacePillarPeriods} from './palace-pillar-periods.js';
+export type { PalacePillarPeriod, PalacePillarPeriodObservation, PalacePillarPeriodsOptions, PalacePillarPeriodsResult } from './palace-pillar-periods.js';
+
+export {GEUNMYOHWASIL_VERSION, GEUNMYOHWASIL_TEACHING_AGE_SCHEME, analyzeGeunmyohwasil, projectGeunmyohwasil} from './geunmyohwasil.js';
+export type { GeunmyohwasilOptions, GeunmyohwasilResult, GeunmyohwasilStage } from './geunmyohwasil.js';

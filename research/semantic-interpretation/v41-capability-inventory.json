@@ -351,6 +351,8 @@
         "FLOW_EXPLANATION_VERSION",
         "FOCUSED_EXPLANATION_VERSION",
         "FUNCTIONAL_PATTERNS_VERSION",
+        "GEUNMYOHWASIL_TEACHING_AGE_SCHEME",
+        "GEUNMYOHWASIL_VERSION",
         "HYPOTHETICAL_CHART_VERSION",
         "INTEGRATED_PERSPECTIVES_VERSION",
         "INTERPRETATION_SYNTHESIS_SERVICE_VERSION",
@@ -365,7 +367,11 @@
         "MULTI_PERSPECTIVE_EXPLANATION_VERSION",
         "NAMED_PATTERNS_VERSION",
         "NAYIN_TAIYUAN_VERSION",
+        "PALACE_CHANGES_VERSION",
+        "PALACE_ENTRY_VERSION",
         "PALACE_EXPLANATION_VERSION",
+        "PALACE_PILLAR_PERIODS_VERSION",
+        "PALACE_ROTATIONS_VERSION",
         "PALACE_STARS_CONVENTION",
         "PALACE_STARS_VERSION",
         "PALACE_STAR_KNOWLEDGE_VERSION",
@@ -400,6 +406,7 @@
         "analyzeFlowExplanation",
         "analyzeFocusedExplanation",
         "analyzeFunctionalPatterns",
+        "analyzeGeunmyohwasil",
         "analyzeHypotheticalChart",
         "analyzeIntegratedPerspectives",
         "analyzeInterpretationSynthesisService",
@@ -413,7 +420,11 @@
         "analyzeMultiPerspectiveExplanation",
         "analyzeNamedPatterns",
         "analyzeNayinTaiyuan",
+        "analyzePalaceChanges",
+        "analyzePalaceEntry",
         "analyzePalaceExplanation",
+        "analyzePalacePillarPeriods",
+        "analyzePalaceRotations",
         "analyzePalaceStarKnowledge",
         "analyzePalaceStars",
         "analyzePerspectiveSynthesisExplanation",
@@ -453,6 +464,9 @@
         "listFunctionalPatterns",
         "listMangpaiWorkTemplates",
         "listNamedPatterns",
+        "listPalaceEntrySituations",
+        "listPalacePillarPeriods",
+        "listPalaceRotationSources",
         "listPalaceStarDefinitions",
         "listPalaceStarKnowledge",
         "listPatternLiterature",
@@ -464,11 +478,16 @@
         "prepareInterpretation",
         "projectBodyUse",
         "projectBodyUseReview",
+        "projectGeunmyohwasil",
         "projectIntegratedPerspectives",
         "projectMangpaiControl",
         "projectMangpaiFoundation",
         "projectMangpaiGrounding",
         "projectMangpaiWork",
+        "projectPalaceChanges",
+        "projectPalaceEntry",
+        "projectPalacePillarPeriods",
+        "projectPalaceRotations",
         "projectPalaceStarKnowledge",
         "projectPalaceStars",
         "projectStemPerspectives",
@@ -809,6 +828,69 @@
       "inputScope": "single-natal",
       "integration": "optional",
       "limit": "explicit partition, conditional work and role consistency, own-pillar, storage and directional control clues; no confirmed efficacy or full school"
+    },
+    {
+      "id": "palace-entry",
+      "label": "Palace entry, transfer and jump",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePalaceEntry",
+        "projectPalaceEntry",
+        "listPalaceEntrySituations"
+      ],
+      "inputScope": "natal-chart-and-explicit-situation-or-palace",
+      "integration": "separate",
+      "limit": "source-scoped conditional paths without an inferred situation or selected hidden stem"
+    },
+    {
+      "id": "palace-changes",
+      "label": "Palace changes from explicit combinations and clashes",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePalaceChanges",
+        "projectPalaceChanges"
+      ],
+      "inputScope": "natal-chart",
+      "integration": "separate",
+      "limit": "source-scoped additional star candidates, with inconsistent hour-branch reference withheld"
+    },
+    {
+      "id": "palace-rotations",
+      "label": "Palace rotation pair observations",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePalaceRotations",
+        "projectPalaceRotations",
+        "listPalaceRotationSources"
+      ],
+      "inputScope": "natal-chart",
+      "integration": "separate",
+      "limit": "printed pairs and unambiguous example pairs only, no effect or disposition inference"
+    },
+    {
+      "id": "palace-pillar-periods",
+      "label": "Palace pillar period observations",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePalacePillarPeriods",
+        "projectPalacePillarPeriods",
+        "listPalacePillarPeriods"
+      ],
+      "inputScope": "natal-chart-and-optional-explicit-age",
+      "integration": "separate",
+      "limit": "nominal approximation only, no exact transition or combination with other luck systems"
+    },
+    {
+      "id": "geunmyohwasil",
+      "label": "Root, sprout, flower and fruit natal observations",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeGeunmyohwasil",
+        "projectGeunmyohwasil"
+      ],
+      "inputScope": "natal-chart-and-optional-explicit-teaching-age-scheme",
+      "integration": "separate",
+      "limit": "classical metaphor and native observations; teaching ages are opt-in and separate from Nangwol"
     }
   ],
   "serviceFunctionGroups": {
@@ -918,6 +1000,29 @@
       "getPatternLiterature",
       "analyzeClassicalPatterns",
       "expandClassicalPatterns"
+    ],
+    "palaceEntry": [
+      "analyzePalaceEntry",
+      "projectPalaceEntry",
+      "listPalaceEntrySituations"
+    ],
+    "palaceChanges": [
+      "analyzePalaceChanges",
+      "projectPalaceChanges"
+    ],
+    "palaceRotations": [
+      "analyzePalaceRotations",
+      "projectPalaceRotations",
+      "listPalaceRotationSources"
+    ],
+    "palacePillarPeriods": [
+      "analyzePalacePillarPeriods",
+      "projectPalacePillarPeriods",
+      "listPalacePillarPeriods"
+    ],
+    "geunmyohwasil": [
+      "analyzeGeunmyohwasil",
+      "projectGeunmyohwasil"
     ]
   },
   "gaps": [
