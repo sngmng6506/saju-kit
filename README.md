@@ -75,3 +75,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Composite imagery relations (V44-4 preview)
 
 `analyzeImageryComposition` / `projectImageryComposition` preserve V2 and expose surface generation/control, combinations, branch groups, Lu and overlapping clash evidence by occurrence. These are editorial structural composition candidates, not attested Huaxiang rules or selected composite images.
+
+### Whole-chart imagery evidence (V44-5 preview)
+
+`analyzeImagerySynthesis` / `projectImagerySynthesis` flatten earlier imagery layers into an occurrence-linked packet. `selectImageryEvidence` retains focal relations and overlapping clashes plus referenced slot context. Optional explicit `PALACE_STARS_CONVENTION` adds school-specific palace labels and ten-god references, not a merged judgment. No ranking, predicted outcomes or lossless restoration.

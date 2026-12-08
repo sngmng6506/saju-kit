@@ -359,6 +359,7 @@
         "IMAGERY_KNOWLEDGE_VERSION",
         "IMAGERY_RELATIONS_V2_VERSION",
         "IMAGERY_RELATIONS_VERSION",
+        "IMAGERY_SYNTHESIS_VERSION",
         "INTEGRATED_PERSPECTIVES_VERSION",
         "INTERPRETATION_SYNTHESIS_SERVICE_VERSION",
         "MANGPAI_CONTROL_VERSION",
@@ -424,6 +425,7 @@
         "analyzeImageryKnowledge",
         "analyzeImageryRelations",
         "analyzeImageryRelationsV2",
+        "analyzeImagerySynthesis",
         "analyzeIntegratedPerspectives",
         "analyzeInterpretationSynthesisService",
         "analyzeMangpaiControl",
@@ -509,6 +511,7 @@
         "projectImageryKnowledge",
         "projectImageryRelations",
         "projectImageryRelationsV2",
+        "projectImagerySynthesis",
         "projectIntegratedPerspectives",
         "projectMangpaiControl",
         "projectMangpaiFoundation",
@@ -529,6 +532,7 @@
         "reviewMangpaiWorkSelection",
         "routeExplanationQuestion",
         "selectComprehensiveTopicEvidence",
+        "selectImageryEvidence",
         "selectIntegratedActorEvidence",
         "selectStemPerspectiveEvidence",
         "selectUnifiedTopicEvidence",
@@ -986,7 +990,10 @@
         "analyzeImageryRelationsV2",
         "projectImageryRelationsV2",
         "analyzeImageryComposition",
-        "projectImageryComposition"
+        "projectImageryComposition",
+        "analyzeImagerySynthesis",
+        "projectImagerySynthesis",
+        "selectImageryEvidence"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1076,7 +1083,10 @@
       "analyzeImageryRelationsV2",
       "projectImageryRelationsV2",
       "analyzeImageryComposition",
-      "projectImageryComposition"
+      "projectImageryComposition",
+      "analyzeImagerySynthesis",
+      "projectImagerySynthesis",
+      "selectImageryEvidence"
     ],
     "orchestration": [
       "routeExplanationQuestion",
