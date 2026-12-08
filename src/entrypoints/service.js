@@ -64,3 +64,5 @@ export {CLASSICAL_PATTERNS_VERSION,analyzeClassicalPatterns,expandClassicalPatte
 export {COMPREHENSIVE_CHART_VERSION,analyzeComprehensiveChart} from '../features/service/comprehensive-chart-v1.js';
 
 export {COMPREHENSIVE_TOPIC_VERSION,comprehensiveTopics,selectComprehensiveTopicEvidence,resolveComprehensiveTopicEvidence} from '../features/service/comprehensive-topic-v1.js';
+
+export {STEM_PERSPECTIVES_VERSION,analyzeStemPerspectives,projectStemPerspectives} from '../features/service/stem-perspectives-v1.js';

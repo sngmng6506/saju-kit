@@ -42,6 +42,7 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 
 ## Interpretation and service contracts
 
+- [stem-perspectives-v1.md](../stem-perspectives-v1.md)
 - [v41-release-contract.md](../v41-release-contract.md)
 - [comprehensive-topic-v1.md](../comprehensive-topic-v1.md)
 - [comprehensive-chart-v1.md](../comprehensive-chart-v1.md)

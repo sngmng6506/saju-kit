@@ -463,3 +463,7 @@ No prompt or semantic validation; preview audit pending.
 ### V41 consumer guide
 
 See [release contract and consumer guide](docs/v41-release-contract.md) for the comprehensive analysis and topic workflow, explicit input constraints, isolated package verification and remaining consumer release gates.
+
+### Extended stem perspectives (V41-4A preview)
+
+`analyzeStemPerspectives` or `projectStemPerspectives` from `saju-kit/service` expose each visible stem's relative structure, support/pressure paths and 14 relative role analogues. The latter accepts an existing comprehensive result. No new classical formation judgment. See [contract](docs/stem-perspectives-v1.md).

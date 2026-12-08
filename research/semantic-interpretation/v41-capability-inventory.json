@@ -364,6 +364,7 @@
         "REFERENCE_TRANSIT_TIMELINE_VERSION",
         "SEASONAL_STEM_PATTERNS_VERSION",
         "SOURCE_EXPLANATION_VERSION",
+        "STEM_PERSPECTIVES_VERSION",
         "TEMPORAL_EXPLANATION_TIMELINE_VERSION",
         "TEMPORAL_EXPLANATION_VERSION",
         "UNIFIED_EVIDENCE_VERSION",
@@ -395,6 +396,7 @@
         "analyzeReferenceTransitTimeline",
         "analyzeSeasonalStemPatterns",
         "analyzeSourceExplanation",
+        "analyzeStemPerspectives",
         "analyzeTemporalExplanation",
         "analyzeTemporalExplanationTimeline",
         "analyzeUnifiedExplanation",
@@ -424,6 +426,7 @@
         "lookupXunVoid",
         "planExplanationRepair",
         "prepareInterpretation",
+        "projectStemPerspectives",
         "resolveComprehensiveTopicEvidence",
         "resolveUnifiedEvidence",
         "restoreUnifiedTemporal",
@@ -516,7 +519,9 @@
       "label": "명식·프로필·육친·다중 기준",
       "entrypoint": "./service",
       "apis": [
-        "analyzeChartService"
+        "analyzeChartService",
+        "analyzeStemPerspectives",
+        "projectStemPerspectives"
       ],
       "inputScope": "single-natal",
       "integration": "core",
@@ -723,7 +728,9 @@
     "reference": [
       "analyzeReferenceTransitService",
       "analyzeReferenceTransitTimeline",
-      "analyzeChartPairService"
+      "analyzeChartPairService",
+      "analyzeStemPerspectives",
+      "projectStemPerspectives"
     ],
     "auxiliary": [
       "analyzeAuxiliaryService",
