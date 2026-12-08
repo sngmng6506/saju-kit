@@ -343,6 +343,7 @@
         "COMPREHENSIVE_TOPIC_VERSION",
         "CROSS_SCHOOL_ACTION_VERSION",
         "CROSS_SCHOOL_IDENTITY_VERSION",
+        "CROSS_SCHOOL_REVIEW_VERSION",
         "CROSS_SCHOOL_SYMBOLIC_VERSION",
         "DETAIL_CATALOG_VERSION",
         "DOMAIN_EXPLANATION_VERSION",
@@ -443,6 +444,7 @@
         "analyzeComprehensiveChart",
         "analyzeCrossSchoolAction",
         "analyzeCrossSchoolIdentity",
+        "analyzeCrossSchoolReview",
         "analyzeCrossSchoolSymbolic",
         "analyzeDomainExplanation",
         "analyzeDynamicContacts",
@@ -585,6 +587,7 @@
         "resolveComprehensiveTopicEvidence",
         "resolveUnifiedEvidence",
         "restoreUnifiedTemporal",
+        "reviewCrossSchoolSelection",
         "reviewExplanationCoverage",
         "reviewMangpaiWorkSelection",
         "routeExplanationQuestion",
@@ -1149,7 +1152,9 @@
         "analyzeCrossSchoolIdentity",
         "bindCrossSchoolActor",
         "analyzeCrossSchoolAction",
-        "analyzeCrossSchoolSymbolic"
+        "analyzeCrossSchoolSymbolic",
+        "analyzeCrossSchoolReview",
+        "reviewCrossSchoolSelection"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1274,7 +1279,9 @@
       "analyzeCrossSchoolIdentity",
       "bindCrossSchoolActor",
       "analyzeCrossSchoolAction",
-      "analyzeCrossSchoolSymbolic"
+      "analyzeCrossSchoolSymbolic",
+      "analyzeCrossSchoolReview",
+      "reviewCrossSchoolSelection"
     ],
     "orchestration": [
       "routeExplanationQuestion",
