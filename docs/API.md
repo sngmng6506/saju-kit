@@ -124,7 +124,9 @@ console.log(methods, climate, comparisons, decision.status);
 
 ## 행운 성격·변격의 문헌 사례 조회
 
-`analyzeZipingTransitPattern`은 『자평진전』 「논행운성격변격」에서 **정화 일간·진월·임수 투출**을 전제로 한 정관격 사례를 조회하는 preview API입니다. 기준 시점의 대운은 기존 양력 연도 구간으로 찾습니다. [『자평진전』 원문](https://www.donglishuzhai.net/chapter/3739.html)
+`analyzeZipingTransitPattern`은 『자평진전』 「논행운성격변격」의 정관격과 건록용관 사례를 조회하는 preview API입니다. 기준 시점의 대운은 기존 양력 연도 구간으로 찾습니다. `sourceCase`는 원국의 전제가 관찰된 사례를 가리킵니다. [『자평진전』 원문](https://www.donglishuzhai.net/chapter/3739.html)
+
+**정관격 사례**는 정화 일간·진월·임수 투출을 전제로 합니다. `sourceCase`는 `ding-chen-ren`이며 기존 `natal`과 `reviews`에서 상세 근거를 읽습니다.
 
 ```js
 import { analyzeZipingTransitPattern, ZIPING_TRANSIT_PATTERN_VERSION } from 'saju-kit/service';
@@ -142,6 +144,11 @@ console.log(result.natal?.renPositions, result.reviews?.change.status);
 - `formation`은 대운 지지가 원국에 빠져 있던 신·자·진 중 하나를 채워 세 글자가 모두 관찰되는지를 보여줍니다. 원국에 세 글자가 이미 있으면 대운에 의한 완성은 `not-observed`입니다.
 - `change`는 대운 천간에 무토 상관이 보이는지 표시합니다. `counterevidence`는 같은 무토 대운에 원국 천간의 갑목이 있는지 보여줍니다. 지장간에만 갑목이 있으면 `unresolved`로 표시합니다.
 - 세 항목은 동시에 관찰될 수 있습니다. 생시 미상이나 대운 미조회 때 확인하지 못한 조건은 `unresolved`입니다. `actualPatternChange`와 `actualOutcome`은 `null`이며, `reviews`에서 문헌별 관찰 근거를 읽습니다.
+
+**건록용관 사례**는 임수 일간·해월·기토 투출을 전제로 합니다. `sourceCase`는 `ren-hai-ji`이며 `jianlu.natal`과 `jianlu.reviews`에서 상세 근거를 읽습니다.
+
+- `jianlu.reviews.change`는 대운 지지가 원국에 빠져 있던 해·묘·미 중 하나를 채우는지 보여줍니다. 원국에 세 글자가 이미 있거나 대운을 더해도 세 글자가 모이지 않으면 `not-observed`입니다.
+- `jianlu.reviews.counterevidence`는 목국 조합이 완성되는 경우의 경금·신금 단서입니다. 두 글자 각각의 천간·지장간 위치를 제공하며, 천간에 둘 다 있으면 `observed`입니다. 한 글자만 투출했거나 지장간에만 근거가 있으면 `unresolved`로 둡니다. `exceptionConfirmed`는 유보 상태인 `null`입니다.
 
 ## 종합 해설과 주제별 근거
 

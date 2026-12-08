@@ -19,14 +19,16 @@ interface Review<Rule, Evidence> {
   evidence: Evidence;
 }
 
+interface GroupEvidence {
+  members: Branch[];
+  natalOccurrences: {position: Position; branch: Branch}[];
+  decadeBranch: Branch | null;
+  unobservedBefore: Branch[];
+  unobservedAfter: Branch[] | null;
+}
+
 export interface ZipingTransitPatternReviews {
-  formation: Review<'water-group-completed-by-daeun', {
-    members: Branch[];
-    natalOccurrences: {position: Position; branch: Branch}[];
-    decadeBranch: Branch | null;
-    unobservedBefore: Branch[];
-    unobservedAfter: Branch[] | null;
-  }>;
+  formation: Review<'water-group-completed-by-daeun', GroupEvidence>;
   change: Review<'wu-hurting-officer-arrives', {
     decadeStem: Stem | null;
   }>;
@@ -35,6 +37,22 @@ export interface ZipingTransitPatternReviews {
     jiaPositions: Position[];
     hiddenJiaPositions: Position[];
   }>;
+}
+
+export interface ZipingJianluTransitReview {
+  natal: {
+    dayStem: Stem;
+    monthBranch: Branch;
+    jiPositions: Position[];
+    matchesSourceCase: boolean | null;
+  };
+  reviews: {
+    change: Review<'wood-group-completed-by-daeun', GroupEvidence>;
+    counterevidence: Review<'natal-geng-xin-with-wood-group', {
+      metals: {stem: '경' | '신'; visiblePositions: Position[]; hiddenPositions: Position[]}[];
+      exceptionConfirmed: null;
+    }>;
+  };
 }
 
 export type ZipingTransitPatternResult = {
@@ -49,8 +67,9 @@ export type ZipingTransitPatternResult = {
   actualOutcome: null;
   limitations: string[];
 } & (
-  | {status: 'restricted'; natal: null; reviews: null}
-  | {status: 'out-of-scope' | 'partial' | 'diagnostic'; natal: ZipingTransitPatternEvidence; reviews: ZipingTransitPatternReviews}
+  | {status: 'restricted'; sourceCase: null; natal: null; reviews: null; jianlu: null}
+  | {status: 'out-of-scope' | 'partial' | 'diagnostic'; sourceCase: 'ding-chen-ren' | 'ren-hai-ji' | null;
+     natal: ZipingTransitPatternEvidence; reviews: ZipingTransitPatternReviews; jianlu: ZipingJianluTransitReview}
 );
 
 export function analyzeZipingTransitPattern(input: {

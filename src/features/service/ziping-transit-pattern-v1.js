@@ -9,11 +9,30 @@ const source = {
   work: '子平真詮', section: '論行運成格變格', url: 'https://www.donglishuzhai.net/chapter/3739.html',
 };
 const waterGroup = ['신', '자', '진'];
+const woodGroup = ['해', '묘', '미'];
 
 function conditionStatus(premise, observed) {
   if (premise === false) return 'out-of-scope';
   if (premise === null || observed === null) return 'unresolved';
   return observed ? 'observed' : 'not-observed';
+}
+
+function groupEvidence(pillars, members, band) {
+  const natalOccurrences = pillars.filter(([, pillar]) => members.includes(pillar.branch))
+    .map(([position, pillar]) => ({position, branch: pillar.branch}));
+  const unobservedBefore = members.filter(branch => !natalOccurrences.some(row => row.branch === branch));
+  const unobservedAfter = band ? unobservedBefore.filter(branch => branch !== band.branch) : null;
+  return {members: [...members], natalOccurrences, decadeBranch: band?.branch ?? null, unobservedBefore, unobservedAfter};
+}
+
+function completedByDecade(group) {
+  if (!group.unobservedAfter) return null;
+  return group.unobservedBefore.length > 0 && group.unobservedAfter.length === 0;
+}
+
+function sourcePremise(day, month, visible, completeHour) {
+  if (!day || !month) return false;
+  return visible.length ? true : completeHour ? false : null;
 }
 
 export function analyzeZipingTransitPattern(input) {
@@ -33,44 +52,53 @@ export function analyzeZipingTransitPattern(input) {
     version: ZIPING_TRANSIT_PATTERN_VERSION, source: {...source}, target: temporal.calendar.target,
     completeHour: temporal.completeHour, daeun: {status, reason, band},
     selectionAuthority: false, selectedPattern: null, actualPatternChange: null, actualOutcome: null,
-    limitations: ['ding-chen-visible-ren-source-case-only', 'daeun-only', 'civil-year-band',
+    limitations: ['ding-chen-ren-and-ren-hai-ji-source-cases-only', 'daeun-only', 'civil-year-band',
       'visible-jia-is-an-observation-hidden-jia-remains-unresolved',
+      'one-visible-metal-or-hidden-metal-keeps-jianlu-exception-unresolved',
       'group-membership-is-not-transformation', 'source-case-is-not-an-outcome'],
   };
   if (birthBasis === 'provisional-chart') {
-    return {...base, status: 'restricted', natal: null, reviews: null};
+    return {...base, status: 'restricted', sourceCase: null, natal: null, reviews: null, jianlu: null};
   }
 
   const {day, month} = chart.pillars;
   const present = Object.entries(chart.pillars).filter(([, pillar]) => pillar !== null);
   const visiblePositions = stem => present.filter(([, pillar]) => pillar.stem === stem).map(([position]) => position);
+  const hiddenPositions = stem => present.filter(([, pillar]) => getHiddenStems(pillar.branch).some(row => row.stem === stem))
+    .map(([position]) => position);
   const renPositions = visiblePositions('임');
   const jiaPositions = visiblePositions('갑');
-  const hiddenJiaPositions = present.filter(([, pillar]) => getHiddenStems(pillar.branch).some(row => row.stem === '갑'))
-    .map(([position]) => position);
-  const natalMatch = day.stem !== '정' || month.branch !== '진' ? false :
-    renPositions.length ? true : temporal.completeHour ? false : null;
+  const hiddenJiaPositions = hiddenPositions('갑');
+  const natalMatch = sourcePremise(day.stem === '정', month.branch === '진', renPositions, temporal.completeHour);
   const natal = {dayStem: day.stem, monthBranch: month.branch, renPositions, jiaPositions, hiddenJiaPositions, matchesSourceCase: natalMatch};
 
-  const occurrences = present.filter(([, pillar]) => waterGroup.includes(pillar.branch))
-    .map(([position, pillar]) => ({position, branch: pillar.branch}));
-  const unobservedBefore = waterGroup.filter(branch => !occurrences.some(row => row.branch === branch));
-  const unobservedAfter = band ? unobservedBefore.filter(branch => branch !== band.branch) : null;
-  const completesGroup = band ? unobservedBefore.length > 0 && unobservedAfter.length === 0 : null;
+  const water = groupEvidence(present, waterGroup, band);
   const hasWu = band ? band.stem === '무' : null;
   const hasJiaCounterevidence = hasWu === true ? jiaPositions.length ? true :
     hiddenJiaPositions.length || !temporal.completeHour ? null : false : hasWu;
 
+  const jiPositions = visiblePositions('기');
+  const jianluMatch = sourcePremise(day.stem === '임', month.branch === '해', jiPositions, temporal.completeHour);
+  const wood = groupEvidence(present, woodGroup, band);
+  const completesWood = completedByDecade(wood);
+  const metals = ['경', '신'].map(stem => ({stem, visiblePositions: visiblePositions(stem), hiddenPositions: hiddenPositions(stem)}));
+  const bothMetalsVisible = metals.every(row => row.visiblePositions.length > 0);
+  const metalClue = metals.some(row => row.visiblePositions.length || row.hiddenPositions.length);
+  const hasMetalCounterevidence = completesWood === true ? bothMetalsVisible ? true :
+    metalClue || !temporal.completeHour ? null : false : completesWood;
+  const sourceCase = natalMatch ? 'ding-chen-ren' : jianluMatch ? 'ren-hai-ji' : null;
+
   return {
     ...base,
-    status: natalMatch === false ? 'out-of-scope' : natalMatch === null || !band ? 'partial' : 'diagnostic',
+    sourceCase,
+    status: natalMatch === false && jianluMatch === false ? 'out-of-scope' :
+      !sourceCase || !band ? 'partial' : 'diagnostic',
     natal,
     reviews: {
       formation: {
-        status: conditionStatus(natalMatch, completesGroup),
+        status: conditionStatus(natalMatch, completedByDecade(water)),
         rule: 'water-group-completed-by-daeun',
-        evidence: {members: [...waterGroup], natalOccurrences: occurrences, decadeBranch: band?.branch ?? null,
-          unobservedBefore, unobservedAfter},
+        evidence: water,
       },
       change: {
         status: conditionStatus(natalMatch, hasWu),
@@ -81,6 +109,17 @@ export function analyzeZipingTransitPattern(input) {
         status: conditionStatus(natalMatch, hasJiaCounterevidence),
         rule: 'natal-jia-with-arriving-wu',
         evidence: {decadeStem: band?.stem ?? null, jiaPositions, hiddenJiaPositions},
+      },
+    },
+    jianlu: {
+      natal: {dayStem: day.stem, monthBranch: month.branch, jiPositions, matchesSourceCase: jianluMatch},
+      reviews: {
+        change: {status: conditionStatus(jianluMatch, completesWood), rule: 'wood-group-completed-by-daeun', evidence: wood},
+        counterevidence: {
+          status: conditionStatus(jianluMatch, hasMetalCounterevidence),
+          rule: 'natal-geng-xin-with-wood-group',
+          evidence: {metals, exceptionConfirmed: null},
+        },
       },
     },
   };

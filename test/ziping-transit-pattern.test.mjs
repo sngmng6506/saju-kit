@@ -12,6 +12,7 @@ const analyze = overrides => analyzeZipingTransitPattern({
 test('Ding/Chen with visible Ren retains simultaneous formation, change and Jia observations', () => {
   const result = analyze();
   assert.equal(result.status, 'diagnostic');
+  assert.equal(result.sourceCase, 'ding-chen-ren');
   assert.equal(result.natal.matchesSourceCase, true);
   assert.deepEqual(result.natal.renPositions, ['year']);
   assert.equal(result.daeun.band.text, '무신');
@@ -24,6 +25,58 @@ test('Ding/Chen with visible Ren retains simultaneous formation, change and Jia 
   assert.deepEqual(formation.evidence.unobservedAfter, []);
   assert.deepEqual(counterevidence.evidence.jiaPositions, ['month']);
   assert.deepEqual([result.selectedPattern, result.actualPatternChange, result.actualOutcome], [null, null, null]);
+});
+
+test('Ren/Hai with visible Ji records wood group completion and visible Geng/Xin evidence', () => {
+  const result = analyze({birth: {y: 1991, m: 11, d: 8, hh: 20, mm: 0}, target: target(2061)});
+  assert.equal(result.status, 'diagnostic');
+  assert.equal(result.sourceCase, 'ren-hai-ji');
+  assert.equal(result.reviews.formation.status, 'out-of-scope');
+  assert.deepEqual(result.jianlu.natal.jiPositions, ['month']);
+  const {change, counterevidence} = result.jianlu.reviews;
+  assert.equal(change.status, 'observed');
+  assert.deepEqual(change.evidence.natalOccurrences, [
+    {position: 'year', branch: '미'}, {position: 'month', branch: '해'},
+  ]);
+  assert.deepEqual(change.evidence.unobservedBefore, ['묘']);
+  assert.deepEqual(change.evidence.unobservedAfter, []);
+  assert.equal(counterevidence.status, 'observed');
+  assert.deepEqual(counterevidence.evidence.metals.map(row => [row.stem, row.visiblePositions]), [
+    ['경', ['hour']], ['신', ['year']],
+  ]);
+  assert.equal(counterevidence.evidence.exceptionConfirmed, null);
+  assert.equal(result.actualPatternChange, null);
+});
+
+test('Jianlu separates one visible metal, hidden-only metal and no observed metal', () => {
+  const cases = [
+    [{y: 1967, m: 11, d: 14, hh: 18, mm: 0}, 2038, 'unresolved', 1],
+    [{y: 1963, m: 11, d: 15, hh: 18, mm: 0}, 1994, 'unresolved', 0],
+    [{y: 1966, m: 11, d: 19, hh: 6, mm: 0}, 2041, 'not-observed', 0],
+  ];
+  for (const [birth, year, status, visibleCount] of cases) {
+    const {jianlu} = analyze({birth, target: target(year)});
+    assert.equal(jianlu.reviews.change.status, 'observed');
+    const review = jianlu.reviews.counterevidence;
+    assert.equal(review.status, status);
+    assert.equal(review.evidence.metals.filter(row => row.visiblePositions.length).length, visibleCount);
+  }
+});
+
+test('Jianlu only counts wood group completion attributable to the decade', () => {
+  for (const [birth, year, missing] of [
+    [{y: 1962, m: 11, d: 10, hh: 18, mm: 0}, 2000, ['묘', '미']],
+    [{y: 1979, m: 11, d: 11, hh: 6, mm: 0}, 2009, []],
+  ]) {
+    const {jianlu} = analyze({birth, target: target(year)});
+    assert.equal(jianlu.reviews.change.status, 'not-observed');
+    assert.deepEqual(jianlu.reviews.change.evidence.unobservedBefore, missing);
+    assert.equal(jianlu.reviews.counterevidence.status, 'not-observed');
+  }
+  const missingJi = analyze({birth: {y: 1963, m: 11, d: 15}, target: target(1994)});
+  assert.equal(missingJi.status, 'partial');
+  assert.equal(missingJi.jianlu.natal.matchesSourceCase, null);
+  assert.equal(missingJi.jianlu.reviews.change.status, 'unresolved');
 });
 
 test('a natal water group and other transit layers do not count as decade completion', () => {
