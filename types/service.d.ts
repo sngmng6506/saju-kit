@@ -466,6 +466,9 @@ export type { DecadePalaceLink, PalaceDecadePhase, PalaceDecadeTransitResult } f
 export {PALACE_COMBINED_TRANSIT_VERSION, analyzePalaceCombinedTransit} from './palace-combined-transit.js';
 export type { PalaceCombinedTransitResult } from './palace-combined-transit.js';
 
+export {PALACE_TRANSIT_TIMELINE_VERSION, analyzePalaceTransitTimeline} from './palace-transit-timeline.js';
+export type { PalaceTransitTimelineResult, PalaceTransitTimelineTransition } from './palace-transit-timeline.js';
+
 export const IMAGERY_KNOWLEDGE_VERSION:'imagery-knowledge-v1-preview';
 export const IMAGERY_CONVENTION:'sanming-classical-symbols-v1';
 export interface ImagerySource {id:string;work:string;section:string;url:string|null;provenance:'classical-electronic-transcription'|'existing-editorial-vocabulary'}

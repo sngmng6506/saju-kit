@@ -20,6 +20,10 @@ export function analyzePalaceCombinedTransit(input) {
 
   const calendar = getTemporalPillars(target);
   const chart = getSaju(birth);
+  return buildPalaceCombinedTransit(chart, calendar, {birth, birthBasis, gender});
+}
+
+export function buildPalaceCombinedTransit(chart, calendar, {birth, birthBasis, gender}) {
   const {y, m, d} = calendar.target;
   const base = {
     version: PALACE_COMBINED_TRANSIT_VERSION, convention: PALACE_STARS_CONVENTION,

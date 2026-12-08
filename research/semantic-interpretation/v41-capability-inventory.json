@@ -381,6 +381,7 @@
         "PALACE_STARS_CONVENTION",
         "PALACE_STARS_VERSION",
         "PALACE_STAR_KNOWLEDGE_VERSION",
+        "PALACE_TRANSIT_TIMELINE_VERSION",
         "PATTERN_LITERATURE_VERSION",
         "PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION",
         "PILLAR_IMAGERY_VERSION",
@@ -439,6 +440,7 @@
         "analyzePalaceRotations",
         "analyzePalaceStarKnowledge",
         "analyzePalaceStars",
+        "analyzePalaceTransitTimeline",
         "analyzePerspectiveSynthesisExplanation",
         "analyzePillarImagery",
         "analyzeReferenceTransitService",
@@ -946,6 +948,17 @@
       "limit": "Ipchun annual year, Gregorian decade band, structural links"
     },
     {
+      "id": "palace-transit-timeline",
+      "label": "Sampled palace transit observations",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePalaceTransitTimeline"
+      ],
+      "inputScope": "natal-chart-and-ordered-target-instants",
+      "integration": "separate",
+      "limit": "1 to 120 instants and adjacent sample comparisons"
+    },
+    {
       "id": "imagery",
       "label": "Classical imagery vocabulary",
       "entrypoint": "./service",
@@ -1112,6 +1125,9 @@
     ],
     "palaceCombinedTransit": [
       "analyzePalaceCombinedTransit"
+    ],
+    "palaceTransitTimeline": [
+      "analyzePalaceTransitTimeline"
     ]
   },
   "gaps": [

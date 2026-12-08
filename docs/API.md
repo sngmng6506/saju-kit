@@ -13,6 +13,7 @@
 - [근묘화실](#근묘화실)
 - [세운과 원국의 궁](#세운과-원국의-궁)
 - [대운과 세운의 궁성 관계 조회](#대운과-세운의-궁성-관계-조회)
+- [여러 시점의 궁성 타임라인 조회](#여러-시점의-궁성-타임라인-조회)
 - [전체 진입점](#전체-진입점)
 - [세부 계약과 기존 버전](#세부-계약과-기존-버전)
 
@@ -292,6 +293,40 @@ console.log(result.years); // { annual: 2025, decade: 2026 }
 ```
 
 `gender`를 생략하면 `decadeStatus`는 `not-requested`입니다. 대운을 계산할 자료가 없으면 `decadeStatus`와 `decade.reason`에 사유를 반환하며, 이용 가능한 세운은 그대로 제공됩니다. 출생 날짜 이전의 기준 시각에는 개인 관찰을 반환하지 않습니다.
+
+### 여러 시점의 궁성 타임라인 조회
+
+`analyzePalaceTransitTimeline`은 출생 정보 하나로 1~120개 기준 시점을 조회합니다. `targets`에 UTC+09:00 기준 시점을 중복 없이 시간순으로 전달합니다. `frames`는 입력과 같은 순서로 각 시점의 `analyzePalaceCombinedTransit` 결과를 담습니다.
+
+```js
+import {
+  analyzePalaceTransitTimeline, PALACE_TRANSIT_TIMELINE_VERSION, PALACE_STARS_CONVENTION,
+} from 'saju-kit/service';
+
+const timeline = analyzePalaceTransitTimeline({
+  policy: PALACE_TRANSIT_TIMELINE_VERSION,
+  convention: PALACE_STARS_CONVENTION,
+  birth: { y: 2000, m: 2, d: 9, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart',
+  gender: '남',
+  targets: [
+    { y: 2026, m: 1, d: 15, hh: 12, mm: 0, timeBasis: 'UTC+09:00' },
+    { y: 2026, m: 2, d: 15, hh: 12, mm: 0, timeBasis: 'UTC+09:00' },
+  ],
+});
+console.log(timeline.transitions[0].annualYearChanged); // true
+```
+
+`transitions`는 인접한 두 시점의 차이를 표시합니다. 시점 하나를 조회하면 빈 배열을 반환합니다.
+
+| 필드 | 의미 |
+| --- | --- |
+| `annualYearChanged` | 입춘 기준 세운 연도가 달라졌는지 여부 |
+| `decadeStatusChanged` | 대운 관찰 상태가 달라졌는지 여부 |
+| `decadeBandChanged` | 선택된 대운 구간이 달라졌는지 여부 |
+| `decadePhaseChanged` | 전반 천간·후반 지지의 표시 층이 달라졌는지 여부 |
+
+두 시점 중 하나라도 대운을 관찰할 수 없으면 구간·표시 층 비교는 `null`입니다. 변화는 요청한 두 시점의 비교이며, 그 사이의 정확한 전환 시점은 제공하지 않습니다. 개수나 정책이 잘못되면 `palace-transit-timeline-input`, 시점이 역순이거나 중복되면 `palace-transit-timeline-order` 오류가 발생합니다.
 
 ## 전체 진입점
 
