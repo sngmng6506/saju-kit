@@ -406,6 +406,7 @@
         "UNIFIED_TOPIC_VERSION",
         "VIRTUAL_BRANCHES_CONVENTION",
         "VIRTUAL_BRANCHES_VERSION",
+        "VIRTUAL_GROUPS_VERSION",
         "WHOLE_CHART_PATTERNS_VERSION",
         "analyzeAuxiliaryCycles",
         "analyzeAuxiliaryService",
@@ -464,6 +465,7 @@
         "analyzeTemporalExplanationTimeline",
         "analyzeUnifiedExplanation",
         "analyzeVirtualBranches",
+        "analyzeVirtualGroups",
         "analyzeWholeChartPatterns",
         "buildExplanationCoverage",
         "comprehensiveTopics",
@@ -530,6 +532,7 @@
         "projectPillarImagery",
         "projectStemPerspectives",
         "projectVirtualBranches",
+        "projectVirtualGroups",
         "resolveComprehensiveTopicEvidence",
         "resolveUnifiedEvidence",
         "restoreUnifiedTemporal",
@@ -1011,7 +1014,9 @@
       "apis": [
         "listVirtualBranchRules",
         "analyzeVirtualBranches",
-        "projectVirtualBranches"
+        "projectVirtualBranches",
+        "analyzeVirtualGroups",
+        "projectVirtualGroups"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1107,7 +1112,9 @@
       "selectImageryEvidence",
       "listVirtualBranchRules",
       "analyzeVirtualBranches",
-      "projectVirtualBranches"
+      "projectVirtualBranches",
+      "analyzeVirtualGroups",
+      "projectVirtualGroups"
     ],
     "orchestration": [
       "routeExplanationQuestion",

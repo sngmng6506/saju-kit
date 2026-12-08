@@ -122,3 +122,5 @@ export {IMAGERY_COMPOSITION_VERSION,analyzeImageryComposition,projectImageryComp
 export {IMAGERY_SYNTHESIS_VERSION,analyzeImagerySynthesis,projectImagerySynthesis,selectImageryEvidence} from '../features/service/imagery-synthesis-v1.js';
 
 export {VIRTUAL_BRANCHES_VERSION,VIRTUAL_BRANCHES_CONVENTION,listVirtualBranchRules,analyzeVirtualBranches,projectVirtualBranches} from '../features/service/virtual-branches-v1.js';
+
+export {VIRTUAL_GROUPS_VERSION,analyzeVirtualGroups,projectVirtualGroups} from '../features/service/virtual-groups-v1.js';

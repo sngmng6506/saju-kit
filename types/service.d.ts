@@ -532,3 +532,10 @@ export interface VirtualBranchResult {version:typeof VIRTUAL_BRANCHES_VERSION;co
 export function listVirtualBranchRules():VirtualBranchRule[];
 export function analyzeVirtualBranches(input:VirtualBranchOptions&{birth:BirthInput;birthBasis:BirthBasis}):VirtualBranchResult;
 export function projectVirtualBranches(result:ComprehensiveChartResult,input:VirtualBranchOptions):VirtualBranchResult;
+
+export const VIRTUAL_GROUPS_VERSION:'virtual-groups-v1-preview';
+export interface VirtualGroupsOptions extends Omit<VirtualBranchOptions,'policy'> {policy:typeof VIRTUAL_GROUPS_VERSION}
+export interface VirtualGroupObservation {id:string;family:'three'|'seasonal';element:string;members:{branch:Pillar['branch'];positions:ReferencePosition[]}[];witnesses:ReferencePosition[][];kind:'complete-group'|'three-arch'|'cardinal-storage-half'|'birth-cardinal-half'|'seasonal-arch'|'seasonal-partial';missingBranch:Pillar['branch']|null;presence:'absent'|'unknown-hour'|'complete';virtualCandidate:boolean;midpointIds:string[];dayVoid:boolean|null;symbolicHiddenStems:VirtualBranchCandidate['symbolicHiddenStems'];missingBranchContacts:VirtualBranchCandidate['contacts'];anchorClashes:{witnessIndex:number;anchor:ReferencePosition;other:ReferencePosition}[];actualTransformation:null;actualVirtualActor:null}
+export interface VirtualGroupsResult {version:typeof VIRTUAL_GROUPS_VERSION;convention:typeof VIRTUAL_BRANCHES_CONVENTION;status:VirtualBranchResult['status'];completeHour:boolean;base:VirtualBranchResult;source:{work:string;section:string;url:string;scope:string};groups:VirtualGroupObservation[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+export function analyzeVirtualGroups(input:VirtualGroupsOptions&{birth:BirthInput;birthBasis:BirthBasis}):VirtualGroupsResult;
+export function projectVirtualGroups(result:ComprehensiveChartResult,input:VirtualGroupsOptions):VirtualGroupsResult;

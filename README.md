@@ -83,3 +83,5 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Virtual branch observations (V45-1 preview)
 
 `analyzeVirtualBranches` / `projectVirtualBranches` expose adjacent midpoint candidates, ten ordered classical Gong Lu / Gong Gui rules, filling, day-Xun void and contact observations. No virtual branch enters the natal force graph. See [contract](docs/virtual-branches-v1.md).
+
+`analyzeVirtualGroups` / `projectVirtualGroups` (V45-2) distinguish missing middle branch arch candidates, incomplete half groups and complete groups without introducing virtual actors.
