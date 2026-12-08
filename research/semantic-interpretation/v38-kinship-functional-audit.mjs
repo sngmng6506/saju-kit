@@ -34,6 +34,6 @@ for(let i=0;i<60;i++){
  counts.charts++;
  const x=analyzePalaceKinshipFunctional({...input,birthBasis:'provisional-chart'});assert.deepEqual(x.sources,[]);assert.deepEqual(x.contrasts,[]);counts.restricted++;
 }
-const x=analyzePalaceKinshipFunctional({birth:{y:1990,m:5,d:15,hh:12},birthBasis:'verified-chart'});assert.equal(x.kinshipStatus,'convention-required');assert.deepEqual(x.sources,[]);
+const x=analyzePalaceKinshipFunctional({birth:{y:1990,m:5,d:15,hh:12,mm:0},birthBasis:'verified-chart'});assert.equal(x.kinshipStatus,'convention-required');assert.deepEqual(x.sources,[]);
 assert.ok(counts.routeRefs>0&&counts.contrasts>0&&counts.alternatives>0);
 console.log('V38_KINSHIP_FUNCTIONAL '+JSON.stringify(counts));
