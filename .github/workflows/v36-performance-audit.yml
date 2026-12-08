@@ -1,0 +1,22 @@
+name: V36 performance audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/semantic-interpretation/v36-performance-*'
+      - 'src/features/interpretation/chart-knowledge-v12.js'
+      - 'src/features/service/temporal-explanation*.js'
+      - '.github/workflows/v36-performance-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/semantic-interpretation/v36-performance-audit.mjs

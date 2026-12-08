@@ -1,6 +1,6 @@
 import {projectCompoundExplanation} from './compound-explanation-v1.js';
 import {SajuError} from '../../core/error.js';
-import {buildChartKnowledge,CHART_KNOWLEDGE_VERSION} from '../interpretation/chart-knowledge-v12.js';
+import {buildChartKnowledge,projectPreparedChartKnowledge,CHART_KNOWLEDGE_VERSION} from '../interpretation/chart-knowledge-v12.js';
 import {projectInterpretationUnits} from '../interpretation/interpretation-units-v1.js';
 import {projectInterpretationConflict} from '../interpretation/interpretation-conflict-v1.js';
 import {projectInterpretationMethods} from '../interpretation/interpretation-methods-v1.js';
@@ -10,11 +10,11 @@ import {projectAuxiliaryTemporal} from '../auxiliary/auxiliary-temporal-v1.js';
 export const INTERPRETATION_SYNTHESIS_SERVICE_VERSION='interpretation-synthesis-service-v1-preview';
 export function analyzeInterpretationSynthesisService(input){return buildSynthesisService(input,false);}
 // Internal preview adapter; legacy public packet remains byte-identical.
-export function buildSynthesisService(input,captureCompound=false){
+export function buildSynthesisService(input,captureCompound=false,prepared=null){
  if(!input||input.policy!==INTERPRETATION_SYNTHESIS_SERVICE_VERSION||!input.birth)throw new SajuError('interpretation-synthesis-input','종합 판단 서비스 정책과 출생 정보를 확인해 주세요.');
  const detail=input.detail??'summary';
  if(!['summary','full'].includes(detail))throw new SajuError('interpretation-synthesis-detail','종합 판단 출력 범위를 확인해 주세요.');
- const b=buildChartKnowledge({...input,policy:CHART_KNOWLEDGE_VERSION},{captureMethods:true,captureCompound});
+ const b=prepared?projectPreparedChartKnowledge(prepared,input):buildChartKnowledge({...input,policy:CHART_KNOWLEDGE_VERSION},{captureMethods:true,captureCompound});
  const t=input.target===undefined?null:projectAuxiliaryTemporal(b,input);
  const a=t?.natal??projectAuxiliaryFunction(b,input);
  const r=projectInterpretationPriority(projectInterpretationMethods(projectInterpretationConflict(projectInterpretationUnits(b.knowledge)),b.methodEvidence),a);
