@@ -51,3 +51,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Mangpai control (V43-4A preview)
 
 `analyzeMangpaiControl` / `projectMangpaiControl` preserve native evidence and expose source-scoped branch-control, self-combination, inverse Lu and alignment clues. See [contract](docs/mangpai-control-v1.md).
+
+### Mangpai timeline (V43-4B preview)
+
+`analyzeMangpaiTimeline` preserves natal work and tracks explicit sampled arrival, Lu, opposite contact, storage and alignment clues. See [contract](docs/mangpai-timeline-v1.md).

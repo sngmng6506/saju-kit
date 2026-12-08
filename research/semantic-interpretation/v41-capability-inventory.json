@@ -358,6 +358,7 @@
         "MANGPAI_CONVENTION",
         "MANGPAI_FOUNDATION_VERSION",
         "MANGPAI_GROUNDING_VERSION",
+        "MANGPAI_TIMELINE_VERSION",
         "MANGPAI_WORK_VERSION",
         "MINGGONG_SHENGONG_VERSION",
         "MINOR_LUCK_VERSION",
@@ -406,6 +407,7 @@
         "analyzeMangpaiControl",
         "analyzeMangpaiFoundation",
         "analyzeMangpaiGrounding",
+        "analyzeMangpaiTimeline",
         "analyzeMangpaiWork",
         "analyzeMinggongShengong",
         "analyzeMinorLuck",
@@ -804,11 +806,12 @@
         "projectMangpaiGrounding",
         "getMangpaiControlPolicy",
         "analyzeMangpaiControl",
-        "projectMangpaiControl"
+        "projectMangpaiControl",
+        "analyzeMangpaiTimeline"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
-      "limit": "explicit partition, conditional work and role consistency, own-pillar, storage and directional control clues; no confirmed efficacy or full school"
+      "limit": "explicit partition, conditional work, grounding and control clues, sampled temporal triggers; no confirmed efficacy or full school"
     }
   ],
   "serviceFunctionGroups": {
@@ -879,7 +882,8 @@
       "projectMangpaiGrounding",
       "getMangpaiControlPolicy",
       "analyzeMangpaiControl",
-      "projectMangpaiControl"
+      "projectMangpaiControl",
+      "analyzeMangpaiTimeline"
     ],
     "orchestration": [
       "routeExplanationQuestion",
