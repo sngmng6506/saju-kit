@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {snapshotTemporalContext,compareTemporalContexts} from './v32-temporal-context.mjs';
 import {snapshotTemporal,compareTemporalSnapshots} from './v32-temporal-snapshot.mjs';
 import {analyzeTemporalExplanation,TEMPORAL_EXPLANATION_VERSION} from 'saju-kit/service';
 const fixture=(stem,status='diagnostic')=>({packet:{temporal:{knowledge:{layers:[{layer:'seun',pillar:{stem,branch:'자'}}]}}},temporalContext:{status,rows:[{kind:'existing',layers:['seun'],natalRouteId:'n1',domains:['career'],evidence:{candidateId:'c',signals:[stem]}},{kind:'single',layers:['seun'],domains:['career'],evidence:{candidateId:'c',ruleId:'r',witnessId:'w',participants:[{role:'helper',actorId:'transit:seun:stem',stem}]}}]}});
@@ -10,15 +11,17 @@ assert.deepEqual(delta.appeared,[b.features[1].id]);
 assert.deepEqual(delta.disappeared,[a.features[1].id]);
 assert.deepEqual(compareTemporalSnapshots(a,a).modified,[]);
 assert.deepEqual(compareTemporalSnapshots(a,snapshotTemporal(fixture('갑','out-of-scope'))).disappeared,[]);
+const contextCounts={domainLinks:0,layerSetLinks:0,rescueLinks:0,unboundRescues:0,rescueAppeared:0,rescueDisappeared:0,rescueRetained:0};
 const counts={frames:0,diagnosticPairs:0,outOfScopePairs:0,appeared:0,disappeared:0,retained:0,modified:0};
 for(const y of [1980,1990,2000])for(const m of [1,4,7,10])for(const gender of ['남','여']){
  const birth={y,m,d:15,hh:12,mm:0};
- const frames=[1,2,6].map(m=>snapshotTemporal(analyzeTemporalExplanation({birth,birthBasis:'verified-chart',gender,target:{y:2026,m,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'},policy:TEMPORAL_EXPLANATION_VERSION})));
+ const frames=[1,2,6].map(m=>snapshotTemporalContext(analyzeTemporalExplanation({birth,birthBasis:'verified-chart',gender,target:{y:2026,m,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'},policy:TEMPORAL_EXPLANATION_VERSION})));
  counts.frames+=frames.length;
+ for(const frame of frames)for(const rescue of frame.rescues){contextCounts.rescueLinks++;if(!rescue.threat)contextCounts.unboundRescues++;assert.ok(frame.features.some(f=>f.id===rescue.rescueId&&f.candidateId===rescue.candidateId));if(rescue.threat?.kind==='temporal')assert.ok(frame.features.some(f=>f.id===rescue.threat.id&&f.candidateId===rescue.candidateId));}
  for(let i=1;i<frames.length;i++){
-  const a=frames[i-1],b=frames[i],d=compareTemporalSnapshots(a,b);
+  const a=frames[i-1],b=frames[i],d=compareTemporalContexts(a,b);
   assert.equal(d.effectiveChange,null);
-  if(d.status==='out-of-scope'){counts.outOfScopePairs++;assert.deepEqual(d.appeared,[]);assert.deepEqual(d.disappeared,[]);continue;}
+  if(d.status==='out-of-scope'){counts.outOfScopePairs++;assert.deepEqual(d.domains,{});assert.deepEqual(d.layerSets,{});assert.equal(d.rescues.status,'out-of-scope');assert.deepEqual(d.appeared,[]);assert.deepEqual(d.disappeared,[]);continue;}
   counts.diagnosticPairs++;
   const ai=new Set(a.features.map(f=>f.id)),bi=new Set(b.features.map(f=>f.id));
   assert.deepEqual(new Set(d.appeared),new Set([...bi].filter(id=>!ai.has(id))));
@@ -26,9 +29,31 @@ for(const y of [1980,1990,2000])for(const m of [1,4,7,10])for(const gender of ['
   assert.deepEqual(new Set(d.retained),new Set([...bi].filter(id=>ai.has(id))));
   assert.ok(d.modified.every(id=>d.retained.includes(id)));
   for(const k of ['appeared','disappeared','retained','modified'])counts[k]+=d[k].length;
+  for(const mode of ['appeared','disappeared','retained','modified']){
+   const features=[...a.features,...b.features];
+   for(const [domain,entry] of Object.entries(d.domains)){
+    assert.deepEqual(entry[mode],d[mode].filter(id=>features.some(f=>f.id===id&&f.domains.includes(domain))));
+    contextCounts.domainLinks+=entry[mode].length;
+   }
+   for(const id of d[mode])for(const f of features.filter(f=>f.id===id)){
+    for(const domain of f.domains)assert.ok(d.domains[domain][mode].includes(id));
+    assert.ok(d.layerSets[JSON.stringify([...f.content.layers].sort())][mode].includes(id));
+   }
+   for(const [layers,entry] of Object.entries(d.layerSets)){
+    assert.deepEqual(entry[mode],d[mode].filter(id=>features.some(f=>f.id===id&&JSON.stringify([...f.content.layers].sort())===layers)));
+    contextCounts.layerSetLinks+=entry[mode].length;
+   }
+  }
+  const ar=new Set(a.rescues.map(r=>r.id)),br=new Set(b.rescues.map(r=>r.id));
+  assert.deepEqual(new Set(d.rescues.appeared),new Set([...br].filter(id=>!ar.has(id))));
+  assert.deepEqual(new Set(d.rescues.disappeared),new Set([...ar].filter(id=>!br.has(id))));
+  assert.deepEqual(new Set(d.rescues.retained),new Set([...br].filter(id=>ar.has(id))));
+  contextCounts.rescueAppeared+=d.rescues.appeared.length;
+  contextCounts.rescueDisappeared+=d.rescues.disappeared.length;
+  contextCounts.rescueRetained+=d.rescues.retained.length;
   const reverse=compareTemporalSnapshots(b,a);
   assert.deepEqual(new Set(reverse.appeared),new Set(d.disappeared));
  }
 }
 assert.ok(counts.diagnosticPairs>0);
-console.log('V32_SNAPSHOT '+JSON.stringify(counts));
+console.log('V32_SNAPSHOT '+JSON.stringify({counts,contextCounts}));
