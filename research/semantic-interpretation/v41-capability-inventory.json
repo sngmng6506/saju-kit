@@ -355,6 +355,7 @@
         "EXPLANATION_DATA_VERSION",
         "EXPLANATION_REPAIR_VERSION",
         "EXPLANATION_SESSION_VERSION",
+        "FLOW_BOTTLENECK_VERSION",
         "FLOW_EXPLANATION_VERSION",
         "FLOW_ORIENTATION_CONVENTION",
         "FLOW_ORIENTATION_VERSION",
@@ -438,6 +439,7 @@
         "analyzeDynamicPillarPairs",
         "analyzeDynamicSynthesis",
         "analyzeDynamicTiming",
+        "analyzeFlowBottleneck",
         "analyzeFlowExplanation",
         "analyzeFlowOrientation",
         "analyzeFocusedExplanation",
@@ -1083,7 +1085,8 @@
       "label": "Whole-chart flow orientation",
       "entrypoint": "./service",
       "apis": [
-        "analyzeFlowOrientation"
+        "analyzeFlowOrientation",
+        "analyzeFlowBottleneck"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1198,7 +1201,8 @@
       "analyzeDynamicTiming",
       "analyzeDynamicSynthesis",
       "selectDynamicEvidence",
-      "analyzeFlowOrientation"
+      "analyzeFlowOrientation",
+      "analyzeFlowBottleneck"
     ],
     "orchestration": [
       "routeExplanationQuestion",

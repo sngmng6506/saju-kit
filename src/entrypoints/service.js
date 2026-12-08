@@ -146,3 +146,5 @@ export {DYNAMIC_TIMING_VERSION,analyzeDynamicTiming} from '../features/service/d
 export {DYNAMIC_SYNTHESIS_VERSION,analyzeDynamicSynthesis,selectDynamicEvidence} from '../features/service/dynamic-synthesis-v1.js';
 
 export {FLOW_ORIENTATION_VERSION,FLOW_ORIENTATION_CONVENTION,analyzeFlowOrientation} from '../features/service/flow-orientation-v1.js';
+
+export {FLOW_BOTTLENECK_VERSION,analyzeFlowBottleneck} from '../features/service/flow-bottleneck-v1.js';
