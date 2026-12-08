@@ -1,4 +1,5 @@
-import {analyzeImageryRelationsV2,projectImageryRelationsV2,IMAGERY_RELATIONS_V2_VERSION,MANGPAI_IMAGERY_CONVENTION} from './imagery-relations-v2.js';
+import {analyzeImageryRelationsV2,projectImageryRelationsV2,IMAGERY_RELATIONS_V2_VERSION} from './imagery-relations-v2.js';
+import {MANGPAI_IMAGERY_CONVENTION} from './imagery-relations-v1.js';
 import {elementRelation} from '../../core/elements.js';
 import {stemCombination,branchPairRelations,analyzeBranchGroups} from '../../core/relations.js';
 import {SajuError} from '../../core/error.js';
