@@ -8,7 +8,15 @@ test('48 charts: exact graph correspondence and pressure-bound rescue references
  const birth={y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0};
  const r=analyzePatternFlowEvidence({...opts,birth}),f=r.frames[0],p=r.pattern.frames[0],g=r.flow.frames[0],n=r.flow.base.base.base.base.base;
  const nodes=[...n.flow.nodes,...g.transitNodes],allEdges=[...n.flow.edges,...g.edges];
- const node=id=>nodes.find(n=>n.actorIds.includes(id)).id;
+ const actors=new Map([...r.pattern.natalActors,...p.arrivals].map(a=>[a.id,a]));
+ // Independent expected node key from the exact literal occurrence.
+ const node=id=>{
+ const a=actors.get(id);assert.ok(a);
+ const k=a.scope==='transit'?'transit:'+a.transitLayer:a.position;
+ const expected=a.layer==='visible'?k+':stem':k+':branch:'+a.element;
+ assert.ok(nodes.some(n=>n.id===expected&&n.element===a.element));
+ return expected;
+ };
  assert.equal(f.links.length,p.candidates.flatMap(c=>c.rules.flatMap(q=>q.witnesses.filter(w=>w.scope==='arrival-assisted'))).length);
  for(const l of f.links){
  const c=p.candidates.find(c=>c.candidateId===l.candidateId),q=c.rules.find(q=>q.ruleId===l.ruleId),w=q.witnesses.find(w=>w.id===l.witnessId);

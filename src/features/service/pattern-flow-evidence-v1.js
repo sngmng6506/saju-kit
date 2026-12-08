@@ -17,10 +17,15 @@ export function analyzePatternFlowEvidence(input){
  if(pattern.status==='restricted'||p.status==='unavailable')return out;
  const nodes=[...native.flow.nodes,...f.transitNodes],byNode=new Map(nodes.map(n=>[n.id,n]));
  const actorNode=new Map();
- for(const n of nodes)for(const id of n.actorIds){
+ const bind=(id,nodeId)=>{
  if(actorNode.has(id))throw Error('pattern flow duplicate actor');
- actorNode.set(id,n.id);
- }
+ if(!byNode.has(nodeId))throw Error('pattern flow unknown node');
+ actorNode.set(id,nodeId);
+ };
+ // Natal graph nodes carry slots; the literal occurrence-to-node mapping
+ // belongs to the native occurrence evidence, not to graph nodes.
+ for(const o of native.occurrences)bind(o.id,o.nodeId);
+ for(const n of f.transitNodes)for(const id of n.actorIds)bind(id,n.id);
  for(const a of [...pattern.natalActors,...p.arrivals]){
  const n=byNode.get(actorNode.get(a.id));
  if(!n||n.element!==a.element)throw Error('pattern flow actor mismatch');
