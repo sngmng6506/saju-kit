@@ -39,3 +39,7 @@ export {analyzeFlowExplanation,FLOW_EXPLANATION_VERSION} from '../features/servi
 export {analyzePalaceExplanation,PALACE_EXPLANATION_VERSION} from '../features/service/palace-explanation-v1.js';
 
 export {analyzeSourceExplanation,SOURCE_EXPLANATION_VERSION} from '../features/service/source-explanation-v1.js';
+
+export {analyzeNayinTaiyuan,NAYIN_TAIYUAN_VERSION,lookupNayin} from '../features/auxiliary/nayin-taiyuan-v1.js';
+export {analyzeMinggongShengong,MINGGONG_SHENGONG_VERSION} from '../features/auxiliary/minggong-shengong-v1.js';
+export {analyzeMinorLuck,MINOR_LUCK_VERSION} from '../features/auxiliary/minor-luck-v1.js';

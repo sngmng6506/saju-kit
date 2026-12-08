@@ -415,3 +415,7 @@ No prompt or semantic validation; preview audit pending.
 ### Source-specific explanation (V39 preview)
 
 `analyzeSourceExplanation({birth,birthBasis,policy:SOURCE_EXPLANATION_VERSION})` from `saju-kit/service` provides natal source-specific structural and conditional evidence, including five classical source contexts, exact actor and action comparisons and seasonal supply masks. It reuses request-local native preparation and observation projections. It is not five independently validated schools or a source winner. Unknown-hour/provisional charts are restricted. Transit targets are not accepted.
+
+### Additional symbolic cycles (V40 preview)
+
+`analyzeNayinTaiyuan`, `analyzeMinggongShengong`, `analyzeMinorLuck` from `saju-kit/service` use explicit version constants and birth basis. Minor luck requires an explicit age ordinal (1–120), optionally traditional gender convention (`남`/`여`); no automatic year boundary. The two source conventions are retained independently. Symbolic correspondences do not alter native judgments.

@@ -207,3 +207,13 @@ export const SOURCE_EXPLANATION_VERSION:'source-explanation-v1-preview';
 export interface SourceExplanationInput {policy:typeof SOURCE_EXPLANATION_VERSION;birth:UnifiedExplanationInput['birth'];birthBasis:UnifiedExplanationInput['birthBasis']}
 export interface SourceExplanationResult {version:typeof SOURCE_EXPLANATION_VERSION;status:'restricted'|'diagnostic'|'native-evidence-unavailable';inventory:unknown;views:Record<string,unknown>|null;actors:{actorId:string;role:string;layer:string;tendencyFrontier:boolean;seasonalRefs:{groupId:string;stem:string;scope:'exact-visible'|'exact-hidden'}[];actualFavorability:null}[];edges:{edgeId:string;from:string;to:string;kind:string;tendencyRefs:{actorId:string;orientation:string}[];roleRefs:{role:string;orientation:string}[];clauseRefs:string[];nativeProofScope:string;modeledState:string|null;meaning:string;actualEffect:null}[];routes:unknown[];summary:{sharedObservationEdges:number;seasonalContactContexts:number;maskLossContexts:number;logicalConflictStatus:'not-established';confirmedConflicts:null}|null;selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
 export function analyzeSourceExplanation(input:SourceExplanationInput):SourceExplanationResult;
+
+export const NAYIN_TAIYUAN_VERSION:'nayin-taiyuan-v1-preview';
+export const MINGGONG_SHENGONG_VERSION:'minggong-shengong-v1-preview';
+export const MINOR_LUCK_VERSION:'minor-luck-v1-preview';
+export interface AuxiliaryCycleInput {birth:UnifiedExplanationInput['birth'];birthBasis:UnifiedExplanationInput['birthBasis']}
+export interface NayinValue {index:number;pairIndex:number;name:string;hanja:string;element:string;effective:null}
+export function lookupNayin(pillar:{stem:string;branch:string;text:string}):NayinValue;
+export function analyzeNayinTaiyuan(input:AuxiliaryCycleInput&{policy:typeof NAYIN_TAIYUAN_VERSION}):{version:typeof NAYIN_TAIYUAN_VERSION;status:string;pillars:unknown[];relations:unknown[];taiyuan:unknown[];selectionAuthority:false;actualOutcome:null;limitations:string[]};
+export function analyzeMinggongShengong(input:AuxiliaryCycleInput&{policy:typeof MINGGONG_SHENGONG_VERSION}):{version:typeof MINGGONG_SHENGONG_VERSION;status:string;views:unknown[];selectionAuthority:false;actualOutcome:null;limitations:string[]};
+export function analyzeMinorLuck(input:AuxiliaryCycleInput&{policy:typeof MINOR_LUCK_VERSION;age:number;gender?:'남'|'여'}):{version:typeof MINOR_LUCK_VERSION;status:string;age:number;ageBasis:'explicit-traditional-age-ordinal';views:unknown[];selectionAuthority:false;actualImpact:null;limitations:string[]};

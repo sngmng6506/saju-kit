@@ -1,0 +1,21 @@
+name: V40 minor luck audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/features/auxiliary/minor-luck-v1.js'
+      - 'src/entrypoints/service.js'
+      - 'research/semantic-interpretation/v40-minor-luck-audit.mjs'
+      - '.github/workflows/v40-minor-luck-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/semantic-interpretation/v40-minor-luck-audit.mjs
