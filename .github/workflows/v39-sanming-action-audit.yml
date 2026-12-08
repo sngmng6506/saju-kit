@@ -1,0 +1,19 @@
+name: V39 Sanming action audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/semantic-interpretation/*sanming-action*.mjs'
+      - '.github/workflows/v39-sanming-action-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/semantic-interpretation/v39-sanming-action-audit.mjs
