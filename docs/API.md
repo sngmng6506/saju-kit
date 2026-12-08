@@ -80,6 +80,8 @@ console.log(result.modules.strength.status, result.modules.strength.result);
 
 결과의 `chart`에서 원국을, `modules[이름]`에서 요청한 모듈의 `{ policy, status, result }`를 읽습니다. 생시가 없거나 근거가 부족하면 개별 상태와 `limitations`를 확인하세요. 해석 모듈은 조건부 근거를 제공하며 최종 격국·용신 선택이나 사건 예측은 지원 범위 밖입니다. [입력·출력과 시간축 계약](analysis-facade.md)
 
+원국에 이미 관찰된 합·충 등에 운이 어떻게 접촉하는지 보려면 `saju-kit/service`의 `analyzeDynamicContacts`를 사용합니다. 원국에서 관계에 참여한 각 글자의 위치와 요청 시점 사이의 접촉 변화를 조회할 수 있습니다. [동적 접촉 API 계약](dynamic-contact-v1.md)
+
 ## 용신 방법별 비교
 
 `analyzeUsefulElementAuthorityV4`는 하나의 원국에서 **억부·조후·격국·통관·병약**이 각각 제시하는 후보와 근거를 비교합니다. `saju`에는 `getSaju` 결과 또는 `pillars`를 가진 원국을 전달하고, `birthBasis`와 `USEFUL_ELEMENT_AUTHORITY_V4_VERSION`을 명시합니다. 조후의 절기 조건도 확인하려면 원국과 일치하는 `birth`를 함께 전달합니다.
@@ -396,6 +398,7 @@ console.log(timeline.transitions[0].palaceChanges.annual.changes);
 | 맹파 | `analyzeMangpaiFoundation`의 주객·체용 구분, `analyzeMangpaiWork`의 작용 후보, `analyzeMangpaiGrounding`의 허실·녹·입묘 근거, `analyzeMangpaiControl`의 제어 후보, `analyzeMangpaiTimeline`의 시점별 비교 | [기초](mangpai-foundation-v1.md) · [작용](mangpai-work-v1.md) · [허실](mangpai-grounding-v1.md) · [제어](mangpai-control-v1.md) · [타임라인](mangpai-timeline-v1.md) |
 | 상법 | `analyzeImageryKnowledge`와 `analyzePillarImagery`로 간지·납음 상징을 원국에 연결합니다. `analyzeImageryRelations`와 `analyzeImageryRelationsV2`는 같은 기둥과 일주 중심의 관계를, `analyzeImageryComposition`과 `analyzeImagerySynthesis`는 여러 관계의 관찰 근거를 제공합니다. `selectImageryEvidence`로 관심 관계를 좁힐 수 있습니다. | [간지 상징](imagery-knowledge-v1.md) · [납음](imagery-pillar-v1.md) · [공개 타입](../types/service.d.ts) |
 | 허자 | `analyzeVirtualBranches`의 공록·공귀, `analyzeVirtualGroups`의 공협·반합, `analyzeVirtualConcealed`의 암합·요합, `analyzeVirtualClash`의 비천록마·도충록 후보, `analyzeVirtualTimeline`의 시점별 운 유입과 관계 변화 조회 | [허자 관찰](virtual-branches-v1.md) |
+| 허자 종합 근거 | `analyzeVirtualSynthesis`와 `projectVirtualSynthesis`는 지지별 후보, 문헌 출처, 생시 확인 대기와 반복 조건 미충족, 실제 지장간 성분을 묶습니다. 요청한 시점의 운 접촉도 포함할 수 있으며, `selectVirtualTarget`으로 해당 지지의 근거를 조회합니다. | [허자 종합 근거](virtual-branches-v1.md#v45-6-synthesis) |
 
 ## 전체 진입점
 

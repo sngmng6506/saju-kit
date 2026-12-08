@@ -1,6 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {compareInventory,auditLayout,layoutIsClean,isTestLikeFilename} from '../scripts/lib/project-layout.mjs';
+
+test('the root README leaves feature versions and API entries to the API guide',()=>{
+ const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
+ const version=/\bV\d+(?:[.-]\d+)*[A-Z]?\b/i;
+ const apiName=/`(?:analyze|project|select|list|get)[A-Z]\w*`/;
+ const entries=readme.split(/\r?\n/).flatMap((line,index)=>{
+  const heading=/^\s*#{1,6}\s+/.test(line);
+  const versionNote=/^\s*(?:[-*]\s+)?\*{0,2}V\d+(?:[.-]\d+)*[A-Z]?\s*[:：]/i.test(line);
+  return (heading&&version.test(line))||versionNote||apiName.test(line)?[`${index+1}: ${line}`]:[];
+ });
+ assert.deepEqual(entries,[],'Document feature versions and API entries in docs/API.md or their linked contracts.');
+});
 
 test('layout inventory distinguishes unlisted, missing and multiply owned files',()=>{
  assert.deepEqual(compareInventory(['a','b','c'],['a','a','b','d']),{unlisted:['c'],missing:['d'],duplicates:['a']});

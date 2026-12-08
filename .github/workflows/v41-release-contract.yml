@@ -6,6 +6,8 @@ on:
       - 'src/**'
       - 'types/**'
       - 'docs/**'
+      - 'README.md'
+      - 'test/layout.test.mjs'
       - 'package.json'
       - 'scripts/audit-installed-comprehensive.mjs'
       - 'scripts/type-contract/comprehensive-consumer.mts'
