@@ -49,3 +49,37 @@ test('route exposure retains natal witnesses and exact rescue alternative depend
  }
  assert.ok(reviews>0&&exposures>0);
 });
+
+test('minimum layer dependencies match independent exhaustive subset oracle per exact threat',()=>{
+ let observed=0,rescues=0,unknown=0;
+ for(let i=0;i<48;i++){
+ const r=analyzePatternTransitConditions({...opts,transitLayers:['daeun','seun','wolun','ilun'],gender:i%3===0?undefined:'남',birth:{y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0}});
+ const f=r.frames[0],available=f.layers.filter(l=>l.pillar).map(l=>l.id),complete=r.completeHour&&!f.missingLayers.length;
+ const subsets=Array.from({length:2**available.length},(_,m)=>available.filter((_,j)=>m&(1<<j)));
+ const subset=(a,b)=>a.every(l=>b.includes(l));
+ const check=(d,ws)=>{
+ const feasible=subsets.filter(s=>ws.some(w=>subset(w.requiredTransitLayers,s)));
+ const minima=feasible.filter(s=>!feasible.some(t=>t.length<s.length&&subset(t,s)));
+ const norm=xs=>xs.map(s=>JSON.stringify([...s].sort())).sort();
+ assert.deepEqual(norm(d.minimalLayerSets),norm(minima));
+ assert.deepEqual(d.witnessIds,ws.map(w=>w.id));
+ assert.deepEqual([...d.necessaryLayers].sort(),available.filter(l=>minima.length&&minima.every(s=>s.includes(l))).sort());
+ assert.equal(d.natalSufficient,minima.some(s=>!s.length));
+ assert.equal(d.jointOnly,minima.length>0&&minima.every(s=>s.length>1));
+ assert.equal(d.observed,ws.length?true:complete?false:null);assert.equal(d.actualEffect,null);
+ if(ws.length)observed++;if(d.observed===null)unknown++;
+ };
+ for(const c of f.candidates)for(const q of c.rules){
+ check(q.dependencies.all,q.witnesses);check(q.dependencies.arrivals,q.witnesses.filter(w=>w.scope==='arrival-assisted'));
+ const threats=q.kind==='rescue'?c.rules.find(t=>t.ruleId===q.threatRuleId).witnesses:[];
+ assert.deepEqual(q.dependencies.byThreat.map(x=>x.threatWitnessId),threats.map(x=>x.id));
+ for(const t of threats){
+ const d=q.dependencies.byThreat.find(x=>x.threatWitnessId===t.id),ws=q.witnesses.filter(w=>w.threatWitnessId===t.id);
+ assert.deepEqual(d.threatRequiredLayers,t.requiredTransitLayers);
+ check(d.all,ws);check(d.arrivals,ws.filter(w=>w.scope==='arrival-assisted'));
+ assert.ok(d.all.minimalLayerSets.every(s=>subset(t.requiredTransitLayers,s)));rescues++;
+ }
+ }
+ }
+ assert.ok(observed>0&&rescues>0&&unknown>0);
+});

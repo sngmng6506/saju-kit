@@ -1,5 +1,6 @@
 import {getSaju} from '../../core/calendar.js';
 import {SajuError} from '../../core/error.js';
+import {minimalLayerSets} from '../reference/reference-transit-joint-v1.js';
 import {stemInfo,elementRelation} from '../../core/elements.js';
 import {stemCombination} from '../../core/relations.js';
 import {tenGodForStem} from '../../core/natal.js';
@@ -14,6 +15,23 @@ const key=JSON.stringify,unique=xs=>[...new Set(xs)];
 const bad=()=>new SajuError('pattern-transit-conditions-input','행운 성패 조건 분석 정책과 시점을 확인해 주세요.');
 const slot=a=>a.scope==='transit'?'transit:'+a.transitLayer+':stem':a.position+':'+a.layer;
 const rolesKey=r=>key(Object.entries(r));
+// The empty set is deliberately retained for a pre-existing natal witness.
+function dependencies(witnesses,complete){
+ const minimal=minimalLayerSets(witnesses.map(w=>w.requiredTransitLayers));
+ return {witnessIds:witnesses.map(w=>w.id),minimalLayerSets:minimal,
+ necessaryLayers:minimal.length?minimal[0].filter(l=>minimal.every(s=>s.includes(l))):[],
+ natalSufficient:minimal.some(s=>!s.length),jointOnly:minimal.length>0&&minimal.every(s=>s.length>1),
+ observed:witnesses.length?true:complete?false:null,actualEffect:null};
+}
+function arrivalDependencies(row,threatRule,complete){
+ const added=row.witnesses.filter(w=>w.scope==='arrival-assisted');
+ return {all:dependencies(row.witnesses,complete),arrivals:dependencies(added,complete),
+ byThreat:threatRule?threatRule.witnesses.map(t=>{
+ const matching=row.witnesses.filter(w=>w.threatWitnessId===t.id);
+ return {threatWitnessId:t.id,threatRequiredLayers:t.requiredTransitLayers,
+ all:dependencies(matching,complete),arrivals:dependencies(matching.filter(w=>w.scope==='arrival-assisted'),complete)};
+ }):[],actualEffect:null};
+}
 function enumerate(rules,actors,anchors,day,available,complete){
  const byId=new Map(actors.map(a=>[a.id,a]));
  const visible=actors.filter(a=>a.layer==='visible'&&!a.dayReference);
@@ -78,7 +96,7 @@ export function analyzePatternTransitConditions(input){
  const all=enumerate(outcomeRules(c.family),actors,c.anchorIds.map(id=>byId.get(id)),day,available,complete);
  const rules=all.map(row=>{
  const baseline=c.rules.find(r=>r.ruleId===row.ruleId),natalIds=baseline.witnesses.map(w=>w.id),added=row.witnesses.filter(w=>w.scope==='arrival-assisted');
- return {...row,unresolvedConditions:baseline.unresolvedConditions,natalWitnessIds:natalIds,newWitnessIds:added.map(w=>w.id),newCondition:added.length?baseline.observed===false?'newly-observed':baseline.observed===true?'additional-witness':'arrival-observed-natal-unknown':complete?'not-observed':'unresolved'};
+ return {...row,dependencies:arrivalDependencies(row,row.kind==='rescue'?all.find(q=>q.ruleId===row.threatRuleId):null,complete),unresolvedConditions:baseline.unresolvedConditions,natalWitnessIds:natalIds,newWitnessIds:added.map(w=>w.id),newCondition:added.length?baseline.observed===false?'newly-observed':baseline.observed===true?'additional-witness':'arrival-observed-natal-unknown':complete?'not-observed':'unresolved'};
  });
  const routeReviews=reviewRouteExposure(rules,exposure,complete);
  return {candidateId:c.candidateId,family:c.family,anchorIds:c.anchorIds,rules,routeReviews,formationCandidateRuleIds:rules.filter(r=>r.kind==='support'&&r.newWitnessIds.length).map(r=>r.ruleId),damageCandidateRuleIds:rules.filter(r=>r.kind==='damage'&&r.newWitnessIds.length).map(r=>r.ruleId),rescueCandidateRuleIds:rules.filter(r=>r.kind==='rescue'&&r.newWitnessIds.length).map(r=>r.ruleId),actualOutcome:null};
