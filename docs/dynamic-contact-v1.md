@@ -19,3 +19,18 @@ Policy `dynamic-contact-v1-preview`, convention `natal-contact-sampled-v1`. Reus
 | `scenarios` | 관찰 가능한 선택 운의 모든 부분집합별 구조 ID |
 
 예를 들어 원국에 인·술이 있고 대운과 세운에 각각 오가 있으면 최소 집합은 [대운], [세운]입니다. 어느 한 운이 필수인 것은 아닙니다. 최소성은 관측 가능한 원국과 선택된 운에 상대적이며, 생시 미상이나 운 정보 누락으로 달라질 수 있습니다. 실제 합화, 해소, 작용력 또는 사건 발생은 판정하지 않습니다. 최대 네 층의 16개 부분집합을 검토합니다. V46-1의 기존 출력은 그대로 유지합니다.
+
+## V46-3 간지 단위 복합 관계
+
+`analyzeDynamicPillarPairs`는 `dynamic-pillar-pairs-v1-preview` 정책으로 V46-2와 동일한 입력을 받습니다. `base`는 기존 복합 운 분석입니다. `natalPairs`는 원국 내부, `frames[].pairs`는 원국–운 및 운–운의 간지 쌍을 위치별로 표시합니다.
+
+| 신호 | 관측 조건 |
+| --- | --- |
+| `full-repeat` | 천간과 지지가 모두 동일 (복음의 동일 간지 관측) |
+| `stem-repeat-only` / `branch-repeat-only` | 천간 또는 지지만 동일 |
+| `stem-control-branch-clash` | 천간 상극과 지지충 (천극지충) |
+| `stem-combine-branch-clash` | 천간합과 지지충 |
+| `stem-combine-branch-combine` | 천간합과 지지 육합 |
+| `same-stem-branch-clash` | 동일 천간과 지지충 |
+
+신호는 중복될 수 있습니다. `stemRelation.direction`은 왼쪽·오른쪽 간지의 상극 방향을 유지합니다. `contactIds`와 `natalLinkIds`는 해당 시점 V46-1의 근거 ID입니다. 반음은 문헌별 정의가 달라 단일 판정으로 확정하지 않으며, `terminology.fanYin`은 `not-adjudicated`입니다. 이 정책은 구조적 대응이며 복음·반음의 길흉이나 실제 응기를 판정하지 않습니다. 잠정 명식의 개인별 관측은 비워 둡니다.

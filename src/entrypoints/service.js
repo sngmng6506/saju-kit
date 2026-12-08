@@ -136,3 +136,5 @@ export {VIRTUAL_SYNTHESIS_VERSION,analyzeVirtualSynthesis,projectVirtualSynthesi
 export {DYNAMIC_CONTACT_VERSION,DYNAMIC_CONTACT_CONVENTION,analyzeDynamicContacts} from '../features/service/dynamic-contact-v1.js';
 
 export {DYNAMIC_JOINT_VERSION,analyzeDynamicJoint} from '../features/service/dynamic-joint-v1.js';
+
+export {DYNAMIC_PILLAR_PAIRS_VERSION,analyzeDynamicPillarPairs} from '../features/service/dynamic-pillar-pairs-v1.js';

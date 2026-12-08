@@ -346,6 +346,7 @@
         "DYNAMIC_CONTACT_CONVENTION",
         "DYNAMIC_CONTACT_VERSION",
         "DYNAMIC_JOINT_VERSION",
+        "DYNAMIC_PILLAR_PAIRS_VERSION",
         "EXPLANATION_CONTRACT_VERSION",
         "EXPLANATION_COVERAGE_VERSION",
         "EXPLANATION_DATA_VERSION",
@@ -428,6 +429,7 @@
         "analyzeDomainExplanation",
         "analyzeDynamicContacts",
         "analyzeDynamicJoint",
+        "analyzeDynamicPillarPairs",
         "analyzeFlowExplanation",
         "analyzeFocusedExplanation",
         "analyzeFunctionalPatterns",
@@ -1055,7 +1057,8 @@
       "entrypoint": "./service",
       "apis": [
         "analyzeDynamicContacts",
-        "analyzeDynamicJoint"
+        "analyzeDynamicJoint",
+        "analyzeDynamicPillarPairs"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1164,7 +1167,8 @@
       "projectVirtualSynthesis",
       "selectVirtualTarget",
       "analyzeDynamicContacts",
-      "analyzeDynamicJoint"
+      "analyzeDynamicJoint",
+      "analyzeDynamicPillarPairs"
     ],
     "orchestration": [
       "routeExplanationQuestion",
