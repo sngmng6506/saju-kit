@@ -80,3 +80,5 @@ export {BODY_USE_VERSION,BODY_USE_CONVENTION,listBodyUseContexts,getBodyUseConte
 export {BODY_USE_REVIEW_VERSION,analyzeBodyUseReview,projectBodyUseReview} from '../features/service/body-use-review-v1.js';
 
 export {INTEGRATED_PERSPECTIVES_VERSION,analyzeIntegratedPerspectives,projectIntegratedPerspectives,expandIntegratedPerspectives,selectIntegratedActorEvidence} from '../features/service/integrated-perspectives-v1.js';
+
+export {BODY_USE_TIMELINE_VERSION,analyzeBodyUseTimeline} from '../features/service/body-use-timeline-v1.js';

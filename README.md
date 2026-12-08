@@ -31,3 +31,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Integrated perspectives (V42-5 preview)
 
 `projectIntegratedPerspectives` explicitly selects both palace and body/use conventions, joining their evidence to relative stem views by occurrence identity. `selectIntegratedActorEvidence` provides focused actor context; `expandIntegratedPerspectives` restores scoped module values. See [contract](docs/integrated-perspectives-v1.md).
+
+### Sampled temporal body/use (V42-6 preview)
+
+`analyzeBodyUseTimeline` preserves natal body/use candidates and observes selected daeun/seun/wolun/ilun arrival edges and graph-level protection/mediation paths at explicit targets. See [contract](docs/body-use-timeline-v1.md).
