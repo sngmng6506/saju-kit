@@ -19,3 +19,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Palace × star knowledge (V42-2 preview)
 
 `projectPalaceStarKnowledge(comprehensiveResult,{policy:PALACE_STAR_KNOWLEDGE_VERSION,convention:PALACE_STARS_CONVENTION,palaceIds:['month-stem']})` connects editorial 8×10 symbolic cells to exact native occurrence evidence. See [contract](docs/palace-star-knowledge-v1.md).
+
+### Body/use contexts (V42-3 preview)
+
+`projectBodyUse(comprehensiveResult,{policy:BODY_USE_VERSION,convention:BODY_USE_CONVENTION})` exposes eight source-scoped 滴天髓 contexts, conditional native evidence and unresolved obligations without selecting a body or useful element. See [contract](docs/body-use-v1.md).

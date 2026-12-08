@@ -331,6 +331,8 @@
       "symbols": [
         "AUXILIARY_CYCLES_VERSION",
         "AUXILIARY_SERVICE_VERSION",
+        "BODY_USE_CONVENTION",
+        "BODY_USE_VERSION",
         "CHART_PAIR_SERVICE_VERSION",
         "CHART_SERVICE_VERSION",
         "CLASSICAL_PATTERNS_VERSION",
@@ -378,6 +380,7 @@
         "WHOLE_CHART_PATTERNS_VERSION",
         "analyzeAuxiliaryCycles",
         "analyzeAuxiliaryService",
+        "analyzeBodyUse",
         "analyzeChartPairService",
         "analyzeChartService",
         "analyzeClassicalPatterns",
@@ -418,6 +421,7 @@
         "expandPerspectiveSynthesis",
         "explanationTopics",
         "focusedExplanationTopics",
+        "getBodyUseContext",
         "getDetailConcept",
         "getFunctionalPattern",
         "getNamedPattern",
@@ -425,6 +429,7 @@
         "getPatternLiterature",
         "getSeasonalStemPattern",
         "getWholeChartPattern",
+        "listBodyUseContexts",
         "listDetailConcepts",
         "listFunctionalPatterns",
         "listNamedPatterns",
@@ -437,6 +442,7 @@
         "lookupXunVoid",
         "planExplanationRepair",
         "prepareInterpretation",
+        "projectBodyUse",
         "projectPalaceStarKnowledge",
         "projectPalaceStars",
         "projectStemPerspectives",
@@ -589,7 +595,11 @@
       "label": "문헌별 분석 비교",
       "entrypoint": "./service",
       "apis": [
-        "analyzeSourceExplanation"
+        "analyzeSourceExplanation",
+        "listBodyUseContexts",
+        "getBodyUseContext",
+        "analyzeBodyUse",
+        "projectBodyUse"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -791,7 +801,11 @@
       "analyzeFlowExplanation",
       "analyzePalaceExplanation",
       "analyzeSourceExplanation",
-      "analyzeComprehensiveChart"
+      "analyzeComprehensiveChart",
+      "listBodyUseContexts",
+      "getBodyUseContext",
+      "analyzeBodyUse",
+      "projectBodyUse"
     ],
     "orchestration": [
       "routeExplanationQuestion",
