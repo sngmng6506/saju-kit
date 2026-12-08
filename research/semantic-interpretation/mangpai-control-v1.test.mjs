@@ -48,3 +48,36 @@ test('projection parity, explicit convention, restriction',()=>{
  assert.equal(r.status,'restricted');assert.equal(r.alignment,null);for(const k of ['earthRelations','branchControls','selfCombinations','originalStemInventory','camps'])assert.deepEqual(r[k],[]);
  assert.throws(()=>analyzeMangpaiControl({...opts,birth,policy:'bad'}));
 });
+
+test('targeted real-calendar positive and missing-hour counterexample for shared-target alignment',()=>{
+ const lu={갑:'인',을:'묘',병:'사',정:'오',무:'사',기:'오',경:'신',신:'유',임:'해',계:'자'};
+ const combines={갑:'기',기:'갑',을:'경',경:'을',병:'신',신:'병',정:'임',임:'정',무:'계',계:'무'};
+ const harms=['자미','축오','인사','묘진','신해','유술'];
+ const clashes=['자오','축미','인신','묘유','진술','사해'];
+ const contact=(a,b)=>[...harms,...clashes].some(x=>x===a+b||x===b+a);
+ let example=null;
+ // Find a true calendar case where the *hour* branch alone supplies the
+ // combination partner's Lu contact, and partner is in year/month.
+ for(let i=0;i<1096&&!example;i++){
+  const d=new Date(Date.UTC(2024,0,1+i)),birth={y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),hh:12,mm:0};
+  const p=getSaju(birth).pillars,partner=combines[p.day.stem];
+  if(!['year','month'].some(k=>p[k].stem===partner))continue;
+  if(lu[partner]!==p.hour.branch||!contact(p.day.branch,p.hour.branch))continue;
+  if(['year','month','day'].some(k=>p[k].branch===lu[partner]))continue;
+  example=birth;
+ }
+ assert.ok(example,'calendar fixture for an observed shared-target contact');
+ const full=analyzeMangpaiControl({...opts,birth:example});
+ const matches=full.alignment.conflicts.filter(c=>full.grounding.luLinks.find(l=>l.id===c.luLinkId).branchPosition==='hour');
+ assert.ok(matches.length>0);
+ for(const c of matches){
+  const link=full.grounding.luLinks.find(l=>l.id===c.luLinkId);
+  assert.equal(link.kind,'full-lu');assert.equal(link.actorId,c.partnerActorId);
+  assert.ok(full.branchControls.some(x=>x.contactId===c.opposedContactId&&x.positions.includes('day')&&x.positions.includes('hour')));
+  assert.equal(c.actualConflict,null);
+ }
+ const partial=analyzeMangpaiControl({...opts,birth:{...example,hh:null,mm:null}});
+ assert.equal(partial.status,'partial');assert.ok(!partial.alignment.conflicts.some(c=>partial.grounding.luLinks.find(l=>l.id===c.luLinkId).branchPosition==='hour'));
+ assert.equal(partial.alignment.actualConfiguration,null);
+ console.log('V43_ALIGNMENT_FIXTURE '+JSON.stringify({birth:example,positiveClues:matches.length,partialClues:partial.alignment.conflicts.length}));
+});
