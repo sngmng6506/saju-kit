@@ -419,3 +419,7 @@ No prompt or semantic validation; preview audit pending.
 ### Additional symbolic cycles (V40 preview)
 
 `analyzeNayinTaiyuan`, `analyzeMinggongShengong`, `analyzeMinorLuck` from `saju-kit/service` use explicit version constants and birth basis. Minor luck requires an explicit age ordinal (1–120), optionally traditional gender convention (`남`/`여`); no automatic year boundary. The two source conventions are retained independently. Symbolic correspondences do not alter native judgments.
+
+### Multi-reference xun void (V40-4 preview)
+
+`lookupXunVoid(pillar)` and `analyzeMultiGongmang({birth,birthBasis,policy:MULTI_GONGMANG_VERSION,target?,gender?})` from `saju-kit/service` preserve the canonical day rule and separate year, month and hour structural views, directed and mutual contacts and optional sampled transit contacts. Missing evidence is null; no void cancellation or role removal. See [contract and validation](docs/multi-gongmang-v1.md).

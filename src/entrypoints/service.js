@@ -43,3 +43,5 @@ export {analyzeSourceExplanation,SOURCE_EXPLANATION_VERSION} from '../features/s
 export {analyzeNayinTaiyuan,NAYIN_TAIYUAN_VERSION,lookupNayin} from '../features/auxiliary/nayin-taiyuan-v1.js';
 export {analyzeMinggongShengong,MINGGONG_SHENGONG_VERSION} from '../features/auxiliary/minggong-shengong-v1.js';
 export {analyzeMinorLuck,MINOR_LUCK_VERSION} from '../features/auxiliary/minor-luck-v1.js';
+
+export {analyzeMultiGongmang,lookupXunVoid,MULTI_GONGMANG_VERSION} from '../features/auxiliary/multi-gongmang-v1.js';
