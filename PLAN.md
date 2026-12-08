@@ -4887,3 +4887,7 @@ V40-1: V39 service audit 47974322700 PASS (60 parity/isolation,60 provisional; b
 V40-2: fix V40-1 fixture to respect native missing hour (3 pillars/3 relations). Sanming vol2 論坐命宮 electronic text example 甲年三月戌時→丁卯; implement reverse-month/forward-hour to 卯 with Five Tiger stem. Separate modern reported Shengong forward-month/reverse-hour to 酉 (lifefate.ai/bazi/method), not attributed to Sanming. Solar-term month and lunar numbered month variants, native solar year stem, leap month same number explicitly; no Ziwei equivalence or selection. Exhaustive 2880 combinations against stepwise oracle, 120 births and restricted controls; CI pending. No core changes.
 
 V40-3: Minggong audit 47976392969 PASS (2880 combinations,120 charts,30 month differences,4 leap). Release reachability failure from unexported auxiliary modules; export all three with types. Sanming 論小運 (https://taodial.com/zh-hant/learn/classics/san-ming-tong-hui/read/020/) fixed male 丙寅 forward/female 壬申 reverse and hour origin with native year direction, explicit age ordinal 1–120, no date boundary inference. Missing hour preserves fixed variant, missing gender unavailable, provisional restricted. 60 births both conventions and genders, five ages, CI pending. No core judgment changes.
+
+## V41 additive service integration
+
+See [capability inventory and integration scope](docs/v41-integration-scope.md). V41-1 implemented; subsequent composition, focused evidence, contract and release gates are separate. Preserve the frozen engine and existing consumer pins.

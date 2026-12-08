@@ -1,0 +1,27 @@
+name: V41 capability inventory
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'package.json'
+      - 'src/index.js'
+      - 'src/entrypoints/**'
+      - 'src/features/movement-v6/index.js'
+      - 'research/semantic-interpretation/v41-capability-inventory*'
+      - 'docs/v41-integration-scope.md'
+      - 'docs/domains/engineering.md'
+      - '.github/workflows/v41-capability-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test research/semantic-interpretation/v41-capability-inventory.test.mjs
+      - run: node --test test/architecture.test.mjs test/layout.test.mjs
+      - run: npx --yes --package typescript@5.9.3 tsc -p tsconfig.types.json

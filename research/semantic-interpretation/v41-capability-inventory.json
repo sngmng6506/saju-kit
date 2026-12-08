@@ -1,0 +1,804 @@
+{
+  "baseline": "469a844b77e239255fffaa169f9c86f2067aa4be",
+  "scope": "descriptive-conditional-traditional-library",
+  "entrypoints": {
+    ".": {
+      "import": "./src/index.js",
+      "types": "./types/index.d.ts",
+      "symbols": [
+        "BALANCE_PRIORITY_VERSION",
+        "BALANCE_ROUTE_REVIEW_VERSION",
+        "BALANCE_USEFUL_ELEMENT_VERSION",
+        "CLIMATE_USEFUL_ELEMENT_VERSION",
+        "CLIMATE_V2_VERSION",
+        "CLIMATE_V3_VERSION",
+        "CLIMATE_V4_VERSION",
+        "CLIMATE_V5_VERSION",
+        "COMMAND_SENSITIVITY_VERSION",
+        "EXTENDED_RELATIONS_VERSION",
+        "FORMATION_EVIDENCE_VERSION",
+        "HIDDEN_STEMS_VERSION",
+        "INTERACTION_SENSITIVITY_VERSION",
+        "LIFE_STAGE_VERSION",
+        "MEDIATION_USEFUL_ELEMENT_VERSION",
+        "MONTH_COMMAND_VERSION",
+        "MOVEMENT_INDEX_VERSION",
+        "MULTIAXIS_STRENGTH_VERSION",
+        "MULTIAXIS_V2_VERSION",
+        "MULTIAXIS_V3_VERSION",
+        "MULTIAXIS_V4_VERSION",
+        "ORDINARY_STRENGTH_POLICY_VERSION",
+        "OUTPUT_CAPACITY_VERSION",
+        "PATTERN_OUTCOME_ASSISTANT_EXTENSION_VERSION",
+        "PATTERN_OUTCOME_EFFICACY_VERSION",
+        "PATTERN_OUTCOME_INTEGRATED_VERSION",
+        "PATTERN_OUTCOME_V10_VERSION",
+        "PATTERN_OUTCOME_V2_VERSION",
+        "PATTERN_OUTCOME_V3_VERSION",
+        "PATTERN_OUTCOME_V4_VERSION",
+        "PATTERN_OUTCOME_V5_VERSION",
+        "PATTERN_OUTCOME_V6_VERSION",
+        "PATTERN_OUTCOME_V7_VERSION",
+        "PATTERN_OUTCOME_V8_VERSION",
+        "PATTERN_OUTCOME_V9_VERSION",
+        "PATTERN_OUTCOME_VERSION",
+        "PATTERN_USEFUL_ELEMENT_VERSION",
+        "PATTERN_V10_VERSION",
+        "PATTERN_V2_VERSION",
+        "PATTERN_V3_VERSION",
+        "PATTERN_V4_VERSION",
+        "PATTERN_V5_VERSION",
+        "PATTERN_V6_VERSION",
+        "PATTERN_V7_VERSION",
+        "PATTERN_V8_VERSION",
+        "PATTERN_V9_VERSION",
+        "QUANTITATIVE_STRENGTH_VERSION",
+        "RELATIVE_FORCE_VERSION",
+        "REMEDY_EVIDENCE_VERSION",
+        "RESOURCE_ACCESS_VERSION",
+        "ROUTE_BUDGET_VERSION",
+        "SAJU_ANALYSIS_VERSION",
+        "SHINSAL_VERSION",
+        "STEM_FORCE_VERSION",
+        "STRENGTH_DECISION_VERSION",
+        "STRENGTH_POLICY_VERSION",
+        "STRUCTURAL_STRENGTH_VERSION",
+        "SajuError",
+        "TEMPORAL_CALENDAR_VERSION",
+        "TEMPORAL_CONTEXT_VERSION",
+        "USEFUL_ELEMENT_AUTHORITY_V2_VERSION",
+        "USEFUL_ELEMENT_AUTHORITY_V3_VERSION",
+        "USEFUL_ELEMENT_AUTHORITY_V4_VERSION",
+        "USEFUL_ELEMENT_AUTHORITY_VERSION",
+        "USEFUL_ELEMENT_REVIEW_VERSION",
+        "USEFUL_ELEMENT_SYNTHESIS_VERSION",
+        "USEFUL_ELEMENT_TRANSIT_V2_VERSION",
+        "USEFUL_ELEMENT_TRANSIT_V3_VERSION",
+        "USEFUL_ELEMENT_TRANSIT_V4_VERSION",
+        "USEFUL_ELEMENT_TRANSIT_VERSION",
+        "analyzeBalancePriority",
+        "analyzeBalanceRouteReview",
+        "analyzeBalanceUsefulElement",
+        "analyzeBranchGroups",
+        "analyzeBranchGroupsV2",
+        "analyzeClimateUsefulElement",
+        "analyzeClimateUsefulElementV2",
+        "analyzeClimateUsefulElementV3",
+        "analyzeClimateUsefulElementV4",
+        "analyzeClimateUsefulElementV5",
+        "analyzeCompatibility",
+        "analyzeCrossChartRelations",
+        "analyzeDayMasterStrength",
+        "analyzeElementStructure",
+        "analyzeFormationEvidence",
+        "analyzeInteractionContext",
+        "analyzeInteractionSensitivity",
+        "analyzeMediationUsefulElement",
+        "analyzeMonthCommand",
+        "analyzeMonthCommandSensitivity",
+        "analyzeMultiaxisStrength",
+        "analyzeMultiaxisStrengthV2",
+        "analyzeMultiaxisStrengthV3",
+        "analyzeMultiaxisStrengthV4",
+        "analyzeNatalContext",
+        "analyzeNatalRelations",
+        "analyzeNatalStructure",
+        "analyzeOrdinaryStrength",
+        "analyzeOutputCapacity",
+        "analyzePatternOutcome",
+        "analyzePatternOutcomeAssistantExtension",
+        "analyzePatternOutcomeEfficacy",
+        "analyzePatternOutcomeIntegrated",
+        "analyzePatternOutcomeV10",
+        "analyzePatternOutcomeV2",
+        "analyzePatternOutcomeV3",
+        "analyzePatternOutcomeV4",
+        "analyzePatternOutcomeV5",
+        "analyzePatternOutcomeV6",
+        "analyzePatternOutcomeV7",
+        "analyzePatternOutcomeV8",
+        "analyzePatternOutcomeV9",
+        "analyzePatternUsefulElement",
+        "analyzePatternUsefulElementV10",
+        "analyzePatternUsefulElementV2",
+        "analyzePatternUsefulElementV3",
+        "analyzePatternUsefulElementV4",
+        "analyzePatternUsefulElementV5",
+        "analyzePatternUsefulElementV6",
+        "analyzePatternUsefulElementV7",
+        "analyzePatternUsefulElementV8",
+        "analyzePatternUsefulElementV9",
+        "analyzeQuantitativeStrength",
+        "analyzeRemedyEvidence",
+        "analyzeResourceAccess",
+        "analyzeRootDynamics",
+        "analyzeRouteBudget",
+        "analyzeSaju",
+        "analyzeShinsal",
+        "analyzeStemForceEvidence",
+        "analyzeStrengthDecision",
+        "analyzeStructuralStrength",
+        "analyzeSupportNetwork",
+        "analyzeTemporalContext",
+        "analyzeUsefulElementAuthority",
+        "analyzeUsefulElementAuthorityV2",
+        "analyzeUsefulElementAuthorityV3",
+        "analyzeUsefulElementAuthorityV4",
+        "analyzeUsefulElementReview",
+        "analyzeUsefulElementSynthesis",
+        "analyzeUsefulElementTransit",
+        "analyzeUsefulElementTransitV2",
+        "analyzeUsefulElementTransitV3",
+        "analyzeUsefulElementTransitV4",
+        "branchElement",
+        "branchPairRelations",
+        "branchRelation",
+        "branchRelationsV2",
+        "daeunDirection",
+        "daeunSu",
+        "elementRelation",
+        "explainYearSignals",
+        "findHiddenStemOccurrences",
+        "getDaeun",
+        "getDayPillar",
+        "getHiddenStems",
+        "getIlun",
+        "getSaju",
+        "getSeun",
+        "getTemporalPillars",
+        "getWolun",
+        "getYearSignals",
+        "getYearTimeline",
+        "getYeokmaBranch",
+        "lifeStage",
+        "lunarToSolar",
+        "monthCommandSources",
+        "movementV6",
+        "observeRelativeForce",
+        "solarTermInstant",
+        "solarToLunar",
+        "stemCombination",
+        "stemInfo",
+        "summarizeMovementSignals",
+        "tenGodForStem"
+      ]
+    },
+    "./calendar": {
+      "import": "./src/entrypoints/calendar.js",
+      "types": "./types/calendar.d.ts",
+      "symbols": [
+        "SajuError",
+        "TEMPORAL_CALENDAR_VERSION",
+        "getDayPillar",
+        "getIlun",
+        "getSaju",
+        "getSeun",
+        "getTemporalPillars",
+        "getWolun",
+        "lunarToSolar",
+        "solarTermInstant",
+        "solarToLunar"
+      ]
+    },
+    "./natal": {
+      "import": "./src/entrypoints/natal.js",
+      "types": "./types/natal.d.ts",
+      "symbols": [
+        "EXTENDED_RELATIONS_VERSION",
+        "HIDDEN_STEMS_VERSION",
+        "analyzeBranchGroupsV2",
+        "analyzeCompatibility",
+        "analyzeCrossChartRelations",
+        "analyzeNatalContext",
+        "analyzeNatalRelations",
+        "analyzeNatalStructure",
+        "branchRelationsV2",
+        "findHiddenStemOccurrences",
+        "getHiddenStems",
+        "tenGodForStem"
+      ]
+    },
+    "./temporal": {
+      "import": "./src/entrypoints/temporal.js",
+      "types": "./types/temporal.d.ts",
+      "symbols": [
+        "TEMPORAL_CALENDAR_VERSION",
+        "TEMPORAL_CONTEXT_VERSION",
+        "analyzeTemporalContext",
+        "getIlun",
+        "getTemporalPillars",
+        "getWolun"
+      ]
+    },
+    "./shinsal": {
+      "import": "./src/entrypoints/shinsal.js",
+      "types": "./types/shinsal.d.ts",
+      "symbols": [
+        "SHINSAL_VERSION",
+        "analyzeShinsal"
+      ]
+    },
+    "./analysis": {
+      "import": "./src/entrypoints/analysis.js",
+      "types": "./types/analysis.d.ts",
+      "symbols": [
+        "HOUR_ANALYSIS_VERSION",
+        "SAJU_ANALYSIS_VERSION",
+        "analyzeHourUncertainty",
+        "analyzeSaju"
+      ]
+    },
+    "./movement-v6": {
+      "import": "./src/entrypoints/movement-v6.js",
+      "types": "./types/movement-v6.d.ts",
+      "symbols": [
+        "COMBINATION_GROUPS",
+        "MOVEMENT_INDEX_VERSION",
+        "MOVEMENT_SIGNAL_WEIGHTS",
+        "analyzeMovementTimeline",
+        "branchRelation",
+        "daeunDirection",
+        "daeunSu",
+        "daeunSuMinutes",
+        "explainYearSignals",
+        "getCombinationSignals",
+        "getDaeun",
+        "getJisalBranch",
+        "getSeun",
+        "getYearSignals",
+        "getYearTimeline",
+        "getYeokmaBranch",
+        "summarizeMovementSignals"
+      ]
+    },
+    "./interpretation": {
+      "import": "./src/entrypoints/interpretation.js",
+      "types": "./types/interpretation.d.ts",
+      "symbols": [
+        "INTERPRETATION_VERSION",
+        "analyzeInterpretation"
+      ]
+    },
+    "./knowledge": {
+      "import": "./src/entrypoints/knowledge.js",
+      "types": "./types/knowledge.d.ts",
+      "symbols": [
+        "CHART_KNOWLEDGE_BINDING_VERSION",
+        "CHART_KNOWLEDGE_VERSION",
+        "FUNCTIONAL_OBJECTIVE_NAVIGATION_VERSION",
+        "KNOWLEDGE_GRAPH_VERSION",
+        "KNOWLEDGE_PROVENANCE_VERSION",
+        "PATTERN_NAVIGATION_VERSION",
+        "TEN_GOD_NAVIGATION_VERSION",
+        "USEFUL_METHOD_NAVIGATION_VERSION",
+        "analyzeKnowledge",
+        "bindChartKnowledge",
+        "getFunctionalObjectiveNavigation",
+        "getKnowledgeGraph",
+        "getKnowledgeNeighbors",
+        "getKnowledgeProvenance",
+        "getPatternKnowledgeNavigation",
+        "getTenGodMechanismNavigation",
+        "getUsefulMethodNavigation",
+        "listFunctionalObjectiveNavigation"
+      ]
+    },
+    "./education": {
+      "import": "./src/entrypoints/education.js",
+      "types": "./types/education.d.ts",
+      "symbols": [
+        "CHART_CONCEPTS_VERSION",
+        "CONCEPT_CATALOG_VERSION",
+        "analyzeEducation",
+        "getConcept",
+        "getLearningPath",
+        "listConcepts"
+      ]
+    },
+    "./hour-exploration": {
+      "import": "./src/entrypoints/hour-exploration.js",
+      "types": "./types/hour-exploration.d.ts",
+      "symbols": [
+        "HOUR_EXPLORATION_VERSION",
+        "HOUR_THEME_EXPLORATION_VERSION",
+        "analyzeHourExploration",
+        "analyzeHourThemeExploration"
+      ]
+    },
+    "./service": {
+      "import": "./src/entrypoints/service.js",
+      "types": "./types/service.d.ts",
+      "symbols": [
+        "AUXILIARY_CYCLES_VERSION",
+        "AUXILIARY_SERVICE_VERSION",
+        "CHART_PAIR_SERVICE_VERSION",
+        "CHART_SERVICE_VERSION",
+        "CLASSICAL_PATTERNS_VERSION",
+        "COMPOUND_EXPLANATION_VERSION",
+        "DETAIL_CATALOG_VERSION",
+        "DOMAIN_EXPLANATION_VERSION",
+        "EXPLANATION_CONTRACT_VERSION",
+        "EXPLANATION_COVERAGE_VERSION",
+        "EXPLANATION_DATA_VERSION",
+        "EXPLANATION_REPAIR_VERSION",
+        "EXPLANATION_SESSION_VERSION",
+        "FLOW_EXPLANATION_VERSION",
+        "FOCUSED_EXPLANATION_VERSION",
+        "FUNCTIONAL_PATTERNS_VERSION",
+        "HYPOTHETICAL_CHART_VERSION",
+        "INTERPRETATION_SYNTHESIS_SERVICE_VERSION",
+        "MINGGONG_SHENGONG_VERSION",
+        "MINOR_LUCK_VERSION",
+        "MULTI_GONGMANG_VERSION",
+        "MULTI_PERSPECTIVE_EXPLANATION_VERSION",
+        "NAMED_PATTERNS_VERSION",
+        "NAYIN_TAIYUAN_VERSION",
+        "PALACE_EXPLANATION_VERSION",
+        "PATTERN_LITERATURE_VERSION",
+        "PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION",
+        "PREPARED_INTERPRETATION_VERSION",
+        "QUESTION_ROUTING_VERSION",
+        "REFERENCE_TRANSIT_SERVICE_VERSION",
+        "REFERENCE_TRANSIT_TIMELINE_VERSION",
+        "SEASONAL_STEM_PATTERNS_VERSION",
+        "SOURCE_EXPLANATION_VERSION",
+        "TEMPORAL_EXPLANATION_TIMELINE_VERSION",
+        "TEMPORAL_EXPLANATION_VERSION",
+        "UNIFIED_EVIDENCE_VERSION",
+        "UNIFIED_EXPLANATION_VERSION",
+        "UNIFIED_TOPIC_VERSION",
+        "WHOLE_CHART_PATTERNS_VERSION",
+        "analyzeAuxiliaryCycles",
+        "analyzeAuxiliaryService",
+        "analyzeChartPairService",
+        "analyzeChartService",
+        "analyzeClassicalPatterns",
+        "analyzeCompoundExplanation",
+        "analyzeDomainExplanation",
+        "analyzeFlowExplanation",
+        "analyzeFocusedExplanation",
+        "analyzeFunctionalPatterns",
+        "analyzeHypotheticalChart",
+        "analyzeInterpretationSynthesisService",
+        "analyzeMinggongShengong",
+        "analyzeMinorLuck",
+        "analyzeMultiGongmang",
+        "analyzeMultiPerspectiveExplanation",
+        "analyzeNamedPatterns",
+        "analyzeNayinTaiyuan",
+        "analyzePalaceExplanation",
+        "analyzePerspectiveSynthesisExplanation",
+        "analyzeReferenceTransitService",
+        "analyzeReferenceTransitTimeline",
+        "analyzeSeasonalStemPatterns",
+        "analyzeSourceExplanation",
+        "analyzeTemporalExplanation",
+        "analyzeTemporalExplanationTimeline",
+        "analyzeUnifiedExplanation",
+        "analyzeWholeChartPatterns",
+        "buildExplanationCoverage",
+        "createExplanationContract",
+        "createExplanationSession",
+        "createUnifiedEvidenceIndex",
+        "expandClassicalPatterns",
+        "expandPerspectiveSynthesis",
+        "explanationTopics",
+        "focusedExplanationTopics",
+        "getDetailConcept",
+        "getFunctionalPattern",
+        "getNamedPattern",
+        "getPatternLiterature",
+        "getSeasonalStemPattern",
+        "getWholeChartPattern",
+        "listDetailConcepts",
+        "listFunctionalPatterns",
+        "listNamedPatterns",
+        "listPatternLiterature",
+        "listSeasonalStemPatterns",
+        "listWholeChartPatterns",
+        "lookupNayin",
+        "lookupXunVoid",
+        "planExplanationRepair",
+        "prepareInterpretation",
+        "resolveUnifiedEvidence",
+        "restoreUnifiedTemporal",
+        "reviewExplanationCoverage",
+        "routeExplanationQuestion",
+        "selectUnifiedTopicEvidence",
+        "unifiedExplanationTopics",
+        "validateExplanationResponse"
+      ]
+    }
+  },
+  "capabilities": [
+    {
+      "id": "calendar-natal",
+      "label": "원국·역법",
+      "entrypoint": "./calendar",
+      "apis": [
+        "getSaju",
+        "lunarToSolar",
+        "solarToLunar"
+      ],
+      "inputScope": "single-natal",
+      "integration": "core",
+      "limit": "calendar and natal computation; no birth time inference"
+    },
+    {
+      "id": "natal-structure",
+      "label": "원국 구조",
+      "entrypoint": "./natal",
+      "apis": [
+        "analyzeNatalStructure",
+        "analyzeNatalRelations",
+        "analyzeNatalContext"
+      ],
+      "inputScope": "single-natal",
+      "integration": "core",
+      "limit": "literal structure and neutral relations"
+    },
+    {
+      "id": "strength-pattern-useful",
+      "label": "강약·격국·용신",
+      "entrypoint": "./analysis",
+      "apis": [
+        "analyzeSaju"
+      ],
+      "inputScope": "single-natal",
+      "integration": "core",
+      "limit": "conditional interpretation; no confirmed final selection"
+    },
+    {
+      "id": "interpretation",
+      "label": "전통 종합 판단",
+      "entrypoint": "./interpretation",
+      "apis": [
+        "analyzeInterpretation"
+      ],
+      "inputScope": "single-natal",
+      "integration": "core",
+      "limit": "versioned traditional interpretation"
+    },
+    {
+      "id": "knowledge",
+      "label": "지식 그래프·근거",
+      "entrypoint": "./knowledge",
+      "apis": [
+        "analyzeKnowledge",
+        "bindChartKnowledge",
+        "getKnowledgeGraph"
+      ],
+      "inputScope": "single-natal",
+      "integration": "optional",
+      "limit": "static navigation and chart binding remain separately callable"
+    },
+    {
+      "id": "education",
+      "label": "개념 학습",
+      "entrypoint": "./education",
+      "apis": [
+        "analyzeEducation",
+        "getConcept",
+        "getLearningPath"
+      ],
+      "inputScope": "single-natal",
+      "integration": "optional",
+      "limit": "education does not establish personal outcome"
+    },
+    {
+      "id": "chart-service",
+      "label": "명식·프로필·육친·다중 기준",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeChartService"
+      ],
+      "inputScope": "single-natal",
+      "integration": "core",
+      "limit": "nine selectable modules; preserve reference and kinship conventions"
+    },
+    {
+      "id": "unified",
+      "label": "종합 판단·시간축·다중 관점",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeUnifiedExplanation",
+        "restoreUnifiedTemporal"
+      ],
+      "inputScope": "natal-with-optional-targets",
+      "integration": "core",
+      "limit": "main evidence spine; sampled targets only"
+    },
+    {
+      "id": "flow",
+      "label": "원국 유통",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeFlowExplanation"
+      ],
+      "inputScope": "single-natal",
+      "integration": "optional",
+      "limit": "day-focused representatives; no effective-flow assertion"
+    },
+    {
+      "id": "palace",
+      "label": "궁위·육친 심화",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePalaceExplanation"
+      ],
+      "inputScope": "natal-with-optional-targets",
+      "integration": "optional",
+      "limit": "same actor contacts, not family event"
+    },
+    {
+      "id": "sources",
+      "label": "문헌별 분석 비교",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeSourceExplanation"
+      ],
+      "inputScope": "single-natal",
+      "integration": "optional",
+      "limit": "partial source policies, not full schools"
+    },
+    {
+      "id": "auxiliary",
+      "label": "신살·12운성·육친 연결",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeAuxiliaryService"
+      ],
+      "inputScope": "natal-with-optional-target",
+      "integration": "core",
+      "limit": "already overlaps unified auxiliary projection; avoid independent vote"
+    },
+    {
+      "id": "shinsal",
+      "label": "신살 기본 산출",
+      "entrypoint": "./shinsal",
+      "apis": [
+        "analyzeShinsal"
+      ],
+      "inputScope": "single-natal",
+      "integration": "core",
+      "limit": "native symbolic observations"
+    },
+    {
+      "id": "cycles",
+      "label": "납음·태원·명궁·신궁·소운·공망",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeAuxiliaryCycles"
+      ],
+      "inputScope": "natal-with-optional-age-target",
+      "integration": "core",
+      "limit": "minor luck requires age and convention inputs; derived pillars are not natal anchors"
+    },
+    {
+      "id": "classical",
+      "label": "고서 조합·물상·특수 구조",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeClassicalPatterns",
+        "expandClassicalPatterns"
+      ],
+      "inputScope": "single-natal",
+      "integration": "core",
+      "limit": "55 source-scoped screens; no guaranteed formation"
+    },
+    {
+      "id": "literature",
+      "label": "명리 문헌 사전",
+      "entrypoint": "./service",
+      "apis": [
+        "listPatternLiterature",
+        "getPatternLiterature"
+      ],
+      "inputScope": "no-birth",
+      "integration": "separate",
+      "limit": "source reviews and display restrictions"
+    },
+    {
+      "id": "reference-transit",
+      "label": "운의 다중 기준·관계",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeReferenceTransitService",
+        "analyzeReferenceTransitTimeline"
+      ],
+      "inputScope": "target-required",
+      "integration": "separate",
+      "limit": "explicit target and temporal convention"
+    },
+    {
+      "id": "temporal",
+      "label": "대운·세운·월운·일운",
+      "entrypoint": "./temporal",
+      "apis": [
+        "getTemporalPillars",
+        "analyzeTemporalContext"
+      ],
+      "inputScope": "target-required",
+      "integration": "separate",
+      "limit": "no automatic current date"
+    },
+    {
+      "id": "movement",
+      "label": "이동수",
+      "entrypoint": "./movement-v6",
+      "apis": [
+        "analyzeMovementTimeline"
+      ],
+      "inputScope": "range-required",
+      "integration": "separate",
+      "limit": "legacy consumer policy; no automatic migration"
+    },
+    {
+      "id": "pair",
+      "label": "두 명식 관계",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeChartPairService"
+      ],
+      "inputScope": "two-charts",
+      "integration": "separate",
+      "limit": "no relationship quality/score prediction"
+    },
+    {
+      "id": "hour",
+      "label": "시간 미상 후보·설문",
+      "entrypoint": "./hour-exploration",
+      "apis": [
+        "analyzeHourExploration",
+        "analyzeHourThemeExploration"
+      ],
+      "inputScope": "date-and-optional-answers",
+      "integration": "separate",
+      "limit": "hypothetical candidates, no verified time inference"
+    },
+    {
+      "id": "hypothetical",
+      "label": "가설 시주 상세 분석",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeHypotheticalChart"
+      ],
+      "inputScope": "date-and-candidate",
+      "integration": "separate",
+      "limit": "natal only, must retain provenance"
+    },
+    {
+      "id": "llm",
+      "label": "해설 근거·검증·세션",
+      "entrypoint": "./service",
+      "apis": [
+        "createUnifiedEvidenceIndex",
+        "resolveUnifiedEvidence",
+        "selectUnifiedTopicEvidence",
+        "createExplanationContract",
+        "validateExplanationResponse",
+        "prepareInterpretation"
+      ],
+      "inputScope": "prepared-evidence",
+      "integration": "separate",
+      "limit": "LLM calls and prompts remain consumer-owned"
+    }
+  ],
+  "serviceFunctionGroups": {
+    "chart": [
+      "analyzeChartService",
+      "analyzeHypotheticalChart",
+      "getDetailConcept",
+      "listDetailConcepts"
+    ],
+    "reference": [
+      "analyzeReferenceTransitService",
+      "analyzeReferenceTransitTimeline",
+      "analyzeChartPairService"
+    ],
+    "auxiliary": [
+      "analyzeAuxiliaryService",
+      "analyzeNayinTaiyuan",
+      "lookupNayin",
+      "analyzeMinggongShengong",
+      "analyzeMinorLuck",
+      "analyzeMultiGongmang",
+      "lookupXunVoid",
+      "analyzeAuxiliaryCycles"
+    ],
+    "interpretation": [
+      "analyzeInterpretationSynthesisService",
+      "analyzeFocusedExplanation",
+      "prepareInterpretation",
+      "analyzeCompoundExplanation",
+      "analyzeDomainExplanation",
+      "analyzeTemporalExplanation",
+      "analyzeTemporalExplanationTimeline",
+      "analyzeMultiPerspectiveExplanation",
+      "analyzePerspectiveSynthesisExplanation",
+      "expandPerspectiveSynthesis",
+      "analyzeUnifiedExplanation",
+      "restoreUnifiedTemporal",
+      "analyzeFlowExplanation",
+      "analyzePalaceExplanation",
+      "analyzeSourceExplanation"
+    ],
+    "orchestration": [
+      "routeExplanationQuestion",
+      "createExplanationContract",
+      "validateExplanationResponse",
+      "createExplanationSession",
+      "buildExplanationCoverage",
+      "reviewExplanationCoverage",
+      "planExplanationRepair",
+      "createUnifiedEvidenceIndex",
+      "resolveUnifiedEvidence",
+      "selectUnifiedTopicEvidence"
+    ],
+    "classical": [
+      "listNamedPatterns",
+      "getNamedPattern",
+      "analyzeNamedPatterns",
+      "listSeasonalStemPatterns",
+      "getSeasonalStemPattern",
+      "analyzeSeasonalStemPatterns",
+      "listWholeChartPatterns",
+      "getWholeChartPattern",
+      "analyzeWholeChartPatterns",
+      "listFunctionalPatterns",
+      "getFunctionalPattern",
+      "analyzeFunctionalPatterns",
+      "listPatternLiterature",
+      "getPatternLiterature",
+      "analyzeClassicalPatterns",
+      "expandClassicalPatterns"
+    ]
+  },
+  "gaps": [
+    {
+      "id": "integration",
+      "status": "required",
+      "detail": "Unified explanation, auxiliary cycles and classical patterns not yet exposed through one shared prepared chart."
+    },
+    {
+      "id": "evidence-packet",
+      "status": "required",
+      "detail": "Cross-module references and LLM topic selection do not yet cover new cycles and classical rows."
+    },
+    {
+      "id": "source-coverage",
+      "status": "bounded",
+      "detail": "55 named patterns, incomplete classical variant and 120 day/month coverage; no exhaustive doctrine claim."
+    },
+    {
+      "id": "authority",
+      "status": "out-of-scope",
+      "detail": "Final useful element, effective formation, empirical prediction, and verified birth-time inference remain unconfirmed."
+    },
+    {
+      "id": "distribution",
+      "status": "separate-gate",
+      "detail": "Consumer deployment, license review and npm publication not implied."
+    }
+  ]
+}
