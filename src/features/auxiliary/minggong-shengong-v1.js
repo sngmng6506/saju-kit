@@ -6,7 +6,7 @@ export const MINGGONG_SHENGONG_VERSION='minggong-shengong-v1-preview';
 export function palaceFromMonthHour(yearStem,monthOrdinal,hourBranch,kind){
  const y=STEMS.indexOf(yearStem),h=BRANCHES.indexOf(hourBranch);
  if(y<0||h<0||!Number.isInteger(monthOrdinal)||monthOrdinal<1||monthOrdinal>12||!['ming','shen'].includes(kind))throw new SajuError('palace-basis','명궁 신궁 기준이 올바르지 않습니다.');
- const b=kind==='ming'?mod(4-monthOrdinal-h,12):mod(monthOrdinal+8+h,12);
+ const b=kind==='ming'?mod(4-monthOrdinal-h,12):mod(monthOrdinal+8-h,12);
  const stem=STEMS[mod((y%5)*2+2+mod(b-2,12),10)],branch=BRANCHES[b];
  return {stem,branch,text:stem+branch};
 }
