@@ -65,3 +65,18 @@ Policy `dynamic-contact-v1-preview`, convention `natal-contact-sampled-v1`. Reus
 | `segments` | 같은 관계 안에서 최소 운 집합과 해당 운의 간지가 유지된 표본 구간 |
 
 첫 표본부터 관측되면 left-censored, 마지막 표본까지 관측되면 right-censored입니다. 자료 부족으로 인접 표본에서 관측되지 않으면 unknown-boundary입니다. 자료가 모두 있는 인접 비관측 표본은 sample-bracket으로 표시합니다. 생시 또는 선택 운이 누락된 상태에서 관계가 보이지 않으면 보수적으로 unknown을 반환합니다. 이미 원국에 완비된 그룹은 신규 그룹 계열에서 제외합니다. 관측 표본 사이의 지속·전환·실제 사건은 확정하지 않습니다. 동일 관계의 운 조합 변화는 별도의 사건으로 세지 않습니다.
+
+## V46-6 종합 근거 조회
+
+`analyzeDynamicSynthesis`는 `dynamic-synthesis-v1-preview` 정책으로 V46-5와 동일한 입력을 받습니다. `base`는 기존 응기 관측이며 `frames[].rows`는 각 관측 계열과 시점의 원본 근거 ID를 연결합니다. `selectDynamicEvidence(result, query)`의 필수 `frameIndex`는 0부터 시작합니다. 선택 조건 `seriesId`, `palaceId`, `actorId`, `tenGod`(일간 기준), `roleId`, `sourceId`는 모두 AND로 적용하며 육친 ID와 출처 ID는 같은 배속 행에서 일치해야 합니다.
+
+| 근거 분류 | 의미 |
+| --- | --- |
+| directPalaceIds | 실제 운 접촉 궁 |
+| contextPalaceIds | 기존 원국 관계의 다른 끝점 |
+| groupPalaceIds | 완비 그룹의 원국 구성 궁 |
+| directActorIds | 직접 천간 접촉 |
+| contextActorIds | 지장간 문맥 |
+| roleRefs | 출처별 육친 대응 및 접촉 종류 |
+
+선택 패킷은 해당 시점의 관측, 관련 표본 구간, 운 정보, 원본 근거를 ID 단위로 한 번씩 담습니다. 여러 관측 계열에서 같은 접촉을 공유하더라도 독립 근거나 사건 수로 집계하지 않습니다. 그룹 구성과 간접 궁에는 직접 성분 접촉을 부여하지 않습니다. 일치 결과가 없으면 빈 관측을 반환하며 잘못된 조회 조건은 dynamic-synthesis-query 오류입니다. 표본 구간을 실제 사건 시점으로 확정하지 않습니다.

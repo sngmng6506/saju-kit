@@ -24,5 +24,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test research/semantic-interpretation/dynamic-contact-v1.test.mjs research/semantic-interpretation/dynamic-joint-v1.test.mjs research/semantic-interpretation/dynamic-pillar-pairs-v1.test.mjs research/semantic-interpretation/dynamic-palace-v1.test.mjs research/semantic-interpretation/dynamic-timing-v1.test.mjs research/semantic-interpretation/v41-capability-inventory.test.mjs test/architecture.test.mjs test/layout.test.mjs
+      - run: node --test research/semantic-interpretation/dynamic-contact-v1.test.mjs research/semantic-interpretation/dynamic-joint-v1.test.mjs research/semantic-interpretation/dynamic-pillar-pairs-v1.test.mjs research/semantic-interpretation/dynamic-palace-v1.test.mjs research/semantic-interpretation/dynamic-timing-v1.test.mjs research/semantic-interpretation/dynamic-synthesis-v1.test.mjs research/semantic-interpretation/v41-capability-inventory.test.mjs test/architecture.test.mjs test/layout.test.mjs
       - run: npx --yes --package typescript@5.9.3 tsc -p tsconfig.types.json

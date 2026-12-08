@@ -142,3 +142,5 @@ export {DYNAMIC_PILLAR_PAIRS_VERSION,analyzeDynamicPillarPairs} from '../feature
 export {DYNAMIC_PALACE_VERSION,analyzeDynamicPalace} from '../features/service/dynamic-palace-v1.js';
 
 export {DYNAMIC_TIMING_VERSION,analyzeDynamicTiming} from '../features/service/dynamic-timing-v1.js';
+
+export {DYNAMIC_SYNTHESIS_VERSION,analyzeDynamicSynthesis,selectDynamicEvidence} from '../features/service/dynamic-synthesis-v1.js';
