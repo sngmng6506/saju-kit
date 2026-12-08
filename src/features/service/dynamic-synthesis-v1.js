@@ -53,7 +53,10 @@ export function selectDynamicEvidence(result,query){
  const t=result.base,p=t.base,f=result.frames[frameIndex],native=p.base.base.base.frames[frameIndex],joint=p.base.base.frames[frameIndex],pair=p.base.frames[frameIndex],palace=p.frames[frameIndex];
  const allActors=p.palace.palaces.flatMap(q=>q.occupants);
  const actorMatches=r=>unique([...r.directActorIds,...r.contextActorIds]);
- const rows=f.rows.filter(r=>(seriesId===undefined||r.seriesId===seriesId)&&(palaceId===undefined||[...r.directPalaceIds,...r.contextPalaceIds,...r.groupPalaceIds].includes(palaceId))&&(actorId===undefined||actorMatches(r).includes(actorId))&&(tenGod===undefined||allActors.some(a=>actorMatches(r).includes(a.id)&&a.canonicalTenGod===tenGod))&&((roleId===undefined&&sourceId===undefined)||r.roleRefs.some(v=>(roleId===undefined||v.roleId===roleId)&&(sourceId===undefined||v.sourceId===sourceId))));
+ const actorsById=new Map(allActors.map(a=>[a.id,a]));
+ // Actor identity and its ten-god attribute must be witnessed by the same occupant.
+ const matchesActor=r=>(actorId===undefined&&tenGod===undefined)||actorMatches(r).some(id=>(actorId===undefined||id===actorId)&&(tenGod===undefined||actorsById.get(id)?.canonicalTenGod===tenGod));
+ const rows=f.rows.filter(r=>(seriesId===undefined||r.seriesId===seriesId)&&(palaceId===undefined||[...r.directPalaceIds,...r.contextPalaceIds,...r.groupPalaceIds].includes(palaceId))&&matchesActor(r)&&((roleId===undefined&&sourceId===undefined)||r.roleRefs.some(v=>(roleId===undefined||v.roleId===roleId)&&(sourceId===undefined||v.sourceId===sourceId))));
  const ids=field=>new Set(rows.flatMap(r=>r[field]));
  const pick=(xs,field)=>xs.filter(x=>ids(field).has(x.id));
  const seriesIds=ids('seriesId'); // scalar field; flatMap preserves strings

@@ -68,7 +68,7 @@ Policy `dynamic-contact-v1-preview`, convention `natal-contact-sampled-v1`. Reus
 
 ## V46-6 종합 근거 조회
 
-`analyzeDynamicSynthesis`는 `dynamic-synthesis-v1-preview` 정책으로 V46-5와 동일한 입력을 받습니다. `base`는 기존 응기 관측이며 `frames[].rows`는 각 관측 계열과 시점의 원본 근거 ID를 연결합니다. `selectDynamicEvidence(result, query)`의 필수 `frameIndex`는 0부터 시작합니다. 선택 조건 `seriesId`, `palaceId`, `actorId`, `tenGod`(일간 기준), `roleId`, `sourceId`는 모두 AND로 적용하며 육친 ID와 출처 ID는 같은 배속 행에서 일치해야 합니다.
+`analyzeDynamicSynthesis`는 `dynamic-synthesis-v1-preview` 정책으로 V46-5와 동일한 입력을 받습니다. `base`는 기존 응기 관측이며 `frames[].rows`는 각 관측 계열과 시점의 원본 근거 ID를 연결합니다. `selectDynamicEvidence(result, query)`의 필수 `frameIndex`는 0부터 시작합니다. 선택 조건 `seriesId`, `palaceId`, `actorId`, `tenGod`(일간 기준), `roleId`, `sourceId`는 모두 AND로 적용하며 육친 ID와 출처 ID는 같은 배속 행에서 일치해야 합니다. `actorId`와 `tenGod`를 함께 지정하면 동일한 천간 또는 지장간 성분이 두 조건을 모두 충족해야 합니다. 같은 관측 계열 안에 서로 다른 십성의 성분이 존재한다는 이유만으로 일치하지 않습니다. 다른 조건은 기존 관측 행 단위 교집합이며, 위치 대응은 육친 성분의 직접 작용을 뜻하지 않습니다.
 
 | 근거 분류 | 의미 |
 | --- | --- |

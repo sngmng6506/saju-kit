@@ -50,3 +50,26 @@ test('signal-level closure excludes incidental contacts and preserves compound c
  }
  assert.ok(controls>0&&partialClashes>0);
 });
+
+test('actor identity and ten-god predicates must share an occupant witness',()=>{
+ const birth={y:1990,m:3,d:10,hh:12,mm:0},r=analyzeDynamicSynthesis({...opts,birth});
+ const occupants=r.base.base.palace.palaces.flatMap(p=>p.occupants);
+ const byId=new Map(occupants.map(a=>[a.id,a]));
+ let crossActorCases=0,positiveCases=0;
+ for(const f of r.frames){
+  for(const row of f.rows){
+   const actors=[...new Set([...row.directActorIds,...row.contextActorIds])].map(id=>byId.get(id));
+   for(const a of actors){
+    const query={frameIndex:f.index,seriesId:row.seriesId,actorId:a.id};
+    assert.equal(selectDynamicEvidence(r,{...query,tenGod:a.canonicalTenGod}).rows.length,1);
+    positiveCases++;
+    for(const god of new Set(actors.map(b=>b.canonicalTenGod).filter(g=>g!==a.canonicalTenGod))){
+     assert.equal(selectDynamicEvidence(r,{frameIndex:f.index,seriesId:row.seriesId,tenGod:god}).rows.length,1);
+     assert.deepEqual(selectDynamicEvidence(r,{...query,tenGod:god}).rows,[]);
+     crossActorCases++;
+    }
+   }
+  }
+ }
+ assert.ok(positiveCases>0&&crossActorCases>0,'fixture must exercise different ten-gods within the same row');
+});
