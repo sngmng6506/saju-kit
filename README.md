@@ -431,3 +431,7 @@ No prompt or semantic validation; preview audit pending.
 ### Source-scoped named patterns (V40-6 preview)
 
 `listNamedPatterns()`, `getNamedPattern(id)` and `analyzeNamedPatterns({birth,birthBasis,policy:NAMED_PATTERNS_VERSION})` from `saju-kit/service` expose classical and modern symbolic motifs with source-specific surface screening, exact witnesses and unresolved qualitative conditions. See [contract](docs/named-patterns-v1.md). Structural match is not formation confirmation.
+
+### Seasonal stem combinations (V40-7 preview)
+
+`analyzeSeasonalStemPatterns({birth,birthBasis,policy:SEASONAL_STEM_PATTERNS_VERSION})`, `listSeasonalStemPatterns()` and `getSeasonalStemPattern(id)` from `saju-kit/service` provide 14 source-scoped day/month/stem screens across ten day stems. Attested phrases remain separate from editorial labels; explicit absence conditions preserve unknown hours. See [contract](docs/seasonal-stem-patterns-v1.md).

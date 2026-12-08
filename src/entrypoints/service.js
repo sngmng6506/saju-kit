@@ -50,3 +50,5 @@ export {analyzeAuxiliaryCycles,AUXILIARY_CYCLES_VERSION} from '../features/auxil
 
 export {NAMED_PATTERNS_VERSION,listNamedPatterns,getNamedPattern} from '../features/auxiliary/named-pattern-catalog-v1.js';
 export {analyzeNamedPatterns} from '../features/auxiliary/named-patterns-v1.js';
+
+export {SEASONAL_STEM_PATTERNS_VERSION,listSeasonalStemPatterns,getSeasonalStemPattern,analyzeSeasonalStemPatterns} from '../features/auxiliary/seasonal-stem-patterns-v1.js';

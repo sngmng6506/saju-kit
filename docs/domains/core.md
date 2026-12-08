@@ -6,6 +6,7 @@ Run the native domain tests: `npm run test:domain -- core`. This catalog is navi
 
 ## Contracts, methods and research notes
 
+- [seasonal-stem-patterns-v1.md](../seasonal-stem-patterns-v1.md)
 - [named-patterns-v1.md](../named-patterns-v1.md)
 - [multi-gongmang-v1.md](../multi-gongmang-v1.md)
 - [auxiliary-cycles-v1.md](../auxiliary-cycles-v1.md)

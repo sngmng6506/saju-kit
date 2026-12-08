@@ -241,3 +241,13 @@ export interface NamedPatternMatch extends Omit<NamedPatternCatalogEntry,'varian
 export function listNamedPatterns():NamedPatternCatalogEntry[];
 export function getNamedPattern(id:string):NamedPatternCatalogEntry|null;
 export function analyzeNamedPatterns(input:AuxiliaryCycleInput&{policy:typeof NAMED_PATTERNS_VERSION;includeNonMatches?:boolean}):{version:typeof NAMED_PATTERNS_VERSION;status:'restricted'|'partial'|'diagnostic';completeHour:boolean;catalogSize:number;patterns:NamedPatternMatch[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]};
+
+export const SEASONAL_STEM_PATTERNS_VERSION:'seasonal-stem-patterns-v1-preview';
+export interface SeasonalStemClause extends NamedPatternClause {expect?:'absent'}
+export interface SeasonalStemVariant extends NamedPatternVariant {required:SeasonalStemClause[]}
+export interface SeasonalStemCatalogEntry extends NamedPatternCatalogEntry {variants:SeasonalStemVariant[]}
+export interface SeasonalStemEvidence extends NamedPatternEvidence {expect?:'absent'}
+export interface SeasonalStemMatch extends Omit<NamedPatternMatch,'variants'> {variants:{id:string;status:NamedPatternStatus;required:SeasonalStemEvidence[];context:NamedPatternEvidence[];unresolved:string[];actualFormation:null}[]}
+export function listSeasonalStemPatterns():SeasonalStemCatalogEntry[];
+export function getSeasonalStemPattern(id:string):SeasonalStemCatalogEntry|null;
+export function analyzeSeasonalStemPatterns(input:AuxiliaryCycleInput&{policy:typeof SEASONAL_STEM_PATTERNS_VERSION;includeNonMatches?:boolean}):{version:typeof SEASONAL_STEM_PATTERNS_VERSION;status:'restricted'|'partial'|'diagnostic';completeHour:boolean;catalogSize:number;patterns:SeasonalStemMatch[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]};
