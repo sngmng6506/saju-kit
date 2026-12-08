@@ -43,4 +43,4 @@ No web frontend, prompts, ranking, persistent store or personal data
 echo belongs in this library. The original consumer release and licensing
 gates remain separate.
 
-CI: pending.
+CI [47986168342](https://github.com/sngmng6506/saju-kit/actions/runs/47986168342) passed: 12 entrypoints, 355 exported symbol occurrences (311 distinct names), 98 service symbols including 56 functions, 23 capability groups (10 core, 5 optional, 8 separate), 55 named patterns. Inventory 1/1, architecture/layout 3/3 and TypeScript passed. V40-11 full regression 47985090812 passed. V41-1 regression 47986168241 pending at recording.
