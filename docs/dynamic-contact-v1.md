@@ -1,3 +1,21 @@
 # V46-1 dynamic contact observations
 
 Policy `dynamic-contact-v1-preview`, convention `natal-contact-sampled-v1`. Reuse native interaction context and temporal evidence; join existing natal contacts and transit contacts by exact shared position AND layer. Separate clash-on-combination, combination-on-clash, repetition, overlapping combinations and other contacts. No claim of actual activation, cancellation, or event timing. Source references provide traditional context; this is an editorial topology policy, not a complete reconstruction of 사주첩경. Explicit UTC+09:00 targets, 1–120 ordered samples. Selected luck layers only; missing layers and unknown hours remain partial. Natal endpoints retain visible and hidden ten-god vocabulary. Joint minimal layer sets, source-specific timing rules and kinship synthesis deferred.
+
+## V46-2 복합 운의 최소 조건
+
+`analyzeDynamicJoint`는 `dynamic-joint-v1-preview` 정책으로 V46-1과 동일한 출생·시점 입력을 받습니다. 기존 `natal-contact-sampled-v1` 관례를 사용합니다.
+
+| 반환 필드 | 의미 |
+| --- | --- |
+| `base` | 변경하지 않은 V46-1 관찰 |
+| `frames[].groups` | 선택된 운과 원국에서 관측한 지지 그룹 및 구성 위치 조합 |
+| `frames[].contactFamilies` | 같은 원국 관계·접촉 종류·공유 위치를 갖는 접촉의 대안 |
+| `frames[].jointEndpointContacts` | 같은 원국 관계의 서로 다른 위치에 대한 동시 접촉 |
+| `minimalLayerSets` | 해당 구조를 관측하기에 충분한 포함관계상 최소 운 집합 |
+| `necessaryLayers` | 모든 최소 집합에 공통으로 필요한 운 |
+| `jointOnly` | 모든 최소 집합이 두 개 이상의 운을 요구하는지 여부 |
+| `natalAvailable` | 빈 운 집합에서도 관측되는 구조인지 여부 |
+| `scenarios` | 관찰 가능한 선택 운의 모든 부분집합별 구조 ID |
+
+예를 들어 원국에 인·술이 있고 대운과 세운에 각각 오가 있으면 최소 집합은 [대운], [세운]입니다. 어느 한 운이 필수인 것은 아닙니다. 최소성은 관측 가능한 원국과 선택된 운에 상대적이며, 생시 미상이나 운 정보 누락으로 달라질 수 있습니다. 실제 합화, 해소, 작용력 또는 사건 발생은 판정하지 않습니다. 최대 네 층의 16개 부분집합을 검토합니다. V46-1의 기존 출력은 그대로 유지합니다.

@@ -345,6 +345,7 @@
         "DOMAIN_EXPLANATION_VERSION",
         "DYNAMIC_CONTACT_CONVENTION",
         "DYNAMIC_CONTACT_VERSION",
+        "DYNAMIC_JOINT_VERSION",
         "EXPLANATION_CONTRACT_VERSION",
         "EXPLANATION_COVERAGE_VERSION",
         "EXPLANATION_DATA_VERSION",
@@ -426,6 +427,7 @@
         "analyzeComprehensiveChart",
         "analyzeDomainExplanation",
         "analyzeDynamicContacts",
+        "analyzeDynamicJoint",
         "analyzeFlowExplanation",
         "analyzeFocusedExplanation",
         "analyzeFunctionalPatterns",
@@ -1052,7 +1054,8 @@
       "label": "Dynamic natal contact observations",
       "entrypoint": "./service",
       "apis": [
-        "analyzeDynamicContacts"
+        "analyzeDynamicContacts",
+        "analyzeDynamicJoint"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1160,7 +1163,8 @@
       "analyzeVirtualSynthesis",
       "projectVirtualSynthesis",
       "selectVirtualTarget",
-      "analyzeDynamicContacts"
+      "analyzeDynamicContacts",
+      "analyzeDynamicJoint"
     ],
     "orchestration": [
       "routeExplanationQuestion",

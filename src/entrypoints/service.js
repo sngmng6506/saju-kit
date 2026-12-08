@@ -134,3 +134,5 @@ export {VIRTUAL_TIMELINE_VERSION,analyzeVirtualTimeline} from '../features/servi
 export {VIRTUAL_SYNTHESIS_VERSION,analyzeVirtualSynthesis,projectVirtualSynthesis,selectVirtualTarget} from '../features/service/virtual-synthesis-v1.js';
 
 export {DYNAMIC_CONTACT_VERSION,DYNAMIC_CONTACT_CONVENTION,analyzeDynamicContacts} from '../features/service/dynamic-contact-v1.js';
+
+export {DYNAMIC_JOINT_VERSION,analyzeDynamicJoint} from '../features/service/dynamic-joint-v1.js';
