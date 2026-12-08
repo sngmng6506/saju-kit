@@ -179,3 +179,9 @@ export interface UnifiedExplanationInput extends Omit<PerspectiveSynthesisExplan
 export interface UnifiedExplanationResult {version:typeof UNIFIED_EXPLANATION_VERSION;scope:'integrated-native-evidence';chart:{pillars:ChartServiceResult['pillars'];completeHour:boolean;structure:Record<string,unknown>};natal:PerspectiveSynthesisExplanationResult;temporal:TemporalExplanationTimelineResult|null;natalReferences:{packet:(keyof InterpretationSynthesisServiceResult)[];sections:('compound'|'domainContext')[]};selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
 export function analyzeUnifiedExplanation(input:UnifiedExplanationInput):UnifiedExplanationResult;
 export function restoreUnifiedTemporal(result:UnifiedExplanationResult):TemporalExplanationTimelineResult|null;
+
+export const UNIFIED_EVIDENCE_VERSION:'unified-evidence-v1-preview';
+export interface UnifiedEvidenceReference {id:string;kind:ExplanationClaimKind;path:(string|number)[];scope?:'shared-temporal'|'frame'|'transition';frameIndex?:number;fromIndex?:number;toIndex?:number}
+export interface UnifiedEvidenceIndex {version:typeof UNIFIED_EVIDENCE_VERSION;sourceVersion:typeof UNIFIED_EXPLANATION_VERSION;status:InterpretationSynthesisServiceResult['status'];references:UnifiedEvidenceReference[];selectionAuthority:false;semanticValidation:false;limitations:string[]}
+export function createUnifiedEvidenceIndex(result:UnifiedExplanationResult):UnifiedEvidenceIndex;
+export function resolveUnifiedEvidence(result:UnifiedExplanationResult,index:UnifiedEvidenceIndex,id:string):unknown;

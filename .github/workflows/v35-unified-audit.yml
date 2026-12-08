@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/semantic-interpretation/v35-*'
       - 'src/features/service/unified-explanation-v1.js'
+      - 'src/features/service/unified-evidence-v1.js'
       - '.github/workflows/v35-unified-audit.yml'
   workflow_dispatch:
 permissions:

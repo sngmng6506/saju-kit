@@ -369,3 +369,19 @@ with identical shared fields referenced to natal by natalReferences.
 The trusted-output restoration helper reconstructs the V32 envelope.
 This is an evidence integration preview, not a prompt or new judgment.
 Validation pending; no consumer migration or empirical claim.
+
+### Unified evidence references (V35-2)
+
+```js
+import { createUnifiedEvidenceIndex, resolveUnifiedEvidence } from 'saju-kit/service';
+const index = createUnifiedEvidenceIndex(result);
+const value = resolveUnifiedEvidence(result, index, index.references[0].id);
+```
+
+Use the original trusted result and index from the same request; IDs are local,
+not persistent identifiers or cross-chart citations. References describe
+judgment, structural, conditional, symbolic, temporal and limitation evidence.
+Restricted charts expose only pillars and limitations through the index.
+Temporal references carry frame or transition scope; out-of-scope frames
+provide status but no diagnostic evidence. The index is not a complete leaf
+enumeration or a semantic truth checker.
