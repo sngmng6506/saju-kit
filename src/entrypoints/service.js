@@ -172,3 +172,5 @@ export {CROSS_SCHOOL_TIMELINE_VERSION,analyzeCrossSchoolTimeline} from '../featu
 export {CROSS_SCHOOL_SYNTHESIS_VERSION,analyzeCrossSchoolSynthesis,selectCrossSchoolEvidence} from '../features/service/cross-school-synthesis-v1.js';
 
 export {PATTERN_TRANSIT_CONDITIONS_VERSION,analyzePatternTransitConditions,selectPatternTransitEvidence} from '../features/service/pattern-transit-conditions-v1.js';
+
+export {PATTERN_FLOW_EVIDENCE_VERSION,analyzePatternFlowEvidence} from '../features/service/pattern-flow-evidence-v1.js';
