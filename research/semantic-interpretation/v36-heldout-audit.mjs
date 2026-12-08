@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import {analyzeUnifiedExplanation,UNIFIED_EXPLANATION_VERSION,createUnifiedEvidenceIndex,selectUnifiedTopicEvidence,UNIFIED_TOPIC_VERSION,restoreUnifiedTemporal} from 'saju-kit/service';
 // Deterministic different-date panel, not an independent expert-labelled set.
 const counts={charts:0,statuses:{},routes:0,conditions:0,linkedRecoveries:0,compoundCandidates:0,temporalFrames:0,diagnosticFrames:0,temporalRows:0,topicPackets:0,topicClosureRoutes:0,topicClosureConditions:0,topicClosureRecoveries:0,missingTransitionFeatures:0,missingFrameCalendar:0,missingPerspectiveGraph:0};
+const boundaryBirth={y:1990,m:5,d:15,hh:23,mm:0};
+assert.throws(()=>analyzeUnifiedExplanation({birth:boundaryBirth,birthBasis:'verified-chart',policy:UNIFIED_EXPLANATION_VERSION}),e=>e.code==='day-boundary'||/23시/.test(e.message));
 const domains=['wealth','career','social','relationships','disposition','learning'];
 const target=(y,m,d)=>({y,m,d,hh:9,mm:17,timeBasis:'UTC+09:00'});
 for(let i=0;i<60;i++){
- const birth={y:1963+(i*17)%59,m:1+(i*7)%12,d:2+(i*11)%25,hh:(i*5+3)%24,mm:(i*13+7)%60};
+ const birth={y:1963+(i*17)%59,m:1+(i*7)%12,d:2+(i*11)%25,hh:(i*5+3)%23,mm:(i*13+7)%60};
  const u=analyzeUnifiedExplanation({birth,birthBasis:'verified-chart',gender:i%2?'여':'남',targets:[target(2025,3,8),target(2026,9,23)],policy:UNIFIED_EXPLANATION_VERSION});
  const p=u.natal.packet,t=restoreUnifiedTemporal(u),ix=createUnifiedEvidenceIndex(u);
  counts.charts++;counts.statuses[p.status]=(counts.statuses[p.status]??0)+1;
@@ -52,8 +54,14 @@ for(let i=0;i<60;i++){
   for(const e of s.evidence.filter(e=>e.scope==='transition')){
    const d=e.value,all=new Set(s.evidence.filter(x=>x.path[0]==='temporal'&&x.path[3]==='features').map(x=>x.value.id));
    for(const id of new Set([...d.appeared,...d.disappeared,...d.retained,...d.modified]))if(!all.has(id))counts.missingTransitionFeatures++;
+   for(const x of s.evidence.filter(x=>x.path[0]==='temporal'&&x.path[3]==='features')){
+    assert.ok(s.evidence.some(q=>q.path.join('.')===['temporal','frames',x.frameIndex,'temporalContext','rows',x.value.rowIndex].join('.')));
+   }
+   const rescues=new Set(s.evidence.filter(x=>x.path[0]==='temporal'&&x.path[3]==='rescues').map(x=>x.value.id));
+   for(const id of [...d.rescues.appeared,...d.rescues.disappeared,...d.rescues.retained,...d.rescues.modified])assert.ok(rescues.has(id));
   }
  }
 }
 assert.ok(counts.routes>0&&counts.diagnosticFrames>0);
+assert.equal(counts.missingTransitionFeatures,0);assert.equal(counts.missingFrameCalendar,0);assert.equal(counts.missingPerspectiveGraph,0);
 console.log('V36_HELDOUT '+JSON.stringify(counts));

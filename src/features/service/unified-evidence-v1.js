@@ -42,6 +42,18 @@ export function createUnifiedEvidenceIndex(result){
    for(const [i,t] of result.temporal.transitions.entries())if(t.status==='diagnostic')add('temporal',['temporal','transitions',i],{scope:'transition',fromIndex:t.fromIndex,toIndex:t.toIndex});
   }
  }
+ // Supplemental evidence appended after legacy enumeration.
+ if(status!=='restricted'){
+  fields('structural',['natal','reference'],['actors','graph','sources','comparisons','selectedPositions']);
+  fields('structural',['natal','synthesis'],['viewPositions']);
+  if(result.temporal){
+   for(const [i,f] of result.temporal.frames.entries()){
+    const p=['temporal','frames',i],context={scope:'frame',frameIndex:i};
+    if(f.status!=='diagnostic')fields('temporal',[...p,'packet'],['temporal'],context);
+    if(f.status==='diagnostic')rows('temporal',[...p,'features'],context);
+   }
+  }
+ }
  return {version:UNIFIED_EVIDENCE_VERSION,sourceVersion:UNIFIED_EXPLANATION_VERSION,status,references,selectionAuthority:false,semanticValidation:false,limitations:['request-local-ids','trusted-result-and-index-only','reference-existence-not-semantic-support','restricted-claims-limited-to-pillars-and-limitations','not-exhaustive-leaf-index']};
 }
 export function resolveUnifiedEvidence(result,index,id){

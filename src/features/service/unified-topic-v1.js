@@ -30,7 +30,7 @@ export function selectUnifiedTopicEvidence(result,{policy,topic,frameIndices}={}
  const relevantTransition=r=>selectedFrames.has(r.fromIndex)&&selectedFrames.has(r.toIndex);
  for(const r of index.references){
   const p=r.path;
-  if(r.kind==='limitation'){if(r.frameIndex===undefined||relevantFrame(r.frameIndex))include(r,'limitation');continue;}
+  if(r.kind==='limitation'){if(r.frameIndex===undefined||(scoped&&relevantFrame(r.frameIndex)))include(r,'limitation');continue;}
   if(key(p)===key(['chart','pillars'])){include(r,'chart');continue;}
   if(packet.status==='restricted')continue;
   if(r.kind==='judgment'){include(r,'native-judgment');continue;}
@@ -55,7 +55,7 @@ export function selectUnifiedTopicEvidence(result,{policy,topic,frameIndices}={}
    if(r.frameIndex===undefined||!relevantFrame(r.frameIndex))continue;
    if(p[3]==='target'){include(r,'target');continue;}
    // All rows for selected candidates, not just favorable topic witnesses.
-   if(p[3]==='temporalContext'||p[3]==='rescues'){
+   if(p[3]==='temporalContext'||p[3]==='rescues'||p[3]==='features'){
     const v=read(result,p),c=v.candidateId??v.evidence?.candidateId;
     if(!domain||candidates.has(c))include(r,'temporal-candidate-closure');
    }else include(r,'frame-context');
@@ -69,6 +69,24 @@ export function selectUnifiedTopicEvidence(result,{policy,topic,frameIndices}={}
   // Participants in every retained route, including adverse alternatives.
   const actors=new Set(packet.routes.filter(r=>routeIds.has(r.id)).flatMap(r=>Object.values(r.participants??{}).map(a=>a?.id).filter(Boolean)));
   for(const [i,a] of packet.actors.entries())if(actors.has(a.id??a.actorId??a.occurrenceId))path([...n,'actors',i],'route-participant');
+ }
+ // Whole transition objects carry global feature IDs. Keep their exact
+ // endpoint witnesses even if a domain seed does not cover that candidate.
+ for(const r of index.references.filter(r=>selected.has(r.id)&&r.scope==='transition')){
+  const t=read(result,r.path);
+  for(const i of [t.fromIndex,t.toIndex]){
+   const f=frames[i],prefix=['temporal','frames',i];
+   const ids=new Set([...t.appeared,...t.disappeared,...t.retained,...t.modified]);
+   const rescueIds=new Set([...t.rescues.appeared,...t.rescues.disappeared,...t.rescues.retained,...t.rescues.modified]);
+   for(const [j,x] of f.rescues.entries())if(rescueIds.has(x.id)){
+    path([...prefix,'rescues',j],'transition-rescue-witness');
+    ids.add(x.rescueId);if(x.threat?.kind==='temporal')ids.add(x.threat.id);
+   }
+   for(const [j,x] of f.features.entries())if(ids.has(x.id)){
+    path([...prefix,'features',j],'transition-feature-witness');
+    path([...prefix,'temporalContext','rows',x.rowIndex],'transition-row-witness');
+   }
+  }
  }
  const evidence=index.references.filter(r=>selected.has(r.id)).map(r=>({...r,reasons:[...reasons.get(r.id)],value:structuredClone(read(result,r.path))}));
  return {version:UNIFIED_TOPIC_VERSION,sourceVersion:UNIFIED_EXPLANATION_VERSION,topic,status:packet.status,frameIndices:scoped?[...selectedFrames].sort((a,b)=>a-b):[],candidateIds:[...candidates],topicRouteIds:[...seeds],evidence,selectionAuthority:false,semanticValidation:false,limitations:['editorial-topic-selection-not-new-judgment','candidate-wide-closure-not-global-exhaustiveness','omitted-evidence-not-absence','same-request-reference-ids','frame-selection-is-sampled-not-continuous','no-semantic-validation']};
