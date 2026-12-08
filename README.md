@@ -385,3 +385,21 @@ Restricted charts expose only pillars and limitations through the index.
 Temporal references carry frame or transition scope; out-of-scope frames
 provide status but no diagnostic evidence. The index is not a complete leaf
 enumeration or a semantic truth checker.
+
+### Topic-scoped unified evidence (V35-3)
+
+```js
+import { selectUnifiedTopicEvidence, UNIFIED_TOPIC_VERSION } from 'saju-kit/service';
+const evidence = selectUnifiedTopicEvidence(result, {
+  policy: UNIFIED_TOPIC_VERSION,
+  topic: 'wealth',
+  frameIndices: [0]
+});
+```
+
+Select an explicit topic and optional sampled frame indices. Domain seeds retain
+whole candidate contexts (including adverse routes, conditions, recovery links,
+and compound alternatives) rather than favorable-only evidence. Native judgment
+and limitations remain. Topic associations are editorial; omitted evidence is
+not absence. Returned values retain request-local unified evidence IDs.
+No prompt or semantic validation; preview audit pending.

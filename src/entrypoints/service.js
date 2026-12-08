@@ -31,3 +31,5 @@ export {expandPerspectiveSynthesis} from '../features/service/perspective-compac
 export {analyzeUnifiedExplanation,restoreUnifiedTemporal,UNIFIED_EXPLANATION_VERSION} from '../features/service/unified-explanation-v1.js';
 
 export {createUnifiedEvidenceIndex,resolveUnifiedEvidence,UNIFIED_EVIDENCE_VERSION} from '../features/service/unified-evidence-v1.js';
+
+export {selectUnifiedTopicEvidence,unifiedExplanationTopics,UNIFIED_TOPIC_VERSION} from '../features/service/unified-topic-v1.js';

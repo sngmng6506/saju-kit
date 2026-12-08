@@ -185,3 +185,9 @@ export interface UnifiedEvidenceReference {id:string;kind:ExplanationClaimKind;p
 export interface UnifiedEvidenceIndex {version:typeof UNIFIED_EVIDENCE_VERSION;sourceVersion:typeof UNIFIED_EXPLANATION_VERSION;status:InterpretationSynthesisServiceResult['status'];references:UnifiedEvidenceReference[];selectionAuthority:false;semanticValidation:false;limitations:string[]}
 export function createUnifiedEvidenceIndex(result:UnifiedExplanationResult):UnifiedEvidenceIndex;
 export function resolveUnifiedEvidence(result:UnifiedExplanationResult,index:UnifiedEvidenceIndex,id:string):unknown;
+
+export const UNIFIED_TOPIC_VERSION:'unified-topic-v1-preview';
+export type UnifiedExplanationTopic='overview'|'pattern'|'useful'|DomainExplanationTopic|'perspectives'|'temporal';
+export const unifiedExplanationTopics:readonly UnifiedExplanationTopic[];
+export interface UnifiedTopicEvidence {version:typeof UNIFIED_TOPIC_VERSION;sourceVersion:typeof UNIFIED_EXPLANATION_VERSION;topic:UnifiedExplanationTopic;status:InterpretationSynthesisServiceResult['status'];frameIndices:number[];candidateIds:string[];topicRouteIds:string[];evidence:(UnifiedEvidenceReference&{reasons:string[];value:unknown})[];selectionAuthority:false;semanticValidation:false;limitations:string[]}
+export function selectUnifiedTopicEvidence(result:UnifiedExplanationResult,options:{policy:typeof UNIFIED_TOPIC_VERSION;topic:UnifiedExplanationTopic;frameIndices?:number[]}):UnifiedTopicEvidence;

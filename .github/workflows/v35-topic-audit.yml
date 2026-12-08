@@ -1,0 +1,21 @@
+name: V35 topic evidence audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/semantic-interpretation/v35-topic-*'
+      - 'src/features/service/unified-topic-v1.js'
+      - '.github/workflows/v35-topic-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/semantic-interpretation/v35-topic-audit.mjs
