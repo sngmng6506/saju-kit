@@ -273,3 +273,19 @@ export interface PatternLiteratureSource {work:string;type:'classical-text'|'mod
 export interface PatternLiteratureEntry {id:string;family:'named'|'seasonal'|'whole-chart'|'functional';name:string;hanja:string;legacyNotation:string;legacySource:{work:string;type:string;url:string;locator:string};legacyMeaning:string;imagery:string|null;review:{source:PatternLiteratureSource;nameStatus:'attested-name'|'attested-variant'|'context-only'|'modern-attested';stance:'conditional-positive'|'conditional-caution'|'conditional'|'mixed'|'descriptive';summary:string;limits:string[];excerpt:string|null;translation:string|null;notes:{kind:string;summary:string;source?:PatternLiteratureSource;alternateMonth?:string}[];scope:'selective-electronic-passage-review';reviewedOn:string;fullRuleVerified:false;editionCollationComplete:false;translationKind:'editorial-korean-gloss'|null;historicalEvaluationOnly:true};display:{nameAttribution:string;mayAttributeNameToClassicalText:boolean;mayQuoteExcerpt:boolean;mayClaimFormation:false;mayClaimPersonalOutcome:false};actualOutcome:null}
 export function listPatternLiterature():PatternLiteratureEntry[];
 export function getPatternLiterature(id:string):PatternLiteratureEntry|null;
+
+export const CLASSICAL_PATTERNS_VERSION:'classical-patterns-v1-preview';
+export type ClassicalPatternStatus=NamedPatternStatus|'native-route-linked'|'review-candidate';
+export type ClassicalPatternFamily=PatternLiteratureEntry['family'];
+export type ClassicalPatternAnalysis=NamedPatternMatch|SeasonalStemMatch|WholeChartPatternMatch|FunctionalPatternMatch;
+export interface ClassicalPatternRow {id:string;family:ClassicalPatternFamily;status:ClassicalPatternStatus;analysis:ClassicalPatternAnalysis;literature:PatternLiteratureEntry;presentation:PatternLiteratureEntry['display']&{level:'native-route-review'|'coexistence-only'|'observed-structure'|'partial-structure-review'|'pending'|'not-observed';nativeStates:string[];mayDescribeObservedStructure:boolean;mayDescribeHistoricalEvaluation:true};actualFormation:null}
+export type ClassicalSharedField='name'|'hanja'|'source'|'notation'|'traditionalMeaning'|'imagery';
+export interface ClassicalCompactRow extends Omit<ClassicalPatternRow,'analysis'> {analysis:Record<string,unknown>;sharedFields:ClassicalSharedField[]}
+export interface ClassicalPatternBase {version:typeof CLASSICAL_PATTERNS_VERSION;literatureVersion:typeof PATTERN_LITERATURE_VERSION;status:'restricted'|'partial'|'diagnostic';completeHour:boolean;chart:{pillars:Record<ReferencePosition,Pillar|null>}|null;catalogSize:number;summary:{evaluated:number;returned:number;counts:Record<ClassicalPatternStatus,number>};modules:Record<ClassicalPatternFamily,{version:string;status:string;catalogSize:number;limitations:string[]}>;nativeScope:string;actors:FunctionalPatternActor[];links:{kind:'implies-structural-match'|'shared-native-route'|'related-not-equivalent';patternIds:string[];routeKey?:string;independentEvidence:false}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+export interface ClassicalFullResult extends ClassicalPatternBase {format:'full';patterns:ClassicalPatternRow[]}
+export interface ClassicalCompactResult extends ClassicalPatternBase {format:'compact';patterns:ClassicalCompactRow[];routeDictionary:FunctionalPatternRouteRef[]}
+export type ClassicalPatternInput=AuxiliaryCycleInput&{policy:typeof CLASSICAL_PATTERNS_VERSION;includeNonMatches?:boolean;format?:'compact'|'full'};
+export function analyzeClassicalPatterns(input:ClassicalPatternInput&{format:'full'}):ClassicalFullResult;
+export function analyzeClassicalPatterns(input:ClassicalPatternInput&{format?:'compact'}):ClassicalCompactResult;
+export function analyzeClassicalPatterns(input:ClassicalPatternInput):ClassicalFullResult|ClassicalCompactResult;
+export function expandClassicalPatterns(result:ClassicalFullResult|ClassicalCompactResult):ClassicalFullResult;

@@ -58,3 +58,5 @@ export {WHOLE_CHART_PATTERNS_VERSION,listWholeChartPatterns,getWholeChartPattern
 export {FUNCTIONAL_PATTERNS_VERSION,listFunctionalPatterns,getFunctionalPattern,analyzeFunctionalPatterns} from '../features/auxiliary/functional-patterns-v1.js';
 
 export {PATTERN_LITERATURE_VERSION,listPatternLiterature,getPatternLiterature} from '../features/auxiliary/pattern-literature-v1.js';
+
+export {CLASSICAL_PATTERNS_VERSION,analyzeClassicalPatterns,expandClassicalPatterns} from '../features/auxiliary/classical-patterns-v1.js';

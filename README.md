@@ -447,3 +447,7 @@ No prompt or semantic validation; preview audit pending.
 ### Named pattern literature (V40-10 preview)
 
 `listPatternLiterature()`, `getPatternLiterature(id)` and `PATTERN_LITERATURE_VERSION` from `saju-kit/service` provide source-scoped reviews of all 55 current named patterns, separating original catalog metadata, attested names, modern and editorial labels, selective excerpts, Korean glosses, historical evaluation and unresolved source conditions. See [contract](docs/pattern-literature-v1.md).
+
+### Integrated classical patterns (V40-11 preview)
+
+`analyzeClassicalPatterns({birth,birthBasis,policy:CLASSICAL_PATTERNS_VERSION})` from `saju-kit/service` returns all four named-pattern screens and their literature context, using shared request-local natal preparation. Default compact output is losslessly expandable via `expandClassicalPatterns(result)`; `format:'full'` exposes exact original analysis rows. See [contract](docs/classical-patterns-v1.md).
