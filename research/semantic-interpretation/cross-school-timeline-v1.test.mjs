@@ -30,5 +30,5 @@ test('12 charts: common temporal edges, sources and sampled differences',()=>{
 test('provisional and before-birth scopes',()=>{
  const birth={y:1990,m:3,d:10,hh:12,mm:0};
  const r=analyzeCrossSchoolTimeline({...opts,birth,birthBasis:'provisional-chart'});assert.ok(r.frames.every(f=>!f.edges.length&&!f.rows.length));
- const q=analyzeCrossSchoolTimeline({...opts,birth,targets:[{y:1989,m:3,d:10,hh:12,mm:0,timeBasis:'UTC+09:00'}]});assert.ok(!q.frames[0].edges.length);
+ assert.throws(()=>analyzeCrossSchoolTimeline({...opts,birth,targets:[{y:1989,m:3,d:10,hh:12,mm:0,timeBasis:'UTC+09:00'}]}),{code:'temporal-before-birth'});
 });

@@ -345,6 +345,7 @@
         "CROSS_SCHOOL_IDENTITY_VERSION",
         "CROSS_SCHOOL_REVIEW_VERSION",
         "CROSS_SCHOOL_SYMBOLIC_VERSION",
+        "CROSS_SCHOOL_SYNTHESIS_VERSION",
         "CROSS_SCHOOL_TIMELINE_VERSION",
         "DETAIL_CATALOG_VERSION",
         "DOMAIN_EXPLANATION_VERSION",
@@ -447,6 +448,7 @@
         "analyzeCrossSchoolIdentity",
         "analyzeCrossSchoolReview",
         "analyzeCrossSchoolSymbolic",
+        "analyzeCrossSchoolSynthesis",
         "analyzeCrossSchoolTimeline",
         "analyzeDomainExplanation",
         "analyzeDynamicContacts",
@@ -594,6 +596,7 @@
         "reviewMangpaiWorkSelection",
         "routeExplanationQuestion",
         "selectComprehensiveTopicEvidence",
+        "selectCrossSchoolEvidence",
         "selectDynamicEvidence",
         "selectFlowEvidence",
         "selectImageryEvidence",
@@ -1157,7 +1160,9 @@
         "analyzeCrossSchoolSymbolic",
         "analyzeCrossSchoolReview",
         "reviewCrossSchoolSelection",
-        "analyzeCrossSchoolTimeline"
+        "analyzeCrossSchoolTimeline",
+        "analyzeCrossSchoolSynthesis",
+        "selectCrossSchoolEvidence"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1285,7 +1290,9 @@
       "analyzeCrossSchoolSymbolic",
       "analyzeCrossSchoolReview",
       "reviewCrossSchoolSelection",
-      "analyzeCrossSchoolTimeline"
+      "analyzeCrossSchoolTimeline",
+      "analyzeCrossSchoolSynthesis",
+      "selectCrossSchoolEvidence"
     ],
     "orchestration": [
       "routeExplanationQuestion",

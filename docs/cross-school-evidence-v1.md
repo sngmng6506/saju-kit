@@ -40,3 +40,9 @@
 `analyzeCrossSchoolTimeline`은 `cross-school-timeline-v1-preview` 정책으로 V48-4 관례와 1~120개 정렬된 시점 및 선택 운 층을 받습니다. 맹파·체용·유통·허자·동정 시간축 원본을 유지하며 동일 시점, 운 층, 간지와 가용 범위를 검증합니다.
 
 공통 생극 간선은 방향·노드·종류·참여 운 간지가 일치할 때만 묶습니다. 접촉은 종류·물리 위치·참여 운 간지로 묶으며 실제 방향은 추론하지 않습니다. 학파별 주공, 통관, 생화, 허자 및 동정 레코드의 원본 ID를 보존합니다. 운 간지가 변경되면 같은 위치의 간선이라도 다른 시점의 구조로 처리합니다. 제한·불가 시점의 관측은 비우며 결측과 미관측을 구분합니다. 인접 표본 차이는 실제 발생 시점이나 작용 변화가 아닙니다.
+
+## V48-6 통합 근거 조회
+
+`analyzeCrossSchoolSynthesis`는 `cross-school-synthesis-v1-preview` 정책을 사용합니다. targets 생략 시 원국만, 지정 시 시간축까지 포함하며 원국 종합 결과의 중복 보관을 제거합니다.
+
+`selectCrossSchoolEvidence`는 원국에서 module, kind, actorId, branchId, virtualTargetId, recordId를 AND 조건으로 조회합니다. includeContext는 문맥상 참여까지 허용하는 명시 선택입니다. frameIndex 지정 시 module, kind, recordId, transitLayer를 지원합니다. 원국 성분 기준 필터는 시간축에서 허용하지 않습니다. 원본 레코드와 참조 근거를 반환하며 시간축 간선·접촉은 선택 학파 및 운 층의 문맥으로 표시합니다. 출생 전 시점은 기존 temporal-before-birth 오류를 유지합니다. 조회 결과는 새로운 판단이나 해설 문장 자체가 아니며 실제 작용 및 사건을 확정하지 않습니다.

@@ -470,7 +470,7 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 
 체용론의 `day-month`에서 `details.monthUseSources`는 월령 후보별 원주 범주, 주석에서 넓힌 범위, 편관을 관 범주에 포함한 구현 관례를 표시합니다. `analyzeBodyUseTimeline`은 출생 시각 전의 조회에 `temporal-before-birth`를 반환합니다. 생시 미상은 출생일 00:00을 하한으로 사용합니다. [월령 후보의 출처](body-use-v1.md) · [체용 시간축 계약](body-use-timeline-v1.md)
 
-| 학파 간 성분 식별 | `analyzeCrossSchoolIdentity`와 `bindCrossSchoolActor`로 실제 천간·지장간, 물리 지지, 위치 및 그래프 노드를 구분하고 원본 성분을 연결하며, `analyzeCrossSchoolAction`으로 맹파·체용·유통의 공통 작용 근거를, `analyzeCrossSchoolSymbolic`으로 상법·허자·궁성의 상징 근거를 조회합니다. `analyzeCrossSchoolReview` 및 `reviewCrossSchoolSelection`은 공유 근거와 역할 차이, 명시 선택의 조건부 충돌을 구분하며, `analyzeCrossSchoolTimeline`은 운 시점별 공통 근거를 조회합니다. | [학파 간 근거 계약](cross-school-evidence-v1.md) |
+| 학파 간 성분 식별 | `analyzeCrossSchoolIdentity`와 `bindCrossSchoolActor`로 실제 천간·지장간, 물리 지지, 위치 및 그래프 노드를 구분하고 원본 성분을 연결하며, `analyzeCrossSchoolAction`으로 맹파·체용·유통의 공통 작용 근거를, `analyzeCrossSchoolSymbolic`으로 상법·허자·궁성의 상징 근거를 조회합니다. `analyzeCrossSchoolReview` 및 `reviewCrossSchoolSelection`은 공유 근거와 역할 차이, 명시 선택의 조건부 충돌을 구분하며, `analyzeCrossSchoolTimeline`은 운 시점별 공통 근거를 조회합니다. `analyzeCrossSchoolSynthesis` 및 `selectCrossSchoolEvidence`는 원국·운 원본 근거의 선택 조회를 제공합니다. | [학파 간 근거 계약](cross-school-evidence-v1.md) |
 
 ## 전체 진입점
 
