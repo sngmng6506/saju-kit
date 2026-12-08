@@ -354,6 +354,8 @@
         "GEUNMYOHWASIL_TEACHING_AGE_SCHEME",
         "GEUNMYOHWASIL_VERSION",
         "HYPOTHETICAL_CHART_VERSION",
+        "IMAGERY_CONVENTION",
+        "IMAGERY_KNOWLEDGE_VERSION",
         "INTEGRATED_PERSPECTIVES_VERSION",
         "INTERPRETATION_SYNTHESIS_SERVICE_VERSION",
         "MANGPAI_CONTROL_VERSION",
@@ -410,6 +412,7 @@
         "analyzeFunctionalPatterns",
         "analyzeGeunmyohwasil",
         "analyzeHypotheticalChart",
+        "analyzeImageryKnowledge",
         "analyzeIntegratedPerspectives",
         "analyzeInterpretationSynthesisService",
         "analyzeMangpaiControl",
@@ -455,6 +458,7 @@
         "getBodyUseContext",
         "getDetailConcept",
         "getFunctionalPattern",
+        "getImageryKnowledge",
         "getMangpaiControlPolicy",
         "getMangpaiFoundationPolicy",
         "getMangpaiGroundingPolicy",
@@ -466,6 +470,7 @@
         "listBodyUseContexts",
         "listDetailConcepts",
         "listFunctionalPatterns",
+        "listImageryKnowledge",
         "listMangpaiWorkTemplates",
         "listNamedPatterns",
         "listPalaceEntrySituations",
@@ -483,6 +488,7 @@
         "projectBodyUse",
         "projectBodyUseReview",
         "projectGeunmyohwasil",
+        "projectImageryKnowledge",
         "projectIntegratedPerspectives",
         "projectMangpaiControl",
         "projectMangpaiFoundation",
@@ -907,6 +913,20 @@
       "inputScope": "natal-chart-and-explicit-annual-year",
       "integration": "separate",
       "limit": "annual stem and branch links only, no decade layering or prediction"
+    },
+    {
+      "id": "imagery",
+      "label": "Classical imagery vocabulary",
+      "entrypoint": "./service",
+      "apis": [
+        "listImageryKnowledge",
+        "getImageryKnowledge",
+        "analyzeImageryKnowledge",
+        "projectImageryKnowledge"
+      ],
+      "inputScope": "single-natal",
+      "integration": "optional",
+      "limit": "source-faceted vocabulary and exact occurrence binding, no confirmed composite or outcome"
     }
   ],
   "serviceFunctionGroups": {
@@ -978,7 +998,11 @@
       "getMangpaiControlPolicy",
       "analyzeMangpaiControl",
       "projectMangpaiControl",
-      "analyzeMangpaiTimeline"
+      "analyzeMangpaiTimeline",
+      "listImageryKnowledge",
+      "getImageryKnowledge",
+      "analyzeImageryKnowledge",
+      "projectImageryKnowledge"
     ],
     "orchestration": [
       "routeExplanationQuestion",

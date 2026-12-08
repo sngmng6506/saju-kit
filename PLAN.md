@@ -4899,3 +4899,7 @@ V42-1 eight-palace convention and occurrence binding; V42-2 palace-star knowledg
 ## V43 Mangpai extensions
 
 V43-1 explicit host/guest and body/use role structure; V43-2 work templates and consistent role assignments; V43-3 virtual/real, Lu and tomb; V43-4 aligned/opposed configurations and temporal work. Independent source-scoped policy, no canonical judgment changes. See [foundation](docs/mangpai-foundation-v1.md).
+
+## V44 imagery extension
+
+V44-1 source-faceted vocabulary; V44-2 sixty pillar compositions; V44-3 carrying/substitution/borrowing conventions; V44-4 relationship-linked images; V44-5 focused whole-chart packets. See [contract](docs/imagery-knowledge-v1.md).

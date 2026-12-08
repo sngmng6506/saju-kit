@@ -43,6 +43,7 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 
 ## Interpretation and service contracts
 
+- [imagery-knowledge-v1.md](../imagery-knowledge-v1.md)
 - [mangpai-timeline-v1.md](../mangpai-timeline-v1.md)
 - [mangpai-control-v1.md](../mangpai-control-v1.md)
 - [mangpai-grounding-v1.md](../mangpai-grounding-v1.md)

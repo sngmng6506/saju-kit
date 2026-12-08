@@ -459,3 +459,14 @@ export type { GeunmyohwasilOptions, GeunmyohwasilResult, GeunmyohwasilStage } fr
 
 export {PALACE_ANNUAL_TRANSIT_VERSION, analyzePalaceAnnualTransit} from './palace-annual-transit.js';
 export type { AnnualPalaceLink, PalaceAnnualTransitResult } from './palace-annual-transit.js';
+
+export const IMAGERY_KNOWLEDGE_VERSION:'imagery-knowledge-v1-preview';
+export const IMAGERY_CONVENTION:'sanming-classical-symbols-v1';
+export interface ImagerySource {id:string;work:string;section:string;url:string|null;provenance:'classical-electronic-transcription'|'existing-editorial-vocabulary'}
+export interface ImageryEntry {id:string;category:'stem'|'branch'|'ten-god';symbol:string;hanja:string|null;element:string|null;facets:{kind:'celestial'|'terrestrial'|'geographic'|'functional';labels:string[];sourceId:string;interpretation:'symbolic-vocabulary-only'}[];nativeKnowledge:Record<string,unknown>|null}
+export interface ImageryOptions {policy:typeof IMAGERY_KNOWLEDGE_VERSION;convention:typeof IMAGERY_CONVENTION;positions?:ReferencePosition[]}
+export interface ImageryKnowledgeResult {version:typeof IMAGERY_KNOWLEDGE_VERSION;convention:typeof IMAGERY_CONVENTION;status:'restricted'|'partial'|'diagnostic';completeHour:boolean;selectedPositions:ReferencePosition[];canonicalReference:'day';hiddenStemsBasis:string;slots:{position:ReferencePosition;available:boolean;stemActorId:string|null;branchKnowledgeId:string|null;hiddenActorIds:string[];actualImage:null}[];actors:{id:string;position:ReferencePosition;layer:'visible'|'hidden';stem:Pillar['stem'];hiddenRole:string|null;tenGod:string;dayReference:boolean;stemKnowledgeId:string;tenGodKnowledgeId:string;actualExpression:null}[];knowledge:ImageryEntry[];sources:ImagerySource[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+export function listImageryKnowledge():{version:typeof IMAGERY_KNOWLEDGE_VERSION;convention:typeof IMAGERY_CONVENTION;sources:ImagerySource[];entries:ImageryEntry[];editionCollationComplete:false};
+export function getImageryKnowledge(id:string):(ImageryEntry&{sources:ImagerySource[]})|null;
+export function analyzeImageryKnowledge(input:ImageryOptions&{birth:BirthInput;birthBasis:BirthBasis}):ImageryKnowledgeResult;
+export function projectImageryKnowledge(result:ComprehensiveChartResult,input:ImageryOptions):ImageryKnowledgeResult;

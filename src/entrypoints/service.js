@@ -104,3 +104,5 @@ export {PALACE_PILLAR_PERIODS_VERSION, analyzePalacePillarPeriods, projectPalace
 export {GEUNMYOHWASIL_VERSION, GEUNMYOHWASIL_TEACHING_AGE_SCHEME, analyzeGeunmyohwasil, projectGeunmyohwasil} from '../features/service/geunmyohwasil-v1.js';
 
 export {PALACE_ANNUAL_TRANSIT_VERSION, analyzePalaceAnnualTransit} from '../features/service/palace-annual-transit-v1.js';
+
+export {IMAGERY_KNOWLEDGE_VERSION,IMAGERY_CONVENTION,listImageryKnowledge,getImageryKnowledge,analyzeImageryKnowledge,projectImageryKnowledge} from '../features/service/imagery-knowledge-v1.js';

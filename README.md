@@ -55,3 +55,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Mangpai timeline (V43-4B preview)
 
 `analyzeMangpaiTimeline` preserves natal work and tracks explicit sampled arrival, Lu, opposite contact, storage and alignment clues. See [contract](docs/mangpai-timeline-v1.md).
+
+### Classical imagery vocabulary (V44-1 preview)
+
+`analyzeImageryKnowledge` / `projectImageryKnowledge` bind source-faceted stem/branch imagery and existing ten-god vocabulary to exact natal occurrences. See [contract](docs/imagery-knowledge-v1.md).
