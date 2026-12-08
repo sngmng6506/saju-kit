@@ -88,3 +88,5 @@ export {MANGPAI_FOUNDATION_VERSION,MANGPAI_CONVENTION,getMangpaiFoundationPolicy
 export {MANGPAI_WORK_VERSION,listMangpaiWorkTemplates,analyzeMangpaiWork,projectMangpaiWork,reviewMangpaiWorkSelection} from '../features/service/mangpai-work-v1.js';
 
 export {MANGPAI_GROUNDING_VERSION,getMangpaiGroundingPolicy,analyzeMangpaiGrounding,projectMangpaiGrounding} from '../features/service/mangpai-grounding-v1.js';
+
+export {MANGPAI_CONTROL_VERSION,getMangpaiControlPolicy,analyzeMangpaiControl,projectMangpaiControl} from '../features/service/mangpai-control-v1.js';

@@ -354,6 +354,7 @@
         "HYPOTHETICAL_CHART_VERSION",
         "INTEGRATED_PERSPECTIVES_VERSION",
         "INTERPRETATION_SYNTHESIS_SERVICE_VERSION",
+        "MANGPAI_CONTROL_VERSION",
         "MANGPAI_CONVENTION",
         "MANGPAI_FOUNDATION_VERSION",
         "MANGPAI_GROUNDING_VERSION",
@@ -402,6 +403,7 @@
         "analyzeHypotheticalChart",
         "analyzeIntegratedPerspectives",
         "analyzeInterpretationSynthesisService",
+        "analyzeMangpaiControl",
         "analyzeMangpaiFoundation",
         "analyzeMangpaiGrounding",
         "analyzeMangpaiWork",
@@ -438,6 +440,7 @@
         "getBodyUseContext",
         "getDetailConcept",
         "getFunctionalPattern",
+        "getMangpaiControlPolicy",
         "getMangpaiFoundationPolicy",
         "getMangpaiGroundingPolicy",
         "getNamedPattern",
@@ -462,6 +465,7 @@
         "projectBodyUse",
         "projectBodyUseReview",
         "projectIntegratedPerspectives",
+        "projectMangpaiControl",
         "projectMangpaiFoundation",
         "projectMangpaiGrounding",
         "projectMangpaiWork",
@@ -797,11 +801,14 @@
         "reviewMangpaiWorkSelection",
         "getMangpaiGroundingPolicy",
         "analyzeMangpaiGrounding",
-        "projectMangpaiGrounding"
+        "projectMangpaiGrounding",
+        "getMangpaiControlPolicy",
+        "analyzeMangpaiControl",
+        "projectMangpaiControl"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
-      "limit": "explicit partition, conditional work templates and role consistency, own-pillar and storage evidence; no confirmed efficacy or full school"
+      "limit": "explicit partition, conditional work and role consistency, own-pillar, storage and directional control clues; no confirmed efficacy or full school"
     }
   ],
   "serviceFunctionGroups": {
@@ -869,7 +876,10 @@
       "reviewMangpaiWorkSelection",
       "getMangpaiGroundingPolicy",
       "analyzeMangpaiGrounding",
-      "projectMangpaiGrounding"
+      "projectMangpaiGrounding",
+      "getMangpaiControlPolicy",
+      "analyzeMangpaiControl",
+      "projectMangpaiControl"
     ],
     "orchestration": [
       "routeExplanationQuestion",

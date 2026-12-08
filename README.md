@@ -47,3 +47,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Mangpai grounding (V43-3 preview)
 
 `analyzeMangpaiGrounding` / `projectMangpaiGrounding` expose own-pillar virtual/real screens, Lu links and conditional storage evidence. See [contract](docs/mangpai-grounding-v1.md).
+
+### Mangpai control (V43-4A preview)
+
+`analyzeMangpaiControl` / `projectMangpaiControl` preserve native evidence and expose source-scoped branch-control, self-combination, inverse Lu and alignment clues. See [contract](docs/mangpai-control-v1.md).
