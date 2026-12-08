@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {compactPerspectiveSynthesis,expandPerspectiveSynthesis} from './v34-perspective-compact.mjs';
-import {analyzeMultiPerspectiveExplanation,MULTI_PERSPECTIVE_EXPLANATION_VERSION} from 'saju-kit/service';
+import {analyzeMultiPerspectiveExplanation,MULTI_PERSPECTIVE_EXPLANATION_VERSION,analyzePerspectiveSynthesisExplanation,PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION,expandPerspectiveSynthesis as publicExpand} from 'saju-kit/service';
 import {projectPerspectiveSynthesis} from './v34-perspective-synthesis.mjs';
 const compression={expandedBytes:0,compactBytes:0,roundTrips:0};
 const bytes=x=>Buffer.byteLength(JSON.stringify(x));
@@ -9,6 +9,9 @@ for(const y of [1980,1990,2000,2010,2020])for(const m of [1,4,7,10])for(const hh
  const result=analyzeMultiPerspectiveExplanation({birth:{y,m,d:15,hh,mm:0},birthBasis:'verified-chart',policy:MULTI_PERSPECTIVE_EXPLANATION_VERSION});
  const {packet,routeContext,functionalContext}=result,p=projectPerspectiveSynthesis(result);
  const compact=compactPerspectiveSynthesis(result,p);
+ const publicResult=analyzePerspectiveSynthesisExplanation({birth:{y,m,d:15,hh,mm:0},birthBasis:'verified-chart',policy:PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION});
+ assert.deepEqual(publicResult,{...result,version:PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION,synthesis:compact});
+ assert.deepEqual(publicExpand(JSON.parse(JSON.stringify(publicResult.synthesis))),p);
  assert.deepEqual(expandPerspectiveSynthesis(JSON.parse(JSON.stringify(compact))),p);
  compression.expandedBytes+=bytes(p);compression.compactBytes+=bytes(compact);compression.roundTrips++;
  counts.charts++;assert.equal(p.actualImpact,null);
@@ -46,6 +49,10 @@ assert.deepEqual(restricted.pairs,[]);assert.deepEqual(restricted.tensions,[]);a
 for(const options of [{referencePositions:['day']},{referencePositions:['year','hour']},{birthBasis:'provisional-chart'}]){
  const r=analyzeMultiPerspectiveExplanation({...input,...options}),p=projectPerspectiveSynthesis(r);
  assert.deepEqual(expandPerspectiveSynthesis(compactPerspectiveSynthesis(r,p)),p);
+ const publicResult=analyzePerspectiveSynthesisExplanation({...input,...options,policy:PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION});
+ assert.deepEqual(publicResult,{...r,version:PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION,synthesis:compactPerspectiveSynthesis(r,p)});
 }
+assert.throws(()=>analyzePerspectiveSynthesisExplanation(input));
+assert.throws(()=>analyzePerspectiveSynthesisExplanation({...input,policy:PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION,target:{}}));
 assert.ok(counts.participantComparisons>0);
 console.log('V34_PERSPECTIVE '+JSON.stringify({counts,compression}));

@@ -24,3 +24,6 @@ export {analyzeTemporalExplanation,TEMPORAL_EXPLANATION_VERSION} from '../featur
 export {analyzeTemporalExplanationTimeline,TEMPORAL_EXPLANATION_TIMELINE_VERSION} from '../features/service/temporal-explanation-timeline-v1.js';
 
 export {analyzeMultiPerspectiveExplanation,MULTI_PERSPECTIVE_EXPLANATION_VERSION} from '../features/service/multi-perspective-explanation-v1.js';
+
+export {analyzePerspectiveSynthesisExplanation,PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION} from '../features/service/perspective-synthesis-explanation-v1.js';
+export {expandPerspectiveSynthesis} from '../features/service/perspective-compact-v1.js';

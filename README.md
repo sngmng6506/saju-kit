@@ -325,3 +325,26 @@ route state, and distinguish direct anchor involvement from contextual roles.
 Non-day ten gods are relative analogues, not rebased classical judgment.
 Shared roots do not establish independent supply. Natal-only; target rejected.
 Preview validation pending; existing consumer pins unchanged.
+
+### Perspective synthesis explanation (V34)
+
+```js
+import {
+  analyzePerspectiveSynthesisExplanation,
+  PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION,
+  expandPerspectiveSynthesis
+} from 'saju-kit/service';
+const result = analyzePerspectiveSynthesisExplanation({
+  birth: { y: 1990, m: 5, d: 15, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart',
+  policy: PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION
+});
+const pairwise = expandPerspectiveSynthesis(result.synthesis);
+```
+
+Additive natal-only preview preserving V33 fields. The compact synthesis stores
+one participant observation per view, pair indices, shared roots, native role
+tensions and linked recovery evidence. The decoder accepts trusted compact
+output from this API, including JSON round trips. Relative label changes are
+not competing judgments. No effective interference or rescue is inferred.
+No consumer migration or empirical validity claim.
