@@ -149,3 +149,50 @@ test('arrival change hypotheses use actual month projections and complete month 
  const q=analyzePatternTransitConditions({...opts,birthBasis:'provisional-chart',birth:{y:1990,m:3,d:15,hh:12,mm:0}});
  assert.equal(q.frames[0].changeReview,null);
 });
+
+test('change candidate joins exact arrival roles and exact threat rescue, with joint dependencies',()=>{
+ let links=0,threats=0,rescues=0;
+ for(let i=0;i<60;i++){
+ const birth={y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0};
+ const r=analyzePatternTransitConditions({...opts,birth,transitLayers:['daeun','seun','wolun','ilun'],gender:'남'});
+ const f=r.frames[0],complete=r.completeHour&&!f.missingLayers.length;
+ const available=f.layers.filter(l=>l.pillar).map(l=>l.id),subsets=Array.from({length:2**available.length},(_,m)=>available.filter((_,j)=>m&(1<<j)));
+ const actors=new Map([...r.natalActors,...f.arrivals].map(a=>[a.id,a]));
+ const sub=(a,b)=>a.every(l=>b.includes(l)),norm=xs=>xs.map(s=>JSON.stringify([...s].sort())).sort();
+ for(const x of f.changeReview.candidates){
+ const incoming=f.arrivals.filter(a=>x.arrivalLayers.includes(a.transitLayer)&&x.stems.includes(a.stem)).map(a=>a.id);
+ const positions=['month',...(x.group?.occurrenceSlots??[])];
+ assert.deepEqual(x.branchClashes,f.changeReview.branchClashes.filter(c=>c.slots.some(s=>positions.includes(s))));
+ assert.deepEqual(x.patternReviews.map(q=>q.candidateId),f.candidates.map(c=>c.candidateId));
+ const check=(ref,w)=>{
+ const feasible=subsets.filter(s=>sub(w.requiredTransitLayers,s)&&x.minimalLayerSets.some(m=>sub(m,s)));
+ assert.deepEqual(norm(ref.minimalLayerSets),norm(feasible.filter(s=>!feasible.some(t=>t.length<s.length&&sub(t,s)))));
+ };
+ for(const q of x.patternReviews){
+ const c=f.candidates.find(c=>c.candidateId===q.candidateId);
+ for(const [kind,refs] of [['support',q.supports],['damage',q.threats]]){
+ const expected=c.rules.filter(r=>r.kind===kind).flatMap(r=>r.witnesses.filter(w=>Object.values(w.roles).some(id=>incoming.includes(id))));
+ assert.deepEqual(refs.map(v=>v.witnessId),expected.map(w=>w.id));
+ for(const v of refs){
+ const w=expected.find(w=>w.id===v.witnessId);
+ assert.deepEqual(v.matchedRoles,Object.entries(w.roles).filter(([,id])=>incoming.includes(id)).map(([role,actorId])=>({role,actorId})));
+ check(v,w);links++;
+ if(kind==='damage'){
+ threats++;
+ const rs=c.rules.filter(r=>r.kind==='rescue'&&r.threatRuleId===v.ruleId).flatMap(r=>r.witnesses.filter(z=>z.threatWitnessId===w.id));
+ assert.deepEqual(v.rescues.map(z=>z.witnessId),rs.map(z=>z.id));assert.equal(v.rescueObserved,rs.length?true:complete?false:null);
+ for(const ref of v.rescues){
+ const z=rs.find(z=>z.id===ref.witnessId);check(ref,z);
+ assert.deepEqual(ref.addedRoles,Object.entries(z.roles).filter(([role])=>!Object.hasOwn(w.roles,role)).map(([role,actorId])=>({role,actorId,scope:actors.get(actorId).scope})));
+ assert.equal(ref.actualPreservation,null);rescues++;
+ }
+ }
+ }
+ }
+ assert.deepEqual(q.anchorContext,c.anchorIds.flatMap(id=>{const roots=(actors.get(id).rootPositions??[]).filter(p=>positions.includes(p));return roots.length?[{actorId:id,rootPositions:roots,scope:'position-context-only'}]:[];}));
+ assert.equal(q.actualPreservation,null);
+ }
+ }
+ }
+ assert.ok(links>0&&threats>0&&rescues>0);
+});

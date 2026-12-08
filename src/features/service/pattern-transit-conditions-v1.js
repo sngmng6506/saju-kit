@@ -117,6 +117,41 @@ function observeChangeCandidates(chart,selection,frame,complete){
  const branchClashes=slots.flatMap((a,i)=>slots.slice(i+1).filter(b=>(relevant.has(a.id)||relevant.has(b.id))&&branchPairRelations(a.pillar.branch,b.pillar.branch).some(s=>s.type==='branch.clash')).map(b=>({slots:[a.id,b.id],requiredTransitLayers:[a,b].filter(s=>s.scope==='transit').map(s=>s.id)})));
  return {source,status:complete?'diagnostic':'partial',candidates:rows,branchClashes,selectionAuthority:false,actualPatternChange:null};
 }
+// Join exact arriving occurrences, not matching ten-god names or coincident layers.
+// A branch-only change supplies location context, not a visible threat actor.
+function connectChangeReview(change,existing,natalActors,arrivals,complete){
+ const actors=new Map([...natalActors,...arrivals].map(a=>[a.id,a]));
+ const joint=(sets,layers)=>minimalLayerSets(sets.map(s=>[...s,...layers]));
+ for(const candidate of change.candidates){
+ const incoming=new Set(arrivals.filter(a=>candidate.arrivalLayers.includes(a.transitLayer)&&candidate.stems.includes(a.stem)).map(a=>a.id));
+ const positions=new Set(['month',...(candidate.group?.occurrenceSlots??[])]);
+ candidate.branchClashes=change.branchClashes.filter(c=>c.slots.some(s=>positions.has(s)));
+ candidate.patternReviews=existing.map(c=>{
+ const supports=[],threats=[];
+ const matches=w=>Object.entries(w.roles).filter(([,id])=>incoming.has(id)).map(([role,actorId])=>({role,actorId}));
+ const enabledSets=w=>joint(candidate.minimalLayerSets,w.requiredTransitLayers);
+ for(const r of c.rules.filter(r=>r.kind==='support'||r.kind==='damage')){
+ for(const w of r.witnesses){
+ const matchedRoles=matches(w);if(!matchedRoles.length)continue;
+ const ref={ruleId:r.ruleId,witnessId:w.id,matchedRoles,minimalLayerSets:enabledSets(w),actualEffect:null};
+ if(r.kind==='support'){supports.push(ref);continue;}
+ const rescues=c.rules.filter(q=>q.kind==='rescue'&&q.threatRuleId===r.ruleId).flatMap(q=>q.witnesses.filter(x=>x.threatWitnessId===w.id).map(x=>{
+ // New rescue roles only; do not call a threat participant its own preserver.
+ const addedRoles=Object.entries(x.roles).filter(([role])=>!Object.hasOwn(w.roles,role)).map(([role,actorId])=>({role,actorId,scope:actors.get(actorId).scope}));
+ return {ruleId:q.ruleId,witnessId:x.id,addedRoles,minimalLayerSets:enabledSets(x),actualPreservation:null};
+ }));
+ threats.push({...ref,rescues,rescueObserved:rescues.length?true:complete?false:null});
+ }
+ }
+ const anchorContext=c.anchorIds.flatMap(id=>{
+ const a=actors.get(id),rootPositions=(a.rootPositions??[]).filter(p=>positions.has(p));
+ return rootPositions.length?[{actorId:id,rootPositions,scope:'position-context-only'}]:[];
+ });
+ return {candidateId:c.candidateId,family:c.family,supports,threats,anchorContext,actualPreservation:null};
+ });
+ }
+ return change;
+}
 function enumerate(rules,actors,anchors,day,available,complete){
  const byId=new Map(actors.map(a=>[a.id,a]));
  const visible=actors.filter(a=>a.layer==='visible'&&!a.dayReference);
@@ -186,7 +221,7 @@ export function analyzePatternTransitConditions(input){
  const routeReviews=reviewRouteExposure(rules,exposure,complete);
  return {candidateId:c.candidateId,family:c.family,anchorIds:c.anchorIds,rules,routeReviews,conditionAssessment:assessConditions(rules,routeReviews,available,complete,prior.completeHour),formationCandidateRuleIds:rules.filter(r=>r.kind==='support'&&r.newWitnessIds.length).map(r=>r.ruleId),damageCandidateRuleIds:rules.filter(r=>r.kind==='damage'&&r.newWitnessIds.length).map(r=>r.ruleId),rescueCandidateRuleIds:rules.filter(r=>r.kind==='rescue'&&r.newWitnessIds.length).map(r=>r.ruleId),actualOutcome:null};
  });
- return {target:f.target,status:f.status,layers:f.layers,missingLayers:f.missingLayers,arrivals,candidates:reviews,exposure,changeReview:f.status==='unavailable'?null:observeChangeCandidates(chart,prior.selection,f,complete),actualOutcome:null};
+ return {target:f.target,status:f.status,layers:f.layers,missingLayers:f.missingLayers,arrivals,candidates:reviews,exposure,changeReview:f.status==='unavailable'?null:connectChangeReview(observeChangeCandidates(chart,prior.selection,f,complete),reviews,natalActors,arrivals,complete),actualOutcome:null};
  });
  return {...base,natalActors,candidates,frames};
 }
