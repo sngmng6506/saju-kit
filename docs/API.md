@@ -15,6 +15,7 @@
 - [세운과 원국의 궁](#세운과-원국의-궁)
 - [대운과 세운의 궁성 관계 조회](#대운과-세운의-궁성-관계-조회)
 - [여러 시점의 궁성 타임라인 조회](#여러-시점의-궁성-타임라인-조회)
+- [학파별 관찰 API](#학파별-관찰-api)
 - [전체 진입점](#전체-진입점)
 - [세부 계약과 기존 버전](#세부-계약과-기존-버전)
 
@@ -382,6 +383,19 @@ console.log(timeline.transitions[0].palaceChanges.annual.changes);
 비교 상태는 자료가 모두 있으면 `compared`, 생시 미상 등으로 일부 궁을 비교할 수 없으면 `partial`, 한쪽 시점에 해당 운의 관찰이 없으면 `unavailable`입니다. 비교할 수 없는 궁의 신호 차이는 `null`입니다. `beforeStatus`와 `afterStatus`는 각 시점의 관찰 상태를 보여줍니다. 옵션을 생략하거나 `false`로 지정하면 기본 응답 형식을 사용합니다.
 
 `palaceChanges`의 비교 범위는 운의 글자 하나와 원국 궁의 글자 하나 사이의 관계입니다. 방합·삼합 등 지지 그룹은 각 시점의 `annual.groupLinks`와 `decade.phases[].groupLinks`에서 읽고, 추가·제거가 필요하면 제품에서 두 시점의 그룹을 비교합니다.
+
+## 학파별 관찰 API
+
+아래 preview API는 `saju-kit/service`에서 가져옵니다. 함수마다 명시한 정책과 관례를 전달하며, 출처와 관찰 범위는 각 계약에서 확인할 수 있습니다.
+
+| 기능 | 조회할 수 있는 근거 | 계약 |
+| --- | --- | --- |
+| 궁성 지식 | `projectPalaceStarKnowledge`로 기존 종합 명식의 궁과 십성을 실제 천간·지장간의 위치에 연결 | [궁성·십성 지식](palace-star-knowledge-v1.md) |
+| 체용론 | `projectBodyUse`로 『적천수』의 체용 맥락, `projectBodyUseReview`로 후보별 보호·제어 경로, `analyzeBodyUseTimeline`으로 지정 시점의 운 관계 조회 | [체용 맥락](body-use-v1.md) · [조건부 검토](body-use-review-v1.md) · [타임라인](body-use-timeline-v1.md) |
+| 관점 통합 | `projectIntegratedPerspectives`로 궁성·체용의 근거를 같은 천간·지장간 위치에 연결하고, `selectIntegratedActorEvidence`로 해당 글자의 근거 조회 | [통합 관점](integrated-perspectives-v1.md) |
+| 맹파 | `analyzeMangpaiFoundation`의 주객·체용 구분, `analyzeMangpaiWork`의 작용 후보, `analyzeMangpaiGrounding`의 허실·녹·입묘 근거, `analyzeMangpaiControl`의 제어 후보, `analyzeMangpaiTimeline`의 시점별 비교 | [기초](mangpai-foundation-v1.md) · [작용](mangpai-work-v1.md) · [허실](mangpai-grounding-v1.md) · [제어](mangpai-control-v1.md) · [타임라인](mangpai-timeline-v1.md) |
+| 상법 | `analyzeImageryKnowledge`와 `analyzePillarImagery`로 간지·납음 상징을 원국에 연결합니다. `analyzeImageryRelations`와 `analyzeImageryRelationsV2`는 같은 기둥과 일주 중심의 관계를, `analyzeImageryComposition`과 `analyzeImagerySynthesis`는 여러 관계의 관찰 근거를 제공합니다. `selectImageryEvidence`로 관심 관계를 좁힐 수 있습니다. | [간지 상징](imagery-knowledge-v1.md) · [납음](imagery-pillar-v1.md) · [공개 타입](../types/service.d.ts) |
+| 허자 | `analyzeVirtualBranches`의 공록·공귀, `analyzeVirtualGroups`의 공협·반합, `analyzeVirtualConcealed`의 암합·요합, `analyzeVirtualClash`의 비천록마·도충록 후보, `analyzeVirtualTimeline`의 시점별 운 유입과 관계 변화 조회 | [허자 관찰](virtual-branches-v1.md) |
 
 ## 전체 진입점
 
