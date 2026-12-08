@@ -19,7 +19,7 @@ test('24 charts: native parity and exact trigger/work witness inventory',()=>{
    const old=analyzeReferenceTransitService({birth,birthBasis:opts.birthBasis,policy:REFERENCE_TRANSIT_SERVICE_VERSION,target:f.target,gender:input.gender,referenceDetail:'full'});
    assert.deepEqual(r.natalGraph,old.full.network.natal);assert.deepEqual(f.arrivals,old.arrivals.filter(a=>transitLayers.includes(a.transitLayer)));
    assert.deepEqual(f.newEdges,old.full.network.newEdges.filter(e=>e.requiredTransitLayers.every(l=>transitLayers.includes(l))));
-   assert.deepEqual(f.pairs,old.pairs.filter(p=>[p.left,p.right].every(l=>known.includes(l)||f.availableLayers.includes(l))));
+   assert.deepEqual(f.pairs,old.full.pairs.filter(p=>[p.left,p.right].every(l=>known.includes(l)||f.availableLayers.includes(l))));
    const slots=[...known,...f.availableLayers],pillar=s=>known.includes(s)?p[s]:s==='daeun'?f.daeun.band:f.calendar[s].pillar;
    const expectedRepeat=known.flatMap(n=>f.availableLayers.flatMap(l=>['stem','branch'].filter(k=>pillar(n)[k]===pillar(l)[k]).map(k=>key([n,l,k]))));
    assert.deepEqual(f.repetitions.map(x=>x.id),expectedRepeat);
@@ -33,6 +33,8 @@ test('24 charts: native parity and exact trigger/work witness inventory',()=>{
    assert.deepEqual(f.contactTriggers.map(x=>x.id),expectedTriggers);
    const expectedGates=r.natal.selfCombinations.filter(s=>s.requiredBranch).flatMap(s=>f.availableLayers.filter(l=>pillar(l).branch===s.requiredBranch).map(l=>key([s.id,l])));
    assert.deepEqual(f.selfGateClues.map(x=>x.id),expectedGates);
+   const expectedContactIds=f.pairs.flatMap(p=>[...(p.stemCombination?['stem.combine']:[]),...p.branchSignals.filter(s=>['branch.sixHarmony','branch.clash','branch.harm','branch.punishmentCandidate','branch.mutualPunishment'].includes(s.type)).map(s=>s.type)].map(k=>key([p.id,k])));
+   assert.deepEqual(f.contacts.map(c=>c.id),expectedContactIds);
    const allContacts=new Set([...natal.contacts,...f.contacts].map(c=>c.id)),allLu=new Set([...r.natal.grounding.luLinks,...f.luLinks].map(l=>l.id));
    for(const c of f.alignmentClues){assert.ok(allContacts.has(c.intentContactId)&&allContacts.has(c.opposedContactId)&&allLu.has(c.luLinkId));assert.ok(c.requiredTransitLayers.length);assert.equal(c.actualConflict,null);}
    for(const s of f.storageClues){assert.ok(Object.values(g.tomb).includes(pillar(s.storageSlot).branch));assert.ok(s.openingContactIds.every(id=>f.contacts.some(c=>c.id===id)));assert.equal(s.actualOpening,null);}
