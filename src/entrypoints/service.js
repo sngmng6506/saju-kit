@@ -37,3 +37,5 @@ export {selectUnifiedTopicEvidence,unifiedExplanationTopics,UNIFIED_TOPIC_VERSIO
 export {analyzeFlowExplanation,FLOW_EXPLANATION_VERSION} from '../features/service/flow-explanation-v1.js';
 
 export {analyzePalaceExplanation,PALACE_EXPLANATION_VERSION} from '../features/service/palace-explanation-v1.js';
+
+export {analyzeSourceExplanation,SOURCE_EXPLANATION_VERSION} from '../features/service/source-explanation-v1.js';

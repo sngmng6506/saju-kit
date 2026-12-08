@@ -411,3 +411,7 @@ No prompt or semantic validation; preview audit pending.
 ### Palace and kinship explanation (V38-5 preview)
 
 `analyzePalaceExplanation({birth,birthBasis,policy:PALACE_EXPLANATION_VERSION,kinshipConvention,targets})` from `saju-kit/service` returns the unchanged unified envelope plus palace, directed native witness, source-specific kinship and sampled temporal contexts. `targets` is optional (1–120), and explicit kinship convention is required only for source symbols. `convention` is accepted as an alias; contradictory conventions are rejected. The native preparation is request-local and reused. Restricted packets expose no palace/kinship functional claims. Temporal functional context covers ordinary routes only; symbolic references are not actual family or event predictions.
+
+### Source-specific explanation (V39 preview)
+
+`analyzeSourceExplanation({birth,birthBasis,policy:SOURCE_EXPLANATION_VERSION})` from `saju-kit/service` provides natal source-specific structural and conditional evidence, including five classical source contexts, exact actor and action comparisons and seasonal supply masks. It reuses request-local native preparation and observation projections. It is not five independently validated schools or a source winner. Unknown-hour/provisional charts are restricted. Transit targets are not accepted.
