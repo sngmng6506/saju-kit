@@ -1,0 +1,21 @@
+name: V42 release boundaries
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'types/**'
+      - 'research/semantic-interpretation/v42-release-boundaries.test.mjs'
+      - '.github/workflows/v42-release-boundaries.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test research/semantic-interpretation/v42-release-boundaries.test.mjs

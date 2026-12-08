@@ -22,7 +22,13 @@ const entries=${JSON.stringify(manifest.entrypoints)};
 for(const [id,e] of Object.entries(entries)){const m=await import(id==='.'?'saju-kit':'saju-kit'+id.slice(1));assert.deepEqual(Object.keys(m).sort(),e.symbols);}
 const r=analyzeComprehensiveChart({birth:{y:2000,m:1,d:2,hh:12,mm:0},birthBasis:'verified-chart',policy:COMPREHENSIVE_CHART_VERSION});
 const p=selectComprehensiveTopicEvidence(r,{topic:'classical',policy:COMPREHENSIVE_TOPIC_VERSION});assert.equal(r.selectionAuthority,false);assert.ok(p.references.length);assert.notEqual(resolveComprehensiveTopicEvidence(p,p.references[0].id),null);
-console.log(JSON.stringify({entrypoints:Object.keys(entries).length,refs:p.references.length}));`);
+const service=await import('saju-kit/service');
+const integrated=service.projectIntegratedPerspectives(r,{policy:service.INTEGRATED_PERSPECTIVES_VERSION,palaceConvention:service.PALACE_STARS_CONVENTION,bodyUseConvention:service.BODY_USE_CONVENTION});
+const focused=service.selectIntegratedActorEvidence(integrated,{policy:service.INTEGRATED_PERSPECTIVES_VERSION,actorId:'visible:month'});
+assert.equal(focused.actor.position,'month');assert.equal(focused.selectionAuthority,false);
+const timeline=service.analyzeBodyUseTimeline({birth:{y:2000,m:1,d:2,hh:12,mm:0},birthBasis:'verified-chart',policy:service.BODY_USE_TIMELINE_VERSION,convention:service.BODY_USE_CONVENTION,targets:[{y:2026,m:1,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun']});
+assert.equal(timeline.frames.length,1);assert.equal(timeline.selectedUse,null);assert.deepEqual(timeline.frames[0].availableLayers,['seun']);
+console.log(JSON.stringify({entrypoints:Object.keys(entries).length,refs:p.references.length,integratedActors:integrated.actorIndex.length,bodyUseFrames:timeline.frames.length}));`);
  const smoke=JSON.parse(execFileSync(process.execPath,['smoke.mjs'],{cwd:tmp,encoding:'utf8'}));
  copyFileSync(join(root,'scripts/type-contract/comprehensive-consumer.mts'),join(tmp,'consumer.mts'));
  npm(tmp,'exec','--yes','--package=typescript@5.9.3','--','tsc','--noEmit','--strict','--target','ES2022','--module','NodeNext','--moduleResolution','NodeNext','--skipLibCheck','false','consumer.mts');

@@ -20,3 +20,15 @@ analyzeComprehensiveChart({birth,birthBasis:'verified-chart',policy:COMPREHENSIV
 // @ts-expect-error no new judgment authority
 const bad:true=r.selectionAuthority;
 void bad;
+
+import {projectIntegratedPerspectives,selectIntegratedActorEvidence,expandIntegratedPerspectives,INTEGRATED_PERSPECTIVES_VERSION,PALACE_STARS_CONVENTION,BODY_USE_CONVENTION,analyzeBodyUseTimeline,BODY_USE_TIMELINE_VERSION,type BodyUseTimelineResult,type IntegratedActorEvidence} from 'saju-kit/service';
+const integrated=projectIntegratedPerspectives(r,{policy:INTEGRATED_PERSPECTIVES_VERSION,palaceConvention:PALACE_STARS_CONVENTION,bodyUseConvention:BODY_USE_CONVENTION});
+const focused:IntegratedActorEvidence|null=selectIntegratedActorEvidence(integrated,{policy:INTEGRATED_PERSPECTIVES_VERSION,actorId:'visible:month'});
+expandIntegratedPerspectives(integrated);
+const timeline:BodyUseTimelineResult=analyzeBodyUseTimeline({birth,birthBasis:'verified-chart',policy:BODY_USE_TIMELINE_VERSION,convention:BODY_USE_CONVENTION,targets:[{y:2026,m:1,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun']});
+const noSelectedUse:null=timeline.selectedUse;
+void [focused,noSelectedUse];
+// @ts-expect-error explicit school opt-in required
+projectIntegratedPerspectives(r,{policy:INTEGRATED_PERSPECTIVES_VERSION});
+// @ts-expect-error unsupported transit layer
+analyzeBodyUseTimeline({birth,birthBasis:'verified-chart',policy:BODY_USE_TIMELINE_VERSION,convention:BODY_USE_CONVENTION,targets:[],transitLayers:['hour']});
