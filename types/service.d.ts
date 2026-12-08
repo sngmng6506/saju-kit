@@ -388,3 +388,6 @@ export function selectIntegratedActorEvidence(result:IntegratedPerspectivesResul
 
 export {PALACE_ENTRY_VERSION, analyzePalaceEntry, projectPalaceEntry, listPalaceEntrySituations} from './palace-entry.js';
 export type { PalaceEntryOptions, PalaceEntryResult, PalaceEntrySituation, PalaceEntrySituationId } from './palace-entry.js';
+
+export {PALACE_CHANGES_VERSION, analyzePalaceChanges, projectPalaceChanges} from './palace-changes.js';
+export type { PalaceChange, PalaceChangeReview, PalaceChangesOptions, PalaceChangesResult } from './palace-changes.js';

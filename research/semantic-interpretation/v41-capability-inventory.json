@@ -359,6 +359,7 @@
         "MULTI_PERSPECTIVE_EXPLANATION_VERSION",
         "NAMED_PATTERNS_VERSION",
         "NAYIN_TAIYUAN_VERSION",
+        "PALACE_CHANGES_VERSION",
         "PALACE_ENTRY_VERSION",
         "PALACE_EXPLANATION_VERSION",
         "PALACE_STARS_CONVENTION",
@@ -403,6 +404,7 @@
         "analyzeMultiPerspectiveExplanation",
         "analyzeNamedPatterns",
         "analyzeNayinTaiyuan",
+        "analyzePalaceChanges",
         "analyzePalaceEntry",
         "analyzePalaceExplanation",
         "analyzePalaceStarKnowledge",
@@ -453,6 +455,7 @@
         "projectBodyUse",
         "projectBodyUseReview",
         "projectIntegratedPerspectives",
+        "projectPalaceChanges",
         "projectPalaceEntry",
         "projectPalaceStarKnowledge",
         "projectPalaceStars",
@@ -782,6 +785,18 @@
       "inputScope": "natal-chart-and-explicit-situation-or-palace",
       "integration": "separate",
       "limit": "source-scoped conditional paths without an inferred situation or selected hidden stem"
+    },
+    {
+      "id": "palace-changes",
+      "label": "Palace changes from explicit combinations and clashes",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePalaceChanges",
+        "projectPalaceChanges"
+      ],
+      "inputScope": "natal-chart",
+      "integration": "separate",
+      "limit": "source-scoped additional star candidates, with inconsistent hour-branch reference withheld"
     }
   ],
   "serviceFunctionGroups": {
@@ -882,6 +897,10 @@
       "analyzePalaceEntry",
       "projectPalaceEntry",
       "listPalaceEntrySituations"
+    ],
+    "palaceChanges": [
+      "analyzePalaceChanges",
+      "projectPalaceChanges"
     ]
   },
   "gaps": [

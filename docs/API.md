@@ -7,6 +7,7 @@
 - [모듈별 분석](#모듈별-분석)
 - [종합 해설과 주제별 근거](#종합-해설과-주제별-근거)
 - [궁성 진입·전입·도입](#궁성-진입전입도입)
+- [변궁 관찰](#변궁-관찰)
 - [전체 진입점](#전체-진입점)
 - [세부 계약과 기존 버전](#세부-계약과-기존-버전)
 
@@ -133,6 +134,34 @@ console.log(path.entry.palaceId, path.transfer?.palaceId, path.jump?.palaceId);
 - **전입**은 들어간 궁과 같은 기둥의 반대 자리입니다. 월간에서 시작하면 월지가 전입 후보입니다. [전입](https://nangwol.com/post/3093)
 - **도입**은 진입한 궁에 실제로 있는 성분의 학파 기준 십성에 대응하는 궁입니다. 예시에서 월간에 정재가 있으므로 일지가 도입 후보입니다. 전입과 도입은 각각 진입 궁에서 출발하는 선택지입니다. [도입과 예시](https://nangwol.com/post/3094)
 - 지지궁에서는 `entry.occupants`의 성분 중 하나를 `actorId`로 지정할 때까지 도입이 미해결입니다. 지장간은 패키지의 기존 한국식 관례를 사용합니다. 생시 미상으로 빠진 궁과 잠정 명식에는 제한 상태가 표시됩니다. [지장간 대입 예시](https://nangwol.com/post/3095) · [기존 팔궁 계약](palace-stars-v1.md)
+
+### 변궁 관찰
+
+`analyzePalaceChanges`는 낭월 『사주심리학』 2권에서 위치·관계·추가 십성이 명시된 변궁 후보를 조회하는 preview API입니다. 기존 종합 결과에는 `projectPalaceChanges(result, options)`를 사용합니다.
+
+```js
+import {
+  analyzePalaceChanges, PALACE_CHANGES_VERSION, PALACE_STARS_CONVENTION,
+} from 'saju-kit/service';
+
+const result = analyzePalaceChanges({
+  policy: PALACE_CHANGES_VERSION,
+  convention: PALACE_STARS_CONVENTION,
+  birth: { y: 2000, m: 1, d: 4, hh: 0, mm: 0 },
+  birthBasis: 'verified-chart',
+});
+const month = result.changes.find(row => row.palaceId === 'month-stem');
+console.log(month.baseStar, month.additionalStar); // 식신 상관
+```
+
+| 검토 조건 | 원문에서 추가로 읽는 십성 |
+| --- | --- |
+| 연간·월간·시간이 각각 일간과 합 | 연간 편재궁 → 정재, 월간 식신궁 → 상관, 시간 편인궁 → 정인. [천간합 본문](https://nangwol.com/post/3097) |
+| 연지·월지가 각각 일지와 충 | 연지 정인궁 → 편인, 월지 정관궁 → 편관. [지지충 본문](https://nangwol.com/post/3098) |
+
+`changes`에는 일치한 후보의 기본 궁, 추가 십성, 관찰한 글자와 관계, 인접 여부, 출처가 담깁니다. 기본 궁은 그대로 읽으며 관계 성립의 효과는 `effectConfirmed: null`입니다. `reviews`는 각 조건의 불일치·자료 부족도 표시합니다.
+
+시지에 식신을 더해 읽는 사례는 지지충 본문에 등장하지만, 대입 예시에서는 충의 상대를 일간이라고 표기합니다. 시지–일지 충 관찰과 두 출처를 `unresolved-source`로 표시하고 적용 후보 집계에서는 제외합니다. 생시 미상이라면 시간·시지 항목은 `unavailable`이며, 잠정 명식에는 개인 관찰을 제공하지 않습니다. [지지충 본문](https://nangwol.com/post/3098) · [대입 예시](https://nangwol.com/post/3099)
 
 ## 전체 진입점
 
