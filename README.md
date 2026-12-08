@@ -35,3 +35,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Sampled temporal body/use (V42-6 preview)
 
 `analyzeBodyUseTimeline` preserves natal body/use candidates and observes selected daeun/seun/wolun/ilun arrival edges and graph-level protection/mediation paths at explicit targets. See [contract](docs/body-use-timeline-v1.md).
+
+### Body/use temporal context (V42-6 preview)
+
+`analyzeBodyUseTimeline` preserves natal body/use review and observes arrival edges and protection/mediation paths for explicit time samples. See [contract](docs/body-use-timeline-v1.md).
