@@ -1,14 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
+import {getSaju} from '../../src/core/calendar.js';
 import {analyzeCrossSchoolSynthesis,selectCrossSchoolEvidence,CROSS_SCHOOL_SYNTHESIS_VERSION,MANGPAI_CONVENTION,BODY_USE_CONVENTION,FLOW_ORIENTATION_CONVENTION,MANGPAI_IMAGERY_CONVENTION,VIRTUAL_BRANCHES_CONVENTION,PALACE_STARS_CONVENTION} from 'saju-kit/service';
 const opts={policy:CROSS_SCHOOL_SYNTHESIS_VERSION,birthBasis:'verified-chart',mangpaiConvention:MANGPAI_CONVENTION,bodyUseConvention:BODY_USE_CONVENTION,flowConvention:FLOW_ORIENTATION_CONVENTION,partition:'day-hour',imageryConvention:MANGPAI_IMAGERY_CONVENTION,virtualConvention:VIRTUAL_BRANCHES_CONVENTION,palaceConvention:PALACE_STARS_CONVENTION};
 const bytes=x=>Buffer.byteLength(JSON.stringify(x));
 const median=xs=>{const s=[...xs].sort((a,b)=>a-b),i=Math.floor(s.length/2);return s.length%2?s[i]:(s[i-1]+s[i])/2;};
 const percentile=(xs,p)=>[...xs].sort((a,b)=>a-b)[Math.ceil(xs.length*p)-1];
 const ms=xs=>({median:median(xs),p95:percentile(xs,.95),max:Math.max(...xs)});
-const birth=i=>({y:1970+i%45,m:1+Math.floor(i/5)%12,d:1+(i*7)%27,hh:i%5===0?null:i%24,mm:i%5===0?null:i%60});
+// Unknown-hour fixtures avoid the solar-term boundary window. Known
+// hours exclude 23:00, which the calendar deliberately does not support.
+const birth=i=>({y:1970+i%45,m:1+Math.floor(i/5)%12,d:i%5===0?10+(i*7)%18:1+(i*7)%27,hh:i%5===0?null:i%23,mm:i%5===0?null:i%60});
 const targets=[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'},{y:2027,m:8,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}];
+test('quantitative fixture calendar preflight and explicit boundary rejection',()=>{
+ const births=Array.from({length:120},(_,i)=>birth(i));
+ assert.equal(new Set(births.map(b=>JSON.stringify(b))).size,120);
+ assert.equal(births.filter(b=>b.hh===null).length,24);
+ for(const b of births)assert.doesNotThrow(()=>getSaju(b));
+ // Locate a real solar-term date using the existing calendar contract,
+ // rather than assuming the same day of month in every year.
+ const boundary=Array.from({length:9},(_,i)=>({y:2000,m:2,d:i+1,hh:null,mm:null})).find(b=>{
+ try{getSaju(b);return false;}catch(e){if(e.code==='time-required')return true;throw e;}
+ });
+ assert.ok(boundary);
+ assert.throws(()=>analyzeCrossSchoolSynthesis({...opts,birth:boundary}),{code:'time-required'});
+ assert.throws(()=>analyzeCrossSchoolSynthesis({...opts,birth:{y:2000,m:2,d:15,hh:23,mm:0}}),{code:'day-boundary'});
+});
 test('V48 quantitative audit: 120 natal charts and 24 two-frame timelines',()=>{
  const measures={natalBuild:[],timelineBuild:[],fullSelect:[],focusedSelect:[],temporalSelect:[],fullBytes:[],focusedBytes:[],temporalBytes:[],focusedReduction:[],temporalReduction:[]};
  let expectedRecords=0,resolvedRecords=0,rawEdgeRefs=0,uniqueEdges=0,temporalRawRefs=0,temporalUnique=0,natalCharts=0,temporalFrames=0;
