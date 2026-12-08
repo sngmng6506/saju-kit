@@ -258,3 +258,12 @@ export interface WholeChartPatternMatch extends WholeChartPatternEntry {status:N
 export function listWholeChartPatterns():WholeChartPatternEntry[];
 export function getWholeChartPattern(id:string):WholeChartPatternEntry|null;
 export function analyzeWholeChartPatterns(input:AuxiliaryCycleInput&{policy:typeof WHOLE_CHART_PATTERNS_VERSION;includeNonMatches?:boolean}):{version:typeof WHOLE_CHART_PATTERNS_VERSION;status:'restricted'|'partial'|'diagnostic';completeHour:boolean;catalogSize:number;patterns:WholeChartPatternMatch[];links:{from:string;to:string;kind:'implies-structural-match';independentEvidence:false}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]};
+
+export const FUNCTIONAL_PATTERNS_VERSION:'functional-patterns-v1-preview';
+export interface FunctionalPatternEntry {id:string;name:string;hanja:string;category:'ten-god-functional';notation:'classical-context-label'|'classical-phrase';source:{type:'classical-text';work:string;locator:string;url:string};roles:string[][];edges:[number,number,'generate'|'control'][];bindings:{ruleId:string;roles:string[]}[];traditionalMeaning:string;unresolved:string[]}
+export interface FunctionalPatternActor {id:string;position:ReferencePosition;stem:Pillar['stem'];layer:'visible'|'hidden';hiddenRole:string|null;tenGod:string}
+export interface FunctionalPatternRouteRef {candidateId:string;ruleId:string;witnessId:string;kind:string;state:string;conditions:unknown[];source:string;threat:unknown}
+export interface FunctionalPatternMatch extends FunctionalPatternEntry {status:NamedPatternStatus|'native-route-linked';coexistence:NamedPatternStatus;roleInventory:{role:number;tenGods:string[];actorIds:string[]}[];witnesses:{participantIds:string[];routeRefs:FunctionalPatternRouteRef[];kind:'native-route'|'native-bound-compound';motifId?:string;effective:null}[];actualFormation:null}
+export function listFunctionalPatterns():FunctionalPatternEntry[];
+export function getFunctionalPattern(id:string):FunctionalPatternEntry|null;
+export function analyzeFunctionalPatterns(input:AuxiliaryCycleInput&{policy:typeof FUNCTIONAL_PATTERNS_VERSION;includeNonMatches?:boolean}):{version:typeof FUNCTIONAL_PATTERNS_VERSION;status:'restricted'|'partial'|'diagnostic';completeHour:boolean;catalogSize:number;nativeScope:string;actors:FunctionalPatternActor[];patterns:FunctionalPatternMatch[];links:{routeKey:string;patternIds:string[];independentEvidence:false}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]};

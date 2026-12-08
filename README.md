@@ -439,3 +439,7 @@ No prompt or semantic validation; preview audit pending.
 ### Whole-chart named structures (V40-8 preview)
 
 `analyzeWholeChartPatterns({birth,birthBasis,policy:WHOLE_CHART_PATTERNS_VERSION})`, `listWholeChartPatterns()` and `getWholeChartPattern(id)` from `saju-kit/service` expose 14 source-scoped whole-chart patterns, with conservative missing-hour coverage, shared structural evidence links and existing Mingli formation review reuse. See [contract](docs/whole-chart-patterns-v1.md).
+
+### Functional named patterns (V40-9 preview)
+
+`analyzeFunctionalPatterns({birth,birthBasis,policy:FUNCTIONAL_PATTERNS_VERSION})`, `listFunctionalPatterns()` and `getFunctionalPattern(id)` expose 14 ten-god motifs with distinct occurrence coexistence and exact candidate-scoped native route references. No new judgment or confirmed formation. See [contract](docs/functional-patterns-v1.md).
