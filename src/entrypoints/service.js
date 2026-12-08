@@ -78,3 +78,5 @@ export {PALACE_STAR_KNOWLEDGE_VERSION,listPalaceStarKnowledge,getPalaceStarKnowl
 export {BODY_USE_VERSION,BODY_USE_CONVENTION,listBodyUseContexts,getBodyUseContext,analyzeBodyUse,projectBodyUse} from '../features/service/body-use-v1.js';
 
 export {BODY_USE_REVIEW_VERSION,analyzeBodyUseReview,projectBodyUseReview} from '../features/service/body-use-review-v1.js';
+
+export {INTEGRATED_PERSPECTIVES_VERSION,analyzeIntegratedPerspectives,projectIntegratedPerspectives,expandIntegratedPerspectives,selectIntegratedActorEvidence} from '../features/service/integrated-perspectives-v1.js';

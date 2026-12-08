@@ -27,3 +27,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Conditional body/use functional review (V42-4 preview)
 
 `projectBodyUseReview(comprehensiveResult,{policy:BODY_USE_REVIEW_VERSION,convention:BODY_USE_CONVENTION})` connects conditional body/use scenarios to exact occurrence edges and protection paths, virtual transformation hypotheses and source-example predicates. See [contract](docs/body-use-review-v1.md).
+
+### Integrated perspectives (V42-5 preview)
+
+`projectIntegratedPerspectives` explicitly selects both palace and body/use conventions, joining their evidence to relative stem views by occurrence identity. `selectIntegratedActorEvidence` provides focused actor context; `expandIntegratedPerspectives` restores scoped module values. See [contract](docs/integrated-perspectives-v1.md).
