@@ -83,3 +83,37 @@ test('minimum layer dependencies match independent exhaustive subset oracle per 
  }
  assert.ok(observed>0&&rescues>0&&unknown>0);
 });
+
+test('conditional formation and rescue coverage: each threat and all available-layer subsets',()=>{
+ let reviewed=0,partial=0,threats=0;
+ for(let i=0;i<48;i++){
+ const r=analyzePatternTransitConditions({...opts,transitLayers:['daeun','seun','wolun','ilun'],gender:i%3===0?undefined:'남',birth:{y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0}});
+ const f=r.frames[0],available=f.layers.filter(l=>l.pillar).map(l=>l.id),complete=r.completeHour&&!f.missingLayers.length;
+ for(const c of f.candidates){
+ const a=c.conditionAssessment;
+ assert.equal(a.scenarios.length,2**available.length);
+ assert.equal(new Set(a.scenarios.map(s=>JSON.stringify(s.activeLayers))).size,a.scenarios.length);
+ const verify=(s,scopeComplete)=>{
+ const ws=kind=>c.rules.filter(q=>q.kind===kind).flatMap(q=>q.witnesses.filter(w=>w.requiredTransitLayers.every(l=>s.activeLayers.includes(l))));
+ const support=ws('support'),damage=ws('damage'),rescue=ws('rescue');
+ assert.equal(s.completeScope,scopeComplete);assert.deepEqual(s.supportWitnessIds,support.map(w=>w.id));
+ assert.equal(s.supportObserved,support.length?true:scopeComplete?false:null);
+ assert.deepEqual(s.threats,damage.map(w=>({threatWitnessId:w.id,rescueWitnessIds:rescue.filter(q=>q.threatWitnessId===w.id).map(q=>q.id)})));
+ const uncovered=damage.filter(w=>!rescue.some(q=>q.threatWitnessId===w.id)).map(w=>w.id);
+ assert.deepEqual(s.uncoveredThreatIds,uncovered);
+ assert.equal(s.allThreatsCovered,scopeComplete&&damage.length?uncovered.length===0:null);
+ assert.equal(s.actualOutcome,null);threats+=damage.length;if(!scopeComplete)partial++;
+ };
+ verify(a.natal,r.completeHour);verify(a.current,complete);for(const s of a.scenarios)verify(s,complete);
+ assert.deepEqual(a.current,a.scenarios.at(-1));
+ assert.deepEqual(a.addedSupportWitnessIds,a.current.supportWitnessIds.filter(id=>!a.natal.supportWitnessIds.includes(id)));
+ const old=new Map(a.natal.threats.map(t=>[t.threatWitnessId,t]));
+ assert.deepEqual(a.addedThreatIds,a.current.threats.filter(t=>!old.has(t.threatWitnessId)).map(t=>t.threatWitnessId));
+ assert.deepEqual(a.addedThreatsWithRescueIds,a.current.threats.filter(t=>!old.has(t.threatWitnessId)&&t.rescueWitnessIds.length).map(t=>t.threatWitnessId));
+ assert.deepEqual(a.rescuedNatalThreatIds,a.current.threats.filter(t=>old.has(t.threatWitnessId)&&!old.get(t.threatWitnessId).rescueWitnessIds.length&&t.rescueWitnessIds.length).map(t=>t.threatWitnessId));
+ assert.deepEqual(a.exposedNatalRouteIds,c.routeReviews.filter(v=>v.reviewState==='exposure-observed').map(v=>v.witnessId));
+ assert.equal(a.actualPatternChange,null);reviewed++;
+ }
+ }
+ assert.ok(reviewed>0&&threats>0&&partial>0);
+});

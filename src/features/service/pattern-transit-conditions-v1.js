@@ -32,6 +32,40 @@ function arrivalDependencies(row,threatRule,complete){
  all:dependencies(matching,complete),arrivals:dependencies(matching.filter(w=>w.scope==='arrival-assisted'),complete)};
  }):[],actualEffect:null};
 }
+// Evaluate structural coverage, not the classical sufficiency of the routes.
+// Adding a layer can introduce new threats, so coverage is not monotone.
+function coverage(rules,active,complete){
+ const of=kind=>rules.filter(r=>r.kind===kind).flatMap(r=>r.witnesses.filter(w=>w.requiredTransitLayers.every(l=>active.includes(l))));
+ const support=of('support'),damage=of('damage'),rescue=of('rescue');
+ const rescueByThreat=new Map();
+ for(const w of rescue){
+  if(!rescueByThreat.has(w.threatWitnessId))rescueByThreat.set(w.threatWitnessId,[]);
+  rescueByThreat.get(w.threatWitnessId).push(w.id);
+ }
+ const threats=damage.map(w=>({threatWitnessId:w.id,rescueWitnessIds:rescueByThreat.get(w.id)??[]}));
+ const uncovered=threats.filter(t=>!t.rescueWitnessIds.length).map(t=>t.threatWitnessId);
+ return {activeLayers:[...active],completeScope:complete,supportWitnessIds:support.map(w=>w.id),threats,
+ uncoveredThreatIds:uncovered,
+ supportObserved:support.length?true:complete?false:null,
+ allThreatsCovered:complete?(damage.length?uncovered.length===0:null):null,
+ coverageState:!damage.length?(complete?'no-covered-threat-observed':'unresolved'):uncovered.length?'uncovered-observed-threats':complete?'all-observed-threats-have-rescue':'known-threats-have-rescue-scope-incomplete',
+ actualOutcome:null};
+}
+function assessConditions(rules,routeReviews,available,complete,natalComplete){
+ const natal=coverage(rules,[],natalComplete),current=coverage(rules,available,complete);
+ const natalThreats=new Map(natal.threats.map(t=>[t.threatWitnessId,t]));
+ const addedThreats=current.threats.filter(t=>!natalThreats.has(t.threatWitnessId));
+ const rescuedNatalThreatIds=current.threats.filter(t=>natalThreats.has(t.threatWitnessId)&&!natalThreats.get(t.threatWitnessId).rescueWitnessIds.length&&t.rescueWitnessIds.length).map(t=>t.threatWitnessId);
+ const addedSupportWitnessIds=current.supportWitnessIds.filter(id=>!natal.supportWitnessIds.includes(id));
+ const exposedNatalRouteIds=routeReviews.filter(r=>r.reviewState==='exposure-observed').map(r=>r.witnessId);
+ const scenarios=Array.from({length:2**available.length},(_,m)=>coverage(rules,available.filter((_,i)=>m&(1<<i)),complete));
+ return {natal,current,scenarios,addedSupportWitnessIds,
+ supportChange:addedSupportWitnessIds.length?(natal.supportObserved===false?'first-covered-support':natal.supportObserved===true?'additional-support':'support-observed-natal-unknown'):'no-added-support-observed',
+ addedThreatIds:addedThreats.map(t=>t.threatWitnessId),
+ addedThreatsWithRescueIds:addedThreats.filter(t=>t.rescueWitnessIds.length).map(t=>t.threatWitnessId),
+ rescuedNatalThreatIds,exposedNatalRouteIds,
+ coverageScope:'fixed-natal-candidate-structural-rules',actualFormation:null,actualDamage:null,actualRescue:null,actualPatternChange:null};
+}
 function enumerate(rules,actors,anchors,day,available,complete){
  const byId=new Map(actors.map(a=>[a.id,a]));
  const visible=actors.filter(a=>a.layer==='visible'&&!a.dayReference);
@@ -99,7 +133,7 @@ export function analyzePatternTransitConditions(input){
  return {...row,dependencies:arrivalDependencies(row,row.kind==='rescue'?all.find(q=>q.ruleId===row.threatRuleId):null,complete),unresolvedConditions:baseline.unresolvedConditions,natalWitnessIds:natalIds,newWitnessIds:added.map(w=>w.id),newCondition:added.length?baseline.observed===false?'newly-observed':baseline.observed===true?'additional-witness':'arrival-observed-natal-unknown':complete?'not-observed':'unresolved'};
  });
  const routeReviews=reviewRouteExposure(rules,exposure,complete);
- return {candidateId:c.candidateId,family:c.family,anchorIds:c.anchorIds,rules,routeReviews,formationCandidateRuleIds:rules.filter(r=>r.kind==='support'&&r.newWitnessIds.length).map(r=>r.ruleId),damageCandidateRuleIds:rules.filter(r=>r.kind==='damage'&&r.newWitnessIds.length).map(r=>r.ruleId),rescueCandidateRuleIds:rules.filter(r=>r.kind==='rescue'&&r.newWitnessIds.length).map(r=>r.ruleId),actualOutcome:null};
+ return {candidateId:c.candidateId,family:c.family,anchorIds:c.anchorIds,rules,routeReviews,conditionAssessment:assessConditions(rules,routeReviews,available,complete,prior.completeHour),formationCandidateRuleIds:rules.filter(r=>r.kind==='support'&&r.newWitnessIds.length).map(r=>r.ruleId),damageCandidateRuleIds:rules.filter(r=>r.kind==='damage'&&r.newWitnessIds.length).map(r=>r.ruleId),rescueCandidateRuleIds:rules.filter(r=>r.kind==='rescue'&&r.newWitnessIds.length).map(r=>r.ruleId),actualOutcome:null};
  });
  return {target:f.target,status:f.status,layers:f.layers,missingLayers:f.missingLayers,arrivals,candidates:reviews,exposure,actualOutcome:null};
  });
