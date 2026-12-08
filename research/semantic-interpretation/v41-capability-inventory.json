@@ -409,6 +409,7 @@
         "PALACE_STAR_KNOWLEDGE_VERSION",
         "PALACE_TRANSIT_TIMELINE_VERSION",
         "PATTERN_LITERATURE_VERSION",
+        "PATTERN_TRANSIT_CONDITIONS_VERSION",
         "PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION",
         "PILLAR_IMAGERY_VERSION",
         "PREPARED_INTERPRETATION_VERSION",
@@ -498,6 +499,7 @@
         "analyzePalaceStarKnowledge",
         "analyzePalaceStars",
         "analyzePalaceTransitTimeline",
+        "analyzePatternTransitConditions",
         "analyzePerspectiveSynthesisExplanation",
         "analyzePillarImagery",
         "analyzeReferenceTransitService",
@@ -1058,11 +1060,12 @@
       "label": "Ziping natal-pattern and decade source cases",
       "entrypoint": "./service",
       "apis": [
-        "analyzeZipingTransitPattern"
+        "analyzeZipingTransitPattern",
+        "analyzePatternTransitConditions"
       ],
       "inputScope": "one-natal-chart-and-explicit-decade-target",
       "integration": "separate",
-      "limit": "Ding/Chen with visible Ren and Ren/Hai with visible Ji; decade group completion and source counterevidence"
+      "limit": "source cases and officer decade review plus ordinary pattern structural rules on selected arrival stems; no effective judgment"
     },
     {
       "id": "imagery",
@@ -1292,7 +1295,8 @@
       "reviewCrossSchoolSelection",
       "analyzeCrossSchoolTimeline",
       "analyzeCrossSchoolSynthesis",
-      "selectCrossSchoolEvidence"
+      "selectCrossSchoolEvidence",
+      "analyzePatternTransitConditions"
     ],
     "orchestration": [
       "routeExplanationQuestion",

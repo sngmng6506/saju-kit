@@ -170,3 +170,5 @@ export {CROSS_SCHOOL_REVIEW_VERSION,analyzeCrossSchoolReview,reviewCrossSchoolSe
 export {CROSS_SCHOOL_TIMELINE_VERSION,analyzeCrossSchoolTimeline} from '../features/service/cross-school-timeline-v1.js';
 
 export {CROSS_SCHOOL_SYNTHESIS_VERSION,analyzeCrossSchoolSynthesis,selectCrossSchoolEvidence} from '../features/service/cross-school-synthesis-v1.js';
+
+export {PATTERN_TRANSIT_CONDITIONS_VERSION,analyzePatternTransitConditions} from '../features/service/pattern-transit-conditions-v1.js';

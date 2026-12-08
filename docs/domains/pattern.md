@@ -97,3 +97,5 @@ Run the native domain tests: `npm run test:domain -- pattern`. This catalog is n
 - [pattern-modeled-consequence-source-contrast-v1.json](../../test/fixtures/pattern-modeled-consequence-source-contrast-v1.json)
 - [pattern-outcome-role-policy-source-v1.json](../../test/fixtures/pattern-outcome-role-policy-source-v1.json)
 - [pattern-outcome-native-action-diagnostics-design.md](../pattern-outcome-native-action-diagnostics-design.md)
+
+- [pattern-transit-conditions-v1.md](../pattern-transit-conditions-v1.md)

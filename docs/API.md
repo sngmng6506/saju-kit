@@ -124,6 +124,8 @@ console.log(methods, climate, comparisons, decision.status);
 
 ## 행운 성격·변격의 문헌 사례 조회
 
+`analyzePatternTransitConditions`는 기존 성패구응 규칙을 원국 격국 후보별로 운의 투간에 확장합니다. [행운 성패 조건 계약](pattern-transit-conditions-v1.md)
+
 `analyzeZipingTransitPattern`은 『자평진전』 「논행운성격변격」의 정관격과 건록용관 사례를 조회하는 preview API입니다. 기준 시점의 대운은 기존 양력 연도 구간으로 찾습니다. `sourceCase`는 원국의 전제가 관찰된 사례를 가리킵니다. [『자평진전』 원문](https://www.donglishuzhai.net/chapter/3739.html)
 
 **정관격 사례**는 정화 일간·진월·임수 투출을 전제로 합니다. `sourceCase`는 `ding-chen-ren`이며 기존 `natal`과 `reviews`에서 상세 근거를 읽습니다.
