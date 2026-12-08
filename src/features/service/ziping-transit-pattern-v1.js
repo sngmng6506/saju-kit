@@ -1,6 +1,7 @@
 import {getSaju} from '../../core/calendar.js';
 import {SajuError} from '../../core/error.js';
 import {getHiddenStems} from '../../core/hidden-stems.js';
+import {reviewZipingTransitConditions} from '../pattern/ziping-transit-conditions.js';
 import {evaluateTemporalContext, TEMPORAL_CONTEXT_VERSION} from '../transit/temporal-context.js';
 
 export const ZIPING_TRANSIT_PATTERN_VERSION = 'ziping-transit-pattern-v1-preview';
@@ -52,13 +53,13 @@ export function analyzeZipingTransitPattern(input) {
     version: ZIPING_TRANSIT_PATTERN_VERSION, source: {...source}, target: temporal.calendar.target,
     completeHour: temporal.completeHour, daeun: {status, reason, band},
     selectionAuthority: false, selectedPattern: null, actualPatternChange: null, actualOutcome: null,
-    limitations: ['ding-chen-ren-and-ren-hai-ji-source-cases-only', 'daeun-only', 'civil-year-band',
+    limitations: ['source-case-reviews-limited-to-ding-chen-ren-and-ren-hai-ji', 'daeun-only', 'civil-year-band',
       'visible-jia-is-an-observation-hidden-jia-remains-unresolved',
       'one-visible-metal-or-hidden-metal-keeps-jianlu-exception-unresolved',
       'group-membership-is-not-transformation', 'source-case-is-not-an-outcome'],
   };
   if (birthBasis === 'provisional-chart') {
-    return {...base, status: 'restricted', sourceCase: null, natal: null, reviews: null, jianlu: null};
+    return {...base, status: 'restricted', sourceCase: null, natal: null, reviews: null, jianlu: null, conditionReview: null};
   }
 
   const {day, month} = chart.pillars;
@@ -90,6 +91,7 @@ export function analyzeZipingTransitPattern(input) {
 
   return {
     ...base,
+    conditionReview: reviewZipingTransitConditions(chart, band, temporal.completeHour),
     sourceCase,
     status: natalMatch === false && jianluMatch === false ? 'out-of-scope' :
       !sourceCase || !band ? 'partial' : 'diagnostic',

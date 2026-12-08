@@ -150,6 +150,12 @@ console.log(result.natal?.renPositions, result.reviews?.change.status);
 - `jianlu.reviews.change`는 대운 지지가 원국에 빠져 있던 해·묘·미 중 하나를 채우는지 보여줍니다. 원국에 세 글자가 이미 있거나 대운을 더해도 세 글자가 모이지 않으면 `not-observed`입니다.
 - `jianlu.reviews.counterevidence`는 목국 조합이 완성되는 경우의 경금·신금 단서입니다. 두 글자 각각의 천간·지장간 위치를 제공하며, 천간에 둘 다 있으면 `observed`입니다. 한 글자만 투출했거나 지장간에만 근거가 있으면 `unresolved`로 둡니다. `exceptionConfirmed`는 유보 상태인 `null`입니다.
 
+**정관격 후보의 공통 조건 비교**는 두 사례와 별도로 임의의 명식에 적용됩니다. `conditionReview`는 기존 격국 후보 중 정관(`officer`) 후보마다 『자평진전』 「논정관」의 재성·인성 보좌, 상관의 손상, 상관을 제어하는 인성의 구응 조건을 원국과 대운 천간을 더한 상태로 나눠 비교합니다. [『자평진전』 「논정관」](https://www.donglishuzhai.net/chapter/3722.html)
+
+- 각 조건의 `before`와 `after`는 일간을 제외한 천간 관찰이며, `change`는 `appeared`·`disappeared`·`unchanged`·`unresolved` 중 하나입니다. `addedOccurrences`는 대운 천간이 더한 근거입니다.
+- 생시 미상으로 시간 천간을 볼 수 없거나 대운을 조회하지 않으면 해당 비교는 `unresolved`입니다. 정관 후보가 없으면 `out-of-scope`이며, 위 두 원문 사례도 기존 후보 기준으로는 정관 후보가 아니므로 `sourceCase` 리뷰에서 읽습니다.
+- 지장간·합충·세력은 반영하지 않으며 `conditionConfirmed`는 `null`입니다. 조건 관찰은 실제 성격·파격이나 구응의 확정이 아닙니다.
+
 ## 종합 해설과 주제별 근거
 
 `analyzeComprehensiveChart`는 원국 해설, 보조 주기, 고전 격국 관찰을 함께 조회하는 **preview** API입니다. 화면이나 모델에 한 주제만 전달할 때는 같은 결과에서 근거 패킷을 만들 수 있습니다.

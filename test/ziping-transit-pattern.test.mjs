@@ -11,6 +11,8 @@ const analyze = overrides => analyzeZipingTransitPattern({
 
 test('Ding/Chen with visible Ren retains simultaneous formation, change and Jia observations', () => {
   const result = analyze();
+  assert.equal(result.conditionReview.status, 'out-of-scope');
+  assert.deepEqual(result.conditionReview.candidates, []);
   assert.equal(result.status, 'diagnostic');
   assert.equal(result.sourceCase, 'ding-chen-ren');
   assert.equal(result.natal.matchesSourceCase, true);
@@ -109,7 +111,45 @@ test('lack of required chart data stays distinct from cases outside the passage'
   assert.equal(differentDay.status, 'out-of-scope');
   assert.equal(differentDay.reviews.formation.status, 'out-of-scope');
   const provisional = analyze({birthBasis: 'provisional-chart'});
-  assert.deepEqual([provisional.status, provisional.natal, provisional.reviews], ['restricted', null, null]);
+  assert.deepEqual([provisional.status, provisional.natal, provisional.reviews, provisional.conditionReview],
+    ['restricted', null, null, null]);
   assert.throws(() => analyze({target: target(1950)}), {code: 'temporal-before-birth'});
   assert.throws(() => analyze({targets: [target(2000)]}), {code: 'ziping-transit-pattern-input'});
+});
+
+const conditionChanges = result => Object.fromEntries(result.conditionReview.candidates[0].conditions
+  .map(row => [row.id, row.change]));
+
+test('officer candidates compare wealth, resource and hurting-officer conditions before and after the decade', () => {
+  const recovered = analyze({birth: {y: 1961, m: 10, d: 27, hh: 12, mm: 0}, target: target(1996)});
+  assert.equal(recovered.sourceCase, null);
+  assert.equal(recovered.daeun.band.text, '갑오');
+  assert.equal(recovered.conditionReview.status, 'reviewed');
+  assert.deepEqual(recovered.conditionReview.candidates.map(row => [row.id, row.family]), [
+    ['principal:무', 'officer'], ['projected:무', 'officer'],
+  ]);
+  assert.deepEqual(conditionChanges(recovered), {
+    'officer-wealth-visible': 'unchanged', 'officer-resource-visible': 'unchanged',
+    'officer-hurting-officer-visible': 'appeared', 'officer-resource-with-hurting-officer': 'appeared',
+  });
+  const recovery = recovered.conditionReview.candidates[0].conditions[3];
+  assert.deepEqual(recovery.addedOccurrences.map(row => [row.layer, row.stem, row.tenGod]), [['daeun', '갑', '상관']]);
+  assert.equal(recovery.conditionConfirmed, null);
+
+  const pressured = analyze({birth: {y: 1967, m: 5, d: 27, hh: 12, mm: 0}, target: target(2002)});
+  assert.deepEqual(conditionChanges(pressured), {
+    'officer-wealth-visible': 'unchanged', 'officer-resource-visible': 'unchanged',
+    'officer-hurting-officer-visible': 'appeared', 'officer-resource-with-hurting-officer': 'unchanged',
+  });
+});
+
+test('officer condition comparisons stay unresolved without the hour or the decade', () => {
+  const hourless = analyze({birth: {y: 1961, m: 10, d: 27}, target: target(1996)});
+  const noDecade = analyze({birth: {y: 1961, m: 10, d: 27, hh: 12, mm: 0}, gender: undefined, target: target(1996)});
+  for (const result of [hourless, noDecade]) {
+    assert.equal(result.conditionReview.status, 'unresolved');
+    assert.equal(conditionChanges(result)['officer-resource-visible'], 'unresolved');
+  }
+  const [wealth, resource] = hourless.conditionReview.candidates[0].conditions;
+  assert.deepEqual([wealth.before.status, resource.before.status], ['unresolved', 'observed']);
 });

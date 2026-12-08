@@ -477,7 +477,7 @@ export type { PalaceTransitContactChange, PalaceTransitTimelineChanges } from '.
 export {PALACE_EVIDENCE_VERSION, analyzeNatalPalaceEvidence, selectPalaceTransitEvidence} from './palace-evidence.js';
 export type { PalaceEvidenceId, NatalPalaceEvidence, PalaceTransitEvidence } from './palace-evidence.js';
 export {ZIPING_TRANSIT_PATTERN_VERSION, analyzeZipingTransitPattern} from './ziping-transit-pattern.js';
-export type { ZipingJianluTransitReview, ZipingTransitConditionStatus, ZipingTransitPatternEvidence, ZipingTransitPatternResult, ZipingTransitPatternReviews } from './ziping-transit-pattern.js';
+export type { ZipingJianluTransitReview, ZipingTransitConditionComparison, ZipingTransitConditionReview, ZipingTransitConditionStatus, ZipingTransitStemOccurrence, ZipingTransitPatternEvidence, ZipingTransitPatternResult, ZipingTransitPatternReviews } from './ziping-transit-pattern.js';
 
 export const IMAGERY_KNOWLEDGE_VERSION:'imagery-knowledge-v1-preview';
 export const IMAGERY_CONVENTION:'sanming-classical-symbols-v1';
