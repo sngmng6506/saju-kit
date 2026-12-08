@@ -98,3 +98,14 @@ test('restricted, explicit layers, unavailable daeun, filters and invalid target
  for(const o of [{policy:'bad'},{convention:'bad'},{transitLayers:[]},{transitLayers:['daeun','daeun']},{transitLayers:['bad']},{targets:[]},{targets:[t,t]},{targets:[targets[2],t]},{contextIds:['bad']},{gender:'bad'}])assert.throws(()=>analyzeBodyUseTimeline({...input,...o}));
  assert.throws(()=>analyzeBodyUseTimeline({...input,targets:[{...t,timeBasis:undefined}]}),e=>e.code==='temporal-time-basis');
 });
+
+test('body/use timeline starts at the known birth minute or recorded day if time is missing',()=>{
+ const birth={y:2000,m:2,d:9,hh:12,mm:0};
+ const input={birth,birthBasis,policy,convention,transitLayers:['seun']};
+ const at={...birth,timeBasis:'UTC+09:00'};
+ const earlier={...at,hh:11,mm:59};
+ assert.throws(()=>analyzeBodyUseTimeline({...input,targets:[earlier,at]}),{code:'temporal-before-birth'});
+ assert.equal(analyzeBodyUseTimeline({...input,targets:[at]}).frames[0].status,'diagnostic');
+ const dateOnly={y:birth.y,m:birth.m,d:birth.d};
+ assert.equal(analyzeBodyUseTimeline({...input,birth:dateOnly,targets:[earlier]}).frames[0].status,'partial');
+});

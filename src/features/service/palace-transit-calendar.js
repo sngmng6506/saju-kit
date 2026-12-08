@@ -1,5 +1,5 @@
 import {instantKey, solarTermInstant} from '../../core/calendar.js';
-import {koreaOffsetMin} from '../../core/clock.js';
+import {birthLowerBoundUtc9} from '../../core/clock.js';
 import {SajuError} from '../../core/error.js';
 import {pillarFromIndex} from '../../core/ganji.js';
 
@@ -31,11 +31,6 @@ export function annualPalaceCalendar(calendar, basis) {
   return getWinterPalaceYear(target.y + Number(nextYear));
 }
 
-export function palaceBirthLowerBound(chart, {hh, mm, timezone}) {
-  const {y, m, d} = chart.solar;
-  if (hh == null) return {y, m, d, hh: 0, mm: 0};
-  const offset = timezone === 'Asia/Tokyo' ? 540 : koreaOffsetMin(y, m, d, hh);
-  const at = new Date(Date.UTC(y, m - 1, d, hh, mm + 540 - offset));
-  return {y: at.getUTCFullYear(), m: at.getUTCMonth() + 1, d: at.getUTCDate(),
-    hh: at.getUTCHours(), mm: at.getUTCMinutes()};
+export function palaceBirthLowerBound(chart, birth) {
+  return birthLowerBoundUtc9(chart.solar, birth);
 }

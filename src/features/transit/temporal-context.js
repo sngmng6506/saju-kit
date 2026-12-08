@@ -1,5 +1,6 @@
 import {SajuError} from '../../core/error.js';
-import {getSaju,dateKey} from '../../core/calendar.js';
+import {getSaju,instantKey} from '../../core/calendar.js';
+import {birthLowerBoundUtc9} from '../../core/clock.js';
 import {getTemporalPillars} from '../../core/temporal-calendar.js';
 import {getDaeun} from '../movement-v6/daeun.js';
 import {observeTransitLayers} from './evidence.js';
@@ -15,9 +16,9 @@ export function evaluateTemporalContext({chart,birth,birthBasis,target,gender,po
  if(!['verified-chart','provisional-chart'].includes(birthBasis))throw new SajuError('strength-birth-basis','원국 확정 여부를 명시해야 합니다.');
  if(gender!=null&&!['남','여'].includes(gender))throw new SajuError('gender','대운 계산 구분이 올바르지 않습니다.');
  const calendar=getTemporalPillars(target),completeHour=chart.pillars.hour!==null;
- const date=t=>dateKey(t.y,t.m,t.d);
- if(date(target)<date(birth))throw new SajuError('temporal-before-birth','출생 날짜 이전은 분석하지 않습니다.');
- const meta={version:TEMPORAL_CONTEXT_VERSION,calendar,completeHour,birthBasis,effectsConfirmed:false,selectionAuthority:false,score:null,limitations:['traditional-observations-only','no-exact-daeun-transition','day-civil-midnight-not-birth-day-boundary','group-membership-not-transformation','cross-layer-repetition-not-natal-self-punishment','birth-date-only-lower-bound']};
+ const stamp=t=>instantKey(t.y,t.m,t.d,t.hh,t.mm);
+ if(stamp(calendar.target)<stamp(birthLowerBoundUtc9(birth,birth)))throw new SajuError('temporal-before-birth','출생 시점 이전은 분석하지 않습니다.');
+ const meta={version:TEMPORAL_CONTEXT_VERSION,calendar,completeHour,birthBasis,effectsConfirmed:false,selectionAuthority:false,score:null,limitations:['traditional-observations-only','no-exact-daeun-transition','day-civil-midnight-not-birth-day-boundary','group-membership-not-transformation','cross-layer-repetition-not-natal-self-punishment',birth.hh==null?'birth-date-only-lower-bound':'birth-minute-lower-bound']};
  const daeun={status:gender==null?'not-requested':'unavailable',reason:gender==null?null:'provisional-chart',band:null,calculation:null};
  if(birthBasis==='provisional-chart')return {...meta,status:'unavailable',reason:'provisional-chart',daeun,observations:null};
  if(gender!=null){

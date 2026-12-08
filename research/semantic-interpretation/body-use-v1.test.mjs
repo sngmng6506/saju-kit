@@ -13,6 +13,7 @@ test('eight source contexts, conditional-only obligations and exact native evide
  for(const d of defs)assert.deepEqual(getBodyUseContext(d.id),d);
  defs[0].summary='changed';assert.notEqual(listBodyUseContexts()[0].summary,'changed');
  let charts=0,partial=0,contexts=0,obligations=0,combos=0,helpers=0,edges=0,pattern=0,favorable=0;
+ const candidateBases=new Set();
  for(let i=0;i<72;i++){
   const birth=birthFor(i);if(i%12===0){birth.hh=null;birth.mm=null;}
   const c=comp(birth),u=c.modules.unified,p=u.natal.packet,j=p.judgment,saju={pillars:u.chart.pillars};
@@ -31,6 +32,17 @@ test('eight source contexts, conditional-only obligations and exact native evide
   assert.deepEqual(get('day-month').details.dayForce,r.profiles['visible:day']);
   const support=['비견','겁재','편인','정인'],burden=['식신','상관','편재','정재','편관','정관'];
   assert.deepEqual(get('day-month').details.branches.map(b=>b.actorIds),[burden,support].map(g=>m.filter(x=>g.includes(x.tenGod)).map(x=>x.id)));
+  const candidateSources=get('day-month').details.monthUseSources;
+  assert.deepEqual(candidateSources.map(x=>x.actorId),get('day-month').details.branches[0].actorIds);
+  for(const row of candidateSources){
+   assert.equal(row.tenGod,map.get(row.actorId).tenGod);
+   const {source,commentary}=a.sourcePolicy;
+   const expected=row.tenGod==='상관'?['commentary-expansion','食傷',commentary]:
+    row.tenGod==='편관'?['editorial-officer-group','官',source]:
+     ['original-category',row.tenGod==='식신'?'食神':row.tenGod==='정관'?'官':'財',source];
+   assert.deepEqual([row.basis,row.term,row.source],expected);
+   candidateBases.add(row.basis);
+  }
   const other=a.actors.filter(x=>x.layer==='visible'&&x.id!=='visible:day');
   assert.equal(get('month-favorable').details.correctionScope,'year-month-hour-visible-stems');
   assert.deepEqual(get('month-favorable').details.corrections.map(b=>b.actorIds),[support,burden].map(g=>other.filter(x=>g.includes(x.tenGod)).map(x=>x.id)));
@@ -46,6 +58,7 @@ test('eight source contexts, conditional-only obligations and exact native evide
   pattern+=Number(get('pattern-day').status==='conditional-candidate');edges+=a.edges.length;charts++;partial+=Number(!a.completeHour);
  }
  assert.ok(combos>0&&pattern>0);
+ assert.equal(candidateBases.size,3);
  console.log('V42_BODY_USE '+JSON.stringify({charts,partial,contexts,obligations,combos,helpers,favorable,edges,pattern}));
 });
 test('explicit policy, filtered projection and missing/provisional safeguards',()=>{

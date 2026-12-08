@@ -359,7 +359,12 @@ export type BodyUseContextId='day-month'|'month-favorable'|'chart-hidden'|'chart
 export interface BodyUseSource {work:string;section:string;edition:string;url:string}
 export interface BodyUseDefinition {id:BodyUseContextId;body:string;use:string;summary:string;requirements:string[];source:BodyUseSource;interpretationScope:'editorial-context-screen-not-source-complete-rule';actualSelection:null}
 export interface BodyUseOptions {policy:typeof BODY_USE_VERSION;convention:typeof BODY_USE_CONVENTION;contextIds?:BodyUseContextId[]}
-export interface BodyUseContext extends BodyUseDefinition {status:'context-available'|'conditional-candidate'|'not-assessed'|'not-observed'|'undetermined'|'target-required';bodyActorIds:string[];useActorIds:string[];details:Record<string,unknown>;obligations:{id:string;state:'unresolved';satisfied:null}[];actualApplicability:null;actualUse:null}
+export type BodyUseMonthCandidateSource = {actorId:string;source:BodyUseSource}&(
+ | {tenGod:'식신'|'편재'|'정재'|'정관';basis:'original-category';term:'食神'|'財'|'官'}
+ | {tenGod:'상관';basis:'commentary-expansion';term:'食傷'}
+ | {tenGod:'편관';basis:'editorial-officer-group';term:'官'}
+);
+export interface BodyUseContext extends BodyUseDefinition {status:'context-available'|'conditional-candidate'|'not-assessed'|'not-observed'|'undetermined'|'target-required';bodyActorIds:string[];useActorIds:string[];details:Record<string,unknown>&{monthUseSources?:BodyUseMonthCandidateSource[]};obligations:{id:string;state:'unresolved';satisfied:null}[];actualApplicability:null;actualUse:null}
 export interface BodyUseResult {version:typeof BODY_USE_VERSION;convention:typeof BODY_USE_CONVENTION;status:'restricted'|'partial'|'diagnostic';completeHour:boolean;selectedContextIds:BodyUseContextId[];canonicalJudgmentStatus:InterpretationSynthesisServiceResult['status'];sourcePolicy:{source:BodyUseSource;commentary:BodyUseSource;originalUseDistinction:string;commentaryUseDistinction:string;editionCollationComplete:false};actors:Record<string,unknown>[];edges:StemPerspectiveEdge[];formationContacts:Record<string,unknown>[];native:Record<string,unknown>|null;contexts:BodyUseContext[];selectionAuthority:false;selectedContextId:null;selectedBody:null;selectedUse:null;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
 export function listBodyUseContexts():BodyUseDefinition[];
 export function getBodyUseContext(id:BodyUseContextId):BodyUseDefinition|null;

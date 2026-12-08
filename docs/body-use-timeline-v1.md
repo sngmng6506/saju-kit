@@ -1,6 +1,8 @@
 # V42-6 — sampled temporal body/use context
 
 `analyzeBodyUseTimeline({birth,birthBasis,policy:BODY_USE_TIMELINE_VERSION,convention:BODY_USE_CONVENTION,targets,gender?,transitLayers?,contextIds?})`.
+
+The timeline rejects requests containing a target before birth with `temporal-before-birth`. It compares the birth minute converted to UTC+09:00 when birth time is supplied. Otherwise the recorded birth date at 00:00 is the lower bound.
 1–120 strictly ordered distinct explicit UTC+09:00 targets. Default layers
 daeun/seun; optionally select wolun/ilun as well. Requested but unavailable
 daeun remains missing/partial, including omitted gender; no inferred gender.

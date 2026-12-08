@@ -33,6 +33,12 @@ export function analyzeBodyUse(input){
 const support=['비견','겁재','편인','정인'],burden=['식신','상관','편재','정재','편관','정관'];
 const select=(actors,roles)=>actors.filter(a=>roles.includes(a.tenGod));
 const ids=xs=>xs.map(x=>x.id);
+function monthUseSource({id,tenGod}){
+ if(tenGod==='상관')return {actorId:id,tenGod,basis:'commentary-expansion',term:'食傷',source:commentary};
+ if(tenGod==='편관')return {actorId:id,tenGod,basis:'editorial-officer-group',term:'官',source};
+ const term=tenGod==='식신'?'食神':tenGod==='정관'?'官':'財';
+ return {actorId:id,tenGod,basis:'original-category',term,source};
+}
 export function projectBodyUse(result,input){
  validate(input);
  if(result?.version!==COMPREHENSIVE_CHART_VERSION||!['verified-chart','provisional-chart'].includes(result.birthBasis))throw bad();
@@ -52,8 +58,9 @@ export function projectBodyUse(result,input){
  const nativeFavorable=j.favorableElements??[];
  // Favorable elements are existing conditional hints, not selected xi-shen.
  const favorable=all.filter(a=>nativeFavorable.includes(a.element));
+ const monthUseCandidates=select(month,burden);
  const branches=[
-  {assumption:'day-has-capacity',actorIds:ids(select(month,burden)),requirement:'day-capacity',conditionSatisfied:null},
+  {assumption:'day-has-capacity',actorIds:ids(monthUseCandidates),requirement:'day-capacity',conditionSatisfied:null},
   {assumption:'day-needs-support',actorIds:ids(select(month,support)),requirement:'day-support-needed',conditionSatisfied:null}
  ];
  const corrections=[
@@ -70,7 +77,7 @@ export function projectBodyUse(result,input){
  const helperEdges=r.edges.filter(e=>e.kind==='generate'&&favorable.some(a=>a.id===e.to));
  const helpers=favorable.map(a=>({bodyActorId:a.id,helperEdgeIds:helperEdges.filter(e=>e.to===a.id).map(e=>e.id),helperActorIds:helperEdges.filter(e=>e.to===a.id).map(e=>e.from),pressureEdgeIds:r.edges.filter(e=>e.to===a.id&&e.kind==='control').map(e=>e.id),helperNeeded:null,effective:null}));
  const byContext={
-  'day-month':{status:'context-available',bodyActorIds:[day.id],useActorIds:ids(month),details:{principalActorId:principal.id,monthRelation:elementRelation(day.element,principal.element),nativeStrength:j.strength,branches,dayForce:r.profiles[day.id]}},
+  'day-month':{status:'context-available',bodyActorIds:[day.id],useActorIds:ids(month),details:{principalActorId:principal.id,monthRelation:elementRelation(day.element,principal.element),nativeStrength:j.strength,branches,dayForce:r.profiles[day.id],monthUseSources:monthUseCandidates.map(monthUseSource)}},
   'month-favorable':{status:'context-available',bodyActorIds:ids(month),useActorIds:ids(other.filter(a=>nativeFavorable.includes(a.element))),details:{principalActorId:principal.id,principalTenGod:principal.tenGod,nativeFavorableElements:nativeFavorable,corrections,correctionScope:'year-month-hour-visible-stems',monthExcess:null}},
   'chart-hidden':{status:'not-assessed',bodyActorIds:ids(actors),useActorIds:[],details:{reason:'hidden-clash-combination-policy-not-implemented',hiddenStemIsHiddenSpirit:false,noUsableNatalRole:null}},
   'chart-transformation':{status:combos.length?'conditional-candidate':result.completeHour?'not-observed':'undetermined',bodyActorIds:ids(actors),useActorIds:[],details:{transformationCandidates,noUsableNatalRole:null}},

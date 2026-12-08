@@ -4,7 +4,7 @@ Eight contexts from the electronic [滴天髓 chapter 10](https://zh.wikisource.
 
 Public: listBodyUseContexts(), getBodyUseContext(id), analyzeBodyUse({birth,birthBasis,policy:BODY_USE_VERSION,convention:BODY_USE_CONVENTION,contextIds?}), projectBodyUse(comprehensiveResult,options). Explicit opt-in, natal only. Standalone wrapper uses comprehensive once; projector reuses native judgment and recomputes neutral force/contact observation. Canonical judgment unchanged.
 
-- Day/month: actual month hidden-stem occurrences, principal relation, day force and native strength; two conditional role inventories, not a selected capacity branch.
+- Day/month: actual month hidden-stem occurrences, principal relation, day force and native strength. The two role inventories remain conditional. For the capacity branch, `details.monthUseSources` ties each candidate to its occurrence ID, ten god, textual category and source. `original-category` covers 食神, 財 (both wealth roles) and 官 (regular officer). `commentary-expansion` records hurting officer through Ren's 食傷 reading. `editorial-officer-group` records the existing inclusion of seven killings under the broader officer category.
 - Month/favorable: month body, two conditional correction inventories from year/month/hour visible stems (年月時上, separate from the month-branch body); existing favorable element hints separate from actual favorable-role establishment.
 - Chart/hidden: not assessed; hidden stem is not an 暗神. No dark clash/combination implementation.
 - Chart/transformation and transformation/chart: shared literal stem combination evidence; reverse body/use roles explicitly separate. Native day-huaqi alternatives retained where exact formation ID matches; no transformation assertion, no confirmed effective element.

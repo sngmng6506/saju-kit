@@ -54,3 +54,12 @@ function isDst(year, month, day, hour) {
 export function koreaOffsetMin(year, month, day, hour) {
   return standardOffsetMin(year, month, day) + (isDst(year, month, day, hour) ? 60 : 0);
 }
+
+/** Earliest query minute in UTC+09:00. With no birth time, use the recorded date. */
+export function birthLowerBoundUtc9({y, m, d}, {hh, mm, timezone}) {
+  if (hh == null) return {y, m, d, hh: 0, mm: 0};
+  const offset = timezone === 'Asia/Tokyo' ? 540 : koreaOffsetMin(y, m, d, hh);
+  const at = new Date(Date.UTC(y, m - 1, d, hh, mm + 540 - offset));
+  return {y: at.getUTCFullYear(), m: at.getUTCMonth() + 1, d: at.getUTCDate(),
+    hh: at.getUTCHours(), mm: at.getUTCMinutes()};
+}
