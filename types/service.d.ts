@@ -385,3 +385,6 @@ export function analyzeIntegratedPerspectives(input:IntegratedPerspectiveOptions
 export function projectIntegratedPerspectives(result:ComprehensiveChartResult,options:IntegratedPerspectiveOptions):IntegratedPerspectivesResult;
 export function expandIntegratedPerspectives(result:IntegratedPerspectivesResult):IntegratedExpandedModules;
 export function selectIntegratedActorEvidence(result:IntegratedPerspectivesResult,options:{policy:typeof INTEGRATED_PERSPECTIVES_VERSION;actorId:string}):IntegratedActorEvidence|null;
+
+export {PALACE_ENTRY_VERSION, analyzePalaceEntry, projectPalaceEntry, listPalaceEntrySituations} from './palace-entry.js';
+export type { PalaceEntryOptions, PalaceEntryResult, PalaceEntrySituation, PalaceEntrySituationId } from './palace-entry.js';

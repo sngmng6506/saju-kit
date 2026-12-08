@@ -359,6 +359,7 @@
         "MULTI_PERSPECTIVE_EXPLANATION_VERSION",
         "NAMED_PATTERNS_VERSION",
         "NAYIN_TAIYUAN_VERSION",
+        "PALACE_ENTRY_VERSION",
         "PALACE_EXPLANATION_VERSION",
         "PALACE_STARS_CONVENTION",
         "PALACE_STARS_VERSION",
@@ -402,6 +403,7 @@
         "analyzeMultiPerspectiveExplanation",
         "analyzeNamedPatterns",
         "analyzeNayinTaiyuan",
+        "analyzePalaceEntry",
         "analyzePalaceExplanation",
         "analyzePalaceStarKnowledge",
         "analyzePalaceStars",
@@ -438,6 +440,7 @@
         "listDetailConcepts",
         "listFunctionalPatterns",
         "listNamedPatterns",
+        "listPalaceEntrySituations",
         "listPalaceStarDefinitions",
         "listPalaceStarKnowledge",
         "listPatternLiterature",
@@ -450,6 +453,7 @@
         "projectBodyUse",
         "projectBodyUseReview",
         "projectIntegratedPerspectives",
+        "projectPalaceEntry",
         "projectPalaceStarKnowledge",
         "projectPalaceStars",
         "projectStemPerspectives",
@@ -765,6 +769,19 @@
       "inputScope": "prepared-evidence",
       "integration": "separate",
       "limit": "LLM calls and prompts remain consumer-owned"
+    },
+    {
+      "id": "palace-entry",
+      "label": "Palace entry, transfer and jump",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePalaceEntry",
+        "projectPalaceEntry",
+        "listPalaceEntrySituations"
+      ],
+      "inputScope": "natal-chart-and-explicit-situation-or-palace",
+      "integration": "separate",
+      "limit": "source-scoped conditional paths without an inferred situation or selected hidden stem"
     }
   ],
   "serviceFunctionGroups": {
@@ -860,6 +877,11 @@
       "getPatternLiterature",
       "analyzeClassicalPatterns",
       "expandClassicalPatterns"
+    ],
+    "palaceEntry": [
+      "analyzePalaceEntry",
+      "projectPalaceEntry",
+      "listPalaceEntrySituations"
     ]
   },
   "gaps": [

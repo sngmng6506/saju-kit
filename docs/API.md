@@ -6,6 +6,7 @@
 - [만세력과 원국](#만세력과-원국)
 - [모듈별 분석](#모듈별-분석)
 - [종합 해설과 주제별 근거](#종합-해설과-주제별-근거)
+- [궁성 진입·전입·도입](#궁성-진입전입도입)
 - [전체 진입점](#전체-진입점)
 - [세부 계약과 기존 버전](#세부-계약과-기존-버전)
 
@@ -104,6 +105,34 @@ if (first) console.log(resolveComprehensiveTopicEvidence(packet, first.id));
 - 다른 시점이나 사람의 명식을 추측해 채우기보다 해당 시각이나 두 번째 명식을 명시해 요청하세요. 두 명식 비교는 `analyzeChartPairService`, 생시 후보 탐색은 `analyzeHourExploration`을 사용합니다.
 
 [종합 결과 계약](comprehensive-chart-v1.md) · [주제별 근거 계약](comprehensive-topic-v1.md) · [V41 검증 기록](v41-release-contract.md)
+
+### 궁성 진입·전입·도입
+
+`saju-kit/service`의 `analyzePalaceEntry`는 낭월 『사주심리학』 2권이 풀이한 궁성진입 범위를 다루는 preview입니다. `listPalaceEntrySituations()`로 출처에서 확인한 상황과 대응 궁을 조회할 수 있습니다. 예제의 `palaceId`는 사용자가 비교할 궁을 직접 지정하는 입력입니다. `situationId`를 사용할 때는 `palaceId`를 생략합니다.
+
+```js
+import {
+  analyzePalaceEntry, PALACE_ENTRY_VERSION, PALACE_STARS_CONVENTION,
+} from 'saju-kit/service';
+
+const path = analyzePalaceEntry({
+  policy: PALACE_ENTRY_VERSION,
+  convention: PALACE_STARS_CONVENTION,
+  birth: { y: 2072, m: 1, d: 2, hh: 13, mm: 0 },
+  birthBasis: 'verified-chart',
+  palaceId: 'month-stem',
+});
+
+console.log(path.entry.palaceId, path.transfer?.palaceId, path.jump?.palaceId);
+// month-stem month-branch day-branch
+```
+
+이 날짜는 출처의 간지 배열을 재현하는 테스트 입력입니다. 기존 종합 결과가 있으면 `projectPalaceEntry(result, options)`로 재사용할 수 있습니다.
+
+- **진입**은 출처에 나온 상황에 대응하는 궁, 또는 호출자가 직접 지정한 궁입니다. 결과의 `entry.basis`에서 두 입력을 구분합니다. [진입](https://nangwol.com/post/3092) · [출처 상황](https://nangwol.com/post/3089)
+- **전입**은 들어간 궁과 같은 기둥의 반대 자리입니다. 월간에서 시작하면 월지가 전입 후보입니다. [전입](https://nangwol.com/post/3093)
+- **도입**은 진입한 궁에 실제로 있는 성분의 학파 기준 십성에 대응하는 궁입니다. 예시에서 월간에 정재가 있으므로 일지가 도입 후보입니다. 전입과 도입은 각각 진입 궁에서 출발하는 선택지입니다. [도입과 예시](https://nangwol.com/post/3094)
+- 지지궁에서는 `entry.occupants`의 성분 중 하나를 `actorId`로 지정할 때까지 도입이 미해결입니다. 지장간은 패키지의 기존 한국식 관례를 사용합니다. 생시 미상으로 빠진 궁과 잠정 명식에는 제한 상태가 표시됩니다. [지장간 대입 예시](https://nangwol.com/post/3095) · [기존 팔궁 계약](palace-stars-v1.md)
 
 ## 전체 진입점
 
