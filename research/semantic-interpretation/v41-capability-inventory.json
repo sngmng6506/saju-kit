@@ -408,6 +408,7 @@
         "PALACE_STARS_VERSION",
         "PALACE_STAR_KNOWLEDGE_VERSION",
         "PALACE_TRANSIT_TIMELINE_VERSION",
+        "PATTERN_BODY_USE_EVIDENCE_VERSION",
         "PATTERN_FLOW_EVIDENCE_VERSION",
         "PATTERN_LITERATURE_VERSION",
         "PATTERN_TRANSIT_CONDITIONS_VERSION",
@@ -500,6 +501,7 @@
         "analyzePalaceStarKnowledge",
         "analyzePalaceStars",
         "analyzePalaceTransitTimeline",
+        "analyzePatternBodyUseEvidence",
         "analyzePatternFlowEvidence",
         "analyzePatternTransitConditions",
         "analyzePerspectiveSynthesisExplanation",
@@ -1066,7 +1068,8 @@
         "analyzeZipingTransitPattern",
         "analyzePatternTransitConditions",
         "selectPatternTransitEvidence",
-        "analyzePatternFlowEvidence"
+        "analyzePatternFlowEvidence",
+        "analyzePatternBodyUseEvidence"
       ],
       "inputScope": "one-natal-chart-and-explicit-decade-target",
       "integration": "separate",
@@ -1303,7 +1306,8 @@
       "selectCrossSchoolEvidence",
       "analyzePatternTransitConditions",
       "selectPatternTransitEvidence",
-      "analyzePatternFlowEvidence"
+      "analyzePatternFlowEvidence",
+      "analyzePatternBodyUseEvidence"
     ],
     "orchestration": [
       "routeExplanationQuestion",

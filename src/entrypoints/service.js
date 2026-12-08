@@ -174,3 +174,5 @@ export {CROSS_SCHOOL_SYNTHESIS_VERSION,analyzeCrossSchoolSynthesis,selectCrossSc
 export {PATTERN_TRANSIT_CONDITIONS_VERSION,analyzePatternTransitConditions,selectPatternTransitEvidence} from '../features/service/pattern-transit-conditions-v1.js';
 
 export {PATTERN_FLOW_EVIDENCE_VERSION,analyzePatternFlowEvidence} from '../features/service/pattern-flow-evidence-v1.js';
+
+export {PATTERN_BODY_USE_EVIDENCE_VERSION,analyzePatternBodyUseEvidence} from '../features/service/pattern-body-use-evidence-v1.js';
