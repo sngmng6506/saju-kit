@@ -26,4 +26,4 @@ judgment override or empirical prediction.
 
 Validation: node --test research/semantic-interpretation/seasonal-stem-patterns-v1.test.mjs
 (14 positive controls and 42 negative controls, 240 calendar charts, partial
-and provisional gates, legacy catalog size). Executed counts pending.
+and provisional gates, legacy catalog size). [CI 47981439013](https://github.com/sngmng6506/saju-kit/actions/runs/47981439013) passed: 240 calendar charts, 3,360 reviews, 7 structural hits, 13,200 clause checks, 240 restricted charts. Combined V40-6/7 tests 7/7, architecture/layout 3/3, TypeScript passed. V40-6 full regression 47980210768 passed; new full regression 47981438960 was pending when recorded.
