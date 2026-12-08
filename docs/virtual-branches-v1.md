@@ -13,3 +13,7 @@ Policy `virtual-concealed-v1-preview`, existing convention. Enumerate native fiv
 ## V45-4 flying and reverse clash
 
 Policy `virtual-clash-v1-preview`. 三命通會 飛天祿馬 (庚子 壬子 辛亥 癸亥) and 倒沖祿 (丙午 丁巳) specify repeated day branches and symbolic officer in the opposite branch. Preserve repeated occurrences, season screen, visible officer/killing and wealth, binding/retention branch positions, literal filling and actual clash pairs separately. Two repetitions is a minimal editorial presence screen, not sufficient force. Hai-day seasonal variants and 丁巳/辛亥 exception remain unresolved; the exception is flagged, not adjudicated. Source sections identify the rules across volume numbering differences. No virtual force enters the chart. No personal fortune claims.
+
+## V45-5 sampled filling and contact timeline
+
+Policy `virtual-timeline-v1-preview`. Reuse natal V45-1–4 and the native temporal context. Explicit ordered targets (1–120), selectable decade/year/month/day layers. Missing layer is unavailable, not a negative result. Distinguish existing natal filling, unknown-hour arrival, virtual target arrival and nonvirtual group completion. Retain source candidate IDs, all group occurrence witnesses, branch contacts with anchors and target, binding/retention clues, and sampled transitions. No automatic formation, cancellation, event prediction, or exact decade boundary. This is a structural extension of the source rules, not an exhaustive historical filling doctrine.

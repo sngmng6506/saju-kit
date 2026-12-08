@@ -128,3 +128,5 @@ export {VIRTUAL_GROUPS_VERSION,analyzeVirtualGroups,projectVirtualGroups} from '
 export {VIRTUAL_CONCEALED_VERSION,analyzeVirtualConcealed,projectVirtualConcealed} from '../features/service/virtual-concealed-v1.js';
 
 export {VIRTUAL_CLASH_VERSION,listVirtualClashRules,analyzeVirtualClash,projectVirtualClash} from '../features/service/virtual-clash-v1.js';
+
+export {VIRTUAL_TIMELINE_VERSION,analyzeVirtualTimeline} from '../features/service/virtual-timeline-v1.js';

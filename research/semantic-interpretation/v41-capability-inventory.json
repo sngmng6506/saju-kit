@@ -409,6 +409,7 @@
         "VIRTUAL_CLASH_VERSION",
         "VIRTUAL_CONCEALED_VERSION",
         "VIRTUAL_GROUPS_VERSION",
+        "VIRTUAL_TIMELINE_VERSION",
         "WHOLE_CHART_PATTERNS_VERSION",
         "analyzeAuxiliaryCycles",
         "analyzeAuxiliaryService",
@@ -470,6 +471,7 @@
         "analyzeVirtualClash",
         "analyzeVirtualConcealed",
         "analyzeVirtualGroups",
+        "analyzeVirtualTimeline",
         "analyzeWholeChartPatterns",
         "buildExplanationCoverage",
         "comprehensiveTopics",
@@ -1028,7 +1030,8 @@
         "projectVirtualConcealed",
         "listVirtualClashRules",
         "analyzeVirtualClash",
-        "projectVirtualClash"
+        "projectVirtualClash",
+        "analyzeVirtualTimeline"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1131,7 +1134,8 @@
       "projectVirtualConcealed",
       "listVirtualClashRules",
       "analyzeVirtualClash",
-      "projectVirtualClash"
+      "projectVirtualClash",
+      "analyzeVirtualTimeline"
     ],
     "orchestration": [
       "routeExplanationQuestion",

@@ -89,3 +89,5 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 V45-3: `analyzeVirtualConcealed` / `projectVirtualConcealed` separate literal hidden-stem matches, three source-scoped Mangpai dark contacts, and the classical Zi Yao Si Lu invitation candidate.
 
 V45-4: `analyzeVirtualClash` / `projectVirtualClash` and `listVirtualClashRules` screen four classical flying Lu Ma days and two reverse clash Lu days without asserting formation.
+
+V45-5: `analyzeVirtualTimeline` tracks literal transit arrivals and contact changes across selected luck layers, preserving natal absence uncertainty and distinguishing incomplete group completion from virtual targets.
