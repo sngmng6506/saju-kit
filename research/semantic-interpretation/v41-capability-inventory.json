@@ -404,6 +404,8 @@
         "UNIFIED_EVIDENCE_VERSION",
         "UNIFIED_EXPLANATION_VERSION",
         "UNIFIED_TOPIC_VERSION",
+        "VIRTUAL_BRANCHES_CONVENTION",
+        "VIRTUAL_BRANCHES_VERSION",
         "WHOLE_CHART_PATTERNS_VERSION",
         "analyzeAuxiliaryCycles",
         "analyzeAuxiliaryService",
@@ -461,6 +463,7 @@
         "analyzeTemporalExplanation",
         "analyzeTemporalExplanationTimeline",
         "analyzeUnifiedExplanation",
+        "analyzeVirtualBranches",
         "analyzeWholeChartPatterns",
         "buildExplanationCoverage",
         "comprehensiveTopics",
@@ -499,6 +502,7 @@
         "listPatternLiterature",
         "listPillarImagery",
         "listSeasonalStemPatterns",
+        "listVirtualBranchRules",
         "listWholeChartPatterns",
         "lookupNayin",
         "lookupXunVoid",
@@ -525,6 +529,7 @@
         "projectPalaceStars",
         "projectPillarImagery",
         "projectStemPerspectives",
+        "projectVirtualBranches",
         "resolveComprehensiveTopicEvidence",
         "resolveUnifiedEvidence",
         "restoreUnifiedTemporal",
@@ -998,6 +1003,19 @@
       "inputScope": "single-natal",
       "integration": "optional",
       "limit": "source-faceted vocabulary, sixty pillar compositions and thirty Nayin images; no confirmed composite or outcome"
+    },
+    {
+      "id": "virtual-branches",
+      "label": "허자·공록·공귀",
+      "entrypoint": "./service",
+      "apis": [
+        "listVirtualBranchRules",
+        "analyzeVirtualBranches",
+        "projectVirtualBranches"
+      ],
+      "inputScope": "single-natal",
+      "integration": "optional",
+      "limit": "ordered classical rules and editorial adjacent midpoint clues; no actual virtual actor or formation"
     }
   ],
   "serviceFunctionGroups": {
@@ -1086,7 +1104,10 @@
       "projectImageryComposition",
       "analyzeImagerySynthesis",
       "projectImagerySynthesis",
-      "selectImageryEvidence"
+      "selectImageryEvidence",
+      "listVirtualBranchRules",
+      "analyzeVirtualBranches",
+      "projectVirtualBranches"
     ],
     "orchestration": [
       "routeExplanationQuestion",

@@ -521,3 +521,14 @@ export interface ImagerySynthesisResult {version:typeof IMAGERY_SYNTHESIS_VERSIO
 export function analyzeImagerySynthesis(input:ImagerySynthesisOptions&{birth:BirthInput;birthBasis:BirthBasis}):ImagerySynthesisResult;
 export function projectImagerySynthesis(result:ComprehensiveChartResult,input:ImagerySynthesisOptions):ImagerySynthesisResult;
 export function selectImageryEvidence(result:ImagerySynthesisResult,input:{policy:typeof IMAGERY_SYNTHESIS_VERSION;occurrenceId:string}):(Omit<ImagerySynthesisResult,'selectedPositions'>&{focus:ImagerySynthesisOccurrence})|null;
+
+export const VIRTUAL_BRANCHES_VERSION:'virtual-branches-v1-preview';
+export const VIRTUAL_BRANCHES_CONVENTION:'sanming-gong-lu-gui-v1';
+export interface VirtualBranchSource {work:string;section:string;url:string;parallelUrl:string;editionCollationComplete:false}
+export interface VirtualBranchRule {id:string;kind:'gong-lu'|'gong-gui';day:string;hour:string;branch:Pillar['branch'];meaning:'lu'|'officer'|'officer-and-tianyi';source:VirtualBranchSource}
+export interface VirtualBranchOptions {policy:typeof VIRTUAL_BRANCHES_VERSION;convention:typeof VIRTUAL_BRANCHES_CONVENTION}
+export interface VirtualBranchCandidate {id:string;positions:ReferencePosition[];branch:Pillar['branch'];sameStem:boolean;ruleId:string|null;kind:'gong-lu'|'gong-gui'|'midpoint-screen';presence:'filled'|'absent'|'unknown-hour';filledPositions:ReferencePosition[];dayVoid:boolean;monthRelation:PillarImageryRelation;symbolicHiddenStems:{stem:Pillar['stem'];role:string;tenGod:string}[];contacts:{position:ReferencePosition;type:string}[];anchorContacts:{anchor:ReferencePosition;other:ReferencePosition;type:string}[];actualFormation:null}
+export interface VirtualBranchResult {version:typeof VIRTUAL_BRANCHES_VERSION;convention:typeof VIRTUAL_BRANCHES_CONVENTION;completeHour:boolean;status:'restricted'|'diagnostic'|'partial';source:VirtualBranchSource;candidates:VirtualBranchCandidate[];pendingRules:{ruleId:string;requiredHour:string;branch:Pillar['branch'];status:'hour-unknown'}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+export function listVirtualBranchRules():VirtualBranchRule[];
+export function analyzeVirtualBranches(input:VirtualBranchOptions&{birth:BirthInput;birthBasis:BirthBasis}):VirtualBranchResult;
+export function projectVirtualBranches(result:ComprehensiveChartResult,input:VirtualBranchOptions):VirtualBranchResult;
