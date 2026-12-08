@@ -109,3 +109,5 @@ export {PALACE_DECADE_TRANSIT_VERSION, analyzePalaceDecadeTransit} from '../feat
 export {PALACE_COMBINED_TRANSIT_VERSION, analyzePalaceCombinedTransit} from '../features/service/palace-combined-transit-v1.js';
 
 export {IMAGERY_KNOWLEDGE_VERSION,IMAGERY_CONVENTION,listImageryKnowledge,getImageryKnowledge,analyzeImageryKnowledge,projectImageryKnowledge} from '../features/service/imagery-knowledge-v1.js';
+
+export {PILLAR_IMAGERY_VERSION,listPillarImagery,getPillarImagery,analyzePillarImagery,projectPillarImagery} from '../features/service/imagery-pillar-v1.js';

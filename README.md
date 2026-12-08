@@ -59,3 +59,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Classical imagery vocabulary (V44-1 preview)
 
 `analyzeImageryKnowledge` / `projectImageryKnowledge` bind source-faceted stem/branch imagery and existing ten-god vocabulary to exact natal occurrences. See [contract](docs/imagery-knowledge-v1.md).
+
+### Pillar and Nayin imagery (V44-2 preview)
+
+`listPillarImagery` / `getPillarImagery` expose sixty compositions and thirty source-scoped Nayin images; `analyzePillarImagery` / `projectPillarImagery` attach observed natal slots without conflating surface and Nayin elements. See [contract](docs/imagery-pillar-v1.md).

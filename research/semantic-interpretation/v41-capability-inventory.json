@@ -383,6 +383,7 @@
         "PALACE_STAR_KNOWLEDGE_VERSION",
         "PATTERN_LITERATURE_VERSION",
         "PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION",
+        "PILLAR_IMAGERY_VERSION",
         "PREPARED_INTERPRETATION_VERSION",
         "QUESTION_ROUTING_VERSION",
         "REFERENCE_TRANSIT_SERVICE_VERSION",
@@ -439,6 +440,7 @@
         "analyzePalaceStarKnowledge",
         "analyzePalaceStars",
         "analyzePerspectiveSynthesisExplanation",
+        "analyzePillarImagery",
         "analyzeReferenceTransitService",
         "analyzeReferenceTransitTimeline",
         "analyzeSeasonalStemPatterns",
@@ -469,6 +471,7 @@
         "getNamedPattern",
         "getPalaceStarKnowledge",
         "getPatternLiterature",
+        "getPillarImagery",
         "getSeasonalStemPattern",
         "getWholeChartPattern",
         "listBodyUseContexts",
@@ -483,6 +486,7 @@
         "listPalaceStarDefinitions",
         "listPalaceStarKnowledge",
         "listPatternLiterature",
+        "listPillarImagery",
         "listSeasonalStemPatterns",
         "listWholeChartPatterns",
         "lookupNayin",
@@ -504,6 +508,7 @@
         "projectPalaceRotations",
         "projectPalaceStarKnowledge",
         "projectPalaceStars",
+        "projectPillarImagery",
         "projectStemPerspectives",
         "resolveComprehensiveTopicEvidence",
         "resolveUnifiedEvidence",
@@ -948,11 +953,15 @@
         "listImageryKnowledge",
         "getImageryKnowledge",
         "analyzeImageryKnowledge",
-        "projectImageryKnowledge"
+        "projectImageryKnowledge",
+        "listPillarImagery",
+        "getPillarImagery",
+        "analyzePillarImagery",
+        "projectPillarImagery"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
-      "limit": "source-faceted vocabulary and exact occurrence binding, no confirmed composite or outcome"
+      "limit": "source-faceted vocabulary, sixty pillar compositions and thirty Nayin images; no confirmed composite or outcome"
     }
   ],
   "serviceFunctionGroups": {
@@ -1028,7 +1037,11 @@
       "listImageryKnowledge",
       "getImageryKnowledge",
       "analyzeImageryKnowledge",
-      "projectImageryKnowledge"
+      "projectImageryKnowledge",
+      "listPillarImagery",
+      "getPillarImagery",
+      "analyzePillarImagery",
+      "projectPillarImagery"
     ],
     "orchestration": [
       "routeExplanationQuestion",
