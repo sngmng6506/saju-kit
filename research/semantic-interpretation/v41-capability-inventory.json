@@ -604,6 +604,7 @@
         "selectImageryEvidence",
         "selectIntegratedActorEvidence",
         "selectPalaceTransitEvidence",
+        "selectPatternTransitEvidence",
         "selectStemPerspectiveEvidence",
         "selectUnifiedTopicEvidence",
         "selectVirtualTarget",
@@ -1061,7 +1062,8 @@
       "entrypoint": "./service",
       "apis": [
         "analyzeZipingTransitPattern",
-        "analyzePatternTransitConditions"
+        "analyzePatternTransitConditions",
+        "selectPatternTransitEvidence"
       ],
       "inputScope": "one-natal-chart-and-explicit-decade-target",
       "integration": "separate",
@@ -1296,7 +1298,8 @@
       "analyzeCrossSchoolTimeline",
       "analyzeCrossSchoolSynthesis",
       "selectCrossSchoolEvidence",
-      "analyzePatternTransitConditions"
+      "analyzePatternTransitConditions",
+      "selectPatternTransitEvidence"
     ],
     "orchestration": [
       "routeExplanationQuestion",

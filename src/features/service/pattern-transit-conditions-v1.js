@@ -268,3 +268,34 @@ function reviewRouteExposure(rules,exposure,complete){
  }
  return rows;
 }
+
+// Explicit frame-local projection for explanation. Keep original rule and
+// witness identities; omission of unselected rows is not negative evidence.
+export function selectPatternTransitEvidence(result,query){
+ const invalid=()=>new SajuError('pattern-transit-evidence-query','행운 성패 근거 조회 범위를 확인해 주세요.');
+ if(result?.version!==PATTERN_TRANSIT_CONDITIONS_VERSION||!query||typeof query!=='object'||Array.isArray(query)||Object.keys(query).some(k=>!['frameIndex','candidateId','changeId','includeScenarios'].includes(k)))throw invalid();
+ const {frameIndex,candidateId,changeId,includeScenarios=false}=query;
+ if(!Number.isInteger(frameIndex)||frameIndex<0||frameIndex>=result.frames.length||typeof includeScenarios!=='boolean'||[candidateId,changeId].some(x=>x!==undefined&&(typeof x!=='string'||!x.length)))throw invalid();
+ const f=result.frames[frameIndex];
+ const related=p=>p.supports.length>0||p.threats.length>0||p.anchorContext.length>0;
+ const changes=(f.changeReview?.candidates??[]).filter(x=>(changeId===undefined||x.id===changeId)&&(candidateId===undefined||x.patternReviews.some(p=>p.candidateId===candidateId&&related(p))));
+ const relatedIds=new Set(changes.flatMap(x=>x.patternReviews.filter(related).map(p=>p.candidateId)));
+ const candidates=f.candidates.filter(c=>(candidateId===undefined||c.candidateId===candidateId)&&(changeId===undefined||relatedIds.has(c.candidateId)));
+ const candidateIds=new Set(candidates.map(c=>c.candidateId));
+ const reviews=candidates.map(c=>{
+ const {scenarios,...assessment}=c.conditionAssessment;
+ return {...c,conditionAssessment:includeScenarios?{...assessment,scenarios}:assessment};
+ });
+ const selectedChanges=changes.map(x=>({...x,patternReviews:x.patternReviews.filter(p=>candidateIds.has(p.candidateId))}));
+ const focused=candidateId!==undefined||changeId!==undefined;
+ const actorIds=new Set(candidates.flatMap(c=>[...c.anchorIds,...c.rules.flatMap(r=>r.witnesses.flatMap(w=>Object.values(w.roles)))]));
+ const exposure=f.exposure.filter(e=>!focused||actorIds.has(e.actorId));
+ // All actual actors are retained as a compact frame context; exposure
+ // selection is explicit and root contact IDs are native references.
+ return structuredClone({version:result.version,query:{frameIndex,...(candidateId===undefined?{}:{candidateId}),...(changeId===undefined?{}:{changeId}),includeScenarios},
+ status:f.status,analysisStatus:result.status,target:f.target,completeHour:result.completeHour,source:result.source,transitLayers:result.transitLayers,layers:f.layers,missingLayers:f.missingLayers,
+ candidates:reviews,changeReview:f.changeReview?{...f.changeReview,candidates:selectedChanges,branchClashes:focused?[...new Map(selectedChanges.flatMap(x=>x.branchClashes).map(c=>[key(c),c])).values()]:f.changeReview.branchClashes}:null,
+ evidence:{natalActors:result.natalActors,arrivals:f.arrivals,exposure},
+ selectionAuthority:false,actualPatternChange:null,formed:null,broken:null,rescued:null,actualOutcome:null,
+ limitations:[...result.limitations,'frame-local-projection','unselected-records-not-negative-evidence','root-contact-ids-native-references','all-actors-context-not-all-participants','scenarios-optional']});
+}
