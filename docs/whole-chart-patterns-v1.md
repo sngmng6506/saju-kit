@@ -28,4 +28,4 @@ patterns; links mark shared evidence instead of independent confirmation.
 Public API: listWholeChartPatterns(), getWholeChartPattern(id),
 analyzeWholeChartPatterns({birth,birthBasis,policy:WHOLE_CHART_PATTERNS_VERSION,includeNonMatches?}).
 Validation: 14 positive and 14 negative controls, 240 calendar charts, 24
-logical hour-completion panels, native formation parity. Counts pending CI.
+logical hour-completion panels, native formation parity. [CI 47982380764](https://github.com/sngmng6506/saju-kit/actions/runs/47982380764) passed: 240 calendar charts, 3,360 pattern checks, 30 structural hits, 336 partial-status checks across 1,440 logical completions, 240 restricted charts. Combined named-pattern tests 10/10, architecture/layout 3/3, TypeScript and V39 formation audit passed. Previous V40-7 full regression 47981438960 passed; new full regression 47982380926 pending at recording.
