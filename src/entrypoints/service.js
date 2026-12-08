@@ -140,3 +140,5 @@ export {DYNAMIC_JOINT_VERSION,analyzeDynamicJoint} from '../features/service/dyn
 export {DYNAMIC_PILLAR_PAIRS_VERSION,analyzeDynamicPillarPairs} from '../features/service/dynamic-pillar-pairs-v1.js';
 
 export {DYNAMIC_PALACE_VERSION,analyzeDynamicPalace} from '../features/service/dynamic-palace-v1.js';
+
+export {DYNAMIC_TIMING_VERSION,analyzeDynamicTiming} from '../features/service/dynamic-timing-v1.js';

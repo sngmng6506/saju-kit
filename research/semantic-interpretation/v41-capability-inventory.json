@@ -348,6 +348,7 @@
         "DYNAMIC_JOINT_VERSION",
         "DYNAMIC_PALACE_VERSION",
         "DYNAMIC_PILLAR_PAIRS_VERSION",
+        "DYNAMIC_TIMING_VERSION",
         "EXPLANATION_CONTRACT_VERSION",
         "EXPLANATION_COVERAGE_VERSION",
         "EXPLANATION_DATA_VERSION",
@@ -432,6 +433,7 @@
         "analyzeDynamicJoint",
         "analyzeDynamicPalace",
         "analyzeDynamicPillarPairs",
+        "analyzeDynamicTiming",
         "analyzeFlowExplanation",
         "analyzeFocusedExplanation",
         "analyzeFunctionalPatterns",
@@ -1061,7 +1063,8 @@
         "analyzeDynamicContacts",
         "analyzeDynamicJoint",
         "analyzeDynamicPillarPairs",
-        "analyzeDynamicPalace"
+        "analyzeDynamicPalace",
+        "analyzeDynamicTiming"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1172,7 +1175,8 @@
       "analyzeDynamicContacts",
       "analyzeDynamicJoint",
       "analyzeDynamicPillarPairs",
-      "analyzeDynamicPalace"
+      "analyzeDynamicPalace",
+      "analyzeDynamicTiming"
     ],
     "orchestration": [
       "routeExplanationQuestion",

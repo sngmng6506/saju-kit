@@ -51,3 +51,17 @@ Policy `dynamic-contact-v1-preview`, convention `natal-contact-sampled-v1`. Reus
 | `roleViews` | 출처별 육친의 직접 천간, 지장간 문맥, 위치 대응 근거를 구분 |
 
 생시 미상은 관측 가능한 궁만 연결합니다. 잠정 명식의 개인별 관측은 비워 둡니다. 육친 관례 생략 시 궁성만 제공하며 `kinshipStatus`는 `convention-required`입니다. 같은 성분의 여러 육친 상징은 별개 인물이나 독립 근거를 의미하지 않습니다. 대안 배속은 선택하지 않으며 가족 사건·관계의 질·실제 응기를 추론하지 않습니다.
+
+## V46-5 응기 후보의 표본 구간
+
+`analyzeDynamicTiming`은 `dynamic-timing-v1-preview` 정책으로 V46-4와 동일한 입력을 받습니다. `base`는 기존 분석을 보존합니다.
+
+| 필드 | 의미 |
+| --- | --- |
+| `frames[].rows` | 신규 지지 그룹, 접촉 대안, 양 끝점 동시 접촉, 복합 간지, 궁 접촉의 시점별 근거 |
+| `series[].states` | observed / not-observed / unknown |
+| `runs` | 연속하여 관측된 표본의 최대 구간 |
+| `onset` / `end` | 이전·다음 표본의 상태 및 관측 경계 |
+| `segments` | 같은 관계 안에서 최소 운 집합과 해당 운의 간지가 유지된 표본 구간 |
+
+첫 표본부터 관측되면 left-censored, 마지막 표본까지 관측되면 right-censored입니다. 자료 부족으로 인접 표본에서 관측되지 않으면 unknown-boundary입니다. 자료가 모두 있는 인접 비관측 표본은 sample-bracket으로 표시합니다. 생시 또는 선택 운이 누락된 상태에서 관계가 보이지 않으면 보수적으로 unknown을 반환합니다. 이미 원국에 완비된 그룹은 신규 그룹 계열에서 제외합니다. 관측 표본 사이의 지속·전환·실제 사건은 확정하지 않습니다. 동일 관계의 운 조합 변화는 별도의 사건으로 세지 않습니다.
