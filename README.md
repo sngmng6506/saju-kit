@@ -427,3 +427,7 @@ No prompt or semantic validation; preview audit pending.
 ### Integrated symbolic auxiliary cycles (V40-5 preview)
 
 `analyzeAuxiliaryCycles({birth,birthBasis,policy:AUXILIARY_CYCLES_VERSION,age?,gender?,target?})` from `saju-kit/service` shares natal calendar calculation across six observation modules. Native envelopes and source variants remain intact; request-local links connect existing natal observations and derived pillars. Omitted age does not request minor luck. Target enables sampled gongmang transit only. See [contract](docs/auxiliary-cycles-v1.md); no native judgment rerun or combined score.
+
+### Source-scoped named patterns (V40-6 preview)
+
+`listNamedPatterns()`, `getNamedPattern(id)` and `analyzeNamedPatterns({birth,birthBasis,policy:NAMED_PATTERNS_VERSION})` from `saju-kit/service` expose classical and modern symbolic motifs with source-specific surface screening, exact witnesses and unresolved qualitative conditions. See [contract](docs/named-patterns-v1.md). Structural match is not formation confirmation.

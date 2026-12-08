@@ -47,3 +47,6 @@ export {analyzeMinorLuck,MINOR_LUCK_VERSION} from '../features/auxiliary/minor-l
 export {analyzeMultiGongmang,lookupXunVoid,MULTI_GONGMANG_VERSION} from '../features/auxiliary/multi-gongmang-v1.js';
 
 export {analyzeAuxiliaryCycles,AUXILIARY_CYCLES_VERSION} from '../features/auxiliary/auxiliary-cycles-v1.js';
+
+export {NAMED_PATTERNS_VERSION,listNamedPatterns,getNamedPattern} from '../features/auxiliary/named-pattern-catalog-v1.js';
+export {analyzeNamedPatterns} from '../features/auxiliary/named-patterns-v1.js';
