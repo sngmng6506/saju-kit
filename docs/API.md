@@ -400,6 +400,8 @@ console.log(timeline.transitions[0].palaceChanges.annual.changes);
 | 허자 | `analyzeVirtualBranches`의 공록·공귀, `analyzeVirtualGroups`의 공협·반합, `analyzeVirtualConcealed`의 암합·요합, `analyzeVirtualClash`의 비천록마·도충록 후보, `analyzeVirtualTimeline`의 시점별 운 유입과 관계 변화 조회 | [허자 관찰](virtual-branches-v1.md) |
 | 허자 종합 근거 | `analyzeVirtualSynthesis`와 `projectVirtualSynthesis`는 지지별 후보, 문헌 출처, 생시 확인 대기와 반복 조건 미충족, 실제 지장간 성분을 묶습니다. 요청한 시점의 운 접촉도 포함할 수 있으며, `selectVirtualTarget`으로 해당 지지의 근거를 조회합니다. | [허자 종합 근거](virtual-branches-v1.md#v45-6-synthesis) |
 
+| 동정·복합 운 | `analyzeDynamicContacts`로 원국 관계에 대한 운의 접촉을, `analyzeDynamicJoint`로 최소 운 조합을, `analyzeDynamicPillarPairs`로 간지 반복·천극지충 등 복합 관계를 조회합니다. `analyzeDynamicPalace`는 궁성 및 출처별 육친의 관측 근거를 연결합니다. | [동정 관찰](dynamic-contact-v1.md) |
+
 ## 전체 진입점
 
 표에 대표 함수와 해당 경로의 TypeScript 선언을 함께 연결했습니다. 선언에서 전체 함수 목록, 입력 형식, 반환 타입을 확인할 수 있습니다.

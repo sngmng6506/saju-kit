@@ -346,6 +346,7 @@
         "DYNAMIC_CONTACT_CONVENTION",
         "DYNAMIC_CONTACT_VERSION",
         "DYNAMIC_JOINT_VERSION",
+        "DYNAMIC_PALACE_VERSION",
         "DYNAMIC_PILLAR_PAIRS_VERSION",
         "EXPLANATION_CONTRACT_VERSION",
         "EXPLANATION_COVERAGE_VERSION",
@@ -429,6 +430,7 @@
         "analyzeDomainExplanation",
         "analyzeDynamicContacts",
         "analyzeDynamicJoint",
+        "analyzeDynamicPalace",
         "analyzeDynamicPillarPairs",
         "analyzeFlowExplanation",
         "analyzeFocusedExplanation",
@@ -1058,7 +1060,8 @@
       "apis": [
         "analyzeDynamicContacts",
         "analyzeDynamicJoint",
-        "analyzeDynamicPillarPairs"
+        "analyzeDynamicPillarPairs",
+        "analyzeDynamicPalace"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1168,7 +1171,8 @@
       "selectVirtualTarget",
       "analyzeDynamicContacts",
       "analyzeDynamicJoint",
-      "analyzeDynamicPillarPairs"
+      "analyzeDynamicPillarPairs",
+      "analyzeDynamicPalace"
     ],
     "orchestration": [
       "routeExplanationQuestion",

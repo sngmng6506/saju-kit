@@ -34,3 +34,20 @@ Policy `dynamic-contact-v1-preview`, convention `natal-contact-sampled-v1`. Reus
 | `same-stem-branch-clash` | 동일 천간과 지지충 |
 
 신호는 중복될 수 있습니다. `stemRelation.direction`은 왼쪽·오른쪽 간지의 상극 방향을 유지합니다. `contactIds`와 `natalLinkIds`는 해당 시점 V46-1의 근거 ID입니다. 반음은 문헌별 정의가 달라 단일 판정으로 확정하지 않으며, `terminology.fanYin`은 `not-adjudicated`입니다. 이 정책은 구조적 대응이며 복음·반음의 길흉이나 실제 응기를 판정하지 않습니다. 잠정 명식의 개인별 관측은 비워 둡니다.
+
+## V46-4 궁성·육친의 접촉 근거
+
+`analyzeDynamicPalace`는 `dynamic-palace-v1-preview` 정책과 기존 동정 관례 및 `PALACE_STARS_CONVENTION`을 받습니다. 육친 배속은 선택적 `kinshipConvention`으로 명시하며 대운 계산의 성별 입력에서 추론하지 않습니다.
+
+| 반환 필드 | 의미 |
+| --- | --- |
+| `palace` | 기존 팔궁 정의와 실제 천간·지장간 성분 |
+| `sources` | 자평 상대 배속(남명 관례) 및 삼명통회 조항별 기본·대안 배속 |
+| `frames[].contacts` | 실제 원국 위치와 층에 일치하는 운의 접촉 |
+| `directActorIds` | 천간 접촉의 실제 천간 성분 |
+| `contextActorIds` | 지지 접촉의 지장간 문맥 (각 지장간의 직접 작용이 아님) |
+| `linkViews` | 직접 접촉 궁과 기존 관계의 다른 끝점 궁을 구분 |
+| `pairViews` | V46-3 복합 간지 관계의 접촉 근거 ID |
+| `roleViews` | 출처별 육친의 직접 천간, 지장간 문맥, 위치 대응 근거를 구분 |
+
+생시 미상은 관측 가능한 궁만 연결합니다. 잠정 명식의 개인별 관측은 비워 둡니다. 육친 관례 생략 시 궁성만 제공하며 `kinshipStatus`는 `convention-required`입니다. 같은 성분의 여러 육친 상징은 별개 인물이나 독립 근거를 의미하지 않습니다. 대안 배속은 선택하지 않으며 가족 사건·관계의 질·실제 응기를 추론하지 않습니다.
