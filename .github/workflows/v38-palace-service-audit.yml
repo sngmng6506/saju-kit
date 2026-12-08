@@ -1,0 +1,24 @@
+name: V38 palace service audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/features/service/*palace*.js'
+      - 'src/features/service/unified-explanation-v1.js'
+      - 'src/entrypoints/service.js'
+      - 'types/service.d.ts'
+      - 'research/semantic-interpretation/v38-palace-service-audit.mjs'
+      - '.github/workflows/v38-palace-service-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/semantic-interpretation/v38-palace-service-audit.mjs

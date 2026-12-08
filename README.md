@@ -407,3 +407,7 @@ No prompt or semantic validation; preview audit pending.
 ### Whole-chart flow explanation (V37-5 preview)
 
 `analyzeFlowExplanation({birth,birthBasis,policy:FLOW_EXPLANATION_VERSION})` from `saju-kit/service` combines unchanged natal unified evidence with day-participating structural flow representatives, pressure/remedy context, exact actor overlap with native candidate routes, native useful/assistant context, and palace links. Actor overlap is not proof of a shared functional witness; element matches are not selected useful actors. Restricted natal packets expose no flow. Natal only; no effective qi or new judgment.
+
+### Palace and kinship explanation (V38-5 preview)
+
+`analyzePalaceExplanation({birth,birthBasis,policy:PALACE_EXPLANATION_VERSION,kinshipConvention,targets})` from `saju-kit/service` returns the unchanged unified envelope plus palace, directed native witness, source-specific kinship and sampled temporal contexts. `targets` is optional (1–120), and explicit kinship convention is required only for source symbols. `convention` is accepted as an alias; contradictory conventions are rejected. The native preparation is request-local and reused. Restricted packets expose no palace/kinship functional claims. Temporal functional context covers ordinary routes only; symbolic references are not actual family or event predictions.

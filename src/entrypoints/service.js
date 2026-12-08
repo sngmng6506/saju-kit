@@ -35,3 +35,5 @@ export {createUnifiedEvidenceIndex,resolveUnifiedEvidence,UNIFIED_EVIDENCE_VERSI
 export {selectUnifiedTopicEvidence,unifiedExplanationTopics,UNIFIED_TOPIC_VERSION} from '../features/service/unified-topic-v1.js';
 
 export {analyzeFlowExplanation,FLOW_EXPLANATION_VERSION} from '../features/service/flow-explanation-v1.js';
+
+export {analyzePalaceExplanation,PALACE_EXPLANATION_VERSION} from '../features/service/palace-explanation-v1.js';

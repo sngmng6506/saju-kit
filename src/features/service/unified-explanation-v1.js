@@ -9,10 +9,10 @@ const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 // Never replace temporal auxiliary context with its natal counterpart by name.
 export function analyzeUnifiedExplanation(input){return buildUnifiedExplanation(input,true);}
 // Internal differential benchmark; never accept prepared state from public input.
-export function buildUnifiedExplanation(input,reuse){
+export function buildUnifiedExplanation(input,reuse,sharedPreparation=null){
  if(!input||input.policy!==UNIFIED_EXPLANATION_VERSION||!input.birth||input.target!==undefined||(input.targets!==undefined&&(!Array.isArray(input.targets)||input.targets.length<1||input.targets.length>120)))throw new SajuError('unified-explanation-input','통합 해설 정책과 분석 시점을 확인해 주세요.');
  const {targets,...options}=input;
- const prepared=reuse&&targets!==undefined?prepareChartKnowledge({...options,policy:CHART_KNOWLEDGE_VERSION},{captureMethods:true,captureCompound:true}):null;
+ const prepared=sharedPreparation??(reuse&&targets!==undefined?prepareChartKnowledge({...options,policy:CHART_KNOWLEDGE_VERSION},{captureMethods:true,captureCompound:true}):null);
  const natal=buildPerspectiveSynthesisExplanation({...options,policy:PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION},prepared);
  const chart=analyzeChartService({birth:input.birth,birthBasis:input.birthBasis,include:['structure'],policy:CHART_SERVICE_VERSION});
  const temporal=targets===undefined?null:buildTemporalTimeline({...options,targets,policy:TEMPORAL_EXPLANATION_TIMELINE_VERSION},true,prepared);
