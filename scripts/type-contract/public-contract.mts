@@ -38,6 +38,35 @@ analyzePatternOutcomeV10({saju:chart,birthBasis:'verified-chart',policy:'pattern
 movementV6.getDaeun({saju:chart,birth,gender:'남'});
 void [count,direction,selected];
 
+import {
+ analyzeUsefulElementAuthorityV4,USEFUL_ELEMENT_AUTHORITY_V4_VERSION,
+ type Stem,type UsefulElementAuthorityV4Result,type UsefulElementClimateCandidate,
+} from 'saju-kit';
+const authorityInput={saju:chart,birthBasis:'verified-chart',policy:USEFUL_ELEMENT_AUTHORITY_V4_VERSION} as const;
+const authority:UsefulElementAuthorityV4Result=analyzeUsefulElementAuthorityV4({...authorityInput,birth});
+const {methods:authorityMethods,elements:authorityElements,comparisons:authorityComparisons,decision:authorityDecision}=authority.fiveMethodReview;
+const candidateSource:UsefulElementClimateCandidate|undefined=authority.sourceReview.candidates.find(
+ candidate=>candidate.id===authorityElements[0].climateRequirements[0]?.candidateId,
+);
+if(candidateSource?.kind==='conditional-alternative'){
+ const condition:string=candidateSource.when;
+ const matched:boolean|null|undefined=candidateSource.calendarPredicate?.matched;
+ const stems:Stem[]|undefined=candidateSource.structuralPredicate?.clauses.map(clause=>clause.stem);
+ void [condition,matched,stems];
+}
+const overlapping:Element[]=authorityComparisons.flatMap(comparison=>comparison.climateBaseline.overlap);
+const mediated:Element[]=authorityElements.flatMap(row=>row.mediationPaths.map(path=>path.to));
+const anchors:Stem[]=authorityElements.flatMap(row=>row.patternAnchors.flatMap(anchor=>anchor.stems));
+const methodStatus:string|undefined=authorityMethods.find(method=>method.id==='balance')?.status;
+const remedyObserved:boolean|undefined=authorityElements[0].remedyPaths[0]?.presentRemedy;
+const withheld:null=authorityDecision.usefulElement;
+analyzeUsefulElementAuthorityV4({...authorityInput,birthBasis:'provisional-chart'});
+// @ts-expect-error fixed V4 requires its version policy
+analyzeUsefulElementAuthorityV4({...authorityInput,policy:'useful-element-authority-v3'});
+// @ts-expect-error a source observation cannot establish selection authority
+const selectedByAuthority:true=authorityDecision.selectionAuthority;
+void [overlapping,mediated,anchors,methodStatus,remedyObserved,withheld];
+
 const timed=analyzeSaju({birth,birthBasis:'verified-chart',modules:['temporal'],temporal:{target:{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}}});
 timed.modules.temporal.result.observations?.layers[0].stem.tenGod;
 // @ts-expect-error temporal requires target

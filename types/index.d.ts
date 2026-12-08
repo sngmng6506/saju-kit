@@ -1,4 +1,12 @@
 /** Public saju-kit ESM contract. Detailed research-only fields require narrowing. */
+import type {UsefulElementAuthorityV4Input, UsefulElementAuthorityV4Result} from './useful-element-authority-v4.js';
+
+export type {
+  UsefulElementAuthorityV4Input, UsefulElementAuthorityV4Result, UsefulElementCalendarPredicate,
+  UsefulElementClimateCandidate, UsefulElementFiveMethodReview, UsefulElementMethodComparison,
+  UsefulElementMethodEvidence, UsefulElementMethodSummary, UsefulElementStructuralPredicate,
+} from './useful-element-authority-v4.js';
+
 export type Stem = '갑'|'을'|'병'|'정'|'무'|'기'|'경'|'신'|'임'|'계';
 export type Branch = '자'|'축'|'인'|'묘'|'진'|'사'|'오'|'미'|'신'|'유'|'술'|'해';
 export type Element = 'wood'|'fire'|'earth'|'metal'|'water';
@@ -203,8 +211,8 @@ export function analyzePatternUsefulElementV2(...args:unknown[]):unknown;
 export const PATTERN_V2_VERSION:string;
 export function analyzePatternUsefulElementV3(...args:unknown[]):unknown;
 export const PATTERN_V3_VERSION:string;
-export function analyzeUsefulElementAuthorityV4(...args:unknown[]):unknown;
-export const USEFUL_ELEMENT_AUTHORITY_V4_VERSION:string;
+export function analyzeUsefulElementAuthorityV4(input:UsefulElementAuthorityV4Input):UsefulElementAuthorityV4Result;
+export const USEFUL_ELEMENT_AUTHORITY_V4_VERSION:'useful-element-authority-v4';
 export function analyzePatternUsefulElementV4(...args:unknown[]):unknown;
 export const PATTERN_V4_VERSION:string;
 export function analyzePatternUsefulElementV5(...args:unknown[]):unknown;

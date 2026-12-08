@@ -5,6 +5,7 @@
 - [설치](#설치)
 - [만세력과 원국](#만세력과-원국)
 - [모듈별 분석](#모듈별-분석)
+- [용신 방법별 비교](#용신-방법별-비교)
 - [종합 해설과 주제별 근거](#종합-해설과-주제별-근거)
 - [궁성 진입·전입·도입](#궁성-진입전입도입)
 - [변궁 관찰](#변궁-관찰)
@@ -77,6 +78,44 @@ console.log(result.modules.strength.status, result.modules.strength.result);
 | `shinsal` | 신살 대응 규칙 및 관찰 | 없음 |
 
 결과의 `chart`에서 원국을, `modules[이름]`에서 요청한 모듈의 `{ policy, status, result }`를 읽습니다. 생시가 없거나 근거가 부족하면 개별 상태와 `limitations`를 확인하세요. 해석 모듈은 조건부 근거를 제공하며 최종 격국·용신 선택이나 사건 예측은 지원 범위 밖입니다. [입력·출력과 시간축 계약](analysis-facade.md)
+
+## 용신 방법별 비교
+
+`analyzeUsefulElementAuthorityV4`는 하나의 원국에서 **억부·조후·격국·통관·병약**이 각각 제시하는 후보와 근거를 비교합니다. `saju`에는 `getSaju` 결과 또는 `pillars`를 가진 원국을 전달하고, `birthBasis`와 `USEFUL_ELEMENT_AUTHORITY_V4_VERSION`을 명시합니다. 조후의 절기 조건도 확인하려면 원국과 일치하는 `birth`를 함께 전달합니다.
+
+```js
+import { analyzeUsefulElementAuthorityV4, getSaju, USEFUL_ELEMENT_AUTHORITY_V4_VERSION } from 'saju-kit';
+
+const birth = { y: 2000, m: 6, d: 15, hh: 12, mm: 0 };
+const result = analyzeUsefulElementAuthorityV4({
+  saju: getSaju(birth),
+  birth,
+  birthBasis: 'verified-chart',
+  policy: USEFUL_ELEMENT_AUTHORITY_V4_VERSION,
+});
+
+const { methods, elements, comparisons, decision } = result.fiveMethodReview;
+const climate = elements.flatMap(row => row.climateRequirements.map(requirement => ({
+  element: row.element,
+  requirement,
+  source: result.sourceReview.candidates.find(candidate => candidate.id === requirement.candidateId),
+})));
+console.log(methods, climate, comparisons, decision.status);
+```
+
+`fiveMethodReview.methods`에서 방법별 상태를 확인합니다. `fiveMethodReview.elements`에는 오행별로 아래 필드가 들어 있습니다.
+
+| 방법 | 필드 | 읽는 법 |
+| --- | --- | --- |
+| 억부 | `balanceBranches` | 신강·신약 가정(`direction`)마다 해당 오행이 후보인지 확인합니다. |
+| 조후 | `climateRequirements` | 기본 조후 구성과 조건부 대안을 구분합니다. `candidateId`를 `sourceReview.candidates`의 `id`와 연결하면 원문 출처, 절기 조건(`calendarPredicate`), 천간·지장간 관찰(`structuralPredicate`)을 확인할 수 있습니다. |
+| 격국 | `patternAnchors`, `patternAssistants` | 격국 후보의 기준 글자와 구성에 관여하는 보조 성분을 각각 확인합니다. |
+| 통관 | `mediationPaths` | 두 오행 사이에서 해당 오행이 매개하는 경로와 경로 검토 상태를 확인합니다. |
+| 병약 | `remedyPaths` | 방해를 줄일 후보와 원국에서 관찰한 대응 성분을 확인합니다. |
+
+`matched`는 해당 조건의 관찰값이며, `null`은 판정에 필요한 근거가 없거나 경계에 걸렸음을 뜻합니다. `conditionResolved`는 조건의 적용 확정 여부를 별도로 표시합니다. 생시 미상과 잠정 명식에서는 각 방법의 `status`를 확인하세요.
+
+`comparisons`의 `overlap`과 `outsideBalanceCandidates`는 억부 후보와의 포함 관계입니다. `decision.status`는 판단 유보(`withheld`) 또는 근거 부족(`unavailable`)이며 최종 용신·희신·기신 값은 `null`입니다. [TypeScript 계약](../types/useful-element-authority-v4.d.ts) · [비교 정책과 근거](useful-element-five-method-v4.md)
 
 ## 종합 해설과 주제별 근거
 
