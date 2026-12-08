@@ -488,3 +488,10 @@ export function listPillarImagery():PillarImageryMetadata&{entries:PillarImagery
 export function getPillarImagery(text:string):(PillarImageryMetadata&{entry:PillarImageryEntry;nayinImage:NayinImagery;vocabulary:ImageryEntry[];sources:ImagerySource[]})|null;
 export function analyzePillarImagery(input:PillarImageryOptions&{birth:BirthInput;birthBasis:BirthBasis}):PillarImageryResult;
 export function projectPillarImagery(result:ComprehensiveChartResult,input:PillarImageryOptions):PillarImageryResult;
+
+export const IMAGERY_RELATIONS_VERSION:'imagery-relations-v1-preview';
+export const MANGPAI_IMAGERY_CONVENTION:'mangpai-imagery-clues-v1';
+export interface ImageryRelationsOptions extends Omit<PillarImageryOptions,'policy'|'convention'> {policy:typeof IMAGERY_RELATIONS_VERSION;convention:typeof MANGPAI_IMAGERY_CONVENTION}
+export interface ImageryRelationsResult {version:typeof IMAGERY_RELATIONS_VERSION;convention:typeof MANGPAI_IMAGERY_CONVENTION;status:PillarImageryResult['status'];completeHour:boolean;imagery:PillarImageryResult;carrying:{position:ReferencePosition;pillarId:string;stemActorId:string;branchKnowledgeId:string;nativeRelation:PillarImageryRelation;review:'exception-review'|'structural-clue';dayConnection:'not-evaluated';actualCarrying:null}[];substitution:{stemActorId:string;stemPosition:ReferencePosition;branchPosition:ReferencePosition;branchKnowledgeId:string;kind:'full-lu'|'half-lu';ownPillar:boolean;actualSubstitution:null}[];sourcePolicy:{groundingSources:{url:string;locator:string}[];carryingBasis:string;sourceEditionVerified:false};selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+export function analyzeImageryRelations(input:ImageryRelationsOptions&{birth:BirthInput;birthBasis:BirthBasis}):ImageryRelationsResult;
+export function projectImageryRelations(result:ComprehensiveChartResult,input:ImageryRelationsOptions):ImageryRelationsResult;

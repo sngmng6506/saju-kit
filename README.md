@@ -63,3 +63,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Pillar and Nayin imagery (V44-2 preview)
 
 `listPillarImagery` / `getPillarImagery` expose sixty compositions and thirty source-scoped Nayin images; `analyzePillarImagery` / `projectPillarImagery` attach observed natal slots without conflating surface and Nayin elements. See [contract](docs/imagery-pillar-v1.md).
+
+### Imagery relation clues (V44-3A preview)
+
+`analyzeImageryRelations` / `projectImageryRelations` expose native same-pillar generation and full/half Lu correspondence as structural clues, not confirmed symbolic substitution. Day connection remains unevaluated.
