@@ -2,67 +2,99 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {analyzeBodyUseTimeline,BODY_USE_TIMELINE_VERSION,BODY_USE_CONVENTION,analyzeBodyUseReview,BODY_USE_REVIEW_VERSION,analyzeReferenceTransitService,REFERENCE_TRANSIT_SERVICE_VERSION} from 'saju-kit/service';
-const opts={policy:BODY_USE_TIMELINE_VERSION,convention:BODY_USE_CONVENTION,birthBasis:'verified-chart'};
-const birthFor=i=>({y:1990+i,m:1+i%12,d:10+i%15,hh:(i*5+3)%23,mm:0});
-const t={y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'},targets=[t,{...t,d:16},{...t,m:7}];
-const key=JSON.stringify,sorted=xs=>[...new Set(xs)].sort(),ids=xs=>xs.map(x=>x.id);
-test('18 charts: natal parity, exact native arrivals and all-node path oracle',()=>{
- const count={charts:0,frames:0,partial:0,actors:0,paths:0,hiddenPaths:0,sourceCandidates:0,shortCandidates:0,scenarios:0,virtual:0,transitions:0};
- const timings=[],sizes=[];
- for(let i=0;i<18;i++){
-  const birth=birthFor(i);if(i%6===0){birth.hh=null;birth.mm=null;}
-  const input={...opts,birth,targets,...(i%2?{gender:'남'}:{})};
-  const start=performance.now(),r=analyzeBodyUseTimeline(input);timings.push(performance.now()-start);sizes.push(Buffer.byteLength(JSON.stringify(r)));
-  assert.deepEqual(r.natal,analyzeBodyUseReview({birth,birthBasis:opts.birthBasis,policy:BODY_USE_REVIEW_VERSION,convention:BODY_USE_CONVENTION}));
+import {elementRelation} from '../../src/core/elements.js';
+const policy=BODY_USE_TIMELINE_VERSION,convention=BODY_USE_CONVENTION,birthBasis='verified-chart';
+const birthFor=i=>({y:1989+i,m:1+i%12,d:10+i%15,hh:(i*5+3)%23,mm:0});
+const t={y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'};
+const targets=[t,{...t,m:7},{...t,y:2027}];
+const key=JSON.stringify,sort=xs=>[...new Set(xs)].sort();
+test('native layer parity, exact graph triples including hidden targets, conditional context and sampled differences',()=>{
+ const count={charts:0,frames:0,partial:0,actors:0,hiddenNodes:0,scenarios:0,newEdges:0,newPaths:0,protection:0,mediation:0,multiLayer:0,virtualRelations:0,helperArrivals:0,transitCandidates:0,changedEdges:0,changedPaths:0};
+ const times=[],sizes=[];
+ for(let i=0;i<24;i++){
+  const birth=birthFor(i);if(i%8===0){birth.hh=null;birth.mm=null;}
+  const input={birth,birthBasis,policy,convention,targets,gender:i%3===0?undefined:'남',transitLayers:i%2?['daeun','seun']:['daeun','seun','wolun','ilun']};
+  const start=performance.now(),r=analyzeBodyUseTimeline(input);times.push(performance.now()-start);sizes.push(Buffer.byteLength(JSON.stringify(r)));
+  assert.deepEqual(r.natal,analyzeBodyUseReview({birth,birthBasis,policy:BODY_USE_REVIEW_VERSION,convention}));
   assert.equal(r.selectedUse,null);assert.equal(r.actualImpact,null);
   for(const f of r.frames){
-   const old=analyzeReferenceTransitService({birth,birthBasis:opts.birthBasis,gender:input.gender,target:f.target,policy:REFERENCE_TRANSIT_SERVICE_VERSION,referenceDetail:'full'});
-   assert.deepEqual(f.arrivals,old.arrivals);assert.deepEqual(f.newEdges,old.full.network.newEdges);assert.deepEqual(f.pairs,old.pairs);assert.deepEqual(f.branchGroups,old.full.groups);assert.deepEqual(r.natalGraph,old.full.network.natal);
-   const nodes=[...r.natalGraph.nodes,...f.transitNodes],edges=[...r.natalGraph.edges,...f.newEdges],byNode=new Map(nodes.map(n=>[n.id,n])),byId=new Map(edges.map(e=>[e.id,e]));
+   const old=analyzeReferenceTransitService({birth,birthBasis,policy:REFERENCE_TRANSIT_SERVICE_VERSION,target:f.target,gender:input.gender,referenceDetail:'full'});
+   const g=old.full.network;
+   assert.deepEqual(r.natalGraph,g.natal);
+   assert.deepEqual(f.arrivals,old.arrivals.filter(a=>input.transitLayers.includes(a.transitLayer)));
+   assert.deepEqual(f.transitNodes,g.transitNodes.filter(n=>input.transitLayers.includes(n.transitLayer)));
+   assert.deepEqual(f.newEdges,g.newEdges.filter(e=>e.requiredTransitLayers.every(l=>input.transitLayers.includes(l))));
+   assert.deepEqual(f.missingLayers,input.transitLayers.filter(l=>!f.arrivals.some(a=>a.transitLayer===l)));
+   const nodes=[...g.natal.nodes,...f.transitNodes],edges=[...g.natal.edges,...f.newEdges],byNode=new Map(nodes.map(n=>[n.id,n])),byActor=new Map(nodes.flatMap(n=>n.actorIds.map(id=>[id,n.id])));
+   const idx=new Map(edges.map(e=>[key([e.from,e.to,e.type]),e])),find=(a,b,k)=>idx.get(key([a,b,k]));
    const expected=[];
-   for(const b of r.natalGraph.nodes)for(const threat of nodes)for(const helper of nodes){
-    if(new Set([b,threat,helper].map(n=>n.physicalSlot)).size!==3)continue;
-    const ls=sorted([threat.transitLayer,helper.transitLayer].filter(Boolean));if(!ls.length)continue;
-    const find=(a,b,type)=>edges.find(e=>e.from===a.id&&e.to===b.id&&e.type===type);
-    const e=find(threat,b,'control');if(!e)continue;
-    const p=find(helper,threat,'control'),m1=find(threat,helper,'generate'),m2=find(helper,b,'generate');
-    if(p)expected.push(key(['protection',helper.id,threat.id,b.id]));
-    if(m1&&m2)expected.push(key(['mediation',helper.id,threat.id,b.id]));
-   }
-   assert.deepEqual(sorted(ids(f.paths)),sorted(expected));assert.equal(f.paths.length,new Set(expected).size);
-   for(const p of f.paths){assert.ok(p.edgeIds.every(id=>byId.has(id)));assert.deepEqual(p.requiredTransitLayers,sorted([byNode.get(p.helper).transitLayer,byNode.get(p.threat).transitLayer].filter(Boolean)));assert.equal(p.effective,null);count.paths++;count.hiddenPaths+=Number(byNode.get(p.target).layer==='branch');}
-   for(const a of f.actorChanges){
-    assert.ok(byNode.get(a.nodeId).actorIds.includes(a.actorId));
-    for(const [field,type,direction] of [['supportEdgeIds','generate','to'],['pressureEdgeIds','control','to'],['outputEdgeIds','generate','from'],['controlEdgeIds','control','from']])assert.deepEqual(a[field],ids(f.newEdges.filter(e=>e[direction]===a.nodeId&&e.type===type)));
-    assert.deepEqual(a.pathsForNatalThreatIds,ids(f.paths.filter(p=>p.target===a.nodeId&&p.threatOrigin==='natal')));
-    assert.deepEqual(a.pathsForTransitThreatIds,ids(f.paths.filter(p=>p.target===a.nodeId&&p.threatOrigin==='transit')));count.actors++;
-   }
-   for(const c of f.contexts){
-    const old=r.natal.contexts.find(x=>x.id===c.contextId);assert.deepEqual(c.obligations,old.obligations);assert.equal(c.actualUse,null);
-    for(const s of c.scenarios){
-     const base=old.scenarios.find(x=>x.id===s.scenarioId);assert.deepEqual(s.bodyActorIds,base.bodyActorIds);assert.deepEqual(s.useActorIds,base.useActorIds);
-     const ns=new Set(f.actorChanges.filter(a=>s.affectedActorIds.includes(a.actorId)).map(a=>a.nodeId)),ps=f.paths.filter(p=>ns.has(p.target));
-     assert.deepEqual(s.pathIds,ids(ps));const sets=[...new Map(ps.map(p=>[key(p.requiredTransitLayers),p.requiredTransitLayers])).values()],min=sets.filter(x=>!sets.some(y=>y.length<x.length&&y.every(l=>x.includes(l))));
-     assert.deepEqual(s.minimalArrivalPathLayerSets.map(key).sort(),min.map(key).sort());count.scenarios++;
+   for(const target of g.natal.nodes.filter(n=>n.actorIds.length)){
+    const change=f.actorChanges.find(c=>c.nodeId===target.id);assert.ok(change);assert.deepEqual(change.actorIds,target.actorIds);
+    for(const [field,kind,incoming] of [['supportEdgeIds','generate',true],['pressureEdgeIds','control',true],['outputEdgeIds','generate',false],['controlEdgeIds','control',false]])assert.deepEqual(change[field],f.newEdges.filter(e=>e.type===kind&&(incoming?e.to===target.id:e.from===target.id)).map(e=>e.id));
+    for(const threat of nodes)for(const helper of nodes){
+     if(new Set([target.physicalSlot,threat.physicalSlot,helper.physicalSlot]).size!==3)continue;
+     const requiredTransitLayers=sort([threat.transitLayer,helper.transitLayer].filter(Boolean));if(!requiredTransitLayers.length)continue;
+     const pressure=find(threat.id,target.id,'control');if(!pressure)continue;
+     const protect=find(helper.id,threat.id,'control'),a=find(threat.id,helper.id,'generate'),b=find(helper.id,target.id,'generate');
+     for(const [kind,es] of [['protection',protect?[protect,pressure]:null],['mediation',a&&b?[a,b,pressure]:null]])if(es)expected.push({id:key([kind,helper.id,threat.id,target.id]),kind,helper:helper.id,threat:threat.id,target:target.id,edgeIds:es.map(e=>e.id),requiredTransitLayers,threatOrigin:threat.transitLayer?'transit':'natal',local:null,effective:null});
     }
-    for(const v of c.virtualCandidates){assert.equal(v.actualTransformation,null);assert.deepEqual(v.relations.map(x=>x.arrivalId),ids(f.arrivals));count.virtual++;}
-    if(c.contextId==='chart-transit'){assert.deepEqual(c.arrivalCandidates.map(x=>x.actorId),ids(f.arrivals));for(const a of c.arrivalCandidates){const src=['daeun','seun'].includes(a.layer);assert.equal(a.scope,src?'source-context-layer':'short-cycle-extension');assert.equal(a.actualUse,null);count[src?'sourceCandidates':'shortCandidates']++;}}
-    else assert.deepEqual(c.arrivalCandidates,[]);
+    const paths=f.newPaths.filter(p=>p.target===target.id),sets=[...new Map(paths.map(p=>[key(p.requiredTransitLayers),p.requiredTransitLayers])).values()];
+    const min=sets.filter(x=>!sets.some(y=>y.length<x.length&&y.every(l=>x.includes(l))));
+    assert.deepEqual(change.minimalArrivalPathLayerSets.map(key).sort(),min.map(key).sort());
+    assert.deepEqual(change.existingThreatPathIds,paths.filter(p=>p.threatOrigin==='natal').map(p=>p.id));
+    assert.deepEqual(change.newThreatPathIds,paths.filter(p=>p.threatOrigin==='transit').map(p=>p.id));
+    if(target.layer==='branch')count.hiddenNodes++;
+    count.actors+=target.actorIds.length;
    }
-   count.frames++;
+   const sorted=a=>[...a].sort((x,y)=>x.id.localeCompare(y.id));assert.deepEqual(sorted(f.newPaths),sorted(expected));
+   // Existing native visible-anchor path projector is an additional oracle.
+   const visible=new Set(g.natal.anchors.map(a=>a.nodeId));
+   const oldPaths=old.full.pathChanges.newPaths.filter(p=>p.requiredTransitLayers.every(l=>input.transitLayers.includes(l)));
+   assert.deepEqual(sorted(f.newPaths.filter(p=>visible.has(p.target))),sorted(oldPaths));
+   for(const c of f.contexts){
+    const raw=r.natal.contexts.find(x=>x.id===c.contextId);
+    assert.equal(c.actualApplicability,null);
+    for(const s of c.scenarios){
+     const v=raw.scenarios.find(x=>x.id===s.scenarioId);
+     assert.deepEqual(s.bodyNodeIds,[...new Set(v.bodyActorIds.map(id=>byActor.get(id)))]);
+     assert.deepEqual(s.useNodeIds,[...new Set(v.useActorIds.map(id=>byActor.get(id)))]);
+     assert.deepEqual(s.helperArrivalIds,c.contextId==='favorable-helper'?f.arrivals.filter(a=>s.bodyNodeIds.some(id=>find(byActor.get(a.id),id,'generate'))).map(a=>a.id):[]);
+     assert.equal(s.conditionSatisfied,null);count.scenarios++;count.helperArrivals+=s.helperArrivalIds.length;
+    }
+    for(const v of c.virtualCandidates){
+     assert.deepEqual(v.relations,f.arrivals.map(a=>({arrivalId:a.id,bodyToUseRelation:v.virtualRole==='use'?elementRelation(a.element,v.targetElement):elementRelation(v.targetElement,a.element)})));
+     assert.equal(v.actualTransformation,null);count.virtualRelations+=v.relations.length;
+    }
+    if(c.contextId==='chart-transit'){
+     assert.deepEqual(c.transitUse.candidates.map(a=>a.arrivalId),f.arrivals.map(a=>a.id));
+     for(const a of c.transitUse.candidates){assert.equal(a.actualUse,null);assert.equal(a.matchesNativeFavorableHint,(r.natal.body.native.judgment.favorableElements??[]).includes(f.arrivals.find(x=>x.id===a.arrivalId).element));}
+     count.transitCandidates+=c.transitUse.candidates.length;
+    }else assert.equal(c.transitUse,null);
+   }
+   count.newEdges+=f.newEdges.length;count.newPaths+=f.newPaths.length;count.protection+=f.newPaths.filter(p=>p.kind==='protection').length;count.mediation+=f.newPaths.filter(p=>p.kind==='mediation').length;count.multiLayer+=f.newPaths.filter(p=>p.requiredTransitLayers.length>1).length;count.frames++;
   }
-  for(const x of r.transitions){assert.ok(x.layerChanges.length);assert.ok(x.actorChanges.length);assert.equal(x.actualImpact,null);count.transitions++;}
-  count.charts++;count.partial+=Number(!r.completeHour);
+  for(const [j,x] of r.transitions.entries()){
+   const a=r.frames[j],b=r.frames[j+1];
+   for(const [field,rows] of [['removedEdgeIds',a.newEdges],['addedEdgeIds',b.newEdges],['removedPathIds',a.newPaths],['addedPathIds',b.newPaths]])assert.ok(x[field].every(id=>rows.some(p=>p.id===id)));
+   if(i%2&&j===0){assert.deepEqual(x.layerChanges,[]);assert.deepEqual(x.removedEdgeIds,[]);assert.deepEqual(x.addedEdgeIds,[]);assert.deepEqual(x.removedPathIds,[]);assert.deepEqual(x.addedPathIds,[]);}
+   count.changedEdges+=x.removedEdgeIds.length+x.addedEdgeIds.length;count.changedPaths+=x.removedPathIds.length+x.addedPathIds.length;
+  }
+  count.charts++;count.partial+=Number(r.status==='partial');
  }
- const median=xs=>[...xs].sort((a,b)=>a-b)[Math.floor(xs.length/2)];
- assert.ok(count.hiddenPaths>0&&count.sourceCandidates>0&&count.shortCandidates>0);
- console.log('V42_BODY_USE_TIMELINE '+JSON.stringify({...count,medianMs:median(timings),medianBytes:median(sizes)}));
+ assert.ok(count.hiddenNodes>0&&count.multiLayer>0&&count.changedEdges>0&&count.changedPaths>0&&count.virtualRelations>0);
+ const median=a=>[...a].sort((x,y)=>x-y)[Math.floor(a.length/2)];
+ console.log('V42_BODY_TIMELINE '+JSON.stringify({...count,medianMs:median(times),medianBytes:median(sizes)}));
 });
-test('same pillars at two clock samples, selected scopes, restricted and input guards',()=>{
- const input={...opts,birth:birthFor(2),contextIds:['chart-transit'],targets:[t,{...t,hh:13}]};
- const r=analyzeBodyUseTimeline(input);assert.deepEqual(r.frames[0].contexts.map(c=>c.contextId),['chart-transit']);assert.deepEqual(r.transitions[0].layerChanges,[]);assert.deepEqual(r.transitions[0].actorChanges,[]);
- const q=analyzeBodyUseTimeline({...input,birthBasis:'provisional-chart'});assert.equal(q.status,'restricted');assert.equal(q.natalGraph,null);assert.deepEqual(q.natal.contexts,[]);
- for(const f of q.frames){assert.deepEqual(f.arrivals,[]);assert.deepEqual(f.paths,[]);assert.deepEqual(f.contexts,[]);}
- for(const x of [{policy:'bad'},{convention:'bad'},{targets:[]},{targets:[t,t]},{targets:[targets[2],t]},{contextIds:['bad']},{gender:'bad'},{target:t}])assert.throws(()=>analyzeBodyUseTimeline({...input,...x}));
+test('restricted, explicit layers, unavailable daeun, filters and invalid targets',()=>{
+ const birth=birthFor(1),input={birth,birthBasis,policy,convention,targets};
+ const r=analyzeBodyUseTimeline({...input,transitLayers:['seun'],contextIds:['day-month']});
+ assert.equal(r.status,'diagnostic');assert.deepEqual(r.frames[0].availableLayers,['seun']);assert.deepEqual(r.frames[0].contexts.map(c=>c.contextId),['day-month']);
+ const missing=analyzeBodyUseTimeline({...input,transitLayers:['daeun']});
+ assert.equal(missing.status,'partial');assert.deepEqual(missing.frames[0].missingLayers,['daeun']);assert.deepEqual(missing.frames[0].newPaths,[]);
+ const q=analyzeBodyUseTimeline({...input,birthBasis:'provisional-chart'});
+ assert.equal(q.status,'restricted');assert.equal(q.natalGraph,null);assert.deepEqual(q.natal.contexts,[]);
+ for(const f of q.frames){assert.deepEqual(f.arrivals,[]);assert.deepEqual(f.contexts,[]);assert.deepEqual(f.newEdges,[]);assert.deepEqual(f.newPaths,[]);}
+ assert.ok(q.transitions.every(x=>x.status==='unavailable'));
+ for(const o of [{policy:'bad'},{convention:'bad'},{transitLayers:[]},{transitLayers:['daeun','daeun']},{transitLayers:['bad']},{targets:[]},{targets:[t,t]},{targets:[targets[2],t]},{contextIds:['bad']},{gender:'bad'}])assert.throws(()=>analyzeBodyUseTimeline({...input,...o}));
  assert.throws(()=>analyzeBodyUseTimeline({...input,targets:[{...t,timeBasis:undefined}]}),e=>e.code==='temporal-time-basis');
 });

@@ -334,7 +334,6 @@
         "BODY_USE_CONVENTION",
         "BODY_USE_REVIEW_VERSION",
         "BODY_USE_TIMELINE_VERSION",
-        "BODY_USE_TIMELINE_VERSION",
         "BODY_USE_VERSION",
         "CHART_PAIR_SERVICE_VERSION",
         "CHART_SERVICE_VERSION",
@@ -386,7 +385,6 @@
         "analyzeAuxiliaryService",
         "analyzeBodyUse",
         "analyzeBodyUseReview",
-        "analyzeBodyUseTimeline",
         "analyzeBodyUseTimeline",
         "analyzeChartPairService",
         "analyzeChartService",
@@ -684,7 +682,6 @@
         "analyzeReferenceTransitService",
         "analyzeReferenceTransitTimeline",
         "analyzeStemPerspectiveTimeline",
-        "analyzeBodyUseTimeline",
         "analyzeBodyUseTimeline"
       ],
       "inputScope": "target-required",
@@ -828,7 +825,6 @@
       "projectBodyUse",
       "analyzeBodyUseReview",
       "projectBodyUseReview",
-      "analyzeBodyUseTimeline",
       "analyzeBodyUseTimeline"
     ],
     "orchestration": [

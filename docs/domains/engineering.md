@@ -44,7 +44,6 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 ## Interpretation and service contracts
 
 - [body-use-timeline-v1.md](../body-use-timeline-v1.md)
-- [body-use-timeline-v1.md](../body-use-timeline-v1.md)
 - [integrated-perspectives-v1.md](../integrated-perspectives-v1.md)
 - [body-use-review-v1.md](../body-use-review-v1.md)
 - [body-use-v1.md](../body-use-v1.md)
