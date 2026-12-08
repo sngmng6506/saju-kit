@@ -343,6 +343,7 @@
         "COMPREHENSIVE_TOPIC_VERSION",
         "CROSS_SCHOOL_ACTION_VERSION",
         "CROSS_SCHOOL_IDENTITY_VERSION",
+        "CROSS_SCHOOL_SYMBOLIC_VERSION",
         "DETAIL_CATALOG_VERSION",
         "DOMAIN_EXPLANATION_VERSION",
         "DYNAMIC_CONTACT_CONVENTION",
@@ -441,6 +442,7 @@
         "analyzeComprehensiveChart",
         "analyzeCrossSchoolAction",
         "analyzeCrossSchoolIdentity",
+        "analyzeCrossSchoolSymbolic",
         "analyzeDomainExplanation",
         "analyzeDynamicContacts",
         "analyzeDynamicJoint",
@@ -1133,7 +1135,8 @@
       "apis": [
         "analyzeCrossSchoolIdentity",
         "bindCrossSchoolActor",
-        "analyzeCrossSchoolAction"
+        "analyzeCrossSchoolAction",
+        "analyzeCrossSchoolSymbolic"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1257,7 +1260,8 @@
       "selectFlowEvidence",
       "analyzeCrossSchoolIdentity",
       "bindCrossSchoolActor",
-      "analyzeCrossSchoolAction"
+      "analyzeCrossSchoolAction",
+      "analyzeCrossSchoolSymbolic"
     ],
     "orchestration": [
       "routeExplanationQuestion",
