@@ -67,3 +67,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Imagery relation clues (V44-3A preview)
 
 `analyzeImageryRelations` / `projectImageryRelations` expose native same-pillar generation and full/half Lu correspondence as structural clues, not confirmed symbolic substitution. Day connection remains unevaluated.
+
+### Imagery day connections and common clues (V44-3B preview)
+
+`analyzeImageryRelationsV2` / `projectImageryRelationsV2` retain V1 results, add day-reference contacts within selected positions and group exact symbolic, canonical functional and elemental occurrences. Groups are editorial clues, not independent evidence or confirmed Mangpai interpretation. Hidden and visible layers are retained; the day self is excluded from functional grouping.
