@@ -11,6 +11,7 @@
 - [순전·선전 관찰](#순전선전-관찰)
 - [주운 구간 조회](#주운-구간-조회)
 - [근묘화실](#근묘화실)
+- [세운과 원국의 궁](#세운과-원국의-궁)
 - [전체 진입점](#전체-진입점)
 - [세부 계약과 기존 버전](#세부-계약과-기존-버전)
 
@@ -243,6 +244,29 @@ console.log(result.ageView.focus.candidates[0].position); // day
 - 기본값은 원국 관찰이며 `ageView`는 `null`입니다. 현대 교안의 **1~15 · 15~30 · 30~45 · 45~60세**를 함께 보려면 `ageScheme`에 예제의 상수를 지정합니다. 나이를 생략하면 구간만 표시합니다. [근묘화실 교안 17쪽](https://www.ili.or.kr/upfiledata/Board/%EB%AA%85%EB%A6%AC%EC%8B%AC%EB%A6%AC%EC%83%81%EB%8B%B4%EC%82%AC_%EC%9D%B4%EC%98%81%EC%84%A0_%EA%B5%90%EC%95%88%EB%AA%A8%EC%9D%8C%5B1%5D.pdf#page=17)
 - 교안에서 15·30·45세는 두 구간에 모두 들어갑니다. 두 후보를 그대로 반환하며, 1세 미만이나 60세 초과는 `outside-source-range`입니다. `age`는 호출자가 전달한 나이입니다.
 - 31세는 이 교안에서는 일주를 참조하고, 낭월의 주운에서는 월주를 참조합니다. 생시가 없으면 열매의 위치는 표시하고, 시주 간지와 일주–시주 관계는 자료 부족으로 둡니다. [낭월의 월주운](https://nangwol.com/post/3129)
+
+### 세운과 원국의 궁
+
+`analyzePalaceAnnualTransit`은 지정한 해의 세운 천간·지지를 원국의 여덟 궁에 연결하는 preview API입니다. `year`는 입춘부터 시작하는 세운 연도입니다. 결과의 `calendar`에서 UTC+09:00 기준 시작 시각과 다음 입춘을 확인할 수 있습니다. [세운과 대운의 구분](https://nangwol.com/post/3141) · [세운 간지 대입법](https://nangwol.com/post/3143)
+
+```js
+import {
+  analyzePalaceAnnualTransit, PALACE_ANNUAL_TRANSIT_VERSION, PALACE_STARS_CONVENTION,
+} from 'saju-kit/service';
+
+const result = analyzePalaceAnnualTransit({
+  policy: PALACE_ANNUAL_TRANSIT_VERSION,
+  convention: PALACE_STARS_CONVENTION,
+  birth: { y: 2000, m: 2, d: 9, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart',
+  year: 2026,
+});
+console.log(result.calendar.year, result.palaceLinks.length); // 2026 8
+```
+
+- `arrival`은 세운 간지와 실제 일간 기준의 십성입니다. `palaceLinks`는 세운 천간과 원국 천간궁, 세운 지지와 원국 지지궁을 각각 연결합니다. `evidence`에서 대응하는 글자, 오행 관계의 방향, 합·충 등의 신호를 확인합니다. 지지의 접촉은 지장간 각각의 효과로 해석하지 않습니다.
+- `groupLinks`는 세운 지지가 들어와 새로 관찰되는 지지 그룹과 참여한 원국 궁을 표시합니다. 그룹에 속한다는 관찰과 실제 합화의 판정은 구분됩니다.
+- 생시 미상은 시주 두 궁을 `missing-pillar`로 표시합니다. 잠정 명식과 출생 전 구간에서는 달력 정보만 반환합니다. 출생일이 세운 구간 안에 있으면 `observationsFrom`에 출생일 기준 하한을 표시합니다.
 
 ## 전체 진입점
 

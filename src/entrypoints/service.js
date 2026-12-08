@@ -100,3 +100,5 @@ export {PALACE_ROTATIONS_VERSION, analyzePalaceRotations, projectPalaceRotations
 export {PALACE_PILLAR_PERIODS_VERSION, analyzePalacePillarPeriods, projectPalacePillarPeriods, listPalacePillarPeriods} from '../features/service/palace-pillar-periods-v1.js';
 
 export {GEUNMYOHWASIL_VERSION, GEUNMYOHWASIL_TEACHING_AGE_SCHEME, analyzeGeunmyohwasil, projectGeunmyohwasil} from '../features/service/geunmyohwasil-v1.js';
+
+export {PALACE_ANNUAL_TRANSIT_VERSION, analyzePalaceAnnualTransit} from '../features/service/palace-annual-transit-v1.js';

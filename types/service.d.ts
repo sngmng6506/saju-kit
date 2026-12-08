@@ -450,3 +450,6 @@ export type { PalacePillarPeriod, PalacePillarPeriodObservation, PalacePillarPer
 
 export {GEUNMYOHWASIL_VERSION, GEUNMYOHWASIL_TEACHING_AGE_SCHEME, analyzeGeunmyohwasil, projectGeunmyohwasil} from './geunmyohwasil.js';
 export type { GeunmyohwasilOptions, GeunmyohwasilResult, GeunmyohwasilStage } from './geunmyohwasil.js';
+
+export {PALACE_ANNUAL_TRANSIT_VERSION, analyzePalaceAnnualTransit} from './palace-annual-transit.js';
+export type { AnnualPalaceLink, PalaceAnnualTransitResult } from './palace-annual-transit.js';

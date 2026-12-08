@@ -367,6 +367,7 @@
         "MULTI_PERSPECTIVE_EXPLANATION_VERSION",
         "NAMED_PATTERNS_VERSION",
         "NAYIN_TAIYUAN_VERSION",
+        "PALACE_ANNUAL_TRANSIT_VERSION",
         "PALACE_CHANGES_VERSION",
         "PALACE_ENTRY_VERSION",
         "PALACE_EXPLANATION_VERSION",
@@ -420,6 +421,7 @@
         "analyzeMultiPerspectiveExplanation",
         "analyzeNamedPatterns",
         "analyzeNayinTaiyuan",
+        "analyzePalaceAnnualTransit",
         "analyzePalaceChanges",
         "analyzePalaceEntry",
         "analyzePalaceExplanation",
@@ -891,6 +893,17 @@
       "inputScope": "natal-chart-and-optional-explicit-teaching-age-scheme",
       "integration": "separate",
       "limit": "classical metaphor and native observations; teaching ages are opt-in and separate from Nangwol"
+    },
+    {
+      "id": "palace-annual-transit",
+      "label": "Annual transit to natal palace observations",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePalaceAnnualTransit"
+      ],
+      "inputScope": "natal-chart-and-explicit-annual-year",
+      "integration": "separate",
+      "limit": "annual stem and branch links only, no decade layering or prediction"
     }
   ],
   "serviceFunctionGroups": {
@@ -1023,6 +1036,9 @@
     "geunmyohwasil": [
       "analyzeGeunmyohwasil",
       "projectGeunmyohwasil"
+    ],
+    "palaceAnnualTransit": [
+      "analyzePalaceAnnualTransit"
     ]
   },
   "gaps": [
