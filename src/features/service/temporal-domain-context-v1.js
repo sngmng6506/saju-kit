@@ -1,6 +1,7 @@
 // Temporal domain projection. Retains complete native evidence.
 import {domainMechanismForRule} from '../interpretation/domain-mechanisms-v1.js';
 import {editorialDomainLink} from '../interpretation/domain-editorial-links-v1.js';
+import {domainExtensionLink} from '../interpretation/domain-extension-knowledge-v1.js';
 const key=r=>JSON.stringify([r.candidateId,r.ruleId,r.witnessId,r.threat??null]);
 export function projectTemporalDomainContext(packet){
  const base={scope:'selected-ordinary-temporal-context',actualImpact:null,selectionAuthority:false,limitations:['editorial-domain-associations','no-effective-change-inference','joint-witness-not-split']};
@@ -10,7 +11,7 @@ export function projectTemporalDomainContext(packet){
  if(natal.size!==packet.routes.length)throw Error('duplicate natal identity');
  const rows=[],domains={},unmapped=[];
  const add=(r,kind,layers)=>{
-  const link=domainMechanismForRule(r.ruleId)??editorialDomainLink(r.ruleId);
+  const link=domainMechanismForRule(r.ruleId)??editorialDomainLink(r.ruleId)??domainExtensionLink(r.ruleId);
   const match=kind==='existing'?natal.get(key(r)):null;
   if(kind==='existing'&&(!match||match.state!==r.nativeState))throw Error('native temporal binding');
   const row={kind,layers:[...layers],natalRouteId:match?.id??null,evidence:structuredClone(r),domains:link?.domains??[],actualImpact:null};

@@ -3,11 +3,6 @@ import {projectFunctionalObjectives} from './domain-functional-objectives-v1.js'
 // Editorial descriptions of native rule IDs. Do not infer a complete classical
 // formation from a local witness. Different witnesses remain separate.
 const profiles={
- "officer-wealth-resource-support-loss":["재인합에 따른 정관 지원 손실 검토","재성과 인성의 합으로 정관의 생조 및 보호 경로가 제한될 가능성; 정관 자체의 직접 손상이나 합의 효력은 미확정"],
- "officer-branch-output-damage":["지지 식상 집합의 정관 손상 검토","일간이 생하는 지지 집합 오행이 정관을 극하는 경로; 합화 및 집합 작용력은 미확정이며 식신·상관의 음양 구분은 부여하지 않음"],
- "officer-branch-resource-rescue":["인성의 지지 식상 집합 조절 검토","인성이 정관을 극하는 지지 집합 오행을 제어하는 구응 후보; 집합 작용 및 실제 정관 보존은 미확정"],
- "blade-hidden-controller-combine-output":["양인격 지장간 관살의 합에 의한 보호 검토","인성이 관살을 극하는 식상과 합하여 지장간 관살의 제어 기능을 보존하는 후보; 합의 효력과 지장간 접근은 미확정"],
- "blade-hidden-controller-resource-control":["양인격 지장간 관살의 인성 보호 검토","인성이 관살을 극하는 식상을 제어하여 지장간 관살을 보호하는 후보; 인성 작용력과 지장간 접근은 미확정"],
  'officer-wealth':['재생관','재성이 정관을 생하여 책임 구조를 지원하는 경로'],
  'wealth-officer':['재생관','재성이 정관으로 이어지는 활용 경로'],
  'officer-resource':['관인상생 검토','정관에서 인성으로 이어지는 보호 경로'],

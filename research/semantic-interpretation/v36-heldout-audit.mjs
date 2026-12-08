@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {interpretDomainRoute} from '../../src/features/interpretation/domain-route-context-v1.js';
 import {outcomeRules} from '../../src/features/pattern/outcome-rules.js';
-const extensionRules=["officer-wealth-resource-support-loss","officer-branch-output-damage","officer-branch-resource-rescue","blade-hidden-controller-combine-output","blade-hidden-controller-resource-control"];
+const extensionRules=["officer-wealth-resource-support-loss","officer-branch-output-damage","officer-branch-resource-rescue","blade-hidden-controller-combine-output","blade-hidden-controller-resource-control","officer-combine-hurting","killing-combine-resource","peer-group-output-wealth","peer-group-output-projection","peer-officer-killing-mix","peer-combine-killing-preserve-officer","peer-food-controls-killing-preserve-officer"];
 const nativeIds=[...new Set([...['officer','wealth','resource','food','killing','hurting-officer','blade','peer'].flatMap(f=>outcomeRules(f).map(r=>r.id)),...extensionRules,'resource-secondary-officer-damage','resource-secondary-officer-resource-rescue','wealth-secondary-officer-damage','wealth-secondary-officer-resource-rescue','resource-output-regulation','resource-wealth-regulation','blade-food-regulation','killing-food-regulation','blade-hidden-controller-damage','hurting-winter-metal-water-officer-exception'])];
 for(const ruleId of nativeIds)assert.ok(interpretDomainRoute({id:ruleId,candidateId:'fixture',ruleId,kind:'damage',state:'unresolved',conditions:[],threat:null,source:null}),ruleId);
 

@@ -1,11 +1,6 @@
 // Opt-in editorial domain links, separate from frozen judgment.
 // These do not infer efficacy, direction, or real-world outcomes.
 const proposals={
- "officer-wealth-resource-support-loss":{"mechanism":"wealth-resource-combination-support-loss","domains":["wealth","career","learning"]},
- "officer-branch-output-damage":{"mechanism":"branch-output-controls-officer","domains":["career","social"]},
- "officer-branch-resource-rescue":{"mechanism":"resource-regulates-branch-output","domains":["career","learning"]},
- "blade-hidden-controller-combine-output":{"mechanism":"combination-protects-hidden-blade-controller","domains":["career","social"]},
- "blade-hidden-controller-resource-control":{"mechanism":"resource-protects-hidden-blade-controller","domains":["career","learning"]},
   "resource-secondary-officer-damage": {
     "mechanism": "secondary-officer-damage-in-resource",
     "domains": [
