@@ -1,5 +1,6 @@
 import type {BirthBasis, BirthInput, Branch, ElementRelation, Gender, RelationSignal, Stem, TemporalInstant} from './index.js';
 import type {PalaceCombinedTransitResult} from './palace-combined-transit.js';
+import type {PalaceAnnualBasis} from './palace-annual-transit.js';
 import type {PALACE_STARS_CONVENTION} from './service.js';
 
 export const PALACE_TRANSIT_TIMELINE_VERSION: 'palace-transit-timeline-v1-preview';
@@ -47,6 +48,7 @@ export interface PalaceTransitTimelineResult {
   version: typeof PALACE_TRANSIT_TIMELINE_VERSION;
   convention: typeof PALACE_STARS_CONVENTION;
   scope: 'sampled-observations';
+  annualBasis: PalaceAnnualBasis;
   frames: PalaceCombinedTransitResult[];
   transitions: PalaceTransitTimelineTransition[];
   selectionAuthority: false;
@@ -61,6 +63,7 @@ interface PalaceTransitTimelineOptions {
   gender?: Gender;
   targets: readonly TemporalInstant[];
   includePalaceChanges?: boolean;
+  annualBasis?: PalaceAnnualBasis;
 }
 
 export function analyzePalaceTransitTimeline(input: PalaceTransitTimelineOptions & {includePalaceChanges: true}):

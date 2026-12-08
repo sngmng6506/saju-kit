@@ -1,14 +1,14 @@
-import {getSaju, instantKey} from '../../core/calendar.js';
+import {getSaju} from '../../core/calendar.js';
 import {SajuError} from '../../core/error.js';
 import {getTemporalPillars} from '../../core/temporal-calendar.js';
 import {buildPalaceCombinedTransit} from './palace-combined-transit-v1.js';
 import {PALACE_STARS_CONVENTION} from './palace-stars-v1.js';
 import {comparePalaceTransitContacts} from './palace-transit-differences.js';
+import {getPalaceAnnualBasis, palaceBirthLowerBound, palaceInstantKey} from './palace-transit-calendar.js';
 
 export const PALACE_TRANSIT_TIMELINE_VERSION = 'palace-transit-timeline-v1-preview';
 
 const bases = ['verified-chart', 'provisional-chart'];
-const targetKey = ({y, m, d, hh, mm}) => instantKey(y, m, d, hh, mm);
 
 function compareFrames(before, after, includePalaceChanges) {
   const beforeBand = before.decade?.band;
@@ -37,17 +37,21 @@ export function analyzePalaceTransitTimeline(input) {
   const {birth, birthBasis, gender, targets, includePalaceChanges} = input;
   if (gender != null && !['남', '여'].includes(gender)) throw new SajuError('gender', '대운 계산 구분이 올바르지 않습니다.');
 
+  const annualBasis = getPalaceAnnualBasis(input);
   const calendars = Array.from(targets, target => getTemporalPillars(target));
-  if (calendars.some(({target}, i) => i > 0 && targetKey(target) <= targetKey(calendars[i - 1].target))) {
+  if (calendars.some(({target}, i) => i > 0 && palaceInstantKey(target) <= palaceInstantKey(calendars[i - 1].target))) {
     throw new SajuError('palace-transit-timeline-order', '기준 시점을 중복 없이 시간순으로 지정해 주세요.');
   }
 
   const chart = getSaju(birth);
-  const frames = calendars.map(calendar => buildPalaceCombinedTransit(chart, calendar, {birth, birthBasis, gender}));
+  const birthFrom = palaceBirthLowerBound(chart, birth);
+  const frames = calendars.map(calendar => buildPalaceCombinedTransit(chart, calendar,
+    {birth, birthBasis, gender, annualBasis, birthFrom}));
   return {
     version: PALACE_TRANSIT_TIMELINE_VERSION,
     convention: PALACE_STARS_CONVENTION,
     scope: 'sampled-observations',
+    annualBasis,
     frames,
     transitions: frames.slice(1).map((frame, i) => compareFrames(frames[i], frame, includePalaceChanges)),
     selectionAuthority: false,

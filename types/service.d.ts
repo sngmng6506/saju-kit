@@ -458,7 +458,7 @@ export {GEUNMYOHWASIL_VERSION, GEUNMYOHWASIL_TEACHING_AGE_SCHEME, analyzeGeunmyo
 export type { GeunmyohwasilOptions, GeunmyohwasilResult, GeunmyohwasilStage } from './geunmyohwasil.js';
 
 export {PALACE_ANNUAL_TRANSIT_VERSION, analyzePalaceAnnualTransit} from './palace-annual-transit.js';
-export type { AnnualPalaceLink, PalaceAnnualTransitResult } from './palace-annual-transit.js';
+export type { AnnualPalaceLink, PalaceAnnualBasis, PalaceAnnualTransitResult } from './palace-annual-transit.js';
 
 export {PALACE_DECADE_TRANSIT_VERSION, analyzePalaceDecadeTransit} from './palace-decade-transit.js';
 export type { DecadePalaceLink, PalaceDecadePhase, PalaceDecadeTransitResult } from './palace-decade-transit.js';

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {analyzeTemporalContext, TEMPORAL_CONTEXT_VERSION} from 'saju-kit/temporal';
+import {solarTermInstant, getSeun} from 'saju-kit/calendar';
 import {
   analyzePalaceAnnualTransit, analyzePalaceCombinedTransit, analyzePalaceDecadeTransit,
   PALACE_ANNUAL_TRANSIT_VERSION, PALACE_COMBINED_TRANSIT_VERSION, PALACE_DECADE_TRANSIT_VERSION,
@@ -59,4 +60,57 @@ test('unavailable or omitted decade data does not discard usable annual evidence
   const provisional = analyze({birthBasis: 'provisional-chart'});
   assert.deepEqual([provisional.status, provisional.decadeStatus, provisional.interactions], ['restricted', 'restricted', null]);
   assert.throws(() => analyze({target: {...target, timeBasis: 'UTC'}}), {code: 'temporal-time-basis'});
+});
+
+test('psychological seun changes at winter solstice while Ipchun remains the default', () => {
+  const {key, ...solstice} = solarTermInstant(2025, 23);
+  const at = {...solstice, timeBasis: 'UTC+09:00'};
+  const minute = new Date(Date.UTC(at.y, at.m - 1, at.d, at.hh, at.mm) - 60_000);
+  const before = {...at, y: minute.getUTCFullYear(), m: minute.getUTCMonth() + 1,
+    d: minute.getUTCDate(), hh: minute.getUTCHours(), mm: minute.getUTCMinutes()};
+  const annualBasis = 'winter-solstice';
+  const args = {birth, birthBasis, convention, annualBasis, policy: PALACE_ANNUAL_TRANSIT_VERSION};
+  const previous = analyze({target: before, annualBasis});
+  const next = analyze({target: at, annualBasis});
+  assert.deepEqual(previous.years, {annual: 2025, decade: 2025});
+  assert.deepEqual(next.years, {annual: 2026, decade: 2025});
+  assert.deepEqual(previous.annual.calendar.endsBefore, solstice);
+  assert.deepEqual(next.annual.calendar.startsAt, solstice);
+  assert.deepEqual(next.annual.calendar.pillar, getSeun(2026).pillar);
+  assert.deepEqual(next.annual, analyzePalaceAnnualTransit({...args, year: 2026}));
+  assert.equal(next.interactions.branch.annualSymbol, next.annual.arrival.pillar.branch);
+  assert.equal(analyze({target: at}).years.annual, 2025);
+  assert.deepEqual(analyze({target: at}).decade, next.decade);
+  assert.deepEqual(analyze({target: {...target, y: 2100, m: 12, d: 31}, annualBasis}).annual,
+    analyzePalaceAnnualTransit({...args, year: 2101}));
+  assert.throws(() => analyze({annualBasis: 'unknown'}), {code: 'palace-annual-basis'});
+});
+
+test('the first supported target year can expose an earlier Ipchun seun label', () => {
+  const t = {...target, y: 1900};
+  const birth = {y: 1900, m: 1, d: 1, hh: 0, mm: 0};
+  const result = analyze({birth, target: t, gender: undefined});
+  assert.equal(result.years.annual, 1899);
+  assert.equal(result.annual.calendar.year, 1899);
+  assert.throws(() => analyzePalaceAnnualTransit({birth, birthBasis, convention,
+    policy: PALACE_ANNUAL_TRANSIT_VERSION, year: 1899}), {code: 'year-range'});
+});
+
+test('known birth minute is the lower bound even within the same day', () => {
+  const instant = {...target, y: birth.y, m: birth.m, d: birth.d, hh: 11, mm: 59};
+  const before = analyze({target: instant});
+  assert.deepEqual([before.status, before.annual, before.decade], ['before-birth', null, null]);
+  const at = analyze({target: {...instant, hh: 12, mm: 0}});
+  assert.deepEqual(at.annual.observationsFrom, birth);
+  const {hh, mm, ...dateOnly} = birth;
+  assert.equal(analyze({target: instant, birth: dateOnly}).annual.status, 'partial');
+});
+
+test('known historical Korean birth time is converted to the UTC+09:00 query clock', () => {
+  const historic = {y: 1960, m: 1, d: 15, hh: 12, mm: 0};
+  const at = {...historic, mm: 30, timeBasis: 'UTC+09:00'};
+  assert.equal(analyze({birth: historic, target: {...at, mm: 29}}).status, 'before-birth');
+  const after = analyze({birth: historic, target: at});
+  assert.equal(after.annual.status, 'partial');
+  assert.deepEqual(after.annual.observationsFrom, {...historic, mm: 30});
 });

@@ -5,6 +5,7 @@ import type {
 import type {PALACE_STARS_CONVENTION, PalaceStarOccupant} from './service.js';
 
 export const PALACE_ANNUAL_TRANSIT_VERSION: 'palace-annual-transit-v1-preview';
+export type PalaceAnnualBasis = 'ipchun' | 'winter-solstice';
 
 interface AnnualPalaceLinkBase {
   palaceId: string;
@@ -29,10 +30,11 @@ export interface PalaceAnnualTransitResult {
   version: typeof PALACE_ANNUAL_TRANSIT_VERSION;
   convention: typeof PALACE_STARS_CONVENTION;
   timeBasis: 'UTC+09:00';
+  annualBasis: PalaceAnnualBasis;
   calendar: TemporalCalendar['seun'];
   status: 'observed' | 'partial' | 'before-birth' | 'restricted';
   completeHour: boolean;
-  sources: {annual: string; application: string};
+  sources: {annual: string; application: string; boundary: string};
   selectionAuthority: false;
   actualOutcome: null;
   limitations: string[];
@@ -48,4 +50,5 @@ export function analyzePalaceAnnualTransit(input: {
   birth: BirthInput;
   birthBasis: BirthBasis;
   year: number;
+  annualBasis?: PalaceAnnualBasis;
 }): PalaceAnnualTransitResult;

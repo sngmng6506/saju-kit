@@ -50,9 +50,11 @@ test('year boundary, incomplete hour, provisional and before-birth scopes stay s
   const before = analyze({year: 1998});
   assert.deepEqual([before.status, before.arrival, before.palaceLinks], ['before-birth', null, []]);
   const bornDuringAnnualYear = analyze({year: 2000});
-  assert.deepEqual(bornDuringAnnualYear.observationsFrom, {y: 2000, m: 2, d: 9, hh: 0, mm: 0});
+  assert.deepEqual(bornDuringAnnualYear.observationsFrom, {y: 2000, m: 2, d: 9, hh: 12, mm: 0});
   const missing = analyze({birth: {y: 2000, m: 2, d: 9}});
   assert.equal(missing.status, 'partial');
+  assert.deepEqual(analyze({birth: {y: 2000, m: 2, d: 9}, year: 2000}).observationsFrom,
+    {y: 2000, m: 2, d: 9, hh: 0, mm: 0});
   assert.ok(missing.palaceLinks.filter(row => row.position === 'hour').every(row => row.status === 'missing-pillar' && row.evidence === null));
   const restricted = analyze({birthBasis: 'provisional-chart'});
   assert.deepEqual([restricted.status, restricted.arrival, restricted.palaceLinks], ['restricted', null, []]);
@@ -60,6 +62,7 @@ test('year boundary, incomplete hour, provisional and before-birth scopes stay s
   const sameDay = analyze({year: 1999, birth: {y: boundary.y, m: boundary.m, d: boundary.d, hh: 0, mm: 0}});
   assert.equal(sameDay.status, 'observed');
   assert.deepEqual(sameDay.observationsFrom, {y: boundary.y, m: boundary.m, d: boundary.d, hh: 0, mm: 0});
+  assert.equal(analyze({year: 1999, birth: boundary}).status, 'before-birth');
   assert.equal(analyze({year: 2100}).calendar.endsBefore.y, 2101);
   assert.throws(() => analyze({year: 2101}), {code: 'year-range'});
 });

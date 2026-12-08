@@ -1,6 +1,6 @@
 import type {BirthBasis, BirthInput, Branch, ElementRelation, Gender, RelationSignal, Stem, TemporalInstant} from './index.js';
 import type {PALACE_STARS_CONVENTION} from './service.js';
-import type {PalaceAnnualTransitResult} from './palace-annual-transit.js';
+import type {PalaceAnnualBasis, PalaceAnnualTransitResult} from './palace-annual-transit.js';
 import type {PalaceDecadeTransitResult} from './palace-decade-transit.js';
 
 export const PALACE_COMBINED_TRANSIT_VERSION: 'palace-combined-transit-v1-preview';
@@ -16,6 +16,7 @@ export interface PalaceCombinedTransitResult {
   version: typeof PALACE_COMBINED_TRANSIT_VERSION;
   convention: typeof PALACE_STARS_CONVENTION;
   target: TemporalInstant;
+  annualBasis: PalaceAnnualBasis;
   years: {annual: number; decade: number};
   status: 'observed' | 'partial' | 'restricted' | 'before-birth';
   annual: PalaceAnnualTransitResult | null;
@@ -28,7 +29,7 @@ export interface PalaceCombinedTransitResult {
     branch: TransitContact<Branch> & {repeatedBranch: boolean};
     effectsConfirmed: false;
   } | null;
-  sources: {annualToDecade: string};
+  sources: {annualToDecade: string; annualBoundary: string};
   selectionAuthority: false;
   actualOutcome: null;
   limitations: string[];
@@ -41,4 +42,5 @@ export function analyzePalaceCombinedTransit(input: {
   birthBasis: BirthBasis;
   target: TemporalInstant;
   gender?: Gender;
+  annualBasis?: PalaceAnnualBasis;
 }): PalaceCombinedTransitResult;

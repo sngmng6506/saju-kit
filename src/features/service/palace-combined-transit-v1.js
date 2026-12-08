@@ -1,10 +1,11 @@
-import {dateKey, getSaju} from '../../core/calendar.js';
+import {getSaju} from '../../core/calendar.js';
 import {SajuError} from '../../core/error.js';
 import {getTemporalPillars} from '../../core/temporal-calendar.js';
 import {observeTransitLayers} from '../transit/evidence.js';
 import {buildPalaceAnnualTransit} from './palace-annual-transit-v1.js';
 import {buildPalaceDecadeTransit} from './palace-decade-transit-v1.js';
 import {PALACE_STARS_CONVENTION} from './palace-stars-v1.js';
+import {annualPalaceCalendar, getPalaceAnnualBasis, palaceBirthLowerBound, palaceInstantKey} from './palace-transit-calendar.js';
 
 export const PALACE_COMBINED_TRANSIT_VERSION = 'palace-combined-transit-v1-preview';
 const bases = ['verified-chart', 'provisional-chart'];
@@ -18,39 +19,42 @@ export function analyzePalaceCombinedTransit(input) {
   const {birth, birthBasis, gender, target} = input;
   if (gender != null && !['남', '여'].includes(gender)) throw new SajuError('gender', '대운 계산 구분이 올바르지 않습니다.');
 
+  const annualBasis = getPalaceAnnualBasis(input);
   const calendar = getTemporalPillars(target);
   const chart = getSaju(birth);
-  return buildPalaceCombinedTransit(chart, calendar, {birth, birthBasis, gender});
+  return buildPalaceCombinedTransit(chart, calendar, {birth, birthBasis, gender, annualBasis,
+    birthFrom: palaceBirthLowerBound(chart, birth)});
 }
 
-export function buildPalaceCombinedTransit(chart, calendar, {birth, birthBasis, gender}) {
-  const {y, m, d} = calendar.target;
+export function buildPalaceCombinedTransit(chart, calendar, {birth, birthBasis, gender, annualBasis, birthFrom}) {
+  const {y} = calendar.target;
+  const seun = annualPalaceCalendar(calendar, annualBasis);
   const base = {
     version: PALACE_COMBINED_TRANSIT_VERSION, convention: PALACE_STARS_CONVENTION,
-    target: calendar.target, years: {annual: calendar.seun.year, decade: y},
-    sources: {annualToDecade: 'https://nangwol.com/post/3139'},
+    target: calendar.target, annualBasis, years: {annual: seun.year, decade: y},
+    sources: {annualToDecade: 'https://nangwol.com/post/3139', annualBoundary: 'https://nangwol.com/post/3142'},
     selectionAuthority: false, actualOutcome: null,
-    limitations: ['annual-year-follows-ipchun', 'decade-year-follows-native-gregorian-band',
-      'birth-date-only-lower-bound', 'structural-relations-not-outcome-prediction'],
+    limitations: ['annual-year-follows-' + annualBasis, 'decade-year-follows-native-gregorian-band',
+      birth.hh != null ? 'birth-minute-lower-bound' : 'birth-date-only-lower-bound', 'structural-relations-not-outcome-prediction'],
   };
-  if (dateKey(y, m, d) < dateKey(chart.solar.y, chart.solar.m, chart.solar.d)) {
+  if (palaceInstantKey(calendar.target) < palaceInstantKey(birthFrom)) {
     return {...base, status: 'before-birth', annual: null, decade: null,
       decadeStatus: 'before-birth', interactions: null};
   }
 
-  const annual = buildPalaceAnnualTransit(chart, birthBasis, calendar.seun);
+  const annual = buildPalaceAnnualTransit(chart, birthBasis, seun, annualBasis, birthFrom, birth.hh != null);
   const decade = gender == null ? null : buildPalaceDecadeTransit(chart, {birth, birthBasis, gender, year: y});
   let interactions = null;
   if (decade?.band && annual.arrival) {
     const native = observeTransitLayers(chart, [
-      {id: 'daeun', pillar: decade.band}, {id: 'seun', pillar: calendar.seun.pillar},
+      {id: 'daeun', pillar: decade.band}, {id: 'seun', pillar: seun.pillar},
     ], {crossLayerRepetitionOnly: true});
     const pair = native.pairs.find(row => row.left === 'daeun' && row.right === 'seun');
     interactions = {
       left: 'daeun', right: 'seun',
-      stem: {decadeSymbol: decade.band.stem, annualSymbol: calendar.seun.pillar.stem,
+      stem: {decadeSymbol: decade.band.stem, annualSymbol: seun.pillar.stem,
         elementRelation: pair.stemRelation, signals: pair.stemCombination ? [pair.stemCombination] : []},
-      branch: {decadeSymbol: decade.band.branch, annualSymbol: calendar.seun.pillar.branch,
+      branch: {decadeSymbol: decade.band.branch, annualSymbol: seun.pillar.branch,
         elementRelation: pair.branchRelation, signals: pair.branchSignals, repeatedBranch: pair.repeatedBranch},
       effectsConfirmed: false,
     };

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {solarTermInstant} from 'saju-kit/calendar';
 import {
   analyzePalaceCombinedTransit, analyzePalaceTransitTimeline, PALACE_COMBINED_TRANSIT_VERSION,
   PALACE_STARS_CONVENTION, PALACE_TRANSIT_TIMELINE_VERSION,
@@ -15,6 +16,18 @@ const single = (target, overrides) => analyzePalaceCombinedTransit({
 });
 const timeline = (targets, overrides) => analyzePalaceTransitTimeline({
   ...options, ...overrides, policy: PALACE_TRANSIT_TIMELINE_VERSION, targets,
+});
+
+test('winter-solstice timeline compares the same psychological years as single queries', () => {
+  const {key, ...solstice} = solarTermInstant(2025, 23);
+  const at = {...solstice, timeBasis: 'UTC+09:00'};
+  const targets = [target(2025, 12, 20), at, target(2026, 1, 15)];
+  const annualBasis = 'winter-solstice';
+  const result = timeline(targets, {annualBasis, includePalaceChanges: true});
+  assert.equal(result.annualBasis, annualBasis);
+  assert.deepEqual(result.frames, targets.map(value => single(value, {annualBasis})));
+  assert.deepEqual(result.transitions.map(row => row.annualYearChanged), [true, false]);
+  assert.throws(() => timeline(targets, {annualBasis: null}), {code: 'palace-annual-basis'});
 });
 
 test('palace transit timeline matches the single API across the exact Ipchun minute', () => {

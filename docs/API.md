@@ -288,7 +288,14 @@ console.log(result.ageView.focus.candidates[0].position); // day
 
 ### 세운과 원국의 궁
 
-`analyzePalaceAnnualTransit`은 지정한 해의 세운 천간·지지를 원국의 여덟 궁에 연결하는 preview API입니다. `year`는 입춘부터 시작하는 세운 연도입니다. 결과의 `calendar`에서 UTC+09:00 기준 시작 시각과 다음 입춘을 확인할 수 있습니다. [세운과 대운의 구분](https://nangwol.com/post/3141) · [세운 간지 대입법](https://nangwol.com/post/3143)
+`analyzePalaceAnnualTransit`은 지정한 해의 세운 천간·지지를 원국의 여덟 궁에 연결하는 preview API입니다. 낭월은 용신·길흉의 세운에 입춘, 심리의 세운에 동지를 적용합니다. 세운·통합·타임라인 API에서는 `annualBasis`로 경계를 선택합니다. 결과의 `annualBasis`와 세운 `calendar`에서 적용 기준과 UTC+09:00 구간을 확인할 수 있습니다. [세운의 범위](https://nangwol.com/post/3142) · [세운 간지 대입법](https://nangwol.com/post/3143)
+
+| `annualBasis` | 세운 `year`의 적용 구간 | 단건 `year` 범위 |
+| --- | --- | --- |
+| `ipchun` (기본값) | 해당 해 입춘부터 다음 해 입춘 직전까지 | 1900~2100 |
+| `winter-solstice` | 전년도 동지부터 해당 해 동지 직전까지 | 1900~2101 |
+
+통합 조회와 타임라인의 기준 시각은 양력 1900~2100년입니다. 1900년 입춘 전을 기본 기준으로 조회하면 `years.annual: 1899`가 나올 수 있습니다. 이 경우 세운 상세는 통합 결과의 `annual`이나 타임라인의 `frames[].annual`에서 읽습니다.
 
 ```js
 import {
@@ -307,13 +314,13 @@ console.log(result.calendar.year, result.palaceLinks.length); // 2026 8
 
 - `arrival`은 세운 간지와 실제 일간 기준의 십성입니다. `palaceLinks`는 세운 천간과 원국 천간궁, 세운 지지와 원국 지지궁을 각각 연결합니다. `evidence`에서 대응하는 글자, 오행 관계의 방향, 합·충 등의 신호를 확인합니다. 지지의 접촉은 지장간 각각의 효과로 해석하지 않습니다.
 - `groupLinks`는 세운 지지가 들어와 새로 관찰되는 지지 그룹과 참여한 원국 궁을 표시합니다. 그룹에 속한다는 관찰과 실제 합화의 판정은 구분됩니다.
-- 생시 미상은 시주 두 궁을 `missing-pillar`로 표시합니다. 잠정 명식과 출생 전 구간에서는 달력 정보만 반환합니다. 출생일이 세운 구간 안에 있으면 `observationsFrom`에 출생일 기준 하한을 표시합니다.
+- 생시 미상은 시주 두 궁을 `missing-pillar`로 표시합니다. 잠정 명식과 출생 전 구간에서는 달력 정보만 반환합니다. 출생이 세운 구간 안에 있으면 `observationsFrom`은 UTC+09:00으로 환산한 출생 시각입니다. 생시 미상은 출생 날짜의 00:00을 조회 하한으로 사용합니다.
 
 ### 대운과 세운의 궁성 관계 조회
 
 `analyzePalaceDecadeTransit`에는 출생 정보(`birth`, `birthBasis`, `gender`), 양력 `year`, `policy: PALACE_DECADE_TRANSIT_VERSION`, `convention: PALACE_STARS_CONVENTION`을 전달합니다. `band`는 기존 대운 엔진에서 선택한 10년 구간이며, `phases`에 전반 천간과 후반 지지의 궁별 관계가 들어갑니다. `phaseFocus`는 선택한 연도의 구간을 알려주며, 5년 경계에 해당하는 해에는 두 층을 모두 표시합니다. 경계 연도는 근사값입니다. [대운의 5년 구분](https://nangwol.com/post/3137) · [간지별 대입](https://nangwol.com/post/3138)
 
-`analyzePalaceCombinedTransit`은 같은 기준 시각의 `annual`, `decade`, `interactions`를 반환합니다. `years.annual`은 입춘 기준 연도이며 `years.decade`는 대운 구간에 사용한 양력 연도입니다. `interactions`의 방향 기준은 대운에서 세운 순서입니다. [대운과 세운의 관계](https://nangwol.com/post/3139)
+`analyzePalaceCombinedTransit`은 같은 기준 시각의 `annual`, `decade`, `interactions`를 반환합니다. `years.annual`은 선택한 `annualBasis`의 세운 연도이며 `years.decade`는 대운 구간에 사용한 양력 연도입니다. `interactions`의 오행 방향 표기는 대운을 왼쪽, 세운을 오른쪽에 둔 순서입니다. 대운과 세운의 실제 작용이나 비중은 계산하지 않습니다. [대운과 세운의 관계](https://nangwol.com/post/3139)
 
 ```js
 import {
@@ -332,6 +339,7 @@ console.log(result.years); // { annual: 2025, decade: 2026 }
 ```
 
 `gender`를 생략하면 `decadeStatus`는 `not-requested`입니다. 대운을 계산할 자료가 없으면 `decadeStatus`와 `decade.reason`에 사유를 반환하며, 이용 가능한 세운은 그대로 제공됩니다. 출생 날짜 이전의 기준 시각에는 개인 관찰을 반환하지 않습니다.
+`annualBasis: 'winter-solstice'`를 추가하면 같은 예제의 2026년 1월 15일에 `years.annual: 2026`을 반환합니다. 생시가 있으면 같은 날이라도 출생 시각 전에는 `before-birth`를 반환합니다. 생시 미상은 출생 날짜를 비교합니다.
 
 ### 여러 시점의 궁성 타임라인 조회
 
@@ -362,7 +370,7 @@ console.log(timeline.transitions[0].palaceChanges.annual.changes);
 
 | 필드 | 의미 |
 | --- | --- |
-| `annualYearChanged` | 입춘 기준 세운 연도가 달라졌는지 여부 |
+| `annualYearChanged` | 선택한 `annualBasis`의 세운 연도가 달라졌는지 여부 |
 | `decadeStatusChanged` | 대운 관찰 상태가 달라졌는지 여부 |
 | `decadeBandChanged` | 선택된 대운 구간이 달라졌는지 여부 |
 | `decadePhaseChanged` | 전반 천간·후반 지지의 표시 층이 달라졌는지 여부 |
@@ -372,6 +380,8 @@ console.log(timeline.transitions[0].palaceChanges.annual.changes);
 `includePalaceChanges: true`를 전달하면 각 전환에 `palaceChanges.annual`과 `palaceChanges.decade`가 추가됩니다. 각각의 `changes`에는 궁 ID(`palaceId`), 천간·지지 구분(`layer`), 이전·이후 간지와 오행 관계, 추가된 신호(`addedSignals`)와 사라진 신호(`removedSignals`)가 들어갑니다. 합 후보처럼 참여 글자가 달라지는 신호는 이전 신호의 제거와 새 신호의 추가로 표시합니다. 대운 전반·후반 표시만 달라지는 경우에는 `decadePhaseChanged`에서 확인할 수 있습니다.
 
 비교 상태는 자료가 모두 있으면 `compared`, 생시 미상 등으로 일부 궁을 비교할 수 없으면 `partial`, 한쪽 시점에 해당 운의 관찰이 없으면 `unavailable`입니다. 비교할 수 없는 궁의 신호 차이는 `null`입니다. `beforeStatus`와 `afterStatus`는 각 시점의 관찰 상태를 보여줍니다. 옵션을 생략하거나 `false`로 지정하면 기본 응답 형식을 사용합니다.
+
+`palaceChanges`의 비교 범위는 운의 글자 하나와 원국 궁의 글자 하나 사이의 관계입니다. 방합·삼합 등 지지 그룹은 각 시점의 `annual.groupLinks`와 `decade.phases[].groupLinks`에서 읽고, 추가·제거가 필요하면 제품에서 두 시점의 그룹을 비교합니다.
 
 ## 전체 진입점
 
