@@ -2,6 +2,7 @@ import {dateKey, getSaju, instantKey, solarTermInstant} from '../../core/calenda
 import {SajuError} from '../../core/error.js';
 import {getSeun} from '../../core/year-signals.js';
 import {observeTransitLayers} from '../transit/evidence.js';
+import {groupLinksForTransit, linkPalaceTransitContact} from './palace-transit-links.js';
 import {PALACE_STARS_CONVENTION, projectPalaceStarChart} from './palace-stars-v1.js';
 
 export const PALACE_ANNUAL_TRANSIT_VERSION = 'palace-annual-transit-v1-preview';
@@ -9,23 +10,6 @@ export const PALACE_ANNUAL_TRANSIT_VERSION = 'palace-annual-transit-v1-preview';
 const bases = ['verified-chart', 'provisional-chart'];
 const timeBasis = 'UTC+09:00';
 const date = value => dateKey(value.y, value.m, value.d);
-
-function annualPalaceLink(palace, natal, arrival, contact) {
-  const common = {
-    palaceId: palace.id, palaceName: palace.name, position: palace.position, layer: palace.layer,
-    occupants: palace.occupants, effectsConfirmed: false,
-  };
-  if (!palace.available) return {...common, status: 'missing-pillar', evidence: null};
-  const isStem = palace.layer === 'stem';
-  const evidence = isStem ? {
-    annualSymbol: arrival.pillar.stem, natalSymbol: natal.stem, elementRelation: contact.stemRelation,
-    signals: contact.stemCombination ? [contact.stemCombination] : [],
-  } : {
-    annualSymbol: arrival.pillar.branch, natalSymbol: natal.branch, elementRelation: contact.branchRelation,
-    signals: contact.branchSignals, repeatedBranch: contact.repeatedBranch,
-  };
-  return {...common, status: 'observed', evidence};
-}
 
 export function analyzePalaceAnnualTransit(input) {
   if (!input || input.policy !== PALACE_ANNUAL_TRANSIT_VERSION || input.convention !== PALACE_STARS_CONVENTION ||
@@ -38,11 +22,15 @@ export function analyzePalaceAnnualTransit(input) {
   const annual = getSeun(year);
   const {y, m, d, hh, mm} = solarTermInstant(year + 1, 2);
   const endsBefore = {y, m, d, hh, mm};
-  const chart = getSaju(birth);
+  return buildPalaceAnnualTransit(getSaju(birth), birthBasis, {...annual, endsBefore});
+}
+
+export function buildPalaceAnnualTransit(chart, birthBasis, calendar) {
+  const {endsBefore} = calendar;
   const palaces = projectPalaceStarChart(chart, birthBasis);
   const base = {
     version: PALACE_ANNUAL_TRANSIT_VERSION, convention: PALACE_STARS_CONVENTION, timeBasis,
-    calendar: {...annual, endsBefore}, completeHour: palaces.completeHour,
+    calendar, completeHour: palaces.completeHour,
     sources: {annual: 'https://nangwol.com/post/3141', application: 'https://nangwol.com/post/3143'},
     selectionAuthority: false, actualOutcome: null,
     limitations: ['ipchun-annual-boundary', 'annual-stem-and-branch-observed-together',
@@ -59,16 +47,15 @@ export function analyzePalaceAnnualTransit(input) {
     };
   }
 
-  const native = observeTransitLayers(chart, [{id: 'seun', pillar: annual.pillar}], {crossLayerRepetitionOnly: true});
+  const native = observeTransitLayers(chart, [{id: 'seun', pillar: calendar.pillar}], {crossLayerRepetitionOnly: true});
   const [arrival] = native.layers;
   const contacts = new Map(native.pairs.map(row => [row.right, row]));
   const palaceLinks = palaces.palaces.map(palace =>
-    annualPalaceLink(palace, chart.pillars[palace.position], arrival, contacts.get(palace.position)));
-  const groupLinks = native.groups.combined.filter(group => group.newMembership && group.requiredTransitLayers.includes('seun'))
-    .map(group => ({...group, palaceIds: group.occurrences.filter(row => row.id !== 'seun').map(row => row.id + '-branch')}));
+    linkPalaceTransitContact(palace, chart.pillars[palace.position], arrival, contacts.get(palace.position), 'annualSymbol'));
+  const groupLinks = groupLinksForTransit(native, 'seun');
   return {
     ...base, status: palaces.completeHour ? 'observed' : 'partial',
-    observationsFrom: date(annual.startsAt) < date(chart.solar) ? birthDay : annual.startsAt,
+    observationsFrom: date(calendar.startsAt) < date(chart.solar) ? birthDay : calendar.startsAt,
     arrival, palaceLinks, groupLinks,
   };
 }

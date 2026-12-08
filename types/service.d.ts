@@ -460,6 +460,12 @@ export type { GeunmyohwasilOptions, GeunmyohwasilResult, GeunmyohwasilStage } fr
 export {PALACE_ANNUAL_TRANSIT_VERSION, analyzePalaceAnnualTransit} from './palace-annual-transit.js';
 export type { AnnualPalaceLink, PalaceAnnualTransitResult } from './palace-annual-transit.js';
 
+export {PALACE_DECADE_TRANSIT_VERSION, analyzePalaceDecadeTransit} from './palace-decade-transit.js';
+export type { DecadePalaceLink, PalaceDecadePhase, PalaceDecadeTransitResult } from './palace-decade-transit.js';
+
+export {PALACE_COMBINED_TRANSIT_VERSION, analyzePalaceCombinedTransit} from './palace-combined-transit.js';
+export type { PalaceCombinedTransitResult } from './palace-combined-transit.js';
+
 export const IMAGERY_KNOWLEDGE_VERSION:'imagery-knowledge-v1-preview';
 export const IMAGERY_CONVENTION:'sanming-classical-symbols-v1';
 export interface ImagerySource {id:string;work:string;section:string;url:string|null;provenance:'classical-electronic-transcription'|'existing-editorial-vocabulary'}

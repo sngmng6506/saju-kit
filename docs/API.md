@@ -12,6 +12,7 @@
 - [주운 구간 조회](#주운-구간-조회)
 - [근묘화실](#근묘화실)
 - [세운과 원국의 궁](#세운과-원국의-궁)
+- [대운과 세운의 궁성 관계 조회](#대운과-세운의-궁성-관계-조회)
 - [전체 진입점](#전체-진입점)
 - [세부 계약과 기존 버전](#세부-계약과-기존-버전)
 
@@ -267,6 +268,30 @@ console.log(result.calendar.year, result.palaceLinks.length); // 2026 8
 - `arrival`은 세운 간지와 실제 일간 기준의 십성입니다. `palaceLinks`는 세운 천간과 원국 천간궁, 세운 지지와 원국 지지궁을 각각 연결합니다. `evidence`에서 대응하는 글자, 오행 관계의 방향, 합·충 등의 신호를 확인합니다. 지지의 접촉은 지장간 각각의 효과로 해석하지 않습니다.
 - `groupLinks`는 세운 지지가 들어와 새로 관찰되는 지지 그룹과 참여한 원국 궁을 표시합니다. 그룹에 속한다는 관찰과 실제 합화의 판정은 구분됩니다.
 - 생시 미상은 시주 두 궁을 `missing-pillar`로 표시합니다. 잠정 명식과 출생 전 구간에서는 달력 정보만 반환합니다. 출생일이 세운 구간 안에 있으면 `observationsFrom`에 출생일 기준 하한을 표시합니다.
+
+### 대운과 세운의 궁성 관계 조회
+
+`analyzePalaceDecadeTransit`에는 출생 정보(`birth`, `birthBasis`, `gender`), 양력 `year`, `policy: PALACE_DECADE_TRANSIT_VERSION`, `convention: PALACE_STARS_CONVENTION`을 전달합니다. `band`는 기존 대운 엔진에서 선택한 10년 구간이며, `phases`에 전반 천간과 후반 지지의 궁별 관계가 들어갑니다. `phaseFocus`는 선택한 연도의 구간을 알려주며, 5년 경계에 해당하는 해에는 두 층을 모두 표시합니다. 경계 연도는 근사값입니다. [대운의 5년 구분](https://nangwol.com/post/3137) · [간지별 대입](https://nangwol.com/post/3138)
+
+`analyzePalaceCombinedTransit`은 같은 기준 시각의 `annual`, `decade`, `interactions`를 반환합니다. `years.annual`은 입춘 기준 연도이며 `years.decade`는 대운 구간에 사용한 양력 연도입니다. `interactions`의 방향 기준은 대운에서 세운 순서입니다. [대운과 세운의 관계](https://nangwol.com/post/3139)
+
+```js
+import {
+  analyzePalaceCombinedTransit, PALACE_COMBINED_TRANSIT_VERSION, PALACE_STARS_CONVENTION,
+} from 'saju-kit/service';
+
+const result = analyzePalaceCombinedTransit({
+  policy: PALACE_COMBINED_TRANSIT_VERSION,
+  convention: PALACE_STARS_CONVENTION,
+  birth: { y: 2000, m: 2, d: 9, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart',
+  gender: '남',
+  target: { y: 2026, m: 1, d: 15, hh: 12, mm: 0, timeBasis: 'UTC+09:00' },
+});
+console.log(result.years); // { annual: 2025, decade: 2026 }
+```
+
+`gender`를 생략하면 `decadeStatus`는 `not-requested`입니다. 대운을 계산할 자료가 없으면 `decadeStatus`와 `decade.reason`에 사유를 반환하며, 이용 가능한 세운은 그대로 제공됩니다. 출생 날짜 이전의 기준 시각에는 개인 관찰을 반환하지 않습니다.
 
 ## 전체 진입점
 

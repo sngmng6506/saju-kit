@@ -372,6 +372,8 @@
         "NAYIN_TAIYUAN_VERSION",
         "PALACE_ANNUAL_TRANSIT_VERSION",
         "PALACE_CHANGES_VERSION",
+        "PALACE_COMBINED_TRANSIT_VERSION",
+        "PALACE_DECADE_TRANSIT_VERSION",
         "PALACE_ENTRY_VERSION",
         "PALACE_EXPLANATION_VERSION",
         "PALACE_PILLAR_PERIODS_VERSION",
@@ -428,6 +430,8 @@
         "analyzeNayinTaiyuan",
         "analyzePalaceAnnualTransit",
         "analyzePalaceChanges",
+        "analyzePalaceCombinedTransit",
+        "analyzePalaceDecadeTransit",
         "analyzePalaceEntry",
         "analyzePalaceExplanation",
         "analyzePalacePillarPeriods",
@@ -915,6 +919,28 @@
       "limit": "annual stem and branch links only, no decade layering or prediction"
     },
     {
+      "id": "palace-decade-transit",
+      "label": "Decade transit to natal palace observations",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePalaceDecadeTransit"
+      ],
+      "inputScope": "natal-chart-and-explicit-gregorian-band-year",
+      "integration": "separate",
+      "limit": "nominal five-year layer focus and structural links"
+    },
+    {
+      "id": "palace-combined-transit",
+      "label": "Combined annual and decade palace transit observations",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePalaceCombinedTransit"
+      ],
+      "inputScope": "natal-chart-and-single-target-instant",
+      "integration": "separate",
+      "limit": "Ipchun annual year, Gregorian decade band, structural links"
+    },
+    {
       "id": "imagery",
       "label": "Classical imagery vocabulary",
       "entrypoint": "./service",
@@ -1067,6 +1093,12 @@
     ],
     "palaceAnnualTransit": [
       "analyzePalaceAnnualTransit"
+    ],
+    "palaceDecadeTransit": [
+      "analyzePalaceDecadeTransit"
+    ],
+    "palaceCombinedTransit": [
+      "analyzePalaceCombinedTransit"
     ]
   },
   "gaps": [

@@ -105,4 +105,7 @@ export {GEUNMYOHWASIL_VERSION, GEUNMYOHWASIL_TEACHING_AGE_SCHEME, analyzeGeunmyo
 
 export {PALACE_ANNUAL_TRANSIT_VERSION, analyzePalaceAnnualTransit} from '../features/service/palace-annual-transit-v1.js';
 
+export {PALACE_DECADE_TRANSIT_VERSION, analyzePalaceDecadeTransit} from '../features/service/palace-decade-transit-v1.js';
+export {PALACE_COMBINED_TRANSIT_VERSION, analyzePalaceCombinedTransit} from '../features/service/palace-combined-transit-v1.js';
+
 export {IMAGERY_KNOWLEDGE_VERSION,IMAGERY_CONVENTION,listImageryKnowledge,getImageryKnowledge,analyzeImageryKnowledge,projectImageryKnowledge} from '../features/service/imagery-knowledge-v1.js';
