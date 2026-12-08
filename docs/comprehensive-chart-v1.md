@@ -37,4 +37,4 @@ retained verbatim for parity. Timing is exploratory, not an SLA.
 
 Validation: 24 calendar cases including partial/provisional, lunar and Tokyo,
 explicit age and temporal samples; three public-module comparisons per case,
-invalid input and no implicit target tests. CI pending.
+invalid input and no implicit target tests. [CI 47987161645](https://github.com/sngmng6506/saju-kit/actions/runs/47987161645) passed: 24 charts, 72 exact module comparisons, 6 missing-hour cases, 3 provisional cases, 8 temporal frames, 470 classical rows and 129 derived links. Median integrated 106.69 ms vs independent 173.05 ms; median paired ratio 0.62958 (37.04% lower latency in this sample). Targeted/inventory 3/3, architecture/layout 3/3 and TypeScript passed. First CI 47987084909 failed because fixture omitted mandatory timeBasis; fixture corrected without altering temporal policy. V41-1 regression 47986168241 passed. Corrected revision full regression 47987161734 pending at recording.
