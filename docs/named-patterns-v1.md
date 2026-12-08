@@ -28,4 +28,4 @@ match must not be presented as confirmed classical formation or real fortune.
 
 Validation: node --test research/semantic-interpretation/named-patterns-v1.test.mjs.
 Catalog integrity, constructed positive/negative/unknown controls and
-120 calendar charts. Executed counts pending.
+120 calendar charts. [CI 47980210727](https://github.com/sngmng6506/saju-kit/actions/runs/47980210727) passed: 1,560 pattern reviews, 257 structural hits, 3,644 resolved occurrence witnesses and 120 restricted charts; 3/3 targeted tests, architecture/layout tests and TypeScript passed. Prior V40-5 corrected full regression 47978786748 passed; full regression for this new policy remains pending.
