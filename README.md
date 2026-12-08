@@ -467,3 +467,7 @@ See [release contract and consumer guide](docs/v41-release-contract.md) for the 
 ### Extended stem perspectives (V41-4A preview)
 
 `analyzeStemPerspectives` or `projectStemPerspectives` from `saju-kit/service` expose each visible stem's relative structure, support/pressure paths and 14 relative role analogues. The latter accepts an existing comprehensive result. No new classical formation judgment. See [contract](docs/stem-perspectives-v1.md).
+
+### Stem-specific explanation evidence (V41-4B preview)
+
+`selectStemPerspectiveEvidence(comprehensiveResult,{policy:STEM_PERSPECTIVE_EVIDENCE_VERSION,referencePositions:['month']})` summarizes anchor structure and motif witness groups; optional `canonicalTopic` attaches existing topic evidence separately. Use `summarizeStemPerspectives` for an already projected stem result. See [contract](docs/stem-perspective-evidence-v1.md).

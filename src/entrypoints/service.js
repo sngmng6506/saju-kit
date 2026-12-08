@@ -66,3 +66,5 @@ export {COMPREHENSIVE_CHART_VERSION,analyzeComprehensiveChart} from '../features
 export {COMPREHENSIVE_TOPIC_VERSION,comprehensiveTopics,selectComprehensiveTopicEvidence,resolveComprehensiveTopicEvidence} from '../features/service/comprehensive-topic-v1.js';
 
 export {STEM_PERSPECTIVES_VERSION,analyzeStemPerspectives,projectStemPerspectives} from '../features/service/stem-perspectives-v1.js';
+
+export {STEM_PERSPECTIVE_EVIDENCE_VERSION,summarizeStemPerspectives,selectStemPerspectiveEvidence} from '../features/service/stem-perspective-evidence-v1.js';

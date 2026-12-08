@@ -365,6 +365,7 @@
         "SEASONAL_STEM_PATTERNS_VERSION",
         "SOURCE_EXPLANATION_VERSION",
         "STEM_PERSPECTIVES_VERSION",
+        "STEM_PERSPECTIVE_EVIDENCE_VERSION",
         "TEMPORAL_EXPLANATION_TIMELINE_VERSION",
         "TEMPORAL_EXPLANATION_VERSION",
         "UNIFIED_EVIDENCE_VERSION",
@@ -433,7 +434,9 @@
         "reviewExplanationCoverage",
         "routeExplanationQuestion",
         "selectComprehensiveTopicEvidence",
+        "selectStemPerspectiveEvidence",
         "selectUnifiedTopicEvidence",
+        "summarizeStemPerspectives",
         "unifiedExplanationTopics",
         "validateExplanationResponse"
       ]
@@ -711,7 +714,9 @@
         "validateExplanationResponse",
         "prepareInterpretation",
         "selectComprehensiveTopicEvidence",
-        "resolveComprehensiveTopicEvidence"
+        "resolveComprehensiveTopicEvidence",
+        "summarizeStemPerspectives",
+        "selectStemPerspectiveEvidence"
       ],
       "inputScope": "prepared-evidence",
       "integration": "separate",
@@ -772,7 +777,9 @@
       "resolveUnifiedEvidence",
       "selectUnifiedTopicEvidence",
       "selectComprehensiveTopicEvidence",
-      "resolveComprehensiveTopicEvidence"
+      "resolveComprehensiveTopicEvidence",
+      "summarizeStemPerspectives",
+      "selectStemPerspectiveEvidence"
     ],
     "classical": [
       "listNamedPatterns",
