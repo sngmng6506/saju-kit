@@ -20,3 +20,5 @@ export {analyzeCompoundExplanation,COMPOUND_EXPLANATION_VERSION} from '../featur
 export {analyzeDomainExplanation,DOMAIN_EXPLANATION_VERSION} from '../features/service/domain-explanation-v1.js';
 
 export {analyzeTemporalExplanation,TEMPORAL_EXPLANATION_VERSION} from '../features/service/temporal-explanation-v1.js';
+
+export {analyzeTemporalExplanationTimeline,TEMPORAL_EXPLANATION_TIMELINE_VERSION} from '../features/service/temporal-explanation-timeline-v1.js';

@@ -282,3 +282,27 @@ Dependency and alternative links reference the same candidate and row indices;
 they do not establish actual loss, replacement, efficacy or predictions.
 Non-diagnostic charts return empty temporal context. Target required.
 Preview validation pending; existing consumer pins unchanged.
+
+### Sampled temporal explanation timeline (V32)
+
+```js
+import { analyzeTemporalExplanationTimeline, TEMPORAL_EXPLANATION_TIMELINE_VERSION } from 'saju-kit/service';
+const timeline = analyzeTemporalExplanationTimeline({
+  birth: { y: 1990, m: 5, d: 15, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart', gender: '남',
+  targets: [1, 2, 6].map(m => ({y:2026,m,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'})),
+  policy: TEMPORAL_EXPLANATION_TIMELINE_VERSION
+});
+const f = timeline.frames[0];
+const packet = {...timeline.shared.packet, ...f.packet};
+const compound = f.compound ?? timeline.shared.compound;
+const domainContext = f.domainContext ?? timeline.shared.domainContext;
+```
+
+One to 120 strictly increasing target instants. Equal packet fields are
+hoisted without assuming that auxiliary context is natal-only. Each frame's
+temporalContext retains native evidence; feature rowIndex refers to that frame.
+Transitions index appeared/disappeared/retained/modified observations, domains,
+exact layer sets and rescue edges. Modified is a subset of retained.
+No continuous persistence, exact event time, efficacy or compute reduction is
+claimed. Preview validation pending.
