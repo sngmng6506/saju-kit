@@ -4,8 +4,7 @@ export function projectDomainCompound({packet,compound}){
  const base={scope:'natal-selected-ordinary-candidates',selectionAuthority:false,actualOutcome:null,limitations:['editorial-topic-associations','cross-domain-context-not-independent-plans','observed-mask-not-actual-loss','no-new-judgment']};
  if(packet.status!=='ordinary')return {...base,status:'out-of-scope',candidates:[]};
  const candidates=compound.candidates.map(c=>{
-  const routes=packet.routes.filter(r=>r.candidateId===c.candidateId).map(interpretDomainRoute);
-  if(routes.some(r=>!r))throw Error('missing domain context');
+  const routes=packet.routes.filter(r=>r.candidateId===c.candidateId).map(r=>{const mapped=interpretDomainRoute(r);if(!mapped)throw Error('missing domain context: '+r.ruleId);return mapped;});
   const index=new Map(routes.map(r=>[r.routeId,r]));
   if(index.size!==routes.length)throw Error('duplicate route identity');
   const domains={};
