@@ -205,6 +205,7 @@ export const TEST_DOMAINS=Object.freeze(Object.fromEntries(Object.entries({
     "test/palace-entry.test.mjs",
     "test/palace-changes.test.mjs",
     "test/palace-rotations.test.mjs",
+    "test/palace-pillar-periods.test.mjs",
     "test/public-types.test.mjs",
     "test/ten-god-navigation.test.mjs",
     "test/knowledge-explanation-adapter.test.mjs",

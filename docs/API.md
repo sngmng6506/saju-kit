@@ -9,6 +9,7 @@
 - [궁성 진입·전입·도입](#궁성-진입전입도입)
 - [변궁 관찰](#변궁-관찰)
 - [순전·선전 관찰](#순전선전-관찰)
+- [주운 구간 조회](#주운-구간-조회)
 - [전체 진입점](#전체-진입점)
 - [세부 계약과 기존 버전](#세부-계약과-기존-버전)
 
@@ -186,6 +187,37 @@ console.log(pair.kind, pair.grade, pair.stemSteps, pair.branchSteps); // same 1 
 - `matches`에는 두 기둥의 위치와 간지, 급수, 방향, 근거가 담깁니다. `same`은 순전, `spiral`은 선전입니다. 부호는 연주→월주→일주→시주 순서로 두 위치를 놓고 읽습니다. 양수는 간지 배열의 정방향, 음수는 역방향입니다. 서로 이웃하지 않은 기둥도 비교합니다.
 - 표에 직접 나온 24쌍과 예시 명식에서 표기 급수에 맞는 간지 쌍을 유일하게 좁힐 수 있는 경우를 각각 근거로 표시합니다. 같은 간지 쌍이 여러 위치에서 반복되면 위치별로 반환합니다. 숫자상 조건이 맞아도 확인한 표나 예시에서 뒷받침되지 않는 조합은 `unresolvedPairs`에 담습니다.
 - `listPalaceRotationSources()`는 원문 표와 예시 16건의 대조 결과를 제공합니다. 14건은 간지 쌍을 하나로 좁힐 수 있고, 순전 1급 예시 1건은 가능한 쌍이 둘, 순전 2급 예시 1건은 해당 급수의 쌍을 확인할 수 없습니다. 원문 표기를 그대로 보존합니다. 급수는 이동 단계이며, 작용 강도나 개인의 결과를 뜻하지 않습니다. [예시 명식과 급수 표기](https://nangwol.com/post/3102)
+
+### 주운 구간 조회
+
+`analyzePalacePillarPeriods`는 낭월의 주운 구분에 따라 연주·월주·일주·시주와 각 기둥의 궁·십성을 보여주는 preview API입니다. 기존 종합 명식은 `projectPalacePillarPeriods(result, options)`로 재사용합니다. 출생 정보 없이 구간 정의만 필요하면 `listPalacePillarPeriods()`를 사용합니다. [주운의 원리](https://nangwol.com/post/3126)
+
+```js
+import {
+  analyzePalacePillarPeriods, PALACE_PILLAR_PERIODS_VERSION, PALACE_STARS_CONVENTION,
+} from 'saju-kit/service';
+
+const result = analyzePalacePillarPeriods({
+  policy: PALACE_PILLAR_PERIODS_VERSION,
+  convention: PALACE_STARS_CONVENTION,
+  birth: { y: 2000, m: 2, d: 9, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart',
+  age: 32,
+});
+console.log(result.focus.status, result.focus.candidates.map(row => row.position).join(' '));
+// approximate-boundary month day
+```
+
+| 주운 | 원문이 제시한 시기 |
+| --- | --- |
+| 연주운 | 출생~16세 전후. [연주운](https://nangwol.com/post/3128) |
+| 월주운 | 16세 전후~32세 전후. [월주운](https://nangwol.com/post/3129) |
+| 일주운 | 32세 전후~48세 전후. [일주운](https://nangwol.com/post/3130) |
+| 시주운 | 48세 전후~노년. [시주운](https://nangwol.com/post/3131) |
+
+`phases`는 네 구간 전체입니다. 원문은 구간 길이를 유연하게 다룹니다. `focus`는 기본 표의 숫자를 기준으로 찾아주는 안내이며, 개인별 전환 시점을 계산하지 않습니다. 호출자가 넣은 `age`는 0 이상의 수이고 소수도 허용합니다. 16·32·48에서는 양쪽 기둥을 반환합니다. 나이를 생략하면 `focus`가 `null`입니다. [구간 변동에 관한 원문](https://nangwol.com/post/3127)
+
+생시 미상인 시주운은 구간과 궁 이름을 표시하고, 간지·십신은 자료 부족으로 남습니다. 잠정 명식에서는 구간 자체만 조회할 수 있습니다. 주운의 나이 기준과 대운·세운의 계산은 각각 독립적으로 유지합니다.
 
 ## 전체 진입점
 

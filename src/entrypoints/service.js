@@ -86,3 +86,5 @@ export {PALACE_ENTRY_VERSION, analyzePalaceEntry, projectPalaceEntry, listPalace
 export {PALACE_CHANGES_VERSION, analyzePalaceChanges, projectPalaceChanges} from '../features/service/palace-changes-v1.js';
 
 export {PALACE_ROTATIONS_VERSION, analyzePalaceRotations, projectPalaceRotations, listPalaceRotationSources} from '../features/service/palace-rotations-v1.js';
+
+export {PALACE_PILLAR_PERIODS_VERSION, analyzePalacePillarPeriods, projectPalacePillarPeriods, listPalacePillarPeriods} from '../features/service/palace-pillar-periods-v1.js';

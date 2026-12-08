@@ -362,6 +362,7 @@
         "PALACE_CHANGES_VERSION",
         "PALACE_ENTRY_VERSION",
         "PALACE_EXPLANATION_VERSION",
+        "PALACE_PILLAR_PERIODS_VERSION",
         "PALACE_ROTATIONS_VERSION",
         "PALACE_STARS_CONVENTION",
         "PALACE_STARS_VERSION",
@@ -408,6 +409,7 @@
         "analyzePalaceChanges",
         "analyzePalaceEntry",
         "analyzePalaceExplanation",
+        "analyzePalacePillarPeriods",
         "analyzePalaceRotations",
         "analyzePalaceStarKnowledge",
         "analyzePalaceStars",
@@ -445,6 +447,7 @@
         "listFunctionalPatterns",
         "listNamedPatterns",
         "listPalaceEntrySituations",
+        "listPalacePillarPeriods",
         "listPalaceRotationSources",
         "listPalaceStarDefinitions",
         "listPalaceStarKnowledge",
@@ -460,6 +463,7 @@
         "projectIntegratedPerspectives",
         "projectPalaceChanges",
         "projectPalaceEntry",
+        "projectPalacePillarPeriods",
         "projectPalaceRotations",
         "projectPalaceStarKnowledge",
         "projectPalaceStars",
@@ -814,6 +818,19 @@
       "inputScope": "natal-chart",
       "integration": "separate",
       "limit": "printed pairs and unambiguous example pairs only, no effect or disposition inference"
+    },
+    {
+      "id": "palace-pillar-periods",
+      "label": "Palace pillar period observations",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePalacePillarPeriods",
+        "projectPalacePillarPeriods",
+        "listPalacePillarPeriods"
+      ],
+      "inputScope": "natal-chart-and-optional-explicit-age",
+      "integration": "separate",
+      "limit": "nominal approximation only, no exact transition or combination with other luck systems"
     }
   ],
   "serviceFunctionGroups": {
@@ -923,6 +940,11 @@
       "analyzePalaceRotations",
       "projectPalaceRotations",
       "listPalaceRotationSources"
+    ],
+    "palacePillarPeriods": [
+      "analyzePalacePillarPeriods",
+      "projectPalacePillarPeriods",
+      "listPalacePillarPeriods"
     ]
   },
   "gaps": [

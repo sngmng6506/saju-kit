@@ -394,3 +394,6 @@ export type { PalaceChange, PalaceChangeReview, PalaceChangesOptions, PalaceChan
 
 export {PALACE_ROTATIONS_VERSION, analyzePalaceRotations, projectPalaceRotations, listPalaceRotationSources} from './palace-rotations.js';
 export type { PalaceRotationOptions, PalaceRotationSources, PalaceRotationsResult } from './palace-rotations.js';
+
+export {PALACE_PILLAR_PERIODS_VERSION, analyzePalacePillarPeriods, projectPalacePillarPeriods, listPalacePillarPeriods} from './palace-pillar-periods.js';
+export type { PalacePillarPeriod, PalacePillarPeriodObservation, PalacePillarPeriodsOptions, PalacePillarPeriodsResult } from './palace-pillar-periods.js';
