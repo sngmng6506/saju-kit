@@ -34,4 +34,4 @@ religion, health, actual outcome, score, or efficacy inference.
 Tests: all 80 cells, 96 calendar charts, exact actor/force/interaction/route
 parity, source-vs-editorial distinction, selected palaces, missing hour
 and provisional gate. Coverage counts are not empirical validation.
-CI pending.
+[CI 47992505940](https://github.com/sngmng6506/saju-kit/actions/runs/47992505940) passed: 96 charts (8 missing-hour), 752 available palace cells, 1,416 exact occupant and force bindings, 7,093 native directed edges, 554 formation contacts, 422 disruption contacts, 326 exact native participant-route links, 143 candidate route rows retained (all opposed/unresolved/conflicting in this sample), 88 subject correspondence differences. All 80 catalog cells observed. Targeted/inventory 7/7, architecture/layout 3/3 and TypeScript passed. Public inventory 12 entrypoints, 335 distinct symbols, 71 service functions. V42-1 full regression 47991650260 success. V42-2 full regression 47992505804 and release audit 47992506075 pending at recording. No cell-level author attribution or empirical trait validation; selected palace does not imply whole-chart evidence is absent.
