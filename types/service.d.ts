@@ -289,3 +289,8 @@ export function analyzeClassicalPatterns(input:ClassicalPatternInput&{format:'fu
 export function analyzeClassicalPatterns(input:ClassicalPatternInput&{format?:'compact'}):ClassicalCompactResult;
 export function analyzeClassicalPatterns(input:ClassicalPatternInput):ClassicalFullResult|ClassicalCompactResult;
 export function expandClassicalPatterns(result:ClassicalFullResult|ClassicalCompactResult):ClassicalFullResult;
+
+export const COMPREHENSIVE_CHART_VERSION:'comprehensive-chart-v1-preview';
+export interface ComprehensiveChartInput {birth:BirthInput;birthBasis:BirthBasis;policy:typeof COMPREHENSIVE_CHART_VERSION;targets?:TemporalInstant[];cycleTarget?:TemporalInstant;age?:number;gender?:Gender;kinshipConvention?:KinshipConvention;referencePositions?:ReferencePosition[];referenceDetail?:ReferenceDetail;classicalFormat?:'compact'|'full';includeNonMatches?:boolean}
+export interface ComprehensiveChartResult {version:typeof COMPREHENSIVE_CHART_VERSION;status:'restricted'|'partial'|'diagnostic';birthBasis:BirthBasis;completeHour:boolean;modules:{unified:UnifiedExplanationResult;cycles:AuxiliaryCyclesResult;classicalPatterns:ClassicalFullResult|ClassicalCompactResult};moduleStatuses:{unified:string;cycles:string;classicalPatterns:string};requested:{temporalFrames:number;minorLuck:boolean;cycleTarget:boolean};selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+export function analyzeComprehensiveChart(input:ComprehensiveChartInput):ComprehensiveChartResult;

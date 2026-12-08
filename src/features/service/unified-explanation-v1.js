@@ -1,3 +1,4 @@
+import {analyzeNatalStructure} from '../../core/natal.js';
 import {SajuError} from '../../core/error.js';
 import {buildPerspectiveSynthesisExplanation,PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION} from './perspective-synthesis-explanation-v1.js';
 import {buildTemporalTimeline,TEMPORAL_EXPLANATION_TIMELINE_VERSION} from './temporal-explanation-timeline-v1.js';
@@ -14,7 +15,7 @@ export function buildUnifiedExplanation(input,reuse,sharedPreparation=null){
  const {targets,...options}=input;
  const prepared=sharedPreparation??(reuse&&targets!==undefined?prepareChartKnowledge({...options,policy:CHART_KNOWLEDGE_VERSION},{captureMethods:true,captureCompound:true}):null);
  const natal=buildPerspectiveSynthesisExplanation({...options,policy:PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION},prepared);
- const chart=analyzeChartService({birth:input.birth,birthBasis:input.birthBasis,include:['structure'],policy:CHART_SERVICE_VERSION});
+ const chart=prepared?{pillars:structuredClone(prepared.saju.pillars),completeHour:prepared.saju.pillars.hour!==null,modules:{structure:analyzeNatalStructure({saju:prepared.saju})}}:analyzeChartService({birth:input.birth,birthBasis:input.birthBasis,include:['structure'],policy:CHART_SERVICE_VERSION});
  const temporal=targets===undefined?null:buildTemporalTimeline({...options,targets,policy:TEMPORAL_EXPLANATION_TIMELINE_VERSION},true,prepared);
  const natalReferences={packet:[],sections:[]};
  if(temporal){

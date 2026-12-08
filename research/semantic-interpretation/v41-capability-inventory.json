@@ -335,6 +335,7 @@
         "CHART_SERVICE_VERSION",
         "CLASSICAL_PATTERNS_VERSION",
         "COMPOUND_EXPLANATION_VERSION",
+        "COMPREHENSIVE_CHART_VERSION",
         "DETAIL_CATALOG_VERSION",
         "DOMAIN_EXPLANATION_VERSION",
         "EXPLANATION_CONTRACT_VERSION",
@@ -374,6 +375,7 @@
         "analyzeChartService",
         "analyzeClassicalPatterns",
         "analyzeCompoundExplanation",
+        "analyzeComprehensiveChart",
         "analyzeDomainExplanation",
         "analyzeFlowExplanation",
         "analyzeFocusedExplanation",
@@ -522,7 +524,8 @@
       "entrypoint": "./service",
       "apis": [
         "analyzeUnifiedExplanation",
-        "restoreUnifiedTemporal"
+        "restoreUnifiedTemporal",
+        "analyzeComprehensiveChart"
       ],
       "inputScope": "natal-with-optional-targets",
       "integration": "core",
@@ -741,7 +744,8 @@
       "restoreUnifiedTemporal",
       "analyzeFlowExplanation",
       "analyzePalaceExplanation",
-      "analyzeSourceExplanation"
+      "analyzeSourceExplanation",
+      "analyzeComprehensiveChart"
     ],
     "orchestration": [
       "routeExplanationQuestion",
@@ -777,8 +781,8 @@
   "gaps": [
     {
       "id": "integration",
-      "status": "required",
-      "detail": "Unified explanation, auxiliary cycles and classical patterns not yet exposed through one shared prepared chart."
+      "status": "implemented-pending-release-gate",
+      "detail": "Comprehensive single-chart composition implemented in V41-2; parity and final release gates apply."
     },
     {
       "id": "evidence-packet",

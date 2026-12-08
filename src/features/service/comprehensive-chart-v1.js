@@ -1,0 +1,37 @@
+import {SajuError} from '../../core/error.js';
+import {prepareChartKnowledge,CHART_KNOWLEDGE_VERSION} from '../interpretation/chart-knowledge-v12.js';
+import {buildUnifiedExplanation,UNIFIED_EXPLANATION_VERSION} from './unified-explanation-v1.js';
+import {projectAuxiliaryCycles} from '../auxiliary/auxiliary-cycles-v1.js';
+import {projectClassicalPatterns} from '../auxiliary/classical-patterns-v1.js';
+
+export const COMPREHENSIVE_CHART_VERSION='comprehensive-chart-v1-preview';
+const positions=['year','month','day','hour'];
+const validTarget=t=>t!==null&&typeof t==='object'&&!Array.isArray(t);
+const invalid=()=>new SajuError('comprehensive-chart-input','종합 명식 정책, 출생 근거 및 선택 분석 조건을 확인해 주세요.');
+export function analyzeComprehensiveChart(input){
+ if(!input||input.policy!==COMPREHENSIVE_CHART_VERSION||!validTarget(input.birth)||!['verified-chart','provisional-chart'].includes(input.birthBasis)||
+ input.target!==undefined||(input.targets!==undefined&&(!Array.isArray(input.targets)||input.targets.length<1||input.targets.length>120||input.targets.some(t=>!validTarget(t))))||
+ (input.cycleTarget!==undefined&&!validTarget(input.cycleTarget))||
+ (input.age!==undefined&&(!Number.isInteger(input.age)||input.age<1||input.age>120))||
+ (input.gender!==undefined&&!['남','여'].includes(input.gender))||
+ (input.referencePositions!==undefined&&(!Array.isArray(input.referencePositions)||!input.referencePositions.length||new Set(input.referencePositions).size!==input.referencePositions.length||input.referencePositions.some(p=>!positions.includes(p))))||
+ (input.referenceDetail!==undefined&&!['summary','full'].includes(input.referenceDetail))||
+ (input.kinshipConvention!==undefined&&!['classical-male-chart','classical-female-chart'].includes(input.kinshipConvention))||
+ (input.classicalFormat!==undefined&&!['compact','full'].includes(input.classicalFormat))||
+ (input.includeNonMatches!==undefined&&typeof input.includeNonMatches!=='boolean'))throw invalid();
+ // Accept only supported options; callers cannot supply evidence or prepared charts.
+ const {birth,birthBasis,targets,cycleTarget,age,gender,kinshipConvention,referencePositions,referenceDetail,classicalFormat,includeNonMatches}=input;
+ const options={birth,birthBasis,gender,kinshipConvention,convention:kinshipConvention,referencePositions,referenceDetail};
+ const prepared=prepareChartKnowledge({...options,policy:CHART_KNOWLEDGE_VERSION},{captureMethods:true,captureCompound:true});
+ const unified=buildUnifiedExplanation({...options,targets,policy:UNIFIED_EXPLANATION_VERSION},true,prepared);
+ const cycles=projectAuxiliaryCycles(prepared.saju,{birth,birthBasis,age,gender,target:cycleTarget});
+ const classicalPatterns=projectClassicalPatterns(prepared,{birthBasis,format:classicalFormat,includeNonMatches});
+ const status=birthBasis==='provisional-chart'?'restricted':!unified.chart.completeHour||cycles.status==='partial'||classicalPatterns.status==='partial'?'partial':'diagnostic';
+ if(unified.chart.completeHour!==cycles.completeHour||cycles.completeHour!==classicalPatterns.completeHour)throw Error('comprehensive chart scope mismatch');
+ return {version:COMPREHENSIVE_CHART_VERSION,status,birthBasis,completeHour:unified.chart.completeHour,
+  modules:{unified,cycles,classicalPatterns},
+  moduleStatuses:{unified:unified.natal.packet.status,cycles:cycles.status,classicalPatterns:classicalPatterns.status},
+  requested:{temporalFrames:targets?.length??0,minorLuck:age!==undefined,cycleTarget:cycleTarget!==undefined},
+  selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,
+  limitations:['one-request-local-native-preparation','module-statuses-not-a-single-judgment','shared-observations-not-independent-confirmation','neutral-chart-retained-on-provisional-basis','no-implicit-age-gender-or-target','derived-pillar-not-natal-anchor','no-event-prediction']};
+}

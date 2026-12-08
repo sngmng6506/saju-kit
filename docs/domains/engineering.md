@@ -42,6 +42,7 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 
 ## Interpretation and service contracts
 
+- [comprehensive-chart-v1.md](../comprehensive-chart-v1.md)
 - [v41-integration-scope.md](../v41-integration-scope.md)
 
 - [knowledge-navigation-v27.md](../knowledge-navigation-v27.md)

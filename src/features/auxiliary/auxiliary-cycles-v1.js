@@ -17,7 +17,11 @@ export function analyzeAuxiliaryCycles(input){
  (input.gender!==undefined&&!['남','여'].includes(input.gender))||
  (input.age!==undefined&&(!Number.isInteger(input.age)||input.age<1||input.age>120)))
   throw new SajuError('auxiliary-cycles-input','보조 명리 정책, 출생 근거, 선택적 연령 및 성별 관례를 확인해 주세요.');
- const chart=getSaju(input.birth),p=chart.pillars;
+ return projectAuxiliaryCycles(getSaju(input.birth),input);
+}
+// Trusted request-local chart. Public boundary validates options before projection.
+export function projectAuxiliaryCycles(chart,input){
+ const p=chart.pillars;
  const nayinTaiyuan=projectNayinTaiyuan(chart,input),minggongShengong=projectMinggongShengong(chart,input);
  const minorLuck=input.age===undefined?null:projectMinorLuck(chart,input);
  const gongmang=projectMultiGongmang(chart,input);

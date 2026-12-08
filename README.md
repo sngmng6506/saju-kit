@@ -451,3 +451,7 @@ No prompt or semantic validation; preview audit pending.
 ### Integrated classical patterns (V40-11 preview)
 
 `analyzeClassicalPatterns({birth,birthBasis,policy:CLASSICAL_PATTERNS_VERSION})` from `saju-kit/service` returns all four named-pattern screens and their literature context, using shared request-local natal preparation. Default compact output is losslessly expandable via `expandClassicalPatterns(result)`; `format:'full'` exposes exact original analysis rows. See [contract](docs/classical-patterns-v1.md).
+
+### Comprehensive single-chart analysis (V41-2 preview)
+
+`analyzeComprehensiveChart({birth,birthBasis,policy:COMPREHENSIVE_CHART_VERSION})` from `saju-kit/service` composes unified explanation, auxiliary cycles and classical patterns with shared natal preparation. Optional `targets`, `cycleTarget` and `age` are explicit. See [contract](docs/comprehensive-chart-v1.md).
