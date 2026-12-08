@@ -148,3 +148,5 @@ export {DYNAMIC_SYNTHESIS_VERSION,analyzeDynamicSynthesis,selectDynamicEvidence}
 export {FLOW_ORIENTATION_VERSION,FLOW_ORIENTATION_CONVENTION,analyzeFlowOrientation} from '../features/service/flow-orientation-v1.js';
 
 export {FLOW_BOTTLENECK_VERSION,analyzeFlowBottleneck} from '../features/service/flow-bottleneck-v1.js';
+
+export {FLOW_CONFLICT_VERSION,analyzeFlowConflict} from '../features/service/flow-conflict-v1.js';

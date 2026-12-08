@@ -356,6 +356,7 @@
         "EXPLANATION_REPAIR_VERSION",
         "EXPLANATION_SESSION_VERSION",
         "FLOW_BOTTLENECK_VERSION",
+        "FLOW_CONFLICT_VERSION",
         "FLOW_EXPLANATION_VERSION",
         "FLOW_ORIENTATION_CONVENTION",
         "FLOW_ORIENTATION_VERSION",
@@ -440,6 +441,7 @@
         "analyzeDynamicSynthesis",
         "analyzeDynamicTiming",
         "analyzeFlowBottleneck",
+        "analyzeFlowConflict",
         "analyzeFlowExplanation",
         "analyzeFlowOrientation",
         "analyzeFocusedExplanation",
@@ -1086,7 +1088,8 @@
       "entrypoint": "./service",
       "apis": [
         "analyzeFlowOrientation",
-        "analyzeFlowBottleneck"
+        "analyzeFlowBottleneck",
+        "analyzeFlowConflict"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1202,7 +1205,8 @@
       "analyzeDynamicSynthesis",
       "selectDynamicEvidence",
       "analyzeFlowOrientation",
-      "analyzeFlowBottleneck"
+      "analyzeFlowBottleneck",
+      "analyzeFlowConflict"
     ],
     "orchestration": [
       "routeExplanationQuestion",
