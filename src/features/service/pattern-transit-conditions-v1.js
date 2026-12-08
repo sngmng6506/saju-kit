@@ -2,7 +2,8 @@ import {getSaju} from '../../core/calendar.js';
 import {SajuError} from '../../core/error.js';
 import {minimalLayerSets} from '../reference/reference-transit-joint-v1.js';
 import {stemInfo,elementRelation} from '../../core/elements.js';
-import {stemCombination} from '../../core/relations.js';
+import {stemCombination,analyzeBranchGroups,branchPairRelations} from '../../core/relations.js';
+import {patternFamily} from '../pattern/candidate-source.js';
 import {tenGodForStem} from '../../core/natal.js';
 import {analyzePatternPolicy} from '../pattern/pipeline.js';
 import {outcomeRules,OUTCOME_SOURCE} from '../pattern/outcome-rules.js';
@@ -66,6 +67,56 @@ function assessConditions(rules,routeReviews,available,complete,natalComplete){
  rescuedNatalThreatIds,exposedNatalRouteIds,
  coverageScope:'fixed-natal-candidate-structural-rules',actualFormation:null,actualDamage:null,actualRescue:null,actualPatternChange:null};
 }
+// Arrival hypotheses do not add a fifth natal pillar or replace monthly command.
+function observeChangeCandidates(chart,selection,frame,complete){
+ const source='https://donglishuzhai.net/chapter/3739.html';
+ const natal=Object.entries(chart.pillars).filter(([,p])=>p).map(([id,pillar])=>({id,pillar,scope:'natal'}));
+ const transit=frame.layers.filter(l=>l.pillar).map(l=>({id:l.id,pillar:l.pillar,scope:'transit'}));
+ const slots=[...natal,...transit],day=chart.pillars.day.stem,month=chart.pillars.month.branch;
+ const visible=slots.filter(s=>s.id!=='day');
+ const principal=selection.candidates.find(c=>c.kind==='month-principal');
+ const natalFamilies=unique(selection.candidates.flatMap(c=>c.family?[c.family]:[]));
+ const natalGroups=analyzeBranchGroups(natal.map(s=>s.pillar.branch));
+ const sameGroup=(a,b)=>a.type===b.type&&key(a.members)===key(b.members);
+ const dependency=sets=>minimalLayerSets(sets);
+ const rows=[];
+ const candidate=(id,kind,stems,sets,extra)=>{
+ const tenGods=stems.map(s=>tenGodForStem(day,s)),families=unique(tenGods.map(patternFamily));
+ rows.push({id,kind,stems,tenGods,families,principalFamily:principal?.family??null,
+ competingFamilies:families.filter(f=>f!==principal?.family),familiesNotInNatalCandidates:families.filter(f=>!natalFamilies.includes(f)),
+ minimalLayerSets:dependency(sets),...extra,selected:false,actualPatternChange:null});
+ };
+ for(const hidden of selection.monthHidden){
+ const arrivals=transit.filter(s=>s.pillar.stem===hidden.stem);
+ if(!arrivals.length)continue;
+ const natalVisible=visible.filter(s=>s.scope==='natal'&&s.pillar.stem===hidden.stem).map(s=>s.id);
+ const stemContacts=arrivals.flatMap(a=>slots.filter(s=>s.id!==a.id&&stemCombination(a.pillar.stem,s.pillar.stem)).map(s=>({arrivalLayer:a.id,otherSlot:s.id})));
+ candidate(key(['month-hidden-arrival',hidden.stem]),'month-hidden-arrival',[hidden.stem],arrivals.map(a=>[a.id]),{
+ natalVisibleSlots:natalVisible,arrivalLayers:arrivals.map(a=>a.id),baselineProjection:natalVisible.length?'already-projected':chart.pillars.hour?'not-projected':'unknown',
+ hiddenRole:hidden.role,group:null,stemCombinationContacts:stemContacts});
+ }
+ const elementStems={wood:['갑','을'],fire:['병','정'],earth:['무','기'],metal:['경','신'],water:['임','계']};
+ for(const g of analyzeBranchGroups(slots.map(s=>s.pillar.branch)).filter(g=>g.members.includes(month))){
+ const existing=natalGroups.some(n=>sameGroup(g,n));
+ // Fix the natal month occurrence; alternatives for remaining members are actual slots.
+ const witnesses=g.members.filter(b=>b!==month).reduce((ws,b)=>ws.flatMap(w=>slots.filter(s=>s.pillar.branch===b).map(s=>[...w,s])),[[]]);
+ const groupSets=dependency(witnesses.map(w=>w.filter(s=>s.scope==='transit').map(s=>s.id)));
+ const matching=elementStems[g.associatedElement];
+ const natalVisible=visible.filter(s=>s.scope==='natal'&&matching.includes(s.pillar.stem));
+ const arriving=transit.filter(s=>matching.includes(s.pillar.stem));
+ if(existing&&!arriving.length)continue;
+ const group={type:g.type,members:g.members,element:g.associatedElement,natalComplete:existing,
+ minimalLayerSets:groupSets,occurrenceSlots:slots.filter(s=>g.members.includes(s.pillar.branch)).map(s=>s.id),transformationConfirmed:null};
+ candidate(key(['month-group',g.type,g.members]),existing?'month-group-projection-arrival':'month-group-completion',matching,
+ existing?arriving.map(a=>[a.id]):groupSets,{
+ natalVisibleSlots:natalVisible.map(s=>s.id),arrivalLayers:arriving.map(s=>s.id),baselineProjection:natalVisible.length?'already-projected':chart.pillars.hour?'not-projected':'unknown',hiddenRole:null,group,
+ stemCombinationContacts:arriving.flatMap(a=>slots.filter(s=>s.id!==a.id&&stemCombination(a.pillar.stem,s.pillar.stem)).map(s=>({arrivalLayer:a.id,otherSlot:s.id})))});
+ }
+ // Contacts are evidence to review, not a veto or proof of preservation.
+ const relevant=new Set(['month',...rows.flatMap(r=>r.group?.occurrenceSlots??[])]);
+ const branchClashes=slots.flatMap((a,i)=>slots.slice(i+1).filter(b=>(relevant.has(a.id)||relevant.has(b.id))&&branchPairRelations(a.pillar.branch,b.pillar.branch).some(s=>s.type==='branch.clash')).map(b=>({slots:[a.id,b.id],requiredTransitLayers:[a,b].filter(s=>s.scope==='transit').map(s=>s.id)})));
+ return {source,status:complete?'diagnostic':'partial',candidates:rows,branchClashes,selectionAuthority:false,actualPatternChange:null};
+}
 function enumerate(rules,actors,anchors,day,available,complete){
  const byId=new Map(actors.map(a=>[a.id,a]));
  const visible=actors.filter(a=>a.layer==='visible'&&!a.dayReference);
@@ -101,7 +152,7 @@ export function analyzePatternTransitConditions(input){
  const temporal=analyzeDynamicContacts({...input,policy:DYNAMIC_CONTACT_VERSION,convention:DYNAMIC_CONTACT_CONVENTION});
  const prior=analyzePatternPolicy({saju:chart,birthBasis:input.birthBasis,policy:'pattern-useful-element-v10'},10);
  const base={version:PATTERN_TRANSIT_CONDITIONS_VERSION,source:OUTCOME_SOURCE,status:temporal.status,completeHour:prior.completeHour,transitLayers:temporal.transitLayers,selectionAuthority:false,actualPatternChange:null,formed:null,broken:null,rescued:null,actualOutcome:null,limitations:['existing-structural-rule-registry-only','natal-anchors-fixed','visible-arrivals-only','transit-hidden-stems-not-role-participants','no-transit-strength-or-combination-effect','new-witness-not-effective-formation','no-new-family-selection','missing-layer-not-absence']};
- if(!prior.selection)return {...base,candidates:[],natalActors:[],frames:temporal.frames.map(f=>({target:f.target,status:f.status,layers:f.layers,missingLayers:f.missingLayers,arrivals:[],candidates:[],exposure:[],actualOutcome:null}))};
+ if(!prior.selection)return {...base,candidates:[],natalActors:[],frames:temporal.frames.map(f=>({target:f.target,status:f.status,layers:f.layers,missingLayers:f.missingLayers,arrivals:[],candidates:[],exposure:[],changeReview:null,actualOutcome:null}))};
  const natalActors=prior.routeReview.occurrences.map(a=>({id:a.id,position:a.position,layer:a.layer,stem:a.stem,element:a.element,tenGod:a.tenGod,dayReference:a.dayReference,scope:'natal',transitLayer:null,rootPositions:a.layer==='visible'?unique(a.roots.map(r=>r.position)):[a.position]}));
  const byId=new Map(natalActors.map(a=>[a.id,a])),day=byId.get('visible:day');
  const candidates=prior.selection.candidates.flatMap(c=>{
@@ -135,7 +186,7 @@ export function analyzePatternTransitConditions(input){
  const routeReviews=reviewRouteExposure(rules,exposure,complete);
  return {candidateId:c.candidateId,family:c.family,anchorIds:c.anchorIds,rules,routeReviews,conditionAssessment:assessConditions(rules,routeReviews,available,complete,prior.completeHour),formationCandidateRuleIds:rules.filter(r=>r.kind==='support'&&r.newWitnessIds.length).map(r=>r.ruleId),damageCandidateRuleIds:rules.filter(r=>r.kind==='damage'&&r.newWitnessIds.length).map(r=>r.ruleId),rescueCandidateRuleIds:rules.filter(r=>r.kind==='rescue'&&r.newWitnessIds.length).map(r=>r.ruleId),actualOutcome:null};
  });
- return {target:f.target,status:f.status,layers:f.layers,missingLayers:f.missingLayers,arrivals,candidates:reviews,exposure,actualOutcome:null};
+ return {target:f.target,status:f.status,layers:f.layers,missingLayers:f.missingLayers,arrivals,candidates:reviews,exposure,changeReview:f.status==='unavailable'?null:observeChangeCandidates(chart,prior.selection,f,complete),actualOutcome:null};
  });
  return {...base,natalActors,candidates,frames};
 }

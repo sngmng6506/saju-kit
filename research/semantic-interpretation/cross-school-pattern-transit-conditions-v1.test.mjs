@@ -117,3 +117,35 @@ test('conditional formation and rescue coverage: each threat and all available-l
  }
  assert.ok(reviewed>0&&threats>0&&partial>0);
 });
+
+test('arrival change hypotheses use actual month projections and complete month groups',async()=>{
+ const {getSaju}=await import('../../src/core/calendar.js');
+ const {getHiddenStems}=await import('../../src/core/hidden-stems.js');
+ const {analyzeBranchGroups}=await import('../../src/core/relations.js');
+ let projections=0,groups=0;
+ for(let i=0;i<48;i++){
+ const birth={y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0};
+ const r=analyzePatternTransitConditions({...opts,birth,transitLayers:['daeun','seun','wolun','ilun'],gender:'남'});
+ const p=getSaju(birth).pillars,f=r.frames[0],v=f.changeReview;
+ const layers=f.layers.filter(l=>l.pillar),natal=Object.values(p).filter(Boolean),natalBranches=natal.map(q=>q.branch);
+ const available=layers.map(l=>l.id),subsets=Array.from({length:2**available.length},(_,m)=>available.filter((_,j)=>m&(1<<j)));
+ const expected=getHiddenStems(p.month.branch).filter(h=>layers.some(l=>l.pillar.stem===h.stem)).map(h=>h.stem).sort();
+ assert.deepEqual(v.candidates.filter(c=>c.kind==='month-hidden-arrival').flatMap(c=>c.stems).sort(),expected);
+ for(const c of v.candidates){
+ assert.equal(c.selected,false);assert.equal(c.actualPatternChange,null);
+ assert.ok(c.minimalLayerSets.every(s=>s.length&&s.every(l=>available.includes(l))));
+ if(c.kind==='month-hidden-arrival'){projections++;continue;}
+ groups++;
+ const g=c.group,exists=s=>analyzeBranchGroups([...natalBranches,...layers.filter(l=>s.includes(l.id)).map(l=>l.pillar.branch)]).some(x=>x.type===g.type&&JSON.stringify(x.members)===JSON.stringify(g.members));
+ assert.ok(g.members.includes(p.month.branch));assert.equal(g.natalComplete,exists([]));assert.equal(g.transformationConfirmed,null);
+ const subset=(a,b)=>a.every(l=>b.includes(l));
+ const feasible=subsets.filter(exists),min=feasible.filter(s=>!feasible.some(t=>t.length<s.length&&subset(t,s)));
+ const norm=xs=>xs.map(s=>JSON.stringify([...s].sort())).sort();
+ assert.deepEqual(norm(g.minimalLayerSets),norm(min));
+ if(!g.natalComplete)assert.deepEqual(norm(c.minimalLayerSets),norm(min));
+ }
+ }
+ assert.ok(projections>0&&groups>0);
+ const q=analyzePatternTransitConditions({...opts,birthBasis:'provisional-chart',birth:{y:1990,m:3,d:15,hh:12,mm:0}});
+ assert.equal(q.frames[0].changeReview,null);
+});
