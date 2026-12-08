@@ -345,6 +345,7 @@
         "CROSS_SCHOOL_IDENTITY_VERSION",
         "CROSS_SCHOOL_REVIEW_VERSION",
         "CROSS_SCHOOL_SYMBOLIC_VERSION",
+        "CROSS_SCHOOL_TIMELINE_VERSION",
         "DETAIL_CATALOG_VERSION",
         "DOMAIN_EXPLANATION_VERSION",
         "DYNAMIC_CONTACT_CONVENTION",
@@ -446,6 +447,7 @@
         "analyzeCrossSchoolIdentity",
         "analyzeCrossSchoolReview",
         "analyzeCrossSchoolSymbolic",
+        "analyzeCrossSchoolTimeline",
         "analyzeDomainExplanation",
         "analyzeDynamicContacts",
         "analyzeDynamicJoint",
@@ -1154,7 +1156,8 @@
         "analyzeCrossSchoolAction",
         "analyzeCrossSchoolSymbolic",
         "analyzeCrossSchoolReview",
-        "reviewCrossSchoolSelection"
+        "reviewCrossSchoolSelection",
+        "analyzeCrossSchoolTimeline"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
@@ -1281,7 +1284,8 @@
       "analyzeCrossSchoolAction",
       "analyzeCrossSchoolSymbolic",
       "analyzeCrossSchoolReview",
-      "reviewCrossSchoolSelection"
+      "reviewCrossSchoolSelection",
+      "analyzeCrossSchoolTimeline"
     ],
     "orchestration": [
       "routeExplanationQuestion",

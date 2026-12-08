@@ -166,3 +166,5 @@ export {CROSS_SCHOOL_ACTION_VERSION,analyzeCrossSchoolAction} from '../features/
 export {CROSS_SCHOOL_SYMBOLIC_VERSION,analyzeCrossSchoolSymbolic} from '../features/service/cross-school-symbolic-v1.js';
 
 export {CROSS_SCHOOL_REVIEW_VERSION,analyzeCrossSchoolReview,reviewCrossSchoolSelection} from '../features/service/cross-school-review-v1.js';
+
+export {CROSS_SCHOOL_TIMELINE_VERSION,analyzeCrossSchoolTimeline} from '../features/service/cross-school-timeline-v1.js';
