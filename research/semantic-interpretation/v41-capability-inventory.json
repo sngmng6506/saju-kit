@@ -356,6 +356,7 @@
         "INTERPRETATION_SYNTHESIS_SERVICE_VERSION",
         "MANGPAI_CONVENTION",
         "MANGPAI_FOUNDATION_VERSION",
+        "MANGPAI_WORK_VERSION",
         "MINGGONG_SHENGONG_VERSION",
         "MINOR_LUCK_VERSION",
         "MULTI_GONGMANG_VERSION",
@@ -401,6 +402,7 @@
         "analyzeIntegratedPerspectives",
         "analyzeInterpretationSynthesisService",
         "analyzeMangpaiFoundation",
+        "analyzeMangpaiWork",
         "analyzeMinggongShengong",
         "analyzeMinorLuck",
         "analyzeMultiGongmang",
@@ -443,6 +445,7 @@
         "listBodyUseContexts",
         "listDetailConcepts",
         "listFunctionalPatterns",
+        "listMangpaiWorkTemplates",
         "listNamedPatterns",
         "listPalaceStarDefinitions",
         "listPalaceStarKnowledge",
@@ -457,6 +460,7 @@
         "projectBodyUseReview",
         "projectIntegratedPerspectives",
         "projectMangpaiFoundation",
+        "projectMangpaiWork",
         "projectPalaceStarKnowledge",
         "projectPalaceStars",
         "projectStemPerspectives",
@@ -464,6 +468,7 @@
         "resolveUnifiedEvidence",
         "restoreUnifiedTemporal",
         "reviewExplanationCoverage",
+        "reviewMangpaiWorkSelection",
         "routeExplanationQuestion",
         "selectComprehensiveTopicEvidence",
         "selectIntegratedActorEvidence",
@@ -781,11 +786,15 @@
       "apis": [
         "getMangpaiFoundationPolicy",
         "analyzeMangpaiFoundation",
-        "projectMangpaiFoundation"
+        "projectMangpaiFoundation",
+        "listMangpaiWorkTemplates",
+        "analyzeMangpaiWork",
+        "projectMangpaiWork",
+        "reviewMangpaiWorkSelection"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
-      "limit": "explicit partition, conditional local roles; no confirmed work or full school"
+      "limit": "explicit partition, conditional structural work templates and role consistency; no confirmed efficacy or full school"
     }
   ],
   "serviceFunctionGroups": {
@@ -846,7 +855,11 @@
       "analyzeBodyUseTimeline",
       "getMangpaiFoundationPolicy",
       "analyzeMangpaiFoundation",
-      "projectMangpaiFoundation"
+      "projectMangpaiFoundation",
+      "listMangpaiWorkTemplates",
+      "analyzeMangpaiWork",
+      "projectMangpaiWork",
+      "reviewMangpaiWorkSelection"
     ],
     "orchestration": [
       "routeExplanationQuestion",

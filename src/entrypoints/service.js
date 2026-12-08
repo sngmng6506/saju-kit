@@ -84,3 +84,5 @@ export {INTEGRATED_PERSPECTIVES_VERSION,analyzeIntegratedPerspectives,projectInt
 export {BODY_USE_TIMELINE_VERSION,analyzeBodyUseTimeline} from '../features/service/body-use-timeline-v1.js';
 
 export {MANGPAI_FOUNDATION_VERSION,MANGPAI_CONVENTION,getMangpaiFoundationPolicy,analyzeMangpaiFoundation,projectMangpaiFoundation} from '../features/service/mangpai-foundation-v1.js';
+
+export {MANGPAI_WORK_VERSION,listMangpaiWorkTemplates,analyzeMangpaiWork,projectMangpaiWork,reviewMangpaiWorkSelection} from '../features/service/mangpai-work-v1.js';

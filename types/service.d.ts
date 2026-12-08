@@ -407,3 +407,14 @@ export interface MangpaiFoundationResult {version:typeof MANGPAI_FOUNDATION_VERS
 export function getMangpaiFoundationPolicy():MangpaiFoundationPolicy;
 export function analyzeMangpaiFoundation(input:MangpaiFoundationOptions&{birth:BirthInput;birthBasis:BirthBasis}):MangpaiFoundationResult;
 export function projectMangpaiFoundation(result:ComprehensiveChartResult,options:MangpaiFoundationOptions):MangpaiFoundationResult;
+
+export const MANGPAI_WORK_VERSION:'mangpai-work-v1-preview';
+export interface MangpaiWorkOptions extends Omit<MangpaiFoundationOptions,'policy'> {policy:typeof MANGPAI_WORK_VERSION}
+export interface MangpaiWorkTemplate {id:string;category:string;name:string;roles:MangpaiRole[];edges:('control'|'generate')[];source:string;scope:'editorial-structural-template';actualWork:null}
+export interface MangpaiWorkCandidate {id:string;templateId:string;category:string;participantIds:string[];assignments:{actorId:string;role:MangpaiRole}[];orientationOptions:('forward'|'reverse'|'same-domain')[];edgeIds:string[];contactId:string|null;blockers:string[];screen:'unresolved'|'requires-review'|'native-screen-met';actualWork:null}
+export interface MangpaiWorkResult {version:typeof MANGPAI_WORK_VERSION;convention:typeof MANGPAI_CONVENTION;partition:MangpaiPartition;status:MangpaiFoundationResult['status'];completeHour:boolean;foundation:MangpaiFoundationResult;templates:MangpaiWorkTemplate[];candidates:MangpaiWorkCandidate[];branchContactReviews:{contactId:string;kind:string;crossDomain:boolean;positions:ReferencePosition[];direction:null;actualWork:null}[];conditionalActorIds:string[];pressureEdgeIds:string[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+export interface MangpaiWorkSelection {version:typeof MANGPAI_WORK_VERSION;candidateIds:string[];status:'compatible-under-role-model'|'incompatible';conflicts:{actorId:string;bodyCandidateIds:string[];useCandidateIds:string[]}[];requiredRoles:{actorId:string;role:MangpaiRole}[];freeConditionalActorIds:string[];selectionAuthority:false;actualWork:null;limitations:string[]}
+export function listMangpaiWorkTemplates():MangpaiWorkTemplate[];
+export function analyzeMangpaiWork(input:MangpaiWorkOptions&{birth:BirthInput;birthBasis:BirthBasis}):MangpaiWorkResult;
+export function projectMangpaiWork(result:ComprehensiveChartResult,input:MangpaiWorkOptions):MangpaiWorkResult;
+export function reviewMangpaiWorkSelection(result:MangpaiWorkResult,input:{policy:typeof MANGPAI_WORK_VERSION;candidateIds:string[]}):MangpaiWorkSelection;

@@ -1,0 +1,25 @@
+name: V43 Mangpai work audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/features/service/mangpai-*.js'
+      - 'src/core/**'
+      - 'src/entrypoints/service.js'
+      - 'types/service.d.ts'
+      - 'research/semantic-interpretation/mangpai-work-v1.test.mjs'
+      - '.github/workflows/v43-mangpai-work.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test research/semantic-interpretation/mangpai-work-v1.test.mjs research/semantic-interpretation/mangpai-foundation-v1.test.mjs research/semantic-interpretation/v41-capability-inventory.test.mjs
+      - run: node --test test/architecture.test.mjs test/layout.test.mjs
+      - run: npx --yes --package typescript@5.9.3 tsc -p tsconfig.types.json

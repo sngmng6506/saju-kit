@@ -39,3 +39,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Mangpai role structure (V43-1 preview)
 
 `analyzeMangpaiFoundation` / `projectMangpaiFoundation` require an explicit host/guest partition, preserving conditional body/use roles and directed native edges. See [contract](docs/mangpai-foundation-v1.md).
+
+### Mangpai work templates (V43-2 preview)
+
+`analyzeMangpaiWork` / `projectMangpaiWork` expose scoped directed work templates; `reviewMangpaiWorkSelection` checks jointly selected candidate roles without claiming efficacy. See [contract](docs/mangpai-work-v1.md).
