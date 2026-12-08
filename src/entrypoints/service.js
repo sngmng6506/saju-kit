@@ -84,3 +84,5 @@ export {INTEGRATED_PERSPECTIVES_VERSION,analyzeIntegratedPerspectives,projectInt
 export {PALACE_ENTRY_VERSION, analyzePalaceEntry, projectPalaceEntry, listPalaceEntrySituations} from '../features/service/palace-entry-v1.js';
 
 export {PALACE_CHANGES_VERSION, analyzePalaceChanges, projectPalaceChanges} from '../features/service/palace-changes-v1.js';
+
+export {PALACE_ROTATIONS_VERSION, analyzePalaceRotations, projectPalaceRotations, listPalaceRotationSources} from '../features/service/palace-rotations-v1.js';

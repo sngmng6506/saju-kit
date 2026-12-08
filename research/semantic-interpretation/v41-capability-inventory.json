@@ -362,6 +362,7 @@
         "PALACE_CHANGES_VERSION",
         "PALACE_ENTRY_VERSION",
         "PALACE_EXPLANATION_VERSION",
+        "PALACE_ROTATIONS_VERSION",
         "PALACE_STARS_CONVENTION",
         "PALACE_STARS_VERSION",
         "PALACE_STAR_KNOWLEDGE_VERSION",
@@ -407,6 +408,7 @@
         "analyzePalaceChanges",
         "analyzePalaceEntry",
         "analyzePalaceExplanation",
+        "analyzePalaceRotations",
         "analyzePalaceStarKnowledge",
         "analyzePalaceStars",
         "analyzePerspectiveSynthesisExplanation",
@@ -443,6 +445,7 @@
         "listFunctionalPatterns",
         "listNamedPatterns",
         "listPalaceEntrySituations",
+        "listPalaceRotationSources",
         "listPalaceStarDefinitions",
         "listPalaceStarKnowledge",
         "listPatternLiterature",
@@ -457,6 +460,7 @@
         "projectIntegratedPerspectives",
         "projectPalaceChanges",
         "projectPalaceEntry",
+        "projectPalaceRotations",
         "projectPalaceStarKnowledge",
         "projectPalaceStars",
         "projectStemPerspectives",
@@ -797,6 +801,19 @@
       "inputScope": "natal-chart",
       "integration": "separate",
       "limit": "source-scoped additional star candidates, with inconsistent hour-branch reference withheld"
+    },
+    {
+      "id": "palace-rotations",
+      "label": "Palace rotation pair observations",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePalaceRotations",
+        "projectPalaceRotations",
+        "listPalaceRotationSources"
+      ],
+      "inputScope": "natal-chart",
+      "integration": "separate",
+      "limit": "printed pairs and unambiguous example pairs only, no effect or disposition inference"
     }
   ],
   "serviceFunctionGroups": {
@@ -901,6 +918,11 @@
     "palaceChanges": [
       "analyzePalaceChanges",
       "projectPalaceChanges"
+    ],
+    "palaceRotations": [
+      "analyzePalaceRotations",
+      "projectPalaceRotations",
+      "listPalaceRotationSources"
     ]
   },
   "gaps": [

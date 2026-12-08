@@ -391,3 +391,6 @@ export type { PalaceEntryOptions, PalaceEntryResult, PalaceEntrySituation, Palac
 
 export {PALACE_CHANGES_VERSION, analyzePalaceChanges, projectPalaceChanges} from './palace-changes.js';
 export type { PalaceChange, PalaceChangeReview, PalaceChangesOptions, PalaceChangesResult } from './palace-changes.js';
+
+export {PALACE_ROTATIONS_VERSION, analyzePalaceRotations, projectPalaceRotations, listPalaceRotationSources} from './palace-rotations.js';
+export type { PalaceRotationOptions, PalaceRotationSources, PalaceRotationsResult } from './palace-rotations.js';

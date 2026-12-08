@@ -8,6 +8,7 @@
 - [종합 해설과 주제별 근거](#종합-해설과-주제별-근거)
 - [궁성 진입·전입·도입](#궁성-진입전입도입)
 - [변궁 관찰](#변궁-관찰)
+- [순전·선전 관찰](#순전선전-관찰)
 - [전체 진입점](#전체-진입점)
 - [세부 계약과 기존 버전](#세부-계약과-기존-버전)
 
@@ -162,6 +163,29 @@ console.log(month.baseStar, month.additionalStar); // 식신 상관
 `changes`에는 일치한 후보의 기본 궁, 추가 십성, 관찰한 글자와 관계, 인접 여부, 출처가 담깁니다. 기본 궁은 그대로 읽으며 관계 성립의 효과는 `effectConfirmed: null`입니다. `reviews`는 각 조건의 불일치·자료 부족도 표시합니다.
 
 시지에 식신을 더해 읽는 사례는 지지충 본문에 등장하지만, 대입 예시에서는 충의 상대를 일간이라고 표기합니다. 시지–일지 충 관찰과 두 출처를 `unresolved-source`로 표시하고 적용 후보 집계에서는 제외합니다. 생시 미상이라면 시간·시지 항목은 `unavailable`이며, 잠정 명식에는 개인 관찰을 제공하지 않습니다. [지지충 본문](https://nangwol.com/post/3098) · [대입 예시](https://nangwol.com/post/3099)
+
+### 순전·선전 관찰
+
+`analyzePalaceRotations`는 낭월 『사주심리학』 2권의 순전·선전 표와 예시에서 뒷받침되는 기둥 쌍을 찾는 preview API입니다. 기존 종합 명식에는 `projectPalaceRotations(result, options)`를 사용합니다. [순전 표](https://nangwol.com/post/3101) · [선전 표와 예시 명식](https://nangwol.com/post/3102)
+
+```js
+import {
+  analyzePalaceRotations, PALACE_ROTATIONS_VERSION, PALACE_STARS_CONVENTION,
+} from 'saju-kit/service';
+
+const result = analyzePalaceRotations({
+  policy: PALACE_ROTATIONS_VERSION,
+  convention: PALACE_STARS_CONVENTION,
+  birth: { y: 2001, m: 6, d: 7, hh: 14, mm: 0 },
+  birthBasis: 'verified-chart',
+});
+const pair = result.matches.find(row => row.leftPosition === 'month' && row.rightPosition === 'hour');
+console.log(pair.kind, pair.grade, pair.stemSteps, pair.branchSteps); // same 1 1 1
+```
+
+- `matches`에는 두 기둥의 위치와 간지, 급수, 방향, 근거가 담깁니다. `same`은 순전, `spiral`은 선전입니다. 부호는 연주→월주→일주→시주 순서로 두 위치를 놓고 읽습니다. 양수는 간지 배열의 정방향, 음수는 역방향입니다. 서로 이웃하지 않은 기둥도 비교합니다.
+- 표에 직접 나온 24쌍과 예시 명식에서 표기 급수에 맞는 간지 쌍을 유일하게 좁힐 수 있는 경우를 각각 근거로 표시합니다. 같은 간지 쌍이 여러 위치에서 반복되면 위치별로 반환합니다. 숫자상 조건이 맞아도 확인한 표나 예시에서 뒷받침되지 않는 조합은 `unresolvedPairs`에 담습니다.
+- `listPalaceRotationSources()`는 원문 표와 예시 16건의 대조 결과를 제공합니다. 14건은 간지 쌍을 하나로 좁힐 수 있고, 순전 1급 예시 1건은 가능한 쌍이 둘, 순전 2급 예시 1건은 해당 급수의 쌍을 확인할 수 없습니다. 원문 표기를 그대로 보존합니다. 급수는 이동 단계이며, 작용 강도나 개인의 결과를 뜻하지 않습니다. [예시 명식과 급수 표기](https://nangwol.com/post/3102)
 
 ## 전체 진입점
 
