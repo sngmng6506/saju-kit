@@ -86,3 +86,81 @@ test('palace transit timeline requires 1 to 120 strictly ordered, valid KST inst
   assert.throws(() => timeline(new Array(1)), {code: 'temporal-time-basis'});
   assert.throws(() => timeline([first], {gender: 'unknown'}), {code: 'gender'});
 });
+
+test('optional palace comparisons preserve the existing timeline shape and compare exact natal contacts', () => {
+  const targets = [target(2022, 2, 15), target(2023, 2, 15)];
+  const original = timeline(targets);
+  assert.deepEqual(timeline(targets, {includePalaceChanges: false}), original);
+  assert.equal(Object.hasOwn(original.transitions[0], 'palaceChanges'), false);
+  assert.throws(() => timeline(targets, {includePalaceChanges: 'true'}), {code: 'palace-transit-timeline-input'});
+
+  const result = timeline(targets, {includePalaceChanges: true});
+  const {palaceChanges, ...transition} = result.transitions[0];
+  assert.deepEqual(transition, original.transitions[0]);
+  assert.deepEqual(result.frames, original.frames);
+  assert.equal(palaceChanges.annual.status, 'compared');
+  const yearBranch = palaceChanges.annual.changes.find(row => row.palaceId === 'year-branch');
+  const [before, after] = result.frames.map(frame =>
+    frame.annual.palaceLinks.find(link => link.palaceId === yearBranch.palaceId).evidence);
+  assert.equal(yearBranch.status, 'changed');
+  assert.equal(yearBranch.layer, 'branch');
+  assert.deepEqual(yearBranch.before, {
+    transitSymbol: before.annualSymbol, natalSymbol: before.natalSymbol,
+    elementRelation: before.elementRelation, repeatedBranch: before.repeatedBranch,
+  });
+  assert.deepEqual(yearBranch.after, {
+    transitSymbol: after.annualSymbol, natalSymbol: after.natalSymbol,
+    elementRelation: after.elementRelation, repeatedBranch: after.repeatedBranch,
+  });
+  const candidate = 'branch.seasonalHarmonyCandidate';
+  const removed = yearBranch.removedSignals.find(signal => signal.type === candidate);
+  const added = yearBranch.addedSignals.find(signal => signal.type === candidate);
+  assert.deepEqual(removed, before.signals.find(signal => signal.type === candidate));
+  assert.deepEqual(added, after.signals.find(signal => signal.type === candidate));
+  assert.deepEqual(removed.members, added.members);
+  assert.notDeepEqual(removed.matched, added.matched);
+});
+
+test('palace comparisons distinguish a decade focus change from changes to native contacts', () => {
+  const result = timeline([target(2022), target(2023), target(2027)], {includePalaceChanges: true});
+  const [focus, band] = result.transitions;
+  assert.equal(focus.decadePhaseChanged, true);
+  assert.equal(focus.decadeBandChanged, false);
+  assert.deepEqual(focus.palaceChanges.decade.changes, []);
+
+  assert.equal(band.decadeBandChanged, true);
+  const nextLinks = result.frames[2].decade.phases.flatMap(phase => phase.palaceLinks);
+  const changes = band.palaceChanges.decade.changes;
+  assert.deepEqual(changes.map(row => row.palaceId), nextLinks.map(link => link.palaceId));
+  assert.deepEqual(changes.map(row => row.after.transitSymbol), nextLinks.map(link => link.evidence.decadeSymbol));
+});
+
+test('palace comparisons distinguish missing birth hour and unavailable transit layers from empty changes', () => {
+  const targets = [target(2026, 2, 15), target(2026, 2, 16)];
+  const [partial] = timeline(targets, {
+    includePalaceChanges: true, birth: {y: 2000, m: 2, d: 9},
+  }).transitions;
+  assert.equal(partial.palaceChanges.annual.status, 'partial');
+  assert.deepEqual(partial.palaceChanges.annual.changes, ['stem', 'branch'].map(layer => ({
+    palaceId: 'hour-' + layer, layer, status: 'unavailable',
+    before: null, after: null, addedSignals: null, removedSignals: null,
+  })));
+  assert.deepEqual(partial.palaceChanges.decade, {
+    status: 'unavailable', beforeStatus: 'unavailable', afterStatus: 'unavailable', changes: [],
+  });
+
+  const [unchanged] = timeline(targets, {includePalaceChanges: true, gender: undefined}).transitions;
+  assert.deepEqual(unchanged.palaceChanges.annual.changes, []);
+  assert.equal(unchanged.palaceChanges.annual.status, 'compared');
+  assert.equal(unchanged.palaceChanges.decade.beforeStatus, 'not-requested');
+
+  const [starts] = timeline([target(1999), targets[0]], {includePalaceChanges: true}).transitions;
+  assert.deepEqual(starts.palaceChanges.annual, {
+    status: 'unavailable', beforeStatus: 'before-birth', afterStatus: 'observed', changes: [],
+  });
+  const [provisional] = timeline(targets, {
+    includePalaceChanges: true, birthBasis: 'provisional-chart',
+  }).transitions;
+  assert.equal(provisional.palaceChanges.annual.beforeStatus, 'restricted');
+  assert.equal(provisional.palaceChanges.annual.status, 'unavailable');
+});

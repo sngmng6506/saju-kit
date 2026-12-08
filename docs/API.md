@@ -309,12 +309,14 @@ const timeline = analyzePalaceTransitTimeline({
   birth: { y: 2000, m: 2, d: 9, hh: 12, mm: 0 },
   birthBasis: 'verified-chart',
   gender: '남',
+  includePalaceChanges: true,
   targets: [
     { y: 2026, m: 1, d: 15, hh: 12, mm: 0, timeBasis: 'UTC+09:00' },
     { y: 2026, m: 2, d: 15, hh: 12, mm: 0, timeBasis: 'UTC+09:00' },
   ],
 });
 console.log(timeline.transitions[0].annualYearChanged); // true
+console.log(timeline.transitions[0].palaceChanges.annual.changes);
 ```
 
 `transitions`는 인접한 두 시점의 차이를 표시합니다. 시점 하나를 조회하면 빈 배열을 반환합니다.
@@ -327,6 +329,10 @@ console.log(timeline.transitions[0].annualYearChanged); // true
 | `decadePhaseChanged` | 전반 천간·후반 지지의 표시 층이 달라졌는지 여부 |
 
 두 시점 중 하나라도 대운을 관찰할 수 없으면 구간·표시 층 비교는 `null`입니다. 변화는 요청한 두 시점의 비교이며, 그 사이의 정확한 전환 시점은 제공하지 않습니다. 개수나 정책이 잘못되면 `palace-transit-timeline-input`, 시점이 역순이거나 중복되면 `palace-transit-timeline-order` 오류가 발생합니다.
+
+`includePalaceChanges: true`를 전달하면 각 전환에 `palaceChanges.annual`과 `palaceChanges.decade`가 추가됩니다. 각각의 `changes`에는 궁 ID(`palaceId`), 천간·지지 구분(`layer`), 이전·이후 간지와 오행 관계, 추가된 신호(`addedSignals`)와 사라진 신호(`removedSignals`)가 들어갑니다. 합 후보처럼 참여 글자가 달라지는 신호는 이전 신호의 제거와 새 신호의 추가로 표시합니다. 대운 전반·후반 표시만 달라지는 경우에는 `decadePhaseChanged`에서 확인할 수 있습니다.
+
+비교 상태는 자료가 모두 있으면 `compared`, 생시 미상 등으로 일부 궁을 비교할 수 없으면 `partial`, 한쪽 시점에 해당 운의 관찰이 없으면 `unavailable`입니다. 비교할 수 없는 궁의 신호 차이는 `null`입니다. `beforeStatus`와 `afterStatus`는 각 시점의 관찰 상태를 보여줍니다. 옵션을 생략하거나 `false`로 지정하면 기본 응답 형식을 사용합니다.
 
 ## 전체 진입점
 

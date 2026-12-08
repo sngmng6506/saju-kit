@@ -960,7 +960,7 @@
       ],
       "inputScope": "natal-chart-and-ordered-target-instants",
       "integration": "separate",
-      "limit": "1 to 120 instants and adjacent sample comparisons"
+      "limit": "1 to 120 instants, adjacent sample comparisons, and opt-in palace pair signal differences"
     },
     {
       "id": "imagery",
