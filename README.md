@@ -459,3 +459,7 @@ No prompt or semantic validation; preview audit pending.
 ### Comprehensive topic evidence (V41-3 preview)
 
 `selectComprehensiveTopicEvidence(result,{policy:COMPREHENSIVE_TOPIC_VERSION,topic:'classical'})` selects one of 14 evidence topics from a comprehensive chart, retaining native counterevidence, local references and exact shared-value storage. `resolveComprehensiveTopicEvidence(packet,id)` resolves a local reference. See [contract](docs/comprehensive-topic-v1.md).
+
+### V41 consumer guide
+
+See [release contract and consumer guide](docs/v41-release-contract.md) for the comprehensive analysis and topic workflow, explicit input constraints, isolated package verification and remaining consumer release gates.

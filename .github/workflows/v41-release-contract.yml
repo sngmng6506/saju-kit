@@ -1,0 +1,36 @@
+name: V41 release contract audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'types/**'
+      - 'package.json'
+      - 'scripts/audit-installed-comprehensive.mjs'
+      - 'scripts/type-contract/comprehensive-consumer.mts'
+      - 'research/semantic-interpretation/v41-release-contract.test.mjs'
+      - '.github/workflows/v41-release-contract.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test research/semantic-interpretation/v41-release-contract.test.mjs
+      - run: node --test test/architecture.test.mjs test/layout.test.mjs
+  installed:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['18','22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node scripts/audit-installed-comprehensive.mjs
