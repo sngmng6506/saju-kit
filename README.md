@@ -306,3 +306,22 @@ Transitions index appeared/disappeared/retained/modified observations, domains,
 exact layer sets and rescue edges. Modified is a subset of retained.
 No continuous persistence, exact event time, efficacy or compute reduction is
 claimed. Preview validation pending.
+
+### Multi-perspective natal explanation (V33)
+
+```js
+import { analyzeMultiPerspectiveExplanation, MULTI_PERSPECTIVE_EXPLANATION_VERSION } from 'saju-kit/service';
+const result = analyzeMultiPerspectiveExplanation({
+  birth: { y: 1990, m: 5, d: 15, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart',
+  referencePositions: ['year', 'month', 'day', 'hour'],
+  policy: MULTI_PERSPECTIVE_EXPLANATION_VERSION
+});
+```
+
+The V30 packet, compound and domainContext are unchanged. Reference observations,
+routeContext and functionalContext join exact occurrence IDs, retain native
+route state, and distinguish direct anchor involvement from contextual roles.
+Non-day ten gods are relative analogues, not rebased classical judgment.
+Shared roots do not establish independent supply. Natal-only; target rejected.
+Preview validation pending; existing consumer pins unchanged.

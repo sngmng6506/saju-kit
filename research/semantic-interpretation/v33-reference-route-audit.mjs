@@ -1,15 +1,17 @@
 import assert from 'node:assert/strict';
 import {projectReferenceFunctionalContext} from './v33-reference-functional-context.mjs';
-import {analyzeDomainExplanation,DOMAIN_EXPLANATION_VERSION,analyzeChartService,CHART_SERVICE_VERSION} from 'saju-kit/service';
+import {analyzeDomainExplanation,DOMAIN_EXPLANATION_VERSION,analyzeChartService,CHART_SERVICE_VERSION,analyzeMultiPerspectiveExplanation,MULTI_PERSPECTIVE_EXPLANATION_VERSION} from 'saju-kit/service';
 import {projectReferenceRouteContext} from './v33-reference-route-context.mjs';
 const functional={direct:0,contextual:0,actorRoleLinks:0,sharedRoots:0,sharedRootUses:0,crossIndexRows:0};
 const counts={charts:0,ordinary:0,views:0,routes:0,bound:0,unbound:0,anchorRoles:0,relativeChanges:0,restricted:0};
 for(const y of [1980,1990,2000,2010,2020])for(const m of [1,4,7,10])for(const hh of [0,6,12,18]){
  const birth={y,m,d:15,hh,mm:0},birthBasis='verified-chart';
- const {packet}=analyzeDomainExplanation({birth,birthBasis,policy:DOMAIN_EXPLANATION_VERSION});
+ const {packet,compound,domainContext}=analyzeDomainExplanation({birth,birthBasis,policy:DOMAIN_EXPLANATION_VERSION});
  const reference=analyzeChartService({birth,birthBasis,include:['reference'],policy:CHART_SERVICE_VERSION}).modules.reference;
  const p=projectReferenceRouteContext(packet,reference);
  const f=projectReferenceFunctionalContext(packet,reference,p);
+ const publicResult=analyzeMultiPerspectiveExplanation({birth,birthBasis,policy:MULTI_PERSPECTIVE_EXPLANATION_VERSION});
+ assert.deepEqual(publicResult,{version:MULTI_PERSPECTIVE_EXPLANATION_VERSION,packet,compound,domainContext,reference,routeContext:p,functionalContext:f});
  assert.equal(f.actualImpact,null);
  for(const v of f.views){
   if(!v.available)continue;
@@ -65,5 +67,13 @@ const birth={y:1990,m:5,d:15,hh:12,mm:0},birthBasis='provisional-chart';
 const {packet}=analyzeDomainExplanation({birth,birthBasis,policy:DOMAIN_EXPLANATION_VERSION});
 const reference=analyzeChartService({birth,birthBasis,include:['reference'],policy:CHART_SERVICE_VERSION}).modules.reference;
 assert.deepEqual(projectReferenceRouteContext(packet,reference).views,[]);assert.deepEqual(projectReferenceFunctionalContext(packet,reference,projectReferenceRouteContext(packet,reference)).views,[]);counts.restricted++;
+const restricted=analyzeMultiPerspectiveExplanation({birth,birthBasis,policy:MULTI_PERSPECTIVE_EXPLANATION_VERSION});
+assert.deepEqual(restricted.routeContext.views,[]);
+assert.deepEqual(restricted.functionalContext.views,[]);
+const verified={birth,birthBasis:'verified-chart',policy:MULTI_PERSPECTIVE_EXPLANATION_VERSION};
+const subset=analyzeMultiPerspectiveExplanation({...verified,referencePositions:['year','hour']});
+assert.deepEqual(subset.routeContext.views.map(v=>v.position),['year','hour']);
+assert.ok(subset.functionalContext.sharedRoots.every(r=>r.uses.every(u=>['visible:year','visible:hour'].includes(u.anchorId))));
+for(const input of [{...verified,policy:DOMAIN_EXPLANATION_VERSION},{...verified,target:{}},{...verified,referencePositions:[]},{...verified,referencePositions:['day','day']}])assert.throws(()=>analyzeMultiPerspectiveExplanation(input));
 assert.ok(counts.ordinary>0&&counts.bound>0);
 console.log('V33_REFERENCE '+JSON.stringify({counts,functional}));

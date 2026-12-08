@@ -22,3 +22,5 @@ export {analyzeDomainExplanation,DOMAIN_EXPLANATION_VERSION} from '../features/s
 export {analyzeTemporalExplanation,TEMPORAL_EXPLANATION_VERSION} from '../features/service/temporal-explanation-v1.js';
 
 export {analyzeTemporalExplanationTimeline,TEMPORAL_EXPLANATION_TIMELINE_VERSION} from '../features/service/temporal-explanation-timeline-v1.js';
+
+export {analyzeMultiPerspectiveExplanation,MULTI_PERSPECTIVE_EXPLANATION_VERSION} from '../features/service/multi-perspective-explanation-v1.js';
