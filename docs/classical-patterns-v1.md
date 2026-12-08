@@ -29,4 +29,4 @@ Validation: 60 calendar charts (including absent hours), 3,300 pattern
 reviews, exact four-projector parity, full/compact JSON restoration, filters,
 reference rejection, public wrappers and provisional gate. A 12-pair timing
 sample compares integrated compact to four independent calls with individual
-literature lookup; not an SLA or universal speed claim. CI pending.
+literature lookup; not an SLA or universal speed claim. [CI 47985090917](https://github.com/sngmng6506/saju-kit/actions/runs/47985090917) passed: 60 charts, 6 partial, 3,300 reviews, 797 returned non-negative/pending rows, 64 exact native route references, 47 shared/related links. Median all-row JSON 157,360 -> 140,847 bytes, median per-chart saving 10.50%; exact serialized restoration. Timing (12 pairs): median integrated 96.09 ms vs separate 95.15 ms, median paired ratio 0.9932; no meaningful speed advantage demonstrated. Targeted 3/3, architecture/layout 3/3, TypeScript passed. V40-10 full regression 47984193975 passed. V40-11 full regression 47985090812 pending at recording.
