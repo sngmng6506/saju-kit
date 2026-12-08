@@ -21,5 +21,4 @@ other named void variants or school selection in this version.
 Validation: `node --test research/semantic-interpretation/multi-gongmang-v1.test.mjs`.
 Checks all 60 pillars, 120 real charts against legacy day observations and
 independent xun rows, 1,440 directed cells, 720 mutual-pair checks,
-1,920 temporal cells and restricted/missing cases. Counts are planned until CI
-completes; no empirical claim and no consumer pin migration.
+1,920 temporal cells and restricted/missing cases. [CI 47977948925](https://github.com/sngmng6506/saju-kit/actions/runs/47977948925) passed 3/3 tests on 065ecd8; observed counts match the above (120 restricted charts), zero failures. Full release regression was still running at verification time. No empirical claim and no consumer pin migration.
