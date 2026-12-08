@@ -402,6 +402,8 @@ console.log(timeline.transitions[0].palaceChanges.annual.changes);
 
 | 동정·복합 운 | `analyzeDynamicContacts`로 원국 관계에 대한 운의 접촉을, `analyzeDynamicJoint`로 최소 운 조합을, `analyzeDynamicPillarPairs`로 간지 반복·천극지충 등 복합 관계를 조회합니다. `analyzeDynamicPalace`는 궁성 및 출처별 육친의 관측 근거를 연결하고, `analyzeDynamicTiming`은 연속 관측 표본과 최소 운 조합의 변화를 추출합니다. `analyzeDynamicSynthesis`와 `selectDynamicEvidence`는 시점·궁·십성·육친별 근거를 조회합니다. | [동정 관찰](dynamic-contact-v1.md) |
 
+| 전역 유통 | `analyzeFlowOrientation`으로 기존 생화 경로의 위치 방향, 일간 역할, 오행 포괄 여부 및 실제 성분 연결 근거를 조회합니다. | [전역 유통 관찰](flow-orientation-v1.md) |
+
 ## 전체 진입점
 
 표에 대표 함수와 해당 경로의 TypeScript 선언을 함께 연결했습니다. 선언에서 전체 함수 목록, 입력 형식, 반환 타입을 확인할 수 있습니다.

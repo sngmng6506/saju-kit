@@ -356,6 +356,8 @@
         "EXPLANATION_REPAIR_VERSION",
         "EXPLANATION_SESSION_VERSION",
         "FLOW_EXPLANATION_VERSION",
+        "FLOW_ORIENTATION_CONVENTION",
+        "FLOW_ORIENTATION_VERSION",
         "FOCUSED_EXPLANATION_VERSION",
         "FUNCTIONAL_PATTERNS_VERSION",
         "GEUNMYOHWASIL_TEACHING_AGE_SCHEME",
@@ -437,6 +439,7 @@
         "analyzeDynamicSynthesis",
         "analyzeDynamicTiming",
         "analyzeFlowExplanation",
+        "analyzeFlowOrientation",
         "analyzeFocusedExplanation",
         "analyzeFunctionalPatterns",
         "analyzeGeunmyohwasil",
@@ -1074,6 +1077,17 @@
       "inputScope": "single-natal",
       "integration": "optional",
       "limit": "sampled shared-endpoint topology; no actual activation or event timing"
+    },
+    {
+      "id": "flow-orientation",
+      "label": "Whole-chart flow orientation",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeFlowOrientation"
+      ],
+      "inputScope": "single-natal",
+      "integration": "optional",
+      "limit": "spatial path orientation and literal evidence; no effective flow or classical favorable judgment"
     }
   ],
   "serviceFunctionGroups": {
@@ -1183,7 +1197,8 @@
       "analyzeDynamicPalace",
       "analyzeDynamicTiming",
       "analyzeDynamicSynthesis",
-      "selectDynamicEvidence"
+      "selectDynamicEvidence",
+      "analyzeFlowOrientation"
     ],
     "orchestration": [
       "routeExplanationQuestion",
