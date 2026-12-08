@@ -1,17 +1,21 @@
 import {SajuError} from '../../core/error.js';
-import {analyzePerspectiveSynthesisExplanation,PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION} from './perspective-synthesis-explanation-v1.js';
-import {analyzeTemporalExplanationTimeline,TEMPORAL_EXPLANATION_TIMELINE_VERSION} from './temporal-explanation-timeline-v1.js';
+import {buildPerspectiveSynthesisExplanation,PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION} from './perspective-synthesis-explanation-v1.js';
+import {buildTemporalTimeline,TEMPORAL_EXPLANATION_TIMELINE_VERSION} from './temporal-explanation-timeline-v1.js';
 import {analyzeChartService,CHART_SERVICE_VERSION} from './chart-service-v1.js';
+import {prepareChartKnowledge,CHART_KNOWLEDGE_VERSION} from '../interpretation/chart-knowledge-v12.js';
 export const UNIFIED_EXPLANATION_VERSION='unified-explanation-v1-preview';
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 // Only equal values at the same path may be referenced to natal output.
 // Never replace temporal auxiliary context with its natal counterpart by name.
-export function analyzeUnifiedExplanation(input){
+export function analyzeUnifiedExplanation(input){return buildUnifiedExplanation(input,true);}
+// Internal differential benchmark; never accept prepared state from public input.
+export function buildUnifiedExplanation(input,reuse){
  if(!input||input.policy!==UNIFIED_EXPLANATION_VERSION||!input.birth||input.target!==undefined||(input.targets!==undefined&&(!Array.isArray(input.targets)||input.targets.length<1||input.targets.length>120)))throw new SajuError('unified-explanation-input','통합 해설 정책과 분석 시점을 확인해 주세요.');
  const {targets,...options}=input;
- const natal=analyzePerspectiveSynthesisExplanation({...options,policy:PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION});
+ const prepared=reuse&&targets!==undefined?prepareChartKnowledge({...options,policy:CHART_KNOWLEDGE_VERSION},{captureMethods:true,captureCompound:true}):null;
+ const natal=buildPerspectiveSynthesisExplanation({...options,policy:PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION},prepared);
  const chart=analyzeChartService({birth:input.birth,birthBasis:input.birthBasis,include:['structure'],policy:CHART_SERVICE_VERSION});
- const temporal=targets===undefined?null:analyzeTemporalExplanationTimeline({...options,targets,policy:TEMPORAL_EXPLANATION_TIMELINE_VERSION});
+ const temporal=targets===undefined?null:buildTemporalTimeline({...options,targets,policy:TEMPORAL_EXPLANATION_TIMELINE_VERSION},true,prepared);
  const natalReferences={packet:[],sections:[]};
  if(temporal){
   for(const [k,v] of Object.entries(temporal.shared.packet))if(Object.hasOwn(natal.packet,k)&&equal(natal.packet[k],v)){natalReferences.packet.push(k);delete temporal.shared.packet[k];}
