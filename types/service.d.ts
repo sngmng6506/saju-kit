@@ -397,3 +397,6 @@ export type { PalaceRotationOptions, PalaceRotationSources, PalaceRotationsResul
 
 export {PALACE_PILLAR_PERIODS_VERSION, analyzePalacePillarPeriods, projectPalacePillarPeriods, listPalacePillarPeriods} from './palace-pillar-periods.js';
 export type { PalacePillarPeriod, PalacePillarPeriodObservation, PalacePillarPeriodsOptions, PalacePillarPeriodsResult } from './palace-pillar-periods.js';
+
+export {GEUNMYOHWASIL_VERSION, GEUNMYOHWASIL_TEACHING_AGE_SCHEME, analyzeGeunmyohwasil, projectGeunmyohwasil} from './geunmyohwasil.js';
+export type { GeunmyohwasilOptions, GeunmyohwasilResult, GeunmyohwasilStage } from './geunmyohwasil.js';

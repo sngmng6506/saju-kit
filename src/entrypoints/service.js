@@ -88,3 +88,5 @@ export {PALACE_CHANGES_VERSION, analyzePalaceChanges, projectPalaceChanges} from
 export {PALACE_ROTATIONS_VERSION, analyzePalaceRotations, projectPalaceRotations, listPalaceRotationSources} from '../features/service/palace-rotations-v1.js';
 
 export {PALACE_PILLAR_PERIODS_VERSION, analyzePalacePillarPeriods, projectPalacePillarPeriods, listPalacePillarPeriods} from '../features/service/palace-pillar-periods-v1.js';
+
+export {GEUNMYOHWASIL_VERSION, GEUNMYOHWASIL_TEACHING_AGE_SCHEME, analyzeGeunmyohwasil, projectGeunmyohwasil} from '../features/service/geunmyohwasil-v1.js';

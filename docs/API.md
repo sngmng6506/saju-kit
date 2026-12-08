@@ -10,6 +10,7 @@
 - [변궁 관찰](#변궁-관찰)
 - [순전·선전 관찰](#순전선전-관찰)
 - [주운 구간 조회](#주운-구간-조회)
+- [근묘화실](#근묘화실)
 - [전체 진입점](#전체-진입점)
 - [세부 계약과 기존 버전](#세부-계약과-기존-버전)
 
@@ -218,6 +219,30 @@ console.log(result.focus.status, result.focus.candidates.map(row => row.position
 `phases`는 네 구간 전체입니다. 원문은 구간 길이를 유연하게 다룹니다. `focus`는 기본 표의 숫자를 기준으로 찾아주는 안내이며, 개인별 전환 시점을 계산하지 않습니다. 호출자가 넣은 `age`는 0 이상의 수이고 소수도 허용합니다. 16·32·48에서는 양쪽 기둥을 반환합니다. 나이를 생략하면 `focus`가 `null`입니다. [구간 변동에 관한 원문](https://nangwol.com/post/3127)
 
 생시 미상인 시주운은 구간과 궁 이름을 표시하고, 간지·십신은 자료 부족으로 남습니다. 잠정 명식에서는 구간 자체만 조회할 수 있습니다. 주운의 나이 기준과 대운·세운의 계산은 각각 독립적으로 유지합니다.
+
+### 근묘화실
+
+`analyzeGeunmyohwasil`은 『삼명통회』 「논둔월시」의 대응에 따라 연주를 뿌리(根), 월주를 싹(苗), 일주를 꽃(花), 시주를 열매(實)로 표시합니다. `stages`에서 각 기둥의 간지와 일간 기준 십신을, `links`에서 원문의 비유로 연결된 연주–월주 및 일주–시주의 구조 관계를 조회합니다. 기존 종합 명식을 재사용하려면 `projectGeunmyohwasil(result, options)`를 사용합니다. [『삼명통회』 권2](https://cialloshushu.com/hant/library/SK1610/3.html)
+
+```js
+import {
+  analyzeGeunmyohwasil, GEUNMYOHWASIL_VERSION, GEUNMYOHWASIL_TEACHING_AGE_SCHEME,
+} from 'saju-kit/service';
+
+const result = analyzeGeunmyohwasil({
+  policy: GEUNMYOHWASIL_VERSION,
+  birth: { y: 2000, m: 2, d: 9, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart',
+  ageScheme: GEUNMYOHWASIL_TEACHING_AGE_SCHEME,
+  age: 31,
+});
+console.log(result.stages.map(row => row.label).join(' ')); // 뿌리 싹 꽃 열매
+console.log(result.ageView.focus.candidates[0].position); // day
+```
+
+- 기본값은 원국 관찰이며 `ageView`는 `null`입니다. 현대 교안의 **1~15 · 15~30 · 30~45 · 45~60세**를 함께 보려면 `ageScheme`에 예제의 상수를 지정합니다. 나이를 생략하면 구간만 표시합니다. [근묘화실 교안 17쪽](https://www.ili.or.kr/upfiledata/Board/%EB%AA%85%EB%A6%AC%EC%8B%AC%EB%A6%AC%EC%83%81%EB%8B%B4%EC%82%AC_%EC%9D%B4%EC%98%81%EC%84%A0_%EA%B5%90%EC%95%88%EB%AA%A8%EC%9D%8C%5B1%5D.pdf#page=17)
+- 교안에서 15·30·45세는 두 구간에 모두 들어갑니다. 두 후보를 그대로 반환하며, 1세 미만이나 60세 초과는 `outside-source-range`입니다. `age`는 호출자가 전달한 나이입니다.
+- 31세는 이 교안에서는 일주를 참조하고, 낭월의 주운에서는 월주를 참조합니다. 생시가 없으면 열매의 위치는 표시하고, 시주 간지와 일주–시주 관계는 자료 부족으로 둡니다. [낭월의 월주운](https://nangwol.com/post/3129)
 
 ## 전체 진입점
 

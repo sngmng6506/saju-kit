@@ -350,6 +350,8 @@
         "FLOW_EXPLANATION_VERSION",
         "FOCUSED_EXPLANATION_VERSION",
         "FUNCTIONAL_PATTERNS_VERSION",
+        "GEUNMYOHWASIL_TEACHING_AGE_SCHEME",
+        "GEUNMYOHWASIL_VERSION",
         "HYPOTHETICAL_CHART_VERSION",
         "INTEGRATED_PERSPECTIVES_VERSION",
         "INTERPRETATION_SYNTHESIS_SERVICE_VERSION",
@@ -397,6 +399,7 @@
         "analyzeFlowExplanation",
         "analyzeFocusedExplanation",
         "analyzeFunctionalPatterns",
+        "analyzeGeunmyohwasil",
         "analyzeHypotheticalChart",
         "analyzeIntegratedPerspectives",
         "analyzeInterpretationSynthesisService",
@@ -460,6 +463,7 @@
         "prepareInterpretation",
         "projectBodyUse",
         "projectBodyUseReview",
+        "projectGeunmyohwasil",
         "projectIntegratedPerspectives",
         "projectPalaceChanges",
         "projectPalaceEntry",
@@ -831,6 +835,18 @@
       "inputScope": "natal-chart-and-optional-explicit-age",
       "integration": "separate",
       "limit": "nominal approximation only, no exact transition or combination with other luck systems"
+    },
+    {
+      "id": "geunmyohwasil",
+      "label": "Root, sprout, flower and fruit natal observations",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeGeunmyohwasil",
+        "projectGeunmyohwasil"
+      ],
+      "inputScope": "natal-chart-and-optional-explicit-teaching-age-scheme",
+      "integration": "separate",
+      "limit": "classical metaphor and native observations; teaching ages are opt-in and separate from Nangwol"
     }
   ],
   "serviceFunctionGroups": {
@@ -945,6 +961,10 @@
       "analyzePalacePillarPeriods",
       "projectPalacePillarPeriods",
       "listPalacePillarPeriods"
+    ],
+    "geunmyohwasil": [
+      "analyzeGeunmyohwasil",
+      "projectGeunmyohwasil"
     ]
   },
   "gaps": [
