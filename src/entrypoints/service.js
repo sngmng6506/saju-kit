@@ -68,3 +68,5 @@ export {COMPREHENSIVE_TOPIC_VERSION,comprehensiveTopics,selectComprehensiveTopic
 export {STEM_PERSPECTIVES_VERSION,analyzeStemPerspectives,projectStemPerspectives} from '../features/service/stem-perspectives-v1.js';
 
 export {STEM_PERSPECTIVE_EVIDENCE_VERSION,summarizeStemPerspectives,selectStemPerspectiveEvidence} from '../features/service/stem-perspective-evidence-v1.js';
+
+export {STEM_PERSPECTIVE_TIMELINE_VERSION,analyzeStemPerspectiveTimeline} from '../features/service/stem-perspective-timeline-v1.js';

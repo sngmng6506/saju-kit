@@ -366,6 +366,7 @@
         "SOURCE_EXPLANATION_VERSION",
         "STEM_PERSPECTIVES_VERSION",
         "STEM_PERSPECTIVE_EVIDENCE_VERSION",
+        "STEM_PERSPECTIVE_TIMELINE_VERSION",
         "TEMPORAL_EXPLANATION_TIMELINE_VERSION",
         "TEMPORAL_EXPLANATION_VERSION",
         "UNIFIED_EVIDENCE_VERSION",
@@ -397,6 +398,7 @@
         "analyzeReferenceTransitTimeline",
         "analyzeSeasonalStemPatterns",
         "analyzeSourceExplanation",
+        "analyzeStemPerspectiveTimeline",
         "analyzeStemPerspectives",
         "analyzeTemporalExplanation",
         "analyzeTemporalExplanationTimeline",
@@ -639,7 +641,8 @@
       "entrypoint": "./service",
       "apis": [
         "analyzeReferenceTransitService",
-        "analyzeReferenceTransitTimeline"
+        "analyzeReferenceTransitTimeline",
+        "analyzeStemPerspectiveTimeline"
       ],
       "inputScope": "target-required",
       "integration": "separate",
@@ -735,7 +738,8 @@
       "analyzeReferenceTransitTimeline",
       "analyzeChartPairService",
       "analyzeStemPerspectives",
-      "projectStemPerspectives"
+      "projectStemPerspectives",
+      "analyzeStemPerspectiveTimeline"
     ],
     "auxiliary": [
       "analyzeAuxiliaryService",

@@ -7,10 +7,14 @@ export const REFERENCE_TRANSIT_NETWORK_VERSION='reference-transit-network-v1-pre
 const edgeId=e=>JSON.stringify([e.from,e.to,e.type]);
 export function analyzeReferenceTransitNetwork(input){
  if(!input||input.policy!==REFERENCE_TRANSIT_NETWORK_VERSION||!input.birth)throw new SajuError('reference-transit-network-policy','시간축 관계망 정책과 출생 정보를 확인해 주세요.');
- const chart=getSaju(input.birth),temporal=projectReferenceTransit(chart,input);
+ return projectReferenceTransitNetwork(getSaju(input.birth),input);
+}
+// Request-local natal graph may be reused across explicit temporal samples.
+export function projectReferenceTransitNetwork(chart,input,preparedNetwork=null){
+ const temporal=projectReferenceTransit(chart,input);
  const base={...temporal,version:REFERENCE_TRANSIT_NETWORK_VERSION,limitations:[...temporal.limitations,'natal-graph-preserved','transit-locality-unresolved','no-independent-transit-supply','new-edge-not-effective-change']};
  if(temporal.status==='unavailable')return {...base,network:null};
- const natal=analyzeReferenceNetwork({saju:chart,policy:REFERENCE_NETWORK_VERSION}).network;
+ const natal=preparedNetwork??analyzeReferenceNetwork({saju:chart,policy:REFERENCE_NETWORK_VERSION}).network;
  const arrivals=new Map();
  for(const a of temporal.arrivals){
   const layer=a.layer==='visible'?'stem':'branch';

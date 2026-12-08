@@ -471,3 +471,7 @@ See [release contract and consumer guide](docs/v41-release-contract.md) for the 
 ### Stem-specific explanation evidence (V41-4B preview)
 
 `selectStemPerspectiveEvidence(comprehensiveResult,{policy:STEM_PERSPECTIVE_EVIDENCE_VERSION,referencePositions:['month']})` summarizes anchor structure and motif witness groups; optional `canonicalTopic` attaches existing topic evidence separately. Use `summarizeStemPerspectives` for an already projected stem result. See [contract](docs/stem-perspective-evidence-v1.md).
+
+### Stem-specific sampled temporal analysis (V41-4C preview)
+
+`analyzeStemPerspectiveTimeline({birth,birthBasis,policy:STEM_PERSPECTIVE_TIMELINE_VERSION,targets,referencePositions:['month']})` exposes relative motif arrivals and layer dependencies, with a preserved natal graph and explicit sampled transitions. See [contract](docs/stem-perspective-timeline-v1.md).
