@@ -33,4 +33,4 @@ The API provides knowledge only, no birth input, no analysis recomputation.
 Validation: 55/55 ID coverage, original catalog provenance parity, source
 attribution gates, excerpt/gloss pairing, independent returned data and
 specific source ambiguity controls. No automated test proves historical
-interpretation accuracy or validates predictions. CI pending.
+interpretation accuracy or validates predictions. [CI 47984193942](https://github.com/sngmng6506/saju-kit/actions/runs/47984193942) passed: 55/55 literature rows, 23 excerpt/gloss pairs, 24 exact-name attribution entries, 7 source notes; 2/2 targeted tests, architecture/layout 3/3 and TypeScript passed. V40-9 full regression 47982958706 passed. V40-10 full regression 47984193975 was pending when recorded.
