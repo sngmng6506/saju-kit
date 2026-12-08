@@ -9,6 +9,15 @@ import {SajuError} from '../../core/error.js';
 export const DYNAMIC_PILLAR_PAIRS_VERSION='dynamic-pillar-pairs-v1-preview';
 const positions=['year','month','day','hour'];
 const key=JSON.stringify;
+const signalContactTypes={
+ 'full-repeat':['stem.repeat','branch.repeat'],
+ 'stem-repeat-only':['stem.repeat'],
+ 'branch-repeat-only':['branch.repeat'],
+ 'stem-control-branch-clash':['stem.control','branch.clash'],
+ 'stem-combine-branch-clash':['stem.combine','branch.clash'],
+ 'stem-combine-branch-combine':['stem.combine','branch.sixHarmony'],
+ 'same-stem-branch-clash':['stem.repeat','branch.clash']
+};
 // Neutral, occurrence-specific pair screen. No universal fan-yin definition.
 export function observeDynamicPillarPair(a,b){
  const stemRelation=elementRelation(stemInfo(a.stem).element,stemInfo(b.stem).element);
@@ -31,10 +40,15 @@ function pair(a,b,dayStem,base){
  const evidence=observeDynamicPillarPair(a.pillar,b.pillar);
  if(!evidence.signals.length)return null;
  const requiredTransitLayers=[a,b].filter(x=>x.scope==='transit').map(x=>x.id);
- const contactIds=base?base.contacts.filter(c=>c.slots.length===2&&[a.id,b.id].every(id=>c.slots.includes(id))).map(c=>c.id):[];
+ const contacts=base?base.contacts.filter(c=>c.slots.length===2&&[a.id,b.id].every(id=>c.slots.includes(id))):[];
+ const contactIds=contacts.map(c=>c.id);
+ const signalEvidence=evidence.signals.map(signal=>{
+ const ids=contacts.filter(c=>signalContactTypes[signal].includes(c.type)).map(c=>c.id);
+ return {signal,contactIds:ids,natalLinkIds:base?base.links.filter(l=>ids.includes(l.transitContactId)).map(l=>l.id):[]};
+ });
  return {id:key([a.id,b.id]),scope:a.scope===b.scope?a.scope==='natal'?'natal-natal':'transit-transit':'natal-transit',left:a,right:b,
  ...evidence,tenGods:[tenGodForStem(dayStem,a.pillar.stem),tenGodForStem(dayStem,b.pillar.stem)],
- requiredTransitLayers,contactIds,natalLinkIds:base?base.links.filter(l=>contactIds.includes(l.transitContactId)).map(l=>l.id):[],actualEffect:null};
+ requiredTransitLayers,contactIds,signalEvidence,natalLinkIds:base?base.links.filter(l=>contactIds.includes(l.transitContactId)).map(l=>l.id):[],actualEffect:null};
 }
 function pairs(slots,dayStem,base,transitOnly){
  return slots.flatMap((a,i)=>slots.slice(i+1).flatMap(b=>{

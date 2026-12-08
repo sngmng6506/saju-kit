@@ -29,3 +29,24 @@ test('query intersection, preservation, restricted scope',()=>{
  assert.throws(()=>selectDynamicEvidence(r,{frameIndex:-1}));assert.throws(()=>selectDynamicEvidence(r,{frameIndex:0,unknown:1}));
  const q=analyzeDynamicSynthesis({...opts,birth,birthBasis:'provisional-chart'});assert.ok(q.frames.every(f=>!f.rows.length));assert.deepEqual(selectDynamicEvidence(q,{frameIndex:0}).rows,[]);
 });
+
+test('signal-level closure excludes incidental contacts and preserves compound control',()=>{
+ const expected={'full-repeat':['stem.repeat','branch.repeat'],'stem-repeat-only':['stem.repeat'],'branch-repeat-only':['branch.repeat'],'stem-control-branch-clash':['stem.control','branch.clash'],'stem-combine-branch-clash':['stem.combine','branch.clash'],'stem-combine-branch-combine':['stem.combine','branch.sixHarmony'],'same-stem-branch-clash':['stem.repeat','branch.clash']};
+ let controls=0,partialClashes=0;
+ for(let i=0;i<24;i++){
+ const birth={y:1990+i%10,m:1+i%12,d:10+i%17,hh:i%23,mm:0};
+ const r=analyzeDynamicSynthesis({...opts,birth});
+ for(const f of r.frames){
+ const q=selectDynamicEvidence(r,{frameIndex:f.index});
+ for(const row of q.rows.filter(x=>x.family==='pillar-pair')){
+ const obs=q.observations.find(o=>o.id===row.seriesId);
+ const pair=q.evidence.pairs.find(p=>p.id===row.pairIds[0]);
+ const signal=obs.detail.signal,cs=q.evidence.contacts.filter(c=>row.contactIds.includes(c.id));
+ assert.deepEqual(cs.map(c=>c.type).sort(),[...expected[signal]].sort());
+ if(signal==='stem-control-branch-clash'){controls++;const c=cs.find(c=>c.type==='stem.control');const d=c.slots[0]===pair.left.id?pair.stemRelation.direction:pair.stemRelation.direction==='left-to-right'?'right-to-left':'left-to-right';assert.equal(c.direction,d);if(pair.scope==='natal-transit')assert.ok(row.directPalaceIds.includes(pair.left.id+'-stem')&&row.directPalaceIds.includes(pair.left.id+'-branch'));}
+ if(signal==='stem-repeat-only'&&pair.branchClash){partialClashes++;assert.ok(cs.every(c=>c.layer==='stem'));}
+ }
+ }
+ }
+ assert.ok(controls>0&&partialClashes>0);
+});

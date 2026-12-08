@@ -19,8 +19,9 @@ function frame(t,i){
  const j=joint.jointEndpointContacts.find(x=>x.id===row.identity);linkIds=unique(j.familyIds.flatMap(id=>byFamily.get(id).linkIds));
  }else if(row.family==='pillar-pair'){
  pairIds=row.evidenceIds;
- contactIds=unique(pairIds.flatMap(id=>byPair.get(id).contactIds));
- linkIds=unique(pairIds.flatMap(id=>byPair.get(id).natalLinkIds));
+ const evidence=pairIds.map(id=>byPair.get(id).signalEvidence.find(e=>e.signal===row.detail.signal));
+ contactIds=unique(evidence.flatMap(e=>e.contactIds));
+ linkIds=unique(evidence.flatMap(e=>e.natalLinkIds));
  }else if(row.family==='palace-contact'){
  const c=palace.contacts.find(x=>x.id===row.identity);contactIds=[c.contactId];palaceContactIds=[c.id];
  }

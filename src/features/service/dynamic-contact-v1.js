@@ -4,6 +4,7 @@ import {analyzeInteractionContext} from '../../core/interaction-context.js';
 import {tenGodForStem} from '../../core/natal.js';
 import {getHiddenStems} from '../../core/hidden-stems.js';
 import {evaluateTemporalContext,TEMPORAL_CONTEXT_VERSION} from '../transit/temporal-context.js';
+import {observeTransitLayers} from '../transit/evidence.js';
 import {SajuError} from '../../core/error.js';
 
 export const DYNAMIC_CONTACT_VERSION='dynamic-contact-v1-preview';
@@ -26,10 +27,13 @@ function frame(t,natal,p,selected){
  const observed=t.observations;
  const available=selected.map(id=>{const a=observed?.layers.find(l=>l.id===id);return {id,pillar:a?.pillar??null,status:a?'observed':id==='daeun'?t.daeun.status:'unavailable'};});
  const missingLayers=available.filter(l=>!l.pillar).map(l=>l.id);
- const pairs=(observed?.pairs??[]).filter(q=>[q.left,q.right].every(k=>positions.includes(k)||available.some(l=>l.id===k&&l.pillar)));
+ const selectedObserved=observed?observeTransitLayers({pillars:p},observed.layers.filter(l=>selected.includes(l.id)).map(l=>({id:l.id,pillar:l.pillar})),{crossLayerRepetitionOnly:true}):null;
+ const pairs=selectedObserved?.pairs??[];
  const contacts=pairs.flatMap(q=>{
  const slot=[q.left,q.right],requiredTransitLayers=selected.filter(l=>slot.includes(l));
  const signals=[...(q.stemCombination?[{type:'stem.combine',layer:'stem'}]:[]),...q.branchSignals.map(s=>({type:s.type,layer:'branch'}))];
+ // A compound control/clash requires evidence of both layers.
+ if(q.stemRelation.type==='control'&&q.branchSignals.some(s=>s.type==='branch.clash'))signals.push({type:'stem.control',layer:'stem',direction:q.stemRelation.direction});
  if(q.repeatedBranch)signals.push({type:'branch.repeat',layer:'branch'});
  const a=positions.includes(q.left)?p[q.left]:available.find(l=>l.id===q.left).pillar,b=positions.includes(q.right)?p[q.right]:available.find(l=>l.id===q.right).pillar;
  if(a.stem===b.stem)signals.push({type:'stem.repeat',layer:'stem'});
@@ -42,7 +46,7 @@ function frame(t,natal,p,selected){
  const kind=c.type.endsWith('.repeat')?'endpoint-repetition':combine&&c.type==='branch.clash'?'clash-on-combination':n.type==='branch.clash'&&incomingCombine?'combination-on-clash':combine&&incomingCombine?'competing-or-shared-combination':n.type==='branch.clash'&&c.type==='branch.clash'?'clash-on-clash':'other-contact';
  return [{id:key([n.id,c.id]),natalContactId:n.id,transitContactId:c.id,sharedPositions:shared,kind,requiredTransitLayers:c.requiredTransitLayers,actualActivation:null}];
  }));
- const groups=(observed?.groups.combined??[]).filter(g=>g.newMembership&&g.occurrences.every(o=>positions.includes(o.id)||selected.includes(o.id))).map(g=>({...g,actualTransformation:null}));
+ const groups=(selectedObserved?.groups.combined??[]).filter(g=>g.newMembership).map(g=>({...g,actualTransformation:null}));
  return {target:t.calendar.target,status:t.status==='unavailable'?'unavailable':missingLayers.length||!t.completeHour?'partial':'diagnostic',layers:available,missingLayers,contacts,links,groups,actualImpact:null};
 }
 function delta(a,b){

@@ -28,3 +28,22 @@ test('restricted and unavailable layers',()=>{
  const q=analyzeDynamicContacts({...opts,birth,transitLayers:['daeun','seun']});assert.ok(q.frames.every(f=>f.missingLayers.includes('daeun')));
  assert.throws(()=>analyzeDynamicContacts({...opts,birth,targets:[opts.targets[1],opts.targets[0]]}));
 });
+
+test('selected layers agree with native groups and do not lose duplicate witnesses',async()=>{
+ const {getSaju}=await import('../../src/core/calendar.js');
+ const {observeTransitLayers}=await import('../../src/features/transit/evidence.js');
+ let groups=0,duplicates=0;
+ for(let i=0;i<60;i++){
+ const birth={y:1990+i%10,m:1+i%12,d:10+i%17,hh:i%5===0?null:i%23,mm:i%5===0?null:0};
+ const all=analyzeDynamicContacts({...opts,birth,transitLayers:['seun','wolun','ilun']});
+ const result=analyzeDynamicContacts({...opts,birth,transitLayers:['seun','wolun']});
+ for(let j=0;j<result.frames.length;j++){
+ const frame=result.frames[j];
+ const expected=observeTransitLayers(getSaju(birth),frame.layers.filter(l=>l.pillar).map(l=>({id:l.id,pillar:l.pillar})),{crossLayerRepetitionOnly:true}).groups.combined.filter(g=>g.newMembership);
+ assert.deepEqual(frame.groups.map(({actualTransformation,...g})=>g),expected);
+ groups+=expected.length;
+ for(const g of expected)if(all.frames[j].groups.some(a=>a.type===g.type&&JSON.stringify(a.members)===JSON.stringify(g.members)&&a.occurrences.some(o=>o.id==='ilun')))duplicates++;
+ }
+ }
+ assert.ok(groups>0);assert.ok(duplicates>0);
+});
