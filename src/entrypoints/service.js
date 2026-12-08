@@ -157,3 +157,5 @@ export {FLOW_RECOVERY_VERSION,analyzeFlowRecovery} from '../features/service/flo
 export {FLOW_TRANSIT_VERSION,analyzeFlowTransit} from '../features/service/flow-transit-v1.js';
 
 export {FLOW_SYNTHESIS_VERSION,analyzeFlowSynthesis,selectFlowEvidence} from '../features/service/flow-synthesis-v1.js';
+
+export {CROSS_SCHOOL_IDENTITY_VERSION,analyzeCrossSchoolIdentity,bindCrossSchoolActor} from '../features/service/cross-school-identity-v1.js';

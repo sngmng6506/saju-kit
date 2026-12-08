@@ -441,6 +441,8 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 
 체용론의 `day-month`에서 `details.monthUseSources`는 월령 후보별 원주 범주, 주석에서 넓힌 범위, 편관을 관 범주에 포함한 구현 관례를 표시합니다. `analyzeBodyUseTimeline`은 출생 시각 전의 조회에 `temporal-before-birth`를 반환합니다. 생시 미상은 출생일 00:00을 하한으로 사용합니다. [월령 후보의 출처](body-use-v1.md) · [체용 시간축 계약](body-use-timeline-v1.md)
 
+| 학파 간 성분 식별 | `analyzeCrossSchoolIdentity`와 `bindCrossSchoolActor`로 실제 천간·지장간, 물리 지지, 위치 및 그래프 노드를 구분하고 원본 성분을 연결합니다. | [학파 간 근거 계약](cross-school-evidence-v1.md) |
+
 ## 전체 진입점
 
 표에 대표 함수와 해당 경로의 TypeScript 선언을 함께 연결했습니다. 선언에서 전체 함수 목록, 입력 형식, 반환 타입을 확인할 수 있습니다.

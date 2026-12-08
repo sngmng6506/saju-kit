@@ -341,6 +341,7 @@
         "COMPOUND_EXPLANATION_VERSION",
         "COMPREHENSIVE_CHART_VERSION",
         "COMPREHENSIVE_TOPIC_VERSION",
+        "CROSS_SCHOOL_IDENTITY_VERSION",
         "DETAIL_CATALOG_VERSION",
         "DOMAIN_EXPLANATION_VERSION",
         "DYNAMIC_CONTACT_CONVENTION",
@@ -437,6 +438,7 @@
         "analyzeClassicalPatterns",
         "analyzeCompoundExplanation",
         "analyzeComprehensiveChart",
+        "analyzeCrossSchoolIdentity",
         "analyzeDomainExplanation",
         "analyzeDynamicContacts",
         "analyzeDynamicJoint",
@@ -503,6 +505,7 @@
         "analyzeVirtualSynthesis",
         "analyzeVirtualTimeline",
         "analyzeWholeChartPatterns",
+        "bindCrossSchoolActor",
         "buildExplanationCoverage",
         "comprehensiveTopics",
         "createExplanationContract",
@@ -1120,6 +1123,18 @@
       "inputScope": "single-natal",
       "integration": "optional",
       "limit": "spatial path orientation and literal evidence; no effective flow or classical favorable judgment"
+    },
+    {
+      "id": "cross-school-identity",
+      "label": "Cross-school natal occurrence identity",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeCrossSchoolIdentity",
+        "bindCrossSchoolActor"
+      ],
+      "inputScope": "single-natal",
+      "integration": "optional",
+      "limit": "request-local literal identity; no interpretive role equivalence"
     }
   ],
   "serviceFunctionGroups": {
@@ -1236,7 +1251,9 @@
       "analyzeFlowRecovery",
       "analyzeFlowTransit",
       "analyzeFlowSynthesis",
-      "selectFlowEvidence"
+      "selectFlowEvidence",
+      "analyzeCrossSchoolIdentity",
+      "bindCrossSchoolActor"
     ],
     "orchestration": [
       "routeExplanationQuestion",
