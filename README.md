@@ -43,3 +43,7 @@ Node.js 18+ · TypeScript declarations included · Git-only distribution
 ### Mangpai work templates (V43-2 preview)
 
 `analyzeMangpaiWork` / `projectMangpaiWork` expose scoped directed work templates; `reviewMangpaiWorkSelection` checks jointly selected candidate roles without claiming efficacy. See [contract](docs/mangpai-work-v1.md).
+
+### Mangpai grounding (V43-3 preview)
+
+`analyzeMangpaiGrounding` / `projectMangpaiGrounding` expose own-pillar virtual/real screens, Lu links and conditional storage evidence. See [contract](docs/mangpai-grounding-v1.md).

@@ -1,0 +1,33 @@
+# V43-3 — own-pillar virtual/real, Lu and storage context
+
+Explicit MANGPAI_GROUNDING_VERSION, MANGPAI_CONVENTION, partition.
+analyzeMangpaiGrounding / projectMangpaiGrounding preserve the V43-2
+work result unchanged. Standalone currently computes calendar twice;
+projection uses existing natal pillars. No native judgment changes.
+
+Source-scoped secondary course transcripts: [虚实 and special earth](https://www.scribd.com/document/981906450/),
+[禄/原身 and 入墓](https://www.scribd.com/document/948780057/).
+No authenticated edition or full school reconstruction. Own-pillar
+principal support, same-element hidden inventory, Lu, half-Lu, moist
+fire/earth exceptions and named strong-root examples are editorial
+screens; not complete 60-pillar doctrine or global strength. Native
+hidden-stem convention remains explicit. Exact full Lu for all ten
+stems and Ding/Wei, Gui/Chou half-Lu links; shared Si/Wu mappings
+preserved without collapsing actors. No original-stem mapping for
+four storage branches. Day full Lu is a body correspondence clue only.
+
+Storage rows retain distinct physical branch slots. Longlife entries,
+cardinal half-harmony alternatives, repeated cardinal clue, Lu-pillar
+review (generalization not confirmed), Chen earth entry and Chou/Wei
+opposition exception, Chen/Xu clash exception. Visible water and Zi/Hai
+clues are an inventory, not a complete water-priority test. Own seated
+stem never counted as an entry by itself. Clash/punishment contacts are
+opening clues, not opened storage or effective release. No direction
+or effective storage work inferred. Link existing work candidates to
+exact Lu occurrence IDs and own-pillar screens; storage links are
+co-position context only, not membership or independent corroboration.
+No personal outcomes. Missing hour remains partial, provisional suppressed.
+
+Validation: 60 legal pillar combinations, 120 calendar charts, exact
+native work parity, Lu and storage reference closure, selected source
+exceptions and restricted input. CI pending.

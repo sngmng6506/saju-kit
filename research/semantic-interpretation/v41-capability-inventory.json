@@ -356,6 +356,7 @@
         "INTERPRETATION_SYNTHESIS_SERVICE_VERSION",
         "MANGPAI_CONVENTION",
         "MANGPAI_FOUNDATION_VERSION",
+        "MANGPAI_GROUNDING_VERSION",
         "MANGPAI_WORK_VERSION",
         "MINGGONG_SHENGONG_VERSION",
         "MINOR_LUCK_VERSION",
@@ -402,6 +403,7 @@
         "analyzeIntegratedPerspectives",
         "analyzeInterpretationSynthesisService",
         "analyzeMangpaiFoundation",
+        "analyzeMangpaiGrounding",
         "analyzeMangpaiWork",
         "analyzeMinggongShengong",
         "analyzeMinorLuck",
@@ -437,6 +439,7 @@
         "getDetailConcept",
         "getFunctionalPattern",
         "getMangpaiFoundationPolicy",
+        "getMangpaiGroundingPolicy",
         "getNamedPattern",
         "getPalaceStarKnowledge",
         "getPatternLiterature",
@@ -460,6 +463,7 @@
         "projectBodyUseReview",
         "projectIntegratedPerspectives",
         "projectMangpaiFoundation",
+        "projectMangpaiGrounding",
         "projectMangpaiWork",
         "projectPalaceStarKnowledge",
         "projectPalaceStars",
@@ -790,11 +794,14 @@
         "listMangpaiWorkTemplates",
         "analyzeMangpaiWork",
         "projectMangpaiWork",
-        "reviewMangpaiWorkSelection"
+        "reviewMangpaiWorkSelection",
+        "getMangpaiGroundingPolicy",
+        "analyzeMangpaiGrounding",
+        "projectMangpaiGrounding"
       ],
       "inputScope": "single-natal",
       "integration": "optional",
-      "limit": "explicit partition, conditional structural work templates and role consistency; no confirmed efficacy or full school"
+      "limit": "explicit partition, conditional work templates and role consistency, own-pillar and storage evidence; no confirmed efficacy or full school"
     }
   ],
   "serviceFunctionGroups": {
@@ -859,7 +866,10 @@
       "listMangpaiWorkTemplates",
       "analyzeMangpaiWork",
       "projectMangpaiWork",
-      "reviewMangpaiWorkSelection"
+      "reviewMangpaiWorkSelection",
+      "getMangpaiGroundingPolicy",
+      "analyzeMangpaiGrounding",
+      "projectMangpaiGrounding"
     ],
     "orchestration": [
       "routeExplanationQuestion",

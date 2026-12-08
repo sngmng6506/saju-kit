@@ -86,3 +86,5 @@ export {BODY_USE_TIMELINE_VERSION,analyzeBodyUseTimeline} from '../features/serv
 export {MANGPAI_FOUNDATION_VERSION,MANGPAI_CONVENTION,getMangpaiFoundationPolicy,analyzeMangpaiFoundation,projectMangpaiFoundation} from '../features/service/mangpai-foundation-v1.js';
 
 export {MANGPAI_WORK_VERSION,listMangpaiWorkTemplates,analyzeMangpaiWork,projectMangpaiWork,reviewMangpaiWorkSelection} from '../features/service/mangpai-work-v1.js';
+
+export {MANGPAI_GROUNDING_VERSION,getMangpaiGroundingPolicy,analyzeMangpaiGrounding,projectMangpaiGrounding} from '../features/service/mangpai-grounding-v1.js';
