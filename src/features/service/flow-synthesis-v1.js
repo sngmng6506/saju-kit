@@ -1,6 +1,7 @@
 import {analyzeFlowRecovery,FLOW_RECOVERY_VERSION} from './flow-recovery-v1.js';
 import {analyzeFlowTransit,FLOW_TRANSIT_VERSION} from './flow-transit-v1.js';
 import {FLOW_ORIENTATION_CONVENTION} from './flow-orientation-v1.js';
+import {minimalLayerSets} from '../reference/reference-transit-joint-v1.js';
 import {SajuError} from '../../core/error.js';
 
 export const FLOW_SYNTHESIS_VERSION='flow-synthesis-v1-preview';
@@ -50,9 +51,11 @@ export function selectFlowEvidence(result,query={}){
  if(!isTransit){
  const rows=result.natalRows.filter(r=>matchNode(r.nodeIds)&&(actorId===undefined||r.actorIds.includes(actorId))&&(endpointId===undefined||r.endpointId===endpointId)&&(dayRole===undefined||r.dayRole===dayRole));
  const ids=field=>new Set(rows.flatMap(r=>r[field]));
- const pick=(xs,field)=>xs.filter(x=>ids(field).has(x.id));
+ const pick=(xs,field)=>{const selected=ids(field);return xs.filter(x=>selected.has(x.id));};
  const pathIds=ids('pathId'),witnessIds=ids('id'),actorIds=new Set(rows.flatMap(r=>[...r.actorIds,...r.contextActorIds]));
  const paths=orientation.paths.filter(p=>pathIds.has(p.id)),witnesses=bottleneck.paths.flatMap(p=>p.witnesses.filter(w=>witnessIds.has(w.id)));
+ const endpointIds=ids('endpointId');
+ const endpoints=bottleneck.endpoints.filter(e=>endpointIds.has(e.id)).map(e=>({id:e.id,sourceActorId:e.sourceActorId,targetActorId:e.targetActorId,selectedWitnessIds:e.witnessIds.filter(id=>witnessIds.has(id)),totalObservedWitnessCount:e.witnessIds.length,mandatoryInteriorActorIds:e.mandatoryInteriorActorIds,actualFlow:null}));
  const pressures=pick(conflict.pressures,'pressureIds').map(p=>({id:p.id,graphEdgeId:p.graphEdgeId,sourceActorId:p.sourceActorId,targetActorId:p.targetActorId,screen:p.screen,blockers:p.blockers,actualObstruction:null}));
  const remedies=pick(natal.alternatives,'remedyIds'),contacts=pick(conflict.contacts,'contactIds');
  const edgeIds=new Set([...witnesses.flatMap(w=>w.edgeIds),...pressures.map(p=>p.id),...remedies.flatMap(a=>a.edgeIds)]);
@@ -60,12 +63,25 @@ export function selectFlowEvidence(result,query={}){
  const graphIds=new Set([...paths.flatMap(p=>p.edgeIds),...occurrenceEdges.map(x=>x.graphEdgeId)]);
  const graphEdges=e.flow.edges.filter(x=>graphIds.has(x.id));
  const nodeIds=new Set([...paths.flatMap(p=>p.nodeIds),...graphEdges.flatMap(x=>[x.from,x.to])]);
- return structuredClone({version:FLOW_SYNTHESIS_VERSION,status:natal.status,scope:'natal-occurrence',query,rows,paths,witnesses,pressures,contacts,remedies,evidence:{nodes:e.flow.nodes.filter(n=>nodeIds.has(n.id)),actors:e.occurrences.filter(a=>actorIds.has(a.id)),graphEdges,occurrenceEdges},...flags});
+ return structuredClone({version:FLOW_SYNTHESIS_VERSION,status:natal.status,scope:'natal-occurrence',query,rows,paths,witnesses,endpoints,pressures,contacts,remedies,evidence:{nodes:e.flow.nodes.filter(n=>nodeIds.has(n.id)),actors:e.occurrences.filter(a=>actorIds.has(a.id)),graphEdges,occurrenceEdges},...flags});
  }
  const f=result.transit.frames[frameIndex],endpointByPath=index(f.endpointChanges,x=>x.newPathIds);
  const paths=f.newPaths.filter(p=>matchNode(p.nodeIds)&&(endpointId===undefined||(endpointByPath.get(p.id)??[]).some(x=>x.id===endpointId))&&(dayRole===undefined||role(p.nodeIds)===dayRole)&&(transitLayer===undefined||p.requiredTransitLayers.includes(transitLayer)));
  const pathIds=new Set(paths.map(p=>p.id)),pathNodes=new Set(paths.flatMap(p=>p.nodeIds));
- const endpoints=f.endpointChanges.filter(x=>x.newPathIds.some(id=>pathIds.has(id))).map(x=>({id:x.id,sourceNodeId:x.sourceNodeId,targetNodeId:x.targetNodeId,selectedPathIds:x.newPathIds.filter(id=>pathIds.has(id)),previousMandatoryNodeIds:x.previousMandatoryNodeIds,newConnection:x.newConnection}));
+ const pathById=byId(paths);
+ const dependency=ids=>{
+ const minimal=minimalLayerSets(ids.map(id=>pathById.get(id).requiredTransitLayers));
+ return {minimalLayerSets:minimal,necessaryLayers:minimal.length?minimal[0].filter(l=>minimal.every(s=>s.includes(l))):[],jointOnly:minimal.length>0&&minimal.every(s=>s.length>1)};
+ };
+ const endpoints=f.endpointChanges.flatMap(x=>{
+ const selectedPathIds=x.newPathIds.filter(id=>pathIds.has(id));
+ if(!selectedPathIds.length)return [];
+ const bypasses=x.bypasses.flatMap(b=>{
+ const pathIds=b.pathIds.filter(id=>pathById.has(id));
+ return pathIds.length?[{nodeId:b.nodeId,pathIds,...dependency(pathIds)}]:[];
+ });
+ return [{id:x.id,sourceNodeId:x.sourceNodeId,targetNodeId:x.targetNodeId,selectedPathIds,previousMandatoryNodeIds:x.previousMandatoryNodeIds,newConnection:x.newConnection,totalNewPathCount:x.newPathIds.length,...dependency(selectedPathIds),bypasses}];
+ });
  const pressures=f.pressures.filter(p=>pathNodes.has(p.to)).map(p=>({...p,newPathIds:p.newPathIds.filter(id=>pathIds.has(id))}));
  const graphEdges=[...e.flow.edges,...f.edges],edgeMap=byId(graphEdges);
  const remedies=f.remedies.filter(a=>pathNodes.has(edgeMap.get(a.pressureEdgeId)?.to));

@@ -49,13 +49,15 @@ export function projectFlowTransitFrame(network,selected,natalPaths){
  bypasses:oldMandatory.map(nodeId=>({nodeId,pathIds:f.added.filter(p=>!p.nodeIds.includes(nodeId)).map(p=>p.id),...dependency(f.added.filter(p=>!p.nodeIds.includes(nodeId)).map(p=>p.requiredTransitLayers))})).filter(b=>b.pathIds.length),
  ...dependency(f.added.map(p=>p.requiredTransitLayers)),actualFlow:null};
  });
- const control=edges.filter(e=>e.type==='control'),allPaths=[...natalPaths,...newPaths];
- const pressures=control.filter(e=>required([e.from,e.to]).length).map(e=>({id:e.id,from:e.from,to:e.to,requiredTransitLayers:required([e.from,e.to]),natalPathIds:natalPaths.filter(p=>p.nodeIds.includes(e.to)).map(p=>p.id),newPathIds:newPaths.filter(p=>p.nodeIds.includes(e.to)).map(p=>p.id),actualObstruction:null}));
+ const control=edges.filter(e=>e.type==='control');
+ const pathIndex=paths=>{const m=new Map();for(const p of paths)for(const id of p.nodeIds){if(!m.has(id))m.set(id,[]);m.get(id).push(p.id);}return m;};
+ const natalByNode=pathIndex(natalPaths),newByNode=pathIndex(newPaths);
+ const pressures=control.filter(e=>required([e.from,e.to]).length).map(e=>({id:e.id,from:e.from,to:e.to,requiredTransitLayers:required([e.from,e.to]),natalPathIds:natalByNode.get(e.to)??[],newPathIds:newByNode.get(e.to)??[],actualObstruction:null}));
  const remedies=[];
  const incoming=new Map(nodes.map(n=>[n.id,edges.filter(e=>e.to===n.id)]));
  const byEdge=new Map(edges.map(e=>[key([e.from,e.to,e.type]),e]));
  for(const p of control){
- if(!allPaths.some(path=>path.nodeIds.includes(p.to)))continue;
+ if(!natalByNode.has(p.to)&&!newByNode.has(p.to))continue;
  const add=(kind,h,es)=>{
  const ids=[p.from,p.to,h];if(new Set(ids.map(id=>byId.get(id).physicalSlot)).size!==3)return;
  const layers=required(ids);if(!layers.length)return;

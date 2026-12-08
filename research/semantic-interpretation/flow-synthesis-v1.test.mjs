@@ -38,3 +38,17 @@ test('restricted and invalid query',()=>{
  assert.throws(()=>selectFlowEvidence(r,{frameIndex:0}));
  assert.throws(()=>selectFlowEvidence(r,{unknown:true}));
 });
+
+test('selected endpoint dependencies and references remain closed',()=>{
+ const r=analyzeFlowSynthesis({...opts,birth:{y:1990,m:3,d:10,hh:12,mm:0},transitLayers:['seun','wolun'],targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}]});
+ const n=selectFlowEvidence(r,{dayRole:'sink'});
+ const selected=new Set(n.witnesses.map(w=>w.id));
+ for(const e of n.endpoints){assert.ok(e.selectedWitnessIds.every(id=>selected.has(id)));assert.ok(e.totalObservedWitnessCount>=e.selectedWitnessIds.length);}
+ const q=selectFlowEvidence(r,{frameIndex:0,transitLayer:'seun'});
+ const paths=new Map(q.paths.map(p=>[p.id,p]));
+ for(const e of q.endpoints){
+ assert.ok(e.selectedPathIds.every(id=>paths.has(id)));
+ assert.ok(e.necessaryLayers.includes('seun'));
+ for(const b of e.bypasses)assert.ok(b.pathIds.every(id=>paths.has(id)&&!paths.get(id).nodeIds.includes(b.nodeId)));
+ }
+});
