@@ -29,7 +29,7 @@ rows. No native judgment changes or empirical claims.
 
 Tests: catalog and source distinction, 120 charts, exact occurrence,
 ten-god and source closure, all 32 catalog entries observed, selected,
-partial and restricted scope, comprehensive parity. CI pending.
+partial and restricted scope, comprehensive parity. [CI 48007162407](https://github.com/sngmng6506/saju-kit/actions/runs/48007162407) passed: 120 calendar charts (10 missing-hour), 470 observed physical slots, 470 visible and 1,300 hidden occurrences, 4,010 exact knowledge references, all 32 entries observed. Catalog/source/reuse and inventory 4/4, architecture/layout 3/3 and TypeScript passed. Current inventory 12 entrypoints, 398 distinct public symbols, 114 service functions, 31 capabilities (includes concurrent palace extensions merged before this change). V43-4B revised full regression 48003928990 passed, superseding the original failed run. Current full regression 48007162731 in_progress, release audit 48007162336 in_progress at recording. No composite-image efficacy or source-wide interpretation validation.
 Next V44-2: sixty pillar composite observations and separation from
 nayin; V44-3: source-scoped image carrying/substitution/borrowing;
 V44-4: native relationship-based composite images; V44-5: focused
