@@ -52,3 +52,5 @@ export {NAMED_PATTERNS_VERSION,listNamedPatterns,getNamedPattern} from '../featu
 export {analyzeNamedPatterns} from '../features/auxiliary/named-patterns-v1.js';
 
 export {SEASONAL_STEM_PATTERNS_VERSION,listSeasonalStemPatterns,getSeasonalStemPattern,analyzeSeasonalStemPatterns} from '../features/auxiliary/seasonal-stem-patterns-v1.js';
+
+export {WHOLE_CHART_PATTERNS_VERSION,listWholeChartPatterns,getWholeChartPattern,analyzeWholeChartPatterns} from '../features/auxiliary/whole-chart-patterns-v1.js';

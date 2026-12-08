@@ -251,3 +251,10 @@ export interface SeasonalStemMatch extends Omit<NamedPatternMatch,'variants'> {v
 export function listSeasonalStemPatterns():SeasonalStemCatalogEntry[];
 export function getSeasonalStemPattern(id:string):SeasonalStemCatalogEntry|null;
 export function analyzeSeasonalStemPatterns(input:AuxiliaryCycleInput&{policy:typeof SEASONAL_STEM_PATTERNS_VERSION;includeNonMatches?:boolean}):{version:typeof SEASONAL_STEM_PATTERNS_VERSION;status:'restricted'|'partial'|'diagnostic';completeHour:boolean;catalogSize:number;patterns:SeasonalStemMatch[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]};
+
+export const WHOLE_CHART_PATTERNS_VERSION:'whole-chart-patterns-v1-preview';
+export interface WholeChartPatternEntry {id:string;name:string;hanja:string;category:'whole-chart-formation';notation:'classical-heading'|'classical-phrase';source:{type:'classical-text';work:string;url:string;locator:string};imagery:string;traditionalMeaning:string;rule:'same-stems'|'same-branches'|'same-pillars'|'alternating-stems'|'double-harmony'|'four-branch-set'|'two-elements-four-four'|'one-element-group';branches?:Pillar['branch'][];element?:string}
+export interface WholeChartPatternMatch extends WholeChartPatternEntry {status:NamedPatternStatus|'review-candidate';evidence:Record<string,unknown>;unresolved:string[];actualFormation:null}
+export function listWholeChartPatterns():WholeChartPatternEntry[];
+export function getWholeChartPattern(id:string):WholeChartPatternEntry|null;
+export function analyzeWholeChartPatterns(input:AuxiliaryCycleInput&{policy:typeof WHOLE_CHART_PATTERNS_VERSION;includeNonMatches?:boolean}):{version:typeof WHOLE_CHART_PATTERNS_VERSION;status:'restricted'|'partial'|'diagnostic';completeHour:boolean;catalogSize:number;patterns:WholeChartPatternMatch[];links:{from:string;to:string;kind:'implies-structural-match';independentEvidence:false}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]};

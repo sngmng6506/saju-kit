@@ -435,3 +435,7 @@ No prompt or semantic validation; preview audit pending.
 ### Seasonal stem combinations (V40-7 preview)
 
 `analyzeSeasonalStemPatterns({birth,birthBasis,policy:SEASONAL_STEM_PATTERNS_VERSION})`, `listSeasonalStemPatterns()` and `getSeasonalStemPattern(id)` from `saju-kit/service` provide 14 source-scoped day/month/stem screens across ten day stems. Attested phrases remain separate from editorial labels; explicit absence conditions preserve unknown hours. See [contract](docs/seasonal-stem-patterns-v1.md).
+
+### Whole-chart named structures (V40-8 preview)
+
+`analyzeWholeChartPatterns({birth,birthBasis,policy:WHOLE_CHART_PATTERNS_VERSION})`, `listWholeChartPatterns()` and `getWholeChartPattern(id)` from `saju-kit/service` expose 14 source-scoped whole-chart patterns, with conservative missing-hour coverage, shared structural evidence links and existing Mingli formation review reuse. See [contract](docs/whole-chart-patterns-v1.md).
