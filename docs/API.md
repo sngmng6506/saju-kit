@@ -6,6 +6,12 @@
 - [만세력과 원국](#만세력과-원국)
 - [모듈별 분석](#모듈별-분석)
 - [종합 해설과 주제별 근거](#종합-해설과-주제별-근거)
+- [궁성 진입·전입·도입](#궁성-진입전입도입)
+- [변궁 관찰](#변궁-관찰)
+- [순전·선전 관찰](#순전선전-관찰)
+- [주운 구간 조회](#주운-구간-조회)
+- [근묘화실](#근묘화실)
+- [세운과 원국의 궁](#세운과-원국의-궁)
 - [전체 진입점](#전체-진입점)
 - [세부 계약과 기존 버전](#세부-계약과-기존-버전)
 
@@ -104,6 +110,163 @@ if (first) console.log(resolveComprehensiveTopicEvidence(packet, first.id));
 - 다른 시점이나 사람의 명식을 추측해 채우기보다 해당 시각이나 두 번째 명식을 명시해 요청하세요. 두 명식 비교는 `analyzeChartPairService`, 생시 후보 탐색은 `analyzeHourExploration`을 사용합니다.
 
 [종합 결과 계약](comprehensive-chart-v1.md) · [주제별 근거 계약](comprehensive-topic-v1.md) · [V41 검증 기록](v41-release-contract.md)
+
+### 궁성 진입·전입·도입
+
+`saju-kit/service`의 `analyzePalaceEntry`는 낭월 『사주심리학』 2권이 풀이한 궁성진입 범위를 다루는 preview입니다. `listPalaceEntrySituations()`로 출처에서 확인한 상황과 대응 궁을 조회할 수 있습니다. 예제의 `palaceId`는 사용자가 비교할 궁을 직접 지정하는 입력입니다. `situationId`를 사용할 때는 `palaceId`를 생략합니다.
+
+```js
+import {
+  analyzePalaceEntry, PALACE_ENTRY_VERSION, PALACE_STARS_CONVENTION,
+} from 'saju-kit/service';
+
+const path = analyzePalaceEntry({
+  policy: PALACE_ENTRY_VERSION,
+  convention: PALACE_STARS_CONVENTION,
+  birth: { y: 2072, m: 1, d: 2, hh: 13, mm: 0 },
+  birthBasis: 'verified-chart',
+  palaceId: 'month-stem',
+});
+
+console.log(path.entry.palaceId, path.transfer?.palaceId, path.jump?.palaceId);
+// month-stem month-branch day-branch
+```
+
+이 날짜는 출처의 간지 배열을 재현하는 테스트 입력입니다. 기존 종합 결과가 있으면 `projectPalaceEntry(result, options)`로 재사용할 수 있습니다.
+
+- **진입**은 출처에 나온 상황에 대응하는 궁, 또는 호출자가 직접 지정한 궁입니다. 결과의 `entry.basis`에서 두 입력을 구분합니다. [진입](https://nangwol.com/post/3092) · [출처 상황](https://nangwol.com/post/3089)
+- **전입**은 들어간 궁과 같은 기둥의 반대 자리입니다. 월간에서 시작하면 월지가 전입 후보입니다. [전입](https://nangwol.com/post/3093)
+- **도입**은 진입한 궁에 실제로 있는 성분의 학파 기준 십성에 대응하는 궁입니다. 예시에서 월간에 정재가 있으므로 일지가 도입 후보입니다. 전입과 도입은 각각 진입 궁에서 출발하는 선택지입니다. [도입과 예시](https://nangwol.com/post/3094)
+- 지지궁에서는 `entry.occupants`의 성분 중 하나를 `actorId`로 지정할 때까지 도입이 미해결입니다. 지장간은 패키지의 기존 한국식 관례를 사용합니다. 생시 미상으로 빠진 궁과 잠정 명식에는 제한 상태가 표시됩니다. [지장간 대입 예시](https://nangwol.com/post/3095) · [기존 팔궁 계약](palace-stars-v1.md)
+
+### 변궁 관찰
+
+`analyzePalaceChanges`는 낭월 『사주심리학』 2권에서 위치·관계·추가 십성이 명시된 변궁 후보를 조회하는 preview API입니다. 기존 종합 결과에는 `projectPalaceChanges(result, options)`를 사용합니다.
+
+```js
+import {
+  analyzePalaceChanges, PALACE_CHANGES_VERSION, PALACE_STARS_CONVENTION,
+} from 'saju-kit/service';
+
+const result = analyzePalaceChanges({
+  policy: PALACE_CHANGES_VERSION,
+  convention: PALACE_STARS_CONVENTION,
+  birth: { y: 2000, m: 1, d: 4, hh: 0, mm: 0 },
+  birthBasis: 'verified-chart',
+});
+const month = result.changes.find(row => row.palaceId === 'month-stem');
+console.log(month.baseStar, month.additionalStar); // 식신 상관
+```
+
+| 검토 조건 | 원문에서 추가로 읽는 십성 |
+| --- | --- |
+| 연간·월간·시간이 각각 일간과 합 | 연간 편재궁 → 정재, 월간 식신궁 → 상관, 시간 편인궁 → 정인. [천간합 본문](https://nangwol.com/post/3097) |
+| 연지·월지가 각각 일지와 충 | 연지 정인궁 → 편인, 월지 정관궁 → 편관. [지지충 본문](https://nangwol.com/post/3098) |
+
+`changes`에는 일치한 후보의 기본 궁, 추가 십성, 관찰한 글자와 관계, 인접 여부, 출처가 담깁니다. 기본 궁은 그대로 읽으며 관계 성립의 효과는 `effectConfirmed: null`입니다. `reviews`는 각 조건의 불일치·자료 부족도 표시합니다.
+
+시지에 식신을 더해 읽는 사례는 지지충 본문에 등장하지만, 대입 예시에서는 충의 상대를 일간이라고 표기합니다. 시지–일지 충 관찰과 두 출처를 `unresolved-source`로 표시하고 적용 후보 집계에서는 제외합니다. 생시 미상이라면 시간·시지 항목은 `unavailable`이며, 잠정 명식에는 개인 관찰을 제공하지 않습니다. [지지충 본문](https://nangwol.com/post/3098) · [대입 예시](https://nangwol.com/post/3099)
+
+### 순전·선전 관찰
+
+`analyzePalaceRotations`는 낭월 『사주심리학』 2권의 순전·선전 표와 예시에서 뒷받침되는 기둥 쌍을 찾는 preview API입니다. 기존 종합 명식에는 `projectPalaceRotations(result, options)`를 사용합니다. [순전 표](https://nangwol.com/post/3101) · [선전 표와 예시 명식](https://nangwol.com/post/3102)
+
+```js
+import {
+  analyzePalaceRotations, PALACE_ROTATIONS_VERSION, PALACE_STARS_CONVENTION,
+} from 'saju-kit/service';
+
+const result = analyzePalaceRotations({
+  policy: PALACE_ROTATIONS_VERSION,
+  convention: PALACE_STARS_CONVENTION,
+  birth: { y: 2001, m: 6, d: 7, hh: 14, mm: 0 },
+  birthBasis: 'verified-chart',
+});
+const pair = result.matches.find(row => row.leftPosition === 'month' && row.rightPosition === 'hour');
+console.log(pair.kind, pair.grade, pair.stemSteps, pair.branchSteps); // same 1 1 1
+```
+
+- `matches`에는 두 기둥의 위치와 간지, 급수, 방향, 근거가 담깁니다. `same`은 순전, `spiral`은 선전입니다. 부호는 연주→월주→일주→시주 순서로 두 위치를 놓고 읽습니다. 양수는 간지 배열의 정방향, 음수는 역방향입니다. 서로 이웃하지 않은 기둥도 비교합니다.
+- 표에 직접 나온 24쌍과 예시 명식에서 표기 급수에 맞는 간지 쌍을 유일하게 좁힐 수 있는 경우를 각각 근거로 표시합니다. 같은 간지 쌍이 여러 위치에서 반복되면 위치별로 반환합니다. 숫자상 조건이 맞아도 확인한 표나 예시에서 뒷받침되지 않는 조합은 `unresolvedPairs`에 담습니다.
+- `listPalaceRotationSources()`는 원문 표와 예시 16건의 대조 결과를 제공합니다. 14건은 간지 쌍을 하나로 좁힐 수 있고, 순전 1급 예시 1건은 가능한 쌍이 둘, 순전 2급 예시 1건은 해당 급수의 쌍을 확인할 수 없습니다. 원문 표기를 그대로 보존합니다. 급수는 이동 단계이며, 작용 강도나 개인의 결과를 뜻하지 않습니다. [예시 명식과 급수 표기](https://nangwol.com/post/3102)
+
+### 주운 구간 조회
+
+`analyzePalacePillarPeriods`는 낭월의 주운 구분에 따라 연주·월주·일주·시주와 각 기둥의 궁·십성을 보여주는 preview API입니다. 기존 종합 명식은 `projectPalacePillarPeriods(result, options)`로 재사용합니다. 출생 정보 없이 구간 정의만 필요하면 `listPalacePillarPeriods()`를 사용합니다. [주운의 원리](https://nangwol.com/post/3126)
+
+```js
+import {
+  analyzePalacePillarPeriods, PALACE_PILLAR_PERIODS_VERSION, PALACE_STARS_CONVENTION,
+} from 'saju-kit/service';
+
+const result = analyzePalacePillarPeriods({
+  policy: PALACE_PILLAR_PERIODS_VERSION,
+  convention: PALACE_STARS_CONVENTION,
+  birth: { y: 2000, m: 2, d: 9, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart',
+  age: 32,
+});
+console.log(result.focus.status, result.focus.candidates.map(row => row.position).join(' '));
+// approximate-boundary month day
+```
+
+| 주운 | 원문이 제시한 시기 |
+| --- | --- |
+| 연주운 | 출생~16세 전후. [연주운](https://nangwol.com/post/3128) |
+| 월주운 | 16세 전후~32세 전후. [월주운](https://nangwol.com/post/3129) |
+| 일주운 | 32세 전후~48세 전후. [일주운](https://nangwol.com/post/3130) |
+| 시주운 | 48세 전후~노년. [시주운](https://nangwol.com/post/3131) |
+
+`phases`는 네 구간 전체입니다. 원문은 구간 길이를 유연하게 다룹니다. `focus`는 기본 표의 숫자를 기준으로 찾아주는 안내이며, 개인별 전환 시점을 계산하지 않습니다. 호출자가 넣은 `age`는 0 이상의 수이고 소수도 허용합니다. 16·32·48에서는 양쪽 기둥을 반환합니다. 나이를 생략하면 `focus`가 `null`입니다. [구간 변동에 관한 원문](https://nangwol.com/post/3127)
+
+생시 미상인 시주운은 구간과 궁 이름을 표시하고, 간지·십신은 자료 부족으로 남습니다. 잠정 명식에서는 구간 자체만 조회할 수 있습니다. 주운의 나이 기준과 대운·세운의 계산은 각각 독립적으로 유지합니다.
+
+### 근묘화실
+
+`analyzeGeunmyohwasil`은 『삼명통회』 「논둔월시」의 대응에 따라 연주를 뿌리(根), 월주를 싹(苗), 일주를 꽃(花), 시주를 열매(實)로 표시합니다. `stages`에서 각 기둥의 간지와 일간 기준 십신을, `links`에서 원문의 비유로 연결된 연주–월주 및 일주–시주의 구조 관계를 조회합니다. 기존 종합 명식을 재사용하려면 `projectGeunmyohwasil(result, options)`를 사용합니다. [『삼명통회』 권2](https://cialloshushu.com/hant/library/SK1610/3.html)
+
+```js
+import {
+  analyzeGeunmyohwasil, GEUNMYOHWASIL_VERSION, GEUNMYOHWASIL_TEACHING_AGE_SCHEME,
+} from 'saju-kit/service';
+
+const result = analyzeGeunmyohwasil({
+  policy: GEUNMYOHWASIL_VERSION,
+  birth: { y: 2000, m: 2, d: 9, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart',
+  ageScheme: GEUNMYOHWASIL_TEACHING_AGE_SCHEME,
+  age: 31,
+});
+console.log(result.stages.map(row => row.label).join(' ')); // 뿌리 싹 꽃 열매
+console.log(result.ageView.focus.candidates[0].position); // day
+```
+
+- 기본값은 원국 관찰이며 `ageView`는 `null`입니다. 현대 교안의 **1~15 · 15~30 · 30~45 · 45~60세**를 함께 보려면 `ageScheme`에 예제의 상수를 지정합니다. 나이를 생략하면 구간만 표시합니다. [근묘화실 교안 17쪽](https://www.ili.or.kr/upfiledata/Board/%EB%AA%85%EB%A6%AC%EC%8B%AC%EB%A6%AC%EC%83%81%EB%8B%B4%EC%82%AC_%EC%9D%B4%EC%98%81%EC%84%A0_%EA%B5%90%EC%95%88%EB%AA%A8%EC%9D%8C%5B1%5D.pdf#page=17)
+- 교안에서 15·30·45세는 두 구간에 모두 들어갑니다. 두 후보를 그대로 반환하며, 1세 미만이나 60세 초과는 `outside-source-range`입니다. `age`는 호출자가 전달한 나이입니다.
+- 31세는 이 교안에서는 일주를 참조하고, 낭월의 주운에서는 월주를 참조합니다. 생시가 없으면 열매의 위치는 표시하고, 시주 간지와 일주–시주 관계는 자료 부족으로 둡니다. [낭월의 월주운](https://nangwol.com/post/3129)
+
+### 세운과 원국의 궁
+
+`analyzePalaceAnnualTransit`은 지정한 해의 세운 천간·지지를 원국의 여덟 궁에 연결하는 preview API입니다. `year`는 입춘부터 시작하는 세운 연도입니다. 결과의 `calendar`에서 UTC+09:00 기준 시작 시각과 다음 입춘을 확인할 수 있습니다. [세운과 대운의 구분](https://nangwol.com/post/3141) · [세운 간지 대입법](https://nangwol.com/post/3143)
+
+```js
+import {
+  analyzePalaceAnnualTransit, PALACE_ANNUAL_TRANSIT_VERSION, PALACE_STARS_CONVENTION,
+} from 'saju-kit/service';
+
+const result = analyzePalaceAnnualTransit({
+  policy: PALACE_ANNUAL_TRANSIT_VERSION,
+  convention: PALACE_STARS_CONVENTION,
+  birth: { y: 2000, m: 2, d: 9, hh: 12, mm: 0 },
+  birthBasis: 'verified-chart',
+  year: 2026,
+});
+console.log(result.calendar.year, result.palaceLinks.length); // 2026 8
+```
+
+- `arrival`은 세운 간지와 실제 일간 기준의 십성입니다. `palaceLinks`는 세운 천간과 원국 천간궁, 세운 지지와 원국 지지궁을 각각 연결합니다. `evidence`에서 대응하는 글자, 오행 관계의 방향, 합·충 등의 신호를 확인합니다. 지지의 접촉은 지장간 각각의 효과로 해석하지 않습니다.
+- `groupLinks`는 세운 지지가 들어와 새로 관찰되는 지지 그룹과 참여한 원국 궁을 표시합니다. 그룹에 속한다는 관찰과 실제 합화의 판정은 구분됩니다.
+- 생시 미상은 시주 두 궁을 `missing-pillar`로 표시합니다. 잠정 명식과 출생 전 구간에서는 달력 정보만 반환합니다. 출생일이 세운 구간 안에 있으면 `observationsFrom`에 출생일 기준 하한을 표시합니다.
 
 ## 전체 진입점
 
