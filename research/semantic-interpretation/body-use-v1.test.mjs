@@ -31,7 +31,8 @@ test('eight source contexts, conditional-only obligations and exact native evide
   assert.deepEqual(get('day-month').details.dayForce,r.profiles['visible:day']);
   const support=['비견','겁재','편인','정인'],burden=['식신','상관','편재','정재','편관','정관'];
   assert.deepEqual(get('day-month').details.branches.map(b=>b.actorIds),[burden,support].map(g=>m.filter(x=>g.includes(x.tenGod)).map(x=>x.id)));
-  const other=a.actors.filter(x=>x.position!=='month'&&x.id!=='visible:day');
+  const other=a.actors.filter(x=>x.layer==='visible'&&x.id!=='visible:day');
+  assert.equal(get('month-favorable').details.correctionScope,'year-month-hour-visible-stems');
   assert.deepEqual(get('month-favorable').details.corrections.map(b=>b.actorIds),[support,burden].map(g=>other.filter(x=>g.includes(x.tenGod)).map(x=>x.id)));
   assert.equal(get('chart-hidden').status,'not-assessed');assert.equal(get('chart-transit').status,'target-required');
   const t=get('chart-transformation').details.transformationCandidates;

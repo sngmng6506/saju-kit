@@ -47,7 +47,7 @@ export function projectBodyUse(result,input){
  const f=analyzeStemForceEvidence({saju:chart}),r=observeRelativeForce(f),interaction=analyzeInteractionContext({saju:chart});
  const actors=f.occurrences.map(a=>({id:a.id,position:a.position,layer:a.layer,hiddenRole:a.hiddenRole,stem:a.stem,element:stemInfo(a.stem).element,tenGod:a.tenGod}));
  const day=actors.find(a=>a.id==='visible:day'),month=actors.filter(a=>a.position==='month'&&a.layer==='hidden'),principal=month.find(a=>a.hiddenRole==='principal');
- const other=actors.filter(a=>a.position!=='month'&&a.id!==day.id),all=actors.filter(a=>a.id!==day.id);
+ const other=actors.filter(a=>a.layer==='visible'&&a.id!==day.id),all=actors.filter(a=>a.id!==day.id);
  const native={judgment:structuredClone(j),routes:structuredClone(p.routes),objectives:structuredClone(p.objectives),conditions:structuredClone(p.conditions),alternatives:structuredClone(p.alternatives),methodReview:structuredClone(p.methodReview)};
  const nativeFavorable=j.favorableElements??[];
  // Favorable elements are existing conditional hints, not selected xi-shen.
@@ -71,7 +71,7 @@ export function projectBodyUse(result,input){
  const helpers=favorable.map(a=>({bodyActorId:a.id,helperEdgeIds:helperEdges.filter(e=>e.to===a.id).map(e=>e.id),helperActorIds:helperEdges.filter(e=>e.to===a.id).map(e=>e.from),pressureEdgeIds:r.edges.filter(e=>e.to===a.id&&e.kind==='control').map(e=>e.id),helperNeeded:null,effective:null}));
  const byContext={
   'day-month':{status:'context-available',bodyActorIds:[day.id],useActorIds:ids(month),details:{principalActorId:principal.id,monthRelation:elementRelation(day.element,principal.element),nativeStrength:j.strength,branches,dayForce:r.profiles[day.id]}},
-  'month-favorable':{status:'context-available',bodyActorIds:ids(month),useActorIds:ids(other.filter(a=>nativeFavorable.includes(a.element))),details:{principalActorId:principal.id,principalTenGod:principal.tenGod,nativeFavorableElements:nativeFavorable,corrections,monthExcess:null}},
+  'month-favorable':{status:'context-available',bodyActorIds:ids(month),useActorIds:ids(other.filter(a=>nativeFavorable.includes(a.element))),details:{principalActorId:principal.id,principalTenGod:principal.tenGod,nativeFavorableElements:nativeFavorable,corrections,correctionScope:'year-month-hour-visible-stems',monthExcess:null}},
   'chart-hidden':{status:'not-assessed',bodyActorIds:ids(actors),useActorIds:[],details:{reason:'hidden-clash-combination-policy-not-implemented',hiddenStemIsHiddenSpirit:false,noUsableNatalRole:null}},
   'chart-transformation':{status:combos.length?'conditional-candidate':result.completeHour?'not-observed':'undetermined',bodyActorIds:ids(actors),useActorIds:[],details:{transformationCandidates,noUsableNatalRole:null}},
   'transformation-chart':{status:combos.length?'conditional-candidate':result.completeHour?'not-observed':'undetermined',bodyActorIds:[],useActorIds:ids(actors),details:{transformationCandidates,trueTransformation:null}},
