@@ -6,6 +6,8 @@ Run the native domain tests: `npm run test:domain -- core`. This catalog is navi
 
 ## Contracts, methods and research notes
 
+- [multi-gongmang-v1.md](../multi-gongmang-v1.md)
+- [auxiliary-cycles-v1.md](../auxiliary-cycles-v1.md)
 - [extended-natal.md](../extended-natal.md)
 - [formation-evidence.md](../formation-evidence.md)
 - [month-command.md](../month-command.md)
