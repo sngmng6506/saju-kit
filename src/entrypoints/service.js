@@ -72,3 +72,5 @@ export {STEM_PERSPECTIVE_EVIDENCE_VERSION,summarizeStemPerspectives,selectStemPe
 export {STEM_PERSPECTIVE_TIMELINE_VERSION,analyzeStemPerspectiveTimeline} from '../features/service/stem-perspective-timeline-v1.js';
 
 export {PALACE_STARS_VERSION,PALACE_STARS_CONVENTION,listPalaceStarDefinitions,analyzePalaceStars,projectPalaceStars} from '../features/service/palace-stars-v1.js';
+
+export {PALACE_STAR_KNOWLEDGE_VERSION,listPalaceStarKnowledge,getPalaceStarKnowledge,analyzePalaceStarKnowledge,projectPalaceStarKnowledge} from '../features/service/palace-star-knowledge-v1.js';

@@ -15,3 +15,7 @@ Dependency-free ESM library for Korean Four Pillars calendar calculations, natal
 [Earlier README and version notes](https://github.com/sngmng6506/saju-kit/blob/fb27178312df1955204138f658bdc98a2e99563d/README.md)
 
 Node.js 18+ · TypeScript declarations included · Git-only distribution
+
+### Palace × star knowledge (V42-2 preview)
+
+`projectPalaceStarKnowledge(comprehensiveResult,{policy:PALACE_STAR_KNOWLEDGE_VERSION,convention:PALACE_STARS_CONVENTION,palaceIds:['month-stem']})` connects editorial 8×10 symbolic cells to exact native occurrence evidence. See [contract](docs/palace-star-knowledge-v1.md).

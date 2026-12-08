@@ -342,3 +342,13 @@ export interface PalaceStarOptions {policy:typeof PALACE_STARS_VERSION;conventio
 export function listPalaceStarDefinitions():PalaceStarDefinition[];
 export function analyzePalaceStars(input:PalaceStarOptions&{birth:BirthInput;birthBasis:BirthBasis}):PalaceStarResult;
 export function projectPalaceStars(result:ComprehensiveChartResult,options:PalaceStarOptions):PalaceStarResult;
+
+export const PALACE_STAR_KNOWLEDGE_VERSION:'palace-star-knowledge-v1-preview';
+export interface PalaceStarKnowledgeCell {id:string;palaceId:string;palaceName:string;star:string;theme:string;symbolicAxis:string;reviewQuestion:string;palaceSource:PalaceStarSource;provenance:'original-editorial-composition';sourceCellVerified:false;mayAttributeCellToAuthor:false;actualTrait:null}
+export interface PalaceStarKnowledgeOptions {policy:typeof PALACE_STAR_KNOWLEDGE_VERSION;convention:typeof PALACE_STARS_CONVENTION;palaceIds?:string[];includeCanonicalContext?:boolean}
+export interface PalaceStarKnowledgeOccupant extends PalaceStarOccupant {knowledgeId:string;forceActorId:string;physicalTenGod:string;interpretiveTenGod:string;edgeIds:{support:string[];pressure:string[];output:string[];control:string[]};nativeRouteIds:string[];actualEffect:null}
+export interface PalaceStarKnowledgeResult {version:typeof PALACE_STAR_KNOWLEDGE_VERSION;sourceVersion:typeof PALACE_STARS_VERSION;convention:typeof PALACE_STARS_CONVENTION;status:PalaceStarResult['status'];completeHour:boolean;canonicalJudgmentStatus:InterpretationSynthesisServiceResult['status'];selectedPalaceIds:string[];palaces:(PalaceStarDefinition&{available:boolean;occupants:PalaceStarKnowledgeOccupant[];principalActorId:string|null;contactIds:string[];disruptionIds:string[]})[];knowledge:PalaceStarKnowledgeCell[];actors:Record<string,unknown>[];forceEvidence:{actorId:string;observation:Record<string,unknown>;profile:Record<string,unknown>}[];edges:StemPerspectiveEdge[];interaction:Record<string,unknown>|null;nativeRoutes:Record<string,unknown>[];canonicalContext:ComprehensiveTopicPacket|null;selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+export function listPalaceStarKnowledge():PalaceStarKnowledgeCell[];
+export function getPalaceStarKnowledge(palaceId:string,star:string):PalaceStarKnowledgeCell|null;
+export function analyzePalaceStarKnowledge(input:PalaceStarKnowledgeOptions&{birth:BirthInput;birthBasis:BirthBasis}):PalaceStarKnowledgeResult;
+export function projectPalaceStarKnowledge(result:ComprehensiveChartResult,input:PalaceStarKnowledgeOptions):PalaceStarKnowledgeResult;
