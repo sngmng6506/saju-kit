@@ -403,3 +403,7 @@ and compound alternatives) rather than favorable-only evidence. Native judgment
 and limitations remain. Topic associations are editorial; omitted evidence is
 not absence. Returned values retain request-local unified evidence IDs.
 No prompt or semantic validation; preview audit pending.
+
+### Whole-chart flow explanation (V37-5 preview)
+
+`analyzeFlowExplanation({birth,birthBasis,policy:FLOW_EXPLANATION_VERSION})` from `saju-kit/service` combines unchanged natal unified evidence with day-participating structural flow representatives, pressure/remedy context, exact actor overlap with native candidate routes, native useful/assistant context, and palace links. Actor overlap is not proof of a shared functional witness; element matches are not selected useful actors. Restricted natal packets expose no flow. Natal only; no effective qi or new judgment.

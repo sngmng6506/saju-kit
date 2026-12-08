@@ -33,3 +33,5 @@ export {analyzeUnifiedExplanation,restoreUnifiedTemporal,UNIFIED_EXPLANATION_VER
 export {createUnifiedEvidenceIndex,resolveUnifiedEvidence,UNIFIED_EVIDENCE_VERSION} from '../features/service/unified-evidence-v1.js';
 
 export {selectUnifiedTopicEvidence,unifiedExplanationTopics,UNIFIED_TOPIC_VERSION} from '../features/service/unified-topic-v1.js';
+
+export {analyzeFlowExplanation,FLOW_EXPLANATION_VERSION} from '../features/service/flow-explanation-v1.js';
