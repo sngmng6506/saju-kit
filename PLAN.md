@@ -4891,3 +4891,7 @@ V40-3: Minggong audit 47976392969 PASS (2880 combinations,120 charts,30 month di
 ## V41 additive service integration
 
 See [capability inventory and integration scope](docs/v41-integration-scope.md). V41-1 implemented; subsequent composition, focused evidence, contract and release gates are separate. Preserve the frozen engine and existing consumer pins.
+
+## V42 source-scoped extensions before final freeze
+
+V42-1 eight-palace convention and occurrence binding; V42-2 palace-star knowledge and functional evidence; V42-3 body/use source contexts; V42-4 conditional candidate review; V42-5 separate-scope integration; V42-6 sampled temporal context. Preserve canonical engine and existing consumers. See [V42-1 scope](docs/palace-stars-v1.md).

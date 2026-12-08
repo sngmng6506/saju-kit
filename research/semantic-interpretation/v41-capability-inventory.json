@@ -356,6 +356,8 @@
         "NAMED_PATTERNS_VERSION",
         "NAYIN_TAIYUAN_VERSION",
         "PALACE_EXPLANATION_VERSION",
+        "PALACE_STARS_CONVENTION",
+        "PALACE_STARS_VERSION",
         "PATTERN_LITERATURE_VERSION",
         "PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION",
         "PREPARED_INTERPRETATION_VERSION",
@@ -393,6 +395,7 @@
         "analyzeNamedPatterns",
         "analyzeNayinTaiyuan",
         "analyzePalaceExplanation",
+        "analyzePalaceStars",
         "analyzePerspectiveSynthesisExplanation",
         "analyzeReferenceTransitService",
         "analyzeReferenceTransitTimeline",
@@ -422,6 +425,7 @@
         "listDetailConcepts",
         "listFunctionalPatterns",
         "listNamedPatterns",
+        "listPalaceStarDefinitions",
         "listPatternLiterature",
         "listSeasonalStemPatterns",
         "listWholeChartPatterns",
@@ -429,6 +433,7 @@
         "lookupXunVoid",
         "planExplanationRepair",
         "prepareInterpretation",
+        "projectPalaceStars",
         "projectStemPerspectives",
         "resolveComprehensiveTopicEvidence",
         "resolveUnifiedEvidence",
@@ -561,7 +566,10 @@
       "label": "궁위·육친 심화",
       "entrypoint": "./service",
       "apis": [
-        "analyzePalaceExplanation"
+        "analyzePalaceExplanation",
+        "analyzePalaceStars",
+        "projectPalaceStars",
+        "listPalaceStarDefinitions"
       ],
       "inputScope": "natal-with-optional-targets",
       "integration": "optional",
@@ -739,7 +747,10 @@
       "analyzeChartPairService",
       "analyzeStemPerspectives",
       "projectStemPerspectives",
-      "analyzeStemPerspectiveTimeline"
+      "analyzeStemPerspectiveTimeline",
+      "listPalaceStarDefinitions",
+      "analyzePalaceStars",
+      "projectPalaceStars"
     ],
     "auxiliary": [
       "analyzeAuxiliaryService",

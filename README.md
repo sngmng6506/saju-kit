@@ -475,3 +475,7 @@ See [release contract and consumer guide](docs/v41-release-contract.md) for the 
 ### Stem-specific sampled temporal analysis (V41-4C preview)
 
 `analyzeStemPerspectiveTimeline({birth,birthBasis,policy:STEM_PERSPECTIVE_TIMELINE_VERSION,targets,referencePositions:['month']})` exposes relative motif arrivals and layer dependencies, with a preserved natal graph and explicit sampled transitions. See [contract](docs/stem-perspective-timeline-v1.md).
+
+### Eight-palace star convention (V42-1 preview)
+
+`analyzePalaceStars` and `projectPalaceStars` expose the explicitly selected Nangwol eight-palace convention, separating fixed palace names, canonical ten gods and the Geng-based subject correspondence. See [contract](docs/palace-stars-v1.md).
