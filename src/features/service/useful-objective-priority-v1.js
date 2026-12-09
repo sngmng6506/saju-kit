@@ -19,6 +19,10 @@ export function analyzeUsefulObjectivePriority(input){
  if(!input||input.policy!==USEFUL_OBJECTIVE_PRIORITY_VERSION||input.target!==undefined)throw new SajuError('useful-objective-priority-input','용신 목적별 검토 정책과 시점을 확인해 주세요.');
  const {birth,birthBasis,targets,gender,transitLayers}=input;
  const review=analyzePatternActionReview({birth,birthBasis,targets,gender,transitLayers,policy:PATTERN_ACTION_REVIEW_VERSION});
+ return projectUsefulObjectivePriority({birth,birthBasis},review);
+}
+// Internal projection on a request-owned review, not a public input contract.
+export function projectUsefulObjectivePriority({birth,birthBasis},review){
  const strengthUseful=analyzeStrengthUsefulEvidence({birth,birthBasis,policy:STRENGTH_USEFUL_EVIDENCE_VERSION});
  if(review.completeHour!==strengthUseful.completeHour||(review.status==='restricted')!==(strengthUseful.status==='restricted'))throw Error('useful objective scope mismatch');
  const authority=strengthUseful.authority,matrix=authority.fiveMethodReview;

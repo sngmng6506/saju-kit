@@ -438,6 +438,7 @@
         "UNIFIED_EVIDENCE_VERSION",
         "UNIFIED_EXPLANATION_VERSION",
         "UNIFIED_TOPIC_VERSION",
+        "USEFUL_ACTION_JUDGMENT_VERSION",
         "USEFUL_OBJECTIVE_PRIORITY_VERSION",
         "VIRTUAL_BRANCHES_CONVENTION",
         "VIRTUAL_BRANCHES_VERSION",
@@ -536,6 +537,7 @@
         "analyzeTransitActionConditions",
         "analyzeTransitStructuralDirection",
         "analyzeUnifiedExplanation",
+        "analyzeUsefulActionJudgment",
         "analyzeUsefulObjectivePriority",
         "analyzeVirtualBranches",
         "analyzeVirtualClash",
@@ -1315,6 +1317,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "rooted donor and seasonal context, observation partial order, protection candidates; no efficacy"
+    },
+    {
+      "id": "useful-action-judgment",
+      "label": "작용 근거 기반 용신 목적 검토",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeUsefulActionJudgment"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "same-objective evidence review with exact threat and conflict preservation; no actual selection"
     }
   ],
   "serviceFunctionGroups": {
@@ -1457,7 +1470,8 @@
       "analyzeConditionalJudgment",
       "selectConditionalJudgmentEvidence",
       "analyzePatternActionConditionsV2",
-      "analyzePatternActionCapacity"
+      "analyzePatternActionCapacity",
+      "analyzeUsefulActionJudgment"
     ],
     "orchestration": [
       "routeExplanationQuestion",
