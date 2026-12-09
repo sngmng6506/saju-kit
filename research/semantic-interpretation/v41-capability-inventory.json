@@ -424,6 +424,7 @@
         "PATTERN_FLOW_EVIDENCE_VERSION",
         "PATTERN_LITERATURE_VERSION",
         "PATTERN_MANGPAI_EVIDENCE_VERSION",
+        "PATTERN_ROUTE_INTERACTION_VERSION",
         "PATTERN_ROUTE_SYNTHESIS_VERSION",
         "PATTERN_TRANSIT_CONDITIONS_VERSION",
         "PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION",
@@ -535,6 +536,7 @@
         "analyzePatternBodyUseEvidence",
         "analyzePatternFlowEvidence",
         "analyzePatternMangpaiEvidence",
+        "analyzePatternRouteInteractions",
         "analyzePatternRouteSynthesis",
         "analyzePatternTransitConditions",
         "analyzePerspectiveSynthesisExplanation",
@@ -1423,6 +1425,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "canonical role assignment provenance and exact threat coverage; no efficacy or selection"
+    },
+    {
+      "id": "pattern-route-interaction",
+      "label": "성패구응 작용 근거 공유 및 제한 접촉",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePatternRouteInteractions"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "physical root, donor and directed route contact overlap; no actual conflict or priority"
     }
   ],
   "serviceFunctionGroups": {
@@ -1575,7 +1588,8 @@
       "analyzeHiddenPatternRoutes",
       "analyzeConditionalJudgmentV3",
       "selectConditionalJudgmentEvidenceV3",
-      "analyzePatternRouteSynthesis"
+      "analyzePatternRouteSynthesis",
+      "analyzePatternRouteInteractions"
     ],
     "orchestration": [
       "routeExplanationQuestion",

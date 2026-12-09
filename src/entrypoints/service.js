@@ -214,3 +214,5 @@ export {HIDDEN_PATTERN_ROUTE_VERSION,analyzeHiddenPatternRoutes} from '../featur
 export {CONDITIONAL_JUDGMENT_V3_VERSION,analyzeConditionalJudgmentV3,selectConditionalJudgmentEvidenceV3} from '../features/service/conditional-judgment-v3.js';
 
 export {PATTERN_ROUTE_SYNTHESIS_VERSION,analyzePatternRouteSynthesis} from '../features/service/pattern-route-synthesis-v1.js';
+
+export {PATTERN_ROUTE_INTERACTION_VERSION,analyzePatternRouteInteractions} from '../features/service/pattern-route-interaction-v1.js';
