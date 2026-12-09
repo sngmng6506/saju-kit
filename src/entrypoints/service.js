@@ -230,3 +230,5 @@ export {CLASSICAL_STRATEGY_JUDGMENT_VERSION,analyzeClassicalStrategyJudgment,sel
 export {SELECTIVE_ROLE_CONDITIONS_VERSION,analyzeSelectiveRoleConditions} from '../features/service/selective-role-conditions-v1.js';
 
 export {SELECTIVE_ROLE_RESIDUAL_SUPPLY_VERSION,analyzeSelectiveRoleResidualSupply} from '../features/service/selective-role-residual-supply-v1.js';
+
+export {SELECTIVE_ROLE_TRANSIT_CHANGE_VERSION,analyzeSelectiveRoleTransitChanges} from '../features/service/selective-role-transit-change-v1.js';

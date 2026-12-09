@@ -440,6 +440,7 @@
         "SEASONAL_STEM_PATTERNS_VERSION",
         "SELECTIVE_ROLE_CONDITIONS_VERSION",
         "SELECTIVE_ROLE_RESIDUAL_SUPPLY_VERSION",
+        "SELECTIVE_ROLE_TRANSIT_CHANGE_VERSION",
         "SOURCE_EXPLANATION_VERSION",
         "STEM_PERSPECTIVES_VERSION",
         "STEM_PERSPECTIVE_EVIDENCE_VERSION",
@@ -557,6 +558,7 @@
         "analyzeSeasonalStemPatterns",
         "analyzeSelectiveRoleConditions",
         "analyzeSelectiveRoleResidualSupply",
+        "analyzeSelectiveRoleTransitChanges",
         "analyzeSourceExplanation",
         "analyzeStemPerspectiveTimeline",
         "analyzeStemPerspectives",
@@ -1531,6 +1533,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "physical root and direct donor review, no simulated removal or actual preservation"
+    },
+    {
+      "id": "selective-role-transit-change",
+      "label": "선택적 역할 행운별 잔존 공급 변화",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeSelectiveRoleTransitChanges"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "exact context and within-target layer subset supply changes; no effective recovery"
     }
   ],
   "serviceFunctionGroups": {
@@ -1693,7 +1706,8 @@
       "analyzeClassicalStrategyJudgment",
       "selectClassicalStrategyEvidence",
       "analyzeSelectiveRoleConditions",
-      "analyzeSelectiveRoleResidualSupply"
+      "analyzeSelectiveRoleResidualSupply",
+      "analyzeSelectiveRoleTransitChanges"
     ],
     "orchestration": [
       "routeExplanationQuestion",
