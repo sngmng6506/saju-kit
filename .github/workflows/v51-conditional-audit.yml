@@ -16,6 +16,7 @@ on:
       - 'research/semantic-interpretation/v55-classical-baseline.mjs'
       - 'research/semantic-interpretation/v55-resource-source-replay.mjs'
       - 'research/semantic-interpretation/v55-multi-family-replay.mjs'
+      - 'research/semantic-interpretation/v56-selective-role-replay.mjs'
       - '.github/workflows/v51-conditional-audit.yml'
   workflow_dispatch:
 permissions:
@@ -48,3 +49,5 @@ jobs:
       - run: node research/semantic-interpretation/v55-resource-source-replay.mjs
 
       - run: node research/semantic-interpretation/v55-multi-family-replay.mjs
+
+      - run: node research/semantic-interpretation/v56-selective-role-replay.mjs
