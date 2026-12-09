@@ -3,6 +3,7 @@ import {elementRelation} from '../../src/core/elements.js';
 import {analyzePatternPolicy} from '../../src/features/pattern/pipeline.js';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {projectSelectiveRoleConditions} from '../../src/features/pattern/selective-role-conditions.js';
 const key=JSON.stringify,unique=xs=>[...new Set(xs)],order=['year','month','day','hour'];
 const control=(a,b)=>{const r=elementRelation(a.element,b.element);return r.type==='control'&&r.direction==='left-to-right';};
 const generate=(a,b)=>{const r=elementRelation(a.element,b.element);return r.type==='generate'&&r.direction==='left-to-right';};
@@ -52,7 +53,22 @@ const fixture=JSON.parse(readFileSync(new URL('../../test/fixtures/pattern-class
 const rows=fixture.cases.map(c=>{
  const saju={pillars:Object.fromEntries(order.map((p,i)=>[p,{stem:c.pillars[i][0],branch:c.pillars[i][1],text:c.pillars[i]}]))};
  const r=analyzePatternPolicy({saju,birthBasis:'verified-chart',policy:'pattern-useful-element-v10'},10);
- return {id:c.id,motif:c.annotation.motif,contexts:review(saju,r)};
+ const contexts=review(saju,r);
+ const occ=r.routeReview.occurrences;
+ const visible=occ.filter(a=>a.layer==='visible');
+ const combos=visible.flatMap((a,i)=>visible.slice(i+1).filter(b=>stemCombination(a.stem,b.stem)).map(b=>({id:pairKey(a,b),type:'stem.combine',slots:[a.position,b.position]})));
+ const clashes=order.flatMap((a,i)=>order.slice(i+1).filter(b=>branchPairRelations(saju.pillars[a].branch,saju.pillars[b].branch).some(x=>x.type==='branch.clash')).map(b=>({id:key([a,b]),type:'branch.clash',slots:[a,b]})));
+ const actors=occ.map(a=>({...a,scope:'natal',slot:a.position,roots:(a.layer==='visible'?a.roots:[{position:a.position,stem:a.stem,role:a.role,match:'exact-stem',clashExposed:a.clashExposed}]).map(x=>({...x,id:key([x.position,x.stem]),slot:x.position,clashRefs:clashes.filter(c=>c.slots.includes(x.position)).map(c=>c.id)}))}));
+ const comparison=projectSelectiveRoleConditions({actors,contacts:[...combos,...clashes],candidates:r.selection.candidates,completeScope:r.completeHour});
+ assert.deepEqual(comparison.map(x=>x.id).sort(),contexts.map(x=>x.id).sort(),'shared comparator preserves natal replay '+c.id);
+ for(const q of comparison){
+ const old=contexts.find(x=>x.id===q.id);
+ assert.deepEqual(q.candidateIds,old.candidateIds);
+ assert.equal(q.actualPreservation,null);
+ if(q.mechanism==='direct-stem-control')assert.equal(q.comparison.preservedSameOperationContext,old.detail.helperAlsoControlsPreserved);
+ if(q.mechanism==='branch-clash-exposure'){assert.equal(q.comparison.preservedSameOperationContext,old.detail.preservedRootExposure.length>0);assert.ok(q.comparison.sharedExposedPhysicalRootIds.length);}
+ }
+ return {id:c.id,motif:c.annotation.motif,contexts,comparison};
 });
 const exact=(id,motif,roles)=>{const row=rows.find(r=>r.id===id),matches=row.contexts.filter(c=>c.motif===motif&&Object.entries(roles).every(([k,v])=>c.roles[k]===v));assert.equal(matches.length,1,id);return matches[0];};
 const mao=exact('mao-wealth','combine-killing-preserve-wealth',{helper:'visible:year',restricted:'visible:month',preserved:'visible:hour'});

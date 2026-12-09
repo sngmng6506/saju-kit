@@ -438,6 +438,7 @@
         "REFERENCE_TRANSIT_TIMELINE_VERSION",
         "RESOURCE_CONDITIONAL_JUDGMENT_VERSION",
         "SEASONAL_STEM_PATTERNS_VERSION",
+        "SELECTIVE_ROLE_CONDITIONS_VERSION",
         "SOURCE_EXPLANATION_VERSION",
         "STEM_PERSPECTIVES_VERSION",
         "STEM_PERSPECTIVE_EVIDENCE_VERSION",
@@ -553,6 +554,7 @@
         "analyzeReferenceTransitTimeline",
         "analyzeResourceConditionalJudgment",
         "analyzeSeasonalStemPatterns",
+        "analyzeSelectiveRoleConditions",
         "analyzeSourceExplanation",
         "analyzeStemPerspectiveTimeline",
         "analyzeStemPerspectives",
@@ -1505,6 +1507,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "source-replayed conditional strategy structure and exact damage context; no efficacy or selection"
+    },
+    {
+      "id": "selective-role-conditions",
+      "label": "합·극·충의 선택적 역할 제한 조건",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeSelectiveRoleConditions"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "exact role exposure and shared physical roots, no effective removal or preservation"
     }
   ],
   "serviceFunctionGroups": {
@@ -1665,7 +1678,8 @@
       "selectConditionalJudgmentEvidenceV4",
       "analyzeResourceConditionalJudgment",
       "analyzeClassicalStrategyJudgment",
-      "selectClassicalStrategyEvidence"
+      "selectClassicalStrategyEvidence",
+      "analyzeSelectiveRoleConditions"
     ],
     "orchestration": [
       "routeExplanationQuestion",
