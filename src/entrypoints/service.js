@@ -194,3 +194,5 @@ export {TRANSIT_STRUCTURAL_DIRECTION_VERSION,analyzeTransitStructuralDirection} 
 export {USEFUL_OBJECTIVE_PRIORITY_VERSION,analyzeUsefulObjectivePriority} from '../features/service/useful-objective-priority-v1.js';
 
 export {CONDITIONAL_JUDGMENT_VERSION,analyzeConditionalJudgment,selectConditionalJudgmentEvidence} from '../features/service/conditional-judgment-v1.js';
+
+export {PATTERN_ACTION_CONDITIONS_V2_VERSION,analyzePatternActionConditionsV2} from '../features/service/pattern-action-conditions-v2.js';

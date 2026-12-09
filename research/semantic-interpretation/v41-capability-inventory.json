@@ -411,6 +411,7 @@
         "PALACE_STARS_VERSION",
         "PALACE_STAR_KNOWLEDGE_VERSION",
         "PALACE_TRANSIT_TIMELINE_VERSION",
+        "PATTERN_ACTION_CONDITIONS_V2_VERSION",
         "PATTERN_ACTION_REVIEW_VERSION",
         "PATTERN_BODY_USE_EVIDENCE_VERSION",
         "PATTERN_FLOW_EVIDENCE_VERSION",
@@ -513,6 +514,7 @@
         "analyzePalaceStarKnowledge",
         "analyzePalaceStars",
         "analyzePalaceTransitTimeline",
+        "analyzePatternActionConditionsV2",
         "analyzePatternActionReview",
         "analyzePatternBodyUseEvidence",
         "analyzePatternFlowEvidence",
@@ -1289,6 +1291,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "shared action review and scenario-local evidence; no effective judgment"
+    },
+    {
+      "id": "pattern-action-conditions-v2",
+      "label": "작용별 필수 관측·문맥 분리",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePatternActionConditionsV2"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "grounded route evidence, intrinsic control and contextual restrictions; no effective judgment"
     }
   ],
   "serviceFunctionGroups": {
@@ -1429,7 +1442,8 @@
       "analyzeTransitStructuralDirection",
       "analyzeUsefulObjectivePriority",
       "analyzeConditionalJudgment",
-      "selectConditionalJudgmentEvidence"
+      "selectConditionalJudgmentEvidence",
+      "analyzePatternActionConditionsV2"
     ],
     "orchestration": [
       "routeExplanationQuestion",
