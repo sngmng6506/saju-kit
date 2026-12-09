@@ -212,3 +212,5 @@ export {HIDDEN_TRANSIT_CHANGE_VERSION,analyzeHiddenTransitChanges} from '../feat
 export {HIDDEN_PATTERN_ROUTE_VERSION,analyzeHiddenPatternRoutes} from '../features/service/hidden-pattern-route-v1.js';
 
 export {CONDITIONAL_JUDGMENT_V3_VERSION,analyzeConditionalJudgmentV3,selectConditionalJudgmentEvidenceV3} from '../features/service/conditional-judgment-v3.js';
+
+export {PATTERN_ROUTE_SYNTHESIS_VERSION,analyzePatternRouteSynthesis} from '../features/service/pattern-route-synthesis-v1.js';

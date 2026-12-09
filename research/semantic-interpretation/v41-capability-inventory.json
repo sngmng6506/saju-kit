@@ -424,6 +424,7 @@
         "PATTERN_FLOW_EVIDENCE_VERSION",
         "PATTERN_LITERATURE_VERSION",
         "PATTERN_MANGPAI_EVIDENCE_VERSION",
+        "PATTERN_ROUTE_SYNTHESIS_VERSION",
         "PATTERN_TRANSIT_CONDITIONS_VERSION",
         "PERSPECTIVE_SYNTHESIS_EXPLANATION_VERSION",
         "PILLAR_IMAGERY_VERSION",
@@ -534,6 +535,7 @@
         "analyzePatternBodyUseEvidence",
         "analyzePatternFlowEvidence",
         "analyzePatternMangpaiEvidence",
+        "analyzePatternRouteSynthesis",
         "analyzePatternTransitConditions",
         "analyzePerspectiveSynthesisExplanation",
         "analyzePillarImagery",
@@ -1410,6 +1412,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "V52 and V53 exact shared evidence, no actual selection"
+    },
+    {
+      "id": "pattern-route-synthesis",
+      "label": "성패구응 동일 역할 경로 종합",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePatternRouteSynthesis"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "canonical role assignment provenance and exact threat coverage; no efficacy or selection"
     }
   ],
   "serviceFunctionGroups": {
@@ -1561,7 +1574,8 @@
       "analyzeHiddenTransitChanges",
       "analyzeHiddenPatternRoutes",
       "analyzeConditionalJudgmentV3",
-      "selectConditionalJudgmentEvidenceV3"
+      "selectConditionalJudgmentEvidenceV3",
+      "analyzePatternRouteSynthesis"
     ],
     "orchestration": [
       "routeExplanationQuestion",
