@@ -410,6 +410,7 @@
         "PALACE_STARS_VERSION",
         "PALACE_STAR_KNOWLEDGE_VERSION",
         "PALACE_TRANSIT_TIMELINE_VERSION",
+        "PATTERN_ACTION_REVIEW_VERSION",
         "PATTERN_BODY_USE_EVIDENCE_VERSION",
         "PATTERN_FLOW_EVIDENCE_VERSION",
         "PATTERN_LITERATURE_VERSION",
@@ -508,6 +509,7 @@
         "analyzePalaceStarKnowledge",
         "analyzePalaceStars",
         "analyzePalaceTransitTimeline",
+        "analyzePatternActionReview",
         "analyzePatternBodyUseEvidence",
         "analyzePatternFlowEvidence",
         "analyzePatternMangpaiEvidence",
@@ -1235,6 +1237,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "literal root context and exhaustive available layer subsets; no effective force inference"
+    },
+    {
+      "id": "pattern-action-review",
+      "label": "성패구응 작용 조건",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePatternActionReview"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "scenario-local root-contact screen and exact rescue witness review; no effective judgment"
     }
   ],
   "serviceFunctionGroups": {
@@ -1370,7 +1383,8 @@
       "analyzeInterpretationConflicts",
       "analyzeIntegratedJudgment",
       "selectIntegratedJudgmentEvidence",
-      "analyzeTransitActionConditions"
+      "analyzeTransitActionConditions",
+      "analyzePatternActionReview"
     ],
     "orchestration": [
       "routeExplanationQuestion",

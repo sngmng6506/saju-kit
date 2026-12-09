@@ -186,3 +186,5 @@ export {INTERPRETATION_CONFLICT_VERSION,analyzeInterpretationConflicts} from '..
 export {INTEGRATED_JUDGMENT_VERSION,analyzeIntegratedJudgment,selectIntegratedJudgmentEvidence} from '../features/service/integrated-judgment-v1.js';
 
 export {TRANSIT_ACTION_CONDITIONS_VERSION,analyzeTransitActionConditions} from '../features/service/transit-action-conditions-v1.js';
+
+export {PATTERN_ACTION_REVIEW_VERSION,analyzePatternActionReview} from '../features/service/pattern-action-review-v1.js';
