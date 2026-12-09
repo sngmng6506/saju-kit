@@ -228,3 +228,5 @@ export {RESOURCE_CONDITIONAL_JUDGMENT_VERSION,analyzeResourceConditionalJudgment
 export {CLASSICAL_STRATEGY_JUDGMENT_VERSION,analyzeClassicalStrategyJudgment,selectClassicalStrategyEvidence} from '../features/service/classical-strategy-judgment-v1.js';
 
 export {SELECTIVE_ROLE_CONDITIONS_VERSION,analyzeSelectiveRoleConditions} from '../features/service/selective-role-conditions-v1.js';
+
+export {SELECTIVE_ROLE_RESIDUAL_SUPPLY_VERSION,analyzeSelectiveRoleResidualSupply} from '../features/service/selective-role-residual-supply-v1.js';

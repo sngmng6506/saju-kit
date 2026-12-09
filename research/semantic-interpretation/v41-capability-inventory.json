@@ -439,6 +439,7 @@
         "RESOURCE_CONDITIONAL_JUDGMENT_VERSION",
         "SEASONAL_STEM_PATTERNS_VERSION",
         "SELECTIVE_ROLE_CONDITIONS_VERSION",
+        "SELECTIVE_ROLE_RESIDUAL_SUPPLY_VERSION",
         "SOURCE_EXPLANATION_VERSION",
         "STEM_PERSPECTIVES_VERSION",
         "STEM_PERSPECTIVE_EVIDENCE_VERSION",
@@ -555,6 +556,7 @@
         "analyzeResourceConditionalJudgment",
         "analyzeSeasonalStemPatterns",
         "analyzeSelectiveRoleConditions",
+        "analyzeSelectiveRoleResidualSupply",
         "analyzeSourceExplanation",
         "analyzeStemPerspectiveTimeline",
         "analyzeStemPerspectives",
@@ -1518,6 +1520,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "exact role exposure and shared physical roots, no effective removal or preservation"
+    },
+    {
+      "id": "selective-role-residual-supply",
+      "label": "선택적 역할 잔존 공급 비교",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeSelectiveRoleResidualSupply"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "physical root and direct donor review, no simulated removal or actual preservation"
     }
   ],
   "serviceFunctionGroups": {
@@ -1679,7 +1692,8 @@
       "analyzeResourceConditionalJudgment",
       "analyzeClassicalStrategyJudgment",
       "selectClassicalStrategyEvidence",
-      "analyzeSelectiveRoleConditions"
+      "analyzeSelectiveRoleConditions",
+      "analyzeSelectiveRoleResidualSupply"
     ],
     "orchestration": [
       "routeExplanationQuestion",
