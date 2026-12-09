@@ -190,3 +190,5 @@ export {TRANSIT_ACTION_CONDITIONS_VERSION,analyzeTransitActionConditions} from '
 export {PATTERN_ACTION_REVIEW_VERSION,analyzePatternActionReview} from '../features/service/pattern-action-review-v1.js';
 
 export {TRANSIT_STRUCTURAL_DIRECTION_VERSION,analyzeTransitStructuralDirection} from '../features/service/transit-structural-direction-v1.js';
+
+export {USEFUL_OBJECTIVE_PRIORITY_VERSION,analyzeUsefulObjectivePriority} from '../features/service/useful-objective-priority-v1.js';

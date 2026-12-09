@@ -435,6 +435,7 @@
         "UNIFIED_EVIDENCE_VERSION",
         "UNIFIED_EXPLANATION_VERSION",
         "UNIFIED_TOPIC_VERSION",
+        "USEFUL_OBJECTIVE_PRIORITY_VERSION",
         "VIRTUAL_BRANCHES_CONVENTION",
         "VIRTUAL_BRANCHES_VERSION",
         "VIRTUAL_CLASH_VERSION",
@@ -529,6 +530,7 @@
         "analyzeTransitActionConditions",
         "analyzeTransitStructuralDirection",
         "analyzeUnifiedExplanation",
+        "analyzeUsefulObjectivePriority",
         "analyzeVirtualBranches",
         "analyzeVirtualClash",
         "analyzeVirtualConcealed",
@@ -1261,6 +1263,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "within-frame structural side changes and layer sensitivity; no actual favorability or ranking"
+    },
+    {
+      "id": "useful-objective-priority",
+      "label": "용신 목적별 조건부 검토 순서",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeUsefulObjectivePriority"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "same-objective review tiers and source-specific five-method context; no actual priority or selection"
     }
   ],
   "serviceFunctionGroups": {
@@ -1398,7 +1411,8 @@
       "selectIntegratedJudgmentEvidence",
       "analyzeTransitActionConditions",
       "analyzePatternActionReview",
-      "analyzeTransitStructuralDirection"
+      "analyzeTransitStructuralDirection",
+      "analyzeUsefulObjectivePriority"
     ],
     "orchestration": [
       "routeExplanationQuestion",
