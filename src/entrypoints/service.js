@@ -200,3 +200,5 @@ export {PATTERN_ACTION_CONDITIONS_V2_VERSION,analyzePatternActionConditionsV2} f
 export {PATTERN_ACTION_CAPACITY_VERSION,analyzePatternActionCapacity} from '../features/service/pattern-action-capacity-v1.js';
 
 export {USEFUL_ACTION_JUDGMENT_VERSION,analyzeUsefulActionJudgment} from '../features/service/useful-action-judgment-v1.js';
+
+export {CONDITIONAL_JUDGMENT_V2_VERSION,analyzeConditionalJudgmentV2,selectConditionalJudgmentEvidenceV2} from '../features/service/conditional-judgment-v2.js';
