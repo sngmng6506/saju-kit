@@ -341,6 +341,7 @@
         "COMPOUND_EXPLANATION_VERSION",
         "COMPREHENSIVE_CHART_VERSION",
         "COMPREHENSIVE_TOPIC_VERSION",
+        "CONDITIONAL_JUDGMENT_VERSION",
         "CROSS_SCHOOL_ACTION_VERSION",
         "CROSS_SCHOOL_IDENTITY_VERSION",
         "CROSS_SCHOOL_REVIEW_VERSION",
@@ -455,6 +456,7 @@
         "analyzeClassicalPatterns",
         "analyzeCompoundExplanation",
         "analyzeComprehensiveChart",
+        "analyzeConditionalJudgment",
         "analyzeCrossSchoolAction",
         "analyzeCrossSchoolIdentity",
         "analyzeCrossSchoolReview",
@@ -618,6 +620,7 @@
         "reviewMangpaiWorkSelection",
         "routeExplanationQuestion",
         "selectComprehensiveTopicEvidence",
+        "selectConditionalJudgmentEvidence",
         "selectCrossSchoolEvidence",
         "selectDynamicEvidence",
         "selectFlowEvidence",
@@ -1274,6 +1277,18 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "same-objective review tiers and source-specific five-method context; no actual priority or selection"
+    },
+    {
+      "id": "conditional-judgment",
+      "label": "조건부 판단 통합·근거 추출",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeConditionalJudgment",
+        "selectConditionalJudgmentEvidence"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "shared action review and scenario-local evidence; no effective judgment"
     }
   ],
   "serviceFunctionGroups": {
@@ -1412,7 +1427,9 @@
       "analyzeTransitActionConditions",
       "analyzePatternActionReview",
       "analyzeTransitStructuralDirection",
-      "analyzeUsefulObjectivePriority"
+      "analyzeUsefulObjectivePriority",
+      "analyzeConditionalJudgment",
+      "selectConditionalJudgmentEvidence"
     ],
     "orchestration": [
       "routeExplanationQuestion",

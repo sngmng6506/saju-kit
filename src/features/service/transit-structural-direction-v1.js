@@ -55,6 +55,10 @@ function compareScenario(before,after,kind){
 export function analyzeTransitStructuralDirection(input){
  if(!input||input.policy!==TRANSIT_STRUCTURAL_DIRECTION_VERSION||input.target!==undefined)throw bad();
  const review=analyzePatternActionReview({...input,policy:PATTERN_ACTION_REVIEW_VERSION});
+ return projectTransitStructuralDirection(review);
+}
+// Internal request-local projection; not a public package entrypoint.
+export function projectTransitStructuralDirection(review){
  const frames=review.frames.map(f=>{
  const empty={index:f.index,target:f.target,status:f.status,baselineToCurrent:null,layerComparisons:[],layerSensitivity:[],actualOutcome:null};
  if(!f.scenarios.length)return empty;
