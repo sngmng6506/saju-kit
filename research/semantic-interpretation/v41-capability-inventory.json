@@ -343,6 +343,7 @@
         "COMPREHENSIVE_TOPIC_VERSION",
         "CONDITIONAL_JUDGMENT_V2_VERSION",
         "CONDITIONAL_JUDGMENT_V3_VERSION",
+        "CONDITIONAL_JUDGMENT_V4_VERSION",
         "CONDITIONAL_JUDGMENT_VERSION",
         "CROSS_SCHOOL_ACTION_VERSION",
         "CROSS_SCHOOL_IDENTITY_VERSION",
@@ -472,6 +473,7 @@
         "analyzeConditionalJudgment",
         "analyzeConditionalJudgmentV2",
         "analyzeConditionalJudgmentV3",
+        "analyzeConditionalJudgmentV4",
         "analyzeCrossSchoolAction",
         "analyzeCrossSchoolIdentity",
         "analyzeCrossSchoolReview",
@@ -649,6 +651,7 @@
         "selectConditionalJudgmentEvidence",
         "selectConditionalJudgmentEvidenceV2",
         "selectConditionalJudgmentEvidenceV3",
+        "selectConditionalJudgmentEvidenceV4",
         "selectCrossSchoolEvidence",
         "selectDynamicEvidence",
         "selectFlowEvidence",
@@ -1462,6 +1465,18 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "actor-scoped and element-scoped method context with conflict review; no final selection"
+    },
+    {
+      "id": "conditional-judgment-v4",
+      "label": "성패구응·격국·다섯 용신론 종합 해설 근거",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeConditionalJudgmentV4",
+        "selectConditionalJudgmentEvidenceV4"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "canonical and method-specific scoped evidence, native candidate retention; no final selection"
     }
   ],
   "serviceFunctionGroups": {
@@ -1617,7 +1632,9 @@
       "analyzePatternRouteSynthesis",
       "analyzePatternRouteInteractions",
       "analyzePatternCandidateComparison",
-      "analyzeUsefulMethodSynthesis"
+      "analyzeUsefulMethodSynthesis",
+      "analyzeConditionalJudgmentV4",
+      "selectConditionalJudgmentEvidenceV4"
     ],
     "orchestration": [
       "routeExplanationQuestion",
