@@ -381,6 +381,7 @@
         "IMAGERY_RELATIONS_VERSION",
         "IMAGERY_SYNTHESIS_VERSION",
         "INTEGRATED_PERSPECTIVES_VERSION",
+        "INTERPRETATION_CONFLICT_VERSION",
         "INTERPRETATION_SYNTHESIS_SERVICE_VERSION",
         "MANGPAI_CONTROL_VERSION",
         "MANGPAI_CONVENTION",
@@ -479,6 +480,7 @@
         "analyzeImageryRelationsV2",
         "analyzeImagerySynthesis",
         "analyzeIntegratedPerspectives",
+        "analyzeInterpretationConflicts",
         "analyzeInterpretationSynthesisService",
         "analyzeMangpaiControl",
         "analyzeMangpaiFoundation",
@@ -1194,6 +1196,17 @@
       "inputScope": "single-natal",
       "integration": "separate",
       "limit": "branch-specific source group coverage and native method evidence; no effective judgment"
+    },
+    {
+      "id": "interpretation-conflict",
+      "label": "해석 간 상충 가능성",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeInterpretationConflicts"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "exact controller and climate contact evidence with conditional balance premise; no effective conflict adjudication"
     }
   ],
   "serviceFunctionGroups": {
@@ -1325,7 +1338,8 @@
       "analyzePatternFlowEvidence",
       "analyzePatternBodyUseEvidence",
       "analyzePatternMangpaiEvidence",
-      "analyzeStrengthUsefulEvidence"
+      "analyzeStrengthUsefulEvidence",
+      "analyzeInterpretationConflicts"
     ],
     "orchestration": [
       "routeExplanationQuestion",

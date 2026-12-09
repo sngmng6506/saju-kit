@@ -180,3 +180,5 @@ export {PATTERN_BODY_USE_EVIDENCE_VERSION,analyzePatternBodyUseEvidence} from '.
 export {PATTERN_MANGPAI_EVIDENCE_VERSION,analyzePatternMangpaiEvidence} from '../features/service/pattern-mangpai-evidence-v1.js';
 
 export {STRENGTH_USEFUL_EVIDENCE_VERSION,analyzeStrengthUsefulEvidence} from '../features/service/strength-useful-evidence-v1.js';
+
+export {INTERPRETATION_CONFLICT_VERSION,analyzeInterpretationConflicts} from '../features/service/interpretation-conflict-v1.js';
