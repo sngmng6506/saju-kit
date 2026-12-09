@@ -421,6 +421,7 @@
         "PATTERN_ACTION_CONDITIONS_V2_VERSION",
         "PATTERN_ACTION_REVIEW_VERSION",
         "PATTERN_BODY_USE_EVIDENCE_VERSION",
+        "PATTERN_CANDIDATE_COMPARISON_VERSION",
         "PATTERN_FLOW_EVIDENCE_VERSION",
         "PATTERN_LITERATURE_VERSION",
         "PATTERN_MANGPAI_EVIDENCE_VERSION",
@@ -534,6 +535,7 @@
         "analyzePatternActionConditionsV2",
         "analyzePatternActionReview",
         "analyzePatternBodyUseEvidence",
+        "analyzePatternCandidateComparison",
         "analyzePatternFlowEvidence",
         "analyzePatternMangpaiEvidence",
         "analyzePatternRouteInteractions",
@@ -1436,6 +1438,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "physical root, donor and directed route contact overlap; no actual conflict or priority"
+    },
+    {
+      "id": "pattern-candidate-comparison",
+      "label": "격국 후보 공통 검토 축 비교",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePatternCandidateComparison"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "native preference preserved; conditional review axis comparison without actual selection"
     }
   ],
   "serviceFunctionGroups": {
@@ -1589,7 +1602,8 @@
       "analyzeConditionalJudgmentV3",
       "selectConditionalJudgmentEvidenceV3",
       "analyzePatternRouteSynthesis",
-      "analyzePatternRouteInteractions"
+      "analyzePatternRouteInteractions",
+      "analyzePatternCandidateComparison"
     ],
     "orchestration": [
       "routeExplanationQuestion",

@@ -216,3 +216,5 @@ export {CONDITIONAL_JUDGMENT_V3_VERSION,analyzeConditionalJudgmentV3,selectCondi
 export {PATTERN_ROUTE_SYNTHESIS_VERSION,analyzePatternRouteSynthesis} from '../features/service/pattern-route-synthesis-v1.js';
 
 export {PATTERN_ROUTE_INTERACTION_VERSION,analyzePatternRouteInteractions} from '../features/service/pattern-route-interaction-v1.js';
+
+export {PATTERN_CANDIDATE_COMPARISON_VERSION,analyzePatternCandidateComparison} from '../features/service/pattern-candidate-comparison-v1.js';
