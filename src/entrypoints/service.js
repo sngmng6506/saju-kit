@@ -208,3 +208,5 @@ export {HIDDEN_ACTION_ACCESS_VERSION,analyzeHiddenActionAccess} from '../feature
 export {MONTH_HIDDEN_ACTION_VERSION,analyzeMonthHiddenAction} from '../features/service/month-hidden-action-v1.js';
 
 export {HIDDEN_TRANSIT_CHANGE_VERSION,analyzeHiddenTransitChanges} from '../features/service/hidden-transit-change-v1.js';
+
+export {HIDDEN_PATTERN_ROUTE_VERSION,analyzeHiddenPatternRoutes} from '../features/service/hidden-pattern-route-v1.js';
