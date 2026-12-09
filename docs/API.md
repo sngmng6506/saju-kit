@@ -124,7 +124,7 @@ console.log(methods, climate, comparisons, decision.status);
 
 ## 행운 성격·변격의 문헌 사례 조회
 
-`analyzePatternTransitConditions`는 기존 성패구응 규칙을 원국 격국 후보별로 운의 투간에 확장하고, `selectPatternTransitEvidence`는 시점·기존 격국·변격 후보별 해설 근거를 조회합니다. `analyzePatternFlowEvidence`는 행운 성패구응 증거와 전역 유통의 공통 방향 간선 및 구응 구조를 연결하며, `analyzePatternBodyUseEvidence`는 체용의 실제 성분 배정과 조건부 보호·통관 경로를 연결합니다. [행운 성패 조건 계약](pattern-transit-conditions-v1.md)
+`analyzePatternTransitConditions`는 기존 성패구응 규칙을 원국 격국 후보별로 운의 투간에 확장하고, `selectPatternTransitEvidence`는 시점·기존 격국·변격 후보별 해설 근거를 조회합니다. `analyzePatternFlowEvidence`는 행운 성패구응 증거와 전역 유통의 공통 방향 간선 및 구응 구조를 연결하며, `analyzePatternBodyUseEvidence`는 체용의 실제 성분 배정과 조건부 보호·통관 경로를 연결합니다. `analyzePatternMangpaiEvidence`는 격국 성패구응과 맹파의 실제 성분 역할 및 방향성 주공 후보를 연결합니다. [행운 성패 조건 계약](pattern-transit-conditions-v1.md)
 
 `analyzeZipingTransitPattern`은 『자평진전』 「논행운성격변격」의 정관격과 건록용관 사례를 조회하는 preview API입니다. 기준 시점의 대운은 기존 양력 연도 구간으로 찾습니다. `sourceCase`는 원국의 전제가 관찰된 사례를 가리킵니다. [『자평진전』 원문](https://www.donglishuzhai.net/chapter/3739.html)
 

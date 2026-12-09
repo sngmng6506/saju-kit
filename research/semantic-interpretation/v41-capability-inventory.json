@@ -502,6 +502,7 @@
         "analyzePalaceStars",
         "analyzePalaceTransitTimeline",
         "analyzePatternBodyUseEvidence",
+        "analyzePatternMangpaiEvidence",
         "analyzePatternFlowEvidence",
         "analyzePatternTransitConditions",
         "analyzePerspectiveSynthesisExplanation",
@@ -1069,7 +1070,8 @@
         "analyzePatternTransitConditions",
         "selectPatternTransitEvidence",
         "analyzePatternFlowEvidence",
-        "analyzePatternBodyUseEvidence"
+        "analyzePatternBodyUseEvidence",
+        "analyzePatternMangpaiEvidence"
       ],
       "inputScope": "one-natal-chart-and-explicit-decade-target",
       "integration": "separate",
@@ -1307,7 +1309,8 @@
       "analyzePatternTransitConditions",
       "selectPatternTransitEvidence",
       "analyzePatternFlowEvidence",
-      "analyzePatternBodyUseEvidence"
+      "analyzePatternBodyUseEvidence",
+        "analyzePatternMangpaiEvidence"
     ],
     "orchestration": [
       "routeExplanationQuestion",

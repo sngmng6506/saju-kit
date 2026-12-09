@@ -176,3 +176,5 @@ export {PATTERN_TRANSIT_CONDITIONS_VERSION,analyzePatternTransitConditions,selec
 export {PATTERN_FLOW_EVIDENCE_VERSION,analyzePatternFlowEvidence} from '../features/service/pattern-flow-evidence-v1.js';
 
 export {PATTERN_BODY_USE_EVIDENCE_VERSION,analyzePatternBodyUseEvidence} from '../features/service/pattern-body-use-evidence-v1.js';
+
+export {PATTERN_MANGPAI_EVIDENCE_VERSION,analyzePatternMangpaiEvidence} from '../features/service/pattern-mangpai-evidence-v1.js';
