@@ -86,6 +86,8 @@ console.log(result.modules.strength.status, result.modules.strength.result);
 
 ## 용신 방법별 비교
 
+`analyzeStrengthUsefulEvidence` (`saju-kit/service`)는 원국 강약 가설별 억부 후보 및 실제 관측과 조후 원문 그룹, 격국 상신, 통관·병약 근거를 연결합니다. 정책과 제한은 [용신 방법별 비교 계약](useful-element-five-method-v4.md#v50-4-강약-가설과-용신-방법의-조건별-증거-연결)을 참고하세요.
+
 `analyzeUsefulElementAuthorityV4`는 하나의 원국에서 **억부·조후·격국·통관·병약**이 각각 제시하는 후보와 근거를 비교합니다. `saju`에는 `getSaju` 결과 또는 `pillars`를 가진 원국을 전달하고, `birthBasis`와 `USEFUL_ELEMENT_AUTHORITY_V4_VERSION`을 명시합니다. 조후의 절기 조건도 확인하려면 원국과 일치하는 `birth`를 함께 전달합니다.
 
 ```js

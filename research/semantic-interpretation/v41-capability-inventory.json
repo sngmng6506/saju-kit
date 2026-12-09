@@ -424,6 +424,7 @@
         "STEM_PERSPECTIVES_VERSION",
         "STEM_PERSPECTIVE_EVIDENCE_VERSION",
         "STEM_PERSPECTIVE_TIMELINE_VERSION",
+        "STRENGTH_USEFUL_EVIDENCE_VERSION",
         "TEMPORAL_EXPLANATION_TIMELINE_VERSION",
         "TEMPORAL_EXPLANATION_VERSION",
         "UNIFIED_EVIDENCE_VERSION",
@@ -514,6 +515,7 @@
         "analyzeSourceExplanation",
         "analyzeStemPerspectiveTimeline",
         "analyzeStemPerspectives",
+        "analyzeStrengthUsefulEvidence",
         "analyzeTemporalExplanation",
         "analyzeTemporalExplanationTimeline",
         "analyzeUnifiedExplanation",
@@ -1181,6 +1183,17 @@
       "inputScope": "single-natal",
       "integration": "optional",
       "limit": "request-local literal identity; no interpretive role equivalence"
+    },
+    {
+      "id": "strength-useful-evidence",
+      "label": "강약·용신 조건별 증거",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeStrengthUsefulEvidence"
+      ],
+      "inputScope": "single-natal",
+      "integration": "separate",
+      "limit": "branch-specific source group coverage and native method evidence; no effective judgment"
     }
   ],
   "serviceFunctionGroups": {
@@ -1311,7 +1324,8 @@
       "selectPatternTransitEvidence",
       "analyzePatternFlowEvidence",
       "analyzePatternBodyUseEvidence",
-        "analyzePatternMangpaiEvidence"
+      "analyzePatternMangpaiEvidence",
+      "analyzeStrengthUsefulEvidence"
     ],
     "orchestration": [
       "routeExplanationQuestion",
