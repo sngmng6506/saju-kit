@@ -8,6 +8,10 @@ const key=JSON.stringify;
 export function analyzePatternBodyUseEvidence(input){
  if(!input||input.policy!==PATTERN_BODY_USE_EVIDENCE_VERSION||input.convention!==BODY_USE_CONVENTION||input.target!==undefined)throw new SajuError('pattern-body-use-evidence-input','격국 체용 연계 정책과 관례를 확인해 주세요.');
  const pattern=analyzePatternTransitConditions({...input,policy:PATTERN_TRANSIT_CONDITIONS_VERSION});
+ return projectPatternBodyUseEvidence(input,pattern);
+}
+// Internal request-local composition; not a public package entrypoint.
+export function projectPatternBodyUseEvidence(input,pattern){
  const bodyUse=analyzeBodyUseTimeline({...input,policy:BODY_USE_TIMELINE_VERSION,transitLayers:pattern.transitLayers});
  if(pattern.completeHour!==bodyUse.completeHour||key(pattern.transitLayers)!==key(bodyUse.transitLayers)||pattern.frames.length!==bodyUse.frames.length)throw Error('pattern body-use scope mismatch');
  const frames=pattern.frames.map((p,i)=>{

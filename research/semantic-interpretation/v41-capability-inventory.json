@@ -380,6 +380,7 @@
         "IMAGERY_RELATIONS_V2_VERSION",
         "IMAGERY_RELATIONS_VERSION",
         "IMAGERY_SYNTHESIS_VERSION",
+        "INTEGRATED_JUDGMENT_VERSION",
         "INTEGRATED_PERSPECTIVES_VERSION",
         "INTERPRETATION_CONFLICT_VERSION",
         "INTERPRETATION_SYNTHESIS_SERVICE_VERSION",
@@ -479,6 +480,7 @@
         "analyzeImageryRelations",
         "analyzeImageryRelationsV2",
         "analyzeImagerySynthesis",
+        "analyzeIntegratedJudgment",
         "analyzeIntegratedPerspectives",
         "analyzeInterpretationConflicts",
         "analyzeInterpretationSynthesisService",
@@ -613,6 +615,7 @@
         "selectFlowEvidence",
         "selectImageryEvidence",
         "selectIntegratedActorEvidence",
+        "selectIntegratedJudgmentEvidence",
         "selectPalaceTransitEvidence",
         "selectPatternTransitEvidence",
         "selectStemPerspectiveEvidence",
@@ -1207,6 +1210,18 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "exact controller and climate contact evidence with conditional balance premise; no effective conflict adjudication"
+    },
+    {
+      "id": "integrated-judgment",
+      "label": "종합 판단·해설 근거",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeIntegratedJudgment",
+        "selectIntegratedJudgmentEvidence"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "shared witness projection and scoped evidence selection; no effective judgment"
     }
   ],
   "serviceFunctionGroups": {
@@ -1339,7 +1354,9 @@
       "analyzePatternBodyUseEvidence",
       "analyzePatternMangpaiEvidence",
       "analyzeStrengthUsefulEvidence",
-      "analyzeInterpretationConflicts"
+      "analyzeInterpretationConflicts",
+      "analyzeIntegratedJudgment",
+      "selectIntegratedJudgmentEvidence"
     ],
     "orchestration": [
       "routeExplanationQuestion",

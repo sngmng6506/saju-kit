@@ -9,6 +9,10 @@ const key=JSON.stringify;
 export function analyzePatternMangpaiEvidence(input){
  if(!input||input.policy!==PATTERN_MANGPAI_EVIDENCE_VERSION||input.convention!==MANGPAI_CONVENTION||!['day-only','day-hour'].includes(input.partition)||input.target!==undefined)throw new SajuError('pattern-mangpai-evidence-input','격국 맹파 연계 정책, 관례와 주객 배속을 확인해 주세요.');
  const pattern=analyzePatternTransitConditions({...input,policy:PATTERN_TRANSIT_CONDITIONS_VERSION});
+ return projectPatternMangpaiEvidence(input,pattern);
+}
+// Internal request-local composition; not a public package entrypoint.
+export function projectPatternMangpaiEvidence(input,pattern){
  const mangpai=analyzeMangpaiTimeline({...input,policy:MANGPAI_TIMELINE_VERSION,transitLayers:pattern.transitLayers});
  if(pattern.completeHour!==mangpai.completeHour||key(pattern.transitLayers)!==key(mangpai.transitLayers)||pattern.frames.length!==mangpai.frames.length||(pattern.status==='restricted')!==(mangpai.status==='restricted'))throw Error('pattern mangpai scope mismatch');
  const foundation=mangpai.natal.grounding.work.foundation;

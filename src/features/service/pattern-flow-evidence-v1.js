@@ -7,6 +7,10 @@ const key=JSON.stringify,unique=xs=>[...new Set(xs)];
 export function analyzePatternFlowEvidence(input){
  if(!input||input.policy!==PATTERN_FLOW_EVIDENCE_VERSION||input.convention!==FLOW_ORIENTATION_CONVENTION||input.target!==undefined)throw new SajuError('pattern-flow-evidence-input','격국 유통 연계 정책과 관례를 확인해 주세요.');
  const pattern=analyzePatternTransitConditions({...input,policy:PATTERN_TRANSIT_CONDITIONS_VERSION});
+ return projectPatternFlowEvidence(input,pattern);
+}
+// Internal request-local composition; not a public package entrypoint.
+export function projectPatternFlowEvidence(input,pattern){
  const flow=analyzeFlowTransit({...input,policy:FLOW_TRANSIT_VERSION});
  if(pattern.status!==flow.status||pattern.completeHour!==flow.completeHour||key(pattern.transitLayers)!==key(flow.transitLayers)||pattern.frames.length!==flow.frames.length)throw Error('pattern flow scope mismatch');
  const native=flow.base.base.base.base.base;
