@@ -338,6 +338,7 @@
         "CHART_PAIR_SERVICE_VERSION",
         "CHART_SERVICE_VERSION",
         "CLASSICAL_PATTERNS_VERSION",
+        "CLASSICAL_STRATEGY_JUDGMENT_VERSION",
         "COMPOUND_EXPLANATION_VERSION",
         "COMPREHENSIVE_CHART_VERSION",
         "COMPREHENSIVE_TOPIC_VERSION",
@@ -469,6 +470,7 @@
         "analyzeChartPairService",
         "analyzeChartService",
         "analyzeClassicalPatterns",
+        "analyzeClassicalStrategyJudgment",
         "analyzeCompoundExplanation",
         "analyzeComprehensiveChart",
         "analyzeConditionalJudgment",
@@ -649,6 +651,7 @@
         "reviewExplanationCoverage",
         "reviewMangpaiWorkSelection",
         "routeExplanationQuestion",
+        "selectClassicalStrategyEvidence",
         "selectComprehensiveTopicEvidence",
         "selectConditionalJudgmentEvidence",
         "selectConditionalJudgmentEvidenceV2",
@@ -1490,6 +1493,18 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "one action with opposite conditional objectives, natal direction only; no resource magnitude or efficacy"
+    },
+    {
+      "id": "classical-strategy-judgment",
+      "label": "문헌 조건부 전략 및 해설 근거",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeClassicalStrategyJudgment",
+        "selectClassicalStrategyEvidence"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "source-replayed conditional strategy structure and exact damage context; no efficacy or selection"
     }
   ],
   "serviceFunctionGroups": {
@@ -1648,7 +1663,9 @@
       "analyzeUsefulMethodSynthesis",
       "analyzeConditionalJudgmentV4",
       "selectConditionalJudgmentEvidenceV4",
-      "analyzeResourceConditionalJudgment"
+      "analyzeResourceConditionalJudgment",
+      "analyzeClassicalStrategyJudgment",
+      "selectClassicalStrategyEvidence"
     ],
     "orchestration": [
       "routeExplanationQuestion",

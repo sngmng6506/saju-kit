@@ -5,18 +5,8 @@ import {outcomeRules} from '../../src/features/pattern/outcome-rules.js';
 import {reviewOutcomeGraph} from '../../src/features/pattern/outcome-graph.js';
 import {reviewStorageOutcome} from '../../src/features/pattern/outcome-storage.js';
 import {getHiddenStems} from '../../src/core/hidden-stems.js';
-const I=['정인','편인'],K=['편관'];
-const sources={killing:'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-pian-guan',food:'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-shi-shen',wealth:'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-cai'};
-const rule=(id,roles,edges,unresolved)=>({id,kind:'support',roles,edges,unresolved});
-const experimental={
- killing:[rule('killing-resource-transmission-review',{killing:'anchor',helper:I,day:'day'},[['killing','helper','generate'],['helper','day','generate']],['resource-effective','killing-pressure-transmitted','day-capacity','food-control-alternative-reviewed'])],
- food:[
- rule('food-killing-control-review',{food:'anchor',helper:K,day:'day'},[['food','helper','control'],['helper','day','control'],['day','food','generate']],['food-killing-balance','day-capacity','wealth-killing-supply-reviewed']),
- rule('food-killing-resource-alternative-review',{food:'anchor',killing:K,helper:I,day:'day'},[['killing','helper','generate'],['helper','day','generate'],['helper','food','control']],['abandon-food-strategy-justified','resource-effective','wealth-killing-supply-reviewed','competing-food-control-reviewed']),
- rule('food-seasonal-resource-review',{food:'anchor',helper:I,day:'day'},[['helper','day','generate'],['helper','food','control']],['summer-wood-heat-context','resource-needed','climate-adequacy','food-preservation'])
- ],
- wealth:[rule('wealth-resource-support-review',{wealth:'anchor',helper:I,day:'day'},[['helper','day','generate'],['wealth','helper','control']],['day-resource-needed','resource-effective','wealth-resource-noninterference'])]
-};
+import {CLASSICAL_STRATEGY_SOURCES as sources,classicalStrategyRules,enumerateClassicalStrategyPaths} from '../../src/features/pattern/classical-strategy-rules.js';
+const I=['정인','편인'];
 const fixture=JSON.parse(readFileSync(new URL('../../test/fixtures/pattern-classical-v2.json',import.meta.url),'utf8'));
 const positions=['year','month','day','hour'],key=JSON.stringify,unique=xs=>[...new Set(xs)];
 const rows=[];
@@ -24,12 +14,18 @@ for(const c of fixture.cases){
  const saju={pillars:Object.fromEntries(positions.map((p,i)=>[p,{stem:c.pillars[i][0],branch:c.pillars[i][1],text:c.pillars[i]}]))};
  const r=analyzePatternPolicy({saju,birthBasis:'verified-chart',policy:'pattern-useful-element-v10'},10);
  const occ=new Map(r.routeReview.occurrences.map(a=>[a.id,a]));
- const graphs=r.selection.candidates.filter(n=>Object.hasOwn(experimental,n.family)).map(n=>{
+ const graphs=r.selection.candidates.filter(n=>Object.hasOwn(sources,n.family)).map(n=>{
  const defs=outcomeRules(n.family),old=reviewStorageOutcome(r,reviewOutcomeGraph(r,n,defs));
- const extra=experimental[n.family].filter(q=>q.id!=='food-seasonal-resource-review'||['갑','을'].includes(saju.pillars.day.stem)&&['사','오','미'].includes(saju.pillars.month.branch));
+ const extra=classicalStrategyRules(n.family,saju.pillars.day.stem,saju.pillars.month.branch);
  // Keep storage projection out of this experiment; no new anchor policy.
  const next=old.anchorBasis==='conditional-month-storage-visible-projection'?old:reviewOutcomeGraph(r,n,[...defs,...extra]);
  if(old.anchorIds.length&&old.anchorBasis!=='conditional-month-storage-visible-projection')assert.deepEqual(next.rules.filter(q=>defs.some(d=>d.id===q.id)),old.rules);
+ if(old.anchorIds.length&&old.anchorBasis!=='conditional-month-storage-visible-projection'){
+ const sig=(id,roles)=>key([id,Object.entries(roles)]);
+ const native=next.rules.filter(q=>extra.some(d=>d.id===q.id)).flatMap(q=>q.witnesses.map(w=>sig(q.id,w.roles))).sort();
+ const replay=enumerateClassicalStrategyPaths(extra,[...occ.values()],old.anchorIds).map(w=>sig(w.ruleId,w.roles)).sort();
+ assert.deepEqual(replay,native,'shared structural enumerator replay '+c.id+' '+n.id);
+ }
  const paths=next.rules.filter(q=>extra.some(d=>d.id===q.id)).flatMap(q=>q.witnesses.map(w=>{
  const helper=occ.get(w.roles.helper);assert.equal(helper.layer,'visible');assert.equal(w.effective,null);assert.equal(q.conditionResolved,false);
  const edgeSig=e=>key([e.from,e.to,e.kind]);
@@ -64,10 +60,10 @@ const examples=probes.map(([id,ruleId,stem])=>{
 for(const id of ['zp-3752-03','zp-3750-06','hu-food','zp-3750-09','zp-3746-03','zp-3746-04'])assert.ok(examples.find(x=>x.id===id).observed,id);
 // The金水 exception is a contextual source case, not necessarily 食神制煞.
 // Never force the exact control structure to exist to match a chapter label.
-const eligible=rows.filter(x=>x.eligible&&Object.hasOwn(experimental,x.referenceFamily));
+const eligible=rows.filter(x=>x.eligible&&Object.hasOwn(sources,x.referenceFamily));
 const scoped=eligible.map(x=>({...x,graphs:x.graphs.filter(g=>g.family===x.referenceFamily)}));
 const ruleCounts={};for(const r of rows)for(const g of r.graphs)for(const p of g.paths)ruleCounts[p.ruleId]=(ruleCounts[p.ruleId]??0)+1;
-const summary={charts:rows.length,eligibleReferenceCases:eligible.length,byFamily:Object.fromEntries(Object.keys(experimental).map(f=>{
+const summary={charts:rows.length,eligibleReferenceCases:eligible.length,byFamily:Object.fromEntries(Object.keys(sources).map(f=>{
  const rs=scoped.filter(x=>x.referenceFamily===f);
  const old=rs.filter(x=>x.graphs.some(g=>g.baselineSupport)).length;
  const union=rs.filter(x=>x.graphs.some(g=>g.baselineSupport||g.paths.length)).length;

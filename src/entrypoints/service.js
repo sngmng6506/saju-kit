@@ -224,3 +224,5 @@ export {USEFUL_METHOD_SYNTHESIS_VERSION,analyzeUsefulMethodSynthesis} from '../f
 export {CONDITIONAL_JUDGMENT_V4_VERSION,analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4} from '../features/service/conditional-judgment-v4.js';
 
 export {RESOURCE_CONDITIONAL_JUDGMENT_VERSION,analyzeResourceConditionalJudgment} from '../features/service/resource-conditional-judgment-v1.js';
+
+export {CLASSICAL_STRATEGY_JUDGMENT_VERSION,analyzeClassicalStrategyJudgment,selectClassicalStrategyEvidence} from '../features/service/classical-strategy-judgment-v1.js';

@@ -1,0 +1,92 @@
+import {analyzeResourceConditionalJudgment,RESOURCE_CONDITIONAL_JUDGMENT_VERSION} from './resource-conditional-judgment-v1.js';
+import {selectConditionalJudgmentEvidenceV4} from './conditional-judgment-v4.js';
+import {CLASSICAL_STRATEGY_SOURCES,classicalStrategyRules,enumerateClassicalStrategyPaths} from '../pattern/classical-strategy-rules.js';
+import {SajuError} from '../../core/error.js';
+export const CLASSICAL_STRATEGY_JUDGMENT_VERSION='classical-strategy-judgment-v1-preview';
+const key=JSON.stringify,wk=w=>key([w.ruleId,w.witnessId]),setKey=xs=>key([...xs].sort()),unique=xs=>[...new Set(xs)];
+const edgeKey=e=>key([e.fromActorId??e.from,e.toActorId??e.to,e.kind]);
+const bad=()=>new SajuError('classical-strategy-judgment-input','문헌 조건부 판단 정책 및 조회 범위를 확인해 주세요.');
+function routeEdges(route,raw,projected){
+ const keys=new Set();
+ for(const s of route.sources){
+ const w=s.type==='original'?raw.get(wk(s)):projected.get(wk(s))?.alternatives.find(a=>a.id===s.alternativeId);
+ if(!w)throw Error('classical strategy source missing');
+ for(const e of w.edges)keys.add(edgeKey(e));
+ }
+ return keys;
+}
+export function analyzeClassicalStrategyJudgment(input){
+ if(!input||input.policy!==CLASSICAL_STRATEGY_JUDGMENT_VERSION||input.target!==undefined)throw bad();
+ const resource=analyzeResourceConditionalJudgment({...input,policy:RESOURCE_CONDITIONAL_JUDGMENT_VERSION});
+ const canonical=resource.base.synthesis.comparison.interaction.synthesis,access=canonical.base.hidden.transit.access,cap=access.capacity,pattern=cap.v2.review.pattern;
+ const frames=canonical.frames.map(f=>({index:f.index,target:f.target,status:f.status,scenarios:f.scenarios.map((s,j)=>{
+ const hidden=access.frames[f.index].scenarios[j],capacity=cap.frames[f.index].scenarios[j],projected=canonical.base.hidden.frames[f.index].scenarios[j],raw=pattern.frames[f.index];
+ if([hidden,capacity,projected].some(x=>key(x.activeLayers)!==key(s.activeLayers)))throw Error('classical strategy scenario mismatch');
+ const profiles=new Map(capacity.profiles.map(p=>[p.actorId,p])),hiddenActors=new Map(hidden.hidden.filter(h=>h.nativeActorId!==null).map(h=>[h.nativeActorId,h]));
+ const actors=[...pattern.natalActors,...raw.arrivals].filter(a=>profiles.has(a.id)||hiddenActors.has(a.id)),byId=new Map(actors.map(a=>[a.id,a]));
+ const day=byId.get('visible:day');
+ const read=id=>{
+ const a=byId.get(id),p=profiles.get(id),h=hiddenActors.get(id);
+ if(!a||!p&&!h)throw Error('classical strategy participant missing');
+ return {actorId:id,stem:a.stem,element:a.element,tenGod:a.tenGod,layer:a.layer,scope:a.scope,basis:p?.basis??null,rootIds:p?.rootIds??[],rootedGenerationIds:p?.rootedGenerationIds??[],combinationContactIds:p?.combinationContactIds??[],hiddenId:h?.id??null,exactProjectionActorIds:h?.exactProjectionActorIds??[],clashRefs:h?.clashRefs??[],actualSupply:null};
+ };
+ const candidates=s.candidates.filter(c=>Object.hasOwn(CLASSICAL_STRATEGY_SOURCES,c.family)).map(c=>{
+ const native=pattern.candidates.find(n=>n.candidateId===c.candidateId),current=raw.candidates.find(n=>n.candidateId===c.candidateId),p=projected.candidates.find(n=>n.candidateId===c.candidateId);
+ if(!native||!current||!p)throw Error('classical strategy candidate missing');
+ const storage=native.anchorBasis==='conditional-month-storage-visible-projection';
+ const rules=storage?[]:classicalStrategyRules(c.family,day.stem,cap.month.branch);
+ const originals=new Map(current.rules.flatMap(r=>r.witnesses.map(w=>[key([r.ruleId,w.id]),w]))),alternatives=new Map(p.witnesses.map(w=>[wk(w),w]));
+ const damage=c.routes.filter(r=>r.kind==='damage').map(r=>({route:r,edges:routeEdges(r,originals,alternatives)}));
+ const paths=enumerateClassicalStrategyPaths(rules,actors,native.anchorIds).map(w=>{
+ const participants=unique(Object.values(w.roles)).map(read),ids=w.edges.map(edgeKey);
+ const sharedDamage=damage.flatMap(({route,edges})=>{
+ const sharedEdgeIds=ids.filter(id=>edges.has(id));
+ return sharedEdgeIds.length?[{routeId:route.id,grounded:route.grounded,sharedEdgeIds,actualConflict:null}]:[];
+ });
+ const k=byId.get(w.roles.killing),helper=byId.get(w.roles.helper);
+ const monthHidden=hidden.hidden.filter(h=>h.monthAnchorPosition);
+ const sameMonthRoot=k&&['정인','편인'].includes(helper.tenGod)?{killingHiddenIds:monthHidden.filter(h=>h.stem===k.stem).map(h=>h.id),resourceHiddenIds:monthHidden.filter(h=>h.stem===helper.stem).map(h=>h.id),actualSharedSupply:null}:null;
+ const state=!s.completeScope?'scope-incomplete':participants.some(a=>a.hiddenId!==null)?'hidden-access-review':sharedDamage.length?'shared-damage-context-review':'conditional-structure-observed';
+ return {...w,source:CLASSICAL_STRATEGY_SOURCES[c.family],participants,requiredTransitLayers:unique(Object.values(w.roles).map(id=>byId.get(id).transitLayer).filter(Boolean)),sharedDamage,sameMonthRoot,state,actualEffect:null};
+ });
+ return {candidateId:c.candidateId,family:c.family,scope:storage?'storage-anchor-not-covered':'fixed-native-anchor',paths,actualFormation:null,actualUsefulElement:null};
+ });
+ return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
+ }),actualOutcome:null}));
+ return {version:CLASSICAL_STRATEGY_JUDGMENT_VERSION,status:resource.status,completeHour:resource.completeHour,resource,frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['shared-source-replay-registry','fixed-natal-anchors','literal-structure-not-grounded-efficacy','shared-damage-edge-not-independent-positive-evidence','storage-anchor-extension-not-covered','no-final-selection']};
+}
+export function selectClassicalStrategyEvidence(result,query){
+ if(result?.version!==CLASSICAL_STRATEGY_JUDGMENT_VERSION)throw bad();
+ const legacy=selectConditionalJudgmentEvidenceV4(result.resource.base,query);
+ const base={version:CLASSICAL_STRATEGY_JUDGMENT_VERSION,status:legacy.status,analysisStatus:result.status,completeHour:result.completeHour,target:legacy.target,activeLayers:legacy.activeLayers,legacy,natalDirection:result.resource.natalDirection,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:result.limitations};
+ const ev=legacy.legacy.legacy.legacy.evidence;
+ if(!ev)return {...base,resourceCandidates:[],strategyCandidates:[]};
+ const selected=setKey(legacy.activeLayers),lookup=frames=>frames[query.frameIndex].scenarios.find(s=>setKey(s.activeLayers)===selected);
+ const r=lookup(result.resource.frames),s=lookup(result.frames);
+ if(!r||!s)throw Error('classical strategy packet scope missing');
+ const keep=c=>query.candidateId===undefined||c.candidateId===query.candidateId;
+ const resourceCandidates=r.candidates.filter(keep),strategyCandidates=s.candidates.filter(keep);
+ const profiles=new Map(legacy.legacy.legacy.profiles.map(p=>[p.actorId,p])),hidden=new Map(legacy.legacy.hidden.map(h=>[h.id,h]));
+ const roots=new Set(ev.rootReviews.flatMap(r=>r.roots.map(x=>x.id))),contacts=new Set(ev.contacts.map(c=>c.id));
+ const check=p=>{
+ if(p.hiddenId!==null?hidden.get(p.hiddenId)?.nativeActorId!==p.actorId:!profiles.has(p.actorId))throw Error('classical strategy packet actor missing');
+ if(p.rootIds.some(id=>!roots.has(id))||[...p.rootedGenerationIds,...p.exactProjectionActorIds].some(id=>!profiles.has(id))||[...p.combinationContactIds,...p.clashRefs].some(id=>!contacts.has(id)))throw Error('classical strategy packet supply missing');
+ };
+ for(const c of resourceCandidates){
+ const routes=new Map((legacy.canonicalCandidates.find(x=>x.candidateId===c.candidateId)?.routes??[]).map(r=>[r.id,r]));
+ for(const a of c.actions){
+ for(const p of a.participants)check(p);
+ if(a.originalRouteId!==null&&routes.get(a.originalRouteId)?.ruleId!=='resource-wealth')throw Error('classical strategy resource route missing');
+ if(a.groundedRescueRouteIds.some(id=>!routes.get(id)?.grounded))throw Error('classical strategy resource rescue missing');
+ }
+ }
+ for(const c of strategyCandidates){
+ const routes=new Map((legacy.canonicalCandidates.find(x=>x.candidateId===c.candidateId)?.routes??[]).map(r=>[r.id,r]));
+ for(const a of c.paths){
+ for(const p of a.participants)check(p);
+ if(a.sharedDamage.some(x=>routes.get(x.routeId)?.kind!=='damage'))throw Error('classical strategy damage route missing');
+ if(a.sameMonthRoot&&[...a.sameMonthRoot.killingHiddenIds,...a.sameMonthRoot.resourceHiddenIds].some(id=>!hidden.get(id)?.monthAnchorPosition))throw Error('classical strategy month root missing');
+ }
+ }
+ return structuredClone({...base,resourceCandidates,strategyCandidates});
+}
