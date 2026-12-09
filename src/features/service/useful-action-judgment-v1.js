@@ -28,6 +28,10 @@ export function analyzeUsefulActionJudgment(input){
  if(!input||input.policy!==USEFUL_ACTION_JUDGMENT_VERSION||input.target!==undefined)throw new SajuError('useful-action-judgment-input','작용 기반 용신 검토 정책과 시점을 확인해 주세요.');
  const {birth,birthBasis}=input;
  const capacity=analyzePatternActionCapacity({...input,policy:PATTERN_ACTION_CAPACITY_VERSION});
+ return projectUsefulActionJudgment({birth,birthBasis},capacity);
+}
+// Internal projection shares the request-owned capacity result.
+export function projectUsefulActionJudgment({birth,birthBasis},capacity){
  const {review:duplicate,...priorities}=projectUsefulObjectivePriority({birth,birthBasis},capacity.v2.review);
  const frames=capacity.frames.map((f,i)=>({index:f.index,target:f.target,status:f.status,scenarios:f.scenarios.map((s,j)=>{
  const o=priorities.frames[i].scenarios[j];if(!o||key(o.activeLayers)!==key(s.activeLayers))throw Error('action judgment scope mismatch');

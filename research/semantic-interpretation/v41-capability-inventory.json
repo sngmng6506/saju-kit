@@ -342,6 +342,7 @@
         "COMPREHENSIVE_CHART_VERSION",
         "COMPREHENSIVE_TOPIC_VERSION",
         "CONDITIONAL_JUDGMENT_V2_VERSION",
+        "CONDITIONAL_JUDGMENT_V3_VERSION",
         "CONDITIONAL_JUDGMENT_VERSION",
         "CROSS_SCHOOL_ACTION_VERSION",
         "CROSS_SCHOOL_IDENTITY_VERSION",
@@ -466,6 +467,7 @@
         "analyzeComprehensiveChart",
         "analyzeConditionalJudgment",
         "analyzeConditionalJudgmentV2",
+        "analyzeConditionalJudgmentV3",
         "analyzeCrossSchoolAction",
         "analyzeCrossSchoolIdentity",
         "analyzeCrossSchoolReview",
@@ -638,6 +640,7 @@
         "selectComprehensiveTopicEvidence",
         "selectConditionalJudgmentEvidence",
         "selectConditionalJudgmentEvidenceV2",
+        "selectConditionalJudgmentEvidenceV3",
         "selectCrossSchoolEvidence",
         "selectDynamicEvidence",
         "selectFlowEvidence",
@@ -1395,6 +1398,18 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "injective exact projection alternatives and threat assignment; no actual substitution"
+    },
+    {
+      "id": "conditional-judgment-v3",
+      "label": "지장간·사령·작용 근거 통합 추출",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeConditionalJudgmentV3",
+        "selectConditionalJudgmentEvidenceV3"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "V52 and V53 exact shared evidence, no actual selection"
     }
   ],
   "serviceFunctionGroups": {
@@ -1544,7 +1559,9 @@
       "analyzeHiddenActionAccess",
       "analyzeMonthHiddenAction",
       "analyzeHiddenTransitChanges",
-      "analyzeHiddenPatternRoutes"
+      "analyzeHiddenPatternRoutes",
+      "analyzeConditionalJudgmentV3",
+      "selectConditionalJudgmentEvidenceV3"
     ],
     "orchestration": [
       "routeExplanationQuestion",

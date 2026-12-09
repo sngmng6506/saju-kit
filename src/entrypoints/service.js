@@ -210,3 +210,5 @@ export {MONTH_HIDDEN_ACTION_VERSION,analyzeMonthHiddenAction} from '../features/
 export {HIDDEN_TRANSIT_CHANGE_VERSION,analyzeHiddenTransitChanges} from '../features/service/hidden-transit-change-v1.js';
 
 export {HIDDEN_PATTERN_ROUTE_VERSION,analyzeHiddenPatternRoutes} from '../features/service/hidden-pattern-route-v1.js';
+
+export {CONDITIONAL_JUDGMENT_V3_VERSION,analyzeConditionalJudgmentV3,selectConditionalJudgmentEvidenceV3} from '../features/service/conditional-judgment-v3.js';

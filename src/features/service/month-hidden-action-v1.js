@@ -20,6 +20,10 @@ function classify(h,c){
 export function analyzeMonthHiddenAction(input){
  if(!input||input.policy!==MONTH_HIDDEN_ACTION_VERSION||input.target!==undefined)throw new SajuError('month-hidden-action-input','월령 지장간 사령 검토 정책과 시점을 확인해 주세요.');
  const access=analyzeHiddenActionAccess({...input,policy:HIDDEN_ACTION_ACCESS_VERSION});
+ return projectMonthHiddenAction(input,access);
+}
+// Internal projection shares the request-owned hidden access result.
+export function projectMonthHiddenAction(input,access){
  const command=access.status==='restricted'?null:analyzeMonthCommand({saju:getSaju(input.birth),birth:input.birth});
  const frames=access.frames.map(f=>({index:f.index,target:f.target,status:f.status,scenarios:f.scenarios.map((s,j)=>{
  const cap=access.capacity.frames[f.index].scenarios[j];
