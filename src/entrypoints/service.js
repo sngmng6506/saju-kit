@@ -184,3 +184,5 @@ export {STRENGTH_USEFUL_EVIDENCE_VERSION,analyzeStrengthUsefulEvidence} from '..
 export {INTERPRETATION_CONFLICT_VERSION,analyzeInterpretationConflicts} from '../features/service/interpretation-conflict-v1.js';
 
 export {INTEGRATED_JUDGMENT_VERSION,analyzeIntegratedJudgment,selectIntegratedJudgmentEvidence} from '../features/service/integrated-judgment-v1.js';
+
+export {TRANSIT_ACTION_CONDITIONS_VERSION,analyzeTransitActionConditions} from '../features/service/transit-action-conditions-v1.js';

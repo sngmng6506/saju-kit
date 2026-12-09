@@ -429,6 +429,7 @@
         "STRENGTH_USEFUL_EVIDENCE_VERSION",
         "TEMPORAL_EXPLANATION_TIMELINE_VERSION",
         "TEMPORAL_EXPLANATION_VERSION",
+        "TRANSIT_ACTION_CONDITIONS_VERSION",
         "UNIFIED_EVIDENCE_VERSION",
         "UNIFIED_EXPLANATION_VERSION",
         "UNIFIED_TOPIC_VERSION",
@@ -522,6 +523,7 @@
         "analyzeStrengthUsefulEvidence",
         "analyzeTemporalExplanation",
         "analyzeTemporalExplanationTimeline",
+        "analyzeTransitActionConditions",
         "analyzeUnifiedExplanation",
         "analyzeVirtualBranches",
         "analyzeVirtualClash",
@@ -1222,6 +1224,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "shared witness projection and scoped evidence selection; no effective judgment"
+    },
+    {
+      "id": "transit-action-conditions",
+      "label": "행운 성분 통근 및 작용 조건",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeTransitActionConditions"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "literal root context and exhaustive available layer subsets; no effective force inference"
     }
   ],
   "serviceFunctionGroups": {
@@ -1356,7 +1369,8 @@
       "analyzeStrengthUsefulEvidence",
       "analyzeInterpretationConflicts",
       "analyzeIntegratedJudgment",
-      "selectIntegratedJudgmentEvidence"
+      "selectIntegratedJudgmentEvidence",
+      "analyzeTransitActionConditions"
     ],
     "orchestration": [
       "routeExplanationQuestion",
