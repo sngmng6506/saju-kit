@@ -28,6 +28,9 @@ export function selectConditionalJudgmentEvidenceV4(result,query){
  const profiles=new Map(legacy.legacy.profiles.map(p=>[p.actorId,p]));
  const roots=new Set(evidence.rootReviews.flatMap(r=>r.roots.map(x=>x.id)));
  const hidden=new Set(legacy.hidden.map(h=>h.id));
+ // Contextual hidden roles can remain in grounded rescue witnesses whose
+ // actual direction edges involve visible actors only.
+ const hiddenActors=new Set(legacy.hidden.flatMap(h=>h.nativeActorId===null?[]:[h.nativeActorId]));
  const old=new Map(legacy.legacy.candidates.map(c=>[c.candidateId,c]));
  const projected=new Map(legacy.projectedCandidates.map(c=>[c.candidateId,c]));
  const climate=legacy.legacy.objectives.climate;
@@ -46,7 +49,11 @@ export function selectConditionalJudgmentEvidenceV4(result,query){
  if(!ctx)throw Error('conditional v4 interaction missing');
  const fp=new Map(ctx.footprints.map(x=>[x.routeId,x]));
  for(const f of ctx.footprints){
- if(!routes.get(f.routeId)?.grounded||f.actorIds.some(id=>!profiles.has(id)))throw Error('conditional v4 footprint route missing');
+ const route=routes.get(f.routeId);
+ if(!route?.grounded||setKey(f.actorIds)!==setKey([...new Set(Object.values(route.roles))])||f.actorIds.some(id=>!profiles.has(id)&&!hiddenActors.has(id)))throw Error('conditional v4 footprint role reference missing');
+ // Only actual grounded direction edges and supplies require visible
+ // capacity profiles. Hidden contextual roles are not free actors.
+ if(f.edges.some(e=>!profiles.has(e.fromActorId)||!profiles.has(e.toActorId)||!f.actorIds.includes(e.fromActorId)||!f.actorIds.includes(e.toActorId)))throw Error('conditional v4 footprint edge actor missing');
  for(const s of f.supplies)if(!profiles.has(s.actorId)||s.donorActorIds.some(id=>!profiles.has(id))||s.rootIds.some(id=>!roots.has(id))||s.physicalRootIds.some(id=>!hidden.has(id)))throw Error('conditional v4 supply missing');
  }
  for(const p of ctx.interactions)if(!fp.has(p.leftRouteId)||!fp.has(p.rightRouteId))throw Error('conditional v4 interaction endpoint missing');
