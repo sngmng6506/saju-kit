@@ -448,6 +448,7 @@
         "UNIFIED_EXPLANATION_VERSION",
         "UNIFIED_TOPIC_VERSION",
         "USEFUL_ACTION_JUDGMENT_VERSION",
+        "USEFUL_METHOD_SYNTHESIS_VERSION",
         "USEFUL_OBJECTIVE_PRIORITY_VERSION",
         "VIRTUAL_BRANCHES_CONVENTION",
         "VIRTUAL_BRANCHES_VERSION",
@@ -556,6 +557,7 @@
         "analyzeTransitStructuralDirection",
         "analyzeUnifiedExplanation",
         "analyzeUsefulActionJudgment",
+        "analyzeUsefulMethodSynthesis",
         "analyzeUsefulObjectivePriority",
         "analyzeVirtualBranches",
         "analyzeVirtualClash",
@@ -1449,6 +1451,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "native preference preserved; conditional review axis comparison without actual selection"
+    },
+    {
+      "id": "useful-method-synthesis",
+      "label": "다섯 용신론 목적별 성분 종합",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeUsefulMethodSynthesis"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "actor-scoped and element-scoped method context with conflict review; no final selection"
     }
   ],
   "serviceFunctionGroups": {
@@ -1603,7 +1616,8 @@
       "selectConditionalJudgmentEvidenceV3",
       "analyzePatternRouteSynthesis",
       "analyzePatternRouteInteractions",
-      "analyzePatternCandidateComparison"
+      "analyzePatternCandidateComparison",
+      "analyzeUsefulMethodSynthesis"
     ],
     "orchestration": [
       "routeExplanationQuestion",

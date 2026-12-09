@@ -218,3 +218,5 @@ export {PATTERN_ROUTE_SYNTHESIS_VERSION,analyzePatternRouteSynthesis} from '../f
 export {PATTERN_ROUTE_INTERACTION_VERSION,analyzePatternRouteInteractions} from '../features/service/pattern-route-interaction-v1.js';
 
 export {PATTERN_CANDIDATE_COMPARISON_VERSION,analyzePatternCandidateComparison} from '../features/service/pattern-candidate-comparison-v1.js';
+
+export {USEFUL_METHOD_SYNTHESIS_VERSION,analyzeUsefulMethodSynthesis} from '../features/service/useful-method-synthesis-v1.js';
