@@ -99,3 +99,5 @@ Run the native domain tests: `npm run test:domain -- pattern`. This catalog is n
 - [pattern-outcome-native-action-diagnostics-design.md](../pattern-outcome-native-action-diagnostics-design.md)
 
 - [pattern-transit-conditions-v1.md](../pattern-transit-conditions-v1.md)
+
+- [문헌 명조 판단 품질 감사](../classical-judgment-quality-audit-v1.md)
