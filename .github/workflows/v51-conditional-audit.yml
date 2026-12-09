@@ -8,6 +8,7 @@ on:
       - 'types/service.d.ts'
       - 'research/semantic-interpretation/v51-conditional-audit.mjs'
       - 'research/semantic-interpretation/v52-action-audit.mjs'
+      - 'research/semantic-interpretation/v52-capacity-audit.mjs'
       - '.github/workflows/v51-conditional-audit.yml'
   workflow_dispatch:
 permissions:
@@ -24,3 +25,5 @@ jobs:
       - run: node research/semantic-interpretation/v51-conditional-audit.mjs
 
       - run: node research/semantic-interpretation/v52-action-audit.mjs
+
+      - run: node research/semantic-interpretation/v52-capacity-audit.mjs

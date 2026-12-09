@@ -411,6 +411,7 @@
         "PALACE_STARS_VERSION",
         "PALACE_STAR_KNOWLEDGE_VERSION",
         "PALACE_TRANSIT_TIMELINE_VERSION",
+        "PATTERN_ACTION_CAPACITY_VERSION",
         "PATTERN_ACTION_CONDITIONS_V2_VERSION",
         "PATTERN_ACTION_REVIEW_VERSION",
         "PATTERN_BODY_USE_EVIDENCE_VERSION",
@@ -514,6 +515,7 @@
         "analyzePalaceStarKnowledge",
         "analyzePalaceStars",
         "analyzePalaceTransitTimeline",
+        "analyzePatternActionCapacity",
         "analyzePatternActionConditionsV2",
         "analyzePatternActionReview",
         "analyzePatternBodyUseEvidence",
@@ -1302,6 +1304,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "grounded route evidence, intrinsic control and contextual restrictions; no effective judgment"
+    },
+    {
+      "id": "pattern-action-capacity",
+      "label": "원천 생조·작용 비교 근거",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzePatternActionCapacity"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "rooted donor and seasonal context, observation partial order, protection candidates; no efficacy"
     }
   ],
   "serviceFunctionGroups": {
@@ -1443,7 +1456,8 @@
       "analyzeUsefulObjectivePriority",
       "analyzeConditionalJudgment",
       "selectConditionalJudgmentEvidence",
-      "analyzePatternActionConditionsV2"
+      "analyzePatternActionConditionsV2",
+      "analyzePatternActionCapacity"
     ],
     "orchestration": [
       "routeExplanationQuestion",

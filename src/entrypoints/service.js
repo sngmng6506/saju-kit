@@ -196,3 +196,5 @@ export {USEFUL_OBJECTIVE_PRIORITY_VERSION,analyzeUsefulObjectivePriority} from '
 export {CONDITIONAL_JUDGMENT_VERSION,analyzeConditionalJudgment,selectConditionalJudgmentEvidence} from '../features/service/conditional-judgment-v1.js';
 
 export {PATTERN_ACTION_CONDITIONS_V2_VERSION,analyzePatternActionConditionsV2} from '../features/service/pattern-action-conditions-v2.js';
+
+export {PATTERN_ACTION_CAPACITY_VERSION,analyzePatternActionCapacity} from '../features/service/pattern-action-capacity-v1.js';
