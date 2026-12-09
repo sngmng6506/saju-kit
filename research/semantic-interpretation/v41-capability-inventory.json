@@ -431,6 +431,7 @@
         "TEMPORAL_EXPLANATION_TIMELINE_VERSION",
         "TEMPORAL_EXPLANATION_VERSION",
         "TRANSIT_ACTION_CONDITIONS_VERSION",
+        "TRANSIT_STRUCTURAL_DIRECTION_VERSION",
         "UNIFIED_EVIDENCE_VERSION",
         "UNIFIED_EXPLANATION_VERSION",
         "UNIFIED_TOPIC_VERSION",
@@ -526,6 +527,7 @@
         "analyzeTemporalExplanation",
         "analyzeTemporalExplanationTimeline",
         "analyzeTransitActionConditions",
+        "analyzeTransitStructuralDirection",
         "analyzeUnifiedExplanation",
         "analyzeVirtualBranches",
         "analyzeVirtualClash",
@@ -1248,6 +1250,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "scenario-local root-contact screen and exact rescue witness review; no effective judgment"
+    },
+    {
+      "id": "transit-structural-direction",
+      "label": "행운 구조적 유불리 방향",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeTransitStructuralDirection"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "within-frame structural side changes and layer sensitivity; no actual favorability or ranking"
     }
   ],
   "serviceFunctionGroups": {
@@ -1384,7 +1397,8 @@
       "analyzeIntegratedJudgment",
       "selectIntegratedJudgmentEvidence",
       "analyzeTransitActionConditions",
-      "analyzePatternActionReview"
+      "analyzePatternActionReview",
+      "analyzeTransitStructuralDirection"
     ],
     "orchestration": [
       "routeExplanationQuestion",
