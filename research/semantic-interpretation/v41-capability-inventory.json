@@ -435,6 +435,7 @@
         "QUESTION_ROUTING_VERSION",
         "REFERENCE_TRANSIT_SERVICE_VERSION",
         "REFERENCE_TRANSIT_TIMELINE_VERSION",
+        "RESOURCE_CONDITIONAL_JUDGMENT_VERSION",
         "SEASONAL_STEM_PATTERNS_VERSION",
         "SOURCE_EXPLANATION_VERSION",
         "STEM_PERSPECTIVES_VERSION",
@@ -548,6 +549,7 @@
         "analyzePillarImagery",
         "analyzeReferenceTransitService",
         "analyzeReferenceTransitTimeline",
+        "analyzeResourceConditionalJudgment",
         "analyzeSeasonalStemPatterns",
         "analyzeSourceExplanation",
         "analyzeStemPerspectiveTimeline",
@@ -1477,6 +1479,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "canonical and method-specific scoped evidence, native candidate retention; no final selection"
+    },
+    {
+      "id": "resource-conditional-judgment",
+      "label": "인수격 재극인·식상 설기 조건별 해석",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeResourceConditionalJudgment"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "one action with opposite conditional objectives, natal direction only; no resource magnitude or efficacy"
     }
   ],
   "serviceFunctionGroups": {
@@ -1634,7 +1647,8 @@
       "analyzePatternCandidateComparison",
       "analyzeUsefulMethodSynthesis",
       "analyzeConditionalJudgmentV4",
-      "selectConditionalJudgmentEvidenceV4"
+      "selectConditionalJudgmentEvidenceV4",
+      "analyzeResourceConditionalJudgment"
     ],
     "orchestration": [
       "routeExplanationQuestion",

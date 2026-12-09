@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {analyzeResourceConditionalJudgment,RESOURCE_CONDITIONAL_JUDGMENT_VERSION} from 'saju-kit/service';
+import {resourceInterpretationBranches} from '../../src/features/service/resource-conditional-judgment-v1.js';
+test('opposite resource objectives preserve unresolved magnitude and actual role',()=>{
+ for(const kind of ['wealth','output'])for(const direction of ['strong','weak',null])for(const complete of [true,false]){
+ const branches=resourceInterpretationBranches(kind,direction,complete);
+ assert.deepEqual(branches.map(b=>b.assumedDirection),['strong','weak']);
+ for(const b of branches){assert.equal(b.dayPremise,!complete||direction===null?'unresolved':direction===b.assumedDirection?'matches-native-hypothesis':'opposed-to-native-hypothesis');assert.ok(b.conditions.every(c=>c.state==='unresolved'));assert.equal(b.actualRole,null);}
+ }
+});
+const opts={birthBasis:'verified-chart',targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun','wolun','ilun'],policy:RESOURCE_CONDITIONAL_JUDGMENT_VERSION};
+test('36 charts: one wealth action with exact original threat and two conditional readings',()=>{
+ let wealth=0,output=0,hidden=0,arrival=0,matched=0;
+ for(let i=0;i<36;i++){
+ const r=analyzeResourceConditionalJudgment({...opts,birth:{y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0}});
+ const can=r.base.synthesis.comparison.interaction.synthesis;
+ for(const [j,s] of r.frames[0].scenarios.entries()){
+ const old=can.frames[0].scenarios[j];
+ assert.deepEqual(s.candidates.map(c=>c.candidateId),old.candidates.filter(c=>c.family==='resource').map(c=>c.candidateId));
+ for(const c of s.candidates){
+ const before=old.candidates.find(x=>x.candidateId===c.candidateId);
+ assert.deepEqual(c.actions.filter(a=>a.kind==='wealth').map(a=>a.originalRouteId),before.routes.filter(x=>x.ruleId==='resource-wealth').map(x=>x.id));
+ assert.equal(new Set(c.actions.map(a=>a.id)).size,c.actions.length);
+ for(const a of c.actions){
+ assert.deepEqual(a.branches,resourceInterpretationBranches(a.kind,r.natalDirection,s.completeScope));
+ if(a.kind==='wealth'){const route=before.routes.find(x=>x.id===a.originalRouteId);assert.equal(a.roles.wealth,route.roles.obstacle);assert.equal(a.roles.resource,route.roles.target);assert.equal(a.originalGrounded,route.grounded);assert.deepEqual(a.groundedRescueRouteIds,before.threats.find(t=>t.threatRouteId===route.id).groundedRescueRouteIds);wealth++;}
+ else{assert.deepEqual(a.edges.map(e=>[e.fromActorId,e.toActorId,e.kind]),[[a.roles.resource,'visible:day','generate'],['visible:day',a.roles.output,'generate']]);assert.ok(a.participants.some(p=>p.actorId===a.roles.output&&['식신','상관'].includes(p.tenGod)&&p.layer==='visible'));assert.equal(a.originalGrounded,null);output++;}
+ if(a.participants.some(p=>p.hiddenId))hidden++;
+ if(a.participants.some(p=>p.scope==='transit'))arrival++;
+ matched+=a.branches.filter(b=>b.dayPremise==='matches-native-hypothesis').length;
+ assert.equal(a.actualEffect,null);
+ }
+ }
+ }
+ }
+ assert.ok(wealth>0&&output>0&&hidden>0&&arrival>0);
+ console.log('V55_RESOURCE_CONDITIONAL '+JSON.stringify({wealth,output,hidden,arrival,matched}));
+});
+test('restricted chart does not generate resource readings',()=>{
+ const r=analyzeResourceConditionalJudgment({...opts,birthBasis:'provisional-chart',birth:{y:1990,m:3,d:15,hh:12,mm:0}});
+ assert.equal(r.status,'restricted');assert.deepEqual(r.frames[0].scenarios,[]);
+});

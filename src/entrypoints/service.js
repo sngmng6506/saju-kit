@@ -222,3 +222,5 @@ export {PATTERN_CANDIDATE_COMPARISON_VERSION,analyzePatternCandidateComparison} 
 export {USEFUL_METHOD_SYNTHESIS_VERSION,analyzeUsefulMethodSynthesis} from '../features/service/useful-method-synthesis-v1.js';
 
 export {CONDITIONAL_JUDGMENT_V4_VERSION,analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4} from '../features/service/conditional-judgment-v4.js';
+
+export {RESOURCE_CONDITIONAL_JUDGMENT_VERSION,analyzeResourceConditionalJudgment} from '../features/service/resource-conditional-judgment-v1.js';

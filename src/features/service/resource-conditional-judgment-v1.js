@@ -1,0 +1,74 @@
+import {analyzeConditionalJudgmentV4,CONDITIONAL_JUDGMENT_V4_VERSION} from './conditional-judgment-v4.js';
+import {elementRelation} from '../../core/elements.js';
+import {SajuError} from '../../core/error.js';
+export const RESOURCE_CONDITIONAL_JUDGMENT_VERSION='resource-conditional-judgment-v1-preview';
+const key=JSON.stringify,unique=xs=>[...new Set(xs)];
+const source='https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yin-shou';
+const outputGods=['식신','상관'];
+const requirements={
+ wealth:{strong:['resource-heavy','wealth-regulation-effective','needed-resource-preserved'],weak:['resource-light','wealth-heavy','rescue-unavailable']},
+ output:{strong:['resource-heavy','output-effective','output-preserved'],weak:['resource-light','output-heavy','actual-day-burden']}
+};
+// Keep both counterfactual direction contexts. A native direction is a
+// hypothesis, not proof of resource magnitude or an effective role.
+export function resourceInterpretationBranches(kind,direction,complete){
+ if(!Object.hasOwn(requirements,kind))throw Error('unknown resource action');
+ return ['strong','weak'].map(assumedDirection=>({
+ assumedDirection,dayPremise:!complete||direction===null?'unresolved':direction===assumedDirection?'matches-native-hypothesis':'opposed-to-native-hypothesis',
+ objective:kind==='wealth'?(assumedDirection==='strong'?'excess-resource-moderation':'required-resource-injury'):(assumedDirection==='strong'?'drain-resource-supported-strong-day':'drain-burdens-weak-day'),
+ interpretation:assumedDirection==='strong'?'conditional-support':'conditional-burden',
+ conditions:requirements[kind][assumedDirection].map(id=>({id,state:'unresolved'})),
+ actualRole:null,actualEffect:null
+ }));
+}
+export function analyzeResourceConditionalJudgment(input){
+ if(!input||input.policy!==RESOURCE_CONDITIONAL_JUDGMENT_VERSION||input.target!==undefined)throw new SajuError('resource-conditional-judgment-input','인수격 조건부 판단 정책과 시점을 확인해 주세요.');
+ const base=analyzeConditionalJudgmentV4({...input,policy:CONDITIONAL_JUDGMENT_V4_VERSION});
+ const canonical=base.synthesis.comparison.interaction.synthesis,prior=canonical.base,access=prior.hidden.transit.access,cap=access.capacity;
+ const direction=prior.judgment.priorities.strengthUseful.strength?.direction??null;
+ const frames=canonical.frames.map(f=>({index:f.index,target:f.target,status:f.status,scenarios:f.scenarios.map((s,j)=>{
+ const h=access.frames[f.index].scenarios[j],capacity=cap.frames[f.index].scenarios[j],raw=cap.v2.review.pattern.frames[f.index];
+ if(key(h.activeLayers)!==key(s.activeLayers)||key(capacity.activeLayers)!==key(s.activeLayers))throw Error('resource conditional scenario mismatch');
+ const profiles=new Map(capacity.profiles.map(p=>[p.actorId,p]));
+ const hidden=new Map(h.hidden.filter(x=>x.nativeActorId!==null).map(x=>[x.nativeActorId,x]));
+ const actors=new Map([...cap.v2.review.pattern.natalActors,...raw.arrivals].filter(a=>profiles.has(a.id)||hidden.has(a.id)).map(a=>[a.id,a]));
+ const read=id=>{
+ const a=actors.get(id),p=profiles.get(id),z=hidden.get(id);
+ if(!a||!p&&!z)throw Error('resource conditional actor missing');
+ return {actorId:id,stem:a.stem,element:a.element,tenGod:a.tenGod,layer:a.layer,scope:a.scope,basis:p?.basis??null,rootIds:p?.rootIds??[],rootedGenerationIds:p?.rootedGenerationIds??[],combinationContactIds:p?.combinationContactIds??[],hiddenId:z?.id??null,exactProjectionActorIds:z?.exactProjectionActorIds??[],clashRefs:z?.clashRefs??[],actualSupply:null};
+ };
+ const edge=(from,to,kind)=>{
+ const a=actors.get(from),b=actors.get(to);
+ if(!a||!b)throw Error('resource conditional edge actor missing');
+ const rel=elementRelation(a.element,b.element);
+ if(rel.type!==kind||rel.direction!=='left-to-right')throw Error('resource conditional edge direction mismatch');
+ return {fromActorId:from,toActorId:to,kind,actualEffect:null};
+ };
+ const candidates=s.candidates.filter(c=>c.family==='resource').map(c=>{
+ const native=raw.candidates.find(n=>n.candidateId===c.candidateId);
+ if(!native)throw Error('resource conditional native candidate missing');
+ const actions=c.routes.filter(r=>r.ruleId==='resource-wealth').map(r=>{
+ const wealthId=r.roles.obstacle,resourceId=r.roles.target;
+ const threat=c.threats.find(t=>t.threatRouteId===r.id);
+ if(!threat)throw Error('resource conditional exact threat missing');
+ return {id:key(['wealth',wealthId,resourceId]),kind:'wealth',roles:{wealth:wealthId,resource:resourceId,day:'visible:day'},edges:[edge(wealthId,resourceId,'control')],participants:unique([wealthId,resourceId,'visible:day']).map(read),originalRouteId:r.id,originalGrounded:r.grounded,groundedRescueRouteIds:threat.groundedRescueRouteIds,branches:resourceInterpretationBranches('wealth',direction,s.completeScope),actualEffect:null};
+ });
+ // Match the source replay's anchor-day-output assignments; do not turn
+ // hidden output into a free actor or select a new family.
+ const output=Array.from(actors.values()).filter(a=>a.layer==='visible'&&profiles.has(a.id)&&outputGods.includes(a.tenGod));
+ for(const resourceId of native.anchorIds)for(const a of output){
+ if(resourceId===a.id||resourceId==='visible:day')continue;
+ const resource=actors.get(resourceId);
+ if(!resource)throw Error('resource conditional anchor missing');
+ // Same slot/layer is forbidden as in the native rule graph.
+ const slot=x=>x.scope==='transit'?'transit:'+x.transitLayer+':stem':x.position+':'+x.layer;
+ if(slot(resource)===slot(a)||slot(resource)===slot(actors.get('visible:day')))continue;
+ actions.push({id:key(['output',resourceId,'visible:day',a.id]),kind:'output',roles:{resource:resourceId,day:'visible:day',output:a.id},edges:[edge(resourceId,'visible:day','generate'),edge('visible:day',a.id,'generate')],participants:[resourceId,'visible:day',a.id].map(read),originalRouteId:null,originalGrounded:null,groundedRescueRouteIds:[],branches:resourceInterpretationBranches('output',direction,s.completeScope),actualEffect:null});
+ }
+ if(new Set(actions.map(a=>a.id)).size!==actions.length)throw Error('resource conditional duplicate action');
+ return {candidateId:c.candidateId,actions,actualFormation:null,actualDamage:null,actualUsefulElement:null};
+ });
+ return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
+ }),actualOutcome:null}));
+ return {version:RESOURCE_CONDITIONAL_JUDGMENT_VERSION,status:base.status,completeHour:base.completeHour,base,source,natalDirection:direction,frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['ordinary-chart-natal-direction-hypothesis-not-transit-strength','same-action-two-conditional-readings-not-two-votes','resource-magnitude-unresolved','literal-output-path-not-grounded-efficacy','original-threat-and-rescue-preserved','fixed-natal-anchors','no-final-useful-element']};
+}
