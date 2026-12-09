@@ -204,3 +204,5 @@ export {USEFUL_ACTION_JUDGMENT_VERSION,analyzeUsefulActionJudgment} from '../fea
 export {CONDITIONAL_JUDGMENT_V2_VERSION,analyzeConditionalJudgmentV2,selectConditionalJudgmentEvidenceV2} from '../features/service/conditional-judgment-v2.js';
 
 export {HIDDEN_ACTION_ACCESS_VERSION,analyzeHiddenActionAccess} from '../features/service/hidden-action-access-v1.js';
+
+export {MONTH_HIDDEN_ACTION_VERSION,analyzeMonthHiddenAction} from '../features/service/month-hidden-action-v1.js';

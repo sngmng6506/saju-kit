@@ -396,6 +396,7 @@
         "MANGPAI_WORK_VERSION",
         "MINGGONG_SHENGONG_VERSION",
         "MINOR_LUCK_VERSION",
+        "MONTH_HIDDEN_ACTION_VERSION",
         "MULTI_GONGMANG_VERSION",
         "MULTI_PERSPECTIVE_EXPLANATION_VERSION",
         "NAMED_PATTERNS_VERSION",
@@ -504,6 +505,7 @@
         "analyzeMangpaiWork",
         "analyzeMinggongShengong",
         "analyzeMinorLuck",
+        "analyzeMonthHiddenAction",
         "analyzeMultiGongmang",
         "analyzeMultiPerspectiveExplanation",
         "analyzeNamedPatterns",
@@ -1356,6 +1358,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "exact physical hidden-to-visible root links and witness role context; no actual access or substitution"
+    },
+    {
+      "id": "month-hidden-action",
+      "label": "월령 지장간·사령 가설",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeMonthHiddenAction"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "source-specific command hypotheses, exact month roles and observation-axis sensitivity; no actual command or force"
     }
   ],
   "serviceFunctionGroups": {
@@ -1502,7 +1515,8 @@
       "analyzeUsefulActionJudgment",
       "analyzeConditionalJudgmentV2",
       "selectConditionalJudgmentEvidenceV2",
-      "analyzeHiddenActionAccess"
+      "analyzeHiddenActionAccess",
+      "analyzeMonthHiddenAction"
     ],
     "orchestration": [
       "routeExplanationQuestion",
