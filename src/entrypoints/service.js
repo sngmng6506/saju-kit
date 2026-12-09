@@ -206,3 +206,5 @@ export {CONDITIONAL_JUDGMENT_V2_VERSION,analyzeConditionalJudgmentV2,selectCondi
 export {HIDDEN_ACTION_ACCESS_VERSION,analyzeHiddenActionAccess} from '../features/service/hidden-action-access-v1.js';
 
 export {MONTH_HIDDEN_ACTION_VERSION,analyzeMonthHiddenAction} from '../features/service/month-hidden-action-v1.js';
+
+export {HIDDEN_TRANSIT_CHANGE_VERSION,analyzeHiddenTransitChanges} from '../features/service/hidden-transit-change-v1.js';

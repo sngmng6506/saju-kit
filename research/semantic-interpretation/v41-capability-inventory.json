@@ -376,6 +376,7 @@
         "GEUNMYOHWASIL_TEACHING_AGE_SCHEME",
         "GEUNMYOHWASIL_VERSION",
         "HIDDEN_ACTION_ACCESS_VERSION",
+        "HIDDEN_TRANSIT_CHANGE_VERSION",
         "HYPOTHETICAL_CHART_VERSION",
         "IMAGERY_COMPOSITION_VERSION",
         "IMAGERY_CONVENTION",
@@ -488,6 +489,7 @@
         "analyzeFunctionalPatterns",
         "analyzeGeunmyohwasil",
         "analyzeHiddenActionAccess",
+        "analyzeHiddenTransitChanges",
         "analyzeHypotheticalChart",
         "analyzeImageryComposition",
         "analyzeImageryKnowledge",
@@ -1369,6 +1371,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "source-specific command hypotheses, exact month roles and observation-axis sensitivity; no actual command or force"
+    },
+    {
+      "id": "hidden-transit-change",
+      "label": "행운 조합별 지장간 투간·제한 변화",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeHiddenTransitChanges"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "exact subset projection and contact changes, nonmonotone dependencies; no actual activation"
     }
   ],
   "serviceFunctionGroups": {
@@ -1516,7 +1529,8 @@
       "analyzeConditionalJudgmentV2",
       "selectConditionalJudgmentEvidenceV2",
       "analyzeHiddenActionAccess",
-      "analyzeMonthHiddenAction"
+      "analyzeMonthHiddenAction",
+      "analyzeHiddenTransitChanges"
     ],
     "orchestration": [
       "routeExplanationQuestion",
