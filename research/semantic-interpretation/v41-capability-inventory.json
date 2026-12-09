@@ -375,6 +375,7 @@
         "FUNCTIONAL_PATTERNS_VERSION",
         "GEUNMYOHWASIL_TEACHING_AGE_SCHEME",
         "GEUNMYOHWASIL_VERSION",
+        "HIDDEN_ACTION_ACCESS_VERSION",
         "HYPOTHETICAL_CHART_VERSION",
         "IMAGERY_COMPOSITION_VERSION",
         "IMAGERY_CONVENTION",
@@ -485,6 +486,7 @@
         "analyzeFocusedExplanation",
         "analyzeFunctionalPatterns",
         "analyzeGeunmyohwasil",
+        "analyzeHiddenActionAccess",
         "analyzeHypotheticalChart",
         "analyzeImageryComposition",
         "analyzeImageryKnowledge",
@@ -1343,6 +1345,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "V51/V52 evidence and state transitions; no effective judgment"
+    },
+    {
+      "id": "hidden-action-access",
+      "label": "지장간 물리 위치·투간 연결",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeHiddenActionAccess"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "exact physical hidden-to-visible root links and witness role context; no actual access or substitution"
     }
   ],
   "serviceFunctionGroups": {
@@ -1488,7 +1501,8 @@
       "analyzePatternActionCapacity",
       "analyzeUsefulActionJudgment",
       "analyzeConditionalJudgmentV2",
-      "selectConditionalJudgmentEvidenceV2"
+      "selectConditionalJudgmentEvidenceV2",
+      "analyzeHiddenActionAccess"
     ],
     "orchestration": [
       "routeExplanationQuestion",
