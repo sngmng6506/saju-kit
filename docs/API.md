@@ -462,6 +462,8 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 
 ## 학파별 관찰 API
 
+`analyzeResourceConditionalJudgment`와 `selectClassicalStrategyEvidence`의 `resourceWealthSourceAudit`에서 인수격 재극인 주장의 문헌 등급과 판본 상태를 조회합니다. 재극인 작용의 `sourceObservations`에는 해당 재성의 투간 관찰과 통근 깊이의 유보 상태가 담깁니다. [인수격 원전 대조](classical-judgment-quality-audit-v1.md#r1-01-인수격의-재성-조절과-파격)
+
 아래 preview API는 `saju-kit/service`에서 가져옵니다. 함수마다 명시한 정책과 관례를 전달하며, 출처와 관찰 범위는 각 계약에서 확인할 수 있습니다.
 
 | 기능 | 조회할 수 있는 근거 | 계약 |

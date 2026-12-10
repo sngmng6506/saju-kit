@@ -1,6 +1,7 @@
 import {analyzeConditionalJudgmentV4,CONDITIONAL_JUDGMENT_V4_VERSION} from './conditional-judgment-v4.js';
 import {elementRelation} from '../../core/elements.js';
 import {SajuError} from '../../core/error.js';
+import {resourceWealthSourceAudit} from '../pattern/resource-wealth-source-audit.js';
 export const RESOURCE_CONDITIONAL_JUDGMENT_VERSION='resource-conditional-judgment-v1-preview';
 const key=JSON.stringify,unique=xs=>[...new Set(xs)];
 const source='https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yin-shou';
@@ -51,7 +52,13 @@ export function analyzeResourceConditionalJudgment(input){
  const wealthId=r.roles.obstacle,resourceId=r.roles.target;
  const threat=c.threats.find(t=>t.threatRouteId===r.id);
  if(!threat)throw Error('resource conditional exact threat missing');
- return {id:key(['wealth',wealthId,resourceId]),kind:'wealth',roles:{wealth:wealthId,resource:resourceId,day:'visible:day'},edges:[edge(wealthId,resourceId,'control')],participants:unique([wealthId,resourceId,'visible:day']).map(read),originalRouteId:r.id,originalGrounded:r.grounded,groundedRescueRouteIds:threat.groundedRescueRouteIds,branches:resourceInterpretationBranches('wealth',direction,s.completeScope),actualEffect:null};
+ const participants=unique([wealthId,resourceId,'visible:day']).map(read);
+ const wealth=participants[0];
+ const sourceObservations={
+  exposedWealth:{claimId:'R02-wealth-exposed',actorId:wealthId,observed:wealth.layer==='visible'},
+  wealthRootDepth:{claimId:'R02-wealth-root-depth',state:'unresolved',editionStatus:'variant-unresolved'},
+ };
+ return {id:key(['wealth',wealthId,resourceId]),kind:'wealth',roles:{wealth:wealthId,resource:resourceId,day:'visible:day'},edges:[edge(wealthId,resourceId,'control')],participants,originalRouteId:r.id,originalGrounded:r.grounded,groundedRescueRouteIds:threat.groundedRescueRouteIds,branches:resourceInterpretationBranches('wealth',direction,s.completeScope),sourceObservations,actualEffect:null};
  });
  // Match the source replay's anchor-day-output assignments; do not turn
  // hidden output into a free actor or select a new family.
@@ -70,5 +77,5 @@ export function analyzeResourceConditionalJudgment(input){
  });
  return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
  }),actualOutcome:null}));
- return {version:RESOURCE_CONDITIONAL_JUDGMENT_VERSION,status:base.status,completeHour:base.completeHour,base,source,natalDirection:direction,frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['ordinary-chart-natal-direction-hypothesis-not-transit-strength','same-action-two-conditional-readings-not-two-votes','resource-magnitude-unresolved','literal-output-path-not-grounded-efficacy','original-threat-and-rescue-preserved','fixed-natal-anchors','no-final-useful-element']};
+ return {version:RESOURCE_CONDITIONAL_JUDGMENT_VERSION,status:base.status,completeHour:base.completeHour,base,source,resourceWealthSourceAudit:structuredClone(resourceWealthSourceAudit),natalDirection:direction,frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['ordinary-chart-natal-direction-hypothesis-not-transit-strength','same-action-two-conditional-readings-not-two-votes','resource-magnitude-unresolved','literal-output-path-not-grounded-efficacy','original-threat-and-rescue-preserved','fixed-natal-anchors','no-final-useful-element']};
 }

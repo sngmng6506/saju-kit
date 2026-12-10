@@ -14,6 +14,11 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  let wealth=0,output=0,hidden=0,arrival=0,matched=0;
  for(let i=0;i<36;i++){
  const r=analyzeResourceConditionalJudgment({...opts,birth:{y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0}});
+ const claims=new Map(r.resourceWealthSourceAudit.claims.map(row=>[row.id,row]));
+ assert.equal(r.resourceWealthSourceAudit.schoolAgreement,'not-audited');
+ assert.equal(claims.get('R02-wealth-exposed').evidenceGrade,'A');
+ assert.equal(claims.get('R02-wealth-root-depth').editionStatus,'variant-unresolved');
+ assert.equal(claims.get('R02-weak-day-premise').evidenceGrade,'D');
  const can=r.base.synthesis.comparison.interaction.synthesis;
  for(const [j,s] of r.frames[0].scenarios.entries()){
  const old=can.frames[0].scenarios[j];
@@ -24,7 +29,15 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  assert.equal(new Set(c.actions.map(a=>a.id)).size,c.actions.length);
  for(const a of c.actions){
  assert.deepEqual(a.branches,resourceInterpretationBranches(a.kind,r.natalDirection,s.completeScope));
- if(a.kind==='wealth'){const route=before.routes.find(x=>x.id===a.originalRouteId);assert.equal(a.roles.wealth,route.roles.obstacle);assert.equal(a.roles.resource,route.roles.target);assert.equal(a.originalGrounded,route.grounded);assert.deepEqual(a.groundedRescueRouteIds,before.threats.find(t=>t.threatRouteId===route.id).groundedRescueRouteIds);wealth++;}
+ if(a.kind==='wealth'){
+ const route=before.routes.find(x=>x.id===a.originalRouteId);assert.equal(a.roles.wealth,route.roles.obstacle);assert.equal(a.roles.resource,route.roles.target);assert.equal(a.originalGrounded,route.grounded);assert.deepEqual(a.groundedRescueRouteIds,before.threats.find(t=>t.threatRouteId===route.id).groundedRescueRouteIds);
+ const actor=a.participants.find(row=>row.actorId===a.roles.wealth);
+ const {exposedWealth,wealthRootDepth}=a.sourceObservations;
+ assert.deepEqual(exposedWealth,{claimId:'R02-wealth-exposed',actorId:actor.actorId,observed:actor.layer==='visible'});
+ assert.equal(wealthRootDepth.state,'unresolved');
+ assert.equal(wealthRootDepth.editionStatus,claims.get(wealthRootDepth.claimId).editionStatus);
+ wealth++;
+ }
  else{assert.deepEqual(a.edges.map(e=>[e.fromActorId,e.toActorId,e.kind]),[[a.roles.resource,'visible:day','generate'],['visible:day',a.roles.output,'generate']]);assert.ok(a.participants.some(p=>p.actorId===a.roles.output&&['식신','상관'].includes(p.tenGod)&&p.layer==='visible'));assert.equal(a.originalGrounded,null);output++;}
  if(a.participants.some(p=>p.hiddenId))hidden++;
  if(a.participants.some(p=>p.scope==='transit'))arrival++;

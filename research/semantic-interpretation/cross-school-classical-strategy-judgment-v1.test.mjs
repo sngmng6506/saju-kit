@@ -9,6 +9,7 @@ test('36 charts: shared source strategy rules and selected evidence preserve ori
  const r=analyzeClassicalStrategyJudgment({...opts,birth:{y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0}});
  for(const [j,s] of r.frames[0].scenarios.entries()){
  const query={frameIndex:0,activeLayers:s.activeLayers},p=selectClassicalStrategyEvidence(r,query);
+ assert.deepEqual(p.resourceWealthSourceAudit,r.resource.resourceWealthSourceAudit);
  assert.deepEqual(p.strategyCandidates,s.candidates);assert.deepEqual(p.resourceCandidates,r.resource.frames[0].scenarios[j].candidates);
  assert.deepEqual(p.legacy,selectConditionalJudgmentEvidenceV4(r.resource.base,query));
  for(const c of s.candidates){
