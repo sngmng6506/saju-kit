@@ -1,3 +1,5 @@
+import {foodTransitClaims, groupFoodTransitActors, reviewFoodTransitClauses} from './food-transit-clauses.js';
+
 const facsimile = 'https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf';
 const commentaryText = 'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-shi-shen';
 const collatedText = 'https://www.donglishuzhai.net/chapter/3750.html';
@@ -43,10 +45,35 @@ export const foodFormationSourceAudit = {
     {id: 'food-killing-without-wealth-alternative', evidenceGrade: 'A', editionStatus: 'concordant',
       claim: 'When food meets killing, the sources distinguish using killing with exposed resource and a separate example with exposed killing and no wealth.',
       sources: [facsimile + '#page=28', facsimile + '#page=76', commentaryText, formationText]},
+    ...foodTransitClaims,
   ],
 };
 
-export function reviewFoodFormation(candidate, strategyPaths, actors, profiles, read, completeScope) {
+// Natal contexts must persist from the scenario without active transit layers.
+function reviewTransitClauses(candidate, strategyPaths, visible, byId, anchorIds, natalRouteIds) {
+  const arrivals = groupFoodTransitActors(visible);
+  if (!arrivals.length) return [];
+  const natalRoutes = candidate.routes.filter(r => natalRouteIds.has(r.id));
+  const natalPaths = strategyPaths.filter(p => !p.requiredTransitLayers.length);
+  const natalOwlIds = new Set(natalRoutes.filter(r => r.ruleId === 'food-owl').map(r => r.id));
+  const rescuedOwlIds = new Set(candidate.threats.filter(t => natalOwlIds.has(t.threatRouteId) &&
+    t.rescueRouteIds.some(id => natalRoutes.some(r => r.id === id && r.ruleId === 'food-wealth-rescue'))).map(t => t.threatRouteId));
+  return anchorIds.filter(id => byId.has(id)).flatMap(foodActorId => {
+    const routeIds = (ruleId, keep = () => true) => natalRoutes.filter(r => r.ruleId === ruleId && r.roles.target === foodActorId && keep(r)).map(r => r.id);
+    const pathIds = ruleId => natalPaths.filter(p => p.ruleId === ruleId && p.roles.food === foodActorId).map(p => p.id);
+    const evidence = (context, routes, paths) => ({context, routeIds: routes, pathIds: paths});
+    return reviewFoodTransitClauses(foodActorId, {
+      generation: evidence('generation', routeIds('food-wealth'), []),
+      killingResource: evidence('killingResource', [], pathIds('food-killing-resource-alternative-review')),
+      killingControl: evidence('killingControl', [], pathIds('food-killing-control-review')),
+      owl: evidence('owl', routeIds('food-owl'), []),
+      owlRescue: evidence('owlRescue', routeIds('food-owl', r => rescuedOwlIds.has(r.id)), []),
+      seasonal: evidence('seasonal', [], pathIds('food-seasonal-resource-review')),
+    }, arrivals);
+  });
+}
+
+export function reviewFoodFormation(candidate, strategyPaths, actors, profiles, read, completeScope, anchorIds = [], natalRouteIds = new Set()) {
   const routes = new Map(candidate.routes.map(route => [route.id, route]));
   const visible = actors.filter(actor => actor.layer === 'visible' && profiles.has(actor.id));
   const visibleKilling = visible.filter(actor => actor.tenGod === '편관');
@@ -118,5 +145,6 @@ export function reviewFoodFormation(candidate, strategyPaths, actors, profiles, 
     owlThreatRouteIds: owlThreats.filter(row => row.food.actorId === p.roles.food && row.owl.actorId === p.roles.helper).map(row => row.routeId),
     climateNeed: null, actualException: null,
   }));
-  return {wealthSupport, owlThreats, killingAlternatives, seasonalResource, actualFormation: null};
+  const transitClauseReviews = reviewTransitClauses(candidate, strategyPaths, visible, byId, anchorIds, natalRouteIds);
+  return {wealthSupport, owlThreats, killingAlternatives, seasonalResource, transitClauseReviews, actualFormation: null};
 };

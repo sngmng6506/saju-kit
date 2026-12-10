@@ -50,7 +50,8 @@ export function analyzeClassicalStrategyJudgment(input){
  const state=!s.completeScope?'scope-incomplete':participants.some(a=>a.hiddenId!==null)?'hidden-access-review':sharedDamage.length?'shared-damage-context-review':'conditional-structure-observed';
  return {...w,source:CLASSICAL_STRATEGY_SOURCES[c.family],participants,requiredTransitLayers:unique(Object.values(w.roles).map(id=>byId.get(id).transitLayer).filter(Boolean)),sharedDamage,sameMonthRoot,state,actualEffect:null};
  });
- const foodFormation=c.family==='food'?reviewFoodFormation(c,paths,actors,profiles,read,s.completeScope):null;
+ const natalRouteIds=new Set((f.scenarios.find(x=>x.activeLayers.length===0)?.candidates.find(n=>n.candidateId===c.candidateId)?.routes??[]).map(r=>r.id));
+ const foodFormation=c.family==='food'?reviewFoodFormation(c,paths,actors,profiles,read,s.completeScope,native.anchorIds,natalRouteIds):null;
  return {candidateId:c.candidateId,family:c.family,foodFormation,scope:storage?'storage-anchor-not-covered':'fixed-native-anchor',paths,actualFormation:null,actualUsefulElement:null};
  });
  return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
@@ -170,6 +171,14 @@ export function selectClassicalStrategyEvidence(result,query){
  const pathIds=new Set(c.paths.map(p=>p.id));
  if(c.foodFormation.seasonalResource?.some(x=>!pathIds.has(x.pathId)||x.owlThreatRouteIds.some(id=>routes.get(id)?.ruleId!=='food-owl')))throw Error('classical strategy food seasonal path missing');
  if(c.foodFormation.killingAlternatives.some(a=>!pathIds.has(a.pathId)||a.visibleWealthActorIds.some(id=>!profiles.has(id))))throw Error('classical strategy food killing path missing');
+ const paths=new Map(c.paths.map(p=>[p.id,p]));
+ for(const review of c.foodFormation.transitClauseReviews??[]){
+ for(const evidence of review.natalEvidence){
+ if(evidence.routeIds.some(id=>routes.get(id)?.roles.target!==review.foodActorId)||
+ evidence.pathIds.some(id=>paths.get(id)?.roles.food!==review.foodActorId||paths.get(id).requiredTransitLayers.length))throw Error('classical strategy food natal transit context missing');
+ }
+ if(review.arrivalGroups.flat().some(a=>!legacy.activeLayers.includes(a.transitLayer)||!profiles.has(a.actorId)))throw Error('classical strategy food arriving transit context missing');
+ }
  }
  for(const a of c.paths){
  for(const p of a.participants)check(p);

@@ -1070,7 +1070,13 @@ export interface FoodFormationReview {
   wealthRescues:{claimId:'food-exposed-wealth-rescue';routeId:string;groundingBasis:CanonicalPatternRoute['groundingBasis'];wealth:FoodFormationWealthObservation;actualRescue:null}[];actualDamage:null;
  }[];
  killingAlternatives:{pathId:string;claimId:'food-killing-without-wealth-alternative';visibleWealthActorIds:string[];visibleWealthObserved:boolean|null;wealthAbsenceConfirmed:null;actualStrategy:null}[];
- seasonalResource:{pathId:string;claimIds:string[];owlThreatRouteIds:string[];climateNeed:null;actualException:null}[];actualFormation:null;
+ seasonalResource:{pathId:string;claimIds:string[];owlThreatRouteIds:string[];climateNeed:null;actualException:null}[];transitClauseReviews:FoodTransitClauseReview[];actualFormation:null;
+}
+export interface FoodTransitClauseReview {
+ id:string;foodActorId:string;reading:'support'|'caution'|'variant-unresolved';claimIds:string[];
+ natalEvidence:{context:'generation'|'killingResource'|'killingControl'|'owl'|'owlRescue'|'seasonal';routeIds:string[];pathIds:string[]}[];
+ arrivalGroups:{actorId:string;transitLayer:StemTransitLayer;role:'output'|'wealth'|'officer'|'killing'|'resource'|'peer'}[][];
+ conditions:{id:string;state:'unresolved'}[];actualFavorability:null;
 }
 export interface ClassicalStrategyCandidate {foodFormation:FoodFormationReview|null;candidateId:string;family:string;scope:'storage-anchor-not-covered'|'fixed-native-anchor';paths:ClassicalStrategyPath[];actualFormation:null;actualUsefulElement:null}
 export interface ClassicalStrategyJudgmentResult {version:typeof CLASSICAL_STRATEGY_JUDGMENT_VERSION;status:ResourceConditionalJudgmentResult['status'];completeHour:boolean;resource:ResourceConditionalJudgmentResult;foodFormationSourceAudit:FoodFormationSourceAudit;frames:{index:number;target:TemporalInstant;status:DynamicContactFrame['status'];scenarios:{activeLayers:string[];completeScope:boolean;candidates:ClassicalStrategyCandidate[];actualOutcome:null}[];actualOutcome:null}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}

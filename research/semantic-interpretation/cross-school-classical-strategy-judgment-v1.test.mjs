@@ -6,7 +6,7 @@ import {tenGodForStem} from '../../src/core/natal.js';
 import {stemCombination} from '../../src/core/relations.js';
 const opts={birthBasis:'verified-chart',targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun','wolun','ilun'],policy:CLASSICAL_STRATEGY_JUDGMENT_VERSION};
 test('36 charts: shared source strategy rules and selected evidence preserve original judgments',()=>{
- let count=0,arrivals=0,shared=0,selected=0,resource=0,foodWealth=0,foodOwl=0,foodRescues=0,foodKillingPressure=0,foodAlternatives=0;
+ let count=0,arrivals=0,shared=0,selected=0,resource=0,foodWealth=0,foodOwl=0,foodRescues=0,foodKillingPressure=0,foodAlternatives=0,foodTransit=0;
  const byRule={};
  for(let i=0;i<36;i++){
  const r=analyzeClassicalStrategyJudgment({...opts,birth:{y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0}});
@@ -86,6 +86,18 @@ test('36 charts: shared source strategy rules and selected evidence preserve ori
  assert.equal(alt.actualStrategy,null);
  foodAlternatives++;
  }
+ if(!s.activeLayers.length)assert.deepEqual(evidence.transitClauseReviews,[]);
+ for(const review of evidence.transitClauseReviews){
+ assert.ok(review.claimIds.every(id=>claims.has(id)));
+ for(const e of review.natalEvidence){
+ assert.ok(e.routeIds.every(id=>routes.get(id)?.roles.target===review.foodActorId));
+ assert.ok(e.pathIds.every(id=>c.paths.find(x=>x.id===id)?.requiredTransitLayers.length===0));
+ }
+ assert.ok(review.arrivalGroups.every(g=>g.length&&g.every(a=>s.activeLayers.includes(a.transitLayer))));
+ assert.ok(review.conditions.every(x=>x.state==='unresolved'));
+ assert.equal(review.actualFavorability,null);
+ foodTransit++;
+ }
  assert.equal(evidence.actualFormation,null);
  }else assert.equal(c.foodFormation,null);
  const native=r.resource.base.synthesis.comparison.interaction.synthesis.base.hidden.transit.access.capacity.v2.review.pattern.candidates.find(x=>x.candidateId===c.candidateId);
@@ -108,8 +120,8 @@ test('36 charts: shared source strategy rules and selected evidence preserve ori
  assert.equal(p.actualOutcome,null);
  }
  }
- assert.ok(count>0&&arrivals>0&&selected>0&&resource>0&&foodWealth>0&&foodOwl>0&&foodRescues>0&&foodKillingPressure>0&&foodAlternatives>0);
- console.log('V55_CLASSICAL_STRATEGY '+JSON.stringify({count,arrivals,shared,selected,resource,foodWealth,foodOwl,foodRescues,foodKillingPressure,foodAlternatives,byRule}));
+ assert.ok(count>0&&arrivals>0&&selected>0&&resource>0&&foodWealth>0&&foodOwl>0&&foodRescues>0&& foodKillingPressure>0&&foodAlternatives>0&&foodTransit>0);
+  console.log('V55_CLASSICAL_STRATEGY '+JSON.stringify({count,arrivals,shared,selected,resource,foodWealth,foodOwl,foodRescues,foodKillingPressure,foodAlternatives,foodTransit,byRule}));
 });
 test('restricted scope',()=>{
  const r=analyzeClassicalStrategyJudgment({...opts,birthBasis:'provisional-chart',birth:{y:1990,m:3,d:15,hh:12,mm:0}});
@@ -154,4 +166,32 @@ test('food positional, combination and seasonal evidence remains scoped and unre
  assert.deepEqual(seasonal.owlThreatRouteIds,hot.foodFormation.owlThreats.filter(x=>x.owl.actorId===path.roles.helper&&x.food.actorId===path.roles.food).map(x=>x.routeId));
  assert.equal(seasonal.climateNeed,null);
  assert.equal(seasonal.actualException,null);
+});
+test('food transit clauses keep edition variants and conflicting context readings for the same arrival',()=>{
+ const reviews=(birth,target,activeLayers,candidateId)=>{
+  const r=analyzeClassicalStrategyJudgment({...opts,targets:[target],transitLayers:['seun','wolun'],birth});
+  return selectClassicalStrategyEvidence(r,{frameIndex:0,activeLayers,candidateId}).strategyCandidates[0].foodFormation.transitClauseReviews;
+ };
+ const at=(y,m)=>({y,m,d:10,hh:12,mm:0,timeBasis:'UTC+09:00'});
+ const claims=new Map(analyzeClassicalStrategyJudgment({...opts,birth:{y:1982,m:5,d:21,hh:12,mm:0}}).foodFormationSourceAudit.claims.map(x=>[x.id,x]));
+ assert.deepEqual(claims.get('food-transit-generation-weight').readings.map(x=>x.text),['財重食輕，則行財食','財食輕則行財食','財重食輕，則行財食']);
+ assert.equal(claims.get('food-transit-killing-resource-authority').editionStatus,'variant-unresolved');
+ const variant=reviews({y:1982,m:5,d:21,hh:12,mm:0},at(2028,9),['wolun'],'principal:병').find(x=>x.id==='killing-resource-with-authority');
+ assert.equal(variant.reading,'variant-unresolved');
+ assert.deepEqual(variant.claimIds,['food-transit-killing-resource-authority']);
+ assert.ok(variant.arrivalGroups[0].every(a=>['officer','killing'].includes(a.role)));
+ const pair=(rows,a,b)=>{
+  const [x,y]=[a,b].map(id=>rows.find(r=>r.id===id));
+  assert.ok(x&&y);
+  const ids=r=>r.arrivalGroups.flat().map(a=>a.actorId);
+  assert.ok(ids(y).length&&ids(y).every(id=>ids(x).includes(id)));
+  return [x.reading,y.reading];
+ };
+ const control=reviews({y:1980,m:7,d:23,hh:18,mm:0},at(2030,7),['seun'],'principal:기');
+ assert.deepEqual(pair(control,'killing-control-with-wealth','killing-overcontrol-with-wealth'),['caution','support']);
+ const hot=reviews({y:1993,m:6,d:13,hh:8,mm:0},at(2021,5),['wolun'],'principal:정');
+ assert.deepEqual(pair(hot,'vigorous-food-resource-with-resource-or-authority','summer-wood-with-resource'),['caution','support']);
+ const summer=hot.find(x=>x.id==='summer-wood-with-resource');
+ assert.equal(summer.natalEvidence[0].context,'seasonal');
+ assert.ok(summer.conditions.some(x=>x.id==='climate-need-resolved'&&x.state==='unresolved'));
 });
