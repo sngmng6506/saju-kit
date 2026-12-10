@@ -358,6 +358,14 @@ export function restoreFormationCrossMethodEvidence(view){
 export const FORMATION_PRIORITY_REVIEW_VERSION='formation-priority-review-v1-preview';
 // Request-local computation. No persistent cache, no caller-owned
 // cache object, and no reuse across candidates, frames or calls.
+function formationBriefNatalContext(packet,candidateId){
+ const ev=packet.legacy.legacy.legacy.evidence,review=packet.candidateReviews.find(x=>x.candidateId===candidateId);
+ const peer=x=>({candidateId:x.candidateId,kind:x.kind,family:x.family,nativePreferred:x.nativePreferred,graphCovered:x.graphCovered,reviewAxes:x.reviewAxes,actualPreference:null});
+ // Scoped and unscoped V4 packets expose the same peers through different lists.
+ const peers=[...packet.candidateReviews.filter(x=>x.candidateId!==candidateId),...packet.comparisonPeers].map(peer).sort((a,b)=>a.candidateId.localeCompare(b.candidateId));
+ const comparisons=packet.comparisons.filter(p=>p.leftCandidateId===candidateId||p.rightCandidateId===candidateId);
+ return {natalActors:ev.natalActors,hidden:packet.legacy.hidden,anchorIds:review.anchorIds,candidateContext:{candidate:peer(review),peers,comparisons,actualPreference:null}};
+}
 function prepareFormationReviewComputation(packet,contexts,query){
  const cache=new Map();
  const getDecision=(source,q)=>{
@@ -374,7 +382,7 @@ function prepareFormationReviewComputation(packet,contexts,query){
  if(!candidate||!interaction)throw Error('formation review candidate missing');
  const joint=j?.review??null,ir=reviewFormationInvariants(d.formula,a,joint?[{id:'scenario-1',objectives:joint.objectives,roleConflicts:joint.roleConflicts}]:[]),nf=reviewFormationDecisionFrontier(d.formula,[],a),sf=joint?reviewFormationDecisionFrontier(d.formula,joint.objectives,a):null;
  const priority=reviewFormationPriorities(d,candidate,interaction,ir,nf,sf,joint);
- return {...common,priority,briefContext:{candidate,actors:packet.legacy.legacy.legacy.evidence.actors,joint,nativeFrontier:nf,selectedFrontier:sf,selection:query.selection??null}};
+ return {...common,priority,briefContext:{candidate,actors:packet.legacy.legacy.legacy.evidence.actors,...formationBriefNatalContext(packet,d.candidateId),joint,nativeFrontier:nf,selectedFrontier:sf,selection:query.selection??null}};
 }
 function priorityFromComputation(computed,query){
  const d=computed.decision; const base={version:FORMATION_PRIORITY_REVIEW_VERSION,status:d.status,state:d.state,candidateId:d.candidateId,target:d.target,activeLayers:d.activeLayers,missingLayers:d.missingLayers,completeHour:d.completeHour,assumptions:d.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualPriority:null,limitations:['explanation-order-not-doctrine-precedence-or-force-score','native-and-selected-conditions-kept-separate','no-actual-effect-promotion','opposite-literal-observation-not-conflict-proof','equal-marginal-counts-not-joint-independence','remaining-context-not-irrelevant','bounded-frontiers-and-invariants','one-explicit-selection-not-all-school-hypotheses']};
@@ -392,7 +400,7 @@ function validateBriefQuery(contexts,query,policy){
  if(!object(contexts)||Object.keys(contexts).some(k=>!['bodyReview','work'].includes(k))||!object(query)||query.policy!==policy||Object.keys(query).some(k=>!['policy','candidateId','assumptions','selection','maxDetailRoutes','language'].includes(k))||query.selection!==undefined&&!object(query.selection)||query.maxDetailRoutes!==undefined&&(!Number.isInteger(query.maxDetailRoutes)||query.maxDetailRoutes<0||query.maxDetailRoutes>32)||!['ko','ja','en'].includes(query.language??'ko'))throw bad();
 }
 function briefFromComputation(computed,query,supplyView){
- const d=computed.decision; const base={version:FORMATION_EXPLANATION_BRIEF_VERSION,language:query.language??'ko',status:d.status,instructions:['Explain the engine result, do not recompute or choose a candidate.','Treat all route effects and joint selections as hypothetical.','Distinguish native formation from selected objectives and structural evidence.','Acknowledge limitations and cite required reference IDs with matching claim kind.','Do not infer an adverse outcome from missing or omitted detail. Opposing observations describe predicate truth only, not actual effect; acknowledge each required opposing-observation reference.','Return summary verbatim, claims with kind/text/evidenceIds, and limitationsAcknowledged:true.']};
+ const d=computed.decision; const base={version:FORMATION_EXPLANATION_BRIEF_VERSION,language:query.language??'ko',status:d.status,instructions:['Explain the engine result, do not recompute or choose a candidate.','Treat all route effects and joint selections as hypothetical.','Distinguish native formation from selected objectives and structural evidence.','Acknowledge limitations and cite required reference IDs with matching claim kind.','Do not infer an adverse outcome from missing or omitted detail. Opposing observations describe predicate truth only, not actual effect; acknowledge each required opposing-observation reference.','Natal occurrences and candidate anchors are structural context, not free action actors. A required ungrounded route is not an observed effect. Positive and opposing observations are predicate results only.','Return summary verbatim, claims with kind/text/evidenceIds, and limitationsAcknowledged:true.']};
  const opts={maxDetailRoutes:query.maxDetailRoutes??8};
  if(!computed.priority)return structuredClone({...base,...buildFormationExplanationBrief(d,null,{selection:null},opts)});
  return structuredClone({...base,...buildFormationExplanationBrief(d,computed.priority,{...computed.briefContext,supply:supplyView.review},opts)});

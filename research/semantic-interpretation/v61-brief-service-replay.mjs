@@ -57,6 +57,7 @@ function verify(packet,id,query,track){
  if(!d.formula||!d.certificate.scopeComplete){assert.equal(q.analysis,null);assert.ok(q.references.every(r=>r.kind==='limitation'));}
  else{
  const rows=q.analysis.routes,refs=new Map(rows.map(r=>[r.ref,r.routeId]));
+ assert.ok(packet.legacy.legacy.legacy.evidence.natalActors.every(a=>q.analysis.actors.some(x=>x.id===a.id&&x.stem===a.stem)));assert.ok(q.analysis.natalContext.natalActorIds.includes('visible:day'));
  assert.deepEqual(rows.map(r=>r.routeId).sort(),d.formula.variables.slice().sort());
  assert.deepEqual(q.analysis.native.supportRefs.map(x=>refs.get(x)),d.formula.supports);
  assert.deepEqual(q.analysis.native.threats.map(t=>({threatId:refs.get(t.threatRef),rescueIds:t.rescueRefs.map(x=>refs.get(x))})),d.formula.threats);
@@ -64,6 +65,8 @@ function verify(packet,id,query,track){
  const e=d.routeEvidence.find(x=>x.routeId===row.routeId);
  const expected=[...new Set((e?.sources??[]).flatMap(s=>s.conditions.filter(c=>c.observation?.truth===false).map(c=>c.condition)))].sort();
  assert.deepEqual(row.opposedObservations.map(c=>c.condition).sort(),expected);assert.equal(row.actualEffect,null);
+ const positive=[...new Set((e?.sources??[]).flatMap(s=>s.conditions.filter(c=>c.observation?.truth===true).map(c=>c.condition)))].sort();assert.deepEqual(row.positiveObservations.map(c=>c.condition).sort(),positive);
+ for(const o of row.positiveObservations)assert.equal(o.observation.truth,true);
  for(const o of row.opposedObservations)assert.equal(o.observation.truth,false);
  if(expected.length){const id='O'+row.ref.slice(1);assert.ok(q.references.some(r=>r.id===id&&r.required&&r.kind==='structural'));const missing={...response,claims:response.claims.map(c=>({...c,evidenceIds:c.evidenceIds.filter(x=>x!==id)})).filter(c=>c.evidenceIds.length)};assert.ok(validateFormationExplanationBriefResponse(q,missing).missingRequired.includes(id));stats.validatorRejected++;}
  }

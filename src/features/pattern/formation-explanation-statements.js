@@ -19,6 +19,7 @@ export function buildFormationStatementContract(brief){
  if(!a)return {summary:s,facts,semanticValidation:false};
  add('native','native',{type:'native-judgment',state:s.state,modeled:s.modeled,actualFormation:null},true);
  add('coverage','coverage',{type:'coverage',totalRoutes:brief.coverage.totalRoutes,omittedDetailRoutes:brief.coverage.omittedDetailRoutes,unavailableDetailRoutes:brief.coverage.unavailableDetailRoutes},true);
+ if(refs.has('structural-limits'))add('structural-limits','structural-limits',{type:'structural-limits',...a.structuralLimits},true);
  if(a.selected){
  add('selected','selected',{type:'selected-judgment',state:a.selected.state,selection:s.selection,actualFormation:null},true);
  for(const [i,objectiveIds] of a.selected.minimalConflicts.entries())add('conflict-'+(i+1),'selected',{type:'objective-conflict',objectiveIds,actualConflict:null},true);
@@ -32,6 +33,7 @@ export function buildFormationStatementContract(brief){
  if(required(r.selectedRequirement)&&r.reasons.includes('selected-necessity'))add(f+'-selected',f,{type:'route-necessity',scope:'selected',routeRef:f,effective:r.selectedRequirement==='required-effective',actualEffect:null},true);
  if(!facts.some(x=>x.evidenceId===f)&&refs.get(f)?.required)add(f+'-context',f,{type:'route-context',routeRef:f,grounded:r.grounded,actualEffect:null},true);
  for(const [i,o] of r.opposedObservations.entries())add('O'+f.slice(1)+'-'+(i+1),'O'+f.slice(1),{type:'opposing-observation',routeRef:f,condition:o.condition,truth:false,actualCondition:null},true);
+ for(const [i,o] of (r.positiveObservations??[]).entries())add('P'+f.slice(1)+'-'+(i+1),'P'+f.slice(1),{type:'positive-observation',routeRef:f,condition:o.condition,truth:true,actualCondition:null});
  // Only proven decisive outcomes; unmodeled and unresolved are never
  // upgraded to exclusion. A second-stage plan is available in the brief.
  for(const [scope,q] of [['native',r.nativeQuery],['selected',r.selectedQuery]])if(q)for(const [effective,state] of [[true,q.ifEffective],[false,q.ifIneffective]])if(['joint-satisfied','joint-excluded'].includes(state))add(f+'-'+scope+'-'+(effective?'true':'false'),f,{type:'conditional-decision',scope,routeRef:f,effective,state,actualFormation:null});
@@ -80,6 +82,8 @@ export function renderFormationStatementsKo(contract,response){
  case 'route-assumption':text=a.routeRef+' 경로의 '+polarity(a.effective)+'는 명시적으로 입력한 가정입니다.';break;
  case 'route-necessity':text=scopeLabel(a.scope)+'의 성립 조합에서는 '+a.routeRef+' 경로가 '+polarity(a.effective)+'해야 합니다. 실제 효력은 미확정입니다.';break;
  case 'route-context':text=a.routeRef+' 경로는 '+(a.grounded?'구조적 근거가 관측된':'구조적 근거가 미확정인')+' 경로이며 실제 효력은 미확정입니다.';break;
+ case 'structural-limits':text=(!a.groundedSupportObserved?'모델에서 구조적으로 확인된 지지 경로가 없습니다. ':'')+(a.ungroundedRequiredEffectiveRefs.length?'유효가 요구되나 구조적 근거가 확인되지 않은 경로: '+a.ungroundedRequiredEffectiveRefs.join(', ')+'. ':'')+(a.unresolvedRoleActorIds.length?'미해결 역할 성분: '+a.unresolvedRoleActorIds.join(', ')+'. ':'')+'이는 실제 파격이나 무효의 확정이 아닙니다.';break;
+ case 'positive-observation':text=a.routeRef+'의 '+a.condition+' 관측 조건이 충족되었습니다. 실제 작용 효력은 미확정입니다.';break;
  case 'opposing-observation':text=a.routeRef+'의 '+a.condition+' 관측 조건은 충족되지 않았습니다. 이는 관측 술어의 결과이며 실제 문헌 조건이나 작용 무효를 확정하지 않습니다.';break;
  case 'conditional-decision':text=a.routeRef+' 경로를 '+polarity(a.effective)+'하다고 가정하면 '+scopeLabel(a.scope)+'에서 '+label(a.state)+'이 도출됩니다. 실제 성패의 확정은 아닙니다.';break;
  default:throw Error('statement rendering type missing');

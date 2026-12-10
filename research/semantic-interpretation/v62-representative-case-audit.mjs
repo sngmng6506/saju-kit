@@ -10,7 +10,7 @@ export function createRepresentativeCaseAudit(){
  const summary=fresh(),byFamily={},examples=new Map(),gaps={},charts=new Set();
  function observe({chartIndex,packet,review,decision,brief=null,priority=null,supply=null,pillars}){
  const family=review.family??'unclassified',f=byFamily[family]??=fresh(),groups=[summary,f];
- const native=packet.legacy?.legacy?.legacy?.evidence?.natalActors??[],all=packet.legacy?.legacy?.legacy?.evidence?.actors??[],nativeIds=new Set(native.map(x=>x.id)),actors=new Map(all.map(a=>[a.id,a]));
+ const native=packet.legacy?.legacy?.legacy?.evidence?.natalActors??[],all=packet.legacy?.legacy?.legacy?.evidence?.actors??[],nativeIds=new Set(native.map(x=>x.id)),actors=new Map([...native,...all].map(a=>[a.id,a]));
  const complete=Boolean(decision.formula&&decision.certificate.scopeComplete);
  assert.equal(Boolean(brief?.analysis),complete);
  assert.equal(decision.actualFormation,null);charts.add(chartIndex);
@@ -21,8 +21,9 @@ export function createRepresentativeCaseAudit(){
  if(!complete){remember(decision.state,base);return;}
  const a=brief.analysis,rows=a.routes,shown=new Set(a.actors.map(x=>x.id)),roleIds=unique(rows.flatMap(r=>Object.values(r.roles))),missing=roleIds.filter(id=>!shown.has(id));
  assert.deepEqual(missing.slice().sort(),a.missingActorIds.slice().sort());
+ assert.ok([...nativeIds].every(id=>shown.has(id)));assert.ok(roleIds.filter(id=>actors.has(id)).every(id=>shown.has(id)));assert.equal(a.structuralLimits.groundedSupportObserved,rows.some(r=>r.kind==='support'&&r.grounded));
  const omitted=native.filter(x=>!shown.has(x.id)),monthOmitted=omitted.filter(x=>x.position==='month'),anchorOmitted=review.anchorIds.filter(id=>nativeIds.has(id)&&!shown.has(id));
- const positiveMissing=rows.filter(r=>r.detailState==='omitted'&&(decision.routeEvidence.find(e=>e.routeId===r.routeId)?.sources??[]).some(s=>s.conditions.some(c=>c.observation?.truth===true)));
+ const positiveMissing=rows.filter(r=>r.detailState==='omitted'&&(decision.routeEvidence.find(e=>e.routeId===r.routeId)?.sources??[]).some(s=>s.conditions.some(c=>c.observation?.truth===true&&!r.positiveObservations?.some(o=>o.condition===c.condition))));
  const neededUngrounded=rows.filter(r=>r.nativeRequirement==='required-effective'&&!r.grounded);
  const unknownRoutes=rows.filter(r=>r.literals.some(l=>l.unobservedConditionIds.length));
  const noGroundedSupport=!rows.some(r=>r.kind==='support'&&r.grounded),noFormation=priority.nativeFrontier.root?.counts.jointSatisfied==='0';

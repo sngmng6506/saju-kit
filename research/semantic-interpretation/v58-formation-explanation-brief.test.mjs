@@ -34,3 +34,13 @@ test('opposing predicate observations retain mandatory source reference at zero 
  const ref=a.references.find(x=>x.id==='O'+row.ref.slice(1));assert.equal(ref.required,true);assert.equal(ref.kind,'structural');assert.deepEqual(ref.path.reduce((v,k)=>v[k],a),row.opposedObservations);
  const incomplete=fixture(false),b=buildFormationExplanationBrief(incomplete.d,incomplete.p,incomplete.context);assert.equal(b.coverage.withheldScopeRoutes,b.coverage.totalRoutes);
 });
+
+test('native occurrence context resolves hidden anchors and retains positive observations at zero detail',()=>{
+ const {d,p,context}=fixture(),obs={condition:'resource-rooted',observation:{truth:true,reason:'fixture'},actualCondition:null};
+ d.routeEvidence[0].sources=[{type:'original',ruleId:'s',witnessId:'w',alternativeId:null,conditions:[obs],edges:[]}];d.routeEvidence[0].observations=[obs];
+ const natalActors=[{id:'visible:day',stem:'임',position:'day',layer:'visible',scope:'natal'},{id:'x',stem:'경',position:'month',layer:'hidden',scope:'natal'}];
+ const b=buildFormationExplanationBrief(d,p,{...context,natalActors,anchorIds:['x']},{maxDetailRoutes:0});
+ assert.deepEqual(b.analysis.missingActorIds,[]);assert.equal(b.analysis.natalContext.dayActorId,'visible:day');assert.deepEqual(b.analysis.natalContext.missingAnchorIds,[]);
+ assert.equal(b.analysis.actors.find(a=>a.id==='x').source,'natal-occurrence');assert.equal(b.analysis.actors.find(a=>a.id==='visible:day').routeParticipant,false);
+ assert.equal(b.coverage.positiveObservationCount,1);assert.equal(b.analysis.routes.find(r=>r.routeId==='s').positiveObservations[0].observation.truth,true);assert.equal(b.analysis.routes.find(r=>r.routeId==='s').detail,null);
+});

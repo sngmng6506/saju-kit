@@ -91,7 +91,7 @@ for(let i=0;i<240;i++){
  }
 
  const packet=p.legacy.legacy,candidate=packet.canonicalCandidates.find(x=>x.candidateId===c.candidateId),interaction=packet.interactionCandidates.find(x=>x.candidateId===c.candidateId),joint=b?compareJointObjectives(q.formula,b.objectives,new Map(),b.roleConflicts):null,pr=reviewFormationPriorities(q,candidate,interaction,ir,frontiers.baseline,b?frontiers.selected:null,joint);
- const brief=buildFormationExplanationBrief(q,pr,{candidate,actors:packet.legacy.legacy.legacy.evidence.actors,supply:supply.review,joint,nativeFrontier:frontiers.baseline,selectedFrontier:b?frontiers.selected:null,selection:b?selection:null});
+ const brief=buildFormationExplanationBrief(q,pr,{candidate,actors:packet.legacy.legacy.legacy.evidence.actors,natalActors:packet.legacy.legacy.legacy.evidence.natalActors,hidden:packet.legacy.hidden,anchorIds:c.anchorIds,supply:supply.review,joint,nativeFrontier:frontiers.baseline,selectedFrontier:b?frontiers.selected:null,selection:b?selection:null});
  representativeCaseAudit.observe({chartIndex:i,packet,review:c,decision:q,brief,priority:pr,supply,pillars:getSaju(birth).pillars});
  const bi=briefIntegration;bi.complete++;bi.routes+=brief.coverage.totalRoutes;bi.detailed+=brief.coverage.detailedRoutes;bi.omitted+=brief.coverage.omittedDetailRoutes;bi.unavailable+=brief.coverage.unavailableDetailRoutes;bi.requiredReferences+=brief.references.filter(x=>x.required).length;
  const briefBytes=Buffer.byteLength(JSON.stringify(brief)),aggregateBytes=Buffer.byteLength(JSON.stringify({decision:q,supply,balance,climate,bodyUse:bu,mangpai:mp,joint,invariants:ir,frontiers,priority:pr}));bi.briefBytes+=briefBytes;bi.aggregateBytes+=aggregateBytes;bi.smaller+=Number(briefBytes<aggregateBytes);
@@ -217,3 +217,5 @@ assert.equal(briefIntegration.rows,518);assert.equal(briefIntegration.complete,r
 const caseAudit=representativeCaseAudit.finish();assert.equal(caseAudit.summary.rows,briefIntegration.rows);assert.equal(caseAudit.summary.complete,briefIntegration.complete);assert.equal(caseAudit.summary.nativeRequired,invariantIntegration.baselineForced);assert.equal(Object.values(caseAudit.summary.routes).reduce((a,b)=>a+b,0),briefIntegration.routes);
 console.log('V62_CASE_COVERAGE '+JSON.stringify({...caseAudit,examples:undefined}));
 for(const e of caseAudit.examples)console.log('V62_CASE_EXAMPLE '+JSON.stringify(e));
+
+assert.equal(caseAudit.summary.knownDayAbsent,0);assert.equal(caseAudit.summary.knownMonthActorsOmitted,0);assert.equal(caseAudit.summary.knownNatalActorsOmitted,0);assert.equal(caseAudit.summary.anchorActorsOmitted,0);assert.equal(caseAudit.summary.positiveObservationDetailOmitted,0);

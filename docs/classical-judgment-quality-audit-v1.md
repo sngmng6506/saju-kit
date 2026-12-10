@@ -473,3 +473,9 @@ V61-5 CI: V48 108/108, V51 69/69, 소비자 세션 58/58 bundle 일치, 명시 �
 V62-1은 생산 API를 추가하거나 기존 판단 정책을 수정하지 않고 기존 240개 역법 패널의 현재 시나리오 후보에서 실제 brief/priority/decision을 함께 감사합니다. `v62-representative-case-audit.mjs`는 격국 family별 제한/완전 범위, 지지/손상/구응 경로 및 구조 근거, 기본 필수 조건, 반대 관측, 미관측 조건, 기본 및 선택 논리 성립 범위, 공급 가설 민감성, 결정 질의 깊이를 집계합니다. 원국 일간/월 위치/정확 anchor 및 native actor가 후보-local brief에서 빠지는 경우, 해설에 필요한 역할 ID 미해결, 상세 cap 때문에 positive observation이 빠진 경로, 구조 근거 없이 유효가 필요하다고 모델이 요구하는 경로를 따로 기록합니다. 해당 항목은 해석 문맥 부족 또는 조건부 검토 대상이지 실제 파격이나 알고리즘 오류라는 단정이 아닙니다. 특히 논리적 필요성과 물리적 실행 가능성을 구분합니다.
 
 사례는 각 family별 첫 완전/제한 상태와 특정 현상의 첫 발생을 기록하고 추가 현상별 최대 두 사례를 출력합니다. 실제 출생 입력은 기존 합성 패널을 재사용하며 공개 로그에는 패널 index/계산 사주팔자/분석 대상/정확 역할·근거 및 조건부 수치만 포함합니다. 임의 길흉·최종 후보 선택·실제 사람의 생애를 사용하지 않습니다. 사례의 상세 경로 표시는 최대 8개로 제한하며 생략 수를 명시합니다. 전체 경로/필수 극성 집계는 기존 V60 감사 수와 대조합니다. `V62_CASE_COVERAGE`, `V62_CASE_EXAMPLE` 로그를 통해 V62-2에서 실제 관측된 문맥 손실부터 개선할 계획입니다. 신규 CI 전 결과 미확정입니다. 다른 작업의 문헌 보강 및 고정 판단 정책 변경 없음.
+
+## V62-2 원국 문맥 및 양방향 관측 보존
+
+V62-1 353 완전 후보 중 일간 생략 278, 월 위치/원국 일부 생략 353, 앵커 생략 298, 역할 ID 미해결 288개(경로 내 고유 ID 합), 긍정 관측 상세 생략 18경로, 구조적 근거 없는 필수 유효 20경로, grounded support 없음 194후보. 기존 brief가 경로 참여 actor만 보존하고 V1 action actor 목록에 없는 원국 hidden occurrence를 참조 해소하지 않은 것이 확인되었습니다.
+
+완전 범위 brief에서 정확 native occurrence 전체와 경로 참여 actor를 ID로 연결하고, natal-occurrence/action-actor 출처, routeParticipant, candidateAnchor를 구분합니다. hidden occurrence는 free action actor로 승격하지 않습니다. natalContext는 일간/월 위치/앵커/월 지장간 발생과 기존 후보 비교를 제공하며 scoped/unscoped의 peers를 동일하게 정렬합니다. 기존 native preference/비교 축은 선택 근거가 아닌 기존 가설이며 actualPreference:null. 제한/미완전 범위는 기존 analysis:null 유지. 양 극성 관측은 상세 cap과 독립적으로 원래 source와 observation을 보존하며 긍정 참조는 선택적, 반대 참조는 필수로 유지합니다. grounded 지지 부재, ungrounded required-effective, 미해결 role ID는 별도 필수 한계 명제로 반환합니다. 관측 술어 참/거짓, 논리 필요성, 실제 효력은 서로 다릅니다. V62 감사에서 알려진 원국/역할 참조 보존 및 긍정 관측 보존을 강제 검사합니다. 새로운 판단이나 문헌 규칙 변경 없음. 신규 CI 전 실제 개선 수치 미확정.
