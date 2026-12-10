@@ -25,3 +25,14 @@ test('missing support stays unresolved, rescue additions and scope limitations r
  assert.equal(compareFormationLayerCandidates(candidate(1),candidate(3),{limit:1}).paired.status,'exact');
  assert.equal(compareFormationLayerCandidates(candidate(3),candidate(1),{limit:1}).paired.status,'exact');
 });
+
+test('same grounded route may change basis; ungrounded rescue enumeration is distinct from grounded coverage',()=>{
+ const a=candidate(5),b=candidate(13);
+ a.routes=a.routes.map(r=>({...r,groundingBasis:'original-grounded',sourceStateDiversity:['direct-root-route']}));
+ b.routes=b.routes.map(r=>({...r,groundingBasis:r.id==='s'?'projection-grounded':'original-grounded',sourceStateDiversity:['direct-root-route'],grounded:r.id!=='r'}));
+ b.threats=b.threats.map(t=>({...t,groundedRescueRouteIds:[]}));
+ const q=compareFormationLayerCandidates(a,b);
+ assert.equal(q.groundingChanges.length,0);assert.deepEqual(q.basisChanges.map(r=>r.routeId),['s']);
+ assert.deepEqual(q.threatChanges[0].addedRescueIds,['r']);assert.deepEqual(q.threatChanges[0].gainedGroundedRescueIds,[]);
+ const back=compareFormationLayerCandidates(b,candidate(1));assert.deepEqual(back.removedThreatIds,['d']);assert.equal(back.actualFormation,null);
+});

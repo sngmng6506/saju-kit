@@ -57,11 +57,17 @@ export function compareFormationLayerCandidates(before,after,{complete=true,limi
  if(b.kind!==r.kind||b.ruleId!==r.ruleId||JSON.stringify(Object.entries(b.roles).sort())!==JSON.stringify(Object.entries(r.roles).sort())||JSON.stringify(b.threatRouteIds.slice().sort())!==JSON.stringify(r.threatRouteIds.slice().sort()))throw Error('shared route identity mismatch');
  return b.grounded!==r.grounded?[{routeId:r.id,kind:r.kind,fromGrounded:b.grounded,toGrounded:r.grounded,actualEffect:null}]:[];
  });
+ const basisChanges=shared.flatMap(r=>{
+ const b=old.get(r.id),from=b.groundingBasis??null,to=r.groundingBasis??null;
+ const fromStates=unique(b.sourceStateDiversity??[]).sort(),toStates=unique(r.sourceStateDiversity??[]).sort();
+ return from!==to||JSON.stringify(fromStates)!==JSON.stringify(toStates)?[{routeId:r.id,fromBasis:from,toBasis:to,fromStates,toStates,actualEffect:null}]:[];
+ });
  const summarize=r=>({routeId:r.id,kind:r.kind,ruleId:r.ruleId,roles:r.roles,grounded:r.grounded,actualEffect:null});
  const threatChanges=after.threats.flatMap(t=>{
  const b=before.threats.find(x=>x.threatRouteId===t.threatRouteId);
  const a=diff(t.groundedRescueRouteIds,b?.groundedRescueRouteIds??[]),d=diff(b?.groundedRescueRouteIds??[],t.groundedRescueRouteIds);
- return !b||a.length||d.length?[{threatRouteId:t.threatRouteId,newThreat:!b,gainedGroundedRescueIds:a,lostGroundedRescueIds:d,actualResolution:null}]:[];
+ const addedRescueIds=diff(t.rescueRouteIds,b?.rescueRouteIds??[]),removedRescueIds=diff(b?.rescueRouteIds??[],t.rescueRouteIds);
+ return !b||a.length||d.length||addedRescueIds.length||removedRescueIds.length?[{threatRouteId:t.threatRouteId,newThreat:!b,gainedGroundedRescueIds:a,lostGroundedRescueIds:d,addedRescueIds,removedRescueIds,actualResolution:null}]:[];
  });
- return {addedRoutes:added.map(summarize),removedRoutes:removed.map(summarize),sharedRouteCount:shared.length,groundingChanges:changes,threatChanges,paired:complete?modelPair(buildConditionalFormation(before),buildConditionalFormation(after),limit):null,actualFormation:null,actualFavorability:null};
+ return {addedRoutes:added.map(summarize),removedRoutes:removed.map(summarize),sharedRouteCount:shared.length,groundingChanges:changes,basisChanges,threatChanges,removedThreatIds:before.threats.filter(t=>!after.threats.some(x=>x.threatRouteId===t.threatRouteId)).map(t=>t.threatRouteId),paired:complete?modelPair(buildConditionalFormation(before),buildConditionalFormation(after),limit):null,actualFormation:null,actualFavorability:null};
 }

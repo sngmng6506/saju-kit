@@ -538,3 +538,7 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 - **명식 서비스** · [두 명식 비교와 기존 서비스](chart-service-v1.md) · [생시 탐색과 가정 명식](hour-exploration-v1.md) · [지식 탐색](knowledge-navigation-v27.md)
 - **해설 근거 확장** · [설명 세션](service-orchestration-v23.md) · [근거 커버리지와 보완](explanation-coverage-v25.md) · [천간별 근거](stem-perspective-evidence-v1.md)
 - **버전 고정과 검증** · [기존 소비 앱 계약](consumer-contract.md) · [현재 검증 계획](../PLAN.md) · [연구·설계 문서 목록](README.md)
+
+### 동일 시점 행운 범위 비교 (preview)
+
+`session.compareLayers({frameIndex,candidateId,fromLayers:[],toLayers:['daeun']})` 또는 `fromLayers:['daeun'],toLayers:['daeun','seun']`은 같은 frame의 활성 범위를 비교합니다. 양쪽 공통 경로의 가상 효력은 동일하게 놓고, 범위 전용 경로는 자유 변수로 계산한 3×3 모델 상태 쌍 카운트와 신규/제외 경로, grounding/basis 변화, 구응 열거 및 grounded 연결 변화, 제거 손상 경로를 반환합니다. 실제 성패 전환, 변격 선택, 길흉 및 확률이 아닙니다. 제한 범위는 paired:null 또는 review:null, 계산 예산 초과는 cells:null입니다. 서로 다른 날짜의 transit slot을 동일 발생으로 비교하지 않습니다.
