@@ -1,3 +1,4 @@
+import {indexCrossMethodIdentities,encodeCrossMethodEvidence,decodeCrossMethodEvidence} from '../../src/features/pattern/formation-cross-method-evidence.js';
 import {reviewFormationDecisionFrontier} from '../../src/features/pattern/formation-decision-frontier.js';
 import {reviewFormationInvariants} from '../../src/features/pattern/formation-invariants.js';
 import {buildJointObjectives,compareJointObjectives} from '../../src/features/pattern/formation-joint-compatibility.js';
@@ -34,6 +35,7 @@ function representativeJointSelection(balance,climate,bodyUse,mangpai){
  const w=mangpai.review?.rows.find(w=>w.coverageState==='all-edges-linked')??mangpai.review?.rows[0];if(w)s.mangpai={workIds:[w.workId]};
  return s;
 }
+const sharedEvidenceIntegration={rows:0,complete:0,lossless:0,compressed:0,rawBytes:0,encodedBytes:0,sharedIds:0,sharedRouteIds:0,sharedPhysicalRootIds:0,exactDirectedLinks:0,aliasedIds:0};
 const frontierIntegration={rows:0,complete:0,baseline:{states:{},oneSided:0,queries:0,statesEvaluated:0,visits:0},selected:{states:{},oneSided:0,queries:0,statesEvaluated:0,visits:0}};
 const invariantIntegration={rows:0,complete:0,routeRows:0,baselineForced:0,baselineNoFormation:0,selectedRows:0,selectedNonempty:0,selectedEmpty:0,selectedBudget:0,additionalForced:0,unresolvedBudgetRoutes:0,fullyExact:0,visits:0};
 const jointIntegration={rows:0,selected:0,withAllFour:0,states:{},objectiveCounts:{},jointOnlyConflicts:0,minimalConflicts:0,exactAllSubsets:0,budgetLimited:0};
@@ -64,6 +66,12 @@ for(let i=0;i<240;i++){
  const bu=projectFormationBodyUseReview(p.legacy.legacy,bodyReview,{policy:FORMATION_BODY_USE_REVIEW_VERSION,candidateId:c.candidateId});bodyUseIntegration.rows++;assert.equal(bu.state,q.state);assert.equal(bu.actualUse,null);
  const mp=projectFormationMangpaiReview(p.legacy.legacy,work,{policy:FORMATION_MANGPAI_REVIEW_VERSION,candidateId:c.candidateId});mangpaiIntegration.rows++;assert.equal(mp.state,q.state);assert.equal(mp.actualWork,null);
  jointIntegration.rows++;const selection=representativeJointSelection(balance,climate,bu,mp);
+ {
+ const packet=p.legacy.legacy,views={decision:compactFormationDecisionEvidence(q),supply,balance,climate,bodyUse:bu,mangpai:mp},complete=q.formula&&q.certificate.scopeComplete,index=complete?indexCrossMethodIdentities(packet,c.candidateId,views):{identities:[],directedLinks:[]};
+ const w=encodeCrossMethodEvidence(views,index),restored=decodeCrossMethodEvidence(JSON.parse(JSON.stringify(w))),m=w.metrics,b=sharedEvidenceIntegration;
+ assert.deepEqual(restored,{...views,directedLinks:index.directedLinks});assert.ok(m.encodedBytes<=m.rawBytes);b.rows++;b.complete+=Number(Boolean(complete));b.lossless++;b.compressed+=Number(w.encoding==='id-dictionary');
+ for(const k of ['rawBytes','encodedBytes','sharedIds','sharedRouteIds','sharedPhysicalRootIds','exactDirectedLinks','aliasedIds'])b[k]+=m[k];
+ }
  invariantIntegration.rows++;frontierIntegration.rows++;
  if(q.formula&&q.certificate.scopeComplete){
  const b=Object.keys(selection).length?buildJointObjectives({balance,climate,bodyUse:bu,mangpai:mp},selection):null;
@@ -181,3 +189,5 @@ assert.equal(jointIntegration.rows,518);assert.ok(jointIntegration.selected<=rd.
 assert.equal(invariantIntegration.rows,518);assert.equal(invariantIntegration.complete,rd.coveredComplete);assert.equal(invariantIntegration.selectedRows,invariantIntegration.selectedNonempty+invariantIntegration.selectedEmpty+invariantIntegration.selectedBudget);assert.ok(invariantIntegration.baselineForced<=invariantIntegration.routeRows);console.log('V60_FORMATION_INVARIANTS '+JSON.stringify(invariantIntegration));
 
 assert.equal(frontierIntegration.rows,518);assert.equal(frontierIntegration.complete,rd.coveredComplete);for(const k of ['baseline','selected'])assert.equal(Object.values(frontierIntegration[k].states).reduce((a,b)=>a+b,0),rd.coveredComplete);console.log('V60_FORMATION_FRONTIER '+JSON.stringify(frontierIntegration));
+
+assert.equal(sharedEvidenceIntegration.rows,518);assert.equal(sharedEvidenceIntegration.lossless,518);assert.equal(sharedEvidenceIntegration.complete,rd.coveredComplete);assert.ok(sharedEvidenceIntegration.encodedBytes<=sharedEvidenceIntegration.rawBytes);console.log('V60_CROSS_METHOD_EVIDENCE '+JSON.stringify(sharedEvidenceIntegration));

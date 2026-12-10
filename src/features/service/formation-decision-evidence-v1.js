@@ -1,3 +1,4 @@
+import {indexCrossMethodIdentities,encodeCrossMethodEvidence,decodeCrossMethodEvidence} from '../pattern/formation-cross-method-evidence.js';
 import {reviewFormationDecisionFrontier} from '../pattern/formation-decision-frontier.js';
 import {reviewFormationInvariants} from '../pattern/formation-invariants.js';
 import {buildJointObjectives,compareJointObjectives} from '../pattern/formation-joint-compatibility.js';
@@ -315,4 +316,19 @@ export function projectFormationFrontierReview(packet,contexts,query){
  if(!d.formula||!d.certificate.scopeComplete)return structuredClone({...base,selection:null,roleConflicts:[],review:null});
  const review=reviewFormationDecisionFrontier(d.formula,joint?.review?.objectives??[],new Map(d.assumptions.map(x=>[x.routeId,x.effective])));
  return structuredClone({...base,selection:query.selection??null,roleConflicts:joint?.review?.roleConflicts??[],review});
+}
+
+export const FORMATION_CROSS_METHOD_EVIDENCE_VERSION='formation-cross-method-evidence-v1-preview';
+export function projectFormationCrossMethodEvidence(packet,contexts,query){
+ const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ if(!object(contexts)||Object.keys(contexts).some(k=>!['bodyReview','work'].includes(k))||!object(query)||query.policy!==FORMATION_CROSS_METHOD_EVIDENCE_VERSION||Object.keys(query).some(k=>!['policy','candidateId','assumptions'].includes(k)))throw bad();
+ const d=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions}),q={candidateId:d.candidateId,assumptions:d.assumptions};
+ const base={version:FORMATION_CROSS_METHOD_EVIDENCE_VERSION,status:d.status,state:d.state,candidateId:d.candidateId,target:d.target,activeLayers:d.activeLayers,missingLayers:d.missingLayers,completeHour:d.completeHour,assumptions:d.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,limitations:['lossless-id-dictionary-not-semantic-merging','exact-directed-edges-not-effect','references-local-to-selected-candidate-and-scope','supply-hypotheses-independent-of-explicit-assumptions','omitted-method-not-negative-evidence','utf8-json-bytes-not-llm-token-count']};
+ const views={decision:compactFormationDecisionEvidence(d),supply:projectFormationSupplyReview(packet,{candidateId:d.candidateId,policy:FORMATION_SUPPLY_REVIEW_VERSION}),balance:projectFormationBalanceReview(packet,{...q,policy:FORMATION_BALANCE_REVIEW_VERSION}),climate:projectFormationClimateReview(packet,{...q,policy:FORMATION_CLIMATE_REVIEW_VERSION}),bodyUse:contexts.bodyReview===undefined?null:projectFormationBodyUseReview(packet,contexts.bodyReview,{...q,policy:FORMATION_BODY_USE_REVIEW_VERSION}),mangpai:contexts.work===undefined?null:projectFormationMangpaiReview(packet,contexts.work,{...q,policy:FORMATION_MANGPAI_REVIEW_VERSION})};
+ const index=d.formula&&d.certificate.scopeComplete?indexCrossMethodIdentities(packet,d.candidateId,views):{identities:[],directedLinks:[]};
+ return structuredClone({...base,coverage:{bodyUse:contexts.bodyReview===undefined?'not-requested':'requested',mangpai:contexts.work===undefined?'not-requested':'requested'},evidence:encodeCrossMethodEvidence(views,index)});
+}
+export function restoreFormationCrossMethodEvidence(view){
+ if(view?.version!==FORMATION_CROSS_METHOD_EVIDENCE_VERSION)throw bad();
+ return decodeCrossMethodEvidence(view.evidence);
 }
