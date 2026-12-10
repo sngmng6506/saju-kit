@@ -1,3 +1,4 @@
+import {buildFormationStatementContract,validateFormationStatements,renderFormationStatementsKo} from '../pattern/formation-explanation-statements.js';
 import {encodeFormationPrompt,decodeFormationPrompt} from '../pattern/formation-explanation-prompt.js';
 import {buildFormationExplanationBrief} from '../pattern/formation-explanation-brief.js';
 import {reviewFormationPriorities} from '../pattern/formation-priorities.js';
@@ -379,4 +380,18 @@ export function restoreFormationExplanationPrompt(view){
  const brief=decodeFormationPrompt(view.prompt);
  if(brief.version!==FORMATION_EXPLANATION_BRIEF_VERSION||!Array.isArray(brief.references)||!brief.summary)throw bad();
  return brief;
+}
+
+export const FORMATION_STATEMENT_CONTRACT_VERSION='formation-statement-contract-v1-preview';
+export function createFormationStatementContract(brief,query){
+ if(brief?.version!==FORMATION_EXPLANATION_BRIEF_VERSION||!Array.isArray(brief.references)||!brief.summary||!query||query.policy!==FORMATION_STATEMENT_CONTRACT_VERSION||Object.keys(query).some(k=>k!=='policy'))throw bad();
+ return structuredClone({version:FORMATION_STATEMENT_CONTRACT_VERSION,...buildFormationStatementContract(brief),instructions:['Copy summary and select statements by exact id and assertion. Include every required statement. Do not add free text or modify polarity, scope or actual-effect nulls.','Structured validation is not natural-language semantic validation.'],selectionAuthority:false});
+}
+export function validateFormationStatementResponse(contract,response){
+ if(contract?.version!==FORMATION_STATEMENT_CONTRACT_VERSION||!Array.isArray(contract.facts)||!contract.summary)throw bad();
+ return validateFormationStatements(contract,response);
+}
+export function renderFormationStatementResponseKo(contract,response){
+ if(contract?.version!==FORMATION_STATEMENT_CONTRACT_VERSION||!Array.isArray(contract.facts)||!contract.summary)throw bad();
+ return renderFormationStatementsKo(contract,response);
 }

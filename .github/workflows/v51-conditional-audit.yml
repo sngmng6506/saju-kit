@@ -38,6 +38,7 @@ on:
       - 'research/semantic-interpretation/v61-brief-service-replay.mjs'
       - 'src/features/pattern/formation-explanation-brief.js'
       - 'src/features/pattern/formation-explanation-prompt.js'
+      - 'src/features/pattern/formation-explanation-statements.js'
       - '.github/workflows/v51-conditional-audit.yml'
   workflow_dispatch:
 permissions:

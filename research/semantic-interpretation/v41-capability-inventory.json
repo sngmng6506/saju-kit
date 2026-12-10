@@ -390,6 +390,7 @@
         "FORMATION_JOINT_REVIEW_VERSION",
         "FORMATION_MANGPAI_REVIEW_VERSION",
         "FORMATION_PRIORITY_REVIEW_VERSION",
+        "FORMATION_STATEMENT_CONTRACT_VERSION",
         "FORMATION_SUPPLY_REVIEW_VERSION",
         "FUNCTIONAL_PATTERNS_VERSION",
         "GEUNMYOHWASIL_TEACHING_AGE_SCHEME",
@@ -605,6 +606,7 @@
         "createExplanationContract",
         "createExplanationSession",
         "createFormationExplanationContract",
+        "createFormationStatementContract",
         "createUnifiedEvidenceIndex",
         "expandClassicalPatterns",
         "expandIntegratedPerspectives",
@@ -686,6 +688,7 @@
         "projectVirtualConcealed",
         "projectVirtualGroups",
         "projectVirtualSynthesis",
+        "renderFormationStatementResponseKo",
         "resolveComprehensiveTopicEvidence",
         "resolveUnifiedEvidence",
         "restoreFormationCrossMethodEvidence",
@@ -718,7 +721,8 @@
         "unifiedExplanationTopics",
         "validateExplanationResponse",
         "validateFormationExplanationBriefResponse",
-        "validateFormationExplanationResponse"
+        "validateFormationExplanationResponse",
+        "validateFormationStatementResponse"
       ]
     }
   },
@@ -1634,7 +1638,10 @@
         "projectFormationExplanationBrief",
         "validateFormationExplanationBriefResponse",
         "prepareFormationExplanationPrompt",
-        "restoreFormationExplanationPrompt"
+        "restoreFormationExplanationPrompt",
+        "createFormationStatementContract",
+        "validateFormationStatementResponse",
+        "renderFormationStatementResponseKo"
       ],
       "inputScope": "selected-v4-evidence-packet-and-candidate",
       "integration": "separate",
@@ -1823,7 +1830,10 @@
       "projectFormationExplanationBrief",
       "validateFormationExplanationBriefResponse",
       "prepareFormationExplanationPrompt",
-      "restoreFormationExplanationPrompt"
+      "restoreFormationExplanationPrompt",
+      "createFormationStatementContract",
+      "validateFormationStatementResponse",
+      "renderFormationStatementResponseKo"
     ],
     "orchestration": [
       "routeExplanationQuestion",

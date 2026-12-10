@@ -424,3 +424,13 @@ V60-5에서 선택적 상세를 제한하면 false 관측의 ID만 남고 구체
 LLM에는 결과 전체가 아니라 `view.prompt`만 전송하며 기존 brief는 서버에 유지하고 기존 validator로 응답을 확인합니다. `restoreFormationExplanationPrompt(view)`는 JSON 경계 원본 및 참조 경로를 복원합니다. metrics는 UTF-8 JSON 크기이며 originalBytes(원래 brief), wrapperBaselineBytes(plain wrapper), promptBytes(실제 프롬프트 JSON), savedBytes(plain wrapper 대비), defaultFields를 명시합니다. 모델별 토큰 수가 바이트 감소와 동일하지 않으며 압축 표현의 해설 품질은 V61-3 대상입니다.
 
 기존 12명식/24프레임 재현에서 cap 0/2/8과 명시 가정/선택의 모든 prompt roundtrip, 원래 검증 계약 및 바이트 단조성을 비교합니다. 합성 sparse/plain 및 기본값/없는 키/잘못된 템플릿 테스트 추가. 별도 자동/수동 실행 workflow `v61-prompt-token-audit.yml`는 연구 환경에서만 고정 tiktoken 0.12.0을 설치하여 cl100k_base 및 o200k_base의 원본/프롬프트 직렬화 문자열을 실제 토큰화하고 cap별 합계와 최대치를 기록합니다. API 호출, 사용자 데이터, API 키, 런타임 의존성 추가 없음. ChatML/시스템 프롬프트/응답 비용 및 다른 회사 모델의 토큰 수는 포함하지 않습니다. 패키지 설치/encoding 다운로드가 필요한 외부 환경 감사이며 실행 결과 확인 전 토큰 절감률은 미확정입니다. 기존 판단 정책/문헌 변경 없음.
+
+## V61-3 구조화 해설 명제 검증 및 결정론적 한국어 문장
+
+V61-2 최초 CI는 희소 레코드 경로 반복의 잘못된 rest 구조분해 문법 때문에 서비스 import가 실패했습니다. b97d9a3에서 slice/at 기반으로 수정했으며 전체 재검증을 요구합니다. 압축/토큰 수치는 해당 CI 확인 전 미확정입니다.
+
+`createFormationStatementContract(brief,{policy:FORMATION_STATEMENT_CONTRACT_VERSION})`는 서버가 생성한 V60-5 brief를 신뢰 입력으로 사용하여 판단 범위/기본 성패/선택 목적/최소 충돌/고정 역할 충돌/필수 효력 극성/명시 가정/반대 관측 및 결정 분기 명제를 추출합니다. 각 명제는 정확 id, 원본 evidenceId, claim kind, 필수 여부, assertion을 가집니다. 기존 필수 참조를 하나 이상의 필수 명제로 커버합니다. 논리 조합에서 요구되는 극성과 실제 효력을 구분합니다. 단일 분기에서 확정된 공동 충족/배제만 추가 선택 명제로 허용합니다. 기존 자유 텍스트 검증 API는 유지합니다.
+
+`validateFormationStatementResponse(contract,response)`는 summary, 한계 인정, 정확 statement id 및 assertion 전체 일치, 중복/미지원/필수 누락을 검사합니다. 자유 텍스트 및 임의 필드 불허. 명제의 source scope, polarity, conflict membership, observation truth와 actual null을 바꾸면 실패합니다. `renderFormationStatementResponseKo`는 검증 성공 시 엔진 소유 명제에서 제한/조건 표현을 포함한 고정 한국어 문장을 생성합니다. 실패 시 문장 없음. 기존 LLM 자유 서술의 의미를 검증하거나 실제 명리 효력·예측 정확도를 보장하지 않습니다. 한국어 렌더링만 제공하고 실제 LLM 호출/사람 평가 없음. 계약/brief는 서버에서 보유하고 외부 입력으로 신뢰하지 않습니다.
+
+12명식 24프레임의 기존 cap 0/2/8 및 가정/선택 재현에서 정상 계약, 전체 문장 렌더링, 필수 누락, 미등록 명제, 실제 성립 승격, 극성/범위/반대 관측/충돌 구성 변조를 검사합니다. 합성 최소 충돌 및 명제 검증 단위 테스트 추가. 신규 CI 전 실측 미확정. 문헌 및 기존 판단 정책 변경 없음.

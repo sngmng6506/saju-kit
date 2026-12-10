@@ -1194,3 +1194,11 @@ export const FORMATION_EXPLANATION_PROMPT_VERSION:'formation-explanation-prompt-
 export interface FormationExplanationPromptView {version:typeof FORMATION_EXPLANATION_PROMPT_VERSION;prompt:{format:'plain';payload:FormationExplanationBriefView}|{format:'sparse-records';guidance:string;recordDefaults:Record<string,Record<string,unknown>>;payload:Record<string,unknown>};metrics:{originalBytes:number;promptBytes:number;wrapperBaselineBytes:number;savedBytes:number;defaultFields:number};actualFormation:null}
 export function prepareFormationExplanationPrompt(brief:FormationExplanationBriefView,query:{policy:typeof FORMATION_EXPLANATION_PROMPT_VERSION}):FormationExplanationPromptView;
 export function restoreFormationExplanationPrompt(view:FormationExplanationPromptView):FormationExplanationBriefView;
+
+export const FORMATION_STATEMENT_CONTRACT_VERSION:'formation-statement-contract-v1-preview';
+export interface FormationStatementContract {version:typeof FORMATION_STATEMENT_CONTRACT_VERSION;summary:FormationExplanationBriefView['summary'];facts:{id:string;evidenceId:string;kind:FormationExplanationClaimKind;required:boolean;assertion:Record<string,unknown>}[];instructions:string[];selectionAuthority:false;semanticValidation:false}
+export interface FormationStatementResponse {summary:FormationExplanationBriefView['summary'];statements:{id:string;assertion:Record<string,unknown>}[];limitationsAcknowledged:true}
+export interface FormationStatementValidation {valid:boolean;issues:{code:string;id:string|null}[];missingRequired:string[];structuredValidation:true;semanticValidation:false;requiresSemanticReview:true}
+export function createFormationStatementContract(brief:FormationExplanationBriefView,query:{policy:typeof FORMATION_STATEMENT_CONTRACT_VERSION}):FormationStatementContract;
+export function validateFormationStatementResponse(contract:FormationStatementContract,response:unknown):FormationStatementValidation;
+export function renderFormationStatementResponseKo(contract:FormationStatementContract,response:unknown):{validation:FormationStatementValidation;sentences:{id:string;evidenceId:string;kind:FormationExplanationClaimKind;text:string}[];actualFormation:null};

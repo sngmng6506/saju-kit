@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {appendFileSync,writeFileSync} from 'node:fs';
-import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,projectFormationExplanationBrief,FORMATION_EXPLANATION_BRIEF_VERSION,validateFormationExplanationBriefResponse,projectFormationBalanceReview,FORMATION_BALANCE_REVIEW_VERSION,FORMATION_EXPLANATION_PROMPT_VERSION,prepareFormationExplanationPrompt,restoreFormationExplanationPrompt} from 'saju-kit/service';
+import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,projectFormationExplanationBrief,FORMATION_EXPLANATION_BRIEF_VERSION,validateFormationExplanationBriefResponse,projectFormationBalanceReview,FORMATION_BALANCE_REVIEW_VERSION,FORMATION_EXPLANATION_PROMPT_VERSION,prepareFormationExplanationPrompt,restoreFormationExplanationPrompt,FORMATION_STATEMENT_CONTRACT_VERSION,createFormationStatementContract,validateFormationStatementResponse,renderFormationStatementResponseKo} from 'saju-kit/service';
 const births=[
  [1964,2,12,8,20],[1971,8,19,15,30],[1980,1,18,4,45],[1986,5,24,11,20],
  [1990,9,20,6,10],[1997,6,28,8,0],[2001,12,11,19,5],[2004,4,21,13,15],
@@ -11,6 +11,7 @@ const births=[
 const targets=[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'},{y:2027,m:7,d:18,hh:10,mm:0,timeBasis:'UTC+09:00'}];
 const stats={charts:0,frames:0,candidates:0,complete:0,limited:0,explicitAssumptionCases:0,selectedCases:0,opposingObservations:0,opposingRoutes:0,requiredReferences:0,routeRows:0,capComparisons:0,scopedParity:0,validatorAccepted:0,validatorRejected:0,bytesByCap:{0:0,2:0,8:0},maxBytesByCap:{0:0,2:0,8:0},ms:[],states:{},samples:[]};
 const policy=FORMATION_EXPLANATION_BRIEF_VERSION;
+const statementStats={cases:0,required:0,optional:0,accepted:0,rejected:0,byMutation:{},rendered:0};
 const promptStats={cases:0,roundtrip:0,compressed:0,plain:0,originalBytes:0,wrapperBaselineBytes:0,promptBytes:0,byCap:{0:{cases:0,originalBytes:0,promptBytes:0},2:{cases:0,originalBytes:0,promptBytes:0},8:{cases:0,originalBytes:0,promptBytes:0}}};
 const tokenInputPath=process.env.SAJU_PROMPT_TOKEN_INPUT;if(tokenInputPath)writeFileSync(tokenInputPath,'');
 const bytes=v=>Buffer.byteLength(JSON.stringify(v));
@@ -29,7 +30,23 @@ function verify(packet,id,query,track){
  assert.equal(b.summary.state,d.state);assert.equal(b.summary.modeled,d.evaluation?.modeled??null);assert.deepEqual(b.summary.assumptions,d.assumptions);assert.equal(b.actualFormation,null);
  const q=JSON.parse(JSON.stringify(b)),response=responseFor(q);
  const encoded=prepareFormationExplanationPrompt(q,{policy:FORMATION_EXPLANATION_PROMPT_VERSION}),restored=restoreFormationExplanationPrompt(JSON.parse(JSON.stringify(encoded)));
- assert.deepEqual(restored,q);assert.equal(validateFormationExplanationBriefResponse(restored,response).valid,true);assert.ok(encoded.metrics.promptBytes<=encoded.metrics.wrapperBaselineBytes);assert.equal(encoded.metrics.originalBytes,bytes(q));assert.equal(encoded.metrics.promptBytes,bytes(encoded.prompt));
+ assert.deepEqual(restored,q);assert.equal(validateFormationExplanationBriefResponse(restored,response).valid,true);
+ const contract=createFormationStatementContract(restored,{policy:FORMATION_STATEMENT_CONTRACT_VERSION}),sr={summary:contract.summary,limitationsAcknowledged:true,statements:contract.facts.map(f=>({id:f.id,assertion:f.assertion}))};
+ const sc=statementStats;sc.cases++;sc.required+=contract.facts.filter(f=>f.required).length;sc.optional+=contract.facts.filter(f=>!f.required).length;
+ assert.equal(validateFormationStatementResponse(contract,sr).valid,true);sc.accepted++;
+ const rendered=renderFormationStatementResponseKo(contract,sr);assert.equal(rendered.sentences.length,sr.statements.length);sc.rendered+=rendered.sentences.length;
+ const reject=(kind,bad)=>{assert.equal(validateFormationStatementResponse(contract,bad).valid,false);assert.equal(renderFormationStatementResponseKo(contract,bad).sentences.length,0);sc.rejected++;sc.byMutation[kind]=(sc.byMutation[kind]??0)+1;};
+ reject('missing-required',{...sr,statements:sr.statements.filter(x=>x.id!==contract.facts.find(f=>f.required).id)});
+ reject('unknown-id',{...sr,statements:[...sr.statements,{id:'unknown-fact',assertion:{}}]});
+ reject('summary-promotion',{...sr,summary:{...sr.summary,actualFormation:true}});
+ for(const f of contract.facts){
+ const a=f.assertion;let mutation=null,kind=null;
+ if(typeof a.effective==='boolean'){mutation={...a,effective:!a.effective};kind='polarity';}
+ else if(a.type==='opposing-observation'){mutation={...a,truth:true};kind='opposing-observation';}
+ else if(a.type==='objective-conflict'){mutation={...a,objectiveIds:[...a.objectiveIds,'invented']};kind='conflict-membership';}
+ if(mutation)reject(kind,{...sr,statements:sr.statements.map(x=>x.id===f.id?{...x,assertion:mutation}:x)});
+ if(a.type==='route-necessity'||a.type==='conditional-decision')reject('scope',{...sr,statements:sr.statements.map(x=>x.id===f.id?{...x,assertion:{...a,scope:a.scope==='native'?'selected':'native'}}:x)});
+ }assert.ok(encoded.metrics.promptBytes<=encoded.metrics.wrapperBaselineBytes);assert.equal(encoded.metrics.originalBytes,bytes(q));assert.equal(encoded.metrics.promptBytes,bytes(encoded.prompt));
  if(track){const s=promptStats,k=s.byCap[cap];s.cases++;s.roundtrip++;s.compressed+=Number(encoded.prompt.format==='sparse-records');s.plain+=Number(encoded.prompt.format==='plain');for(const field of ['originalBytes','wrapperBaselineBytes','promptBytes'])s[field]+=encoded.metrics[field];k.cases++;k.originalBytes+=encoded.metrics.originalBytes;k.promptBytes+=encoded.metrics.promptBytes;if(tokenInputPath)appendFileSync(tokenInputPath,JSON.stringify({cap,original:JSON.stringify(q),prompt:JSON.stringify(encoded.prompt)})+'\n');}assert.equal(validateFormationExplanationBriefResponse(q,response).valid,true);stats.validatorAccepted++;
  const altered={...response,summary:{...response.summary,actualFormation:true}};assert.equal(validateFormationExplanationBriefResponse(q,altered).valid,false);stats.validatorRejected++;
  assert.equal(new Set(q.references.map(x=>x.id)).size,q.references.length);
@@ -78,3 +95,5 @@ const sorted=stats.ms.sort((a,b)=>a-b);delete stats.ms;stats.projectorMillisecon
 console.log('V61_BRIEF_SERVICE_REPLAY '+JSON.stringify(stats));
 
 assert.equal(promptStats.cases,3*stats.candidates);assert.equal(promptStats.cases,promptStats.roundtrip);console.log('V61_PROMPT_COMPACTION '+JSON.stringify(promptStats));
+
+assert.equal(statementStats.cases,stats.validatorAccepted);assert.equal(statementStats.accepted,statementStats.cases);assert.equal(statementStats.rendered,statementStats.required+statementStats.optional);console.log('V61_STATEMENT_CONSISTENCY '+JSON.stringify(statementStats));
