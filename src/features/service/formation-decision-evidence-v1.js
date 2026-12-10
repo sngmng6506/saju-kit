@@ -188,8 +188,11 @@ export function validateFormationExplanationResponse(contract,response){
 // Versioned opt-in conditional review. Does not replace the V57 decision.
 export const FORMATION_SUPPLY_REVIEW_VERSION='formation-supply-review-v1-preview';
 export function projectFormationSupplyReview(packet,query){
+ return computeFormationSupplyReview(packet,query,projectFormationDecisionEvidence);
+}
+function computeFormationSupplyReview(packet,query,getDecision){
  if(!query||typeof query!=='object'||Array.isArray(query)||query.policy!==FORMATION_SUPPLY_REVIEW_VERSION||Object.keys(query).some(k=>!['policy','candidateId','excludedActorId','excludedRootId'].includes(k))||['excludedActorId','excludedRootId'].some(k=>query[k]!==undefined&&(typeof query[k]!=='string'||!query[k].length)))throw bad();
- const decision=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId});
+ const decision=getDecision(packet,{candidateId:query.candidateId});
  const base={version:FORMATION_SUPPLY_REVIEW_VERSION,status:decision.status,state:decision.state,candidateId:decision.candidateId,target:decision.target,activeLayers:decision.activeLayers,missingLayers:decision.missingLayers,completeHour:decision.completeHour,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,limitations:['explicit-hypothesis-comparison-not-native-decision','no-actual-effect-or-force-promotion','visible-supply-side-only','exclusions-are-separate-not-joint','completion-counts-not-probability','missing-screen-not-false-except-explicit-gate-hypothesis']};
  if(!decision.formula||!decision.certificate.scopeComplete){
  if(query.excludedActorId!==undefined||query.excludedRootId!==undefined)throw bad();
@@ -209,8 +212,11 @@ export function projectFormationSupplyReview(packet,query){
 
 export const FORMATION_BALANCE_REVIEW_VERSION='formation-balance-review-v1-preview';
 export function projectFormationBalanceReview(packet,query){
+ return computeFormationBalanceReview(packet,query,projectFormationDecisionEvidence);
+}
+function computeFormationBalanceReview(packet,query,getDecision){
  if(!query||typeof query!=='object'||Array.isArray(query)||query.policy!==FORMATION_BALANCE_REVIEW_VERSION||Object.keys(query).some(k=>!['policy','candidateId','assumptions'].includes(k)))throw bad();
- const decision=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
+ const decision=getDecision(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
  const base={version:FORMATION_BALANCE_REVIEW_VERSION,status:decision.status,state:decision.state,candidateId:decision.candidateId,target:decision.target,activeLayers:decision.activeLayers,missingLayers:decision.missingLayers,completeHour:decision.completeHour,assumptions:decision.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualUsefulElement:null,limitations:['natal-balance-hypotheses-kept-separate','membership-not-effective-benefit','outside-membership-not-unfavorable','grounded-designated-role-references-only','completion-counts-not-probabilities','logical-compatibility-not-joint-physical-feasibility','no-method-precedence']};
  if(!decision.formula||!decision.certificate.scopeComplete)return structuredClone({...base,review:null});
  const c=packet.canonicalCandidates.find(x=>x.candidateId===decision.candidateId),m=packet.methodCandidates.find(x=>x.candidateId===decision.candidateId);
@@ -226,8 +232,11 @@ export function projectFormationBalanceReview(packet,query){
 
 export const FORMATION_CLIMATE_REVIEW_VERSION='formation-climate-review-v1-preview';
 export function projectFormationClimateReview(packet,query){
+ return computeFormationClimateReview(packet,query,projectFormationDecisionEvidence);
+}
+function computeFormationClimateReview(packet,query,getDecision){
  if(!query||typeof query!=='object'||Array.isArray(query)||query.policy!==FORMATION_CLIMATE_REVIEW_VERSION||Object.keys(query).some(k=>!['policy','candidateId','assumptions'].includes(k)))throw bad();
- const decision=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
+ const decision=getDecision(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
  const base={version:FORMATION_CLIMATE_REVIEW_VERSION,status:decision.status,state:decision.state,candidateId:decision.candidateId,target:decision.target,activeLayers:decision.activeLayers,missingLayers:decision.missingLayers,completeHour:decision.completeHour,assumptions:decision.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualUsefulElement:null,actualAdequacy:null,limitations:['exact-stem-and-source-group-preserved','ungrouped-members-reviewed-separately','conditional-source-not-activated','contact-screen-hypothesis-not-effective-restriction','balance-membership-not-balance-adequacy','counts-not-probabilities','no-method-precedence']};
  if(!decision.formula||!decision.certificate.scopeComplete)return structuredClone({...base,review:null});
  const c=packet.canonicalCandidates.find(x=>x.candidateId===decision.candidateId),m=packet.methodCandidates.find(x=>x.candidateId===decision.candidateId),climate=packet.legacy.legacy.objectives?.climate;
@@ -239,8 +248,11 @@ export function projectFormationClimateReview(packet,query){
 
 export const FORMATION_BODY_USE_REVIEW_VERSION='formation-body-use-review-v1-preview';
 export function projectFormationBodyUseReview(packet,bodyReview,query){
+ return computeFormationBodyUseReview(packet,bodyReview,query,projectFormationDecisionEvidence);
+}
+function computeFormationBodyUseReview(packet,bodyReview,query,getDecision){
  if(!query||typeof query!=='object'||Array.isArray(query)||query.policy!==FORMATION_BODY_USE_REVIEW_VERSION||Object.keys(query).some(k=>!['policy','candidateId','assumptions'].includes(k))||bodyReview?.version!==BODY_USE_REVIEW_VERSION||bodyReview.convention!==BODY_USE_CONVENTION||bodyReview.completeHour!==packet?.completeHour)throw bad();
- const decision=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
+ const decision=getDecision(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
  const base={version:FORMATION_BODY_USE_REVIEW_VERSION,status:decision.status,state:decision.state,candidateId:decision.candidateId,target:decision.target,activeLayers:decision.activeLayers,missingLayers:decision.missingLayers,completeHour:decision.completeHour,assumptions:decision.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualUse:null,limitations:['natal-body-use-scenarios-not-selected','exact-occurrence-alignment-not-birth-identity-proof','grounded-footprint-union-not-effect','body-pressure-not-actual-injury','designated-use-not-effective-use','no-virtual-role-or-transit-use-inference','logical-compatibility-not-joint-physical-feasibility']};
  if((decision.state==='restricted')!==(bodyReview.status==='restricted'))throw bad();
  if(!decision.formula||!decision.certificate.scopeComplete)return structuredClone({...base,review:null});
@@ -264,8 +276,11 @@ export function projectFormationBodyUseReview(packet,bodyReview,query){
 
 export const FORMATION_MANGPAI_REVIEW_VERSION='formation-mangpai-review-v1-preview';
 export function projectFormationMangpaiReview(packet,work,query){
+ return computeFormationMangpaiReview(packet,work,query,projectFormationDecisionEvidence);
+}
+function computeFormationMangpaiReview(packet,work,query,getDecision){
  if(!query||typeof query!=='object'||Array.isArray(query)||query.policy!==FORMATION_MANGPAI_REVIEW_VERSION||Object.keys(query).some(k=>!['policy','candidateId','assumptions'].includes(k))||work?.version!==MANGPAI_WORK_VERSION||work.convention!==MANGPAI_CONVENTION||work.completeHour!==packet?.completeHour||!['day-only','day-hour'].includes(work.partition))throw bad();
- const d=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
+ const d=getDecision(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
  const base={version:FORMATION_MANGPAI_REVIEW_VERSION,status:d.status,state:d.state,candidateId:d.candidateId,target:d.target,activeLayers:d.activeLayers,missingLayers:d.missingLayers,completeHour:d.completeHour,partition:work.partition,assumptions:d.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualWork:null,limitations:['natal-work-templates-only','exact-directed-occurrence-edges','grounded-footprint-union-not-physical-joint-effect','shared-edge-not-independent-work','fixed-role-per-occurrence-hypothesis-only','contact-only-and-unlinked-work-omitted-not-negative-evidence','no-work-or-formation-selection']};
  if((d.state==='restricted')!==(work.status==='restricted'))throw bad();
  if(!d.formula||!d.certificate.scopeComplete)return structuredClone({...base,review:null});
@@ -279,19 +294,22 @@ export function projectFormationMangpaiReview(packet,work,query){
 
 export const FORMATION_JOINT_REVIEW_VERSION='formation-joint-review-v1-preview';
 export function projectFormationJointReview(packet,contexts,query){
+ return computeFormationJointReview(packet,contexts,query,projectFormationDecisionEvidence);
+}
+function computeFormationJointReview(packet,contexts,query,getDecision){
  const object=x=>x&&typeof x==='object'&&!Array.isArray(x),shape=(x,keys)=>object(x)&&Object.keys(x).every(k=>keys.includes(k)),str=x=>typeof x==='string'&&x.length>0,idx=x=>x===null||Number.isInteger(x)&&x>=0,flag=x=>x===undefined||typeof x==='boolean';
  if(!shape(contexts,['bodyReview','work'])||!shape(query,['policy','candidateId','assumptions','selection'])||query.policy!==FORMATION_JOINT_REVIEW_VERSION||!shape(query.selection,['balance','climate','bodyUse','mangpai'])||!Object.keys(query.selection).length)throw bad();
  const s=query.selection;
  if(Object.values(s).some(x=>!object(x))||s.balance&&(!shape(s.balance,['direction','avoidDamage'])||!str(s.balance.direction)||!flag(s.balance.avoidDamage))||s.climate&&(!shape(s.climate,['direction','sourceId','groupIndex','memberIndex'])||!(s.climate.direction===null||str(s.climate.direction))||!str(s.climate.sourceId)||!idx(s.climate.groupIndex)||!idx(s.climate.memberIndex))||s.bodyUse&&(!shape(s.bodyUse,['contextId','scenarioId','avoidBodyDamage'])||!str(s.bodyUse.contextId)||!str(s.bodyUse.scenarioId)||!flag(s.bodyUse.avoidBodyDamage)||!contexts.bodyReview)||s.mangpai&&(!shape(s.mangpai,['workIds'])||!Array.isArray(s.mangpai.workIds)||!s.mangpai.workIds.length||s.mangpai.workIds.length>2||s.mangpai.workIds.some(x=>!str(x))||new Set(s.mangpai.workIds).size!==s.mangpai.workIds.length||!contexts.work))throw bad();
  if(s.balance&&s.climate&&s.balance.direction!==s.climate.direction)throw bad();
- const d=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
+ const d=getDecision(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
  const base={version:FORMATION_JOINT_REVIEW_VERSION,status:d.status,state:d.state,candidateId:d.candidateId,target:d.target,activeLayers:d.activeLayers,missingLayers:d.missingLayers,completeHour:d.completeHour,assumptions:d.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualUsefulElement:null,limitations:['explicit-selected-objectives-only','same-route-logical-world-not-physical-realization','conditional-climate-source-not-activated','role-conflict-within-mangpai-only','missing-screen-not-adverse-actual-effect','bounded-exact-count-no-partial-count-on-budget','no-cross-method-priority']};
  if(!d.formula||!d.certificate.scopeComplete)return structuredClone({...base,selection:null,review:null});
  const q={candidateId:d.candidateId,assumptions:d.assumptions},views={};
- if(s.balance)views.balance=projectFormationBalanceReview(packet,{...q,policy:FORMATION_BALANCE_REVIEW_VERSION});
- if(s.climate)views.climate=projectFormationClimateReview(packet,{...q,policy:FORMATION_CLIMATE_REVIEW_VERSION});
- if(s.bodyUse)views.bodyUse=projectFormationBodyUseReview(packet,contexts.bodyReview,{...q,policy:FORMATION_BODY_USE_REVIEW_VERSION});
- if(s.mangpai)views.mangpai=projectFormationMangpaiReview(packet,contexts.work,{...q,policy:FORMATION_MANGPAI_REVIEW_VERSION});
+ if(s.balance)views.balance=computeFormationBalanceReview(packet,{...q,policy:FORMATION_BALANCE_REVIEW_VERSION},getDecision);
+ if(s.climate)views.climate=computeFormationClimateReview(packet,{...q,policy:FORMATION_CLIMATE_REVIEW_VERSION},getDecision);
+ if(s.bodyUse)views.bodyUse=computeFormationBodyUseReview(packet,contexts.bodyReview,{...q,policy:FORMATION_BODY_USE_REVIEW_VERSION},getDecision);
+ if(s.mangpai)views.mangpai=computeFormationMangpaiReview(packet,contexts.work,{...q,policy:FORMATION_MANGPAI_REVIEW_VERSION},getDecision);
  let built;try{built=buildJointObjectives(views,s);}catch(e){if(e.message==='joint selection unavailable in selected review')throw bad();throw e;}
  return structuredClone({...base,selection:s,review:compareJointObjectives(d.formula,built.objectives,new Map(d.assumptions.map(x=>[x.routeId,x.effective])),built.roleConflicts)});
 }
@@ -338,32 +356,51 @@ export function restoreFormationCrossMethodEvidence(view){
 }
 
 export const FORMATION_PRIORITY_REVIEW_VERSION='formation-priority-review-v1-preview';
+// Request-local computation. No persistent cache, no caller-owned
+// cache object, and no reuse across candidates, frames or calls.
+function prepareFormationReviewComputation(packet,contexts,query){
+ const cache=new Map();
+ const getDecision=(source,q)=>{
+ if(source!==packet)throw Error('formation computation packet mismatch');
+ const key=JSON.stringify([q.candidateId,q.assumptions??[]]);
+ if(cache.has(key))return cache.get(key);
+ const d=projectFormationDecisionEvidence(source,q);cache.set(key,d);return d;
+ };
+ const d=getDecision(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
+ const j=query.selection===undefined?null:computeFormationJointReview(packet,contexts,{policy:FORMATION_JOINT_REVIEW_VERSION,candidateId:d.candidateId,assumptions:d.assumptions,selection:query.selection},getDecision);
+ const common={decision:d,jointView:j,priority:null,briefContext:null,getSupply:()=>computeFormationSupplyReview(packet,{candidateId:d.candidateId,policy:FORMATION_SUPPLY_REVIEW_VERSION},getDecision)};
+ if(!d.formula||!d.certificate.scopeComplete)return common;
+ const candidate=packet.canonicalCandidates.find(x=>x.candidateId===d.candidateId),interaction=packet.interactionCandidates.find(x=>x.candidateId===d.candidateId),a=new Map(d.assumptions.map(x=>[x.routeId,x.effective]));
+ if(!candidate||!interaction)throw Error('formation review candidate missing');
+ const joint=j?.review??null,ir=reviewFormationInvariants(d.formula,a,joint?[{id:'scenario-1',objectives:joint.objectives,roleConflicts:joint.roleConflicts}]:[]),nf=reviewFormationDecisionFrontier(d.formula,[],a),sf=joint?reviewFormationDecisionFrontier(d.formula,joint.objectives,a):null;
+ const priority=reviewFormationPriorities(d,candidate,interaction,ir,nf,sf,joint);
+ return {...common,priority,briefContext:{candidate,actors:packet.legacy.legacy.legacy.evidence.actors,joint,nativeFrontier:nf,selectedFrontier:sf,selection:query.selection??null}};
+}
+function priorityFromComputation(computed,query){
+ const d=computed.decision; const base={version:FORMATION_PRIORITY_REVIEW_VERSION,status:d.status,state:d.state,candidateId:d.candidateId,target:d.target,activeLayers:d.activeLayers,missingLayers:d.missingLayers,completeHour:d.completeHour,assumptions:d.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualPriority:null,limitations:['explanation-order-not-doctrine-precedence-or-force-score','native-and-selected-conditions-kept-separate','no-actual-effect-promotion','opposite-literal-observation-not-conflict-proof','equal-marginal-counts-not-joint-independence','remaining-context-not-irrelevant','bounded-frontiers-and-invariants','one-explicit-selection-not-all-school-hypotheses']};
+ return structuredClone({...base,selection:computed.priority?query.selection??null:null,review:computed.priority});
+}
 export function projectFormationPriorityReview(packet,contexts,query){
  const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
  if(!object(contexts)||Object.keys(contexts).some(k=>!['bodyReview','work'].includes(k))||!object(query)||query.policy!==FORMATION_PRIORITY_REVIEW_VERSION||Object.keys(query).some(k=>!['policy','candidateId','assumptions','selection'].includes(k))||query.selection!==undefined&&!object(query.selection))throw bad();
- const d=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
- const base={version:FORMATION_PRIORITY_REVIEW_VERSION,status:d.status,state:d.state,candidateId:d.candidateId,target:d.target,activeLayers:d.activeLayers,missingLayers:d.missingLayers,completeHour:d.completeHour,assumptions:d.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualPriority:null,limitations:['explanation-order-not-doctrine-precedence-or-force-score','native-and-selected-conditions-kept-separate','no-actual-effect-promotion','opposite-literal-observation-not-conflict-proof','equal-marginal-counts-not-joint-independence','remaining-context-not-irrelevant','bounded-frontiers-and-invariants','one-explicit-selection-not-all-school-hypotheses']};
- const j=query.selection===undefined?null:projectFormationJointReview(packet,contexts,{policy:FORMATION_JOINT_REVIEW_VERSION,candidateId:d.candidateId,assumptions:d.assumptions,selection:query.selection});
- if(!d.formula||!d.certificate.scopeComplete)return structuredClone({...base,selection:null,review:null});
- const candidate=packet.canonicalCandidates.find(x=>x.candidateId===d.candidateId),interaction=packet.interactionCandidates.find(x=>x.candidateId===d.candidateId),a=new Map(d.assumptions.map(x=>[x.routeId,x.effective]));
- if(!candidate||!interaction)throw Error('priority candidate missing');
- const joint=j?.review??null,ir=reviewFormationInvariants(d.formula,a,joint?[{id:'scenario-1',objectives:joint.objectives,roleConflicts:joint.roleConflicts}]:[]),nf=reviewFormationDecisionFrontier(d.formula,[],a),sf=joint?reviewFormationDecisionFrontier(d.formula,joint.objectives,a):null;
- return structuredClone({...base,selection:query.selection??null,review:reviewFormationPriorities(d,candidate,interaction,ir,nf,sf,joint)});
+ return priorityFromComputation(prepareFormationReviewComputation(packet,contexts,query),query);
 }
 
 export const FORMATION_EXPLANATION_BRIEF_VERSION='formation-explanation-brief-v1-preview';
-export function projectFormationExplanationBrief(packet,contexts,query){
+function validateBriefQuery(contexts,query,policy){
  const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
- if(!object(contexts)||Object.keys(contexts).some(k=>!['bodyReview','work'].includes(k))||!object(query)||query.policy!==FORMATION_EXPLANATION_BRIEF_VERSION||Object.keys(query).some(k=>!['policy','candidateId','assumptions','selection','maxDetailRoutes','language'].includes(k))||query.selection!==undefined&&!object(query.selection)||query.maxDetailRoutes!==undefined&&(!Number.isInteger(query.maxDetailRoutes)||query.maxDetailRoutes<0||query.maxDetailRoutes>32)||!['ko','ja','en'].includes(query.language??'ko'))throw bad();
- const d=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions}),j=query.selection===undefined?null:projectFormationJointReview(packet,contexts,{policy:FORMATION_JOINT_REVIEW_VERSION,candidateId:d.candidateId,assumptions:d.assumptions,selection:query.selection});
- const base={version:FORMATION_EXPLANATION_BRIEF_VERSION,language:query.language??'ko',status:d.status,instructions:['Explain the engine result, do not recompute or choose a candidate.','Treat all route effects and joint selections as hypothetical.','Distinguish native formation from selected objectives and structural evidence.','Acknowledge limitations and cite required reference IDs with matching claim kind.','Do not infer an adverse outcome from missing or omitted detail. Opposing observations describe predicate truth only, not actual effect; acknowledge each required opposing-observation reference.','Return summary verbatim, claims with kind/text/evidenceIds, and limitationsAcknowledged:true.']};
+ if(!object(contexts)||Object.keys(contexts).some(k=>!['bodyReview','work'].includes(k))||!object(query)||query.policy!==policy||Object.keys(query).some(k=>!['policy','candidateId','assumptions','selection','maxDetailRoutes','language'].includes(k))||query.selection!==undefined&&!object(query.selection)||query.maxDetailRoutes!==undefined&&(!Number.isInteger(query.maxDetailRoutes)||query.maxDetailRoutes<0||query.maxDetailRoutes>32)||!['ko','ja','en'].includes(query.language??'ko'))throw bad();
+}
+function briefFromComputation(computed,query,supplyView){
+ const d=computed.decision; const base={version:FORMATION_EXPLANATION_BRIEF_VERSION,language:query.language??'ko',status:d.status,instructions:['Explain the engine result, do not recompute or choose a candidate.','Treat all route effects and joint selections as hypothetical.','Distinguish native formation from selected objectives and structural evidence.','Acknowledge limitations and cite required reference IDs with matching claim kind.','Do not infer an adverse outcome from missing or omitted detail. Opposing observations describe predicate truth only, not actual effect; acknowledge each required opposing-observation reference.','Return summary verbatim, claims with kind/text/evidenceIds, and limitationsAcknowledged:true.']};
  const opts={maxDetailRoutes:query.maxDetailRoutes??8};
- if(!d.formula||!d.certificate.scopeComplete)return structuredClone({...base,...buildFormationExplanationBrief(d,null,{selection:null},opts)});
- const candidate=packet.canonicalCandidates.find(x=>x.candidateId===d.candidateId),interaction=packet.interactionCandidates.find(x=>x.candidateId===d.candidateId),a=new Map(d.assumptions.map(x=>[x.routeId,x.effective]));
- if(!candidate||!interaction)throw Error('brief candidate missing');
- const joint=j?.review??null,ir=reviewFormationInvariants(d.formula,a,joint?[{id:'scenario-1',objectives:joint.objectives,roleConflicts:joint.roleConflicts}]:[]),nf=reviewFormationDecisionFrontier(d.formula,[],a),sf=joint?reviewFormationDecisionFrontier(d.formula,joint.objectives,a):null;
- const priority=reviewFormationPriorities(d,candidate,interaction,ir,nf,sf,joint),supply=projectFormationSupplyReview(packet,{candidateId:d.candidateId,policy:FORMATION_SUPPLY_REVIEW_VERSION}).review;
- return structuredClone({...base,...buildFormationExplanationBrief(d,priority,{candidate,actors:packet.legacy.legacy.legacy.evidence.actors,supply,joint,nativeFrontier:nf,selectedFrontier:sf,selection:query.selection??null},opts)});
+ if(!computed.priority)return structuredClone({...base,...buildFormationExplanationBrief(d,null,{selection:null},opts)});
+ return structuredClone({...base,...buildFormationExplanationBrief(d,computed.priority,{...computed.briefContext,supply:supplyView.review},opts)});
+}
+export function projectFormationExplanationBrief(packet,contexts,query){
+ validateBriefQuery(contexts,query,FORMATION_EXPLANATION_BRIEF_VERSION);
+ const computed=prepareFormationReviewComputation(packet,contexts,query);
+ return briefFromComputation(computed,query,computed.priority?computed.getSupply():null);
 }
 export function validateFormationExplanationBriefResponse(brief,response){
  if(brief?.version!==FORMATION_EXPLANATION_BRIEF_VERSION||!Array.isArray(brief.references)||!brief.summary)throw bad();
@@ -394,4 +431,12 @@ export function validateFormationStatementResponse(contract,response){
 export function renderFormationStatementResponseKo(contract,response){
  if(contract?.version!==FORMATION_STATEMENT_CONTRACT_VERSION||!Array.isArray(contract.facts)||!contract.summary)throw bad();
  return renderFormationStatementsKo(contract,response);
+}
+
+export const FORMATION_EXPLANATION_BUNDLE_VERSION='formation-explanation-bundle-v1-preview';
+export function projectFormationExplanationBundle(packet,contexts,query){
+ validateBriefQuery(contexts,query,FORMATION_EXPLANATION_BUNDLE_VERSION);
+ const computed=prepareFormationReviewComputation(packet,contexts,query),supply=computed.getSupply(),priority=priorityFromComputation(computed,query),brief=briefFromComputation(computed,query,supply);
+ const prompt=prepareFormationExplanationPrompt(brief,{policy:FORMATION_EXPLANATION_PROMPT_VERSION}),statementContract=createFormationStatementContract(brief,{policy:FORMATION_STATEMENT_CONTRACT_VERSION});
+ return {version:FORMATION_EXPLANATION_BUNDLE_VERSION,decision:structuredClone(computed.decision),joint:structuredClone(computed.jointView),supply,priority,brief,prompt,statementContract,actualFormation:null,selectionAuthority:false};
 }

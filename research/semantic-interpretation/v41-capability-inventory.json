@@ -382,6 +382,7 @@
         "FORMATION_DECISION_COMPACT_VERSION",
         "FORMATION_DECISION_EVIDENCE_VERSION",
         "FORMATION_EXPLANATION_BRIEF_VERSION",
+        "FORMATION_EXPLANATION_BUNDLE_VERSION",
         "FORMATION_EXPLANATION_CONTRACT_VERSION",
         "FORMATION_EXPLANATION_PROMPT_VERSION",
         "FORMATION_EXPLANATION_VERSION",
@@ -657,6 +658,7 @@
         "projectFormationCrossMethodEvidence",
         "projectFormationDecisionEvidence",
         "projectFormationExplanationBrief",
+        "projectFormationExplanationBundle",
         "projectFormationFrontierReview",
         "projectFormationInvariantReview",
         "projectFormationJointReview",
@@ -1641,7 +1643,8 @@
         "restoreFormationExplanationPrompt",
         "createFormationStatementContract",
         "validateFormationStatementResponse",
-        "renderFormationStatementResponseKo"
+        "renderFormationStatementResponseKo",
+        "projectFormationExplanationBundle"
       ],
       "inputScope": "selected-v4-evidence-packet-and-candidate",
       "integration": "separate",
@@ -1833,7 +1836,8 @@
       "restoreFormationExplanationPrompt",
       "createFormationStatementContract",
       "validateFormationStatementResponse",
-      "renderFormationStatementResponseKo"
+      "renderFormationStatementResponseKo",
+      "projectFormationExplanationBundle"
     ],
     "orchestration": [
       "routeExplanationQuestion",

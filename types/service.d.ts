@@ -1202,3 +1202,7 @@ export interface FormationStatementValidation {valid:boolean;issues:{code:string
 export function createFormationStatementContract(brief:FormationExplanationBriefView,query:{policy:typeof FORMATION_STATEMENT_CONTRACT_VERSION}):FormationStatementContract;
 export function validateFormationStatementResponse(contract:FormationStatementContract,response:unknown):FormationStatementValidation;
 export function renderFormationStatementResponseKo(contract:FormationStatementContract,response:unknown):{validation:FormationStatementValidation;sentences:{id:string;evidenceId:string;kind:FormationExplanationClaimKind;text:string}[];actualFormation:null};
+
+export const FORMATION_EXPLANATION_BUNDLE_VERSION:'formation-explanation-bundle-v1-preview';
+export interface FormationExplanationBundleView {version:typeof FORMATION_EXPLANATION_BUNDLE_VERSION;decision:FormationDecisionEvidenceView;joint:FormationJointReviewView|null;supply:FormationSupplyReviewView;priority:FormationPriorityReviewView;brief:FormationExplanationBriefView;prompt:FormationExplanationPromptView;statementContract:FormationStatementContract;actualFormation:null;selectionAuthority:false}
+export function projectFormationExplanationBundle(packet:ConditionalJudgmentV4Packet,contexts:{bodyReview?:BodyUseReviewResult;work?:MangpaiWorkResult},query:{policy:typeof FORMATION_EXPLANATION_BUNDLE_VERSION;candidateId:string;assumptions?:FormationEffectAssumption[];selection?:FormationJointSelection;maxDetailRoutes?:number;language?:'ko'|'ja'|'en'}):FormationExplanationBundleView;

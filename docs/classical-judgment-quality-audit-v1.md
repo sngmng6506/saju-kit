@@ -434,3 +434,9 @@ V61-2 최초 CI는 희소 레코드 경로 반복의 잘못된 rest 구조분해
 `validateFormationStatementResponse(contract,response)`는 summary, 한계 인정, 정확 statement id 및 assertion 전체 일치, 중복/미지원/필수 누락을 검사합니다. 자유 텍스트 및 임의 필드 불허. 명제의 source scope, polarity, conflict membership, observation truth와 actual null을 바꾸면 실패합니다. `renderFormationStatementResponseKo`는 검증 성공 시 엔진 소유 명제에서 제한/조건 표현을 포함한 고정 한국어 문장을 생성합니다. 실패 시 문장 없음. 기존 LLM 자유 서술의 의미를 검증하거나 실제 명리 효력·예측 정확도를 보장하지 않습니다. 한국어 렌더링만 제공하고 실제 LLM 호출/사람 평가 없음. 계약/brief는 서버에서 보유하고 외부 입력으로 신뢰하지 않습니다.
 
 12명식 24프레임의 기존 cap 0/2/8 및 가정/선택 재현에서 정상 계약, 전체 문장 렌더링, 필수 누락, 미등록 명제, 실제 성립 승격, 극성/범위/반대 관측/충돌 구성 변조를 검사합니다. 합성 최소 충돌 및 명제 검증 단위 테스트 추가. 신규 CI 전 실측 미확정. 문헌 및 기존 판단 정책 변경 없음.
+
+## V61-4 요청 내 공통 계산 및 서비스 bundle
+
+`projectFormationExplanationBundle(packet,contexts,{policy:FORMATION_EXPLANATION_BUNDLE_VERSION,candidateId,selection?,assumptions?,maxDetailRoutes?,language?})`는 기존 선택 V4를 입력받아 decision/joint/supply/priority/brief/prompt/statementContract를 반환합니다. 개별 API의 입력과 반환 스키마는 유지합니다. 내부 함수에서 동일한 후보·명시 가정 목록의 기본 decision을 요청 내에서만 재사용하고, 공동 목적·불변 분석·기본/선택 frontier·우선순위를 한 번 계산하여 priority 및 brief에서 공유합니다. 공급은 기존 무가정 화면이므로 명시 가정과 동일시하지 않습니다. 상태 공유나 전역 캐시, 출생 정보 저장, 호출자 제공 캐시, 다른 프레임/후보 재사용은 없습니다. 공개 API가 외부에서 내부 decision 공급 함수를 받을 수 없도록 private helper로 유지합니다. 반환 객체들은 개별 공개 결과와 같은 구조이며 LLM에는 전체 bundle 대신 prompt.prompt만 전달합니다.
+
+기존 12명식/24프레임 재현의 cap 8에서 제한/완전 범위, 명시 가정 및 선택 시나리오의 7개 출력 각각을 독립 API 호출과 deepEqual 비교합니다. 동일 출력 묶음의 독립 실행 vs bundle 실행 시간을 측정합니다. 내부 부동 상태나 출력 공유가 다른 결과를 변경하지 않는지도 검사합니다. CI 러너 성능은 환경/실행 순서 영향을 받으며 고정 속도 보장은 아닙니다. V61-3 CI는 V48 108/108 및 V51 69/69, 서비스 명제 300 정상/3159 변조 거부 PASS. V61-4 신규 실측은 CI 전 미확정. 기존 판단 정책 및 문헌 변경 없음.
