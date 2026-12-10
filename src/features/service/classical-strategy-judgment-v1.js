@@ -1,6 +1,7 @@
 import {analyzeResourceConditionalJudgment,RESOURCE_CONDITIONAL_JUDGMENT_VERSION} from './resource-conditional-judgment-v1.js';
 import {selectConditionalJudgmentEvidenceV4} from './conditional-judgment-v4.js';
 import {CLASSICAL_STRATEGY_SOURCES,classicalStrategyRules,enumerateClassicalStrategyPaths} from '../pattern/classical-strategy-rules.js';
+import {foodFormationSourceAudit,reviewFoodFormation} from '../pattern/food-formation-source.js';
 import {SajuError} from '../../core/error.js';
 export const CLASSICAL_STRATEGY_JUDGMENT_VERSION='classical-strategy-judgment-v1-preview';
 const key=JSON.stringify,wk=w=>key([w.ruleId,w.witnessId]),setKey=xs=>key([...xs].sort()),unique=xs=>[...new Set(xs)];
@@ -49,16 +50,17 @@ export function analyzeClassicalStrategyJudgment(input){
  const state=!s.completeScope?'scope-incomplete':participants.some(a=>a.hiddenId!==null)?'hidden-access-review':sharedDamage.length?'shared-damage-context-review':'conditional-structure-observed';
  return {...w,source:CLASSICAL_STRATEGY_SOURCES[c.family],participants,requiredTransitLayers:unique(Object.values(w.roles).map(id=>byId.get(id).transitLayer).filter(Boolean)),sharedDamage,sameMonthRoot,state,actualEffect:null};
  });
- return {candidateId:c.candidateId,family:c.family,scope:storage?'storage-anchor-not-covered':'fixed-native-anchor',paths,actualFormation:null,actualUsefulElement:null};
+ const foodFormation=c.family==='food'?reviewFoodFormation(c,paths,actors,profiles,read,s.completeScope):null;
+ return {candidateId:c.candidateId,family:c.family,foodFormation,scope:storage?'storage-anchor-not-covered':'fixed-native-anchor',paths,actualFormation:null,actualUsefulElement:null};
  });
  return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
  }),actualOutcome:null}));
- return {version:CLASSICAL_STRATEGY_JUDGMENT_VERSION,status:resource.status,completeHour:resource.completeHour,resource,frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['shared-source-replay-registry','fixed-natal-anchors','literal-structure-not-grounded-efficacy','shared-damage-edge-not-independent-positive-evidence','storage-anchor-extension-not-covered','no-final-selection']};
+ return {version:CLASSICAL_STRATEGY_JUDGMENT_VERSION,status:resource.status,completeHour:resource.completeHour,resource,foodFormationSourceAudit:structuredClone(foodFormationSourceAudit),frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['shared-source-replay-registry','fixed-natal-anchors','literal-structure-not-grounded-efficacy','shared-damage-edge-not-independent-positive-evidence','storage-anchor-extension-not-covered','no-final-selection']};
 }
 export function selectClassicalStrategyEvidence(result,query){
  if(result?.version!==CLASSICAL_STRATEGY_JUDGMENT_VERSION)throw bad();
  const legacy=selectConditionalJudgmentEvidenceV4(result.resource.base,query);
- const base={version:CLASSICAL_STRATEGY_JUDGMENT_VERSION,status:legacy.status,analysisStatus:result.status,completeHour:result.completeHour,target:legacy.target,activeLayers:legacy.activeLayers,legacy,natalDirection:result.resource.natalDirection,resourceWealthSourceAudit:structuredClone(result.resource.resourceWealthSourceAudit),resourceTransitSourceAudit:structuredClone(result.resource.resourceTransitSourceAudit),resourceKillingSourceAudit:structuredClone(result.resource.resourceKillingSourceAudit),resourceOfficerSourceAudit:structuredClone(result.resource.resourceOfficerSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(result.resource.resourceOutputCombinationSourceAudit),resourceOutputSourceAudit:structuredClone(result.resource.resourceOutputSourceAudit),selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:result.limitations};
+ const base={version:CLASSICAL_STRATEGY_JUDGMENT_VERSION,status:legacy.status,analysisStatus:result.status,completeHour:result.completeHour,target:legacy.target,activeLayers:legacy.activeLayers,legacy,natalDirection:result.resource.natalDirection,resourceWealthSourceAudit:structuredClone(result.resource.resourceWealthSourceAudit),resourceTransitSourceAudit:structuredClone(result.resource.resourceTransitSourceAudit),foodFormationSourceAudit:structuredClone(result.foodFormationSourceAudit),resourceKillingSourceAudit:structuredClone(result.resource.resourceKillingSourceAudit),resourceOfficerSourceAudit:structuredClone(result.resource.resourceOfficerSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(result.resource.resourceOutputCombinationSourceAudit),resourceOutputSourceAudit:structuredClone(result.resource.resourceOutputSourceAudit),selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:result.limitations};
  const ev=legacy.legacy.legacy.legacy.evidence;
  if(!ev)return {...base,resourceCandidates:[],strategyCandidates:[]};
  const selected=setKey(legacy.activeLayers),lookup=frames=>frames[query.frameIndex].scenarios.find(s=>setKey(s.activeLayers)===selected);
@@ -139,6 +141,28 @@ export function selectClassicalStrategyEvidence(result,query){
  }
  for(const c of strategyCandidates){
  const routes=new Map((legacy.canonicalCandidates.find(x=>x.candidateId===c.candidateId)?.routes??[]).map(r=>[r.id,r]));
+ if(c.foodFormation){
+ for(const row of c.foodFormation.wealthSupport){
+ const route=routes.get(row.routeId);
+ if(route?.ruleId!=='food-wealth'||route.roles.target!==row.food.actorId||route.roles.helper!==row.wealth.participant.actorId)throw Error('classical strategy food wealth route missing');
+ check(row.food);
+ check(row.wealth.participant);
+ for(const feed of row.exposedKilling)check(feed.killing);
+ }
+ for(const row of c.foodFormation.owlThreats){
+ const route=routes.get(row.routeId);
+ if(route?.ruleId!=='food-owl'||route.roles.target!==row.food.actorId||route.roles.obstacle!==row.owl.actorId)throw Error('classical strategy food owl route missing');
+ check(row.food);
+ check(row.owl);
+ for(const rescue of row.wealthRescues){
+ const r=routes.get(rescue.routeId);
+ if(r?.ruleId!=='food-wealth-rescue'||r.roles.helper!==rescue.wealth.participant.actorId||!r.threatRouteIds.includes(row.routeId))throw Error('classical strategy food rescue route missing');
+ check(rescue.wealth.participant);
+ }
+ }
+ const pathIds=new Set(c.paths.map(p=>p.id));
+ if(c.foodFormation.killingAlternatives.some(a=>!pathIds.has(a.pathId)||a.visibleWealthActorIds.some(id=>!profiles.has(id))))throw Error('classical strategy food killing path missing');
+ }
  for(const a of c.paths){
  for(const p of a.participants)check(p);
  if(a.sharedDamage.some(x=>routes.get(x.routeId)?.kind!=='damage'))throw Error('classical strategy damage route missing');

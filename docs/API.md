@@ -484,6 +484,8 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 
 `officerUseReviews[].killingRegulation`은 같은 시나리오에 투간한 칠살별로 천간합의 상대 ID와 접촉 ID, 식상에서 칠살과 정관으로 향하는 극 방향을 반환합니다. 칠살이 관찰 범위에 없으면 빈 목록입니다. `actualKillingRestriction`과 `actualOfficerPreserved`는 유보 상태인 `null`입니다. [관살 합·제어 원전 대조](classical-judgment-quality-audit-v1.md#r1-06-인수격의-관살-동시-투간과-합제어)
 
+`analyzeClassicalStrategyJudgment`와 `selectClassicalStrategyEvidence`는 `foodFormationSourceAudit`로 식신격 문헌 근거를 제공합니다. 식신격 후보의 `foodFormation`에서 식신생재와 재성 통근, 편인에 대한 정확한 재성 구응, 같은 재성과 투간 칠살의 생 관계, 기존 살인·제살 경로를 조회합니다. 재성 통근의 관찰과 실제 구응·성패·취용은 구분합니다. [식신격 원전 대조](classical-judgment-quality-audit-v1.md#r2-01-식신생재탈식구응과-칠살-대안)
+
 아래 preview API는 `saju-kit/service`에서 가져옵니다. 함수마다 명시한 정책과 관례를 전달하며, 출처와 관찰 범위는 각 계약에서 확인할 수 있습니다.
 
 | 기능 | 조회할 수 있는 근거 | 계약 |

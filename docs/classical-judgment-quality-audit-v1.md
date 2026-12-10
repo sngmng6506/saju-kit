@@ -102,6 +102,17 @@
 
 경로 또는 작용은 같은 인성 성분에 묶습니다. 재성 운은 그 인성을 극하는 기존 작용에 연결된 천간을 사용합니다. 등록된 문맥의 보완·경계는 문헌의 방향을 나타냅니다. 실제 취용·경중·강약·운의 길흉은 유보합니다. 지지 운과 신왕지의 판정은 이 천간 관계 출력의 범위 밖입니다.
 
+## R2 식신격 문헌 근거 감사
+
+### R2-01 식신생재·탈식·구응과 칠살 대안
+
+| 원문 조건 | 근거와 API 적용 |
+| --- | --- |
+| 식신생재와 재성 통근 | 식신생재를 지원 경로로 다루며, 신강·식왕·재 투간과 재성의 뿌리를 명시합니다(A). 개두 문구의 財와 正財 이문은 B로 기록하고 정·편재의 기존 범위를 유지합니다. 경로에 배정된 재성의 투간과 비충 실질근을 관찰합니다. [논식신 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=76) · [평주본 전사](https://www.kaucim.ai/bazi/ziping-zhenquan/lun-shi-shen) |
+| 편인의 식신 제어와 재성 구응 | 식신이 편인을 만나는 파격 문맥, 재성이 투간해 이를 푸는 구응을 원문에서 확인했습니다(A). 정확히 같은 편인과 식신을 대상으로 하는 기존 구응 경로만 연결합니다. [성패 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=29) · [구응 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=30) · [논식신 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=77) |
+| 재성에서 칠살로 향하는 생 | 재성을 쓰면서 칠살이 투간하면 파격 문맥이 될 수 있습니다(A). 같은 재성의 생 방향을 반환하며, 식신의 사이 배치에 따른 작용 제한과 실제 파격은 유보합니다. [논식신 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=77) · [성패구응 전사](https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yong-shen-cheng-bai-jiu-ying) |
+| 재성을 쓰지 않는 살인·제살 검토 | 식신격이 재성을 쓰지 않고 살인으로 가는 조건과, 인성 없이 칠살이 드러나는 조건을 각각 기록한 원문 근거입니다(A). 기존 살인·제살 경로와 천간 재성 관찰을 연결하며 무재·기식·실제 취용은 유보합니다. [성패 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=28) · [논식신 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=76) |
+
 ## V55-1 기준선과 기존 실험
 
 기존 `test/fixtures/pattern-classical-v2.json` 81개 명조를 사용합니다. 67개 chapter-family 참고, 14개 제외, 13개 명시 sourceSelectedFamily, 23개 지원 성분 역할 관측입니다. 기존 개발에 사용된 자료이며 독립 평가셋이나 역사적 사건 예측 정답이 아닙니다. 문헌 출생일을 알 수 없으므로 사주팔자만 사용하는 원국 V10 정책과 성패 그래프를 재생하고, 사령·대운·세운을 임의로 구성하지 않습니다.
