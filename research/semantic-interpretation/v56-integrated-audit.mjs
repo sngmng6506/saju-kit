@@ -1,12 +1,15 @@
+import {createAbstentionAudit} from './v57-abstention-audit.mjs';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {getSaju} from '../../src/core/calendar.js';
 import {analyzeSelectiveRoleJudgment,selectSelectiveRoleEvidence,SELECTIVE_ROLE_JUDGMENT_VERSION} from 'saju-kit/service';
+const abstention=createAbstentionAudit();
 const c={charts:0,scenarios:0,originalWitnesses:0,originalGrounded:0,projectionAlternatives:0,contexts:0,chartsWithContexts:0,byMotif:{},uniqueContexts:0,linkedContexts:0,candidateLinks:0,nativeMembership:0,routeRefs:0,operationEdgeRefs:0,sharedRootRefs:0,purposeRefs:0,sharedSupplyContexts:0,nonmonotoneConditions:0,matchedChanges:0,newContexts:0,fullBytes:0,currentPacketBytes:0,analysisTimes:[],packetTimes:[]};
 for(let i=0;i<240;i++){
  const missing=i%8===0;let birth={y:1960+(i*17)%61,m:1+(i*7)%12,d:2+(i*11)%25,hh:missing?null:(i*5+3)%23,mm:missing?null:(i*13+7)%60};
  for(let shift=0;;shift++){try{getSaju(birth);break;}catch(e){if(!['time-required','clock-policy-open'].includes(e.code)||shift>=2)throw e;birth={...birth,d:birth.d+1};}}
  const start=performance.now(),r=analyzeSelectiveRoleJudgment({birth,birthBasis:'verified-chart',gender:i%2?'여':'남',targets:[{y:2025+i%4,m:1+(i*5)%12,d:3+(i*7)%25,hh:9,mm:17,timeBasis:'UTC+09:00'}],transitLayers:['daeun','seun','wolun','ilun'],policy:SELECTIVE_ROLE_JUDGMENT_VERSION});c.analysisTimes.push(performance.now()-start);c.fullBytes+=Buffer.byteLength(JSON.stringify(r));
+ abstention.observeChart(r);
  const f=r.frames[0],tr=r.transit.frames[0];if(tr.dependencies.length)c.chartsWithContexts++;c.uniqueContexts+=tr.dependencies.length;
  for(const d of tr.dependencies)for(const x of [...Object.values(d.restricted),...Object.values(d.preserved),d.distinctPreservedRoot])if(x.nonmonotone)c.nonmonotoneConditions++;
  for(const x of tr.layerComparisons){c.newContexts+=x.newContextIds.length;c.matchedChanges+=x.matched.filter(m=>!['unchanged-covered-context','scope-incomplete'].includes(m.preserved.state)).length;}
@@ -27,3 +30,7 @@ assert.equal(c.charts,240);assert.equal(c.scenarios,3528);assert.equal(c.origina
 const stats=xs=>{const a=xs.sort((a,b)=>a-b);return {medianMs:a[Math.floor(a.length/2)],p95Ms:a[Math.floor((a.length-1)*.95)]};};
 const {analysisTimes,packetTimes,...rest}=c;
 console.log('V56_INTEGRATED_AUDIT '+JSON.stringify({...rest,analysis:stats(analysisTimes),selection:stats(packetTimes),scope:'same-synthetic-panel-not-expert-gold'}));
+
+const diagnosis=abstention.summary();
+assert.equal(diagnosis.charts,240);assert.equal(diagnosis.all.scenarios,3528);assert.equal(diagnosis.all.witnesses,23654);assert.equal(diagnosis.all.groundedOriginal,8508);assert.equal(diagnosis.all.groundedAlternativeOnly,1396);assert.equal(diagnosis.current.scenarios,240);assert.equal(Object.values(diagnosis.all.nextReview).reduce((a,b)=>a+b,0),diagnosis.all.witnesses);assert.equal(Object.values(diagnosis.all.candidatePrimary).reduce((a,b)=>a+b,0),diagnosis.all.candidateRows);
+console.log('V57_ABSTENTION_AUDIT '+JSON.stringify(diagnosis));

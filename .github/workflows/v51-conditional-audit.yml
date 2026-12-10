@@ -18,6 +18,8 @@ on:
       - 'research/semantic-interpretation/v55-multi-family-replay.mjs'
       - 'research/semantic-interpretation/v56-selective-role-replay.mjs'
       - 'research/semantic-interpretation/v56-integrated-audit.mjs'
+      - 'research/semantic-interpretation/v57-abstention-audit.mjs'
+      - 'research/semantic-interpretation/v57-abstention-audit.test.mjs'
       - '.github/workflows/v51-conditional-audit.yml'
   workflow_dispatch:
 permissions:
@@ -54,3 +56,5 @@ jobs:
       - run: node research/semantic-interpretation/v56-selective-role-replay.mjs
 
       - run: node research/semantic-interpretation/v56-integrated-audit.mjs
+
+      - run: node --test research/semantic-interpretation/v57-abstention-audit.test.mjs
