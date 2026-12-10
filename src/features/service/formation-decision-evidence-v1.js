@@ -1,3 +1,4 @@
+import {reviewBalanceBranch} from '../pattern/formation-balance-compatibility.js';
 import {reviewRootDependencies,analyzeSupplyPressureChain,reviewOpposingSupplyContacts,reviewSelectiveAvailability,reviewRootExclusionScenario,compareSupplyFormationHypotheses} from '../pattern/formation-supply-scenarios.js';
 import {buildConditionalFormation,evaluateConditionalFormation} from '../pattern/conditional-formation.js';
 import {minimalFormationConditions,reviewCertificateInteractions} from '../pattern/minimal-formation-conditions.js';
@@ -189,4 +190,21 @@ export function projectFormationSupplyReview(packet,query){
  if(query.excludedActorId!==undefined&&!actorIds.has(query.excludedActorId)||query.excludedRootId!==undefined&&!rootIds.has(query.excludedRootId))throw bad();
  const routes=grounded.map((r,j)=>({routeId:r.routeId,kind:r.kind,sources:r.sources,singleRootCuts:r.singleRootCuts,rooted:{pressureFree:rooted.routes[j].pressureFree,chainReachable:rooted.routes[j].chainReachable},allVisible:{pressureFree:allVisible.routes[j].pressureFree,chainReachable:allVisible.routes[j].chainReachable},actualEffect:null}));
  return structuredClone({...base,review:{comparison,routes,opposing,actorExclusion:query.excludedActorId===undefined?null:reviewSelectiveAvailability(decision.formula,grounded,query.excludedActorId),rootExclusion:query.excludedRootId===undefined?null:reviewRootExclusionScenario(decision.formula,grounded,query.excludedRootId),actualFormation:null}});
+}
+
+export const FORMATION_BALANCE_REVIEW_VERSION='formation-balance-review-v1-preview';
+export function projectFormationBalanceReview(packet,query){
+ if(!query||typeof query!=='object'||Array.isArray(query)||query.policy!==FORMATION_BALANCE_REVIEW_VERSION||Object.keys(query).some(k=>!['policy','candidateId','assumptions'].includes(k)))throw bad();
+ const decision=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
+ const base={version:FORMATION_BALANCE_REVIEW_VERSION,status:decision.status,state:decision.state,candidateId:decision.candidateId,target:decision.target,activeLayers:decision.activeLayers,missingLayers:decision.missingLayers,completeHour:decision.completeHour,assumptions:decision.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualUsefulElement:null,limitations:['natal-balance-hypotheses-kept-separate','membership-not-effective-benefit','outside-membership-not-unfavorable','grounded-designated-role-references-only','completion-counts-not-probabilities','logical-compatibility-not-joint-physical-feasibility','no-method-precedence']};
+ if(!decision.formula||!decision.certificate.scopeComplete)return structuredClone({...base,review:null});
+ const c=packet.canonicalCandidates.find(x=>x.candidateId===decision.candidateId),m=packet.methodCandidates.find(x=>x.candidateId===decision.candidateId);
+ if(!c||!m)throw Error('balance review candidate missing');
+ const grounded=c.routes.filter(r=>r.grounded).map(r=>r.id),a=new Map(decision.assumptions.map(r=>[r.routeId,r.effective]));
+ const strength=packet.legacy.legacy.legacy.objectives?.strengthPremises?.strength??null;
+ const branches=m.branches.filter(b=>b.assumedDirection!==null).map(b=>reviewBalanceBranch(decision.formula,b,grounded,a));
+ const directions=branches.map(b=>b.assumedDirection);
+ if(new Set(directions).size!==directions.length)throw Error('duplicate balance hypothesis');
+ const agreement=branches.length<2?'not-comparable':JSON.stringify(branches[0].partition.positiveIds.slice().sort())===JSON.stringify(branches[1].partition.positiveIds.slice().sort())&&JSON.stringify(branches[0].partition.damageIds.slice().sort())===JSON.stringify(branches[1].partition.damageIds.slice().sort())?'same-covered-role-sets':'different-covered-role-sets';
+ return structuredClone({...base,review:{strength,branches,agreement,actualConflict:null}});
 }
