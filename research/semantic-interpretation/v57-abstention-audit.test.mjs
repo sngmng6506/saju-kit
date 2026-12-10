@@ -19,3 +19,8 @@ test('candidate triage never promotes absence or selects a pattern',()=>{
  const r=diagnoseCandidate({...c,supportRouteIds:['s'],coveredGroundedThreatIds:['d']},m,true);
  assert.equal(r.primary,'rescue-effect-review');assert.equal(r.actualSelection,null);
 });
+
+test('visible-only source has no projection alternative and remains a valid observation',()=>{
+ const r=diagnoseOriginalWitness({...w,state:'direct-root-route',edges:[{kind:'generate',sourceBasis:'direct-root-observed',targetBasis:'direct-root-observed'}]},null,true);
+ assert.equal(r.projectionCovered,false);assert.equal(r.projectionGrounded,false);assert.equal(r.basis,true);assert.equal(r.nextReview,'classical-effect-conditions');assert.ok(!r.blockers.includes('no-joint-exact-projection-observed'));
+});

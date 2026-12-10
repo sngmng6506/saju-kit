@@ -1,3 +1,4 @@
+import {joinProjectionDomain} from './v57-projection-domain.mjs';
 // V57-2: evaluate explicit observation predicates, not the efficacy
 // of their classical parent conditions. Unknown and absence are distinct.
 import {elementRelation} from '../../src/core/elements.js';
@@ -54,22 +55,20 @@ export function createClassicalConditionAudit(){
  for(const f of cap.frames){
  const raw=cap.v2.review.pattern.frames[f.index],action=cap.v2.review.action.frames[f.index];
  for(const [j,s] of f.scenarios.entries()){
- const hidden=v3.hidden.frames[f.index].scenarios[j],as=action.scenarios[j];
- if(key(as.activeLayers)!==key(s.activeLayers)||key(hidden.activeLayers)!==key(s.activeLayers))throw Error('condition audit scope mismatch');
+ const hidden=v3.hidden.frames[f.index].scenarios[j],access=v3.hidden.transit.access.frames[f.index].scenarios[j],as=action.scenarios[j];
+ if(key(as.activeLayers)!==key(s.activeLayers)||key(hidden.activeLayers)!==key(s.activeLayers)||key(access.activeLayers)!==key(s.activeLayers))throw Error('condition audit scope mismatch');
  const scope={complete:s.completeScope,profiles:s.profiles,rootRows:as.rows,contacts:action.contacts.filter(c=>c.requiredTransitLayers.every(l=>s.activeLayers.includes(l)))};
  for(const c of s.candidates){
  const rc=raw.candidates.find(x=>x.candidateId===c.candidateId),pc=hidden.candidates.find(x=>x.candidateId===c.candidateId);
  if(!rc||!pc)throw Error('condition audit candidate missing');
- const rawIndex=new Map(rc.rules.flatMap(r=>r.witnesses.map(w=>[key([r.ruleId,w.id]),w]))),prIndex=new Map(pc.witnesses.map(w=>[key([w.ruleId,w.witnessId]),w]));
- for(const w of c.witnesses){
- const id=key([w.ruleId,w.witnessId]),rw=rawIndex.get(id),pw=prIndex.get(id);
- if(!rw||!pw)throw Error('condition audit witness missing');
+ for(const {original:w,raw:rw,projected:pw} of joinProjectionDomain(c,pc,rc,access.hidden)){
+ const id=key([w.ruleId,w.witnessId]);
  for(const condition of unique(w.unresolvedClassicalConditions)){
  const r=observeClassicalCondition(condition,w.ruleId,rw.roles,scope);
  if(!r)continue;
  add(original,r);if(j===f.scenarios.length-1)add(currentOriginal,r);
  origKeys.add(key([f.index,c.candidateId,id,condition]));seen.add(condition);
- for(const a of pw.alternatives){
+ for(const a of pw?.alternatives??[]){
  const p=observeClassicalCondition(condition,w.ruleId,a.roles,scope);
  if(!p)throw Error('condition audit projected mapping missing');
  add(projected,p);if(j===f.scenarios.length-1)add(currentProjected,p);

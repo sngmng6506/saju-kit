@@ -33,7 +33,7 @@ const {analysisTimes,packetTimes,...rest}=c;
 console.log('V56_INTEGRATED_AUDIT '+JSON.stringify({...rest,analysis:stats(analysisTimes),selection:stats(packetTimes),scope:'same-synthetic-panel-not-expert-gold'}));
 
 const diagnosis=abstention.summary();
-assert.equal(diagnosis.charts,240);assert.equal(diagnosis.all.scenarios,3528);assert.equal(diagnosis.all.witnesses,23654);assert.equal(diagnosis.all.groundedOriginal,8508);assert.equal(diagnosis.all.groundedAlternativeOnly,1396);assert.equal(diagnosis.current.scenarios,240);assert.equal(Object.values(diagnosis.all.nextReview).reduce((a,b)=>a+b,0),diagnosis.all.witnesses);assert.equal(Object.values(diagnosis.all.candidatePrimary).reduce((a,b)=>a+b,0),diagnosis.all.candidateRows);
+assert.equal(diagnosis.charts,240);assert.equal(diagnosis.all.scenarios,3528);assert.equal(diagnosis.all.witnesses,23654);assert.equal(diagnosis.all.hiddenWitnesses,13260);assert.equal(diagnosis.all.visibleOnlyWitnesses,10394);assert.equal(diagnosis.all.groundedOriginal,8508);assert.equal(diagnosis.all.groundedAlternativeOnly,1396);assert.equal(diagnosis.current.scenarios,240);assert.equal(Object.values(diagnosis.all.nextReview).reduce((a,b)=>a+b,0),diagnosis.all.witnesses);assert.equal(Object.values(diagnosis.all.candidatePrimary).reduce((a,b)=>a+b,0),diagnosis.all.candidateRows);
 console.log('V57_ABSTENTION_AUDIT '+JSON.stringify(diagnosis));
 
 const conditionSummary=conditionAudit.summary();
