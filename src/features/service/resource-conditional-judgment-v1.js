@@ -2,6 +2,7 @@ import {analyzeConditionalJudgmentV4,CONDITIONAL_JUDGMENT_V4_VERSION} from './co
 import {elementRelation} from '../../core/elements.js';
 import {SajuError} from '../../core/error.js';
 import {resourceKillingContexts,resourceKillingSourceAudit,resourceOfficerSourceAudit,resourceOutputCombinationSourceAudit,resourceOutputSourceAudit,resourceWealthSourceAudit} from '../pattern/resource-wealth-source-audit.js';
+import {groupResourceTransitActors,resourceTransitSourceAudit,reviewResourceTransitClauses} from '../pattern/resource-transit-clauses.js';
 export const RESOURCE_CONDITIONAL_JUDGMENT_VERSION='resource-conditional-judgment-v1-preview';
 const key=JSON.stringify,unique=xs=>[...new Set(xs)];
 const source='https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yin-shou';
@@ -58,6 +59,7 @@ export function analyzeResourceConditionalJudgment(input){
  };
  const visibleActors=[...actors.values()].filter(a=>a.layer==='visible'&&profiles.has(a.id));
  const output=visibleActors.filter(a=>outputGods.includes(a.tenGod));
+ const arrivingRoles=groupResourceTransitActors(visibleActors);
  const visibleResources=visibleActors.filter(a=>['정인','편인'].includes(a.tenGod));
  const visibleKilling=visibleActors.filter(a=>a.tenGod==='편관');
  const killingCombinations=new Map(visibleKilling.map(killing=>{
@@ -244,9 +246,23 @@ export function analyzeResourceConditionalJudgment(input){
    actualFavorability:null,
   }];
  });
- return {candidateId:c.candidateId,actions,outputPathActorIds,wealthOutputReviews,killingSupplyReviews,officerUseReviews,wealthTransitReviews,outputTransitReviews,actualFormation:null,actualDamage:null,actualUsefulElement:null};
+ const transitClauseReviews=arrivingRoles.length?native.anchorIds.flatMap(resourceActorId=>{
+  const matchingActions=actions.filter(a=>a.roles.resource===resourceActorId);
+  const natalActionIds=kind=>matchingActions.filter(a=>a.kind===kind&&actors.get(a.roles[kind]).scope==='natal'&&
+   (kind==='output'||natalRoutes.some(r=>r.id===a.originalRouteId))).map(a=>a.id);
+  const supportIds=kind=>natalSupportRoutes.filter(r=>r.ruleId===kind&&r.roles.target===resourceActorId).map(r=>r.id);
+  const natalEvidence={
+   output:{role:'output',actionIds:natalActionIds('output'),routeIds:[]},
+   wealth:{role:'wealth',actionIds:natalActionIds('wealth'),routeIds:[]},
+   officer:{role:'officer',actionIds:[],routeIds:supportIds('resource-officer')},
+   killing:{role:'killing',actionIds:[],routeIds:supportIds('resource-killing')},
+  };
+  const transitWealthIds=new Set(matchingActions.filter(a=>a.kind==='wealth').map(a=>a.roles.wealth));
+  return reviewResourceTransitClauses(resourceActorId,natalEvidence,arrivingRoles.filter(a=>a.role!=='wealth'||transitWealthIds.has(a.actorId)));
+ }):[];
+ return {candidateId:c.candidateId,actions,outputPathActorIds,wealthOutputReviews,killingSupplyReviews,officerUseReviews,wealthTransitReviews,outputTransitReviews,transitClauseReviews,actualFormation:null,actualDamage:null,actualUsefulElement:null};
  });
  return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
  }),actualOutcome:null}));
- return {version:RESOURCE_CONDITIONAL_JUDGMENT_VERSION,status:base.status,completeHour:base.completeHour,base,source,resourceWealthSourceAudit:structuredClone(resourceWealthSourceAudit),resourceKillingSourceAudit:structuredClone(resourceKillingSourceAudit),resourceOfficerSourceAudit:structuredClone(resourceOfficerSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(resourceOutputCombinationSourceAudit),resourceOutputSourceAudit:structuredClone(resourceOutputSourceAudit),natalDirection:direction,frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['ordinary-chart-natal-direction-hypothesis-not-transit-strength','same-action-two-conditional-readings-not-two-votes','resource-magnitude-unresolved','literal-output-path-not-grounded-efficacy','original-threat-and-rescue-preserved','fixed-natal-anchors','no-final-useful-element']};
+ return {version:RESOURCE_CONDITIONAL_JUDGMENT_VERSION,status:base.status,completeHour:base.completeHour,base,source,resourceWealthSourceAudit:structuredClone(resourceWealthSourceAudit),resourceTransitSourceAudit:structuredClone(resourceTransitSourceAudit),resourceKillingSourceAudit:structuredClone(resourceKillingSourceAudit),resourceOfficerSourceAudit:structuredClone(resourceOfficerSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(resourceOutputCombinationSourceAudit),resourceOutputSourceAudit:structuredClone(resourceOutputSourceAudit),natalDirection:direction,frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['ordinary-chart-natal-direction-hypothesis-not-transit-strength','same-action-two-conditional-readings-not-two-votes','resource-magnitude-unresolved','literal-output-path-not-grounded-efficacy','original-threat-and-rescue-preserved','fixed-natal-anchors','no-final-useful-element']};
 }

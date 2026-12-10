@@ -58,7 +58,7 @@ export function analyzeClassicalStrategyJudgment(input){
 export function selectClassicalStrategyEvidence(result,query){
  if(result?.version!==CLASSICAL_STRATEGY_JUDGMENT_VERSION)throw bad();
  const legacy=selectConditionalJudgmentEvidenceV4(result.resource.base,query);
- const base={version:CLASSICAL_STRATEGY_JUDGMENT_VERSION,status:legacy.status,analysisStatus:result.status,completeHour:result.completeHour,target:legacy.target,activeLayers:legacy.activeLayers,legacy,natalDirection:result.resource.natalDirection,resourceWealthSourceAudit:structuredClone(result.resource.resourceWealthSourceAudit),resourceKillingSourceAudit:structuredClone(result.resource.resourceKillingSourceAudit),resourceOfficerSourceAudit:structuredClone(result.resource.resourceOfficerSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(result.resource.resourceOutputCombinationSourceAudit),resourceOutputSourceAudit:structuredClone(result.resource.resourceOutputSourceAudit),selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:result.limitations};
+ const base={version:CLASSICAL_STRATEGY_JUDGMENT_VERSION,status:legacy.status,analysisStatus:result.status,completeHour:result.completeHour,target:legacy.target,activeLayers:legacy.activeLayers,legacy,natalDirection:result.resource.natalDirection,resourceWealthSourceAudit:structuredClone(result.resource.resourceWealthSourceAudit),resourceTransitSourceAudit:structuredClone(result.resource.resourceTransitSourceAudit),resourceKillingSourceAudit:structuredClone(result.resource.resourceKillingSourceAudit),resourceOfficerSourceAudit:structuredClone(result.resource.resourceOfficerSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(result.resource.resourceOutputCombinationSourceAudit),resourceOutputSourceAudit:structuredClone(result.resource.resourceOutputSourceAudit),selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:result.limitations};
  const ev=legacy.legacy.legacy.legacy.evidence;
  if(!ev)return {...base,resourceCandidates:[],strategyCandidates:[]};
  const selected=setKey(legacy.activeLayers),lookup=frames=>frames[query.frameIndex].scenarios.find(s=>setKey(s.activeLayers)===selected);
@@ -79,6 +79,13 @@ export function selectClassicalStrategyEvidence(result,query){
  for(const p of a.participants)check(p);
  if(a.originalRouteId!==null&&routes.get(a.originalRouteId)?.ruleId!=='resource-wealth')throw Error('classical strategy resource route missing');
  if(a.groundedRescueRouteIds.some(id=>!routes.get(id)?.grounded))throw Error('classical strategy resource rescue missing');
+ }
+ for(const review of c.transitClauseReviews??[]){
+ for(const evidence of review.natalEvidence){
+ if(evidence.actionIds.some(id=>resourceActions.get(id)?.roles.resource!==review.resourceActorId)||
+ evidence.routeIds.some(id=>routes.get(id)?.roles.target!==review.resourceActorId))throw Error('classical strategy resource natal transit context missing');
+ }
+ if(review.arrivalGroups.flat().some(a=>!legacy.activeLayers.includes(a.transitLayer)||!profiles.has(a.actorId)))throw Error('classical strategy resource arriving transit context missing');
  }
  for(const review of c.outputTransitReviews??[]){
  const output=resourceActions.get(review.outputActionId);

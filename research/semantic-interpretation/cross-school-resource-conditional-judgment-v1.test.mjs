@@ -383,6 +383,70 @@ test('officer output transit distinguishes observed natal output, its absence, a
  assert.equal(review.actualFavorability,null);
  }
 });
+test('all resource transit readings use same-anchor natal and active arrival evidence',()=>{
+ const births=[
+  {y:1962,m:7,d:11,hh:0,mm:0}, {y:1960,m:7,d:12,hh:20,mm:0},
+  {y:1973,m:12,d:25,hh:10,mm:0}, {y:1974,m:12,d:9,hh:11,mm:0},
+  {y:1987,m:4,d:22,hh:1,mm:0}, {y:1941,m:12,d:12,hh:2,mm:0},
+ ];
+ const seen=new Set();
+ for(const birth of births){
+ const result=analyzeResourceConditionalJudgment({...opts,birth});
+ const claims=new Map(result.resourceTransitSourceAudit.claims.map(x=>[x.id,x]));
+ assert.equal(claims.get('resource-transit-using-output').evidenceGrade,'B');
+ assert.equal(claims.get('resource-transit-officer-killing-mixed').evidenceGrade,'A');
+ assert.deepEqual(claims.get('resource-transit-existing-wealth').readings.map(x=>x.text),['印多遇財','印多遇財','印綬遇財']);
+ const raw=result.base.synthesis.comparison.interaction.synthesis.frames[0].scenarios;
+ const frame=result.frames[0];
+ const nativeIndex=frame.scenarios.findIndex(s=>s.activeLayers.length===0);
+ const native=frame.scenarios[nativeIndex];
+ assert.ok(native.candidates.every(c=>!c.transitClauseReviews.length));
+ for(const s of frame.scenarios)for(const c of s.candidates)for(const review of c.transitClauseReviews){
+ seen.add(review.id);
+ assert.ok(review.claimIds.length&&review.claimIds.every(id=>claims.has(id)));
+ assert.ok(review.conditions.every(x=>x.state==='unresolved'));
+ assert.equal(review.actualFavorability,null);
+ for(const e of review.natalEvidence){
+ const routes=raw[nativeIndex].candidates.find(x=>x.candidateId===c.candidateId).routes;
+ const actions=native.candidates.find(x=>x.candidateId===c.candidateId).actions;
+ assert.ok(e.actionIds.length||e.routeIds.length);
+ for(const id of e.actionIds){
+ const action=actions.find(a=>a.id===id);
+ assert.equal(action.kind,e.role);
+ assert.equal(action.roles.resource,review.resourceActorId);
+ }
+ for(const id of e.routeIds){
+ const route=routes.find(r=>r.id===id);
+ assert.equal(route.ruleId,'resource-'+e.role);
+ assert.equal(route.roles.target,review.resourceActorId);
+ }
+ }
+ for(const group of review.arrivalGroups){
+ assert.ok(group.length);
+ for(const a of group){
+ assert.ok(s.activeLayers.includes(a.transitLayer));
+ if(a.role==='wealth')assert.ok(c.actions.some(x=>x.kind==='wealth'&&x.roles.wealth===a.actorId&&x.roles.resource===review.resourceActorId));
+ }
+ }
+ }
+ if(birth.y===1962){
+ const mixedId='mixed-officer-and-killing-with-authority-and-wealth';
+ const scenario=layers=>frame.scenarios.find(s=>s.activeLayers.length===layers.length&&layers.every(layer=>s.activeLayers.includes(layer)));
+ for(const layer of ['seun','wolun'])assert.ok(scenario([layer]).candidates.every(c=>c.transitClauseReviews.every(x=>x.id!==mixedId)));
+ const mixed=scenario(['seun','wolun']).candidates.flatMap(c=>c.transitClauseReviews).find(x=>x.id===mixedId);
+ assert.deepEqual(mixed.arrivalGroups.map(xs=>xs.map(x=>x.role)),[['killing'],['wealth']]);
+ const readings=scenario(['wolun']).candidates.flatMap(c=>c.transitClauseReviews);
+ assert.equal(readings.find(x=>x.id==='output-use-with-wealth').reading,'support');
+ assert.equal(readings.find(x=>x.id==='light-resource-output-use-with-wealth').reading,'caution');
+ }
+ }
+ assert.deepEqual([...seen].sort(),[
+  'heavy-resource-wealth-moderation','killing-and-output-with-officer-or-wealth','killing-and-output-with-resource-or-output',
+  'killing-use-with-output','light-resource-output-use-with-wealth','mixed-officer-and-killing-with-authority-and-wealth',
+  'mixed-officer-and-killing-with-output','output-use-with-killing','output-use-with-officer','output-use-with-output',
+  'output-use-with-wealth','wealth-context-with-peer-officer-or-resource','wealth-context-with-wealth',
+ ]);
+});
 test('restricted chart does not generate resource readings',()=>{
  const r=analyzeResourceConditionalJudgment({...opts,birthBasis:'provisional-chart',birth:{y:1990,m:3,d:15,hh:12,mm:0}});
  assert.equal(r.status,'restricted');assert.deepEqual(r.frames[0].scenarios,[]);
