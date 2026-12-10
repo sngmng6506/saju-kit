@@ -11,7 +11,7 @@ test('opposite resource objectives preserve unresolved magnitude and actual role
 });
 const opts={birthBasis:'verified-chart',targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun','wolun','ilun'],policy:RESOURCE_CONDITIONAL_JUDGMENT_VERSION};
 test('36 charts: one wealth action with exact original threat and two conditional readings',()=>{
- let wealth=0,output=0,hidden=0,arrival=0,matched=0,combined=0,otherPartner=0,mergedOutputPaths=0,killingReviews=0,killingWithOutput=0,killingWithoutOutput=0,officerReviews=0,officerWithKilling=0,officerWithOutput=0,officerWithoutOutput=0,regulationPairs=0,combinedKilling=0,controlledBoth=0,wealthInterference=0,peerRescueLinks=0,peerKillingContacts=0,wealthOutputPairs=0,foodCombinationPairs=0,wealthOfficerTransit=0,wealthKillingTransit=0,mixedWealthTransit=0;
+ let wealth=0,output=0,hidden=0,arrival=0,matched=0,combined=0,otherPartner=0,mergedOutputPaths=0,killingReviews=0,killingWithOutput=0,killingWithoutOutput=0,officerReviews=0,officerWithKilling=0,officerWithOutput=0,officerWithoutOutput=0,regulationPairs=0,combinedKilling=0,controlledBoth=0,wealthInterference=0,peerRescueLinks=0,peerKillingContacts=0,wealthOutputPairs=0,foodCombinationPairs=0,wealthOfficerTransit=0,wealthKillingTransit=0,mixedWealthTransit=0,officerOutputTransit=0,officerWithNatalOutput=0,officerWithoutNatalOutput=0;
  for(let i=0;i<36;i++){
  const r=analyzeResourceConditionalJudgment({...opts,birth:{y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0}});
  const claims=new Map(r.resourceWealthSourceAudit.claims.map(row=>[row.id,row]));
@@ -45,6 +45,10 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  assert.equal(officerClaims.get('R03-officer-purity').editionStatus,'variant-unresolved');
  assert.deepEqual(officerClaims.get('R03-officer-purity').readings.map(x=>x.text),['官星清雜','官星清純']);
  assert.equal(officerClaims.get('R03-officer-use-commentary').evidenceGrade,'C');
+ assert.equal(officerClaims.get('resource-transit-output-exposed-officer').evidenceGrade,'A');
+ const officerOutputVariant=officerClaims.get('resource-transit-output-officer-with-natal-output');
+ assert.equal(officerOutputVariant.editionStatus,'variant-unresolved');
+ assert.deepEqual(officerOutputVariant.readings.map(x=>[x.text,x.contextStatus]),[['傷食亦美','passage-gap'],['傷食為害','context-attested']]);
  const can=r.base.synthesis.comparison.interaction.synthesis;
  for(const [j,s] of r.frames[0].scenarios.entries()){
  const old=can.frames[0].scenarios[j];
@@ -64,6 +68,45 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  assert.equal(new Set(c.actions.map(a=>a.id)).size,c.actions.length);
  const outputPaths=c.actions.filter(a=>a.kind==='output');
  const natal=can.frames[0].scenarios.find(x=>x.activeLayers.length===0).candidates.find(x=>x.candidateId===c.candidateId);
+ const activeNatalOfficers=natal.routes.filter(route=>route.kind==='support'&&route.ruleId==='resource-officer'&&before.routes.some(x=>x.id===route.id));
+ const expectedOutputTransit=outputPaths.flatMap(a=>{
+ const output=activeVisible.find(x=>x.id===a.roles.output);
+ const routes=activeNatalOfficers.filter(x=>x.roles.target===a.roles.resource);
+ return output.scope==='transit'&&routes.length?[[a,output,routes]]:[];
+ });
+ assert.deepEqual(c.outputTransitReviews.map(x=>x.outputActionId),expectedOutputTransit.map(([a])=>a.id));
+ for(const [i,review] of c.outputTransitReviews.entries()){
+ const [action,output,routes]=expectedOutputTransit[i];
+ const resource=action.roles.resource;
+ assert.equal(review.outputActorId,output.id);
+ assert.equal(review.resourceActorId,resource);
+ assert.equal(review.transitLayer,output.transitLayer);
+ assert.ok(s.activeLayers.includes(review.transitLayer));
+ assert.deepEqual(review.resourceToOutput,{fromActorId:resource,toActorId:output.id,kind:'control',actualEffect:null});
+ const nativeOutputPaths=outputPaths.filter(x=>x.roles.resource===resource&&activeVisible.find(a=>a.id===x.roles.output).scope==='natal');
+ assert.deepEqual(review.natalOutputActionIds,nativeOutputPaths.map(x=>x.id));
+ assert.equal(review.natalOutputObserved,nativeOutputPaths.length?true:r.completeHour?false:null);
+ assert.deepEqual(review.officerContexts.map(x=>x.supportRouteId),routes.map(x=>x.id));
+ for(const [index,context] of review.officerContexts.entries()){
+ const route=routes[index];
+ assert.equal(context.officerActorId,route.roles.helper);
+ assert.equal(context.natalGroundingBasis,route.groundingBasis);
+ assert.equal(context.exposedOfficerContext.claimId,'resource-transit-output-exposed-officer');
+ assert.ok(context.exposedOfficerContext.conditions.every(x=>x.state==='unresolved'));
+ assert.deepEqual(context.outputToOfficer,{fromActorId:output.id,toActorId:route.roles.helper,kind:'control',actualEffect:null});
+ assert.equal(context.actualEffect,null);
+ if(nativeOutputPaths.length){
+ assert.deepEqual(context.officerWithNatalOutputContext.claimIds,['resource-transit-output-officer-with-natal-output','resource-transit-output-officer-protection-commentary']);
+ assert.ok(context.officerWithNatalOutputContext.conditions.every(x=>x.state==='unresolved'));
+ officerWithNatalOutput++;
+ }else{
+ assert.equal(context.officerWithNatalOutputContext,null);
+ officerWithoutNatalOutput++;
+ }
+ }
+ assert.equal(review.actualFavorability,null);
+ officerOutputTransit++;
+ }
  const expectedTransit=c.actions.filter(a=>a.kind==='wealth'&&activeVisible.some(x=>x.id===a.roles.wealth&&x.scope==='transit')).flatMap(a=>{
  const supported=natal.routes.filter(route=>route.kind==='support'&&['resource-officer','resource-killing'].includes(route.ruleId)&&
  route.roles.target===a.roles.resource&&before.routes.some(x=>x.id===route.id));
@@ -274,8 +317,8 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  }
  }
  }
- assert.ok(wealth>0&&output>0&&hidden>0&&arrival>0&&combined>0&&otherPartner>0&&mergedOutputPaths>0&&killingReviews>0&&killingWithOutput>0&&killingWithoutOutput>0&&officerWithKilling>0&&officerWithOutput>0&&officerWithoutOutput>0&&combinedKilling>0&&controlledBoth>0&&wealthInterference>0&&peerRescueLinks>0&&wealthOutputPairs>0&&wealthOfficerTransit>0&&wealthKillingTransit>0);
- console.log('V55_RESOURCE_CONDITIONAL '+JSON.stringify({wealth,output,hidden,arrival,matched,combined,otherPartner,mergedOutputPaths,killingReviews,killingWithOutput,killingWithoutOutput,officerReviews,officerWithKilling,officerWithOutput,officerWithoutOutput,regulationPairs,combinedKilling,controlledBoth,wealthInterference,peerRescueLinks,peerKillingContacts,wealthOutputPairs,foodCombinationPairs,wealthOfficerTransit,wealthKillingTransit,mixedWealthTransit}));
+ assert.ok(wealth>0&&output>0&&hidden>0&&arrival>0&&combined>0&&otherPartner>0&&mergedOutputPaths>0&&killingReviews>0&&killingWithOutput>0&&killingWithoutOutput>0&&officerWithKilling>0&&officerWithOutput>0&&officerWithoutOutput>0&&combinedKilling>0&&controlledBoth>0&&wealthInterference>0&&peerRescueLinks>0&&wealthOutputPairs>0&&wealthOfficerTransit>0&&wealthKillingTransit>0&&officerOutputTransit>0);
+ console.log('V55_RESOURCE_CONDITIONAL '+JSON.stringify({wealth,output,hidden,arrival,matched,combined,otherPartner,mergedOutputPaths,killingReviews,killingWithOutput,killingWithoutOutput,officerReviews,officerWithKilling,officerWithOutput,officerWithoutOutput,regulationPairs,combinedKilling,controlledBoth,wealthInterference,peerRescueLinks,peerKillingContacts,wealthOutputPairs,foodCombinationPairs,wealthOfficerTransit,wealthKillingTransit,mixedWealthTransit,officerOutputTransit,officerWithNatalOutput,officerWithoutNatalOutput}));
 });
 test('a peer that restrains wealth can separately contact the same killing stem',()=>{
  // A modern calendar input reproducing the four pillar stems and branches.
@@ -320,6 +363,25 @@ test('the same active wealth stem preserves both native officer and killing cont
   ['visible:month','conditional-officer-support'],['visible:hour','conditional-killing-and-resource-pressure'],
  ]);
  assert.equal(wealth.actualFavorability,null);
+});
+test('officer output transit distinguishes observed natal output, its absence, and missing hour',()=>{
+ const rows=[
+  {birth:{y:1979,m:1,d:16,hh:17,mm:0},year:2026,layer:'wolun',candidateId:'projected:신',state:true},
+  {birth:{y:1944,m:2,d:13,hh:4,mm:0},year:2028,layer:'seun',candidateId:'principal:갑',state:false},
+  {birth:{y:1951,m:4,d:14,hh:null,mm:null},year:2026,layer:'seun',candidateId:'storage:임',state:null},
+ ];
+ for(const {birth,year,layer,candidateId,state} of rows){
+ const targets=[{...opts.targets[0],y:year}];
+ const r=analyzeResourceConditionalJudgment({...opts,birth,targets,transitLayers:[layer]});
+ const scenario=r.frames[0].scenarios.find(s=>s.activeLayers.includes(layer));
+ const candidate=scenario.candidates.find(c=>c.candidateId===candidateId);
+ const review=candidate.outputTransitReviews.find(x=>x.outputActorId==='transit:'+layer+':visible');
+ assert.ok(review);
+ assert.equal(review.natalOutputObserved,state);
+ assert.equal(review.natalOutputActionIds.length>0,state===true);
+ assert.ok(review.officerContexts.every(x=>(x.officerWithNatalOutputContext!==null)===(state===true)));
+ assert.equal(review.actualFavorability,null);
+ }
 });
 test('restricted chart does not generate resource readings',()=>{
  const r=analyzeResourceConditionalJudgment({...opts,birthBasis:'provisional-chart',birth:{y:1990,m:3,d:15,hh:12,mm:0}});

@@ -80,6 +80,19 @@ export function selectClassicalStrategyEvidence(result,query){
  if(a.originalRouteId!==null&&routes.get(a.originalRouteId)?.ruleId!=='resource-wealth')throw Error('classical strategy resource route missing');
  if(a.groundedRescueRouteIds.some(id=>!routes.get(id)?.grounded))throw Error('classical strategy resource rescue missing');
  }
+ for(const review of c.outputTransitReviews??[]){
+ const output=resourceActions.get(review.outputActionId);
+ if(output?.kind!=='output'||output.roles.output!==review.outputActorId||output.roles.resource!==review.resourceActorId||
+ !legacy.activeLayers.includes(review.transitLayer)||review.natalOutputActionIds.some(id=>{
+ const action=resourceActions.get(id);
+ return action?.kind!=='output'||action.roles.resource!==review.resourceActorId||profiles.get(action.roles.output)?.scope!=='natal';
+ }))throw Error('classical strategy resource transit output evidence missing');
+ for(const context of review.officerContexts){
+ const route=routes.get(context.supportRouteId);
+ if(route?.ruleId!=='resource-officer'||route.kind!=='support'||route.roles.helper!==context.officerActorId||
+ route.roles.target!==review.resourceActorId)throw Error('classical strategy resource transit officer evidence missing');
+ }
+ }
  for(const review of c.wealthTransitReviews??[]){
  const wealth=resourceActions.get(review.wealthActionId);
  if(wealth?.kind!=='wealth'||wealth.roles.wealth!==review.wealthActorId||wealth.roles.resource!==review.resourceActorId||

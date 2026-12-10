@@ -218,7 +218,33 @@ export function analyzeResourceConditionalJudgment(input){
    wealthToResource:a.edges[0],contexts,actualFavorability:null,
   }]:[];
  });
- return {candidateId:c.candidateId,actions,outputPathActorIds,wealthOutputReviews,killingSupplyReviews,officerUseReviews,wealthTransitReviews,actualFormation:null,actualDamage:null,actualUsefulElement:null};
+ const outputPaths=actions.filter(a=>a.kind==='output');
+ const outputTransitReviews=outputPaths.filter(a=>actors.get(a.roles.output).scope==='transit').flatMap(a=>{
+  const {output,resource}=a.roles;
+  const officerRoutes=natalSupportRoutes.filter(r=>r.ruleId==='resource-officer'&&r.roles.target===resource);
+  if(!officerRoutes.length)return [];
+  const natalOutputActionIds=outputPaths.filter(path=>path.roles.resource===resource&&actors.get(path.roles.output).scope==='natal').map(path=>path.id);
+  return [{
+   outputActionId:a.id,outputActorId:output,resourceActorId:resource,transitLayer:actors.get(output).transitLayer,
+   natalOutputActionIds,natalOutputObserved:natalOutputActionIds.length>0?true:base.completeHour?false:null,
+   resourceToOutput:edge(resource,output,'control'),
+   officerContexts:officerRoutes.map(r=>({
+    supportRouteId:r.id,officerActorId:r.roles.helper,natalGroundingBasis:r.groundingBasis,
+    outputToOfficer:edge(output,r.roles.helper,'control'),
+    exposedOfficerContext:{
+     claimId:'resource-transit-output-exposed-officer',
+     conditions:['officer-in-use','resource-heavy','output-effect-resolved'].map(id=>({id,state:'unresolved'})),
+    },
+    officerWithNatalOutputContext:natalOutputActionIds.length?{
+     claimIds:['resource-transit-output-officer-with-natal-output','resource-transit-output-officer-protection-commentary'],
+     conditions:['officer-in-use','resource-protection-effective','output-effect-resolved'].map(id=>({id,state:'unresolved'})),
+    }:null,
+    actualEffect:null,
+   })),
+   actualFavorability:null,
+  }];
+ });
+ return {candidateId:c.candidateId,actions,outputPathActorIds,wealthOutputReviews,killingSupplyReviews,officerUseReviews,wealthTransitReviews,outputTransitReviews,actualFormation:null,actualDamage:null,actualUsefulElement:null};
  });
  return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
  }),actualOutcome:null}));

@@ -476,6 +476,8 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 
 후보의 `wealthTransitReviews`에서는 활성 운의 재성 천간과 같은 인성을 대상으로 하는 원국 정관생인·칠살생인 경로를 조회합니다. 재성의 생·극 방향, 운 계층, 원국 경로의 근거 상태, 문헌별 조건이 담깁니다. 정관과 칠살 문맥이 모두 관찰되면 함께 반환하며 `actualFavorability`는 유보 상태입니다. [재성 운 원전 대조](classical-judgment-quality-audit-v1.md#r1-10-인수격-취운에서-재성-운의-두-문맥)
 
+후보의 `outputTransitReviews`는 활성 운의 천간 식상과 원국 정관생인 경로를 같은 인성 성분 기준으로 연결합니다. 원국 식상 경로가 있으면 해당 경로와 문헌 이문을 함께 조회할 수 있습니다. 출생 시간 미상에서 원국 천간 식상 경로가 관찰되지 않으면 `natalOutputObserved`는 `null`이며, 실제 운의 길흉도 유보합니다. [식상 운 원전 대조](classical-judgment-quality-audit-v1.md#r1-11-인수격-정관-문맥의-식상-운)
+
 `resourceOfficerSourceAudit`는 정관의 독립적 역할과 청순 이문, 식상 제어의 출처를 반환합니다. `officerUseReviews`는 인수격 후보의 기존 정관생인 경로와 같은 시나리오의 칠살 천간 ID를 제공합니다. `outputProtection`에는 같은 정관과 식상, 경로에 배정된 인성 사이의 극 방향이 담깁니다. 빈 목록은 관찰 범위의 천간에 해당 성분이 없음을 뜻합니다. 정관의 청순과 식상 제어 효력은 유보합니다. [정관 원전 대조](classical-judgment-quality-audit-v1.md#r1-05-인수격에서-정관의-역할과-식상-제어)
 
 `officerUseReviews[].killingRegulation`은 같은 시나리오에 투간한 칠살별로 천간합의 상대 ID와 접촉 ID, 식상에서 칠살과 정관으로 향하는 극 방향을 반환합니다. 칠살이 관찰 범위에 없으면 빈 목록입니다. `actualKillingRestriction`과 `actualOfficerPreserved`는 유보 상태인 `null`입니다. [관살 합·제어 원전 대조](classical-judgment-quality-audit-v1.md#r1-06-인수격의-관살-동시-투간과-합제어)

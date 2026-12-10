@@ -991,7 +991,7 @@ export interface ResourceKillingSupplyReview {
  }[];actualEffect:null;
 }
 export interface ResourceOfficerSourceAudit {
- schoolAgreement:'not-audited';claims:{id:string;evidenceGrade:'A'|'B'|'C';editionStatus:'concordant'|'variant-unresolved'|'not-applicable';claim:string;sources:string[];readings?:{source:string;text:string}[]}[];
+ schoolAgreement:'not-audited';claims:{id:string;evidenceGrade:'A'|'B'|'C';editionStatus:'concordant'|'variant-unresolved'|'not-applicable';claim:string;sources:string[];readings?:{source:string;text:string;contextStatus?:'passage-gap'|'context-attested'}[]}[];
 }
 export interface ResourceOfficerUseReview {
  routeId:string;groundingBasis:CanonicalPatternRoute['groundingBasis'];roles:{officer:string;resource:string};
@@ -1025,7 +1025,16 @@ export interface ResourceWealthTransitReview {
   wealthToAuthority:ResourceConditionalAction['edges'][number];conditions:{id:string;state:'unresolved'}[];actualEffect:null;
  }[];actualFavorability:null;
 }
-export interface ResourceConditionalJudgmentResult {version:typeof RESOURCE_CONDITIONAL_JUDGMENT_VERSION;status:ConditionalJudgmentV4Result['status'];completeHour:boolean;base:ConditionalJudgmentV4Result;source:string;resourceWealthSourceAudit:ResourceWealthSourceAudit;resourceKillingSourceAudit:ResourceKillingSourceAudit;resourceOfficerSourceAudit:ResourceOfficerSourceAudit;resourceOutputCombinationSourceAudit:ResourceOutputCombinationSourceAudit;resourceOutputSourceAudit:ResourceOutputSourceAudit;natalDirection:'strong'|'weak'|null;frames:{index:number;target:TemporalInstant;status:DynamicContactFrame['status'];scenarios:{activeLayers:string[];completeScope:boolean;candidates:{candidateId:string;actions:ResourceConditionalAction[];outputPathActorIds:{natal:string[];transit:string[]};wealthOutputReviews:ResourceWealthOutputReview[];killingSupplyReviews:ResourceKillingSupplyReview[];officerUseReviews:ResourceOfficerUseReview[];wealthTransitReviews:ResourceWealthTransitReview[];actualFormation:null;actualDamage:null;actualUsefulElement:null}[];actualOutcome:null}[];actualOutcome:null}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+export interface ResourceOutputTransitReview {
+ outputActionId:string;outputActorId:string;resourceActorId:string;transitLayer:StemTransitLayer;
+ natalOutputActionIds:string[];natalOutputObserved:boolean|null;resourceToOutput:ResourceConditionalAction['edges'][number];
+ officerContexts:{
+  supportRouteId:string;officerActorId:string;natalGroundingBasis:CanonicalPatternRoute['groundingBasis'];outputToOfficer:ResourceConditionalAction['edges'][number];
+  exposedOfficerContext:{claimId:'resource-transit-output-exposed-officer';conditions:{id:string;state:'unresolved'}[]};
+  officerWithNatalOutputContext:{claimIds:string[];conditions:{id:string;state:'unresolved'}[]}|null;actualEffect:null;
+ }[];actualFavorability:null;
+}
+export interface ResourceConditionalJudgmentResult {version:typeof RESOURCE_CONDITIONAL_JUDGMENT_VERSION;status:ConditionalJudgmentV4Result['status'];completeHour:boolean;base:ConditionalJudgmentV4Result;source:string;resourceWealthSourceAudit:ResourceWealthSourceAudit;resourceKillingSourceAudit:ResourceKillingSourceAudit;resourceOfficerSourceAudit:ResourceOfficerSourceAudit;resourceOutputCombinationSourceAudit:ResourceOutputCombinationSourceAudit;resourceOutputSourceAudit:ResourceOutputSourceAudit;natalDirection:'strong'|'weak'|null;frames:{index:number;target:TemporalInstant;status:DynamicContactFrame['status'];scenarios:{activeLayers:string[];completeScope:boolean;candidates:{candidateId:string;actions:ResourceConditionalAction[];outputPathActorIds:{natal:string[];transit:string[]};wealthOutputReviews:ResourceWealthOutputReview[];killingSupplyReviews:ResourceKillingSupplyReview[];officerUseReviews:ResourceOfficerUseReview[];wealthTransitReviews:ResourceWealthTransitReview[];outputTransitReviews:ResourceOutputTransitReview[];actualFormation:null;actualDamage:null;actualUsefulElement:null}[];actualOutcome:null}[];actualOutcome:null}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
 export function analyzeResourceConditionalJudgment(input:ResourceConditionalJudgmentInput):ResourceConditionalJudgmentResult;
 
 export const CLASSICAL_STRATEGY_JUDGMENT_VERSION:'classical-strategy-judgment-v1-preview';
