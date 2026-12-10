@@ -470,6 +470,8 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 
 `resourceOfficerSourceAudit`는 정관의 독립적 역할과 청순 이문, 식상 제어의 출처를 반환합니다. `officerUseReviews`는 인수격 후보의 기존 정관생인 경로와 같은 시나리오의 칠살 천간 ID를 제공합니다. `outputProtection`에는 같은 정관과 식상, 경로에 배정된 인성 사이의 극 방향이 담깁니다. 빈 목록은 관찰 범위의 천간에 해당 성분이 없음을 뜻합니다. 정관의 청순과 식상 제어 효력은 유보합니다. [정관 원전 대조](classical-judgment-quality-audit-v1.md#r1-05-인수격에서-정관의-역할과-식상-제어)
 
+`officerUseReviews[].killingRegulation`은 같은 시나리오에 투간한 칠살별로 천간합의 상대 ID와 접촉 ID, 식상에서 칠살과 정관으로 향하는 극 방향을 반환합니다. 칠살이 관찰 범위에 없으면 빈 목록입니다. `actualKillingRestriction`과 `actualOfficerPreserved`는 유보 상태인 `null`입니다. [관살 합·제어 원전 대조](classical-judgment-quality-audit-v1.md#r1-06-인수격의-관살-동시-투간과-합제어)
+
 아래 preview API는 `saju-kit/service`에서 가져옵니다. 함수마다 명시한 정책과 관례를 전달하며, 출처와 관찰 범위는 각 계약에서 확인할 수 있습니다.
 
 | 기능 | 조회할 수 있는 근거 | 계약 |

@@ -48,7 +48,15 @@ export function analyzeResourceConditionalJudgment(input){
  };
  const visibleActors=[...actors.values()].filter(a=>a.layer==='visible'&&profiles.has(a.id));
  const output=visibleActors.filter(a=>outputGods.includes(a.tenGod));
- const visibleKillingActorIds=visibleActors.filter(a=>a.tenGod==='편관').map(a=>a.id);
+ const visibleKilling=visibleActors.filter(a=>a.tenGod==='편관');
+ const killingCombinations=new Map(visibleKilling.map(killing=>{
+  const contacts=profiles.get(killing.id).combinationContactIds;
+  const candidates=visibleActors.filter(a=>a.id!==killing.id&&a.id!=='visible:day').flatMap(partner=>{
+   const contactIds=profiles.get(partner.id).combinationContactIds.filter(id=>contacts.includes(id));
+   return contactIds.length?[{partnerActorId:partner.id,contactIds}]:[];
+  });
+  return [killing.id,candidates];
+ }));
  const candidates=s.candidates.filter(c=>c.family==='resource').map(c=>{
  const native=raw.candidates.find(n=>n.candidateId===c.candidateId);
  if(!native)throw Error('resource conditional native candidate missing');
@@ -121,12 +129,21 @@ export function analyzeResourceConditionalJudgment(input){
    independentUse:{
     dayPremise:dayPremise('strong',direction,s.completeScope),
     claimIds:['R03-officer-independent-use','R03-officer-purity','R03-officer-use-commentary'],
-    visibleKillingActorIds:[...visibleKillingActorIds],officerPurity:null,actualRole:null,
+    visibleKillingActorIds:visibleKilling.map(a=>a.id),officerPurity:null,actualRole:null,
    },
    outputProtection:output.map(a=>({
     claimId:'R03-officer-protection-from-output',output:read(a.id),
     outputToOfficer:edge(a.id,officer,'control'),resourceToOutput:edge(resource,a.id,'control'),
     actualProtection:null,
+   })),
+   killingRegulation:visibleKilling.map(killing=>({
+    killingActorId:killing.id,
+    claimIds:['R03-officer-killing-combination','R03-officer-killing-control','R03-officer-killing-commentary'],
+    combinations:killingCombinations.get(killing.id).map(({partnerActorId,contactIds})=>({partnerActorId,contactIds:[...contactIds]})),
+    outputControls:output.map(a=>({
+     outputActorId:a.id,outputToKilling:edge(a.id,killing.id,'control'),outputToOfficer:edge(a.id,officer,'control'),
+    })),
+    actualKillingRestriction:null,actualOfficerPreserved:null,
    })),
    actualEffect:null,
   };

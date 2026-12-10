@@ -86,6 +86,10 @@ export function selectClassicalStrategyEvidence(result,query){
  for(const p of review.participants)check(p);
  for(const protection of review.outputProtection??[])check(protection.output);
  if(review.independentUse?.visibleKillingActorIds.some(id=>!profiles.has(id)))throw Error('classical strategy resource officer composition missing');
+ for(const regulation of review.killingRegulation??[]){
+ if(!profiles.has(regulation.killingActorId)||regulation.combinations.some(c=>!profiles.has(c.partnerActorId)||c.contactIds.some(id=>!contacts.has(id)))||
+ regulation.outputControls.some(c=>!profiles.has(c.outputActorId)))throw Error('classical strategy resource killing regulation evidence missing');
+ }
  }
  }
  }

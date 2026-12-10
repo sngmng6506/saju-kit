@@ -994,6 +994,11 @@ export interface ResourceOfficerUseReview {
  outputProtection:{
   claimId:'R03-officer-protection-from-output';output:ResourceConditionalAction['participants'][number];
   outputToOfficer:ResourceConditionalAction['edges'][number];resourceToOutput:ResourceConditionalAction['edges'][number];actualProtection:null;
+ }[];
+ killingRegulation:{
+  killingActorId:string;claimIds:string[];combinations:{partnerActorId:string;contactIds:string[]}[];
+  outputControls:{outputActorId:string;outputToKilling:ResourceConditionalAction['edges'][number];outputToOfficer:ResourceConditionalAction['edges'][number]}[];
+  actualKillingRestriction:null;actualOfficerPreserved:null;
  }[];actualEffect:null;
 }
 export interface ResourceConditionalJudgmentResult {version:typeof RESOURCE_CONDITIONAL_JUDGMENT_VERSION;status:ConditionalJudgmentV4Result['status'];completeHour:boolean;base:ConditionalJudgmentV4Result;source:string;resourceWealthSourceAudit:ResourceWealthSourceAudit;resourceKillingSourceAudit:ResourceKillingSourceAudit;resourceOfficerSourceAudit:ResourceOfficerSourceAudit;resourceOutputCombinationSourceAudit:ResourceOutputCombinationSourceAudit;resourceOutputSourceAudit:ResourceOutputSourceAudit;natalDirection:'strong'|'weak'|null;frames:{index:number;target:TemporalInstant;status:DynamicContactFrame['status'];scenarios:{activeLayers:string[];completeScope:boolean;candidates:{candidateId:string;actions:ResourceConditionalAction[];outputPathActorIds:{natal:string[];transit:string[]};killingSupplyReviews:ResourceKillingSupplyReview[];officerUseReviews:ResourceOfficerUseReview[];actualFormation:null;actualDamage:null;actualUsefulElement:null}[];actualOutcome:null}[];actualOutcome:null}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}

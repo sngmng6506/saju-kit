@@ -11,7 +11,7 @@ test('opposite resource objectives preserve unresolved magnitude and actual role
 });
 const opts={birthBasis:'verified-chart',targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun','wolun','ilun'],policy:RESOURCE_CONDITIONAL_JUDGMENT_VERSION};
 test('36 charts: one wealth action with exact original threat and two conditional readings',()=>{
- let wealth=0,output=0,hidden=0,arrival=0,matched=0,combined=0,otherPartner=0,mergedOutputPaths=0,killingReviews=0,killingWithOutput=0,killingWithoutOutput=0,officerReviews=0,officerWithKilling=0,officerWithOutput=0,officerWithoutOutput=0;
+ let wealth=0,output=0,hidden=0,arrival=0,matched=0,combined=0,otherPartner=0,mergedOutputPaths=0,killingReviews=0,killingWithOutput=0,killingWithoutOutput=0,officerReviews=0,officerWithKilling=0,officerWithOutput=0,officerWithoutOutput=0,regulationPairs=0,combinedKilling=0,controlledBoth=0;
  for(let i=0;i<36;i++){
  const r=analyzeResourceConditionalJudgment({...opts,birth:{y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0}});
  const claims=new Map(r.resourceWealthSourceAudit.claims.map(row=>[row.id,row]));
@@ -46,6 +46,9 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  const activeVisible=[...pattern.natalActors,...pattern.frames[0].arrivals].filter(a=>a.layer==='visible'&&activeProfiles.has(a.id));
  const activeOutput=activeVisible.filter(a=>['식신','상관'].includes(a.tenGod)).map(a=>a.id);
  const activeKilling=activeVisible.filter(a=>a.tenGod==='편관').map(a=>a.id);
+ const actionFrame=capacity.v2.review.action.frames[0];
+ const slots=new Map(actionFrame.actors.map(a=>[a.id,a.slot]));
+ const activeCombinations=actionFrame.contacts.filter(c=>c.type==='stem.combine'&&c.requiredTransitLayers.every(layer=>s.activeLayers.includes(layer)));
  assert.deepEqual(s.candidates.map(c=>c.candidateId),old.candidates.filter(c=>c.family==='resource').map(c=>c.candidateId));
  for(const c of s.candidates){
  const before=old.candidates.find(x=>x.candidateId===c.candidateId);
@@ -103,6 +106,26 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  assert.deepEqual(p.resourceToOutput,{fromActorId:resource,toActorId:p.output.actorId,kind:'control',actualEffect:null});
  assert.equal(p.actualProtection,null);
  }
+ assert.deepEqual(review.killingRegulation.map(x=>x.killingActorId),activeKilling);
+ for(const row of review.killingRegulation){
+ const targetSlot=slots.get(row.killingActorId);
+ const expected=activeVisible.filter(a=>a.id!==row.killingActorId&&a.id!=='visible:day').flatMap(a=>{
+ const ids=activeCombinations.filter(c=>c.slots.includes(targetSlot)&&c.slots.includes(slots.get(a.id))).map(c=>c.id);
+ return ids.length?[{partnerActorId:a.id,contactIds:ids}]:[];
+ });
+ assert.deepEqual(row.combinations,expected);
+ assert.deepEqual(row.outputControls.map(x=>x.outputActorId),activeOutput);
+ for(const control of row.outputControls){
+ assert.deepEqual(control.outputToKilling,{fromActorId:control.outputActorId,toActorId:row.killingActorId,kind:'control',actualEffect:null});
+ assert.deepEqual(control.outputToOfficer,{fromActorId:control.outputActorId,toActorId:officer,kind:'control',actualEffect:null});
+ }
+ assert.ok(row.claimIds.every(id=>officerClaims.has(id)));
+ assert.equal(row.actualKillingRestriction,null);
+ assert.equal(row.actualOfficerPreserved,null);
+ regulationPairs++;
+ if(row.combinations.length)combinedKilling++;
+ if(row.outputControls.length)controlledBoth++;
+ }
  assert.equal(review.actualEffect,null);
  officerReviews++;
  if(activeKilling.length)officerWithKilling++;
@@ -157,8 +180,8 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  }
  }
  }
- assert.ok(wealth>0&&output>0&&hidden>0&&arrival>0&&combined>0&&otherPartner>0&&mergedOutputPaths>0&&killingReviews>0&&killingWithOutput>0&&killingWithoutOutput>0&&officerWithKilling>0&&officerWithOutput>0&&officerWithoutOutput>0);
- console.log('V55_RESOURCE_CONDITIONAL '+JSON.stringify({wealth,output,hidden,arrival,matched,combined,otherPartner,mergedOutputPaths,killingReviews,killingWithOutput,killingWithoutOutput,officerReviews,officerWithKilling,officerWithOutput,officerWithoutOutput}));
+ assert.ok(wealth>0&&output>0&&hidden>0&&arrival>0&&combined>0&&otherPartner>0&&mergedOutputPaths>0&&killingReviews>0&&killingWithOutput>0&&killingWithoutOutput>0&&officerWithKilling>0&&officerWithOutput>0&&officerWithoutOutput>0&&combinedKilling>0&&controlledBoth>0);
+ console.log('V55_RESOURCE_CONDITIONAL '+JSON.stringify({wealth,output,hidden,arrival,matched,combined,otherPartner,mergedOutputPaths,killingReviews,killingWithOutput,killingWithoutOutput,officerReviews,officerWithKilling,officerWithOutput,officerWithoutOutput,regulationPairs,combinedKilling,controlledBoth}));
 });
 test('restricted chart does not generate resource readings',()=>{
  const r=analyzeResourceConditionalJudgment({...opts,birthBasis:'provisional-chart',birth:{y:1990,m:3,d:15,hh:12,mm:0}});

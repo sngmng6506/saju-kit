@@ -53,6 +53,12 @@
 
 별본의 주상서·임회후 예는 반대 역할이 같은 식상 성분에서 만나는 구조를 보여줍니다(A). API는 기존 정관생인 경로마다 활성 천간 식상→같은 정관, 배정된 인성→같은 식상의 극 방향을 함께 반환합니다. 합이나 통근이 실제 보호를 이뤘는지는 유보합니다. 같은 시나리오에서 관찰된 칠살 천간 ID는 청순을 검토하는 자료입니다. 지장간·미상 시주·비활성 운을 포함한 관살혼잡이나 청순은 확정하지 않습니다. [별본 40쪽](https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=53) · [별본 41쪽](https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=54)
 
+### R1-06 인수격의 관살 동시 투간과 합·제어
+
+「논인수」는 정관·칠살이 함께 투간한 문맥에서 합살유관과 관살유제를 각각 설명합니다(A). 두 영인본과 평주본 전사에서 이 구분을 확인했습니다. 서락오는 예시 두 명조를 길하게 읽는 데 이견을 내고 인성·재성의 공급 조건과 제어의 실효를 살핍니다(C). [논인수 영인본 65쪽](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=74) · [같은 영인본 66쪽](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=75) · [별본 41쪽](https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=54) · [서락오 평주](https://dao.time.actor/ziping-zhenquan-pingzhu/juan-4)
+
+기존 정관생인 경로에서 활성 천간 칠살을 개체별로 조회합니다. 같은 칠살과 합하는 다른 천간의 정확한 접촉만 연결합니다. 식상의 경우 같은 식상이 그 칠살과 경로의 정관 각각에 향하는 극 방향을 함께 반환합니다. 식상이 양쪽을 극하는 관찰은 선택적 제살이나 정관 보존을 입증하지 않습니다. 칠살의 실제 제어와 정관의 보존은 유보하며 기존 성패 경로는 유지합니다.
+
 ## V55-1 기준선과 기존 실험
 
 기존 `test/fixtures/pattern-classical-v2.json` 81개 명조를 사용합니다. 67개 chapter-family 참고, 14개 제외, 13개 명시 sourceSelectedFamily, 23개 지원 성분 역할 관측입니다. 기존 개발에 사용된 자료이며 독립 평가셋이나 역사적 사건 예측 정답이 아닙니다. 문헌 출생일을 알 수 없으므로 사주팔자만 사용하는 원국 V10 정책과 성패 그래프를 재생하고, 사령·대운·세운을 임의로 구성하지 않습니다.
