@@ -31,8 +31,35 @@ export function indexCrossMethodIdentities(packet,candidateId,views){
 }
 // The wire codec replaces exact ID string values only, never keys,
 // role labels, numbers, or substrings. Original section semantics survive.
+// JSON drops undefined object fields and converts undefined array slots
+// to null. Keep exact paths with explicit null placeholders in both encodings.
+function preserveUndefined(value){
+ const undefinedPaths=[];
+ const visit=(v,path)=>{
+ if(v===undefined){undefinedPaths.push(path);return null;}
+ if(Array.isArray(v))return v.map((x,i)=>visit(x,[...path,i]));
+ if(v!==null&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,visit(x,[...path,k])]));
+ return v;
+ };
+ return {raw:visit(value,[]),undefinedPaths};
+}
+function restoreUndefined(value,paths){
+ if(!Array.isArray(paths))throw Error('cross-method undefined paths mismatch');
+ for(const path of paths){
+ if(!Array.isArray(path)||!path.length)throw Error('cross-method undefined path mismatch');
+ let obj=value;
+ for(const k of path.slice(0,-1)){
+ if(obj===null||typeof obj!=='object'||!Object.hasOwn(obj,k)||(Array.isArray(obj)?!Number.isInteger(k)||k<0:typeof k!=='string'))throw Error('cross-method undefined path mismatch');
+ obj=obj[k];
+ }
+ const k=path[path.length-1];
+ if(obj===null||typeof obj!=='object'||!Object.hasOwn(obj,k)||obj[k]!==null||(Array.isArray(obj)?!Number.isInteger(k)||k<0:typeof k!=='string'))throw Error('cross-method undefined placeholder mismatch');
+ Object.defineProperty(obj,k,{value:undefined,writable:true,enumerable:true,configurable:true});
+ }
+ return value;
+}
 export function encodeCrossMethodEvidence(views,index){
- const raw={...views,directedLinks:index.directedLinks},stats=new Map(index.identities.map(x=>[x.id,{...x,uses:0,sections:new Set()}]));
+ const {raw,undefinedPaths}=preserveUndefined({...views,directedLinks:index.directedLinks}),stats=new Map(index.identities.map(x=>[x.id,{...x,uses:0,sections:new Set()}]));
  for(const [section,v] of Object.entries(raw))walk(v,s=>{const x=stats.get(s);if(x){x.uses++;x.sections.add(section);}return s;});
  const shared=[...stats.values()].filter(x=>x.sections.size>1),catalog=[],aliases=new Map();
  for(const x of [...stats.values()].filter(x=>x.uses>1).sort((a,b)=>b.uses*(bytes(b.id)-4)-a.uses*(bytes(a.id)-4)||a.id.localeCompare(b.id))){
@@ -43,16 +70,16 @@ export function encodeCrossMethodEvidence(views,index){
  catalog.push(entry);aliases.set(x.id,ref);
  }
  const sections=walk(raw,s=>aliases.get(s)??(s.startsWith('~')?'~'+s:s));
- const plain={encoding:'plain',catalog:[],sections:raw},packed={encoding:'id-dictionary',catalog,sections};
+ const plain={encoding:'plain',catalog:[],sections:raw,undefinedPaths},packed={encoding:'id-dictionary',catalog,sections,undefinedPaths};
  const out=catalog.length&&bytes(packed)<bytes(plain)?packed:plain;
  return {...out,metrics:{rawBytes:bytes(plain),encodedBytes:bytes(out),aliasedIds:out.catalog.length,sharedIds:shared.length,sharedRouteIds:shared.filter(x=>x.kinds.includes('route')).length,sharedPhysicalRootIds:shared.filter(x=>x.kinds.includes('physical-root')).length,exactDirectedLinks:index.directedLinks.length},actualEffect:null};
 }
 export function decodeCrossMethodEvidence(view){
  if(!view||!['plain','id-dictionary'].includes(view.encoding)||!Array.isArray(view.catalog)||!view.sections||typeof view.sections!=='object'||Array.isArray(view.sections))throw Error('cross-method encoding mismatch');
- if(view.encoding==='plain'){if(view.catalog.length)throw Error('plain catalog mismatch');return structuredClone(view.sections);}
+ if(view.encoding==='plain'){if(view.catalog.length)throw Error('plain catalog mismatch');return restoreUndefined(structuredClone(view.sections),view.undefinedPaths);}
  const dict=new Map();
  for(const [i,x] of view.catalog.entries()){
  if(x?.ref!=='~'+i.toString(36)||typeof x.id!=='string'||!x.id.length||[...dict.values()].includes(x.id))throw Error('cross-method catalog mismatch');dict.set(x.ref,x.id);
  }
- return walk(view.sections,s=>{if(!s.startsWith('~'))return s;if(s.startsWith('~~'))return s.slice(1);if(!dict.has(s))throw Error('cross-method reference missing');return dict.get(s);});
+ return restoreUndefined(walk(view.sections,s=>{if(!s.startsWith('~'))return s;if(s.startsWith('~~'))return s.slice(1);if(!dict.has(s))throw Error('cross-method reference missing');return dict.get(s);}),view.undefinedPaths);
 }
