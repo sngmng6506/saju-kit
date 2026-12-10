@@ -1,0 +1,29 @@
+import assert from 'node:assert/strict';
+import {performance} from 'node:perf_hooks';
+import {getSaju} from '../../src/core/calendar.js';
+import {analyzeSelectiveRoleJudgment,selectSelectiveRoleEvidence,SELECTIVE_ROLE_JUDGMENT_VERSION} from 'saju-kit/service';
+const c={charts:0,scenarios:0,originalWitnesses:0,originalGrounded:0,projectionAlternatives:0,contexts:0,chartsWithContexts:0,byMotif:{},uniqueContexts:0,linkedContexts:0,candidateLinks:0,nativeMembership:0,routeRefs:0,operationEdgeRefs:0,sharedRootRefs:0,purposeRefs:0,sharedSupplyContexts:0,nonmonotoneConditions:0,matchedChanges:0,newContexts:0,fullBytes:0,currentPacketBytes:0,analysisTimes:[],packetTimes:[]};
+for(let i=0;i<240;i++){
+ const missing=i%8===0;let birth={y:1960+(i*17)%61,m:1+(i*7)%12,d:2+(i*11)%25,hh:missing?null:(i*5+3)%23,mm:missing?null:(i*13+7)%60};
+ for(let shift=0;;shift++){try{getSaju(birth);break;}catch(e){if(!['time-required','clock-policy-open'].includes(e.code)||shift>=2)throw e;birth={...birth,d:birth.d+1};}}
+ const start=performance.now(),r=analyzeSelectiveRoleJudgment({birth,birthBasis:'verified-chart',gender:i%2?'여':'남',targets:[{y:2025+i%4,m:1+(i*5)%12,d:3+(i*7)%25,hh:9,mm:17,timeBasis:'UTC+09:00'}],transitLayers:['daeun','seun','wolun','ilun'],policy:SELECTIVE_ROLE_JUDGMENT_VERSION});c.analysisTimes.push(performance.now()-start);c.fullBytes+=Buffer.byteLength(JSON.stringify(r));
+ const f=r.frames[0],tr=r.transit.frames[0];if(tr.dependencies.length)c.chartsWithContexts++;c.uniqueContexts+=tr.dependencies.length;
+ for(const d of tr.dependencies)for(const x of [...Object.values(d.restricted),...Object.values(d.preserved),d.distinctPreservedRoot])if(x.nonmonotone)c.nonmonotoneConditions++;
+ for(const x of tr.layerComparisons){c.newContexts+=x.newContextIds.length;c.matchedChanges+=x.matched.filter(m=>!['unchanged-covered-context','scope-incomplete'].includes(m.preserved.state)).length;}
+ for(const [j,s] of f.scenarios.entries()){
+ const t=performance.now(),p=selectSelectiveRoleEvidence(r,{frameIndex:0,activeLayers:s.activeLayers});c.packetTimes.push(performance.now()-t);
+ if(j===f.scenarios.length-1)c.currentPacketBytes+=Buffer.byteLength(JSON.stringify(p));
+ assert.deepEqual(p.links,s.links);assert.equal(p.contexts.length,p.residualReviews.length);c.scenarios++;
+ for(const x of p.legacy.legacy.legacy.legacy.candidates)for(const w of x.witnesses){c.originalWitnesses++;if(['direct-root-route','route-with-indirect-supply'].includes(w.state))c.originalGrounded++;}
+ for(const x of p.legacy.legacy.legacy.projectedCandidates)for(const w of x.witnesses)c.projectionAlternatives+=w.alternatives.length;
+ for(const x of p.contexts){c.contexts++;c.byMotif[x.motif]=(c.byMotif[x.motif]??0)+1;}
+ for(const x of p.residualReviews)if(x.sharedContextRootIds.length||x.sharedScreenedSupplyRootIds.length)c.sharedSupplyContexts++;
+ for(const x of p.links){if(x.candidates.length)c.linkedContexts++;for(const l of x.candidates){c.candidateLinks++;if(l.nativeMembership)c.nativeMembership++;c.routeRefs+=l.routes.length;c.purposeRefs+=l.purposeRefs.length;for(const rr of l.routes){c.operationEdgeRefs+=rr.operationEdgeIds.length;c.sharedRootRefs+=rr.sharedExposedRootIds.length;}assert.equal(l.actualFormation,null);}}
+ assert.equal(p.actualOutcome,null);
+ }
+ c.charts++;
+}
+assert.equal(c.charts,240);assert.equal(c.scenarios,3528);assert.equal(c.originalWitnesses,23654);assert.equal(c.originalGrounded,8508);assert.equal(c.projectionAlternatives,10181);assert.ok(c.contexts>0);
+const stats=xs=>{const a=xs.sort((a,b)=>a-b);return {medianMs:a[Math.floor(a.length/2)],p95Ms:a[Math.floor((a.length-1)*.95)]};};
+const {analysisTimes,packetTimes,...rest}=c;
+console.log('V56_INTEGRATED_AUDIT '+JSON.stringify({...rest,analysis:stats(analysisTimes),selection:stats(packetTimes),scope:'same-synthetic-panel-not-expert-gold'}));

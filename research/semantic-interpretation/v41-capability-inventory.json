@@ -439,6 +439,7 @@
         "RESOURCE_CONDITIONAL_JUDGMENT_VERSION",
         "SEASONAL_STEM_PATTERNS_VERSION",
         "SELECTIVE_ROLE_CONDITIONS_VERSION",
+        "SELECTIVE_ROLE_JUDGMENT_VERSION",
         "SELECTIVE_ROLE_RESIDUAL_SUPPLY_VERSION",
         "SELECTIVE_ROLE_TRANSIT_CHANGE_VERSION",
         "SOURCE_EXPLANATION_VERSION",
@@ -557,6 +558,7 @@
         "analyzeResourceConditionalJudgment",
         "analyzeSeasonalStemPatterns",
         "analyzeSelectiveRoleConditions",
+        "analyzeSelectiveRoleJudgment",
         "analyzeSelectiveRoleResidualSupply",
         "analyzeSelectiveRoleTransitChanges",
         "analyzeSourceExplanation",
@@ -671,6 +673,7 @@
         "selectIntegratedJudgmentEvidence",
         "selectPalaceTransitEvidence",
         "selectPatternTransitEvidence",
+        "selectSelectiveRoleEvidence",
         "selectStemPerspectiveEvidence",
         "selectUnifiedTopicEvidence",
         "selectVirtualTarget",
@@ -1544,6 +1547,18 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "exact context and within-target layer subset supply changes; no effective recovery"
+    },
+    {
+      "id": "selective-role-judgment",
+      "label": "선택적 역할과 성패구응·용신 목적 연결",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeSelectiveRoleJudgment",
+        "selectSelectiveRoleEvidence"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets",
+      "integration": "separate",
+      "limit": "three source motifs and exact role/route/purpose context; no effective preservation"
     }
   ],
   "serviceFunctionGroups": {
@@ -1707,7 +1722,9 @@
       "selectClassicalStrategyEvidence",
       "analyzeSelectiveRoleConditions",
       "analyzeSelectiveRoleResidualSupply",
-      "analyzeSelectiveRoleTransitChanges"
+      "analyzeSelectiveRoleTransitChanges",
+      "analyzeSelectiveRoleJudgment",
+      "selectSelectiveRoleEvidence"
     ],
     "orchestration": [
       "routeExplanationQuestion",

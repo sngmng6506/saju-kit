@@ -232,3 +232,5 @@ export {SELECTIVE_ROLE_CONDITIONS_VERSION,analyzeSelectiveRoleConditions} from '
 export {SELECTIVE_ROLE_RESIDUAL_SUPPLY_VERSION,analyzeSelectiveRoleResidualSupply} from '../features/service/selective-role-residual-supply-v1.js';
 
 export {SELECTIVE_ROLE_TRANSIT_CHANGE_VERSION,analyzeSelectiveRoleTransitChanges} from '../features/service/selective-role-transit-change-v1.js';
+
+export {SELECTIVE_ROLE_JUDGMENT_VERSION,analyzeSelectiveRoleJudgment,selectSelectiveRoleEvidence} from '../features/service/selective-role-judgment-v1.js';
