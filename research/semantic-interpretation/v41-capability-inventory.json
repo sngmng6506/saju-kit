@@ -377,6 +377,7 @@
         "FOCUSED_EXPLANATION_VERSION",
         "FORMATION_DECISION_COMPACT_VERSION",
         "FORMATION_DECISION_EVIDENCE_VERSION",
+        "FORMATION_EXPLANATION_CONTRACT_VERSION",
         "FORMATION_EXPLANATION_VERSION",
         "FUNCTIONAL_PATTERNS_VERSION",
         "GEUNMYOHWASIL_TEACHING_AGE_SCHEME",
@@ -591,6 +592,7 @@
         "comprehensiveTopics",
         "createExplanationContract",
         "createExplanationSession",
+        "createFormationExplanationContract",
         "createUnifiedEvidenceIndex",
         "expandClassicalPatterns",
         "expandIntegratedPerspectives",
@@ -688,7 +690,8 @@
         "selectVirtualTarget",
         "summarizeStemPerspectives",
         "unifiedExplanationTopics",
-        "validateExplanationResponse"
+        "validateExplanationResponse",
+        "validateFormationExplanationResponse"
       ]
     }
   },
@@ -1587,7 +1590,9 @@
       "apis": [
         "projectFormationDecisionEvidence",
         "compactFormationDecisionEvidence",
-        "selectFormationExplanationEvidence"
+        "selectFormationExplanationEvidence",
+        "createFormationExplanationContract",
+        "validateFormationExplanationResponse"
       ],
       "inputScope": "selected-v4-evidence-packet-and-candidate",
       "integration": "separate",
@@ -1781,7 +1786,9 @@
       "analyzeIntegratedPerspectives",
       "projectIntegratedPerspectives",
       "expandIntegratedPerspectives",
-      "selectIntegratedActorEvidence"
+      "selectIntegratedActorEvidence",
+      "createFormationExplanationContract",
+      "validateFormationExplanationResponse"
     ],
     "classical": [
       "listNamedPatterns",
