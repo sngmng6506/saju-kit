@@ -4,8 +4,9 @@ import {createAbstentionAudit} from './v57-abstention-audit.mjs';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {getSaju} from '../../src/core/calendar.js';
-import {analyzeSelectiveRoleJudgment,selectSelectiveRoleEvidence,SELECTIVE_ROLE_JUDGMENT_VERSION} from 'saju-kit/service';
+import {analyzeSelectiveRoleJudgment,selectSelectiveRoleEvidence,SELECTIVE_ROLE_JUDGMENT_VERSION,projectHiddenEndpointEvidence} from 'saju-kit/service';
 const abstention=createAbstentionAudit(),conditionAudit=createClassicalConditionAudit(),hiddenEndpointAudit=createHiddenEndpointAudit();
+let viewNovel=0,viewCurrentNovel=0,viewEndpoint=0,viewBytes=0,viewCurrentBytes=0;
 const c={charts:0,scenarios:0,originalWitnesses:0,originalGrounded:0,projectionAlternatives:0,contexts:0,chartsWithContexts:0,byMotif:{},uniqueContexts:0,linkedContexts:0,candidateLinks:0,nativeMembership:0,routeRefs:0,operationEdgeRefs:0,sharedRootRefs:0,purposeRefs:0,sharedSupplyContexts:0,nonmonotoneConditions:0,matchedChanges:0,newContexts:0,fullBytes:0,currentPacketBytes:0,analysisTimes:[],packetTimes:[]};
 for(let i=0;i<240;i++){
  const missing=i%8===0;let birth={y:1960+(i*17)%61,m:1+(i*7)%12,d:2+(i*11)%25,hh:missing?null:(i*5+3)%23,mm:missing?null:(i*13+7)%60};
@@ -18,6 +19,7 @@ for(let i=0;i<240;i++){
  for(const [j,s] of f.scenarios.entries()){
  const t=performance.now(),p=selectSelectiveRoleEvidence(r,{frameIndex:0,activeLayers:s.activeLayers});c.packetTimes.push(performance.now()-t);
  if(j===f.scenarios.length-1)c.currentPacketBytes+=Buffer.byteLength(JSON.stringify(p));
+ const view=projectHiddenEndpointEvidence(p.legacy.legacy);const novel=view.candidates.reduce((n,c)=>n+c.contexts.length,0);viewNovel+=novel;viewEndpoint+=view.candidates.reduce((n,c)=>n+c.hiddenEndpointWitnesses,0);viewBytes+=Buffer.byteLength(JSON.stringify(view));if(j===f.scenarios.length-1){viewCurrentNovel+=novel;viewCurrentBytes+=Buffer.byteLength(JSON.stringify(view));}
  assert.deepEqual(p.links,s.links);assert.equal(p.contexts.length,p.residualReviews.length);c.scenarios++;
  for(const x of p.legacy.legacy.legacy.legacy.candidates)for(const w of x.witnesses){c.originalWitnesses++;if(['direct-root-route','route-with-indirect-supply'].includes(w.state))c.originalGrounded++;}
  for(const x of p.legacy.legacy.legacy.projectedCandidates)for(const w of x.witnesses)c.projectionAlternatives+=w.alternatives.length;
@@ -50,3 +52,5 @@ const hiddenEndpointSummary=hiddenEndpointAudit.summary();
 assert.equal(hiddenEndpointSummary.charts,240);assert.equal(hiddenEndpointSummary.all.originalWitnesses,23654);assert.equal(hiddenEndpointSummary.all.hiddenEndpointWitnesses,11418);
 for(const b of [hiddenEndpointSummary.all,hiddenEndpointSummary.current]){assert.equal(Object.values(b.states).reduce((a,n)=>a+n,0),b.hiddenEndpointWitnesses);assert.ok(b.novelContexts<=b.states['rooted-visible-to-month-hidden-target']||b.novelContexts===0);}
 console.log('V57_HIDDEN_ENDPOINT_CONDITIONS '+JSON.stringify(hiddenEndpointSummary));
+
+assert.equal(viewNovel,hiddenEndpointSummary.all.novelContexts);assert.equal(viewCurrentNovel,hiddenEndpointSummary.current.novelContexts);assert.equal(viewEndpoint,hiddenEndpointSummary.all.hiddenEndpointWitnesses);assert.equal(viewNovel,758);assert.equal(viewCurrentNovel,52);console.log('V57_HIDDEN_ENDPOINT_SERVICE '+JSON.stringify({viewNovel,viewCurrentNovel,viewEndpoint,viewBytes,viewCurrentBytes}));

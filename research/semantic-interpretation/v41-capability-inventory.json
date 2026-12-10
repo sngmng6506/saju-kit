@@ -379,6 +379,7 @@
         "GEUNMYOHWASIL_TEACHING_AGE_SCHEME",
         "GEUNMYOHWASIL_VERSION",
         "HIDDEN_ACTION_ACCESS_VERSION",
+        "HIDDEN_ENDPOINT_EVIDENCE_VERSION",
         "HIDDEN_PATTERN_ROUTE_VERSION",
         "HIDDEN_TRANSIT_CHANGE_VERSION",
         "HYPOTHETICAL_CHART_VERSION",
@@ -629,6 +630,7 @@
         "projectBodyUse",
         "projectBodyUseReview",
         "projectGeunmyohwasil",
+        "projectHiddenEndpointEvidence",
         "projectImageryComposition",
         "projectImageryKnowledge",
         "projectImageryRelations",
@@ -1559,6 +1561,17 @@
       "inputScope": "one-natal-chart-and-explicit-targets",
       "integration": "separate",
       "limit": "three source motifs and exact role/route/purpose context; no effective preservation"
+    },
+    {
+      "id": "hidden-endpoint-evidence",
+      "label": "지장간 대상 조건부 근거 조회",
+      "entrypoint": "./service",
+      "apis": [
+        "projectHiddenEndpointEvidence"
+      ],
+      "inputScope": "selected-v4-evidence-packet",
+      "integration": "separate",
+      "limit": "rooted visible-to-month-hidden target contexts only; no effective access or rescue"
     }
   ],
   "serviceFunctionGroups": {
@@ -1724,7 +1737,8 @@
       "analyzeSelectiveRoleResidualSupply",
       "analyzeSelectiveRoleTransitChanges",
       "analyzeSelectiveRoleJudgment",
-      "selectSelectiveRoleEvidence"
+      "selectSelectiveRoleEvidence",
+      "projectHiddenEndpointEvidence"
     ],
     "orchestration": [
       "routeExplanationQuestion",
