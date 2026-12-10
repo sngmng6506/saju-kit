@@ -387,6 +387,7 @@
         "FORMATION_INVARIANT_REVIEW_VERSION",
         "FORMATION_JOINT_REVIEW_VERSION",
         "FORMATION_MANGPAI_REVIEW_VERSION",
+        "FORMATION_PRIORITY_REVIEW_VERSION",
         "FORMATION_SUPPLY_REVIEW_VERSION",
         "FUNCTIONAL_PATTERNS_VERSION",
         "GEUNMYOHWASIL_TEACHING_AGE_SCHEME",
@@ -654,6 +655,7 @@
         "projectFormationInvariantReview",
         "projectFormationJointReview",
         "projectFormationMangpaiReview",
+        "projectFormationPriorityReview",
         "projectFormationSupplyReview",
         "projectGeunmyohwasil",
         "projectHiddenEndpointEvidence",
@@ -1621,7 +1623,8 @@
         "projectFormationInvariantReview",
         "projectFormationFrontierReview",
         "projectFormationCrossMethodEvidence",
-        "restoreFormationCrossMethodEvidence"
+        "restoreFormationCrossMethodEvidence",
+        "projectFormationPriorityReview"
       ],
       "inputScope": "selected-v4-evidence-packet-and-candidate",
       "integration": "separate",
@@ -1805,7 +1808,8 @@
       "projectFormationInvariantReview",
       "projectFormationFrontierReview",
       "projectFormationCrossMethodEvidence",
-      "restoreFormationCrossMethodEvidence"
+      "restoreFormationCrossMethodEvidence",
+      "projectFormationPriorityReview"
     ],
     "orchestration": [
       "routeExplanationQuestion",

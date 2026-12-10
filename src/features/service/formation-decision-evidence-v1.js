@@ -1,3 +1,4 @@
+import {reviewFormationPriorities} from '../pattern/formation-priorities.js';
 import {indexCrossMethodIdentities,encodeCrossMethodEvidence,decodeCrossMethodEvidence} from '../pattern/formation-cross-method-evidence.js';
 import {reviewFormationDecisionFrontier} from '../pattern/formation-decision-frontier.js';
 import {reviewFormationInvariants} from '../pattern/formation-invariants.js';
@@ -331,4 +332,18 @@ export function projectFormationCrossMethodEvidence(packet,contexts,query){
 export function restoreFormationCrossMethodEvidence(view){
  if(view?.version!==FORMATION_CROSS_METHOD_EVIDENCE_VERSION)throw bad();
  return decodeCrossMethodEvidence(view.evidence);
+}
+
+export const FORMATION_PRIORITY_REVIEW_VERSION='formation-priority-review-v1-preview';
+export function projectFormationPriorityReview(packet,contexts,query){
+ const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ if(!object(contexts)||Object.keys(contexts).some(k=>!['bodyReview','work'].includes(k))||!object(query)||query.policy!==FORMATION_PRIORITY_REVIEW_VERSION||Object.keys(query).some(k=>!['policy','candidateId','assumptions','selection'].includes(k))||query.selection!==undefined&&!object(query.selection))throw bad();
+ const d=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
+ const base={version:FORMATION_PRIORITY_REVIEW_VERSION,status:d.status,state:d.state,candidateId:d.candidateId,target:d.target,activeLayers:d.activeLayers,missingLayers:d.missingLayers,completeHour:d.completeHour,assumptions:d.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualPriority:null,limitations:['explanation-order-not-doctrine-precedence-or-force-score','native-and-selected-conditions-kept-separate','no-actual-effect-promotion','opposite-literal-observation-not-conflict-proof','equal-marginal-counts-not-joint-independence','remaining-context-not-irrelevant','bounded-frontiers-and-invariants','one-explicit-selection-not-all-school-hypotheses']};
+ const j=query.selection===undefined?null:projectFormationJointReview(packet,contexts,{policy:FORMATION_JOINT_REVIEW_VERSION,candidateId:d.candidateId,assumptions:d.assumptions,selection:query.selection});
+ if(!d.formula||!d.certificate.scopeComplete)return structuredClone({...base,selection:null,review:null});
+ const candidate=packet.canonicalCandidates.find(x=>x.candidateId===d.candidateId),interaction=packet.interactionCandidates.find(x=>x.candidateId===d.candidateId),a=new Map(d.assumptions.map(x=>[x.routeId,x.effective]));
+ if(!candidate||!interaction)throw Error('priority candidate missing');
+ const joint=j?.review??null,ir=reviewFormationInvariants(d.formula,a,joint?[{id:'scenario-1',objectives:joint.objectives,roleConflicts:joint.roleConflicts}]:[]),nf=reviewFormationDecisionFrontier(d.formula,[],a),sf=joint?reviewFormationDecisionFrontier(d.formula,joint.objectives,a):null;
+ return structuredClone({...base,selection:query.selection??null,review:reviewFormationPriorities(d,candidate,interaction,ir,nf,sf,joint)});
 }
