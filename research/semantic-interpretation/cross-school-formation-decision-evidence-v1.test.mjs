@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,compactFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION,FORMATION_EXPLANATION_CONTRACT_VERSION,FORMATION_SUPPLY_REVIEW_VERSION,projectFormationSupplyReview,FORMATION_BALANCE_REVIEW_VERSION,projectFormationBalanceReview,FORMATION_CLIMATE_REVIEW_VERSION,projectFormationClimateReview,FORMATION_BODY_USE_REVIEW_VERSION,projectFormationBodyUseReview,analyzeBodyUseReview,BODY_USE_REVIEW_VERSION,BODY_USE_CONVENTION,createFormationExplanationContract,validateFormationExplanationResponse,routeExplanationQuestion,QUESTION_ROUTING_VERSION} from 'saju-kit/service';
+import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,compactFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION,FORMATION_EXPLANATION_CONTRACT_VERSION,FORMATION_SUPPLY_REVIEW_VERSION,projectFormationSupplyReview,FORMATION_BALANCE_REVIEW_VERSION,projectFormationBalanceReview,FORMATION_CLIMATE_REVIEW_VERSION,projectFormationClimateReview,FORMATION_BODY_USE_REVIEW_VERSION,projectFormationBodyUseReview,analyzeBodyUseReview,BODY_USE_REVIEW_VERSION,BODY_USE_CONVENTION,projectFormationMangpaiReview,FORMATION_MANGPAI_REVIEW_VERSION,analyzeMangpaiWork,MANGPAI_WORK_VERSION,MANGPAI_CONVENTION,createFormationExplanationContract,validateFormationExplanationResponse,routeExplanationQuestion,QUESTION_ROUTING_VERSION} from 'saju-kit/service';
 import {minimalFormationConditions} from '../../src/features/pattern/minimal-formation-conditions.js';
 import {evaluateConditionalFormation} from '../../src/features/pattern/conditional-formation.js';
 function checkCompact(q){
@@ -93,6 +93,7 @@ test('confirmed question topics preserve candidate decision and separate method 
  for(let i=0;i<12;i++){
  const r=analyzeConditionalJudgmentV4({birth:{y:1990+i%10,m:i+1,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0},birthBasis:'verified-chart',targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun','wolun','ilun'],policy:CONDITIONAL_JUDGMENT_V4_VERSION});
  const p=selectConditionalJudgmentEvidenceV4(r,{frameIndex:0});
+ const work=analyzeMangpaiWork({birth:{y:1990+i%10,m:i+1,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0},birthBasis:'verified-chart',policy:MANGPAI_WORK_VERSION,convention:MANGPAI_CONVENTION,partition:i%2?'day-hour':'day-only'});
  const body=analyzeBodyUseReview({birth:{y:1990+i%10,m:i+1,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0},birthBasis:'verified-chart',policy:BODY_USE_REVIEW_VERSION,convention:BODY_USE_CONVENTION});
  for(const row of p.candidateReviews){
  const id=row.candidateId,query={policy:FORMATION_EXPLANATION_VERSION,candidateId:id},dec=compactFormationDecisionEvidence(projectFormationDecisionEvidence(p,{candidateId:id}));
@@ -104,6 +105,18 @@ test('confirmed question topics preserve candidate decision and separate method 
  assert.equal(climate.state,dec.state);assert.equal(climate.actualAdequacy,null);
  const uq={policy:FORMATION_BODY_USE_REVIEW_VERSION,candidateId:id},bu=projectFormationBodyUseReview(p,body,uq);
  assert.equal(bu.state,dec.state);assert.equal(bu.actualUse,null);
+ const mq={policy:FORMATION_MANGPAI_REVIEW_VERSION,candidateId:id},mp=projectFormationMangpaiReview(p,work,mq);assert.equal(mp.state,dec.state);assert.equal(mp.actualWork,null);assert.equal(mp.partition,work.partition);
+ if(!dec.formula||!dec.certificate.scopeComplete)assert.equal(mp.review,null);
+ else {
+ const m=mp.review,fp=p.interactionCandidates.find(x=>x.candidateId===id).footprints;
+ assert.equal(m.rows.length+m.omitted.contactOnly+m.omitted.noExactEdge,work.candidates.length);
+ for(const row of m.rows){const w=work.candidates.find(x=>x.id===row.workId);assert.deepEqual(row.assignments,w.assignments);assert.deepEqual(row.orientationOptions,w.orientationOptions);assert.deepEqual(row.edges.map(e=>e.edgeId),w.edgeIds);
+ for(const e of row.edges)assert.deepEqual(e.routeIds,fp.filter(f=>f.edges.some(x=>x.fromActorId===e.fromActorId&&x.toActorId===e.toActorId&&x.kind===e.kind)).map(f=>f.routeId));
+ assert.equal(row.coverage.baseline.total,supply.review.comparison.scenarios[0].counts.total);
+ }
+ for(const x of m.conflicts){const a=m.rows.find(r=>r.workId===x.leftWorkId),b=m.rows.find(r=>r.workId===x.rightWorkId);assert.ok(x.actorIds.every(id=>a.assignments.some(u=>u.actorId===id&&b.assignments.some(v=>v.actorId===id&&v.role!==u.role))));}
+ const wrong=structuredClone(work);wrong.foundation.actors[0].stem='invalid';assert.throws(()=>projectFormationMangpaiReview(p,wrong,mq));
+ }
  if(!dec.formula||!dec.certificate.scopeComplete)assert.equal(bu.review,null);
  else{
  for(const ctx of bu.review.contexts){

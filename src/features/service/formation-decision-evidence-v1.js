@@ -1,3 +1,6 @@
+import {reviewMangpaiFormation} from '../pattern/formation-mangpai-compatibility.js';
+import {MANGPAI_WORK_VERSION} from './mangpai-work-v1.js';
+import {MANGPAI_CONVENTION} from './mangpai-foundation-v1.js';
 import {reviewBodyUseScenario} from '../pattern/formation-body-use-compatibility.js';
 import {BODY_USE_REVIEW_VERSION} from './body-use-review-v1.js';
 import {BODY_USE_CONVENTION} from './body-use-v1.js';
@@ -249,4 +252,19 @@ export function projectFormationBodyUseReview(packet,bodyReview,query){
  return {contextId:ctx.id,status:ctx.status,scenarios,omittedScenarioIds,virtualCandidateCount:ctx.virtualCandidates.length,actualApplicability:null};
  });
  return structuredClone({...base,review:{contexts,actualUse:null}});
+}
+
+export const FORMATION_MANGPAI_REVIEW_VERSION='formation-mangpai-review-v1-preview';
+export function projectFormationMangpaiReview(packet,work,query){
+ if(!query||typeof query!=='object'||Array.isArray(query)||query.policy!==FORMATION_MANGPAI_REVIEW_VERSION||Object.keys(query).some(k=>!['policy','candidateId','assumptions'].includes(k))||work?.version!==MANGPAI_WORK_VERSION||work.convention!==MANGPAI_CONVENTION||work.completeHour!==packet?.completeHour||!['day-only','day-hour'].includes(work.partition))throw bad();
+ const d=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
+ const base={version:FORMATION_MANGPAI_REVIEW_VERSION,status:d.status,state:d.state,candidateId:d.candidateId,target:d.target,activeLayers:d.activeLayers,missingLayers:d.missingLayers,completeHour:d.completeHour,partition:work.partition,assumptions:d.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualWork:null,limitations:['natal-work-templates-only','exact-directed-occurrence-edges','grounded-footprint-union-not-physical-joint-effect','shared-edge-not-independent-work','fixed-role-per-occurrence-hypothesis-only','contact-only-and-unlinked-work-omitted-not-negative-evidence','no-work-or-formation-selection']};
+ if((d.state==='restricted')!==(work.status==='restricted'))throw bad();
+ if(!d.formula||!d.certificate.scopeComplete)return structuredClone({...base,review:null});
+ const native=packet.legacy.legacy.legacy.evidence.natalActors,actors=work.foundation.actors,identity=a=>JSON.stringify([a.id,a.stem,a.position,a.layer,a.tenGod]);
+ const n=new Set(native.map(identity)),b=new Set(actors.map(identity));
+ if(n.size!==native.length||b.size!==actors.length||n.size!==b.size||[...n].some(x=>!b.has(x)))throw bad();
+ const candidate=packet.canonicalCandidates.find(x=>x.candidateId===d.candidateId),interaction=packet.interactionCandidates.find(x=>x.candidateId===d.candidateId);
+ if(!candidate||!interaction)throw Error('formation mangpai candidate missing');
+ return structuredClone({...base,review:reviewMangpaiFormation(d.formula,candidate,interaction,work,new Map(d.assumptions.map(x=>[x.routeId,x.effective])))});
 }
