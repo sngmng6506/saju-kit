@@ -383,6 +383,7 @@
         "FORMATION_DECISION_EVIDENCE_VERSION",
         "FORMATION_EXPLANATION_BRIEF_VERSION",
         "FORMATION_EXPLANATION_CONTRACT_VERSION",
+        "FORMATION_EXPLANATION_PROMPT_VERSION",
         "FORMATION_EXPLANATION_VERSION",
         "FORMATION_FRONTIER_REVIEW_VERSION",
         "FORMATION_INVARIANT_REVIEW_VERSION",
@@ -644,6 +645,7 @@
         "lookupNayin",
         "lookupXunVoid",
         "planExplanationRepair",
+        "prepareFormationExplanationPrompt",
         "prepareInterpretation",
         "projectBodyUse",
         "projectBodyUseReview",
@@ -687,6 +689,7 @@
         "resolveComprehensiveTopicEvidence",
         "resolveUnifiedEvidence",
         "restoreFormationCrossMethodEvidence",
+        "restoreFormationExplanationPrompt",
         "restoreUnifiedTemporal",
         "reviewCrossSchoolSelection",
         "reviewExplanationCoverage",
@@ -1629,7 +1632,9 @@
         "restoreFormationCrossMethodEvidence",
         "projectFormationPriorityReview",
         "projectFormationExplanationBrief",
-        "validateFormationExplanationBriefResponse"
+        "validateFormationExplanationBriefResponse",
+        "prepareFormationExplanationPrompt",
+        "restoreFormationExplanationPrompt"
       ],
       "inputScope": "selected-v4-evidence-packet-and-candidate",
       "integration": "separate",
@@ -1816,7 +1821,9 @@
       "restoreFormationCrossMethodEvidence",
       "projectFormationPriorityReview",
       "projectFormationExplanationBrief",
-      "validateFormationExplanationBriefResponse"
+      "validateFormationExplanationBriefResponse",
+      "prepareFormationExplanationPrompt",
+      "restoreFormationExplanationPrompt"
     ],
     "orchestration": [
       "routeExplanationQuestion",

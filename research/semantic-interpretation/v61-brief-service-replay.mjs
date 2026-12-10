@@ -1,7 +1,8 @@
 // Real calendar calculations from synthetic birth inputs. Not outcome labels.
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
-import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,projectFormationExplanationBrief,FORMATION_EXPLANATION_BRIEF_VERSION,validateFormationExplanationBriefResponse,projectFormationBalanceReview,FORMATION_BALANCE_REVIEW_VERSION} from 'saju-kit/service';
+import {appendFileSync,writeFileSync} from 'node:fs';
+import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,projectFormationExplanationBrief,FORMATION_EXPLANATION_BRIEF_VERSION,validateFormationExplanationBriefResponse,projectFormationBalanceReview,FORMATION_BALANCE_REVIEW_VERSION,FORMATION_EXPLANATION_PROMPT_VERSION,prepareFormationExplanationPrompt,restoreFormationExplanationPrompt} from 'saju-kit/service';
 const births=[
  [1964,2,12,8,20],[1971,8,19,15,30],[1980,1,18,4,45],[1986,5,24,11,20],
  [1990,9,20,6,10],[1997,6,28,8,0],[2001,12,11,19,5],[2004,4,21,13,15],
@@ -10,6 +11,8 @@ const births=[
 const targets=[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'},{y:2027,m:7,d:18,hh:10,mm:0,timeBasis:'UTC+09:00'}];
 const stats={charts:0,frames:0,candidates:0,complete:0,limited:0,explicitAssumptionCases:0,selectedCases:0,opposingObservations:0,opposingRoutes:0,requiredReferences:0,routeRows:0,capComparisons:0,scopedParity:0,validatorAccepted:0,validatorRejected:0,bytesByCap:{0:0,2:0,8:0},maxBytesByCap:{0:0,2:0,8:0},ms:[],states:{},samples:[]};
 const policy=FORMATION_EXPLANATION_BRIEF_VERSION;
+const promptStats={cases:0,roundtrip:0,compressed:0,plain:0,originalBytes:0,wrapperBaselineBytes:0,promptBytes:0,byCap:{0:{cases:0,originalBytes:0,promptBytes:0},2:{cases:0,originalBytes:0,promptBytes:0},8:{cases:0,originalBytes:0,promptBytes:0}}};
+const tokenInputPath=process.env.SAJU_PROMPT_TOKEN_INPUT;if(tokenInputPath)writeFileSync(tokenInputPath,'');
 const bytes=v=>Buffer.byteLength(JSON.stringify(v));
 const detailIndependent=b=>({...b,coverage:{...b.coverage,maxDetailRoutes:0,detailedRoutes:0,omittedDetailRoutes:0},analysis:b.analysis?{...b.analysis,routes:b.analysis.routes.map(({detailState,detail,...x})=>x)}:null});
 function responseFor(b){
@@ -24,7 +27,10 @@ function verify(packet,id,query,track){
  for(const cap of [0,2,8]){
  const start=performance.now(),b=projectFormationExplanationBrief(packet,{}, {policy,candidateId:id,...query,maxDetailRoutes:cap});stats.ms.push(performance.now()-start);
  assert.equal(b.summary.state,d.state);assert.equal(b.summary.modeled,d.evaluation?.modeled??null);assert.deepEqual(b.summary.assumptions,d.assumptions);assert.equal(b.actualFormation,null);
- const q=JSON.parse(JSON.stringify(b)),response=responseFor(q);assert.equal(validateFormationExplanationBriefResponse(q,response).valid,true);stats.validatorAccepted++;
+ const q=JSON.parse(JSON.stringify(b)),response=responseFor(q);
+ const encoded=prepareFormationExplanationPrompt(q,{policy:FORMATION_EXPLANATION_PROMPT_VERSION}),restored=restoreFormationExplanationPrompt(JSON.parse(JSON.stringify(encoded)));
+ assert.deepEqual(restored,q);assert.equal(validateFormationExplanationBriefResponse(restored,response).valid,true);assert.ok(encoded.metrics.promptBytes<=encoded.metrics.wrapperBaselineBytes);assert.equal(encoded.metrics.originalBytes,bytes(q));assert.equal(encoded.metrics.promptBytes,bytes(encoded.prompt));
+ if(track){const s=promptStats,k=s.byCap[cap];s.cases++;s.roundtrip++;s.compressed+=Number(encoded.prompt.format==='sparse-records');s.plain+=Number(encoded.prompt.format==='plain');for(const field of ['originalBytes','wrapperBaselineBytes','promptBytes'])s[field]+=encoded.metrics[field];k.cases++;k.originalBytes+=encoded.metrics.originalBytes;k.promptBytes+=encoded.metrics.promptBytes;if(tokenInputPath)appendFileSync(tokenInputPath,JSON.stringify({cap,original:JSON.stringify(q),prompt:JSON.stringify(encoded.prompt)})+'\n');}assert.equal(validateFormationExplanationBriefResponse(q,response).valid,true);stats.validatorAccepted++;
  const altered={...response,summary:{...response.summary,actualFormation:true}};assert.equal(validateFormationExplanationBriefResponse(q,altered).valid,false);stats.validatorRejected++;
  assert.equal(new Set(q.references.map(x=>x.id)).size,q.references.length);
  for(const x of q.references)assert.notEqual(x.path.reduce((o,k)=>o[k],q),undefined);
@@ -70,3 +76,5 @@ for(let i=0;i<births.length;i++){
 assert.equal(stats.charts,12);assert.equal(stats.frames,24);assert.equal(stats.complete+stats.limited,stats.candidates);assert.equal(stats.scopedParity,stats.complete);assert.ok(stats.complete>0&&stats.limited>0&&stats.explicitAssumptionCases>0&&stats.selectedCases>0);
 const sorted=stats.ms.sort((a,b)=>a-b);delete stats.ms;stats.projectorMilliseconds={calls:sorted.length,p50:sorted[Math.floor(sorted.length*.5)],p95:sorted[Math.floor(sorted.length*.95)],max:sorted.at(-1)};
 console.log('V61_BRIEF_SERVICE_REPLAY '+JSON.stringify(stats));
+
+assert.equal(promptStats.cases,3*stats.candidates);assert.equal(promptStats.cases,promptStats.roundtrip);console.log('V61_PROMPT_COMPACTION '+JSON.stringify(promptStats));

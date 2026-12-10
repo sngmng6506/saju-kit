@@ -1,3 +1,4 @@
+import {encodeFormationPrompt,decodeFormationPrompt} from '../pattern/formation-explanation-prompt.js';
 import {buildFormationExplanationBrief} from '../pattern/formation-explanation-brief.js';
 import {reviewFormationPriorities} from '../pattern/formation-priorities.js';
 import {indexCrossMethodIdentities,encodeCrossMethodEvidence,decodeCrossMethodEvidence} from '../pattern/formation-cross-method-evidence.js';
@@ -366,4 +367,16 @@ export function projectFormationExplanationBrief(packet,contexts,query){
 export function validateFormationExplanationBriefResponse(brief,response){
  if(brief?.version!==FORMATION_EXPLANATION_BRIEF_VERSION||!Array.isArray(brief.references)||!brief.summary)throw bad();
  return validateFormationExplanationResponse({version:FORMATION_EXPLANATION_CONTRACT_VERSION,references:brief.references,summary:brief.summary},response);
+}
+
+export const FORMATION_EXPLANATION_PROMPT_VERSION='formation-explanation-prompt-v1-preview';
+export function prepareFormationExplanationPrompt(brief,query){
+ if(brief?.version!==FORMATION_EXPLANATION_BRIEF_VERSION||!Array.isArray(brief.references)||!brief.summary||!query||query.policy!==FORMATION_EXPLANATION_PROMPT_VERSION||Object.keys(query).some(k=>k!=='policy'))throw bad();
+ return structuredClone({version:FORMATION_EXPLANATION_PROMPT_VERSION,...encodeFormationPrompt(brief)});
+}
+export function restoreFormationExplanationPrompt(view){
+ if(view?.version!==FORMATION_EXPLANATION_PROMPT_VERSION)throw bad();
+ const brief=decodeFormationPrompt(view.prompt);
+ if(brief.version!==FORMATION_EXPLANATION_BRIEF_VERSION||!Array.isArray(brief.references)||!brief.summary)throw bad();
+ return brief;
 }
