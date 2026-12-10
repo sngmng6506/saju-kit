@@ -26,6 +26,8 @@ on:
       - 'research/semantic-interpretation/v57-projection-domain.test.mjs'
       - 'research/semantic-interpretation/v57-hidden-endpoint-conditions.mjs'
       - 'research/semantic-interpretation/v57-hidden-endpoint-conditions.test.mjs'
+      - 'research/semantic-interpretation/v57-hidden-source-command.mjs'
+      - 'research/semantic-interpretation/v57-hidden-source-command.test.mjs'
       - '.github/workflows/v51-conditional-audit.yml'
   workflow_dispatch:
 permissions:
