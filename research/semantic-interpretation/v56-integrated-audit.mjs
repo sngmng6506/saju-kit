@@ -1,16 +1,17 @@
+import {createHiddenEndpointAudit} from './v57-hidden-endpoint-conditions.mjs';
 import {createClassicalConditionAudit} from './v57-classical-condition-observations.mjs';
 import {createAbstentionAudit} from './v57-abstention-audit.mjs';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {getSaju} from '../../src/core/calendar.js';
 import {analyzeSelectiveRoleJudgment,selectSelectiveRoleEvidence,SELECTIVE_ROLE_JUDGMENT_VERSION} from 'saju-kit/service';
-const abstention=createAbstentionAudit(),conditionAudit=createClassicalConditionAudit();
+const abstention=createAbstentionAudit(),conditionAudit=createClassicalConditionAudit(),hiddenEndpointAudit=createHiddenEndpointAudit();
 const c={charts:0,scenarios:0,originalWitnesses:0,originalGrounded:0,projectionAlternatives:0,contexts:0,chartsWithContexts:0,byMotif:{},uniqueContexts:0,linkedContexts:0,candidateLinks:0,nativeMembership:0,routeRefs:0,operationEdgeRefs:0,sharedRootRefs:0,purposeRefs:0,sharedSupplyContexts:0,nonmonotoneConditions:0,matchedChanges:0,newContexts:0,fullBytes:0,currentPacketBytes:0,analysisTimes:[],packetTimes:[]};
 for(let i=0;i<240;i++){
  const missing=i%8===0;let birth={y:1960+(i*17)%61,m:1+(i*7)%12,d:2+(i*11)%25,hh:missing?null:(i*5+3)%23,mm:missing?null:(i*13+7)%60};
  for(let shift=0;;shift++){try{getSaju(birth);break;}catch(e){if(!['time-required','clock-policy-open'].includes(e.code)||shift>=2)throw e;birth={...birth,d:birth.d+1};}}
  const start=performance.now(),r=analyzeSelectiveRoleJudgment({birth,birthBasis:'verified-chart',gender:i%2?'여':'남',targets:[{y:2025+i%4,m:1+(i*5)%12,d:3+(i*7)%25,hh:9,mm:17,timeBasis:'UTC+09:00'}],transitLayers:['daeun','seun','wolun','ilun'],policy:SELECTIVE_ROLE_JUDGMENT_VERSION});c.analysisTimes.push(performance.now()-start);c.fullBytes+=Buffer.byteLength(JSON.stringify(r));
- abstention.observeChart(r);conditionAudit.observeChart(r);
+ abstention.observeChart(r);conditionAudit.observeChart(r);hiddenEndpointAudit.observeChart(r);
  const f=r.frames[0],tr=r.transit.frames[0];if(tr.dependencies.length)c.chartsWithContexts++;c.uniqueContexts+=tr.dependencies.length;
  for(const d of tr.dependencies)for(const x of [...Object.values(d.restricted),...Object.values(d.preserved),d.distinctPreservedRoot])if(x.nonmonotone)c.nonmonotoneConditions++;
  for(const x of tr.layerComparisons){c.newContexts+=x.newContextIds.length;c.matchedChanges+=x.matched.filter(m=>!['unchanged-covered-context','scope-incomplete'].includes(m.preserved.state)).length;}
@@ -44,3 +45,8 @@ for(const b of [conditionSummary.original,conditionSummary.projected,conditionSu
 }
 assert.ok(conditionSummary.original.rows>0&&conditionSummary.projected.rows>0);
 console.log('V57_CLASSICAL_CONDITION_OBSERVATIONS '+JSON.stringify(conditionSummary));
+
+const hiddenEndpointSummary=hiddenEndpointAudit.summary();
+assert.equal(hiddenEndpointSummary.charts,240);assert.equal(hiddenEndpointSummary.all.originalWitnesses,23654);assert.equal(hiddenEndpointSummary.all.hiddenEndpointWitnesses,11418);
+for(const b of [hiddenEndpointSummary.all,hiddenEndpointSummary.current]){assert.equal(Object.values(b.states).reduce((a,n)=>a+n,0),b.hiddenEndpointWitnesses);assert.ok(b.novelContexts<=b.states['rooted-visible-to-month-hidden-target']||b.novelContexts===0);}
+console.log('V57_HIDDEN_ENDPOINT_CONDITIONS '+JSON.stringify(hiddenEndpointSummary));

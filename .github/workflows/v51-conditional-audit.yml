@@ -24,6 +24,8 @@ on:
       - 'research/semantic-interpretation/v57-classical-condition-observations.test.mjs'
       - 'research/semantic-interpretation/v57-projection-domain.mjs'
       - 'research/semantic-interpretation/v57-projection-domain.test.mjs'
+      - 'research/semantic-interpretation/v57-hidden-endpoint-conditions.mjs'
+      - 'research/semantic-interpretation/v57-hidden-endpoint-conditions.test.mjs'
       - '.github/workflows/v51-conditional-audit.yml'
   workflow_dispatch:
 permissions:
@@ -37,6 +39,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --test research/semantic-interpretation/v57-*.test.mjs
       - run: node research/semantic-interpretation/v51-conditional-audit.mjs
 
       - run: node research/semantic-interpretation/v52-action-audit.mjs
@@ -61,8 +64,5 @@ jobs:
 
       - run: node research/semantic-interpretation/v56-integrated-audit.mjs
 
-      - run: node --test research/semantic-interpretation/v57-abstention-audit.test.mjs
 
-      - run: node --test research/semantic-interpretation/v57-classical-condition-observations.test.mjs
 
-      - run: node --test research/semantic-interpretation/v57-projection-domain.test.mjs
