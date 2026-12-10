@@ -1,3 +1,4 @@
+import {createRepresentativeCaseAudit} from './v62-representative-case-audit.mjs';
 import {buildFormationExplanationBrief} from '../../src/features/pattern/formation-explanation-brief.js';
 import {reviewFormationPriorities} from '../../src/features/pattern/formation-priorities.js';
 import {indexCrossMethodIdentities,encodeCrossMethodEvidence,decodeCrossMethodEvidence} from '../../src/features/pattern/formation-cross-method-evidence.js';
@@ -37,6 +38,7 @@ function representativeJointSelection(balance,climate,bodyUse,mangpai){
  const w=mangpai.review?.rows.find(w=>w.coverageState==='all-edges-linked')??mangpai.review?.rows[0];if(w)s.mangpai={workIds:[w.workId]};
  return s;
 }
+const representativeCaseAudit=createRepresentativeCaseAudit();
 const briefIntegration={rows:0,complete:0,routes:0,detailed:0,omitted:0,unavailable:0,requiredReferences:0,briefBytes:0,aggregateBytes:0,smaller:0};
 const priorityIntegration={rows:0,complete:0,routes:0,groups:{},reasons:{},oppositeObjectiveLiteral:0,contactRoutes:0,conflictSets:0};
 const sharedEvidenceIntegration={rows:0,complete:0,lossless:0,compressed:0,rawBytes:0,encodedBytes:0,sharedIds:0,sharedRouteIds:0,sharedPhysicalRootIds:0,exactDirectedLinks:0,aliasedIds:0};
@@ -61,6 +63,7 @@ for(let i=0;i<240;i++){
  formationRows.push({packet:p.legacy.legacy,hidden:combined,current:j===f.scenarios.length-1});
  if(j===f.scenarios.length-1)for(const c of p.legacy.legacy.candidateReviews){
  const q=projectFormationDecisionEvidence(p.legacy.legacy,{candidateId:c.candidateId});
+ if(!q.formula||!q.certificate.scopeComplete)representativeCaseAudit.observe({chartIndex:i,packet:p.legacy.legacy,review:c,decision:q,pillars:getSaju(birth).pillars});
  assert.deepEqual(q.assumptions,[]);assert.equal(q.actualFormation,null);decisionCurrentRows++;decisionCritical+=q.critical.length;decisionAlternative+=q.alternative.length;const v=compactFormationDecisionEvidence(q);for(const k of ['state','formula','evaluation','certificate','critical','alternative','interaction','assumptions','actualFormation'])assert.deepEqual(v[k],q[k]);const full=Buffer.byteLength(JSON.stringify(q)),small=Buffer.byteLength(JSON.stringify(v));decisionBytes+=full;compactDecisionBytes+=small;compactSmallerRows+=Number(small<full);
  // Audit a rotating representative topic per chart rather than tripling the full audit runtime.
  const topic=['pattern','useful','temporal'][i%3],ex=selectFormationExplanationEvidence(p.legacy.legacy,{policy:FORMATION_EXPLANATION_VERSION,candidateId:c.candidateId,topics:[topic]});assert.deepEqual(ex.decision,v);assert.equal(ex.actualOutcome,null);topicBytes[topic]+=Buffer.byteLength(JSON.stringify(ex));explanationRows++;
@@ -89,6 +92,7 @@ for(let i=0;i<240;i++){
 
  const packet=p.legacy.legacy,candidate=packet.canonicalCandidates.find(x=>x.candidateId===c.candidateId),interaction=packet.interactionCandidates.find(x=>x.candidateId===c.candidateId),joint=b?compareJointObjectives(q.formula,b.objectives,new Map(),b.roleConflicts):null,pr=reviewFormationPriorities(q,candidate,interaction,ir,frontiers.baseline,b?frontiers.selected:null,joint);
  const brief=buildFormationExplanationBrief(q,pr,{candidate,actors:packet.legacy.legacy.legacy.evidence.actors,supply:supply.review,joint,nativeFrontier:frontiers.baseline,selectedFrontier:b?frontiers.selected:null,selection:b?selection:null});
+ representativeCaseAudit.observe({chartIndex:i,packet,review:c,decision:q,brief,priority:pr,supply,pillars:getSaju(birth).pillars});
  const bi=briefIntegration;bi.complete++;bi.routes+=brief.coverage.totalRoutes;bi.detailed+=brief.coverage.detailedRoutes;bi.omitted+=brief.coverage.omittedDetailRoutes;bi.unavailable+=brief.coverage.unavailableDetailRoutes;bi.requiredReferences+=brief.references.filter(x=>x.required).length;
  const briefBytes=Buffer.byteLength(JSON.stringify(brief)),aggregateBytes=Buffer.byteLength(JSON.stringify({decision:q,supply,balance,climate,bodyUse:bu,mangpai:mp,joint,invariants:ir,frontiers,priority:pr}));bi.briefBytes+=briefBytes;bi.aggregateBytes+=aggregateBytes;bi.smaller+=Number(briefBytes<aggregateBytes);
  assert.equal(brief.summary.state,q.state);assert.equal(brief.analysis.routes.length,q.formula.variables.length);assert.ok(brief.coverage.detailedRoutes<=8);
@@ -209,3 +213,7 @@ assert.equal(sharedEvidenceIntegration.rows,518);assert.equal(sharedEvidenceInte
 assert.equal(priorityIntegration.rows,518);assert.equal(priorityIntegration.complete,rd.coveredComplete);assert.equal(priorityIntegration.routes,invariantIntegration.routeRows);assert.equal(Object.values(priorityIntegration.groups).reduce((a,b)=>a+b,0),priorityIntegration.routes);assert.equal(priorityIntegration.conflictSets,jointIntegration.minimalConflicts);console.log('V60_FORMATION_PRIORITIES '+JSON.stringify(priorityIntegration));
 
 assert.equal(briefIntegration.rows,518);assert.equal(briefIntegration.complete,rd.coveredComplete);assert.equal(briefIntegration.routes,priorityIntegration.routes);assert.equal(briefIntegration.routes,briefIntegration.detailed+briefIntegration.omitted+briefIntegration.unavailable);console.log('V60_EXPLANATION_BRIEF '+JSON.stringify(briefIntegration));
+
+const caseAudit=representativeCaseAudit.finish();assert.equal(caseAudit.summary.rows,briefIntegration.rows);assert.equal(caseAudit.summary.complete,briefIntegration.complete);assert.equal(caseAudit.summary.nativeRequired,invariantIntegration.baselineForced);assert.equal(Object.values(caseAudit.summary.routes).reduce((a,b)=>a+b,0),briefIntegration.routes);
+console.log('V62_CASE_COVERAGE '+JSON.stringify({...caseAudit,examples:undefined}));
+for(const e of caseAudit.examples)console.log('V62_CASE_EXAMPLE '+JSON.stringify(e));

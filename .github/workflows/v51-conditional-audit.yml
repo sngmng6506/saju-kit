@@ -18,6 +18,7 @@ on:
       - 'research/semantic-interpretation/v55-multi-family-replay.mjs'
       - 'research/semantic-interpretation/v56-selective-role-replay.mjs'
       - 'research/semantic-interpretation/v56-integrated-audit.mjs'
+      - 'research/semantic-interpretation/v62-representative-case-audit.mjs'
       - 'research/semantic-interpretation/v57-abstention-audit.mjs'
       - 'research/semantic-interpretation/v57-abstention-audit.test.mjs'
       - 'research/semantic-interpretation/v57-classical-condition-observations.mjs'
