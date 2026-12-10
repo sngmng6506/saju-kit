@@ -20,6 +20,8 @@ on:
       - 'research/semantic-interpretation/v56-integrated-audit.mjs'
       - 'research/semantic-interpretation/v57-abstention-audit.mjs'
       - 'research/semantic-interpretation/v57-abstention-audit.test.mjs'
+      - 'research/semantic-interpretation/v57-classical-condition-observations.mjs'
+      - 'research/semantic-interpretation/v57-classical-condition-observations.test.mjs'
       - '.github/workflows/v51-conditional-audit.yml'
   workflow_dispatch:
 permissions:
@@ -58,3 +60,5 @@ jobs:
       - run: node research/semantic-interpretation/v56-integrated-audit.mjs
 
       - run: node --test research/semantic-interpretation/v57-abstention-audit.test.mjs
+
+      - run: node --test research/semantic-interpretation/v57-classical-condition-observations.test.mjs
