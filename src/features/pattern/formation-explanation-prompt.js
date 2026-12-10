@@ -38,7 +38,7 @@ function at(obj,path,fn){
 function transform(payload,defaults,decode){
  // Restore parents before children; otherwise omitted nulls or arrays
  // could change whether the child path is visited.
- for(const [...path,kind] of pathTemplates){
+ for(const entry of pathTemplates){const path=entry.slice(0,-1),kind=entry.at(-1);
  const t=defaults[kind];if(!t)continue;
  at(payload,path,row=>{
  for(const [k,v] of Object.entries(t)){
@@ -50,7 +50,7 @@ function transform(payload,defaults,decode){
 }
 function chooseDefaults(raw){
  const chosen={};
- for(const [...path,kind] of pathTemplates){
+ for(const entry of pathTemplates){const path=entry.slice(0,-1),kind=entry.at(-1);
  const t=templates[kind],rows=[];at(raw,path,row=>rows.push(row));
  if(!rows.length)continue;
  const out=chosen[kind]??{};
@@ -64,7 +64,7 @@ function chooseDefaults(raw){
  // A template shared by two paths may only restore keys that occur in
  // every record at BOTH paths (native/selected queries).
  for(const [kind,t] of Object.entries(chosen)){
- const rows=[];for(const [...path,k] of pathTemplates)if(k===kind)at(raw,path,row=>rows.push(row));
+ const rows=[];for(const entry of pathTemplates)if(entry.at(-1)===kind)at(raw,entry.slice(0,-1),row=>rows.push(row));
  for(const key of Object.keys(t))if(!rows.every(r=>Object.hasOwn(r,key)))delete t[key];
  if(!Object.keys(t).length)delete chosen[kind];
  }
