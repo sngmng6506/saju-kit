@@ -188,3 +188,7 @@ P0 engineering follow-up: consumer verifier a80f994/0e04e92,
 engineering fixture af3d1ed, export parity d196192, facade composition
 a37839b and documentation c0797bf. New tests are implemented but their
 execution is pending; no claim of accepted additive release.
+
+## Formation explanation session (opt-in preview)
+
+Consumers may use the `saju-kit/service` entrypoint with `FORMATION_EXPLANATION_SESSION_VERSION`. Create one server-owned session from a validated V4 analysis input (without the internal policy). Explicitly list a frame's candidates, then list the chosen candidate's optional objectives. Pass the selected candidate and any explicitly chosen objective/effect hypotheses to `prepare`. Do not interpret candidate ordering or nativePreferred as a final choice. For a restricted result with no candidates, only the documented `unavailable` limitation-only path is permitted. Keep the prepared runtime object on the server; send only `bundle.prompt.prompt` or the statement contract as appropriate, and validate the returned response against the server-owned contract. Do not accept a client-provided contract as trusted. The session has no persistence or global cache and should not be serialized or shared between users. Existing consumer deployments remain pinned and unchanged. See [judgment quality audit](classical-judgment-quality-audit-v1.md#v61-5-소비자용-해설-세션).

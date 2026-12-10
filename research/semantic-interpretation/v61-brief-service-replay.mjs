@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {appendFileSync,writeFileSync} from 'node:fs';
-import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,projectFormationExplanationBrief,FORMATION_EXPLANATION_BRIEF_VERSION,validateFormationExplanationBriefResponse,projectFormationBalanceReview,FORMATION_BALANCE_REVIEW_VERSION,FORMATION_EXPLANATION_PROMPT_VERSION,prepareFormationExplanationPrompt,restoreFormationExplanationPrompt,FORMATION_STATEMENT_CONTRACT_VERSION,createFormationStatementContract,validateFormationStatementResponse,renderFormationStatementResponseKo,FORMATION_EXPLANATION_BUNDLE_VERSION,projectFormationExplanationBundle,projectFormationPriorityReview,FORMATION_PRIORITY_REVIEW_VERSION,projectFormationSupplyReview,FORMATION_SUPPLY_REVIEW_VERSION,projectFormationJointReview,FORMATION_JOINT_REVIEW_VERSION} from 'saju-kit/service';
+import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,projectFormationExplanationBrief,FORMATION_EXPLANATION_BRIEF_VERSION,validateFormationExplanationBriefResponse,projectFormationBalanceReview,FORMATION_BALANCE_REVIEW_VERSION,FORMATION_EXPLANATION_PROMPT_VERSION,prepareFormationExplanationPrompt,restoreFormationExplanationPrompt,FORMATION_STATEMENT_CONTRACT_VERSION,createFormationStatementContract,validateFormationStatementResponse,renderFormationStatementResponseKo,FORMATION_EXPLANATION_BUNDLE_VERSION,projectFormationExplanationBundle,projectFormationPriorityReview,FORMATION_PRIORITY_REVIEW_VERSION,projectFormationSupplyReview,FORMATION_SUPPLY_REVIEW_VERSION,projectFormationJointReview,FORMATION_JOINT_REVIEW_VERSION,FORMATION_EXPLANATION_SESSION_VERSION,createFormationExplanationSession,analyzeBodyUseReview,BODY_USE_REVIEW_VERSION,BODY_USE_CONVENTION,analyzeMangpaiWork,MANGPAI_WORK_VERSION,MANGPAI_CONVENTION} from 'saju-kit/service';
 const births=[
  [1964,2,12,8,20],[1971,8,19,15,30],[1980,1,18,4,45],[1986,5,24,11,20],
  [1990,9,20,6,10],[1997,6,28,8,0],[2001,12,11,19,5],[2004,4,21,13,15],
@@ -11,6 +11,7 @@ const births=[
 const targets=[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'},{y:2027,m:7,d:18,hh:10,mm:0,timeBasis:'UTC+09:00'}];
 const stats={charts:0,frames:0,candidates:0,complete:0,limited:0,explicitAssumptionCases:0,selectedCases:0,opposingObservations:0,opposingRoutes:0,requiredReferences:0,routeRows:0,capComparisons:0,scopedParity:0,validatorAccepted:0,validatorRejected:0,bytesByCap:{0:0,2:0,8:0},maxBytesByCap:{0:0,2:0,8:0},ms:[],states:{},samples:[]};
 const policy=FORMATION_EXPLANATION_BRIEF_VERSION;
+const sessionStats={sessions:0,frames:0,candidates:0,bundleParity:0,limited:0,bodyUseOptions:0,mangpaiOptions:0,climateOptions:0,selectionParity:0,rejected:0,validated:0,mutationIsolation:0};
 const bundleStats={cases:0,parity:0,withSelection:0,withAssumptions:0,limited:0,independentMs:[],bundleMs:[]};
 const statementStats={cases:0,required:0,optional:0,accepted:0,rejected:0,byMutation:{},rendered:0};
 const promptStats={cases:0,roundtrip:0,compressed:0,plain:0,originalBytes:0,wrapperBaselineBytes:0,promptBytes:0,byCap:{0:{cases:0,originalBytes:0,promptBytes:0},2:{cases:0,originalBytes:0,promptBytes:0},8:{cases:0,originalBytes:0,promptBytes:0}}};
@@ -88,10 +89,30 @@ function verify(packet,id,query,track){
 for(let i=0;i<births.length;i++){
  const [y,m,d,hh,mm]=births[i],birth={y,m,d,hh,mm},birthBasis=i===11?'provisional-chart':'verified-chart';
  const r=analyzeConditionalJudgmentV4({birth,birthBasis,gender:i%2?'여':'남',targets,transitLayers:['seun','wolun','ilun'],policy:CONDITIONAL_JUDGMENT_V4_VERSION});stats.charts++;
+ const session=createFormationExplanationSession({policy:FORMATION_EXPLANATION_SESSION_VERSION,analysis:{birth,birthBasis,gender:i%2?'여':'남',targets,transitLayers:['seun','wolun','ilun']},includeBodyUse:true,mangpaiPartition:i%2?'day-hour':'day-only'});sessionStats.sessions++;
+ const contexts={bodyReview:analyzeBodyUseReview({birth,birthBasis,policy:BODY_USE_REVIEW_VERSION,convention:BODY_USE_CONVENTION}),work:analyzeMangpaiWork({birth,birthBasis,policy:MANGPAI_WORK_VERSION,convention:MANGPAI_CONVENTION,partition:i%2?'day-hour':'day-only'})};
+ assert.equal(session.frameCount,targets.length);assert.equal(session.selectionAuthority,false);assert.equal(session.status,r.status);
  for(let frameIndex=0;frameIndex<targets.length;frameIndex++){
  const p=selectConditionalJudgmentEvidenceV4(r,{frameIndex});stats.frames++;
  const ids=p.candidateReviews.length?p.candidateReviews.map(c=>c.candidateId):['unavailable'];
+ const listing=session.listCandidates({frameIndex});sessionStats.frames++;assert.deepEqual(listing.candidates.map(x=>x.candidateId),p.candidateReviews.map(x=>x.candidateId));assert.deepEqual(listing.activeLayers,p.activeLayers);assert.equal(listing.limitationOnlyAvailable,p.status==='restricted'&&!p.candidateReviews.length);
+ assert.throws(()=>session.prepare({frameIndex,candidateId:'invalid'}));sessionStats.rejected++;
  for(const id of ids){
+ const selectionQuery={frameIndex,candidateId:id},choices=session.listObjectives(selectionQuery),prepared=session.prepare({...selectionQuery,maxDetailRoutes:2}),expected=projectFormationExplanationBundle(p,contexts,{policy:FORMATION_EXPLANATION_BUNDLE_VERSION,candidateId:id,maxDetailRoutes:2});
+ assert.deepEqual(prepared.bundle,expected);sessionStats.candidates++;sessionStats.bundleParity++;
+ const contract=prepared.bundle.statementContract,response={summary:structuredClone(contract.summary),limitationsAcknowledged:true,statements:contract.facts.filter(f=>f.required).map(f=>({id:f.id,assertion:structuredClone(f.assertion)}))};
+ assert.equal(prepared.validateStatements(response).valid,true);assert.ok(prepared.renderKo(response).sentences.length);sessionStats.validated++;
+ prepared.bundle.statementContract.summary.state='invented';assert.equal(prepared.validateStatements(response).valid,true);sessionStats.mutationIsolation++;
+ if(!choices.options)sessionStats.limited++;else{
+ const o=choices.options;sessionStats.bodyUseOptions+=o.bodyUse?.length??0;sessionStats.mangpaiOptions+=o.mangpai?.length??0;sessionStats.climateOptions+=o.climate.length;
+ // Exercise each school independently and a four-school selection when available.
+ const balance=o.balance[0],climate=o.climate.find(x=>!balance||x.direction===balance.direction),bu=o.bodyUse?.[0],mp=o.mangpai?.[0],s={};
+ if(balance)s.balance={direction:balance.direction,avoidDamage:true};
+ if(climate)s.climate={direction:climate.direction,sourceId:climate.sourceId,groupIndex:climate.groupIndex,memberIndex:climate.memberIndex};
+ if(bu)s.bodyUse={contextId:bu.contextId,scenarioId:bu.scenarioId,avoidBodyDamage:true};
+ if(mp)s.mangpai={workIds:[mp.workId]};
+ if(frameIndex===0&&Object.keys(s).length){const query={selection:s,maxDetailRoutes:0},actual=session.prepare({...selectionQuery,...query}).bundle,expected=projectFormationExplanationBundle(p,contexts,{policy:FORMATION_EXPLANATION_BUNDLE_VERSION,candidateId:id,...query});assert.deepEqual(actual,expected);sessionStats.selectionParity++;}
+ }
  const b=verify(p,id,{},true);stats.candidates++;stats.states[b.summary.state]=(stats.states[b.summary.state]??0)+1;
  if(!b.analysis){stats.limited++;continue;}
  stats.complete++;stats.routeRows+=b.analysis.routes.length;stats.opposingObservations+=b.coverage.opposingObservationCount;stats.opposingRoutes+=b.analysis.routes.filter(x=>x.opposedObservations.length).length;stats.requiredReferences+=b.references.filter(r=>r.required).length;
@@ -114,3 +135,5 @@ assert.equal(statementStats.cases,stats.validatorAccepted);assert.equal(statemen
 assert.equal(bundleStats.cases,bundleStats.parity);assert.equal(bundleStats.cases,stats.capComparisons/2);
 const summarize=xs=>{const s=xs.slice().sort((a,b)=>a-b);return {total:s.reduce((n,x)=>n+x,0),p50:s[Math.floor(s.length*.5)],p95:s[Math.floor(s.length*.95)],max:s.at(-1)};};
 console.log('V61_SHARED_COMPUTATION '+JSON.stringify({...bundleStats,independentMs:summarize(bundleStats.independentMs),bundleMs:summarize(bundleStats.bundleMs)}));
+
+assert.equal(sessionStats.sessions,stats.charts);assert.equal(sessionStats.frames,stats.frames);assert.equal(sessionStats.bundleParity,stats.candidates);assert.equal(sessionStats.mutationIsolation,stats.candidates);assert.equal(sessionStats.limited,stats.limited);assert.ok(sessionStats.bodyUseOptions>0&&sessionStats.mangpaiOptions>0&&sessionStats.climateOptions>0&&sessionStats.selectionParity>0);console.log('V61_CONSUMER_SESSION '+JSON.stringify(sessionStats));

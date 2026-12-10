@@ -385,6 +385,7 @@
         "FORMATION_EXPLANATION_BUNDLE_VERSION",
         "FORMATION_EXPLANATION_CONTRACT_VERSION",
         "FORMATION_EXPLANATION_PROMPT_VERSION",
+        "FORMATION_EXPLANATION_SESSION_VERSION",
         "FORMATION_EXPLANATION_VERSION",
         "FORMATION_FRONTIER_REVIEW_VERSION",
         "FORMATION_INVARIANT_REVIEW_VERSION",
@@ -607,6 +608,7 @@
         "createExplanationContract",
         "createExplanationSession",
         "createFormationExplanationContract",
+        "createFormationExplanationSession",
         "createFormationStatementContract",
         "createUnifiedEvidenceIndex",
         "expandClassicalPatterns",
@@ -1644,7 +1646,8 @@
         "createFormationStatementContract",
         "validateFormationStatementResponse",
         "renderFormationStatementResponseKo",
-        "projectFormationExplanationBundle"
+        "projectFormationExplanationBundle",
+        "createFormationExplanationSession"
       ],
       "inputScope": "selected-v4-evidence-packet-and-candidate",
       "integration": "separate",
@@ -1837,7 +1840,8 @@
       "createFormationStatementContract",
       "validateFormationStatementResponse",
       "renderFormationStatementResponseKo",
-      "projectFormationExplanationBundle"
+      "projectFormationExplanationBundle",
+      "createFormationExplanationSession"
     ],
     "orchestration": [
       "routeExplanationQuestion",

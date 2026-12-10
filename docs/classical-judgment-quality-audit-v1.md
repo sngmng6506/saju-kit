@@ -440,3 +440,11 @@ V61-2 최초 CI는 희소 레코드 경로 반복의 잘못된 rest 구조분해
 `projectFormationExplanationBundle(packet,contexts,{policy:FORMATION_EXPLANATION_BUNDLE_VERSION,candidateId,selection?,assumptions?,maxDetailRoutes?,language?})`는 기존 선택 V4를 입력받아 decision/joint/supply/priority/brief/prompt/statementContract를 반환합니다. 개별 API의 입력과 반환 스키마는 유지합니다. 내부 함수에서 동일한 후보·명시 가정 목록의 기본 decision을 요청 내에서만 재사용하고, 공동 목적·불변 분석·기본/선택 frontier·우선순위를 한 번 계산하여 priority 및 brief에서 공유합니다. 공급은 기존 무가정 화면이므로 명시 가정과 동일시하지 않습니다. 상태 공유나 전역 캐시, 출생 정보 저장, 호출자 제공 캐시, 다른 프레임/후보 재사용은 없습니다. 공개 API가 외부에서 내부 decision 공급 함수를 받을 수 없도록 private helper로 유지합니다. 반환 객체들은 개별 공개 결과와 같은 구조이며 LLM에는 전체 bundle 대신 prompt.prompt만 전달합니다.
 
 기존 12명식/24프레임 재현의 cap 8에서 제한/완전 범위, 명시 가정 및 선택 시나리오의 7개 출력 각각을 독립 API 호출과 deepEqual 비교합니다. 동일 출력 묶음의 독립 실행 vs bundle 실행 시간을 측정합니다. 내부 부동 상태나 출력 공유가 다른 결과를 변경하지 않는지도 검사합니다. CI 러너 성능은 환경/실행 순서 영향을 받으며 고정 속도 보장은 아닙니다. V61-3 CI는 V48 108/108 및 V51 69/69, 서비스 명제 300 정상/3159 변조 거부 PASS. V61-4 신규 실측은 CI 전 미확정. 기존 판단 정책 및 문헌 변경 없음.
+
+## V61-5 소비자용 해설 세션
+
+`createFormationExplanationSession({policy:FORMATION_EXPLANATION_SESSION_VERSION,analysis,includeBodyUse?,mangpaiPartition?})`는 V4의 출생/시점/운 범위 입력(내부 policy 제외)을 받고 분석 결과 및 선택적으로 동일 출생 입력의 체용·맹파 원국 결과를 요청 소유 closure에 유지합니다. 전역 캐시, 저장소, 외부 LLM 호출, UI 및 타 프로젝트 변경 없음. `listCandidates({frameIndex,activeLayers?})`는 원래 후보 및 정확 범위, nativePreferred 표시, graphCovered를 제공하되 선택 권한 없음. `listObjectives({frameIndex,activeLayers?,candidateId})`는 무가정에서 기존 projector가 허용하는 억부·조후·체용·맹파 선택 식별자 및 경로 ID를 제공하며 조후 조건부 출처를 활성화하지 않습니다. 체용/맹파 미요청은 null로 유지합니다. 목록은 실제 적합도 또는 우선순위 추천이 아닙니다. 제한 범위에서는 options:null, 후보 없는 restricted 상태에만 명시적 'unavailable'로 한계 전용 해설 가능. 다른 존재하지 않는 후보는 거부합니다.
+
+`prepare({frameIndex,activeLayers?,candidateId,selection?,assumptions?,maxDetailRoutes?,language?})`는 기존 bundle을 생성하고 서버가 소유하는 복제된 brief/statement 계약으로 validateClaims, validateStatements, renderKo를 제공합니다. 호출자가 반환 bundle을 수정해도 검증 기준이 변경되지 않습니다. 세션 및 준비된 결과는 메서드가 포함된 런타임 객체이며 JSON 복원이나 클라이언트 제공 객체 신뢰를 지원하지 않습니다. 전송용 데이터는 bundle 내부에서 별도로 선택합니다. 검증은 구조화 계약이며 자유 텍스트의 의미나 실제 사주 결과 검증이 아닙니다.
+
+12명식 24프레임에서 후보 목록/한계 상태, 전체 bundle 독립 조회 일치, 가능한 네 명리론 선택, 범위 외 후보 거부 및 검증 계약 변조 격리를 검사합니다. 기존 CI 경로에서 실행하며 전체 회귀/신규 실측 확인 전 미확정입니다. V61-4 단위 및 서비스 재현 단계 PASS, 전체 감사 진행 중. 기존 생산 정책 및 문헌 변경 없음.
