@@ -1078,9 +1078,31 @@ export interface FoodTransitClauseReview {
  arrivalGroups:{actorId:string;transitLayer:StemTransitLayer;role:'output'|'wealth'|'officer'|'killing'|'resource'|'peer'}[][];
  conditions:{id:string;state:'unresolved'}[];actualFavorability:null;
 }
-export interface ClassicalStrategyCandidate {foodFormation:FoodFormationReview|null;candidateId:string;family:string;scope:'storage-anchor-not-covered'|'fixed-native-anchor';paths:ClassicalStrategyPath[];actualFormation:null;actualUsefulElement:null}
-export interface ClassicalStrategyJudgmentResult {version:typeof CLASSICAL_STRATEGY_JUDGMENT_VERSION;status:ResourceConditionalJudgmentResult['status'];completeHour:boolean;resource:ResourceConditionalJudgmentResult;foodFormationSourceAudit:FoodFormationSourceAudit;frames:{index:number;target:TemporalInstant;status:DynamicContactFrame['status'];scenarios:{activeLayers:string[];completeScope:boolean;candidates:ClassicalStrategyCandidate[];actualOutcome:null}[];actualOutcome:null}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
-export interface ClassicalStrategyEvidencePacket {foodFormationSourceAudit:FoodFormationSourceAudit;version:typeof CLASSICAL_STRATEGY_JUDGMENT_VERSION;status:string;analysisStatus:ClassicalStrategyJudgmentResult['status'];completeHour:boolean;target:TemporalInstant;activeLayers:string[];legacy:ConditionalJudgmentV4Packet;resourceWealthSourceAudit:ResourceWealthSourceAudit;resourceTransitSourceAudit:ResourceTransitSourceAudit;resourceKillingSourceAudit:ResourceKillingSourceAudit;resourceOfficerSourceAudit:ResourceOfficerSourceAudit;resourceOutputCombinationSourceAudit:ResourceOutputCombinationSourceAudit;resourceOutputSourceAudit:ResourceOutputSourceAudit;natalDirection:'strong'|'weak'|null;resourceCandidates:ResourceConditionalJudgmentResult['frames'][number]['scenarios'][number]['candidates'];strategyCandidates:ClassicalStrategyCandidate[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+export type KillingFormationSourceAudit=FoodFormationSourceAudit;
+export interface KillingFormationReview {
+ foodControl:{
+  routeId:string;groundingBasis:CanonicalPatternRoute['groundingBasis'];food:ResourceConditionalAction['participants'][number];killing:ResourceConditionalAction['participants'][number];
+  claimIds:string[];conditions:{id:string;state:'unresolved'}[];
+  exposedWealth:{claimIds:string[];wealth:ResourceConditionalAction['participants'][number];wealthBeforeFood:boolean|null;actualInterference:null}[];
+  exposedResource:{claimIds:string[];resource:ResourceConditionalAction['participants'][number];resourceBeforeFood:boolean|null;actualInterference:null}[];
+  actualEffect:null;
+ }[];
+ resourceUse:{pathId:string;claimIds:string[];sharedMonthRootObserved:boolean|null;actualSentiment:null}[];
+ wealthFeeding:{
+  routeId:string;groundingBasis:CanonicalPatternRoute['groundingBasis'];wealth:ResourceConditionalAction['participants'][number];killing:ResourceConditionalAction['participants'][number];
+  readings:{claimId:string;reading:'support'|'caution';conditions:{id:string;state:'unresolved'}[]}[];actualEffect:null;
+ }[];
+ resourceBlocksFood:{
+  claimId:'killing-wealth-removes-resource';routeId:string;groundingBasis:CanonicalPatternRoute['groundingBasis'];
+  resource:ResourceConditionalAction['participants'][number];food:ResourceConditionalAction['participants'][number];
+  wealthRemovals:{routeId:string;groundingBasis:CanonicalPatternRoute['groundingBasis'];wealth:ResourceConditionalAction['participants'][number];actualRescue:null}[];actualDamage:null;
+ }[];
+ officerMix:{claimId:'killing-officer-mix-clearing';officerActorIds:string[];killingActorIds:string[];actualClearing:null}|null;
+ actualFormation:null;
+}
+export interface ClassicalStrategyCandidate {foodFormation:FoodFormationReview|null;killingFormation:KillingFormationReview|null;candidateId:string;family:string;scope:'storage-anchor-not-covered'|'fixed-native-anchor';paths:ClassicalStrategyPath[];actualFormation:null;actualUsefulElement:null}
+export interface ClassicalStrategyJudgmentResult {version:typeof CLASSICAL_STRATEGY_JUDGMENT_VERSION;status:ResourceConditionalJudgmentResult['status'];completeHour:boolean;resource:ResourceConditionalJudgmentResult;foodFormationSourceAudit:FoodFormationSourceAudit;killingFormationSourceAudit:KillingFormationSourceAudit;frames:{index:number;target:TemporalInstant;status:DynamicContactFrame['status'];scenarios:{activeLayers:string[];completeScope:boolean;candidates:ClassicalStrategyCandidate[];actualOutcome:null}[];actualOutcome:null}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+export interface ClassicalStrategyEvidencePacket {foodFormationSourceAudit:FoodFormationSourceAudit;killingFormationSourceAudit:KillingFormationSourceAudit;version:typeof CLASSICAL_STRATEGY_JUDGMENT_VERSION;status:string;analysisStatus:ClassicalStrategyJudgmentResult['status'];completeHour:boolean;target:TemporalInstant;activeLayers:string[];legacy:ConditionalJudgmentV4Packet;resourceWealthSourceAudit:ResourceWealthSourceAudit;resourceTransitSourceAudit:ResourceTransitSourceAudit;resourceKillingSourceAudit:ResourceKillingSourceAudit;resourceOfficerSourceAudit:ResourceOfficerSourceAudit;resourceOutputCombinationSourceAudit:ResourceOutputCombinationSourceAudit;resourceOutputSourceAudit:ResourceOutputSourceAudit;natalDirection:'strong'|'weak'|null;resourceCandidates:ResourceConditionalJudgmentResult['frames'][number]['scenarios'][number]['candidates'];strategyCandidates:ClassicalStrategyCandidate[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
 export function analyzeClassicalStrategyJudgment(input:ClassicalStrategyJudgmentInput):ClassicalStrategyJudgmentResult;
 export function selectClassicalStrategyEvidence(result:ClassicalStrategyJudgmentResult,query:{frameIndex:number;activeLayers?:string[];candidateId?:string}):ClassicalStrategyEvidencePacket;
 

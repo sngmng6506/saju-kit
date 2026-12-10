@@ -140,6 +140,29 @@
 
 원국 문맥은 운이 없는 시나리오에도 존재하는 경로만 사용합니다. 같은 운 천간에 서로 다른 문맥의 보완·경계가 함께 반환될 수 있습니다. 예를 들어 제살 문맥의 재성 경계와 식중살경의 재성 보완, 탈식 문맥의 인성 경계와 여름 목일간의 인성 보완이 동시에 나옵니다. 신강·식왕·살경·조후 필요 등 문맥을 가르는 조건과 운의 실제 길흉은 유보합니다. 지지 운은 이 천간 관계 출력의 범위 밖입니다.
 
+## R3 편관격 문헌 근거 감사
+
+### R3-01 식신제살·살인·재성 취용과 관살 혼잡
+
+「논편관」을 두 영인본과 서락오 평주본으로 대조했습니다. [영인본 70쪽](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=79) · [영인본 71쪽](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=80) · [별본 45쪽](https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=58) · [서락오 평주](https://dao.time.actor/ziping-zhenquan-pingzhu/juan-5)
+
+| 판본 차이 | 영인본 | 별본 | 평주본 | 처리 |
+| --- | --- | --- | --- | --- |
+| 재선식후 | 財生用而食以制之 | 財生煞而食以制之 | 財生煞 | 의미 차이 없음(A) |
+| 인선식후 | 없음 | 없음 | 或印先食後，食太旺而印製 | 평주본에만 있음(B) |
+| 재성 취용의 식신 제약 | 食被印制 | 食被印制 | 食被制 | 영인본 기준 인성의 제약(A) |
+| 식상 제살의 파국 | 煞強食淺而露印 | 煞強食淺而印露 | 煞強食洩而印露 | 의미 차이 없음(A) |
+
+| 원문 조건 | API 연결 |
+| --- | --- |
+| 煞用食制·不宜露財透印 | `killingFormation.foodControl`은 `killing-food` 경로마다 투간 재성·인성을 반환합니다. 둘 다 원국 천간이면 재성·인성이 식신보다 앞인지(`wealthBeforeFood`, `resourceBeforeFood`)를 관찰합니다. 인선식후는 평주본에만 있는 B 근거로 연결합니다. |
+| 七煞用印·煞印有情·煞重身輕 轉而就印 | `resourceUse`는 기존 `killing-resource-transmission-review` 경로와, 칠살·인성이 같은 월지 지장간에 뿌리를 두는지(`sharedMonthRootObserved`)를 반환합니다. 何參政 명조의 戊與辛同通月令에 해당합니다. |
+| 財以黨煞·借財以清格 | `wealthFeeding`은 같은 `killing-wealth` 경로에 재성이 칠살을 돕는 경계와, 신중살경에서 재성이 격을 맑게 하는 보완을 함께 반환합니다. |
+| 食被印制·財以去印存食 | `resourceBlocksFood`는 `killing-resource-blocks-food` 위협과 그 위협에 연결된 `killing-wealth-removes-resource` 구응을 반환합니다. 周丞相(戊戌 甲子 丁未 庚戌)에서는 甲 인성, 戊 상관, 庚 재성이 원문과 같은 역할로 관찰됩니다. |
+| 有煞而雜官·取清則貴 | `officerMix`는 투간한 정관과 칠살을 함께 반환합니다. 거관·거살의 실제 성립은 유보합니다. |
+
+신강, 살왕, 식강, 경중, 재성·인성의 실제 방해, 구응, 취청 성립과 최종 성격은 유보합니다. 「논편관취운」은 다음 단계에서 다룹니다.
+
 ## V55-1 기준선과 기존 실험
 
 기존 `test/fixtures/pattern-classical-v2.json` 81개 명조를 사용합니다. 67개 chapter-family 참고, 14개 제외, 13개 명시 sourceSelectedFamily, 23개 지원 성분 역할 관측입니다. 기존 개발에 사용된 자료이며 독립 평가셋이나 역사적 사건 예측 정답이 아닙니다. 문헌 출생일을 알 수 없으므로 사주팔자만 사용하는 원국 V10 정책과 성패 그래프를 재생하고, 사령·대운·세운을 임의로 구성하지 않습니다.

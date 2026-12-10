@@ -6,7 +6,7 @@ import {tenGodForStem} from '../../src/core/natal.js';
 import {stemCombination} from '../../src/core/relations.js';
 const opts={birthBasis:'verified-chart',targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun','wolun','ilun'],policy:CLASSICAL_STRATEGY_JUDGMENT_VERSION};
 test('36 charts: shared source strategy rules and selected evidence preserve original judgments',()=>{
- let count=0,arrivals=0,shared=0,selected=0,resource=0,foodWealth=0,foodOwl=0,foodRescues=0,foodKillingPressure=0,foodAlternatives=0,foodTransit=0;
+ let count=0,arrivals=0,shared=0,selected=0,resource=0,foodWealth=0,foodOwl=0,foodRescues=0,foodKillingPressure=0,foodAlternatives=0,foodTransit=0,killingReviews=0;
  const byRule={};
  for(let i=0;i<36;i++){
  const r=analyzeClassicalStrategyJudgment({...opts,birth:{y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0}});
@@ -15,6 +15,7 @@ test('36 charts: shared source strategy rules and selected evidence preserve ori
  assert.deepEqual(p.resourceWealthSourceAudit,r.resource.resourceWealthSourceAudit);
  assert.deepEqual(p.resourceTransitSourceAudit,r.resource.resourceTransitSourceAudit);
  assert.deepEqual(p.foodFormationSourceAudit,r.foodFormationSourceAudit);
+ assert.deepEqual(p.killingFormationSourceAudit,r.killingFormationSourceAudit);
  assert.notEqual(p.foodFormationSourceAudit,r.foodFormationSourceAudit);
  assert.deepEqual(p.resourceKillingSourceAudit,r.resource.resourceKillingSourceAudit);
  assert.notEqual(p.resourceKillingSourceAudit,r.resource.resourceKillingSourceAudit);
@@ -100,6 +101,17 @@ test('36 charts: shared source strategy rules and selected evidence preserve ori
  }
  assert.equal(evidence.actualFormation,null);
  }else assert.equal(c.foodFormation,null);
+ if(c.family==='killing'){
+ const k=c.killingFormation,kc=new Map(r.killingFormationSourceAudit.claims.map(x=>[x.id,x]));
+ const croutes=new Map(p.legacy.canonicalCandidates.find(x=>x.candidateId===c.candidateId).routes.map(x=>[x.id,x]));
+ assert.deepEqual(k.foodControl.map(x=>x.routeId),[...croutes.values()].filter(x=>x.ruleId==='killing-food').map(x=>x.id));
+ assert.deepEqual(k.wealthFeeding.map(x=>x.routeId),[...croutes.values()].filter(x=>x.ruleId==='killing-wealth').map(x=>x.id));
+ for(const f of k.foodControl)for(const w of f.exposedWealth)assert.ok(w.wealthBeforeFood===null||w.wealth.scope==='natal'&&f.food.scope==='natal');
+ for(const w of k.wealthFeeding)assert.deepEqual(w.readings.map(x=>x.reading),['caution','support']);
+ assert.ok([...k.foodControl.flatMap(x=>[...x.claimIds,...x.exposedWealth.flatMap(y=>y.claimIds),...x.exposedResource.flatMap(y=>y.claimIds)]),...k.resourceUse.flatMap(x=>x.claimIds),...k.wealthFeeding.flatMap(x=>x.readings.map(y=>y.claimId))].every(id=>kc.has(id)));
+ assert.equal(k.actualFormation,null);
+ killingReviews++;
+ }else assert.equal(c.killingFormation,null);
  const native=r.resource.base.synthesis.comparison.interaction.synthesis.base.hidden.transit.access.capacity.v2.review.pattern.candidates.find(x=>x.candidateId===c.candidateId);
  assert.equal(new Set(c.paths.map(x=>x.id)).size,c.paths.length);
  if(c.scope==='storage-anchor-not-covered')assert.deepEqual(c.paths,[]);
@@ -120,8 +132,8 @@ test('36 charts: shared source strategy rules and selected evidence preserve ori
  assert.equal(p.actualOutcome,null);
  }
  }
- assert.ok(count>0&&arrivals>0&&selected>0&&resource>0&&foodWealth>0&&foodOwl>0&&foodRescues>0&& foodKillingPressure>0&&foodAlternatives>0&&foodTransit>0);
-  console.log('V55_CLASSICAL_STRATEGY '+JSON.stringify({count,arrivals,shared,selected,resource,foodWealth,foodOwl,foodRescues,foodKillingPressure,foodAlternatives,foodTransit,byRule}));
+ assert.ok(count>0&&arrivals>0&&selected>0&&resource>0&&foodWealth>0&&foodOwl>0&&foodRescues>0&& foodKillingPressure>0&& foodAlternatives>0&&foodTransit>0&&killingReviews>0);
+  console.log('V55_CLASSICAL_STRATEGY '+JSON.stringify({count,arrivals,shared,selected,resource,foodWealth,foodOwl,foodRescues,foodKillingPressure,foodAlternatives,foodTransit,killingReviews,byRule}));
 });
 test('restricted scope',()=>{
  const r=analyzeClassicalStrategyJudgment({...opts,birthBasis:'provisional-chart',birth:{y:1990,m:3,d:15,hh:12,mm:0}});
@@ -194,4 +206,24 @@ test('food transit clauses keep edition variants and conflicting context reading
  const summer=hot.find(x=>x.id==='summer-wood-with-resource');
  assert.equal(summer.natalEvidence[0].context,'seasonal');
  assert.ok(summer.conditions.some(x=>x.id==='climate-need-resolved'&&x.state==='unresolved'));
+});
+test('killing formation reproduces the wealth removing resource case and keeps edition variants',()=>{
+ const packet=(birth,candidateId,y=2026)=>selectClassicalStrategyEvidence(analyzeClassicalStrategyJudgment({...opts,targets:[{y,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun'],birth}),{frameIndex:0,activeLayers:[],candidateId});
+ // 周丞相 戊戌 甲子 丁未 庚戌: 甲 resource restrains 戊 output and 庚 wealth removes 甲.
+ const zhou=packet({y:2078,m:12,d:26,hh:20,mm:0},'principal:계',2090);
+ const k=zhou.strategyCandidates[0].killingFormation;
+ const block=k.resourceBlocksFood.find(x=>x.resource.actorId==='visible:month');
+ assert.equal(block.resource.stem,'갑');
+ assert.equal(block.food.stem,'무');
+ assert.deepEqual(block.wealthRemovals.map(x=>x.wealth.stem),['경']);
+ assert.equal(block.actualDamage,null);
+ const feed=k.wealthFeeding.find(x=>x.wealth.actorId==='visible:hour');
+ assert.deepEqual(feed.readings.map(x=>[x.claimId,x.reading]),[['killing-wealth-party','caution'],['killing-wealth-clears-light-killing','support']]);
+ const claims=new Map(zhou.killingFormationSourceAudit.claims.map(x=>[x.id,x]));
+ assert.deepEqual(claims.get('killing-wealth-removes-resource').readings.map(x=>x.text.includes('印制')),[true,true,false]);
+ assert.equal(claims.get('killing-food-resource-before-food').editionStatus,'variant-unresolved');
+ const ordered=packet({y:2007,m:4,d:18,hh:21,mm:0},'principal:무').strategyCandidates[0].killingFormation;
+ const first=ordered.foodControl.flatMap(f=>f.exposedWealth).find(w=>w.wealthBeforeFood===true);
+ assert.ok(first);
+ assert.equal(first.actualInterference,null);
 });
