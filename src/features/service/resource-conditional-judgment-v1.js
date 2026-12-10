@@ -1,7 +1,7 @@
 import {analyzeConditionalJudgmentV4,CONDITIONAL_JUDGMENT_V4_VERSION} from './conditional-judgment-v4.js';
 import {elementRelation} from '../../core/elements.js';
 import {SajuError} from '../../core/error.js';
-import {resourceKillingContexts,resourceKillingSourceAudit,resourceOutputCombinationSourceAudit,resourceOutputSourceAudit,resourceWealthSourceAudit} from '../pattern/resource-wealth-source-audit.js';
+import {resourceKillingContexts,resourceKillingSourceAudit,resourceOfficerSourceAudit,resourceOutputCombinationSourceAudit,resourceOutputSourceAudit,resourceWealthSourceAudit} from '../pattern/resource-wealth-source-audit.js';
 export const RESOURCE_CONDITIONAL_JUDGMENT_VERSION='resource-conditional-judgment-v1-preview';
 const key=JSON.stringify,unique=xs=>[...new Set(xs)];
 const source='https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yin-shou';
@@ -46,6 +46,9 @@ export function analyzeResourceConditionalJudgment(input){
  if(rel.type!==kind||rel.direction!=='left-to-right')throw Error('resource conditional edge direction mismatch');
  return {fromActorId:from,toActorId:to,kind,actualEffect:null};
  };
+ const visibleActors=[...actors.values()].filter(a=>a.layer==='visible'&&profiles.has(a.id));
+ const output=visibleActors.filter(a=>outputGods.includes(a.tenGod));
+ const visibleKillingActorIds=visibleActors.filter(a=>a.tenGod==='편관').map(a=>a.id);
  const candidates=s.candidates.filter(c=>c.family==='resource').map(c=>{
  const native=raw.candidates.find(n=>n.candidateId===c.candidateId);
  if(!native)throw Error('resource conditional native candidate missing');
@@ -72,7 +75,6 @@ export function analyzeResourceConditionalJudgment(input){
  });
  // Match the source replay's anchor-day-output assignments; do not turn
  // hidden output into a free actor or select a new family.
- const output=Array.from(actors.values()).filter(a=>a.layer==='visible'&&profiles.has(a.id)&&outputGods.includes(a.tenGod));
  for(const resourceId of native.anchorIds)for(const a of output){
  if(resourceId===a.id||resourceId==='visible:day')continue;
  const resource=actors.get(resourceId);
@@ -111,9 +113,27 @@ export function analyzeResourceConditionalJudgment(input){
    actualEffect:null,
   };
  });
- return {candidateId:c.candidateId,actions,outputPathActorIds,killingSupplyReviews,actualFormation:null,actualDamage:null,actualUsefulElement:null};
+ const officerUseReviews=c.routes.filter(r=>r.kind==='support'&&r.ruleId==='resource-officer').map(r=>{
+  const officer=r.roles.helper,resource=r.roles.target;
+  return {
+   routeId:r.id,groundingBasis:r.groundingBasis,roles:{officer,resource},participants:[officer,resource].map(read),
+   officerToResource:edge(officer,resource,'generate'),
+   independentUse:{
+    dayPremise:dayPremise('strong',direction,s.completeScope),
+    claimIds:['R03-officer-independent-use','R03-officer-purity','R03-officer-use-commentary'],
+    visibleKillingActorIds:[...visibleKillingActorIds],officerPurity:null,actualRole:null,
+   },
+   outputProtection:output.map(a=>({
+    claimId:'R03-officer-protection-from-output',output:read(a.id),
+    outputToOfficer:edge(a.id,officer,'control'),resourceToOutput:edge(resource,a.id,'control'),
+    actualProtection:null,
+   })),
+   actualEffect:null,
+  };
+ });
+ return {candidateId:c.candidateId,actions,outputPathActorIds,killingSupplyReviews,officerUseReviews,actualFormation:null,actualDamage:null,actualUsefulElement:null};
  });
  return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
  }),actualOutcome:null}));
- return {version:RESOURCE_CONDITIONAL_JUDGMENT_VERSION,status:base.status,completeHour:base.completeHour,base,source,resourceWealthSourceAudit:structuredClone(resourceWealthSourceAudit),resourceKillingSourceAudit:structuredClone(resourceKillingSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(resourceOutputCombinationSourceAudit),resourceOutputSourceAudit:structuredClone(resourceOutputSourceAudit),natalDirection:direction,frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['ordinary-chart-natal-direction-hypothesis-not-transit-strength','same-action-two-conditional-readings-not-two-votes','resource-magnitude-unresolved','literal-output-path-not-grounded-efficacy','original-threat-and-rescue-preserved','fixed-natal-anchors','no-final-useful-element']};
+ return {version:RESOURCE_CONDITIONAL_JUDGMENT_VERSION,status:base.status,completeHour:base.completeHour,base,source,resourceWealthSourceAudit:structuredClone(resourceWealthSourceAudit),resourceKillingSourceAudit:structuredClone(resourceKillingSourceAudit),resourceOfficerSourceAudit:structuredClone(resourceOfficerSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(resourceOutputCombinationSourceAudit),resourceOutputSourceAudit:structuredClone(resourceOutputSourceAudit),natalDirection:direction,frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['ordinary-chart-natal-direction-hypothesis-not-transit-strength','same-action-two-conditional-readings-not-two-votes','resource-magnitude-unresolved','literal-output-path-not-grounded-efficacy','original-threat-and-rescue-preserved','fixed-natal-anchors','no-final-useful-element']};
 }

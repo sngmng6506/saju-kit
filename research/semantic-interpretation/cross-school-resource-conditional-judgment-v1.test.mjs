@@ -11,7 +11,7 @@ test('opposite resource objectives preserve unresolved magnitude and actual role
 });
 const opts={birthBasis:'verified-chart',targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun','wolun','ilun'],policy:RESOURCE_CONDITIONAL_JUDGMENT_VERSION};
 test('36 charts: one wealth action with exact original threat and two conditional readings',()=>{
- let wealth=0,output=0,hidden=0,arrival=0,matched=0,combined=0,otherPartner=0,mergedOutputPaths=0,killingReviews=0,killingWithOutput=0,killingWithoutOutput=0;
+ let wealth=0,output=0,hidden=0,arrival=0,matched=0,combined=0,otherPartner=0,mergedOutputPaths=0,killingReviews=0,killingWithOutput=0,killingWithoutOutput=0,officerReviews=0,officerWithKilling=0,officerWithOutput=0,officerWithoutOutput=0;
  for(let i=0;i<36;i++){
  const r=analyzeResourceConditionalJudgment({...opts,birth:{y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0}});
  const claims=new Map(r.resourceWealthSourceAudit.claims.map(row=>[row.id,row]));
@@ -32,9 +32,20 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  assert.equal(r.resourceKillingSourceAudit.schoolAgreement,'not-audited');
  assert.equal(killingClaims.get('R03-weak-day-heavy-resource').evidenceGrade,'A');
  assert.equal(killingClaims.get('R03-weak-day-scope-commentary').evidenceGrade,'C');
+ const officerClaims=new Map(r.resourceOfficerSourceAudit.claims.map(x=>[x.id,x]));
+ assert.equal(officerClaims.get('R03-officer-independent-use').evidenceGrade,'A');
+ assert.equal(officerClaims.get('R03-officer-purity').editionStatus,'variant-unresolved');
+ assert.deepEqual(officerClaims.get('R03-officer-purity').readings.map(x=>x.text),['官星清雜','官星清純']);
+ assert.equal(officerClaims.get('R03-officer-use-commentary').evidenceGrade,'C');
  const can=r.base.synthesis.comparison.interaction.synthesis;
  for(const [j,s] of r.frames[0].scenarios.entries()){
  const old=can.frames[0].scenarios[j];
+ const capacity=can.base.hidden.transit.access.capacity;
+ const activeProfiles=new Set(capacity.frames[0].scenarios[j].profiles.map(p=>p.actorId));
+ const pattern=capacity.v2.review.pattern;
+ const activeVisible=[...pattern.natalActors,...pattern.frames[0].arrivals].filter(a=>a.layer==='visible'&&activeProfiles.has(a.id));
+ const activeOutput=activeVisible.filter(a=>['식신','상관'].includes(a.tenGod)).map(a=>a.id);
+ const activeKilling=activeVisible.filter(a=>a.tenGod==='편관').map(a=>a.id);
  assert.deepEqual(s.candidates.map(c=>c.candidateId),old.candidates.filter(c=>c.family==='resource').map(c=>c.candidateId));
  for(const c of s.candidates){
  const before=old.candidates.find(x=>x.candidateId===c.candidateId);
@@ -69,6 +80,33 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  assert.equal(review.actualEffect,null);
  killingReviews++;
  if(review.outputActionIds.length)killingWithOutput++;else killingWithoutOutput++;
+ }
+ const officerRoutes=before.routes.filter(x=>x.kind==='support'&&x.ruleId==='resource-officer');
+ assert.deepEqual(c.officerUseReviews.map(x=>x.routeId),officerRoutes.map(x=>x.id));
+ for(const [index,review] of c.officerUseReviews.entries()){
+ const route=officerRoutes[index];
+ const {officer,resource}=review.roles;
+ assert.deepEqual(review.roles,{officer:route.roles.helper,resource:route.roles.target});
+ assert.equal(review.groundingBasis,route.groundingBasis);
+ assert.deepEqual(review.participants.map(p=>[p.actorId,p.tenGod]),[[officer,'정관'],[resource,review.participants[1].tenGod]]);
+ assert.ok(['정인','편인'].includes(review.participants[1].tenGod));
+ assert.deepEqual(review.officerToResource,{fromActorId:officer,toActorId:resource,kind:'generate',actualEffect:null});
+ assert.deepEqual(review.independentUse.visibleKillingActorIds,activeKilling);
+ assert.equal(review.independentUse.dayPremise,resourceInterpretationBranches('output',r.natalDirection,s.completeScope)[0].dayPremise);
+ assert.equal(review.independentUse.actualRole,null);
+ assert.equal(review.independentUse.officerPurity,null);
+ assert.ok(review.independentUse.claimIds.every(id=>officerClaims.has(id)));
+ assert.deepEqual(review.outputProtection.map(p=>p.output.actorId),activeOutput);
+ for(const p of review.outputProtection){
+ assert.equal(p.claimId,'R03-officer-protection-from-output');
+ assert.deepEqual(p.outputToOfficer,{fromActorId:p.output.actorId,toActorId:officer,kind:'control',actualEffect:null});
+ assert.deepEqual(p.resourceToOutput,{fromActorId:resource,toActorId:p.output.actorId,kind:'control',actualEffect:null});
+ assert.equal(p.actualProtection,null);
+ }
+ assert.equal(review.actualEffect,null);
+ officerReviews++;
+ if(activeKilling.length)officerWithKilling++;
+ if(activeOutput.length)officerWithOutput++;else officerWithoutOutput++;
  }
  const outputByScope={natal:new Set(),transit:new Set()};
  for(const a of outputPaths){
@@ -119,8 +157,8 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  }
  }
  }
- assert.ok(wealth>0&&output>0&&hidden>0&&arrival>0&&combined>0&&otherPartner>0&&mergedOutputPaths>0&&killingReviews>0&&killingWithOutput>0&&killingWithoutOutput>0);
- console.log('V55_RESOURCE_CONDITIONAL '+JSON.stringify({wealth,output,hidden,arrival,matched,combined,otherPartner,mergedOutputPaths,killingReviews,killingWithOutput,killingWithoutOutput}));
+ assert.ok(wealth>0&&output>0&&hidden>0&&arrival>0&&combined>0&&otherPartner>0&&mergedOutputPaths>0&&killingReviews>0&&killingWithOutput>0&&killingWithoutOutput>0&&officerWithKilling>0&&officerWithOutput>0&&officerWithoutOutput>0);
+ console.log('V55_RESOURCE_CONDITIONAL '+JSON.stringify({wealth,output,hidden,arrival,matched,combined,otherPartner,mergedOutputPaths,killingReviews,killingWithOutput,killingWithoutOutput,officerReviews,officerWithKilling,officerWithOutput,officerWithoutOutput}));
 });
 test('restricted chart does not generate resource readings',()=>{
  const r=analyzeResourceConditionalJudgment({...opts,birthBasis:'provisional-chart',birth:{y:1990,m:3,d:15,hh:12,mm:0}});

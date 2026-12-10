@@ -468,6 +468,8 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 
 `resourceKillingSourceAudit`는 인수격의 칠살생인과 식상 조절에 관한 원전·주석 근거를 제공합니다. 후보의 `killingSupplyReviews`는 기존 칠살생인 경로 ID, 같은 칠살·인성·일간의 생극 방향, 같은 인성 성분을 공유하는 식상 경로 ID, 조건을 반환합니다. `dayPremise`가 `not-specified`이면 해당 문헌 조건을 특정 강약 가설로 제한하지 않습니다. 실제 생조, 압박, 제어, 설기 및 성패는 유보합니다. [칠살생인 원전 대조](classical-judgment-quality-audit-v1.md#r1-04-인수격의-칠살생인과-식상-조절)
 
+`resourceOfficerSourceAudit`는 정관의 독립적 역할과 청순 이문, 식상 제어의 출처를 반환합니다. `officerUseReviews`는 인수격 후보의 기존 정관생인 경로와 같은 시나리오의 칠살 천간 ID를 제공합니다. `outputProtection`에는 같은 정관과 식상, 경로에 배정된 인성 사이의 극 방향이 담깁니다. 빈 목록은 관찰 범위의 천간에 해당 성분이 없음을 뜻합니다. 정관의 청순과 식상 제어 효력은 유보합니다. [정관 원전 대조](classical-judgment-quality-audit-v1.md#r1-05-인수격에서-정관의-역할과-식상-제어)
+
 아래 preview API는 `saju-kit/service`에서 가져옵니다. 함수마다 명시한 정책과 관례를 전달하며, 출처와 관찰 범위는 각 계약에서 확인할 수 있습니다.
 
 | 기능 | 조회할 수 있는 근거 | 계약 |

@@ -12,6 +12,8 @@ test('36 charts: shared source strategy rules and selected evidence preserve ori
  assert.deepEqual(p.resourceWealthSourceAudit,r.resource.resourceWealthSourceAudit);
  assert.deepEqual(p.resourceKillingSourceAudit,r.resource.resourceKillingSourceAudit);
  assert.notEqual(p.resourceKillingSourceAudit,r.resource.resourceKillingSourceAudit);
+ assert.deepEqual(p.resourceOfficerSourceAudit,r.resource.resourceOfficerSourceAudit);
+ assert.notEqual(p.resourceOfficerSourceAudit,r.resource.resourceOfficerSourceAudit);
  assert.deepEqual(p.resourceOutputCombinationSourceAudit,r.resource.resourceOutputCombinationSourceAudit);
  assert.notEqual(p.resourceOutputCombinationSourceAudit,r.resource.resourceOutputCombinationSourceAudit);
  assert.deepEqual(p.resourceOutputSourceAudit,r.resource.resourceOutputSourceAudit);

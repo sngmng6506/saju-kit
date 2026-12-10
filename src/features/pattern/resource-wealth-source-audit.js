@@ -1,4 +1,5 @@
 const facsimile = 'https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf';
+const secondFacsimile = 'https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf';
 const printedCommentary = 'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yin-shou';
 const collatedText = 'https://www.donglishuzhai.net/chapter/3748.html';
 const xuCommentary = 'https://nangwol.com/post/2673';
@@ -16,6 +17,28 @@ export const resourceOutputSourceAudit = {
       objectiveId: 'drain-burdens-weak-day',
       claim: 'The text describes a burdensome situation with light resource, a weak day master and repeated output in use.',
       sources: outputSources},
+  ],
+};
+
+export const resourceOfficerSourceAudit = {
+  schoolAgreement: 'not-audited',
+  claims: [
+    {id: 'R03-officer-independent-use', evidenceGrade: 'A', editionStatus: 'concordant',
+      claim: 'The original gives exposed proper officer a use beyond generating resource.',
+      sources: [facsimile + '#page=72', facsimile + '#page=73', secondFacsimile + '#page=53', printedCommentary]},
+    {id: 'R03-officer-purity', evidenceGrade: 'B', editionStatus: 'variant-unresolved',
+      claim: 'The editions differ in the wording of the proper-officer purity condition.',
+      sources: [facsimile + '#page=73', secondFacsimile + '#page=53', printedCommentary, collatedText],
+      readings: [
+        {source: facsimile + '#page=73', text: '官星清雜'},
+        {source: secondFacsimile + '#page=53', text: '官星清純'},
+      ]},
+    {id: 'R03-officer-protection-from-output', evidenceGrade: 'A', editionStatus: 'concordant',
+      claim: 'The original describes examples in which a constrained output stem does not harm proper officer.',
+      sources: [secondFacsimile + '#page=53', secondFacsimile + '#page=54', printedCommentary]},
+    {id: 'R03-officer-use-commentary', evidenceGrade: 'C', editionStatus: 'not-applicable',
+      claim: 'Xu Lewu questions the officer-use reading of the cited example and emphasizes the role of output.',
+      sources: [xuPrintedCommentary]},
   ],
 };
 

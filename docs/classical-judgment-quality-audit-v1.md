@@ -47,6 +47,12 @@
 
 기존 인수격의 칠살생인 지원 경로에 네 가지 조건과 원전·주석 근거를 연결합니다. 같은 경로의 칠살→인성→일간과 칠살→일간의 생극 방향, 같은 인성 성분을 공유하는 기존 식상 설기 경로의 ID를 반환합니다. 식상 경로가 있더라도 칠살 제어와 식상 효력은 유보합니다. 정관을 사용한 경로와 칠살격 후보의 살인상생은 이 검토 범위와 구별합니다. 일간 방향 비교는 기존 원국 억부 가설을 사용하며, 인성의 경중과 성패 판정은 확정하지 않습니다.
 
+### R1-05 인수격에서 정관의 역할과 식상 제어
+
+「논인수」는 투간한 정관을 인성 생조 이외에도 쓸 수 있다고 설명합니다(A). 중국 국가도서관 영인본 두 종을 대조하면 강한 일간과 인성에 이어지는 문구가 한 판본에서는 청잡, 다른 판본에서는 청순으로 적혀 있습니다(B). 교감본은 청순을 채택합니다. 서락오는 원문의 장참정 예에서 정관이 실제 용이었는지에 이의를 제기하고 식상의 역할을 강조합니다(C). [논인수 영인본 63쪽](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=72) · [같은 영인본 64쪽](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=73) · [별본 40쪽](https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=53) · [교감본](https://www.donglishuzhai.net/chapter/3748.html) · [서락오 평주](https://dao.time.actor/ziping-zhenquan-pingzhu/juan-4)
+
+별본의 주상서·임회후 예는 반대 역할이 같은 식상 성분에서 만나는 구조를 보여줍니다(A). API는 기존 정관생인 경로마다 활성 천간 식상→같은 정관, 배정된 인성→같은 식상의 극 방향을 함께 반환합니다. 합이나 통근이 실제 보호를 이뤘는지는 유보합니다. 같은 시나리오에서 관찰된 칠살 천간 ID는 청순을 검토하는 자료입니다. 지장간·미상 시주·비활성 운을 포함한 관살혼잡이나 청순은 확정하지 않습니다. [별본 40쪽](https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=53) · [별본 41쪽](https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=54)
+
 ## V55-1 기준선과 기존 실험
 
 기존 `test/fixtures/pattern-classical-v2.json` 81개 명조를 사용합니다. 67개 chapter-family 참고, 14개 제외, 13개 명시 sourceSelectedFamily, 23개 지원 성분 역할 관측입니다. 기존 개발에 사용된 자료이며 독립 평가셋이나 역사적 사건 예측 정답이 아닙니다. 문헌 출생일을 알 수 없으므로 사주팔자만 사용하는 원국 V10 정책과 성패 그래프를 재생하고, 사령·대운·세운을 임의로 구성하지 않습니다.
