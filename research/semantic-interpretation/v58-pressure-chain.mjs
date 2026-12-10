@@ -1,62 +1,8 @@
-import {elementRelation} from '../../src/core/elements.js';
-import {tracePressureDependencies} from '../../src/features/pattern/outcome-pressure-dependency.js';
 import {reviewRootDependencies} from './v58-root-dependency.mjs';
 import {buildConditionalFormation,evaluateConditionalFormation} from '../../src/features/pattern/conditional-formation.js';
-const unique=xs=>[...new Set(xs)],key=(...xs)=>JSON.stringify(xs),inc=(o,k)=>o[k]=(o[k]??0)+1;
-const relation=(a,b,kind)=>{const r=elementRelation(a.element,b.element);return r.type===kind&&r.direction==='left-to-right';};
-// This is a supply-side topology screen, not an efficacy or force model.
-// Every known visible controller is retained in the wider inventory.
-function supplyOptions(p,byId){
- const options=p.rootIds.length?[{donorActorId:null,actorIds:[p.actorId]}]:[];
- for(const id of p.rootedGenerationIds){
- const d=byId.get(id);
- if(!d||!d.rootIds.length||d.combinationContactIds.length||!relation(d,p,'generate'))throw Error('pressure chain donor mismatch');
- options.push({donorActorId:id,actorIds:unique([p.actorId,id])});
- }
- return options;
-}
-export function buildPressureChain(profiles,mode){
- if(!['rooted','all-visible'].includes(mode))throw Error('invalid pressure inventory');
- const byId=new Map(profiles.map(p=>[p.actorId,p]));
- if(byId.size!==profiles.length)throw Error('duplicate pressure profile');
- const supply=new Map(profiles.map(p=>[p.actorId,supplyOptions(p,byId)]));
- const pressures=profiles.flatMap(a=>profiles.filter(b=>a!==b&&relation(a,b,'control')&&(mode==='all-visible'||supply.get(a.actorId).length)).map(b=>({id:key(a.actorId,b.actorId),controllerActorId:a.actorId,targetActorId:b.actorId,controllerSupplyObserved:supply.get(a.actorId).length>0,actualRestriction:null})));
- const incoming=ids=>unique(pressures.filter(p=>ids.includes(p.targetActorId)).map(p=>p.id));
- const blockers=ids=>ids.flatMap(id=>byId.get(id).combinationContactIds.map(c=>key('combination-contact',id,c)));
- const paths=pressures.flatMap(p=>{
- const c=byId.get(p.controllerActorId),t=byId.get(p.targetActorId);
- return profiles.filter(h=>h!==c&&h!==t).flatMap(h=>{
- const kinds=[...(relation(h,c,'control')?['protection']:[]),...(relation(c,h,'generate')&&relation(h,t,'generate')?['mediation']:[])];
- return kinds.flatMap(kind=>supply.get(h.actorId).map(o=>({id:key(p.id,kind,h.actorId,o.donorActorId),targetPressureId:p.id,kind,helperActorId:h.actorId,donorActorId:o.donorActorId,dependencies:incoming(o.actorIds),otherBlockers:blockers(o.actorIds),actualRelief:null})));
- });
- });
- return {pressures,paths,optionsByActor:supply,incoming,blockers};
-}
-export function reviewSupplyChain(graph,closure,grounded){
- const ranks=new Map(closure.pressureRanks.map(p=>[p.id,p.rank]));
- const actorReview=id=>{
- const options=graph.optionsByActor.get(id);
- if(!options?.length)throw Error('grounded supply chain basis missing');
- const rows=options.map(o=>{
- const dependencies=graph.incoming(o.actorIds),blockers=graph.blockers(o.actorIds);
- return {...o,dependencies,blockers,pressureFree:!dependencies.length&&!blockers.length,chainReachable:!blockers.length&&dependencies.every(d=>ranks.has(d)),actualSupply:null};
- });
- return {actorId:id,options:rows,pressureFree:rows.some(o=>o.pressureFree),chainReachable:rows.some(o=>o.chainReachable),actualSupply:null};
- };
- return grounded.map(r=>{
- const sources=r.sources.map(s=>{
- const supplies=s.supplies.map(p=>actorReview(p.actorId));
- return {type:s.type,ruleId:s.ruleId,witnessId:s.witnessId,alternativeId:s.alternativeId,supplies,pressureFree:supplies.every(x=>x.pressureFree),chainReachable:supplies.every(x=>x.chainReachable)};
- });
- const pressureFree=sources.some(s=>s.pressureFree),chainReachable=sources.some(s=>s.chainReachable);
- return {routeId:r.routeId,kind:r.kind,sources,pressureFree,chainReachable,actualEffect:null};
- });
-}
-export function analyzeSupplyPressureChain(profiles,grounded,mode){
- const g=buildPressureChain(profiles,mode),closure=tracePressureDependencies(g.pressures.map(p=>p.id),g.paths);
- if(!closure)throw Error('pressure chain closure failed');
- return {mode,pressures:g.pressures,paths:g.paths,closure,routes:reviewSupplyChain(g,closure,grounded),actualRelief:null};
-}
+const inc=(o,k)=>o[k]=(o[k]??0)+1;
+export {buildPressureChain,reviewSupplyChain,analyzeSupplyPressureChain} from '../../src/features/pattern/formation-supply-scenarios.js';
+import {buildPressureChain,reviewSupplyChain,analyzeSupplyPressureChain} from '../../src/features/pattern/formation-supply-scenarios.js';
 function bucket(){return {charts:0,pressureRows:0,reachablePressures:0,paths:0,reachablePaths:0,protectionPaths:0,mediationPaths:0,recursiveReachablePressures:0,unseededCycles:0,chartsWithUnseededCycles:0,candidates:0,routes:0,pressureFree:0,chainOnly:0,unresolved:0,byKind:{},baselineStates:{},pressureFreeStates:{},chainStates:{},chainStateChanges:0,chainDecidedFromUnresolved:0};}
 function addGraph(b,g){
  b.charts++;b.pressureRows+=g.pressures.length;b.reachablePressures+=g.closure.pressureRanks.length;b.paths+=g.paths.length;b.reachablePaths+=g.closure.pathRanks.length;

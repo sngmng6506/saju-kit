@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,compactFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION,FORMATION_EXPLANATION_CONTRACT_VERSION,createFormationExplanationContract,validateFormationExplanationResponse,routeExplanationQuestion,QUESTION_ROUTING_VERSION} from 'saju-kit/service';
+import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,compactFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION,FORMATION_EXPLANATION_CONTRACT_VERSION,FORMATION_SUPPLY_REVIEW_VERSION,projectFormationSupplyReview,createFormationExplanationContract,validateFormationExplanationResponse,routeExplanationQuestion,QUESTION_ROUTING_VERSION} from 'saju-kit/service';
 import {minimalFormationConditions} from '../../src/features/pattern/minimal-formation-conditions.js';
 import {evaluateConditionalFormation} from '../../src/features/pattern/conditional-formation.js';
 function checkCompact(q){
@@ -89,12 +89,26 @@ test('confirmed question topics preserve candidate decision and separate method 
  assert.equal(hints.status,'suggested');assert.deepEqual(hints.topics,['pattern','useful']);
  const dated=routeExplanationQuestion({policy:QUESTION_ROUTING_VERSION,question:'2027년 대운의 성패구응',language:'ko',hasTarget:true});
  assert.equal(dated.status,'target-confirmation-required');assert.deepEqual(dated.topics,[]);
- let covered=0,uncovered=0,partial=0,contractRefs=0;
+ let covered=0,uncovered=0,partial=0,contractRefs=0,supplyRows=0;
  for(let i=0;i<12;i++){
  const r=analyzeConditionalJudgmentV4({birth:{y:1990+i%10,m:i+1,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0},birthBasis:'verified-chart',targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun','wolun','ilun'],policy:CONDITIONAL_JUDGMENT_V4_VERSION});
  const p=selectConditionalJudgmentEvidenceV4(r,{frameIndex:0});
  for(const row of p.candidateReviews){
  const id=row.candidateId,query={policy:FORMATION_EXPLANATION_VERSION,candidateId:id},dec=compactFormationDecisionEvidence(projectFormationDecisionEvidence(p,{candidateId:id}));
+ const sq={policy:FORMATION_SUPPLY_REVIEW_VERSION,candidateId:id},supply=projectFormationSupplyReview(p,sq);
+ assert.equal(supply.state,dec.state);assert.equal(supply.actualFormation,null);
+ if(!dec.formula||!dec.certificate.scopeComplete)assert.equal(supply.review,null);
+ else{
+ supplyRows++;const v=supply.review;
+ assert.equal(v.comparison.scenarios.length,6);assert.equal(v.comparison.scenarios[0].modeled,dec.evaluation.modeled);
+ for(const sc of v.comparison.scenarios){
+ const expected=projectFormationDecisionEvidence(p,{candidateId:id,assumptions:sc.assumptions});assert.equal(sc.state,expected.state);assert.equal(sc.modeled,expected.evaluation.modeled);assert.equal(sc.actualFormation,null);
+ assert.equal(BigInt(sc.counts.satisfied)+BigInt(sc.counts.blocked)+BigInt(sc.counts.unresolved),BigInt(sc.counts.total));
+ }
+ const root=v.routes.flatMap(r=>r.singleRootCuts)[0],actor=v.routes[0]?.sources[0]?.supplies[0]?.actorId;
+ if(actor!==undefined){const s=projectFormationSupplyReview(p,{...sq,excludedActorId:actor,...(root===undefined?{}:{excludedRootId:root})});assert.equal(s.review.actorExclusion.actorId,actor);assert.equal(s.review.actorExclusion.actualFormation,null);if(root!==undefined)assert.equal(s.review.rootExclusion.rootId,root);}
+ assert.throws(()=>projectFormationSupplyReview(p,{...sq,excludedActorId:'unknown-actor'}));
+ }
  const a=selectFormationExplanationEvidence(p,{...query,topics:['pattern']}),b=selectFormationExplanationEvidence(p,{...query,topics:['useful','temporal']});
  contractRefs+=reviewContract(a)+reviewContract(b);assert.deepEqual(a.decision,dec);assert.deepEqual(b.decision,dec);assert.deepEqual(b.review,row);assert.deepEqual(a.natal,p.natal);
  assert.equal(a.methods,null);assert.equal(a.temporal,null);assert.equal(a.coverage.methods,'not-requested');
@@ -121,5 +135,5 @@ test('confirmed question topics preserve candidate decision and separate method 
  const r=analyzeConditionalJudgmentV4({birth:{y:1990,m:3,d:15,hh:12,mm:0},birthBasis:'provisional-chart',targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun'],policy:CONDITIONAL_JUDGMENT_V4_VERSION}),p=selectConditionalJudgmentEvidenceV4(r,{frameIndex:0}),q={policy:FORMATION_EXPLANATION_VERSION,candidateId:'unknown'};
  const x=selectFormationExplanationEvidence(p,{...q,topics:['useful','temporal']});contractRefs+=reviewContract(x);assert.equal(x.state,'restricted');assert.equal(x.natal,null);assert.equal(x.actors,null);assert.equal(x.methods,null);assert.equal(x.temporal,null);assert.equal(x.coverage.methods,'restricted');
  for(const topics of [[],['wealth'],['pattern','pattern']])assert.throws(()=>selectFormationExplanationEvidence(p,{...q,topics}));
- console.log('V57_FORMATION_EXPLANATION '+JSON.stringify({covered,uncovered,partial,contractRefs}));
+ console.log('V57_FORMATION_EXPLANATION '+JSON.stringify({covered,uncovered,partial,contractRefs,supplyRows}));
 });

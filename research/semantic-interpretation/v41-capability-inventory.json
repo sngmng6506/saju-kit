@@ -379,6 +379,7 @@
         "FORMATION_DECISION_EVIDENCE_VERSION",
         "FORMATION_EXPLANATION_CONTRACT_VERSION",
         "FORMATION_EXPLANATION_VERSION",
+        "FORMATION_SUPPLY_REVIEW_VERSION",
         "FUNCTIONAL_PATTERNS_VERSION",
         "GEUNMYOHWASIL_TEACHING_AGE_SCHEME",
         "GEUNMYOHWASIL_VERSION",
@@ -637,6 +638,7 @@
         "projectBodyUse",
         "projectBodyUseReview",
         "projectFormationDecisionEvidence",
+        "projectFormationSupplyReview",
         "projectGeunmyohwasil",
         "projectHiddenEndpointEvidence",
         "projectImageryComposition",
@@ -1592,7 +1594,8 @@
         "compactFormationDecisionEvidence",
         "selectFormationExplanationEvidence",
         "createFormationExplanationContract",
-        "validateFormationExplanationResponse"
+        "validateFormationExplanationResponse",
+        "projectFormationSupplyReview"
       ],
       "inputScope": "selected-v4-evidence-packet-and-candidate",
       "integration": "separate",
@@ -1766,7 +1769,8 @@
       "projectHiddenEndpointEvidence",
       "projectFormationDecisionEvidence",
       "compactFormationDecisionEvidence",
-      "selectFormationExplanationEvidence"
+      "selectFormationExplanationEvidence",
+      "projectFormationSupplyReview"
     ],
     "orchestration": [
       "routeExplanationQuestion",

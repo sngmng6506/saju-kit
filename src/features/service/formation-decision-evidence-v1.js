@@ -1,3 +1,4 @@
+import {reviewRootDependencies,analyzeSupplyPressureChain,reviewOpposingSupplyContacts,reviewSelectiveAvailability,reviewRootExclusionScenario,compareSupplyFormationHypotheses} from '../pattern/formation-supply-scenarios.js';
 import {buildConditionalFormation,evaluateConditionalFormation} from '../pattern/conditional-formation.js';
 import {minimalFormationConditions,reviewCertificateInteractions} from '../pattern/minimal-formation-conditions.js';
 import {indexDecisionEvidence,explainDecisionFrontier} from '../pattern/decision-frontier.js';
@@ -166,4 +167,26 @@ export function validateFormationExplanationResponse(contract,response){
  const missingRequired=contract.references.filter(r=>r.required&&!cited.has(r.id)).map(r=>r.id);
  for(const id of missingRequired)fail('missing-required-reference',null,id);
  return {valid:issues.length===0,issues,missingRequired,semanticValidation:false,requiresSemanticReview:true};
+}
+
+// Versioned opt-in conditional review. Does not replace the V57 decision.
+export const FORMATION_SUPPLY_REVIEW_VERSION='formation-supply-review-v1-preview';
+export function projectFormationSupplyReview(packet,query){
+ if(!query||typeof query!=='object'||Array.isArray(query)||query.policy!==FORMATION_SUPPLY_REVIEW_VERSION||Object.keys(query).some(k=>!['policy','candidateId','excludedActorId','excludedRootId'].includes(k))||['excludedActorId','excludedRootId'].some(k=>query[k]!==undefined&&(typeof query[k]!=='string'||!query[k].length)))throw bad();
+ const decision=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId});
+ const base={version:FORMATION_SUPPLY_REVIEW_VERSION,status:decision.status,state:decision.state,candidateId:decision.candidateId,target:decision.target,activeLayers:decision.activeLayers,missingLayers:decision.missingLayers,completeHour:decision.completeHour,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,limitations:['explicit-hypothesis-comparison-not-native-decision','no-actual-effect-or-force-promotion','visible-supply-side-only','exclusions-are-separate-not-joint','completion-counts-not-probability','missing-screen-not-false-except-explicit-gate-hypothesis']};
+ if(!decision.formula||!decision.certificate.scopeComplete){
+ if(query.excludedActorId!==undefined||query.excludedRootId!==undefined)throw bad();
+ return structuredClone({...base,review:null});
+ }
+ const c=packet.canonicalCandidates.find(x=>x.candidateId===decision.candidateId),i=packet.interactionCandidates.find(x=>x.candidateId===decision.candidateId),profiles=packet.legacy.legacy.profiles;
+ if(!c||!i)throw Error('supply review candidate missing');
+ const grounded=reviewRootDependencies(packet,c),rooted=analyzeSupplyPressureChain(profiles,grounded,'rooted'),allVisible=analyzeSupplyPressureChain(profiles,grounded,'all-visible');
+ const comparison=compareSupplyFormationHypotheses(decision.formula,grounded,rooted.routes,allVisible.routes,true);
+ const opposing=reviewOpposingSupplyContacts(c,i,grounded);
+ const actorIds=new Set(grounded.flatMap(r=>r.sources.flatMap(s=>s.supplies.flatMap(p=>[p.actorId,...p.donors.map(d=>d.actorId)]))));
+ const rootIds=new Set(grounded.flatMap(r=>r.sources.flatMap(s=>[...s.mandatoryBridgeRoots,...s.requiredSupplies.flat()])));
+ if(query.excludedActorId!==undefined&&!actorIds.has(query.excludedActorId)||query.excludedRootId!==undefined&&!rootIds.has(query.excludedRootId))throw bad();
+ const routes=grounded.map((r,j)=>({routeId:r.routeId,kind:r.kind,sources:r.sources,singleRootCuts:r.singleRootCuts,rooted:{pressureFree:rooted.routes[j].pressureFree,chainReachable:rooted.routes[j].chainReachable},allVisible:{pressureFree:allVisible.routes[j].pressureFree,chainReachable:allVisible.routes[j].chainReachable},actualEffect:null}));
+ return structuredClone({...base,review:{comparison,routes,opposing,actorExclusion:query.excludedActorId===undefined?null:reviewSelectiveAvailability(decision.formula,grounded,query.excludedActorId),rootExclusion:query.excludedRootId===undefined?null:reviewRootExclusionScenario(decision.formula,grounded,query.excludedRootId),actualFormation:null}});
 }
