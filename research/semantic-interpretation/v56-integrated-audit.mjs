@@ -1,3 +1,4 @@
+import {createRootDependencyAudit} from './v58-root-dependency.mjs';
 import {createFormationAmbiguityAudit} from './v58-formation-ambiguity.mjs';
 import {createConditionalFormationAudit} from './v57-conditional-formation.mjs';
 import {createHiddenSourceCommandAudit} from './v57-hidden-source-command.mjs';
@@ -8,7 +9,7 @@ import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {getSaju} from '../../src/core/calendar.js';
 import {analyzeSelectiveRoleJudgment,selectSelectiveRoleEvidence,SELECTIVE_ROLE_JUDGMENT_VERSION,projectHiddenEndpointEvidence,projectFormationDecisionEvidence,compactFormationDecisionEvidence,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION} from 'saju-kit/service';
-const ambiguityAudit=createFormationAmbiguityAudit();
+const ambiguityAudit=createFormationAmbiguityAudit(),rootDependencyAudit=createRootDependencyAudit();
 const abstention=createAbstentionAudit(),conditionAudit=createClassicalConditionAudit(),hiddenEndpointAudit=createHiddenEndpointAudit(),hiddenSourceCommandAudit=createHiddenSourceCommandAudit(),formationAudit=createConditionalFormationAudit();
 let decisionCurrentRows=0,decisionCritical=0,decisionAlternative=0,decisionBytes=0,compactDecisionBytes=0,compactSmallerRows=0,explanationRows=0,topicBytes={pattern:0,useful:0,temporal:0};
 let viewNovel=0,viewCurrentNovel=0,viewEndpoint=0,viewBytes=0,viewCurrentBytes=0,sourceNovel=0,sourceCurrentNovel=0,sourceRows=0,combinedBytes=0,combinedCurrentBytes=0,sourceAllExact=0,sourceDisagreement=0;
@@ -48,7 +49,7 @@ for(let i=0;i<240;i++){
  for(const x of p.links){if(x.candidates.length)c.linkedContexts++;for(const l of x.candidates){c.candidateLinks++;if(l.nativeMembership)c.nativeMembership++;c.routeRefs+=l.routes.length;c.purposeRefs+=l.purposeRefs.length;for(const rr of l.routes){c.operationEdgeRefs+=rr.operationEdgeIds.length;c.sharedRootRefs+=rr.sharedExposedRootIds.length;}assert.equal(l.actualFormation,null);}}
  assert.equal(p.actualOutcome,null);
  }
- formationAudit.observeChart(formationRows);ambiguityAudit.observeChart(formationRows);
+ formationAudit.observeChart(formationRows);ambiguityAudit.observeChart(formationRows);rootDependencyAudit.observeChart(formationRows);
  c.charts++;
 }
 assert.equal(c.charts,240);assert.equal(c.scenarios,3528);assert.equal(c.originalWitnesses,23654);assert.equal(c.originalGrounded,8508);assert.equal(c.projectionAlternatives,10181);assert.ok(c.contexts>0);
@@ -102,3 +103,5 @@ for(const kind of ['explicit','groundedHypothesis']){
  assert.equal(cur.oneQueryDecisiveRows+cur.noSingleDecisiveRows,Object.values(cur.unresolvedBefore).reduce((a,n)=>a+n,0));assert.ok(cur.twoPolarityDecisiveRows<=cur.oneQueryDecisiveRows);assert.ok(cur.pivotalRoutes<=cur.queriedRoutes);
 }
 console.log('V58_FORMATION_AMBIGUITY '+JSON.stringify(ambiguity));
+
+const rootDependency=rootDependencyAudit.summary(),rd=rootDependency.current;assert.equal(rootDependency.charts,240);assert.equal(rd.candidateRows,formation.current.candidates);assert.equal(rd.graphUncovered+rd.incomplete+rd.coveredComplete,rd.candidateRows);assert.equal(rd.fragileRoutes+rd.robustToSingleCutRoutes,rd.groundedRoutes);assert.ok(rd.fragilePivotalRoutes<=rd.pivotalGroundedRoutes);assert.ok(rd.changedCandidateRootCuts<=rd.distinctCandidateRootCuts);assert.equal(Object.values(rd.transitions).reduce((a,n)=>a+n,0),rd.distinctCandidateRootCuts);console.log('V58_ROOT_DEPENDENCY '+JSON.stringify(rootDependency));
