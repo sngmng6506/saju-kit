@@ -474,6 +474,8 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 
 `killingSupplyReviews[].wealthInterference`에서 천간 칠살생인과 같은 인성을 공유하는 재극인 작용, 재성이 같은 칠살을 생하는 방향, 동일 위협에 배정된 겁재제재 구응을 조회합니다. `peerRescues`에는 기존 근거 상태와 해당 겁재·칠살의 직접 천간합 참조가 포함됩니다. 빈 목록은 해당 경로의 관찰 범위에서 연결된 겁재제재 구응이 없음을 뜻합니다. 실제 구응 및 살인 보존은 유보합니다. [겁재제재 원전 대조](classical-judgment-quality-audit-v1.md#r1-07-겁재제재와-살인-보존)
 
+후보의 `wealthTransitReviews`에서는 활성 운의 재성 천간과 같은 인성을 대상으로 하는 원국 정관생인·칠살생인 경로를 조회합니다. 재성의 생·극 방향, 운 계층, 원국 경로의 근거 상태, 문헌별 조건이 담깁니다. 정관과 칠살 문맥이 모두 관찰되면 함께 반환하며 `actualFavorability`는 유보 상태입니다. [재성 운 원전 대조](classical-judgment-quality-audit-v1.md#r1-10-인수격-취운에서-재성-운의-두-문맥)
+
 `resourceOfficerSourceAudit`는 정관의 독립적 역할과 청순 이문, 식상 제어의 출처를 반환합니다. `officerUseReviews`는 인수격 후보의 기존 정관생인 경로와 같은 시나리오의 칠살 천간 ID를 제공합니다. `outputProtection`에는 같은 정관과 식상, 경로에 배정된 인성 사이의 극 방향이 담깁니다. 빈 목록은 관찰 범위의 천간에 해당 성분이 없음을 뜻합니다. 정관의 청순과 식상 제어 효력은 유보합니다. [정관 원전 대조](classical-judgment-quality-audit-v1.md#r1-05-인수격에서-정관의-역할과-식상-제어)
 
 `officerUseReviews[].killingRegulation`은 같은 시나리오에 투간한 칠살별로 천간합의 상대 ID와 접촉 ID, 식상에서 칠살과 정관으로 향하는 극 방향을 반환합니다. 칠살이 관찰 범위에 없으면 빈 목록입니다. `actualKillingRestriction`과 `actualOfficerPreserved`는 유보 상태인 `null`입니다. [관살 합·제어 원전 대조](classical-judgment-quality-audit-v1.md#r1-06-인수격의-관살-동시-투간과-합제어)

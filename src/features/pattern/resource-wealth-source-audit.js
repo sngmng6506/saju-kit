@@ -4,6 +4,7 @@ const printedCommentary = 'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yin-sh
 const collatedText = 'https://www.donglishuzhai.net/chapter/3748.html';
 const xuCommentary = 'https://nangwol.com/post/2673';
 const xuPrintedCommentary = 'https://dao.time.actor/ziping-zhenquan-pingzhu/juan-4';
+const resourceTransitText = 'https://www.donglishuzhai.net/chapter/3749.html';
 const outputSources = [facsimile + '#page=73', printedCommentary];
 
 export const resourceOutputSourceAudit = {
@@ -99,6 +100,15 @@ export const resourceKillingContexts = [
 export const resourceWealthSourceAudit = {
   schoolAgreement: 'not-audited',
   claims: [
+    {id: 'resource-transit-wealth-officer', evidenceGrade: 'A', editionStatus: 'concordant',
+      claim: 'The original favors wealth transit when proper officer is used, officer is exposed and resource is heavy.',
+      sources: [facsimile + '#page=75', secondFacsimile + '#page=55', resourceTransitText]},
+    {id: 'resource-transit-wealth-killing', evidenceGrade: 'A', editionStatus: 'concordant',
+      claim: 'The original warns against wealth transit when the resource pattern uses seven killing.',
+      sources: [secondFacsimile + '#page=55', resourceTransitText]},
+    {id: 'resource-transit-wealth-use-commentary', evidenceGrade: 'C', editionStatus: 'not-applicable',
+      claim: 'Xu Lewu considers actual role use and explains that wealth can feed killing while injuring needed resource.',
+      sources: [xuPrintedCommentary]},
     {id: 'R02-output-generates-light-wealth', evidenceGrade: 'A', editionStatus: 'concordant',
       claim: 'The original describes exposed output generating wealth in the context of heavy resource and light wealth.',
       sources: [facsimile + '#page=74', secondFacsimile + '#page=54', printedCommentary]},

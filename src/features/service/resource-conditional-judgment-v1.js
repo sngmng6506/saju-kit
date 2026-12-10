@@ -6,6 +6,16 @@ export const RESOURCE_CONDITIONAL_JUDGMENT_VERSION='resource-conditional-judgmen
 const key=JSON.stringify,unique=xs=>[...new Set(xs)];
 const source='https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yin-shou';
 const outputGods=['식신','상관'];
+const wealthTransitContexts={
+ 'resource-officer':{
+  interpretation:'conditional-officer-support',claimId:'resource-transit-wealth-officer',
+  conditions:['officer-in-use','resource-heavy','wealth-generation-effective','resource-preserved'],
+ },
+ 'resource-killing':{
+  interpretation:'conditional-killing-and-resource-pressure',claimId:'resource-transit-wealth-killing',
+  conditions:['killing-in-use','resource-needed','wealth-interference-effective'],
+ },
+};
 const requirements={
  wealth:{strong:['resource-heavy','wealth-regulation-effective','needed-resource-preserved'],weak:['resource-light','wealth-heavy','rescue-unavailable']},
  output:{strong:['resource-heavy','output-effective','output-preserved'],weak:['resource-light','output-heavy','actual-day-burden']}
@@ -190,7 +200,25 @@ export function analyzeResourceConditionalJudgment(input){
    actualEffect:null,
   };
  });
- return {candidateId:c.candidateId,actions,outputPathActorIds,wealthOutputReviews,killingSupplyReviews,officerUseReviews,actualFormation:null,actualDamage:null,actualUsefulElement:null};
+ const natalRoutes=f.scenarios.find(s=>s.activeLayers.length===0)?.candidates.find(n=>n.candidateId===c.candidateId)?.routes??[];
+ const natalSupportRoutes=natalRoutes.filter(r=>r.kind==='support'&&Object.hasOwn(wealthTransitContexts,r.ruleId)&&routes.has(r.id));
+ const wealthTransitReviews=actions.filter(a=>a.kind==='wealth'&&actors.get(a.roles.wealth).scope==='transit').flatMap(a=>{
+  const {wealth,resource}=a.roles;
+  const contexts=natalSupportRoutes.filter(r=>r.roles.target===resource).map(r=>{
+   const spec=wealthTransitContexts[r.ruleId],authority=r.roles.helper;
+   return {
+    supportRouteId:r.id,natalGroundingBasis:r.groundingBasis,authorityActorId:authority,
+    interpretation:spec.interpretation,claimIds:[spec.claimId,'resource-transit-wealth-use-commentary'],
+    wealthToAuthority:edge(wealth,authority,'generate'),
+    conditions:spec.conditions.map(id=>({id,state:'unresolved'})),actualEffect:null,
+   };
+  });
+  return contexts.length?[{
+   wealthActionId:a.id,wealthActorId:wealth,resourceActorId:resource,transitLayer:actors.get(wealth).transitLayer,
+   wealthToResource:a.edges[0],contexts,actualFavorability:null,
+  }]:[];
+ });
+ return {candidateId:c.candidateId,actions,outputPathActorIds,wealthOutputReviews,killingSupplyReviews,officerUseReviews,wealthTransitReviews,actualFormation:null,actualDamage:null,actualUsefulElement:null};
  });
  return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
  }),actualOutcome:null}));
