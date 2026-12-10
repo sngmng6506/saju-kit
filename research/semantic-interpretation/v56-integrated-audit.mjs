@@ -6,9 +6,9 @@ import {createAbstentionAudit} from './v57-abstention-audit.mjs';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {getSaju} from '../../src/core/calendar.js';
-import {analyzeSelectiveRoleJudgment,selectSelectiveRoleEvidence,SELECTIVE_ROLE_JUDGMENT_VERSION,projectHiddenEndpointEvidence,projectFormationDecisionEvidence,compactFormationDecisionEvidence} from 'saju-kit/service';
+import {analyzeSelectiveRoleJudgment,selectSelectiveRoleEvidence,SELECTIVE_ROLE_JUDGMENT_VERSION,projectHiddenEndpointEvidence,projectFormationDecisionEvidence,compactFormationDecisionEvidence,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION} from 'saju-kit/service';
 const abstention=createAbstentionAudit(),conditionAudit=createClassicalConditionAudit(),hiddenEndpointAudit=createHiddenEndpointAudit(),hiddenSourceCommandAudit=createHiddenSourceCommandAudit(),formationAudit=createConditionalFormationAudit();
-let decisionCurrentRows=0,decisionCritical=0,decisionAlternative=0,decisionBytes=0,compactDecisionBytes=0,compactSmallerRows=0;
+let decisionCurrentRows=0,decisionCritical=0,decisionAlternative=0,decisionBytes=0,compactDecisionBytes=0,compactSmallerRows=0,explanationRows=0,topicBytes={pattern:0,useful:0,temporal:0};
 let viewNovel=0,viewCurrentNovel=0,viewEndpoint=0,viewBytes=0,viewCurrentBytes=0,sourceNovel=0,sourceCurrentNovel=0,sourceRows=0,combinedBytes=0,combinedCurrentBytes=0,sourceAllExact=0,sourceDisagreement=0;
 const c={charts:0,scenarios:0,originalWitnesses:0,originalGrounded:0,projectionAlternatives:0,contexts:0,chartsWithContexts:0,byMotif:{},uniqueContexts:0,linkedContexts:0,candidateLinks:0,nativeMembership:0,routeRefs:0,operationEdgeRefs:0,sharedRootRefs:0,purposeRefs:0,sharedSupplyContexts:0,nonmonotoneConditions:0,matchedChanges:0,newContexts:0,fullBytes:0,currentPacketBytes:0,analysisTimes:[],packetTimes:[]};
 for(let i=0;i<240;i++){
@@ -29,6 +29,8 @@ for(let i=0;i<240;i++){
  if(j===f.scenarios.length-1)for(const c of p.legacy.legacy.candidateReviews){
  const q=projectFormationDecisionEvidence(p.legacy.legacy,{candidateId:c.candidateId});
  assert.deepEqual(q.assumptions,[]);assert.equal(q.actualFormation,null);decisionCurrentRows++;decisionCritical+=q.critical.length;decisionAlternative+=q.alternative.length;const v=compactFormationDecisionEvidence(q);for(const k of ['state','formula','evaluation','certificate','critical','alternative','interaction','assumptions','actualFormation'])assert.deepEqual(v[k],q[k]);const full=Buffer.byteLength(JSON.stringify(q)),small=Buffer.byteLength(JSON.stringify(v));decisionBytes+=full;compactDecisionBytes+=small;compactSmallerRows+=Number(small<full);
+ // Audit a rotating representative topic per chart rather than tripling the full audit runtime.
+ const topic=['pattern','useful','temporal'][i%3],ex=selectFormationExplanationEvidence(p.legacy.legacy,{policy:FORMATION_EXPLANATION_VERSION,candidateId:c.candidateId,topics:[topic]});assert.deepEqual(ex.decision,v);assert.equal(ex.actualOutcome,null);topicBytes[topic]+=Buffer.byteLength(JSON.stringify(ex));explanationRows++;
  }
  const n=combined.candidates.reduce((a,c)=>a+c.sourceCommand.contexts.length,0);
  sourceNovel+=n;sourceRows+=combined.candidates.reduce((a,c)=>a+c.sourceCommand.hiddenSourceWitnesses,0);
@@ -88,3 +90,5 @@ assert.equal(formation.frontier.charts,240);for(const scope of ['all','current']
 console.log('V57_DECISION_FRONTIER '+JSON.stringify(formation.frontier));
 
 assert.equal(decisionCurrentRows,518);console.log('V57_FORMATION_DECISION_SERVICE '+JSON.stringify({decisionCurrentRows,decisionCritical,decisionAlternative,decisionBytes,compactDecisionBytes,compactSmallerRows,compactReduction:1-compactDecisionBytes/decisionBytes}));
+
+assert.equal(explanationRows,decisionCurrentRows);console.log('V57_FORMATION_EXPLANATION_AUDIT '+JSON.stringify({explanationRows,topicBytes}));

@@ -70,3 +70,28 @@ export function compactFormationDecisionEvidence(view){
  });
  return structuredClone({version:FORMATION_DECISION_COMPACT_VERSION,sourceVersion:FORMATION_DECISION_EVIDENCE_VERSION,status,state,target,activeLayers,missingLayers,completeHour,candidateId,assumptions,commandVariantId,formula,evaluation,certificate,interaction,critical,alternative,routeEvidence:routes,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,limitations});
 }
+
+// A caller confirms the topic, candidate and temporal scope before projection.
+// Keep the entire candidate-local conditional decision, even for useful/temporal questions.
+export const FORMATION_EXPLANATION_VERSION='formation-explanation-v1-preview';
+export const formationExplanationTopics=Object.freeze(['pattern','useful','methods','temporal']);
+export function selectFormationExplanationEvidence(packet,query){
+ const invalid=()=>new SajuError('formation-explanation-input','선택된 V4 패킷과 확인된 격국 후보·해설 주제를 입력해 주세요.');
+ if(!query||typeof query!=='object'||Array.isArray(query)||Object.keys(query).some(k=>!['policy','candidateId','topics','assumptions','commandVariantId'].includes(k))||query.policy!==FORMATION_EXPLANATION_VERSION||!Array.isArray(query.topics)||!query.topics.length||new Set(query.topics).size!==query.topics.length||query.topics.some(t=>!formationExplanationTopics.includes(t)))throw invalid();
+ const topics=formationExplanationTopics.filter(t=>query.topics.includes(t)),wantMethods=topics.includes('useful')||topics.includes('methods'),wantTemporal=topics.includes('temporal');
+ const decision=compactFormationDecisionEvidence(projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,...(query.assumptions===undefined?{}:{assumptions:query.assumptions}),...(query.commandVariantId===undefined?{}:{commandVariantId:query.commandVariantId})}));
+ const restricted=decision.state==='restricted',id=decision.candidateId;
+ const keep=r=>r.candidateId===id,peer=r=>({candidateId:r.candidateId,kind:r.kind,family:r.family,graphCovered:r.graphCovered,nativePreferred:r.nativePreferred,reviewAxes:r.reviewAxes,actualPreference:null});
+ const v3=packet.legacy,v2=v3?.legacy,v1=v2?.legacy,ev=v1?.evidence;
+ const review=restricted?null:packet.candidateReviews.find(keep);
+ const peers=restricted?[]:[...packet.candidateReviews.filter(r=>!keep(r)).map(peer),...packet.comparisonPeers.map(peer)];
+ const canonical=restricted?null:packet.canonicalCandidates.find(keep)??null;
+ // Include identity of all routes, even if no current certificate references them.
+ // This closes method role references without treating omitted detailed evidence as negative.
+ const routeIndex=(canonical?.routes??[]).map(r=>({id:r.id,kind:r.kind,ruleId:r.ruleId,roles:r.roles,grounded:r.grounded,threatRouteIds:r.threatRouteIds,actualEffect:null}));
+ const actors=restricted?null:{visibleAndNative:ev.actors,natal:ev.natalActors,hidden:v3.hidden.map(h=>({id:h.id,nativeActorId:h.nativeActorId,slot:h.slot,scope:h.scope,branch:h.branch,stem:h.stem,element:h.element,role:h.role,tenGod:h.tenGod,state:h.state,actualAccess:null}))};
+ const methods=!restricted&&wantMethods?{candidate:packet.methodCandidates.find(keep)??null,strengthPremises:v1.objectives?.strengthPremises??null,climateSources:v1.objectives?.climateSources??[],actualUsefulElement:null}:null;
+ const temporal=!restricted&&wantTemporal?{structural:v1.comparisons.map(x=>({...x,candidates:x.candidates.filter(keep)})),capacity:v2.comparisons.map(x=>({...x,candidates:x.candidates.filter(keep)})),hidden:v3.hiddenComparisons,actualFavorability:null,actualOutcome:null}:null;
+ const comparisons=restricted?[]:packet.comparisons.filter(p=>[p.leftCandidateId,p.rightCandidateId].includes(id));
+ return structuredClone({version:FORMATION_EXPLANATION_VERSION,sourceVersion:packet.version,topics,status:decision.status,state:decision.state,candidateId:id,target:decision.target,activeLayers:decision.activeLayers,missingLayers:decision.missingLayers,completeHour:decision.completeHour,natal:restricted?null:packet.natal,review:review??null,peers,comparisons,decision,routeIndex,actors,methods,temporal,coverage:{candidateScope:'one-explicit-candidate-with-peer-summaries',methods:wantMethods?(restricted?'restricted':'included'):'not-requested',temporal:wantTemporal?(restricted?'restricted':'included'):'not-requested',omittedMeaning:'not-requested-not-absent'},selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:[...decision.limitations,'confirmed-topics-only-no-question-or-date-inference','selected-scenario-not-full-timeline','peer-summaries-not-complete-peer-evidence','source-ids-refer-to-original-selected-packet','omitted-context-not-negative-evidence','no-llm-semantic-validation']});
+}

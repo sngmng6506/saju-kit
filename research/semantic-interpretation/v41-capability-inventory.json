@@ -377,6 +377,7 @@
         "FOCUSED_EXPLANATION_VERSION",
         "FORMATION_DECISION_COMPACT_VERSION",
         "FORMATION_DECISION_EVIDENCE_VERSION",
+        "FORMATION_EXPLANATION_VERSION",
         "FUNCTIONAL_PATTERNS_VERSION",
         "GEUNMYOHWASIL_TEACHING_AGE_SCHEME",
         "GEUNMYOHWASIL_VERSION",
@@ -596,6 +597,7 @@
         "expandPerspectiveSynthesis",
         "explanationTopics",
         "focusedExplanationTopics",
+        "formationExplanationTopics",
         "getBodyUseContext",
         "getDetailConcept",
         "getFunctionalPattern",
@@ -674,6 +676,7 @@
         "selectCrossSchoolEvidence",
         "selectDynamicEvidence",
         "selectFlowEvidence",
+        "selectFormationExplanationEvidence",
         "selectImageryEvidence",
         "selectIntegratedActorEvidence",
         "selectIntegratedJudgmentEvidence",
@@ -1583,7 +1586,8 @@
       "entrypoint": "./service",
       "apis": [
         "projectFormationDecisionEvidence",
-        "compactFormationDecisionEvidence"
+        "compactFormationDecisionEvidence",
+        "selectFormationExplanationEvidence"
       ],
       "inputScope": "selected-v4-evidence-packet-and-candidate",
       "integration": "separate",
@@ -1756,7 +1760,8 @@
       "selectSelectiveRoleEvidence",
       "projectHiddenEndpointEvidence",
       "projectFormationDecisionEvidence",
-      "compactFormationDecisionEvidence"
+      "compactFormationDecisionEvidence",
+      "selectFormationExplanationEvidence"
     ],
     "orchestration": [
       "routeExplanationQuestion",

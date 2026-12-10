@@ -237,4 +237,4 @@ export {SELECTIVE_ROLE_JUDGMENT_VERSION,analyzeSelectiveRoleJudgment,selectSelec
 
 export {HIDDEN_ENDPOINT_EVIDENCE_VERSION,projectHiddenEndpointEvidence} from '../features/service/hidden-endpoint-evidence-v1.js';
 
-export {FORMATION_DECISION_EVIDENCE_VERSION,projectFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,compactFormationDecisionEvidence} from '../features/service/formation-decision-evidence-v1.js';
+export {FORMATION_DECISION_EVIDENCE_VERSION,projectFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,compactFormationDecisionEvidence,FORMATION_EXPLANATION_VERSION,formationExplanationTopics,selectFormationExplanationEvidence} from '../features/service/formation-decision-evidence-v1.js';
