@@ -1,3 +1,4 @@
+import {reviewFormationInvariants} from '../../src/features/pattern/formation-invariants.js';
 import {buildJointObjectives,compareJointObjectives} from '../../src/features/pattern/formation-joint-compatibility.js';
 import {createSelectiveAvailabilityAudit} from './v58-selective-availability.mjs';
 import {createPressureChainAudit} from './v58-pressure-chain.mjs';
@@ -32,6 +33,7 @@ function representativeJointSelection(balance,climate,bodyUse,mangpai){
  const w=mangpai.review?.rows.find(w=>w.coverageState==='all-edges-linked')??mangpai.review?.rows[0];if(w)s.mangpai={workIds:[w.workId]};
  return s;
 }
+const invariantIntegration={rows:0,complete:0,routeRows:0,baselineForced:0,baselineNoFormation:0,selectedRows:0,selectedNonempty:0,selectedEmpty:0,selectedBudget:0,additionalForced:0,unresolvedBudgetRoutes:0,fullyExact:0,visits:0};
 const jointIntegration={rows:0,selected:0,withAllFour:0,states:{},objectiveCounts:{},jointOnlyConflicts:0,minimalConflicts:0,exactAllSubsets:0,budgetLimited:0};
 for(let i=0;i<240;i++){
  const missing=i%8===0;let birth={y:1960+(i*17)%61,m:1+(i*7)%12,d:2+(i*11)%25,hh:missing?null:(i*5+3)%23,mm:missing?null:(i*13+7)%60};
@@ -60,6 +62,14 @@ for(let i=0;i<240;i++){
  const bu=projectFormationBodyUseReview(p.legacy.legacy,bodyReview,{policy:FORMATION_BODY_USE_REVIEW_VERSION,candidateId:c.candidateId});bodyUseIntegration.rows++;assert.equal(bu.state,q.state);assert.equal(bu.actualUse,null);
  const mp=projectFormationMangpaiReview(p.legacy.legacy,work,{policy:FORMATION_MANGPAI_REVIEW_VERSION,candidateId:c.candidateId});mangpaiIntegration.rows++;assert.equal(mp.state,q.state);assert.equal(mp.actualWork,null);
  jointIntegration.rows++;const selection=representativeJointSelection(balance,climate,bu,mp);
+ invariantIntegration.rows++;
+ if(q.formula&&q.certificate.scopeComplete){
+ const b=Object.keys(selection).length?buildJointObjectives({balance,climate,bodyUse:bu,mangpai:mp},selection):null;
+ const ir=reviewFormationInvariants(q.formula,new Map(),b?[{id:'scenario-1',objectives:b.objectives,roleConflicts:b.roleConflicts}]:[]);
+ invariantIntegration.complete++;invariantIntegration.routeRows+=ir.routes.length;invariantIntegration.baselineForced+=ir.routes.filter(r=>['required-effective','required-ineffective'].includes(r.baseline.state)).length;
+ invariantIntegration.baselineNoFormation+=Number(ir.baseline.satisfied==='0');invariantIntegration.selectedRows+=ir.scenarios.length;invariantIntegration.selectedNonempty+=ir.scenarios.filter(s=>s.state==='nonempty').length;invariantIntegration.selectedEmpty+=ir.excludedEmptyScenarioIds.length;invariantIntegration.selectedBudget+=ir.incompleteScenarioIds.length;invariantIntegration.additionalForced+=ir.routes.filter(r=>r.selectionIntroducedInvariant).length;invariantIntegration.unresolvedBudgetRoutes+=ir.routes.filter(r=>r.commonState==='budget-exceeded').length;invariantIntegration.fullyExact+=Number(ir.complete);invariantIntegration.visits+=ir.visits;
+ for(const r of ir.routes){assert.equal(BigInt(r.baseline.effectiveFormationCount)+BigInt(r.baseline.ineffectiveFormationCount),BigInt(ir.baseline.satisfied));if(r.selectionIntroducedInvariant)assert.equal(r.baseline.state,'both-possible');}
+ }
  if(Object.keys(selection).length){const b=buildJointObjectives({balance,climate,bodyUse:bu,mangpai:mp},selection),j=compareJointObjectives(q.formula,b.objectives,new Map(),b.roleConflicts);jointIntegration.selected++;jointIntegration.withAllFour+=Number(b.objectives.length===4);jointIntegration.states[j.state]=(jointIntegration.states[j.state]??0)+1;jointIntegration.objectiveCounts[b.objectives.length]=(jointIntegration.objectiveCounts[b.objectives.length]??0)+1;jointIntegration.jointOnlyConflicts+=Number(j.state==='joint-only-obstruction');jointIntegration.minimalConflicts+=j.minimalConflicts.length;jointIntegration.exactAllSubsets+=Number(j.conflictSearchComplete);jointIntegration.budgetLimited+=Number(!j.conflictSearchComplete);assert.equal(j.baseline.total,supply.review.comparison.scenarios[0].counts.total);}
 
  if(mp.review){mangpaiIntegration.complete++;const m=mp.review;mangpaiIntegration.omittedContactOnly+=m.omitted.contactOnly;mangpaiIntegration.omittedNoExactEdge+=m.omitted.noExactEdge;for(const row of m.rows){const k=mangpaiIntegration.byTemplate[row.templateId]??={rows:0,allEdges:0,formationCompatible:0};mangpaiIntegration.workRows++;k.rows++;const all=row.coverageState==='all-edges-linked';mangpaiIntegration.allEdges+=Number(all);k.allEdges+=Number(all);mangpaiIntegration.partialEdges+=Number(!all);mangpaiIntegration.formationCompatible+=Number(row.coverage.formationAndCoveragePossible);k.formationCompatible+=Number(row.coverage.formationAndCoveragePossible);assert.equal(row.coverage.baseline.total,supply.review.comparison.scenarios[0].counts.total);}
@@ -158,3 +168,5 @@ assert.equal(bodyUseIntegration.rows,518);assert.equal(bodyUseIntegration.comple
 assert.equal(mangpaiIntegration.rows,518);assert.equal(mangpaiIntegration.complete,rd.coveredComplete);assert.equal(mangpaiIntegration.workRows,mangpaiIntegration.allEdges+mangpaiIntegration.partialEdges);assert.ok(mangpaiIntegration.formationCompatible<=mangpaiIntegration.allEdges);assert.ok(mangpaiIntegration.roleConflictWithCompatibleEdges<=mangpaiIntegration.roleConflicts);console.log('V59_MANGPAI_COMPATIBILITY '+JSON.stringify(mangpaiIntegration));
 
 assert.equal(jointIntegration.rows,518);assert.ok(jointIntegration.selected<=rd.coveredComplete);assert.equal(Object.values(jointIntegration.states).reduce((a,b)=>a+b,0),jointIntegration.selected);assert.equal(jointIntegration.exactAllSubsets+jointIntegration.budgetLimited,jointIntegration.selected);console.log('V59_JOINT_COMPATIBILITY '+JSON.stringify(jointIntegration));
+
+assert.equal(invariantIntegration.rows,518);assert.equal(invariantIntegration.complete,rd.coveredComplete);assert.equal(invariantIntegration.selectedRows,invariantIntegration.selectedNonempty+invariantIntegration.selectedEmpty+invariantIntegration.selectedBudget);assert.ok(invariantIntegration.baselineForced<=invariantIntegration.routeRows);console.log('V60_FORMATION_INVARIANTS '+JSON.stringify(invariantIntegration));

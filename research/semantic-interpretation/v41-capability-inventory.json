@@ -382,6 +382,7 @@
         "FORMATION_DECISION_EVIDENCE_VERSION",
         "FORMATION_EXPLANATION_CONTRACT_VERSION",
         "FORMATION_EXPLANATION_VERSION",
+        "FORMATION_INVARIANT_REVIEW_VERSION",
         "FORMATION_JOINT_REVIEW_VERSION",
         "FORMATION_MANGPAI_REVIEW_VERSION",
         "FORMATION_SUPPLY_REVIEW_VERSION",
@@ -646,6 +647,7 @@
         "projectFormationBodyUseReview",
         "projectFormationClimateReview",
         "projectFormationDecisionEvidence",
+        "projectFormationInvariantReview",
         "projectFormationJointReview",
         "projectFormationMangpaiReview",
         "projectFormationSupplyReview",
@@ -1610,7 +1612,8 @@
         "projectFormationClimateReview",
         "projectFormationBodyUseReview",
         "projectFormationMangpaiReview",
-        "projectFormationJointReview"
+        "projectFormationJointReview",
+        "projectFormationInvariantReview"
       ],
       "inputScope": "selected-v4-evidence-packet-and-candidate",
       "integration": "separate",
@@ -1790,7 +1793,8 @@
       "projectFormationClimateReview",
       "projectFormationBodyUseReview",
       "projectFormationMangpaiReview",
-      "projectFormationJointReview"
+      "projectFormationJointReview",
+      "projectFormationInvariantReview"
     ],
     "orchestration": [
       "routeExplanationQuestion",

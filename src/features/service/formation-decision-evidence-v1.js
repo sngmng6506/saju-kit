@@ -1,3 +1,4 @@
+import {reviewFormationInvariants} from '../pattern/formation-invariants.js';
 import {buildJointObjectives,compareJointObjectives} from '../pattern/formation-joint-compatibility.js';
 import {reviewMangpaiFormation} from '../pattern/formation-mangpai-compatibility.js';
 import {MANGPAI_WORK_VERSION} from './mangpai-work-v1.js';
@@ -287,4 +288,18 @@ export function projectFormationJointReview(packet,contexts,query){
  if(s.mangpai)views.mangpai=projectFormationMangpaiReview(packet,contexts.work,{...q,policy:FORMATION_MANGPAI_REVIEW_VERSION});
  let built;try{built=buildJointObjectives(views,s);}catch(e){if(e.message==='joint selection unavailable in selected review')throw bad();throw e;}
  return structuredClone({...base,selection:s,review:compareJointObjectives(d.formula,built.objectives,new Map(d.assumptions.map(x=>[x.routeId,x.effective])),built.roleConflicts)});
+}
+
+export const FORMATION_INVARIANT_REVIEW_VERSION='formation-invariant-review-v1-preview';
+export function projectFormationInvariantReview(packet,contexts,query){
+ const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ if(!object(contexts)||Object.keys(contexts).some(k=>!['bodyReview','work'].includes(k))||!object(query)||query.policy!==FORMATION_INVARIANT_REVIEW_VERSION||Object.keys(query).some(k=>!['policy','candidateId','assumptions','selections'].includes(k))||query.selections!==undefined&&(!Array.isArray(query.selections)||query.selections.length>4||query.selections.some(s=>!object(s))))throw bad();
+ const d=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
+ const base={version:FORMATION_INVARIANT_REVIEW_VERSION,status:d.status,state:d.state,candidateId:d.candidateId,target:d.target,activeLayers:d.activeLayers,missingLayers:d.missingLayers,completeHour:d.completeHour,assumptions:d.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,limitations:['invariance-conditional-on-modeled-formation','explicit-alternatives-not-exhaustive-school-hypotheses','empty-formation-set-not-vacuous-invariance','common-across-union-not-intersection','role-model-conflict-reported-separately','no-physical-effect-or-useful-element-inference','bounded-exact-count-no-partial-counts']};
+ const selections=query.selections??[];
+ const projected=selections.map(selection=>projectFormationJointReview(packet,contexts,{policy:FORMATION_JOINT_REVIEW_VERSION,candidateId:d.candidateId,assumptions:d.assumptions,selection}));
+ if(!d.formula||!d.certificate.scopeComplete)return structuredClone({...base,selections:null,review:null});
+ const scenarios=projected.map((p,i)=>{if(!p.review)throw Error('invariant joint review missing');return {id:'scenario-'+(i+1),objectives:p.review.objectives,roleConflicts:p.review.roleConflicts};});
+ const review=reviewFormationInvariants(d.formula,new Map(d.assumptions.map(x=>[x.routeId,x.effective])),scenarios);
+ return structuredClone({...base,selections:scenarios.map((s,i)=>({id:s.id,selection:selections[i]})),review});
 }
