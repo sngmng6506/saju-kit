@@ -1050,7 +1050,7 @@ export const CLASSICAL_STRATEGY_JUDGMENT_VERSION:'classical-strategy-judgment-v1
 export interface ClassicalStrategyJudgmentInput extends Omit<ResourceConditionalJudgmentInput,'policy'> {policy:typeof CLASSICAL_STRATEGY_JUDGMENT_VERSION}
 export interface ClassicalStrategyPath {id:string;ruleId:string;roles:Record<string,string>;edges:ResourceConditionalAction['edges'];unresolvedConditions:string[];source:string;participants:ResourceConditionalAction['participants'];requiredTransitLayers:string[];sharedDamage:{routeId:string;grounded:boolean;sharedEdgeIds:string[];actualConflict:null}[];sameMonthRoot:{killingHiddenIds:string[];resourceHiddenIds:string[];actualSharedSupply:null}|null;state:'scope-incomplete'|'hidden-access-review'|'shared-damage-context-review'|'conditional-structure-observed';actualEffect:null}
 export interface FoodFormationSourceAudit {
- schoolAgreement:'not-audited';claims:{id:string;evidenceGrade:'A'|'B';editionStatus:'concordant'|'variant-unresolved';claim:string;sources:string[];readings?:{source:string;text:string}[]}[];
+ schoolAgreement:'not-audited';claims:{id:string;evidenceGrade:'A'|'B'|'C';editionStatus:'concordant'|'variant-unresolved'|'not-applicable';claim:string;sources:string[];readings?:{source:string;text:string}[]}[];
 }
 export interface FoodFormationWealthObservation {
  participant:ResourceConditionalAction['participants'][number];exposed:boolean;unclashedSubstantialRootObserved:boolean|null;
@@ -1058,13 +1058,19 @@ export interface FoodFormationWealthObservation {
 export interface FoodFormationReview {
  wealthSupport:{
   routeId:string;groundingBasis:CanonicalPatternRoute['groundingBasis'];food:ResourceConditionalAction['participants'][number];wealth:FoodFormationWealthObservation;
-  claimIds:string[];conditions:{id:string;state:'unresolved'}[];exposedKilling:{claimId:'food-wealth-feeding-exposed-killing';killing:ResourceConditionalAction['participants'][number];wealthToKilling:ResourceConditionalAction['edges'][number];orderingEffect:null;actualDamage:null}[];actualEffect:null;
+  claimIds:string[];conditions:{id:string;state:'unresolved'}[];exposedKilling:{
+   claimId:'food-wealth-feeding-exposed-killing';killing:ResourceConditionalAction['participants'][number];wealthToKilling:ResourceConditionalAction['edges'][number];
+   natalInterposition:{claimId:'food-wealth-killing-interposition';wealthBeforeKilling:boolean;betweenFoodActorIds:string[]}|null;
+   hurtingCombinations:{claimId:'food-killing-combination-hurting-commentary';hurting:ResourceConditionalAction['participants'][number];contactIds:string[];actualKillingRestriction:null;actualWealthPreserved:null}[];
+   orderingEffect:null;actualDamage:null;
+  }[];actualEffect:null;
  }[];
  owlThreats:{
   claimId:'food-owl-threat';routeId:string;groundingBasis:CanonicalPatternRoute['groundingBasis'];owl:ResourceConditionalAction['participants'][number];food:ResourceConditionalAction['participants'][number];
   wealthRescues:{claimId:'food-exposed-wealth-rescue';routeId:string;groundingBasis:CanonicalPatternRoute['groundingBasis'];wealth:FoodFormationWealthObservation;actualRescue:null}[];actualDamage:null;
  }[];
- killingAlternatives:{pathId:string;claimId:'food-killing-without-wealth-alternative';visibleWealthActorIds:string[];visibleWealthObserved:boolean|null;wealthAbsenceConfirmed:null;actualStrategy:null}[];actualFormation:null;
+ killingAlternatives:{pathId:string;claimId:'food-killing-without-wealth-alternative';visibleWealthActorIds:string[];visibleWealthObserved:boolean|null;wealthAbsenceConfirmed:null;actualStrategy:null}[];
+ seasonalResource:{pathId:string;claimIds:string[];owlThreatRouteIds:string[];climateNeed:null;actualException:null}[];actualFormation:null;
 }
 export interface ClassicalStrategyCandidate {foodFormation:FoodFormationReview|null;candidateId:string;family:string;scope:'storage-anchor-not-covered'|'fixed-native-anchor';paths:ClassicalStrategyPath[];actualFormation:null;actualUsefulElement:null}
 export interface ClassicalStrategyJudgmentResult {version:typeof CLASSICAL_STRATEGY_JUDGMENT_VERSION;status:ResourceConditionalJudgmentResult['status'];completeHour:boolean;resource:ResourceConditionalJudgmentResult;foodFormationSourceAudit:FoodFormationSourceAudit;frames:{index:number;target:TemporalInstant;status:DynamicContactFrame['status'];scenarios:{activeLayers:string[];completeScope:boolean;candidates:ClassicalStrategyCandidate[];actualOutcome:null}[];actualOutcome:null}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}

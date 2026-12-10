@@ -147,7 +147,14 @@ export function selectClassicalStrategyEvidence(result,query){
  if(route?.ruleId!=='food-wealth'||route.roles.target!==row.food.actorId||route.roles.helper!==row.wealth.participant.actorId)throw Error('classical strategy food wealth route missing');
  check(row.food);
  check(row.wealth.participant);
- for(const feed of row.exposedKilling)check(feed.killing);
+ for(const feed of row.exposedKilling){
+ check(feed.killing);
+ if(feed.natalInterposition?.betweenFoodActorIds.some(id=>profiles.get(id)?.scope!=='natal'))throw Error('classical strategy food interposition missing');
+ for(const contact of feed.hurtingCombinations??[]){
+ check(contact.hurting);
+ if(contact.contactIds.some(id=>!contacts.has(id)))throw Error('classical strategy food combination missing');
+ }
+ }
  }
  for(const row of c.foodFormation.owlThreats){
  const route=routes.get(row.routeId);
@@ -161,6 +168,7 @@ export function selectClassicalStrategyEvidence(result,query){
  }
  }
  const pathIds=new Set(c.paths.map(p=>p.id));
+ if(c.foodFormation.seasonalResource?.some(x=>!pathIds.has(x.pathId)||x.owlThreatRouteIds.some(id=>routes.get(id)?.ruleId!=='food-owl')))throw Error('classical strategy food seasonal path missing');
  if(c.foodFormation.killingAlternatives.some(a=>!pathIds.has(a.pathId)||a.visibleWealthActorIds.some(id=>!profiles.has(id))))throw Error('classical strategy food killing path missing');
  }
  for(const a of c.paths){

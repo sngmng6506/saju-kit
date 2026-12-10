@@ -2,6 +2,8 @@ const facsimile = 'https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11
 const commentaryText = 'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-shi-shen';
 const collatedText = 'https://www.donglishuzhai.net/chapter/3750.html';
 const formationText = 'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yong-shen-cheng-bai-jiu-ying';
+const xuCommentary = 'https://dao.time.actor/ziping-zhenquan-pingzhu/juan-5';
+const natalPositionOrder = ['year', 'month', 'day', 'hour'];
 const wealthSources = [facsimile + '#page=76', commentaryText, collatedText];
 
 export const foodFormationSourceAudit = {
@@ -24,6 +26,20 @@ export const foodFormationSourceAudit = {
     {id: 'food-wealth-feeding-exposed-killing', evidenceGrade: 'A', editionStatus: 'concordant',
       claim: 'Wealth with exposed killing is a damage context. The food chapter also discusses how ordering may interrupt their interaction.',
       sources: [facsimile + '#page=29', facsimile + '#page=77', commentaryText, formationText]},
+    {id: 'food-wealth-killing-interposition', evidenceGrade: 'A', editionStatus: 'concordant',
+      claim: 'The original discusses earlier wealth, later killing and food positioned between them.',
+      sources: [facsimile + '#page=77', commentaryText, collatedText]},
+    {id: 'food-killing-combination-original', evidenceGrade: 'A', editionStatus: 'concordant',
+      claim: 'The witnesses name food combining with killing to preserve wealth.',
+      sources: [facsimile + '#page=77', commentaryText, collatedText]},
+    {id: 'food-killing-combination-hurting-commentary', evidenceGrade: 'C', editionStatus: 'not-applicable',
+      claim: 'Xu Lewu reads the reported food stem as hurting officer and describes a hurting-officer and killing combination.',
+      sources: [xuCommentary]},
+    {id: 'food-summer-wood-resource-exception', evidenceGrade: 'A', editionStatus: 'concordant',
+      claim: 'The original allows exposed resource to be compatible when summer fire scorches wood.',
+      sources: [facsimile + '#page=77', commentaryText, collatedText]},
+    {id: 'food-summer-wood-climate-commentary', evidenceGrade: 'C', editionStatus: 'not-applicable',
+      claim: 'Xu Lewu reads summer wood with resource as an adjustment for climate.', sources: [xuCommentary]},
     {id: 'food-killing-without-wealth-alternative', evidenceGrade: 'A', editionStatus: 'concordant',
       claim: 'When food meets killing, the sources distinguish using killing with exposed resource and a separate example with exposed killing and no wealth.',
       sources: [facsimile + '#page=28', facsimile + '#page=76', commentaryText, formationText]},
@@ -34,23 +50,51 @@ export function reviewFoodFormation(candidate, strategyPaths, actors, profiles, 
   const routes = new Map(candidate.routes.map(route => [route.id, route]));
   const visible = actors.filter(actor => actor.layer === 'visible' && profiles.has(actor.id));
   const visibleKilling = visible.filter(actor => actor.tenGod === '편관');
+  const visibleHurting = visible.filter(actor => actor.tenGod === '상관');
+  const byId = new Map(actors.map(actor => [actor.id, actor]));
+  const natalInterposition = (food, wealthId, killing) => {
+    const wealth = byId.get(wealthId);
+    if (wealth.scope !== 'natal' || wealth.layer !== 'visible' || killing.scope !== 'natal') return null;
+    const wealthPosition = natalPositionOrder.indexOf(wealth.position);
+    const killingPosition = natalPositionOrder.indexOf(killing.position);
+    const foodActorIds = food.layer === 'visible' ? [food.actorId] : food.exactProjectionActorIds;
+    const betweenFoodActorIds = foodActorIds.filter(id => {
+      const actor = byId.get(id);
+      if (actor?.scope !== 'natal' || actor.layer !== 'visible' || actor.tenGod !== '식신' || actor.stem !== food.stem) return false;
+      const position = natalPositionOrder.indexOf(actor.position);
+      return Math.min(wealthPosition, killingPosition) < position && position < Math.max(wealthPosition, killingPosition);
+    });
+    return {claimId: 'food-wealth-killing-interposition', wealthBeforeKilling: wealthPosition < killingPosition, betweenFoodActorIds};
+  };
   const visibleWealth = visible.filter(actor => ['정재', '편재'].includes(actor.tenGod));
   const wealthObservation = id => {
     const participant = read(id);
     return {participant, exposed: participant.layer === 'visible',
       unclashedSubstantialRootObserved: profiles.get(id)?.axes.anySubstantial ?? null};
   };
-  const wealthSupport = candidate.routes.filter(r => r.ruleId === 'food-wealth').map(r => ({
-    routeId: r.id, groundingBasis: r.groundingBasis, food: read(r.roles.target), wealth: wealthObservation(r.roles.helper),
-    claimIds: ['food-generates-rooted-wealth', 'food-wealth-role-wording'],
-    conditions: ['day-strong', 'food-vigorous', 'wealth-root-effective'].map(id => ({id, state: 'unresolved'})),
-    exposedKilling: visibleKilling.map(killing => ({
-      claimId: 'food-wealth-feeding-exposed-killing', killing: read(killing.id),
-      wealthToKilling: {fromActorId: r.roles.helper, toActorId: killing.id, kind: 'generate', actualEffect: null},
-      orderingEffect: null, actualDamage: null,
-    })),
-    actualEffect: null,
-  }));
+  const wealthSupport = candidate.routes.filter(r => r.ruleId === 'food-wealth').map(r => {
+    const food = read(r.roles.target);
+    return {
+      routeId: r.id, groundingBasis: r.groundingBasis, food, wealth: wealthObservation(r.roles.helper),
+      claimIds: ['food-generates-rooted-wealth', 'food-wealth-role-wording'],
+      conditions: ['day-strong', 'food-vigorous', 'wealth-root-effective'].map(id => ({id, state: 'unresolved'})),
+      exposedKilling: visibleKilling.map(killing => ({
+        claimId: 'food-wealth-feeding-exposed-killing', killing: read(killing.id),
+        wealthToKilling: {fromActorId: r.roles.helper, toActorId: killing.id, kind: 'generate', actualEffect: null},
+        natalInterposition: natalInterposition(food, r.roles.helper, killing),
+        hurtingCombinations: visibleHurting.flatMap(hurting => {
+          const contacts = profiles.get(killing.id).combinationContactIds;
+          const contactIds = profiles.get(hurting.id).combinationContactIds.filter(id => contacts.includes(id));
+          return contactIds.length ? [{
+            claimId: 'food-killing-combination-hurting-commentary', hurting: read(hurting.id), contactIds,
+            actualKillingRestriction: null, actualWealthPreserved: null,
+          }] : [];
+        }),
+        orderingEffect: null, actualDamage: null,
+      })),
+      actualEffect: null,
+    };
+  });
   const owlThreats = candidate.threats.filter(t => routes.get(t.threatRouteId)?.ruleId === 'food-owl').map(t => {
     const route = routes.get(t.threatRouteId);
     return {
@@ -69,5 +113,10 @@ export function reviewFoodFormation(candidate, strategyPaths, actors, profiles, 
     visibleWealthObserved: visibleWealth.length > 0 ? true : completeScope ? false : null,
     wealthAbsenceConfirmed: null, actualStrategy: null,
   }));
-  return {wealthSupport, owlThreats, killingAlternatives, actualFormation: null};
+  const seasonalResource = strategyPaths.filter(p => p.ruleId === 'food-seasonal-resource-review').map(p => ({
+    pathId: p.id, claimIds: ['food-summer-wood-resource-exception', 'food-summer-wood-climate-commentary'],
+    owlThreatRouteIds: owlThreats.filter(row => row.food.actorId === p.roles.food && row.owl.actorId === p.roles.helper).map(row => row.routeId),
+    climateNeed: null, actualException: null,
+  }));
+  return {wealthSupport, owlThreats, killingAlternatives, seasonalResource, actualFormation: null};
 };

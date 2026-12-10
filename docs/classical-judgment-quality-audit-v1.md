@@ -113,6 +113,12 @@
 | 재성에서 칠살로 향하는 생 | 재성을 쓰면서 칠살이 투간하면 파격 문맥이 될 수 있습니다(A). 같은 재성의 생 방향을 반환하며, 식신의 사이 배치에 따른 작용 제한과 실제 파격은 유보합니다. [논식신 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=77) · [성패구응 전사](https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yong-shen-cheng-bai-jiu-ying) |
 | 재성을 쓰지 않는 살인·제살 검토 | 식신격이 재성을 쓰지 않고 살인으로 가는 조건과, 인성 없이 칠살이 드러나는 조건을 각각 기록한 원문 근거입니다(A). 기존 살인·제살 경로와 천간 재성 관찰을 연결하며 무재·기식·실제 취용은 유보합니다. [성패 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=28) · [논식신 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=76) |
 
+### R2-02 식신격의 배치·합살존재·조후 예외
+
+- **재선살후와 식신의 사이 배치.** 원문은 재성이 앞서고 칠살이 뒤에 있으며 식신이 사이에 놓인 문맥을 듭니다(A). API는 원국의 천간 재성과 칠살 사이에 같은 식신 혹은 그 지장간과 정확히 같은 천간이 투간했는지 관찰합니다. 운 천간에는 원국 순서를 적용하지 않습니다. 배치가 실제로 재성의 칠살 생조를 막는지는 유보합니다. [논식신 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=77) · [평주본](https://www.kaucim.ai/bazi/ziping-zhenquan/lun-shi-shen)
+- **합살존재.** 원문은 食神合煞存財로 적고(A), 서락오는 식신을 상관으로 고쳐 읽습니다(C). 현행 십신과 오합에서 식신과 칠살은 같은 음양입니다. API는 주석에 해당하는 상관과 같은 칠살의 실제 천간합 접촉만 연결하며, 합살의 효과와 재성 보존은 유보합니다. [논식신 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=77) · [서락오 평주](https://dao.time.actor/ziping-zhenquan-pingzhu/juan-5)
+- **여름 목일간의 인성 예외.** 원문은 여름의 화가 지나쳐 목이 마르는 경우 인성이 투간해도 문제가 되지 않는다고 설명하며(A), 서락오는 조후 맥락으로 풀이합니다(C). 기존 여름 목일간 경로에 동일 인성·식신의 탈식 경로가 있으면 함께 표시합니다. 해당 명조의 조후 필요와 예외 적용은 유보합니다. [논식신 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=77) · [서락오 평주](https://dao.time.actor/ziping-zhenquan-pingzhu/juan-5)
+
 ## V55-1 기준선과 기존 실험
 
 기존 `test/fixtures/pattern-classical-v2.json` 81개 명조를 사용합니다. 67개 chapter-family 참고, 14개 제외, 13개 명시 sourceSelectedFamily, 23개 지원 성분 역할 관측입니다. 기존 개발에 사용된 자료이며 독립 평가셋이나 역사적 사건 예측 정답이 아닙니다. 문헌 출생일을 알 수 없으므로 사주팔자만 사용하는 원국 V10 정책과 성패 그래프를 재생하고, 사령·대운·세운을 임의로 구성하지 않습니다.

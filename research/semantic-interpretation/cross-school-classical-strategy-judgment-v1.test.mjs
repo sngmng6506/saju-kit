@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {analyzeClassicalStrategyJudgment,selectClassicalStrategyEvidence,CLASSICAL_STRATEGY_JUDGMENT_VERSION,selectConditionalJudgmentEvidenceV4} from 'saju-kit/service';
+import {STEMS} from '../../src/core/ganji.js';
+import {tenGodForStem} from '../../src/core/natal.js';
+import {stemCombination} from '../../src/core/relations.js';
 const opts={birthBasis:'verified-chart',targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun','wolun','ilun'],policy:CLASSICAL_STRATEGY_JUDGMENT_VERSION};
 test('36 charts: shared source strategy rules and selected evidence preserve original judgments',()=>{
  let count=0,arrivals=0,shared=0,selected=0,resource=0,foodWealth=0,foodOwl=0,foodRescues=0,foodKillingPressure=0,foodAlternatives=0;
@@ -111,4 +114,44 @@ test('36 charts: shared source strategy rules and selected evidence preserve ori
 test('restricted scope',()=>{
  const r=analyzeClassicalStrategyJudgment({...opts,birthBasis:'provisional-chart',birth:{y:1990,m:3,d:15,hh:12,mm:0}});
  const p=selectClassicalStrategyEvidence(r,{frameIndex:0});assert.equal(p.status,'restricted');assert.deepEqual(p.strategyCandidates,[]);assert.deepEqual(p.resourceCandidates,[]);
+});
+
+test('literal food and killing do not form a stem combination under the core correspondences',()=>{
+ let commentaryPairs=0;
+ for(const day of STEMS){
+ const stem=role=>STEMS.find(x=>tenGodForStem(day,x)===role);
+ assert.equal(stemCombination(stem('식신'),stem('편관')),null);
+ if(stemCombination(stem('상관'),stem('편관')))commentaryPairs++;
+ }
+ assert.ok(commentaryPairs>0);
+});
+test('food positional, combination and seasonal evidence remains scoped and unresolved',()=>{
+ const packet=(birth,activeLayers,candidateId)=>{
+ const r=analyzeClassicalStrategyJudgment({...opts,birth});
+ return selectClassicalStrategyEvidence(r,{frameIndex:0,activeLayers,candidateId});
+ };
+ const ordered=packet({y:1933,m:9,d:10,hh:22,mm:0},[],'principal:신');
+ const exact=ordered.strategyCandidates[0].foodFormation.wealthSupport.find(w=>w.wealth.participant.actorId==='visible:year'&&w.food.actorId==='hidden:month:신');
+ assert.ok(exact);
+ const feed=exact.exposedKilling.find(f=>f.killing.actorId==='visible:hour');
+ assert.deepEqual(feed.natalInterposition,{claimId:'food-wealth-killing-interposition',wealthBeforeKilling:true,betweenFoodActorIds:['visible:month']});
+ assert.equal(feed.orderingEffect,null);
+ assert.equal(feed.actualDamage,null);
+ const combined=packet({y:1978,m:1,d:15,hh:16,mm:0},['ilun'],'principal:기');
+ const combo=combined.strategyCandidates[0].foodFormation.wealthSupport.flatMap(w=>w.exposedKilling).find(f=>f.hurtingCombinations.length);
+ assert.ok(combo);
+ for(const x of combo.hurtingCombinations){
+ assert.equal(x.hurting.tenGod,'상관');
+ assert.equal(x.claimId,'food-killing-combination-hurting-commentary');
+ assert.deepEqual(x.contactIds,x.hurting.combinationContactIds.filter(id=>combo.killing.combinationContactIds.includes(id)));
+ assert.equal(x.actualKillingRestriction,null);
+ assert.equal(x.actualWealthPreserved,null);
+ }
+ const hot=packet({y:1993,m:6,d:13,hh:8,mm:0},[],'principal:정').strategyCandidates[0];
+ const seasonal=hot.foodFormation.seasonalResource.find(x=>x.owlThreatRouteIds.length);
+ const path=hot.paths.find(p=>p.id===seasonal.pathId);
+ assert.equal(path.ruleId,'food-seasonal-resource-review');
+ assert.deepEqual(seasonal.owlThreatRouteIds,hot.foodFormation.owlThreats.filter(x=>x.owl.actorId===path.roles.helper&&x.food.actorId===path.roles.food).map(x=>x.routeId));
+ assert.equal(seasonal.climateNeed,null);
+ assert.equal(seasonal.actualException,null);
 });

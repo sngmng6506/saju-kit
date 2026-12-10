@@ -486,6 +486,8 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 
 `analyzeClassicalStrategyJudgment`와 `selectClassicalStrategyEvidence`는 `foodFormationSourceAudit`로 식신격 문헌 근거를 제공합니다. 식신격 후보의 `foodFormation`에서 식신생재와 재성 통근, 편인에 대한 정확한 재성 구응, 같은 재성과 투간 칠살의 생 관계, 기존 살인·제살 경로를 조회합니다. 재성 통근의 관찰과 실제 구응·성패·취용은 구분합니다. [식신격 원전 대조](classical-judgment-quality-audit-v1.md#r2-01-식신생재탈식구응과-칠살-대안)
 
+식신생재 경로의 `exposedKilling`에서 원국 재성·식신·칠살의 위치와 같은 칠살을 상대하는 상관의 직접 천간합을 확인할 수 있습니다. `foodFormation.seasonalResource`에는 여름 목일간 인성의 조후 검토와 같은 인성·식신에 해당하는 탈식 참조가 들어갑니다. 배치·합·조후의 실제 효과는 유보합니다. [식신격 배치와 예외 원전 대조](classical-judgment-quality-audit-v1.md#r2-02-식신격의-배치합살존재조후-예외)
+
 아래 preview API는 `saju-kit/service`에서 가져옵니다. 함수마다 명시한 정책과 관례를 전달하며, 출처와 관찰 범위는 각 계약에서 확인할 수 있습니다.
 
 | 기능 | 조회할 수 있는 근거 | 계약 |
