@@ -1,3 +1,4 @@
+import {reviewFormationDecisionFrontier} from '../pattern/formation-decision-frontier.js';
 import {reviewFormationInvariants} from '../pattern/formation-invariants.js';
 import {buildJointObjectives,compareJointObjectives} from '../pattern/formation-joint-compatibility.js';
 import {reviewMangpaiFormation} from '../pattern/formation-mangpai-compatibility.js';
@@ -302,4 +303,16 @@ export function projectFormationInvariantReview(packet,contexts,query){
  const scenarios=projected.map((p,i)=>{if(!p.review)throw Error('invariant joint review missing');return {id:'scenario-'+(i+1),objectives:p.review.objectives,roleConflicts:p.review.roleConflicts};});
  const review=reviewFormationInvariants(d.formula,new Map(d.assumptions.map(x=>[x.routeId,x.effective])),scenarios);
  return structuredClone({...base,selections:scenarios.map((s,i)=>({id:s.id,selection:selections[i]})),review});
+}
+
+export const FORMATION_FRONTIER_REVIEW_VERSION='formation-frontier-review-v1-preview';
+export function projectFormationFrontierReview(packet,contexts,query){
+ const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ if(!object(contexts)||Object.keys(contexts).some(k=>!['bodyReview','work'].includes(k))||!object(query)||query.policy!==FORMATION_FRONTIER_REVIEW_VERSION||Object.keys(query).some(k=>!['policy','candidateId','assumptions','selection'].includes(k))||query.selection!==undefined&&!object(query.selection))throw bad();
+ const d=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
+ const base={version:FORMATION_FRONTIER_REVIEW_VERSION,status:d.status,state:d.state,candidateId:d.candidateId,target:d.target,activeLayers:d.activeLayers,missingLayers:d.missingLayers,completeHour:d.completeHour,assumptions:d.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,limitations:['logical-query-not-empirical-observability','worst-case-depth-at-most-two','joint-exclusion-not-actual-formation-failure','unmodeled-completions-remain-unmodeled','counts-not-probabilities-or-query-costs','first-valid-second-query-not-unique-optimum','bounded-exact-counts-no-partial-counts','fixed-mangpai-role-conflict-separate']};
+ const joint=query.selection===undefined?null:projectFormationJointReview(packet,contexts,{policy:FORMATION_JOINT_REVIEW_VERSION,candidateId:d.candidateId,assumptions:d.assumptions,selection:query.selection});
+ if(!d.formula||!d.certificate.scopeComplete)return structuredClone({...base,selection:null,roleConflicts:[],review:null});
+ const review=reviewFormationDecisionFrontier(d.formula,joint?.review?.objectives??[],new Map(d.assumptions.map(x=>[x.routeId,x.effective])));
+ return structuredClone({...base,selection:query.selection??null,roleConflicts:joint?.review?.roleConflicts??[],review});
 }

@@ -1,3 +1,4 @@
+import {reviewFormationDecisionFrontier} from '../../src/features/pattern/formation-decision-frontier.js';
 import {reviewFormationInvariants} from '../../src/features/pattern/formation-invariants.js';
 import {buildJointObjectives,compareJointObjectives} from '../../src/features/pattern/formation-joint-compatibility.js';
 import {createSelectiveAvailabilityAudit} from './v58-selective-availability.mjs';
@@ -33,6 +34,7 @@ function representativeJointSelection(balance,climate,bodyUse,mangpai){
  const w=mangpai.review?.rows.find(w=>w.coverageState==='all-edges-linked')??mangpai.review?.rows[0];if(w)s.mangpai={workIds:[w.workId]};
  return s;
 }
+const frontierIntegration={rows:0,complete:0,baseline:{states:{},oneSided:0,queries:0,statesEvaluated:0,visits:0},selected:{states:{},oneSided:0,queries:0,statesEvaluated:0,visits:0}};
 const invariantIntegration={rows:0,complete:0,routeRows:0,baselineForced:0,baselineNoFormation:0,selectedRows:0,selectedNonempty:0,selectedEmpty:0,selectedBudget:0,additionalForced:0,unresolvedBudgetRoutes:0,fullyExact:0,visits:0};
 const jointIntegration={rows:0,selected:0,withAllFour:0,states:{},objectiveCounts:{},jointOnlyConflicts:0,minimalConflicts:0,exactAllSubsets:0,budgetLimited:0};
 for(let i=0;i<240;i++){
@@ -62,10 +64,17 @@ for(let i=0;i<240;i++){
  const bu=projectFormationBodyUseReview(p.legacy.legacy,bodyReview,{policy:FORMATION_BODY_USE_REVIEW_VERSION,candidateId:c.candidateId});bodyUseIntegration.rows++;assert.equal(bu.state,q.state);assert.equal(bu.actualUse,null);
  const mp=projectFormationMangpaiReview(p.legacy.legacy,work,{policy:FORMATION_MANGPAI_REVIEW_VERSION,candidateId:c.candidateId});mangpaiIntegration.rows++;assert.equal(mp.state,q.state);assert.equal(mp.actualWork,null);
  jointIntegration.rows++;const selection=representativeJointSelection(balance,climate,bu,mp);
- invariantIntegration.rows++;
+ invariantIntegration.rows++;frontierIntegration.rows++;
  if(q.formula&&q.certificate.scopeComplete){
  const b=Object.keys(selection).length?buildJointObjectives({balance,climate,bodyUse:bu,mangpai:mp},selection):null;
  const ir=reviewFormationInvariants(q.formula,new Map(),b?[{id:'scenario-1',objectives:b.objectives,roleConflicts:b.roleConflicts}]:[]);
+ frontierIntegration.complete++;
+ for(const [kind,os] of [['baseline',[]],['selected',b?.objectives??[]]]){
+ const fr=reviewFormationDecisionFrontier(q.formula,os,new Map()),f=frontierIntegration[kind];f.states[fr.resolution]=(f.states[fr.resolution]??0)+1;f.oneSided+=Number(fr.queries.some(x=>x.onePolarityDecisive));f.queries+=fr.queries.length;f.statesEvaluated+=fr.states;f.visits+=fr.visits;assert.equal(fr.baseline.total,ir.baseline.total);
+ if(kind==='baseline'&&fr.root)assert.equal(fr.root.counts.jointSatisfied,ir.baseline.satisfied);
+ if(kind==='selected'&&fr.root&&ir.scenarios[0]?.formationCount!==null&&ir.scenarios[0])assert.equal(fr.root.counts.jointSatisfied,ir.scenarios[0].formationCount);
+ }
+
  invariantIntegration.complete++;invariantIntegration.routeRows+=ir.routes.length;invariantIntegration.baselineForced+=ir.routes.filter(r=>['required-effective','required-ineffective'].includes(r.baseline.state)).length;
  invariantIntegration.baselineNoFormation+=Number(ir.baseline.satisfied==='0');invariantIntegration.selectedRows+=ir.scenarios.length;invariantIntegration.selectedNonempty+=ir.scenarios.filter(s=>s.state==='nonempty').length;invariantIntegration.selectedEmpty+=ir.excludedEmptyScenarioIds.length;invariantIntegration.selectedBudget+=ir.incompleteScenarioIds.length;invariantIntegration.additionalForced+=ir.routes.filter(r=>r.selectionIntroducedInvariant).length;invariantIntegration.unresolvedBudgetRoutes+=ir.routes.filter(r=>r.commonState==='budget-exceeded').length;invariantIntegration.fullyExact+=Number(ir.complete);invariantIntegration.visits+=ir.visits;
  for(const r of ir.routes){assert.equal(BigInt(r.baseline.effectiveFormationCount)+BigInt(r.baseline.ineffectiveFormationCount),BigInt(ir.baseline.satisfied));if(r.selectionIntroducedInvariant)assert.equal(r.baseline.state,'both-possible');}
@@ -170,3 +179,5 @@ assert.equal(mangpaiIntegration.rows,518);assert.equal(mangpaiIntegration.comple
 assert.equal(jointIntegration.rows,518);assert.ok(jointIntegration.selected<=rd.coveredComplete);assert.equal(Object.values(jointIntegration.states).reduce((a,b)=>a+b,0),jointIntegration.selected);assert.equal(jointIntegration.exactAllSubsets+jointIntegration.budgetLimited,jointIntegration.selected);console.log('V59_JOINT_COMPATIBILITY '+JSON.stringify(jointIntegration));
 
 assert.equal(invariantIntegration.rows,518);assert.equal(invariantIntegration.complete,rd.coveredComplete);assert.equal(invariantIntegration.selectedRows,invariantIntegration.selectedNonempty+invariantIntegration.selectedEmpty+invariantIntegration.selectedBudget);assert.ok(invariantIntegration.baselineForced<=invariantIntegration.routeRows);console.log('V60_FORMATION_INVARIANTS '+JSON.stringify(invariantIntegration));
+
+assert.equal(frontierIntegration.rows,518);assert.equal(frontierIntegration.complete,rd.coveredComplete);for(const k of ['baseline','selected'])assert.equal(Object.values(frontierIntegration[k].states).reduce((a,b)=>a+b,0),rd.coveredComplete);console.log('V60_FORMATION_FRONTIER '+JSON.stringify(frontierIntegration));

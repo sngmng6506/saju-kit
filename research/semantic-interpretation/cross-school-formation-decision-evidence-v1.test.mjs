@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,compactFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION,FORMATION_EXPLANATION_CONTRACT_VERSION,FORMATION_SUPPLY_REVIEW_VERSION,projectFormationSupplyReview,FORMATION_BALANCE_REVIEW_VERSION,projectFormationBalanceReview,FORMATION_CLIMATE_REVIEW_VERSION,projectFormationClimateReview,FORMATION_BODY_USE_REVIEW_VERSION,projectFormationBodyUseReview,analyzeBodyUseReview,BODY_USE_REVIEW_VERSION,BODY_USE_CONVENTION,projectFormationMangpaiReview,FORMATION_MANGPAI_REVIEW_VERSION,analyzeMangpaiWork,MANGPAI_WORK_VERSION,MANGPAI_CONVENTION,FORMATION_JOINT_REVIEW_VERSION,projectFormationJointReview,FORMATION_INVARIANT_REVIEW_VERSION,projectFormationInvariantReview,createFormationExplanationContract,validateFormationExplanationResponse,routeExplanationQuestion,QUESTION_ROUTING_VERSION} from 'saju-kit/service';
+import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,compactFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION,FORMATION_EXPLANATION_CONTRACT_VERSION,FORMATION_SUPPLY_REVIEW_VERSION,projectFormationSupplyReview,FORMATION_BALANCE_REVIEW_VERSION,projectFormationBalanceReview,FORMATION_CLIMATE_REVIEW_VERSION,projectFormationClimateReview,FORMATION_BODY_USE_REVIEW_VERSION,projectFormationBodyUseReview,analyzeBodyUseReview,BODY_USE_REVIEW_VERSION,BODY_USE_CONVENTION,projectFormationMangpaiReview,FORMATION_MANGPAI_REVIEW_VERSION,analyzeMangpaiWork,MANGPAI_WORK_VERSION,MANGPAI_CONVENTION,FORMATION_JOINT_REVIEW_VERSION,projectFormationJointReview,FORMATION_INVARIANT_REVIEW_VERSION,projectFormationInvariantReview,FORMATION_FRONTIER_REVIEW_VERSION,projectFormationFrontierReview,createFormationExplanationContract,validateFormationExplanationResponse,routeExplanationQuestion,QUESTION_ROUTING_VERSION} from 'saju-kit/service';
 import {minimalFormationConditions} from '../../src/features/pattern/minimal-formation-conditions.js';
 import {evaluateConditionalFormation} from '../../src/features/pattern/conditional-formation.js';
 function checkCompact(q){
@@ -119,6 +119,13 @@ test('confirmed question topics preserve candidate decision and separate method 
  const selection=representativeJointSelection(balance,climate,bu,mp);
  const ir=projectFormationInvariantReview(p,{bodyReview:body,work},{policy:FORMATION_INVARIANT_REVIEW_VERSION,candidateId:id,selections:Object.keys(selection).length?[selection]:[]});
  assert.equal(ir.state,dec.state);assert.equal(ir.actualFormation,null);
+ const fr=projectFormationFrontierReview(p,{bodyReview:body,work},{policy:FORMATION_FRONTIER_REVIEW_VERSION,candidateId:id,...(Object.keys(selection).length?{selection}:{})});
+ assert.equal(fr.state,dec.state);assert.equal(fr.actualFormation,null);
+ if(!dec.formula||!dec.certificate.scopeComplete)assert.equal(fr.review,null);else{
+ assert.equal(fr.review.baseline.total,supply.review.comparison.scenarios[0].counts.total);
+ if(fr.review.root){const counts=fr.review.root.counts;assert.equal(BigInt(counts.jointSatisfied)+BigInt(counts.formationWithoutObjectives)+BigInt(counts.formationBlocked)+BigInt(counts.formationUnmodeled),BigInt(counts.total));}
+ assert.ok(fr.review.queries.every(q=>dec.formula.variables.includes(q.routeId)&&q.actualEffect===null));
+ }
  if(!dec.formula||!dec.certificate.scopeComplete)assert.equal(ir.review,null);else{
  assert.deepEqual(ir.review.routes.map(r=>r.routeId),dec.formula.variables);
  assert.equal(ir.review.baseline.total,supply.review.comparison.scenarios[0].counts.total);
