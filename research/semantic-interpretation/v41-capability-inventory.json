@@ -375,6 +375,7 @@
         "FLOW_SYNTHESIS_VERSION",
         "FLOW_TRANSIT_VERSION",
         "FOCUSED_EXPLANATION_VERSION",
+        "FORMATION_DECISION_COMPACT_VERSION",
         "FORMATION_DECISION_EVIDENCE_VERSION",
         "FUNCTIONAL_PATTERNS_VERSION",
         "GEUNMYOHWASIL_TEACHING_AGE_SCHEME",
@@ -585,6 +586,7 @@
         "analyzeZipingTransitPattern",
         "bindCrossSchoolActor",
         "buildExplanationCoverage",
+        "compactFormationDecisionEvidence",
         "comprehensiveTopics",
         "createExplanationContract",
         "createExplanationSession",
@@ -1580,7 +1582,8 @@
       "label": "명시적 효력 가정의 최소 성패구응 판단 조건",
       "entrypoint": "./service",
       "apis": [
-        "projectFormationDecisionEvidence"
+        "projectFormationDecisionEvidence",
+        "compactFormationDecisionEvidence"
       ],
       "inputScope": "selected-v4-evidence-packet-and-candidate",
       "integration": "separate",
@@ -1752,7 +1755,8 @@
       "analyzeSelectiveRoleJudgment",
       "selectSelectiveRoleEvidence",
       "projectHiddenEndpointEvidence",
-      "projectFormationDecisionEvidence"
+      "projectFormationDecisionEvidence",
+      "compactFormationDecisionEvidence"
     ],
     "orchestration": [
       "routeExplanationQuestion",

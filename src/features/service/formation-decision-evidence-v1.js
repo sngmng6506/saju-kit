@@ -47,3 +47,26 @@ export function projectFormationDecisionEvidence(packet,query){
  for(const a of rows)if(!routeEvidence.has(a.routeId))routeEvidence.set(a.routeId,{...index.review(a.routeId),observations:null});
  return structuredClone({...base,state:evaluation.state,formula,evaluation,certificate,interaction,critical,alternative,routeEvidence:[...routeEvidence.values()]});
 }
+
+// LLM-facing projection: preserve the logical decision and observation truth,
+// store each route condition once and keep source/edge identities for drill-down.
+export const FORMATION_DECISION_COMPACT_VERSION='formation-decision-compact-v1-preview';
+export function compactFormationDecisionEvidence(view){
+ if(view?.version!==FORMATION_DECISION_EVIDENCE_VERSION||!Array.isArray(view.routeEvidence)||!Array.isArray(view.critical)||!Array.isArray(view.alternative))throw new SajuError('formation-decision-compact-input','기존 성패구응 판단 근거 조회 결과를 입력해 주세요.');
+ const {status,state,target,activeLayers,missingLayers,completeHour,candidateId,assumptions,commandVariantId,formula,evaluation,certificate,interaction,critical,alternative,routeEvidence,limitations}=view;
+ const routes=routeEvidence.map(r=>{
+ const conditions=new Map();
+ const add=c=>{
+ const prior=conditions.get(c.condition);
+ if(prior&&JSON.stringify(prior)!==JSON.stringify(c))throw Error('compact condition evidence mismatch');
+ conditions.set(c.condition,c);
+ };
+ for(const c of r.observations??[])add(c);
+ const sources=r.sources.map(s=>{
+ for(const c of s.conditions)add(c);
+ return {type:s.type,ruleId:s.ruleId,witnessId:s.witnessId,alternativeId:s.alternativeId,state:s.state,grounded:s.grounded,conditionIds:s.conditions.map(c=>c.condition),edges:s.edges.map(e=>({edgeId:e.edgeId,kind:e.kind,fromActorId:e.fromActorId,toActorId:e.toActorId,state:e.state})),actualEffect:null};
+ });
+ return {routeId:r.routeId,kind:r.kind,ruleId:r.ruleId,roles:r.roles,grounded:r.grounded,threatRouteIds:r.threatRouteIds,conditionalTargetObserved:r.conditionalTargetObserved,conditionalCommandVariantIds:r.conditionalCommandVariantIds,sources,conditions:[...conditions.values()],frontierObservationConditionIds:r.observations===null?null:r.observations.map(c=>c.condition),actualEffect:null};
+ });
+ return structuredClone({version:FORMATION_DECISION_COMPACT_VERSION,sourceVersion:FORMATION_DECISION_EVIDENCE_VERSION,status,state,target,activeLayers,missingLayers,completeHour,candidateId,assumptions,commandVariantId,formula,evaluation,certificate,interaction,critical,alternative,routeEvidence:routes,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,limitations});
+}

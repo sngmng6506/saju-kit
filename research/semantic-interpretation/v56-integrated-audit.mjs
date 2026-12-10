@@ -6,9 +6,9 @@ import {createAbstentionAudit} from './v57-abstention-audit.mjs';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {getSaju} from '../../src/core/calendar.js';
-import {analyzeSelectiveRoleJudgment,selectSelectiveRoleEvidence,SELECTIVE_ROLE_JUDGMENT_VERSION,projectHiddenEndpointEvidence,projectFormationDecisionEvidence} from 'saju-kit/service';
+import {analyzeSelectiveRoleJudgment,selectSelectiveRoleEvidence,SELECTIVE_ROLE_JUDGMENT_VERSION,projectHiddenEndpointEvidence,projectFormationDecisionEvidence,compactFormationDecisionEvidence} from 'saju-kit/service';
 const abstention=createAbstentionAudit(),conditionAudit=createClassicalConditionAudit(),hiddenEndpointAudit=createHiddenEndpointAudit(),hiddenSourceCommandAudit=createHiddenSourceCommandAudit(),formationAudit=createConditionalFormationAudit();
-let decisionCurrentRows=0,decisionCritical=0,decisionAlternative=0,decisionBytes=0;
+let decisionCurrentRows=0,decisionCritical=0,decisionAlternative=0,decisionBytes=0,compactDecisionBytes=0,compactSmallerRows=0;
 let viewNovel=0,viewCurrentNovel=0,viewEndpoint=0,viewBytes=0,viewCurrentBytes=0,sourceNovel=0,sourceCurrentNovel=0,sourceRows=0,combinedBytes=0,combinedCurrentBytes=0,sourceAllExact=0,sourceDisagreement=0;
 const c={charts:0,scenarios:0,originalWitnesses:0,originalGrounded:0,projectionAlternatives:0,contexts:0,chartsWithContexts:0,byMotif:{},uniqueContexts:0,linkedContexts:0,candidateLinks:0,nativeMembership:0,routeRefs:0,operationEdgeRefs:0,sharedRootRefs:0,purposeRefs:0,sharedSupplyContexts:0,nonmonotoneConditions:0,matchedChanges:0,newContexts:0,fullBytes:0,currentPacketBytes:0,analysisTimes:[],packetTimes:[]};
 for(let i=0;i<240;i++){
@@ -28,7 +28,7 @@ for(let i=0;i<240;i++){
  formationRows.push({packet:p.legacy.legacy,hidden:combined,current:j===f.scenarios.length-1});
  if(j===f.scenarios.length-1)for(const c of p.legacy.legacy.candidateReviews){
  const q=projectFormationDecisionEvidence(p.legacy.legacy,{candidateId:c.candidateId});
- assert.deepEqual(q.assumptions,[]);assert.equal(q.actualFormation,null);decisionCurrentRows++;decisionCritical+=q.critical.length;decisionAlternative+=q.alternative.length;decisionBytes+=Buffer.byteLength(JSON.stringify(q));
+ assert.deepEqual(q.assumptions,[]);assert.equal(q.actualFormation,null);decisionCurrentRows++;decisionCritical+=q.critical.length;decisionAlternative+=q.alternative.length;const v=compactFormationDecisionEvidence(q);for(const k of ['state','formula','evaluation','certificate','critical','alternative','interaction','assumptions','actualFormation'])assert.deepEqual(v[k],q[k]);const full=Buffer.byteLength(JSON.stringify(q)),small=Buffer.byteLength(JSON.stringify(v));decisionBytes+=full;compactDecisionBytes+=small;compactSmallerRows+=Number(small<full);
  }
  const n=combined.candidates.reduce((a,c)=>a+c.sourceCommand.contexts.length,0);
  sourceNovel+=n;sourceRows+=combined.candidates.reduce((a,c)=>a+c.sourceCommand.hiddenSourceWitnesses,0);
@@ -87,4 +87,4 @@ console.log('V57_MINIMAL_FORMATION '+JSON.stringify({all:formation.all.certifica
 assert.equal(formation.frontier.charts,240);for(const scope of ['all','current'])for(const kind of ['baseline','target','command']){const x=formation.frontier[scope][kind];assert.equal(x.rows,formation[scope].certificates[kind].rows);assert.equal(x.literals,x.positiveLiterals+x.negativeLiterals);assert.equal(x.literals,x.literalWithObservation+x.unobservedOnly);assert.equal(Object.values(x.byEvidence).reduce((a,n)=>a+n,0),x.literals);for(const p of Object.values(x.byCondition))assert.equal(p.rows,p.observedTrue+p.observedFalse+p.unresolved);}
 console.log('V57_DECISION_FRONTIER '+JSON.stringify(formation.frontier));
 
-assert.equal(decisionCurrentRows,518);console.log('V57_FORMATION_DECISION_SERVICE '+JSON.stringify({decisionCurrentRows,decisionCritical,decisionAlternative,decisionBytes}));
+assert.equal(decisionCurrentRows,518);console.log('V57_FORMATION_DECISION_SERVICE '+JSON.stringify({decisionCurrentRows,decisionCritical,decisionAlternative,decisionBytes,compactDecisionBytes,compactSmallerRows,compactReduction:1-compactDecisionBytes/decisionBytes}));
