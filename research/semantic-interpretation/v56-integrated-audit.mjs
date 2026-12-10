@@ -1,3 +1,4 @@
+import {createConditionalFormationAudit} from './v57-conditional-formation.mjs';
 import {createHiddenSourceCommandAudit} from './v57-hidden-source-command.mjs';
 import {createHiddenEndpointAudit} from './v57-hidden-endpoint-conditions.mjs';
 import {createClassicalConditionAudit} from './v57-classical-condition-observations.mjs';
@@ -6,7 +7,7 @@ import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {getSaju} from '../../src/core/calendar.js';
 import {analyzeSelectiveRoleJudgment,selectSelectiveRoleEvidence,SELECTIVE_ROLE_JUDGMENT_VERSION,projectHiddenEndpointEvidence} from 'saju-kit/service';
-const abstention=createAbstentionAudit(),conditionAudit=createClassicalConditionAudit(),hiddenEndpointAudit=createHiddenEndpointAudit(),hiddenSourceCommandAudit=createHiddenSourceCommandAudit();
+const abstention=createAbstentionAudit(),conditionAudit=createClassicalConditionAudit(),hiddenEndpointAudit=createHiddenEndpointAudit(),hiddenSourceCommandAudit=createHiddenSourceCommandAudit(),formationAudit=createConditionalFormationAudit();
 let viewNovel=0,viewCurrentNovel=0,viewEndpoint=0,viewBytes=0,viewCurrentBytes=0,sourceNovel=0,sourceCurrentNovel=0,sourceRows=0,combinedBytes=0,combinedCurrentBytes=0,sourceAllExact=0,sourceDisagreement=0;
 const c={charts:0,scenarios:0,originalWitnesses:0,originalGrounded:0,projectionAlternatives:0,contexts:0,chartsWithContexts:0,byMotif:{},uniqueContexts:0,linkedContexts:0,candidateLinks:0,nativeMembership:0,routeRefs:0,operationEdgeRefs:0,sharedRootRefs:0,purposeRefs:0,sharedSupplyContexts:0,nonmonotoneConditions:0,matchedChanges:0,newContexts:0,fullBytes:0,currentPacketBytes:0,analysisTimes:[],packetTimes:[]};
 for(let i=0;i<240;i++){
@@ -14,6 +15,7 @@ for(let i=0;i<240;i++){
  for(let shift=0;;shift++){try{getSaju(birth);break;}catch(e){if(!['time-required','clock-policy-open'].includes(e.code)||shift>=2)throw e;birth={...birth,d:birth.d+1};}}
  const start=performance.now(),r=analyzeSelectiveRoleJudgment({birth,birthBasis:'verified-chart',gender:i%2?'여':'남',targets:[{y:2025+i%4,m:1+(i*5)%12,d:3+(i*7)%25,hh:9,mm:17,timeBasis:'UTC+09:00'}],transitLayers:['daeun','seun','wolun','ilun'],policy:SELECTIVE_ROLE_JUDGMENT_VERSION});c.analysisTimes.push(performance.now()-start);c.fullBytes+=Buffer.byteLength(JSON.stringify(r));
  abstention.observeChart(r);conditionAudit.observeChart(r);hiddenEndpointAudit.observeChart(r);hiddenSourceCommandAudit.observeChart(r);
+ const formationRows=[];
  const f=r.frames[0],tr=r.transit.frames[0];if(tr.dependencies.length)c.chartsWithContexts++;c.uniqueContexts+=tr.dependencies.length;
  for(const d of tr.dependencies)for(const x of [...Object.values(d.restricted),...Object.values(d.preserved),d.distinctPreservedRoot])if(x.nonmonotone)c.nonmonotoneConditions++;
  for(const x of tr.layerComparisons){c.newContexts+=x.newContextIds.length;c.matchedChanges+=x.matched.filter(m=>!['unchanged-covered-context','scope-incomplete'].includes(m.preserved.state)).length;}
@@ -22,6 +24,7 @@ for(let i=0;i<240;i++){
  if(j===f.scenarios.length-1)c.currentPacketBytes+=Buffer.byteLength(JSON.stringify(p));
  const view=projectHiddenEndpointEvidence(p.legacy.legacy);const novel=view.candidates.reduce((n,c)=>n+c.contexts.length,0);viewNovel+=novel;viewEndpoint+=view.candidates.reduce((n,c)=>n+c.hiddenEndpointWitnesses,0);viewBytes+=Buffer.byteLength(JSON.stringify(view));if(j===f.scenarios.length-1){viewCurrentNovel+=novel;viewCurrentBytes+=Buffer.byteLength(JSON.stringify(view));}
  const combined=projectHiddenEndpointEvidence(p.legacy.legacy,{includeSourceCommand:true});
+ formationRows.push({packet:p.legacy.legacy,hidden:combined,current:j===f.scenarios.length-1});
  const n=combined.candidates.reduce((a,c)=>a+c.sourceCommand.contexts.length,0);
  sourceNovel+=n;sourceRows+=combined.candidates.reduce((a,c)=>a+c.sourceCommand.hiddenSourceWitnesses,0);
  combinedBytes+=Buffer.byteLength(JSON.stringify(combined));
@@ -36,6 +39,7 @@ for(let i=0;i<240;i++){
  for(const x of p.links){if(x.candidates.length)c.linkedContexts++;for(const l of x.candidates){c.candidateLinks++;if(l.nativeMembership)c.nativeMembership++;c.routeRefs+=l.routes.length;c.purposeRefs+=l.purposeRefs.length;for(const rr of l.routes){c.operationEdgeRefs+=rr.operationEdgeIds.length;c.sharedRootRefs+=rr.sharedExposedRootIds.length;}assert.equal(l.actualFormation,null);}}
  assert.equal(p.actualOutcome,null);
  }
+ formationAudit.observeChart(formationRows);
  c.charts++;
 }
 assert.equal(c.charts,240);assert.equal(c.scenarios,3528);assert.equal(c.originalWitnesses,23654);assert.equal(c.originalGrounded,8508);assert.equal(c.projectionAlternatives,10181);assert.ok(c.contexts>0);
@@ -68,3 +72,6 @@ assert.equal(hiddenSourceSummary.charts,240);assert.equal(hiddenSourceSummary.al
 console.log('V57_HIDDEN_SOURCE_COMMAND '+JSON.stringify(hiddenSourceSummary));
 
 assert.equal(sourceNovel,305);assert.equal(sourceCurrentNovel,17);assert.equal(sourceRows,3922);assert.equal(sourceNovel,hiddenSourceSummary.all.novel);assert.equal(sourceCurrentNovel,hiddenSourceSummary.current.novel);console.log('V57_COMBINED_HIDDEN_VIEW '+JSON.stringify({sourceNovel,sourceCurrentNovel,sourceRows,combinedBytes,combinedCurrentBytes,sourceAllExact,sourceDisagreement,combinedNovel:sourceNovel+viewNovel}));
+
+const formation=formationAudit.summary();assert.equal(formation.charts,240);assert.equal(formation.all.candidates,7728);assert.equal(formation.all.covered,6080);assert.equal(formation.all.groundedThreats,3122);assert.equal(formation.all.groundedThreatsWithoutGroundedRescue,2316);for(const b of [formation.all,formation.current]){assert.equal(Object.values(b.baseline).reduce((a,n)=>a+n,0),b.covered);assert.equal(Object.values(b.targetTransitions).reduce((a,n)=>a+n,0),b.covered);assert.equal(Object.values(b.commandTransitions).reduce((a,n)=>a+n,0),b.commandVariants);}
+console.log('V57_CONDITIONAL_FORMATION '+JSON.stringify(formation));
