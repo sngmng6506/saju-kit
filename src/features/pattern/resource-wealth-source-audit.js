@@ -2,6 +2,22 @@ const facsimile = 'https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11
 const printedCommentary = 'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yin-shou';
 const collatedText = 'https://www.donglishuzhai.net/chapter/3748.html';
 const xuCommentary = 'https://nangwol.com/post/2673';
+const xuPrintedCommentary = 'https://dao.time.actor/ziping-zhenquan-pingzhu/juan-4';
+const outputSources = [facsimile + '#page=73', printedCommentary];
+
+export const resourceOutputSourceAudit = {
+  schoolAgreement: 'not-audited',
+  claims: [
+    {id: 'R01-strong-day-vigorous-resource-output-release', evidenceGrade: 'A', editionStatus: 'concordant',
+      objectiveId: 'drain-resource-supported-strong-day',
+      claim: 'The text describes using output to release excess when the day master is strong and resource is vigorous.',
+      sources: outputSources},
+    {id: 'R01-weak-day-light-resource-repeated-output', evidenceGrade: 'A', editionStatus: 'concordant',
+      objectiveId: 'drain-burdens-weak-day',
+      claim: 'The text describes a burdensome situation with light resource, a weak day master and repeated output in use.',
+      sources: outputSources},
+  ],
+};
 
 export const resourceWealthSourceAudit = {
   schoolAgreement: 'not-audited',
@@ -13,13 +29,16 @@ export const resourceWealthSourceAudit = {
       claim: 'Light resource, heavy wealth and no peer rescue describe the resource injury context.',
       sources: [facsimile + '#page=74', printedCommentary]},
     {id: 'R02-wealth-root-depth', evidenceGrade: 'B', editionStatus: 'variant-unresolved',
-      claim: 'The witnesses differ on whether a deep root is required in the wealth-moderation context.',
+      claim: 'The moderation readings differ on requiring deep rooting. The quoted phrase leaves the rooted actor implicit.',
       sources: [facsimile + '#page=28', facsimile + '#page=74', printedCommentary, collatedText],
       readings: [
-        {source: facsimile + '#page=74', text: '不要根深', interpretation: 'deep-root-not-required'},
-        {source: printedCommentary, text: '只要根深', interpretation: 'deep-root-condition-stated'},
-        {source: facsimile + '#page=28', text: '財透根輕', interpretation: 'light-wealth-root-in-formation-context'},
+        {source: facsimile + '#page=74', text: '不要根深', subject: 'implicit', interpretation: 'deep-root-not-required'},
+        {source: printedCommentary, text: '只要根深', subject: 'implicit', interpretation: 'deep-root-condition-stated'},
+        {source: facsimile + '#page=28', text: '財透根輕', subject: 'wealth', interpretation: 'light-wealth-root-in-formation-context'},
       ]},
+    {id: 'R02-deep-resource-root-commentary', evidenceGrade: 'C', editionStatus: 'not-applicable',
+      claim: 'Xu Lewu reads the deep root in the moderation passage as the root of resource.',
+      sources: [xuPrintedCommentary]},
     {id: 'R02-weak-day-premise', evidenceGrade: 'D', editionStatus: 'not-applicable',
       claim: 'The engine uses weak day strength as a conditional context for resource injury.',
       sources: [facsimile + '#page=74', printedCommentary]},

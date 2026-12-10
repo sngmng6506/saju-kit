@@ -1,7 +1,7 @@
 import {analyzeConditionalJudgmentV4,CONDITIONAL_JUDGMENT_V4_VERSION} from './conditional-judgment-v4.js';
 import {elementRelation} from '../../core/elements.js';
 import {SajuError} from '../../core/error.js';
-import {resourceOutputCombinationSourceAudit,resourceWealthSourceAudit} from '../pattern/resource-wealth-source-audit.js';
+import {resourceOutputCombinationSourceAudit,resourceOutputSourceAudit,resourceWealthSourceAudit} from '../pattern/resource-wealth-source-audit.js';
 export const RESOURCE_CONDITIONAL_JUDGMENT_VERSION='resource-conditional-judgment-v1-preview';
 const key=JSON.stringify,unique=xs=>[...new Set(xs)];
 const source='https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yin-shou';
@@ -53,13 +53,18 @@ export function analyzeResourceConditionalJudgment(input){
  const threat=c.threats.find(t=>t.threatRouteId===r.id);
  if(!threat)throw Error('resource conditional exact threat missing');
  const participants=unique([wealthId,resourceId,'visible:day']).map(read);
- const wealth=participants[0];
+ const [wealth,resource]=participants;
  const sourceObservations={
   exposedWealth:{claimId:'R02-wealth-exposed',actorId:wealthId,observed:wealth.layer==='visible'},
   wealthRootDepth:{
    claimId:'R02-wealth-root-depth',actorId:wealthId,state:'unresolved',editionStatus:'variant-unresolved',
    unclashedSubstantialRootObserved:profiles.get(wealthId)?.axes.anySubstantial??null,
    unclashedSubstantialRootIds:wealth.rootIds,
+  },
+  resourceRootContext:{
+   claimId:'R02-deep-resource-root-commentary',actorId:resourceId,state:'unresolved',
+   unclashedSubstantialRootObserved:profiles.get(resourceId)?.axes.anySubstantial??null,
+   unclashedSubstantialRootIds:resource.rootIds,
   },
  };
  return {id:key(['wealth',wealthId,resourceId]),kind:'wealth',roles:{wealth:wealthId,resource:resourceId,day:'visible:day'},edges:[edge(wealthId,resourceId,'control')],participants,originalRouteId:r.id,originalGrounded:r.grounded,groundedRescueRouteIds:threat.groundedRescueRouteIds,branches:resourceInterpretationBranches('wealth',direction,s.completeScope),sourceObservations,actualEffect:null};
@@ -85,9 +90,14 @@ export function analyzeResourceConditionalJudgment(input){
  actions.push({id:key(['output',resourceId,'visible:day',a.id]),kind:'output',roles:{resource:resourceId,day:'visible:day',output:a.id},edges:[edge(resourceId,'visible:day','generate'),edge('visible:day',a.id,'generate')],participants,outputCombinationSourceObservation,originalRouteId:null,originalGrounded:null,groundedRescueRouteIds:[],branches:resourceInterpretationBranches('output',direction,s.completeScope),actualEffect:null});
  }
  if(new Set(actions.map(a=>a.id)).size!==actions.length)throw Error('resource conditional duplicate action');
- return {candidateId:c.candidateId,actions,actualFormation:null,actualDamage:null,actualUsefulElement:null};
+ const outputActorIds=unique(actions.filter(a=>a.kind==='output').map(a=>a.roles.output));
+ const outputPathActorIds={
+  natal:outputActorIds.filter(id=>actors.get(id).scope==='natal'),
+  transit:outputActorIds.filter(id=>actors.get(id).scope==='transit'),
+ };
+ return {candidateId:c.candidateId,actions,outputPathActorIds,actualFormation:null,actualDamage:null,actualUsefulElement:null};
  });
  return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
  }),actualOutcome:null}));
- return {version:RESOURCE_CONDITIONAL_JUDGMENT_VERSION,status:base.status,completeHour:base.completeHour,base,source,resourceWealthSourceAudit:structuredClone(resourceWealthSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(resourceOutputCombinationSourceAudit),natalDirection:direction,frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['ordinary-chart-natal-direction-hypothesis-not-transit-strength','same-action-two-conditional-readings-not-two-votes','resource-magnitude-unresolved','literal-output-path-not-grounded-efficacy','original-threat-and-rescue-preserved','fixed-natal-anchors','no-final-useful-element']};
+ return {version:RESOURCE_CONDITIONAL_JUDGMENT_VERSION,status:base.status,completeHour:base.completeHour,base,source,resourceWealthSourceAudit:structuredClone(resourceWealthSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(resourceOutputCombinationSourceAudit),resourceOutputSourceAudit:structuredClone(resourceOutputSourceAudit),natalDirection:direction,frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['ordinary-chart-natal-direction-hypothesis-not-transit-strength','same-action-two-conditional-readings-not-two-votes','resource-magnitude-unresolved','literal-output-path-not-grounded-efficacy','original-threat-and-rescue-preserved','fixed-natal-anchors','no-final-useful-element']};
 }
