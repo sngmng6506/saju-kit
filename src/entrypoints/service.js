@@ -236,3 +236,5 @@ export {SELECTIVE_ROLE_TRANSIT_CHANGE_VERSION,analyzeSelectiveRoleTransitChanges
 export {SELECTIVE_ROLE_JUDGMENT_VERSION,analyzeSelectiveRoleJudgment,selectSelectiveRoleEvidence} from '../features/service/selective-role-judgment-v1.js';
 
 export {HIDDEN_ENDPOINT_EVIDENCE_VERSION,projectHiddenEndpointEvidence} from '../features/service/hidden-endpoint-evidence-v1.js';
+
+export {FORMATION_DECISION_EVIDENCE_VERSION,projectFormationDecisionEvidence} from '../features/service/formation-decision-evidence-v1.js';

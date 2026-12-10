@@ -375,6 +375,7 @@
         "FLOW_SYNTHESIS_VERSION",
         "FLOW_TRANSIT_VERSION",
         "FOCUSED_EXPLANATION_VERSION",
+        "FORMATION_DECISION_EVIDENCE_VERSION",
         "FUNCTIONAL_PATTERNS_VERSION",
         "GEUNMYOHWASIL_TEACHING_AGE_SCHEME",
         "GEUNMYOHWASIL_VERSION",
@@ -629,6 +630,7 @@
         "prepareInterpretation",
         "projectBodyUse",
         "projectBodyUseReview",
+        "projectFormationDecisionEvidence",
         "projectGeunmyohwasil",
         "projectHiddenEndpointEvidence",
         "projectImageryComposition",
@@ -1572,6 +1574,17 @@
       "inputScope": "selected-v4-evidence-packet",
       "integration": "separate",
       "limit": "rooted visible-to-month-hidden target contexts only; no effective access or rescue"
+    },
+    {
+      "id": "formation-decision-evidence",
+      "label": "명시적 효력 가정의 최소 성패구응 판단 조건",
+      "entrypoint": "./service",
+      "apis": [
+        "projectFormationDecisionEvidence"
+      ],
+      "inputScope": "selected-v4-evidence-packet-and-candidate",
+      "integration": "separate",
+      "limit": "hypothetical enumerated model, no effective selection or joint feasibility"
     }
   ],
   "serviceFunctionGroups": {
@@ -1738,7 +1751,8 @@
       "analyzeSelectiveRoleTransitChanges",
       "analyzeSelectiveRoleJudgment",
       "selectSelectiveRoleEvidence",
-      "projectHiddenEndpointEvidence"
+      "projectHiddenEndpointEvidence",
+      "projectFormationDecisionEvidence"
     ],
     "orchestration": [
       "routeExplanationQuestion",
