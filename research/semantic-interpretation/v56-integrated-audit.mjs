@@ -1,3 +1,4 @@
+import {createObjectiveInformationAudit} from './v62-objective-information-audit.mjs';
 import {createLayerComparisonAudit} from './v62-layer-comparison-audit.mjs';
 import {createRepresentativeCaseAudit} from './v62-representative-case-audit.mjs';
 import {buildFormationExplanationBrief} from '../../src/features/pattern/formation-explanation-brief.js';
@@ -39,7 +40,7 @@ function representativeJointSelection(balance,climate,bodyUse,mangpai){
  const w=mangpai.review?.rows.find(w=>w.coverageState==='all-edges-linked')??mangpai.review?.rows[0];if(w)s.mangpai={workIds:[w.workId]};
  return s;
 }
-const representativeCaseAudit=createRepresentativeCaseAudit(),layerAudit=createLayerComparisonAudit();
+const representativeCaseAudit=createRepresentativeCaseAudit(),layerAudit=createLayerComparisonAudit(),objectiveInformationAudit=createObjectiveInformationAudit();
 const briefIntegration={rows:0,complete:0,routes:0,detailed:0,omitted:0,unavailable:0,requiredReferences:0,briefBytes:0,aggregateBytes:0,smaller:0};
 const priorityIntegration={rows:0,complete:0,routes:0,groups:{},reasons:{},oppositeObjectiveLiteral:0,contactRoutes:0,conflictSets:0};
 const sharedEvidenceIntegration={rows:0,complete:0,lossless:0,compressed:0,rawBytes:0,encodedBytes:0,sharedIds:0,sharedRouteIds:0,sharedPhysicalRootIds:0,exactDirectedLinks:0,aliasedIds:0};
@@ -93,6 +94,7 @@ for(let i=0;i<240;i++){
  }
 
  const packet=p.legacy.legacy,candidate=packet.canonicalCandidates.find(x=>x.candidateId===c.candidateId),interaction=packet.interactionCandidates.find(x=>x.candidateId===c.candidateId),joint=b?compareJointObjectives(q.formula,b.objectives,new Map(),b.roleConflicts):null,pr=reviewFormationPriorities(q,candidate,interaction,ir,frontiers.baseline,b?frontiers.selected:null,joint);
+ if(joint)objectiveInformationAudit.observe(joint,i,c.candidateId);
  const brief=buildFormationExplanationBrief(q,pr,{candidate,actors:packet.legacy.legacy.legacy.evidence.actors,natalActors:packet.legacy.legacy.legacy.evidence.natalActors,hidden:packet.legacy.hidden,anchorIds:c.anchorIds,supply:supply.review,joint,nativeFrontier:frontiers.baseline,selectedFrontier:b?frontiers.selected:null,selection:b?selection:null});
  representativeCaseAudit.observe({chartIndex:i,packet,review:c,decision:q,brief,priority:pr,supply,pillars:getSaju(birth).pillars});
  const bi=briefIntegration;bi.complete++;bi.routes+=brief.coverage.totalRoutes;bi.detailed+=brief.coverage.detailedRoutes;bi.omitted+=brief.coverage.omittedDetailRoutes;bi.unavailable+=brief.coverage.unavailableDetailRoutes;bi.requiredReferences+=brief.references.filter(x=>x.required).length;
@@ -223,3 +225,5 @@ for(const e of caseAudit.examples)console.log('V62_CASE_EXAMPLE '+JSON.stringify
 assert.equal(caseAudit.summary.knownDayAbsent,0);assert.equal(caseAudit.summary.knownMonthActorsOmitted,0);assert.equal(caseAudit.summary.knownNatalActorsOmitted,0);assert.equal(caseAudit.summary.anchorActorsOmitted,0);assert.equal(caseAudit.summary.positiveObservationDetailOmitted,0);
 
 console.log('V62_LAYER_COMPARISON '+JSON.stringify(layerAudit.finish()));
+
+const objectiveInfo=objectiveInformationAudit.finish();assert.equal(objectiveInfo.rows,jointIntegration.selected);assert.equal(objectiveInfo.fullJointNonempty,jointIntegration.states['jointly-possible']??0);assert.equal(Object.values(objectiveInfo.conflictsBySize).reduce((a,b)=>a+b,0),jointIntegration.minimalConflicts);console.log('V62_OBJECTIVE_INFORMATION '+JSON.stringify(objectiveInfo));

@@ -43,6 +43,7 @@ on:
       - 'src/features/service/formation-explanation-session-v1.js'
       - 'src/features/pattern/formation-layer-comparison.js'
       - 'research/semantic-interpretation/v62-layer-comparison-audit.mjs'
+      - 'research/semantic-interpretation/v62-objective-information-audit.mjs'
       - '.github/workflows/v51-conditional-audit.yml'
   workflow_dispatch:
 permissions:
