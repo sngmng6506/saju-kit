@@ -35,6 +35,8 @@ on:
       - 'research/semantic-interpretation/v57-decision-frontier.mjs'
       - 'research/semantic-interpretation/v57-decision-frontier.test.mjs'
       - 'research/semantic-interpretation/v58-*.mjs'
+      - 'research/semantic-interpretation/v61-brief-service-replay.mjs'
+      - 'src/features/pattern/formation-explanation-brief.js'
       - '.github/workflows/v51-conditional-audit.yml'
   workflow_dispatch:
 permissions:
@@ -49,6 +51,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test research/semantic-interpretation/v57-*.test.mjs research/semantic-interpretation/v58-*.test.mjs
+      - run: node research/semantic-interpretation/v61-brief-service-replay.mjs
       - run: node research/semantic-interpretation/v51-conditional-audit.mjs
 
       - run: node research/semantic-interpretation/v52-action-audit.mjs

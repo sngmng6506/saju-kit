@@ -22,3 +22,15 @@ test('detail cap never removes native clauses, required references or route iden
 test('incomplete scope preserves limitation only',()=>{
  const {d,p,context}=fixture(false),a=buildFormationExplanationBrief(d,p,context);assert.equal(a.analysis,null);assert.equal(a.summary.state,'scope-incomplete');assert.ok(a.references.every(r=>r.kind==='limitation'));assert.throws(()=>buildFormationExplanationBrief(d,p,context,{maxDetailRoutes:33}));
 });
+
+test('opposing predicate observations retain mandatory source reference at zero detail',()=>{
+ const {d,p,context}=fixture();
+ const condition={condition:'resource-rooted',observation:{truth:false,reason:'fixture'},actualCondition:null};
+ d.routeEvidence[0].sources=[{type:'original',ruleId:'s',witnessId:'w',alternativeId:null,conditions:[condition],edges:[]}];
+ d.routeEvidence[0].observations=[condition];
+ const a=buildFormationExplanationBrief(d,p,context,{maxDetailRoutes:0}),row=a.analysis.routes.find(r=>r.routeId==='s');
+ assert.equal(row.detail,null);assert.equal(a.coverage.opposingObservationCount,1);
+ assert.deepEqual(row.opposedObservations,[{...condition,sources:[{type:'original',ruleId:'s',witnessId:'w',alternativeId:null}]}]);
+ const ref=a.references.find(x=>x.id==='O'+row.ref.slice(1));assert.equal(ref.required,true);assert.equal(ref.kind,'structural');assert.deepEqual(ref.path.reduce((v,k)=>v[k],a),row.opposedObservations);
+ const incomplete=fixture(false),b=buildFormationExplanationBrief(incomplete.d,incomplete.p,incomplete.context);assert.equal(b.coverage.withheldScopeRoutes,b.coverage.totalRoutes);
+});

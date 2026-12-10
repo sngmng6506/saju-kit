@@ -397,3 +397,9 @@ V58 정확 카운트로 기본 극성 분할, V59-5 정확 카운트로 대안�
 완전 범위에서 전체 정규 경로의 정확 ID를 한 번씩 route catalog에 유지하고 R1... 단축 참조로 기본 논리식/구응/효력 리터럴/공동 목적의 AND-OR-AND 절 및 상충 경로를 연결합니다. 우선순위, 기본·선택 필요성, 추가 질의 분기, 관측 상태 및 통근 제한 문맥을 반환합니다. 성패 조건과 공동 목적 충족 실패는 분리합니다. 기존 관측 상세가 있는 경로 중 우선순위 상위 maxDetailRoutes(기본 8, 0~32)만 출처/조건/간선 상세를 포함하고 나머지는 omitted 또는 unavailable로 구분합니다. 상세 수 제한은 전체 패킷의 바이트 또는 토큰 상한이 아닙니다. 누락된 상세는 기존 V57/V60-3 조회로 추가 확인할 수 있고 부정 근거가 아닙니다. 공급 가설 비교는 명시 가정과 별도의 기존 화면입니다. 정확한 단일/두 단계 결정 증인을 참조로 포함합니다. 이 projection은 무손실 codec이 아니며 실제 효력, 통근 충분성, 조후 적정성, 신강/신약 선택, 실제 길흉을 확정하지 않습니다.
 
 LLM은 summary를 변경하지 않고 claims:{kind,text,evidenceIds} 및 limitationsAcknowledged:true를 반환합니다. `validateFormationExplanationBriefResponse`는 V57 기존 validator를 재사용하여 summary 일치, 허용 claim kind, 실제 존재하는 참조, 필수 참조 및 한계 인정 여부를 검사합니다. 기본/선택 필요 조건 및 명시 가정은 필수 conditional 참조입니다. 제한 상태에서 구조적 주장 금지. 자연어 의미/진위 검사나 실제 LLM 실행은 하지 않습니다. 240개 기존 대표 시나리오의 완전 범위에서 전체 route 및 논리식 보존, 상세 cap, 참조 경로, 전체 집계 대비 JSON 바이트를 감사합니다. 측정은 UTF-8 JSON 크기이며 모델 토큰/가격 아님. 기존 정책과 문헌 수정 없음. CI 전 신규 실측 미확정입니다.
+
+## V61-1 역법 명식 서비스 해설 재현 및 반대 관측 보존
+
+V60-5에서 선택적 상세를 제한하면 false 관측의 ID만 남고 구체 관측/출처는 생략될 수 있음을 코드 검사에서 확인했습니다. 기존 V57 contract의 반대 관측 필수 근거 원칙을 복구하기 위해 각 routeEvidence의 source별 false predicate를 정확 condition ID로 통합하고 원본 observation 및 source 참조를 `opposedObservations`에 보존합니다. 상세 제한 0~32와 독립적으로 각 반대 관측 route에 필수 structural 참조 O1...을 생성합니다. 이는 관측 predicate의 반대 결과이며 실제 성패, 작용 무효 또는 고전 문헌 진리의 확정이 아닙니다. 생략 상세는 별도 유지하고 불완전 분석에서는 전체 route 상세 보류 수를 withheldScopeRoutes로 구분합니다. 기존 판단 정책과 문헌 변경 없음.
+
+새 `node research/semantic-interpretation/v61-brief-service-replay.mjs`는 12개 합성 생년월일시(시주 미상 2, provisional 1 포함), 2026/2027 두 목표 시점에서 기존 역법을 실제 호출합니다. 각 후보의 detail cap 0/2/8에서 상세 외 JSON 동일성, 정확 원래 성패구응 논리식, 반대 관측 및 필수 참조, 선택 후보 전후 동일성, 원본 요약 변경 및 반대 관측 누락 거부를 검증합니다. 완전 범위의 일부 명시 효력 가정/억부 선택도 재현합니다. 실제 생애 결과가 없는 합성 입력이며 명리학적 예측 정확도 실험이 아닙니다. JSON 바이트와 실행 환경별 projector 시간, 사례별 경로/근거 수를 기록합니다. V51 CI 초반에 실행하고 신규 실측은 CI 완료 전 미확정입니다.

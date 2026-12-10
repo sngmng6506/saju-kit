@@ -1,5 +1,19 @@
 const required=s=>s==='required-effective'||s==='required-ineffective';
-const unique=xs=>[...new Set(xs)];
+// Preserve opposing observations even when all optional details are omitted.
+function opposingObservations(e){
+ const rows=new Map();
+ for(const s of e?.sources??[])for(const c of s.conditions){
+ if(c.observation?.truth!==false)continue;
+ const prior=rows.get(c.condition);
+ if(prior&&JSON.stringify(prior.observation)!==JSON.stringify(c.observation))throw Error('brief opposing observation mismatch');
+ const row=prior??{condition:c.condition,observation:c.observation,sources:[],actualCondition:null};
+ const source={type:s.type,ruleId:s.ruleId,witnessId:s.witnessId,alternativeId:s.alternativeId};
+ if(!row.sources.some(x=>JSON.stringify(x)===JSON.stringify(source)))row.sources.push(source);
+ rows.set(c.condition,row);
+ }
+ for(const c of e?.observations??[])if(c.observation?.truth===false&&!rows.has(c.condition))throw Error('brief opposing observation source missing');
+ return [...rows.values()];
+}
 // This is a deliberately lossy explanation projection, not the V60-3
 // restoration format. All logical variables and clauses remain present.
 export function buildFormationExplanationBrief(decision,priority,context,{maxDetailRoutes=8}={}){
@@ -9,10 +23,11 @@ export function buildFormationExplanationBrief(decision,priority,context,{maxDet
  const limitations=['conditional-model-not-actual-saju-outcome','no-empirical-efficacy-or-future-event-prediction','candidate-explicitly-selected-not-preferred','logical-counts-not-probabilities','grounded-structure-not-effective-action','selected-objectives-not-school-adequacy','priority-is-explanation-order-not-force','unavailable-or-omitted-details-not-negative-evidence','reference-validation-not-semantic-validation','supply-hypotheses-separate-from-explicit-assumptions'];
  const refs=[],add=(id,kind,path,required=false)=>refs.push({id,kind,path,required});
  add('scope','limitation',['summary'],true);add('limits','limitation',['limitations'],true);
- const coverage={scope:decision.certificate?.scopeComplete?'complete':decision.state,selection:context.selection?'explicit':'not-selected',details:'priority-ordered-route-cap',maxDetailRoutes,totalRoutes:decision.formula?.variables.length??0,detailedRoutes:0,omittedDetailRoutes:0,unavailableDetailRoutes:0};
+ const coverage={scope:decision.certificate?.scopeComplete?'complete':decision.state,selection:context.selection?'explicit':'not-selected',details:'priority-ordered-route-cap',maxDetailRoutes,totalRoutes:decision.formula?.variables.length??0,detailedRoutes:0,omittedDetailRoutes:0,unavailableDetailRoutes:0,withheldScopeRoutes:0,opposingObservationCount:0};
  if(!decision.formula||!decision.certificate?.scopeComplete||!priority){
  // Do not leak partial structure as a complete inference. Native scope
  // state and caller assumptions are retained in the summary.
+ coverage.withheldScopeRoutes=coverage.totalRoutes;
  return {summary,coverage,limitations,references:refs,analysis:null,selectionAuthority:false,empiricallyValidated:false,actualFormation:null};
  }
  if(!candidate||candidate.candidateId!==decision.candidateId)throw Error('brief candidate mismatch');
@@ -27,12 +42,15 @@ export function buildFormationExplanationBrief(decision,priority,context,{maxDet
  const rows=ordered.map((id,i)=>{
  const r=routes.get(id),p=byPriority.get(id),e=detailed.get(id),s=supplyRoutes.get(id),detailState=!e?'unavailable':detailIds.has(id)?'included':'omitted';
  const detail=detailState==='included'?{sources:e.sources.map(x=>({type:x.type,ruleId:x.ruleId,witnessId:x.witnessId,alternativeId:x.alternativeId,state:x.state,grounded:x.grounded,conditions:x.conditions,edges:x.edges,actualEffect:null})),observations:e.observations,conditionalTargetObserved:e.conditionalTargetObserved,conditionalCommandVariantIds:e.conditionalCommandVariantIds,actualEffect:null}:null;
- const row={ref:ref(id),routeId:id,kind:r.kind,ruleId:r.ruleId,roles:r.roles,grounded:r.grounded,threatRefs:r.threatRouteIds.map(ref),priority:p.priority,reasons:p.reasons,explicitAssumption:p.explicitAssumption,nativeRequirement:p.nativeRequirement,selectedRequirement:p.selectedRequirement,nativeQuery:shortQuery(p.nativeQuery),selectedQuery:shortQuery(p.selectedQuery),literals:p.literals.map(l=>({effective:l.effective,classification:l.classification,mandatoryForSatisfaction:l.mandatoryForSatisfaction,decisiveBlock:l.decisiveBlock,evidenceState:l.evidenceState,unobservedConditionIds:l.unobservedConditionIds,opposedObservationIds:l.opposedObservationIds})),oppositeObjectiveLiteralObserved:p.oppositeObjectiveLiteralObserved,restrictionContacts:p.restrictionContacts.map(x=>({otherRouteRef:ref(x.otherRouteId),exactRescue:x.exactRescue,actualConflict:null})),supply:s?{rooted:s.rooted,allVisible:s.allVisible,singleRootCuts:s.singleRootCuts,actualSupply:null}:null,detailState,detail,actualEffect:null};
+ const opposedObservations=opposingObservations(e);
+ const row={ref:ref(id),routeId:id,kind:r.kind,ruleId:r.ruleId,roles:r.roles,grounded:r.grounded,threatRefs:r.threatRouteIds.map(ref),priority:p.priority,reasons:p.reasons,explicitAssumption:p.explicitAssumption,nativeRequirement:p.nativeRequirement,selectedRequirement:p.selectedRequirement,nativeQuery:shortQuery(p.nativeQuery),selectedQuery:shortQuery(p.selectedQuery),literals:p.literals.map(l=>({effective:l.effective,classification:l.classification,mandatoryForSatisfaction:l.mandatoryForSatisfaction,decisiveBlock:l.decisiveBlock,evidenceState:l.evidenceState,unobservedConditionIds:l.unobservedConditionIds,opposedObservationIds:l.opposedObservationIds})),oppositeObjectiveLiteralObserved:p.oppositeObjectiveLiteralObserved,restrictionContacts:p.restrictionContacts.map(x=>({otherRouteRef:ref(x.otherRouteId),exactRescue:x.exactRescue,actualConflict:null})),supply:s?{rooted:s.rooted,allVisible:s.allVisible,singleRootCuts:s.singleRootCuts,actualSupply:null}:null,opposedObservations,detailState,detail,actualEffect:null};
  // A mandatory reference can be acknowledged in a conditional claim
  // without asserting that the route is actually effective.
  add(row.ref,'conditional',['analysis','routes',i],p.explicitAssumption!==null||required(p.nativeRequirement)||p.reasons.includes('selected-necessity'));
+ if(opposedObservations.length)add('O'+ref(id).slice(1),'structural',['analysis','routes',i,'opposedObservations'],true);
  return row;
  });
+ coverage.opposingObservationCount=rows.reduce((n,r)=>n+r.opposedObservations.length,0);
  coverage.detailedRoutes=rows.filter(r=>r.detailState==='included').length;coverage.omittedDetailRoutes=rows.filter(r=>r.detailState==='omitted').length;coverage.unavailableDetailRoutes=rows.filter(r=>r.detailState==='unavailable').length;
  const neededActors=new Set(rows.flatMap(r=>Object.values(r.roles))),actorRows=actors.filter(a=>neededActors.has(a.id)).map(a=>({id:a.id,stem:a.stem,position:a.position??null,layer:a.layer,tenGod:a.tenGod,scope:a.scope,transitLayer:a.transitLayer??null}));
  const queryPlan=f=>f?{resolution:f.resolution,minimumGuaranteedQueries:f.minimumGuaranteedQueries,complete:f.complete,root:f.root,guarantees:f.queries.filter(q=>q.bothPolaritiesDecisive||q.secondStep?.guaranteesDecision).map(q=>({firstRouteRef:ref(q.routeId),ifEffective:q.ifEffective?.state??null,ifIneffective:q.ifIneffective?.state??null,secondStep:q.secondStep?.guaranteesDecision?{ifEffective:q.secondStep.ifEffective.state==='query'?ref(q.secondStep.ifEffective.routeId):null,ifIneffective:q.secondStep.ifIneffective.state==='query'?ref(q.secondStep.ifIneffective.routeId):null}:null}))}:null;
