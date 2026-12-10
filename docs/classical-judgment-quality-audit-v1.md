@@ -186,6 +186,29 @@
 
 `killingFormation.transitClauseReviews`는 운이 없는 시나리오에도 존재하는 경로만 원국 문맥으로 사용합니다. 경중·충족 여부·취청 요소 보존 등 문맥을 가르는 조건과 운의 실제 길흉은 유보합니다. 양인으로 칠살을 감당하는 문맥(煞無食制而用刃當煞)과 상관 제살의 운(行運與食同)은 해당 경로가 없어 이번 출력에 포함하지 않습니다.
 
+## R4 상관격 문헌 근거 감사
+
+### R4-01 상관생재·상관패인·재인 병용·관살
+
+「논상관」을 두 영인본과 서락오 평주본으로 대조했습니다. [영인본 74쪽](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=83) · [영인본 75쪽](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=84) · [영인본 76쪽](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=85) · [별본 47쪽](https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=60) · [별본 48쪽](https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=61) · [서락오 평주](https://dao.time.actor/ziping-zhenquan-pingzhu/juan-5)
+
+| 판본 차이 | 영인본 | 별본 | 평주본 | 처리 |
+| --- | --- | --- | --- | --- |
+| 상관패인의 인성 뿌리 | 然印要根深 | 然印旺根深 | 然印旺極深 | 깊은 뿌리를 요구하는지 이미 왕한 상태인지 유보(B) |
+| 재인 병용의 재성 쪽 | 又是生財者 | 又必生財者 | 又必生財者 | 생재가 필요조건인지 유보(B) |
+| 관살 병투의 금수 | 金水得之亦貴 | 金水得之亦貴 | 金水得之亦清 | 의미 차이 없음(A) |
+
+| 원문 조건 | API 연결 |
+| --- | --- |
+| 傷官用財·身強而財有根 | `hurtingFormation.wealthUse`는 `hurting-wealth` 경로마다 상관·재성을 반환합니다. 財傷有情은 두 천간이 월지 지장간에 모두 있는지(`sharedMonthRoot.observed`)로 관찰합니다. 秦龍圖 명조의 庚은 현행 丑 지장간(己癸辛)에 없으므로 이 관찰은 정확한 천간 일치만 표시합니다. |
+| 傷官佩印·偏正疊出 | `resourceUse`는 `hurting-resource` 경로와 원국 투간 정인·편인의 동시 노출을 반환합니다. 인성 뿌리 조건은 판본 이문으로 유보합니다. |
+| 兼用財印·干頭兩清而不相礙 | `wealthResourcePairs`는 원국 투간 재성·인성 쌍마다 사이에 놓인 천간(`betweenActorIds`)과 인접 여부를 반환합니다. 丞相 명조(壬戌 己酉 戊午 丁巳)에서 壬과 丁 사이의 己·戊가 관찰됩니다. |
+| 傷官用煞印·只要無財 | `killingResource`는 칠살이 인성을 생하는 투간 쌍과 원국 투간 재성의 관찰 여부를 반환합니다. |
+| 傷官用官·金水獨宜·財印為輔·不可官傷並透 | `officerUse`는 `hurting-officer-conflict` 경로마다 경·신 일간의 해·자·축월 여부, 보좌 재성·인성, 투간 상관을 반환합니다. |
+| 官煞並透·干頭取清 | `officerKillingMix`는 투간한 정관과 칠살을 반환합니다. |
+
+신강·상관의 왕쇠·인성의 깊이, 실제 상관생재·패인·불상애·취청과 최종 성격은 유보합니다. 化傷為財(합화로 상관이 재성이 되는 문맥)는 합화 성립 판정을 쓰는 별도 단계에서 다룹니다.
+
 ## V55-1 기준선과 기존 실험
 
 기존 `test/fixtures/pattern-classical-v2.json` 81개 명조를 사용합니다. 67개 chapter-family 참고, 14개 제외, 13개 명시 sourceSelectedFamily, 23개 지원 성분 역할 관측입니다. 기존 개발에 사용된 자료이며 독립 평가셋이나 역사적 사건 예측 정답이 아닙니다. 문헌 출생일을 알 수 없으므로 사주팔자만 사용하는 원국 V10 정책과 성패 그래프를 재생하고, 사령·대운·세운을 임의로 구성하지 않습니다.

@@ -1,6 +1,6 @@
 import {elementRelation} from '../../core/elements.js';
 const I=['정인','편인'],K=['편관'];
-export const CLASSICAL_STRATEGY_SOURCES=Object.freeze({killing:'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-pian-guan',food:'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-shi-shen',wealth:'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-cai'});
+export const CLASSICAL_STRATEGY_SOURCES=Object.freeze({killing:'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-pian-guan',food:'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-shi-shen',wealth:'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-cai','hurting-officer':'https://www.kaucim.ai/bazi/ziping-zhenquan/lun-shang-guan'});
 const rule=(id,roles,edges,unresolved)=>({id,kind:'support',roles,edges,unresolved});
 const experimental={
  killing:[rule('killing-resource-transmission-review',{killing:'anchor',helper:I,day:'day'},[['killing','helper','generate'],['helper','day','generate']],['resource-effective','killing-pressure-transmitted','day-capacity','food-control-alternative-reviewed'])],
