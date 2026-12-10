@@ -1098,7 +1098,14 @@ export interface KillingFormationReview {
   wealthRemovals:{routeId:string;groundingBasis:CanonicalPatternRoute['groundingBasis'];wealth:ResourceConditionalAction['participants'][number];actualRescue:null}[];actualDamage:null;
  }[];
  officerMix:{claimId:'killing-officer-mix-clearing';officerActorIds:string[];killingActorIds:string[];actualClearing:null}|null;
+ transitClauseReviews:KillingTransitClauseReview[];
  actualFormation:null;
+}
+export interface KillingTransitClauseReview {
+ id:string;killingActorId:string;reading:'support'|'caution';claimIds:string[];
+ natalEvidence:{context:'foodControl'|'resourceUse'|'wealthRemoval'|'wealthFeeding'|'officerMix';routeIds:string[];pathIds:string[];actorIds:string[]}[];
+ arrivalGroups:{actorId:string;transitLayer:StemTransitLayer;role:'output'|'wealth'|'officer'|'killing'|'resource'|'peer'|'rob-wealth'}[][];
+ conditions:{id:string;state:'unresolved'}[];actualFavorability:null;
 }
 export interface ClassicalStrategyCandidate {foodFormation:FoodFormationReview|null;killingFormation:KillingFormationReview|null;candidateId:string;family:string;scope:'storage-anchor-not-covered'|'fixed-native-anchor';paths:ClassicalStrategyPath[];actualFormation:null;actualUsefulElement:null}
 export interface ClassicalStrategyJudgmentResult {version:typeof CLASSICAL_STRATEGY_JUDGMENT_VERSION;status:ResourceConditionalJudgmentResult['status'];completeHour:boolean;resource:ResourceConditionalJudgmentResult;foodFormationSourceAudit:FoodFormationSourceAudit;killingFormationSourceAudit:KillingFormationSourceAudit;frames:{index:number;target:TemporalInstant;status:DynamicContactFrame['status'];scenarios:{activeLayers:string[];completeScope:boolean;candidates:ClassicalStrategyCandidate[];actualOutcome:null}[];actualOutcome:null}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}

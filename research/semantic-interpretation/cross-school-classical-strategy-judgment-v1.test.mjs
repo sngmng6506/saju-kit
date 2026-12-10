@@ -108,6 +108,14 @@ test('36 charts: shared source strategy rules and selected evidence preserve ori
  assert.deepEqual(k.wealthFeeding.map(x=>x.routeId),[...croutes.values()].filter(x=>x.ruleId==='killing-wealth').map(x=>x.id));
  for(const f of k.foodControl)for(const w of f.exposedWealth)assert.ok(w.wealthBeforeFood===null||w.wealth.scope==='natal'&&f.food.scope==='natal');
  for(const w of k.wealthFeeding)assert.deepEqual(w.readings.map(x=>x.reading),['caution','support']);
+ if(!s.activeLayers.length)assert.deepEqual(k.transitClauseReviews,[]);
+ for(const review of k.transitClauseReviews){
+ assert.ok(review.claimIds.every(id=>kc.has(id)));
+ assert.ok(review.arrivalGroups.every(g=>g.length&&g.every(a=>s.activeLayers.includes(a.transitLayer))));
+ assert.ok(review.natalEvidence.every(e=>e.routeIds.every(id=>croutes.get(id)?.roles.target===review.killingActorId)));
+ assert.ok(review.conditions.every(x=>x.state==='unresolved'));
+ assert.equal(review.actualFavorability,null);
+ }
  assert.ok([...k.foodControl.flatMap(x=>[...x.claimIds,...x.exposedWealth.flatMap(y=>y.claimIds),...x.exposedResource.flatMap(y=>y.claimIds)]),...k.resourceUse.flatMap(x=>x.claimIds),...k.wealthFeeding.flatMap(x=>x.readings.map(y=>y.claimId))].every(id=>kc.has(id)));
  assert.equal(k.actualFormation,null);
  killingReviews++;
@@ -226,4 +234,24 @@ test('killing formation reproduces the wealth removing resource case and keeps e
  const first=ordered.foodControl.flatMap(f=>f.exposedWealth).find(w=>w.wealthBeforeFood===true);
  assert.ok(first);
  assert.equal(first.actualInterference,null);
+});
+test('killing transit clauses follow the wealth removing resource context and keep edition and commentary doubts',()=>{
+ const reviews=(birth,target,activeLayers,candidateId)=>selectClassicalStrategyEvidence(analyzeClassicalStrategyJudgment({...opts,transitLayers:['seun','wolun'],targets:[target],birth}),{frameIndex:0,activeLayers,candidateId}).strategyCandidates[0].killingFormation.transitClauseReviews;
+ const at=(y,m)=>({y,m,d:10,hh:12,mm:0,timeBasis:'UTC+09:00'});
+ const zhou={y:2078,m:12,d:26,hh:20,mm:0};
+ const rob=reviews(zhou,at(2082,6),['wolun'],'principal:계').find(x=>x.id==='wealth-removal-with-rob-wealth');
+ assert.equal(rob.reading,'caution');
+ assert.equal(rob.natalEvidence[0].context,'wealthRemoval');
+ assert.deepEqual(rob.arrivalGroups[0].map(a=>a.role),['rob-wealth']);
+ const seun=reviews(zhou,at(2090,9),['seun'],'principal:계');
+ const wealth=seun.find(x=>x.id==='wealth-removal-with-wealth');
+ assert.deepEqual(wealth.claimIds,['killing-transit-wealth-removes-resource-wealth-wording']);
+ assert.ok(wealth.conditions.some(x=>x.id==='edition-reading-resolved'));
+ const claims=new Map(analyzeClassicalStrategyJudgment({...opts,birth:{y:1990,m:3,d:15,hh:12,mm:0}}).killingFormationSourceAudit.claims.map(x=>[x.id,x]));
+ assert.deepEqual(claims.get('killing-transit-wealth-removes-resource-wealth-wording').readings.map(x=>x.text.includes('喜財')),[false,true,true]);
+ assert.equal(claims.get('killing-transit-resource-hurting-commentary').evidenceGrade,'C');
+ const output=reviews({y:1975,m:12,d:6,hh:9,mm:0},at(2015,2),['wolun'],'principal:임').find(x=>x.id==='resource-use-with-output');
+ assert.equal(output.reading,'support');
+ assert.deepEqual(output.claimIds,['killing-transit-resource-use','killing-transit-resource-hurting-commentary']);
+ assert.ok(output.conditions.some(x=>x.id==='hurting-clause-authenticity'));
 });

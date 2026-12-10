@@ -1,3 +1,5 @@
+import {groupKillingTransitActors, killingTransitClaims, reviewKillingTransitClauses} from './killing-transit-clauses.js';
+
 const facsimile = 'https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf';
 const fullerFacsimile = 'https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=58';
 const commentary = 'https://dao.time.actor/ziping-zhenquan-pingzhu/juan-5';
@@ -55,10 +57,33 @@ export const killingFormationSourceAudit = {
       claim: 'With a heavy day, light killing and killing transformed into resource, wealth may clear the formation.', sources: [secondPage, fullerFacsimile, commentary]},
     {id: 'killing-officer-mix-clearing', evidenceGrade: 'A', editionStatus: 'concordant',
       claim: 'Killing mixed with officer is noble when either officer or killing is removed and the chart becomes clear.', sources: [secondPage, fullerFacsimile, commentary]},
+    ...killingTransitClaims,
   ],
 };
 
-export function reviewKillingFormation(candidate, strategyPaths, actors, profiles, read) {
+// Natal contexts must persist from the scenario without active transit layers.
+function reviewTransitClauses(candidate, strategyPaths, visible, byId, anchorIds, natalRouteIds) {
+  const arrivals = groupKillingTransitActors(visible);
+  if (!arrivals.length) return [];
+  const natalRoutes = candidate.routes.filter(r => natalRouteIds.has(r.id));
+  const natalPaths = strategyPaths.filter(p => !p.requiredTransitLayers.length);
+  const natalVisible = tenGod => visible.filter(a => a.scope === 'natal' && a.tenGod === tenGod).map(a => a.id);
+  const officers = natalVisible('정관'), killings = natalVisible('편관');
+  return anchorIds.filter(id => byId.has(id)).flatMap(killingActorId => {
+    const routeIds = ruleId => natalRoutes.filter(r => r.ruleId === ruleId && r.roles.target === killingActorId).map(r => r.id);
+    const removalIds = new Set(natalRoutes.filter(r => r.ruleId === 'killing-wealth-removes-resource').flatMap(r => r.threatRouteIds ?? []));
+    const evidence = (context, {routes = [], paths = [], actors = []} = {}) => ({context, routeIds: routes, pathIds: paths, actorIds: actors});
+    return reviewKillingTransitClauses(killingActorId, {
+      foodControl: evidence('foodControl', {routes: routeIds('killing-food')}),
+      resourceUse: evidence('resourceUse', {paths: natalPaths.filter(p => p.ruleId === 'killing-resource-transmission-review' && p.roles.killing === killingActorId).map(p => p.id)}),
+      wealthRemoval: evidence('wealthRemoval', {routes: routeIds('killing-resource-blocks-food').filter(id => removalIds.has(id))}),
+      wealthFeeding: evidence('wealthFeeding', {routes: routeIds('killing-wealth')}),
+      officerMix: evidence('officerMix', {actors: officers.length && killings.length ? [...officers, ...killings] : []}),
+    }, arrivals);
+  });
+}
+
+export function reviewKillingFormation(candidate, strategyPaths, actors, profiles, read, anchorIds = [], natalRouteIds = new Set()) {
   const byId = new Map(actors.map(actor => [actor.id, actor]));
   const routes = new Map(candidate.routes.map(route => [route.id, route]));
   const visible = actors.filter(actor => actor.layer === 'visible' && profiles.has(actor.id));
@@ -114,5 +139,6 @@ export function reviewKillingFormation(candidate, strategyPaths, actors, profile
     claimId: 'killing-officer-mix-clearing',
     officerActorIds: visibleOfficer.map(a => a.id), killingActorIds: visibleKilling.map(a => a.id), actualClearing: null,
   } : null;
-  return {foodControl, resourceUse, wealthFeeding, resourceBlocksFood, officerMix, actualFormation: null};
+  const transitClauseReviews = reviewTransitClauses(candidate, strategyPaths, visible, byId, anchorIds, natalRouteIds);
+  return {foodControl, resourceUse, wealthFeeding, resourceBlocksFood, officerMix, transitClauseReviews, actualFormation: null};
 }

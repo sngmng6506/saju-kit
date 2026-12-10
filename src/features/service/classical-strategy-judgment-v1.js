@@ -53,7 +53,7 @@ export function analyzeClassicalStrategyJudgment(input){
  });
  const natalRouteIds=new Set((f.scenarios.find(x=>x.activeLayers.length===0)?.candidates.find(n=>n.candidateId===c.candidateId)?.routes??[]).map(r=>r.id));
  const foodFormation=c.family==='food'?reviewFoodFormation(c,paths,actors,profiles,read,s.completeScope,native.anchorIds,natalRouteIds):null;
- const killingFormation=c.family==='killing'?reviewKillingFormation(c,paths,actors,profiles,read):null;
+ const killingFormation=c.family==='killing'?reviewKillingFormation(c,paths,actors,profiles,read,native.anchorIds,natalRouteIds):null;
  return {candidateId:c.candidateId,family:c.family,foodFormation,killingFormation,scope:storage?'storage-anchor-not-covered':'fixed-native-anchor',paths,actualFormation:null,actualUsefulElement:null};
  });
  return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
@@ -205,6 +205,15 @@ export function selectClassicalStrategyEvidence(result,query){
  }
  }
  if(k.resourceUse.some(x=>!pathIds.has(x.pathId))||[...k.officerMix?.officerActorIds??[],...k.officerMix?.killingActorIds??[]].some(id=>!profiles.has(id)))throw Error('classical strategy killing context missing');
+ const kpaths=new Map(c.paths.map(p=>[p.id,p]));
+ for(const review of k.transitClauseReviews??[]){
+ for(const e of review.natalEvidence){
+ if(e.routeIds.some(id=>routes.get(id)?.roles.target!==review.killingActorId)||
+ e.pathIds.some(id=>kpaths.get(id)?.roles.killing!==review.killingActorId||kpaths.get(id).requiredTransitLayers.length)||
+ e.actorIds.some(id=>profiles.get(id)?.scope!=='natal'))throw Error('classical strategy killing natal transit context missing');
+ }
+ if(review.arrivalGroups.flat().some(a=>!legacy.activeLayers.includes(a.transitLayer)||!profiles.has(a.actorId)))throw Error('classical strategy killing arriving transit context missing');
+ }
  }
  for(const a of c.paths){
  for(const p of a.participants)check(p);

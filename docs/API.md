@@ -492,6 +492,8 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 
 편관격 후보의 `killingFormation`에서는 식신제살 경로의 투간 재성·인성과 원국 선후, 살인 경로의 같은 월지 통근, 재성이 칠살을 돕는 경계와 약한 칠살을 돕는 보완, 인성이 식상을 제약하는 위협과 재성의 구응, 관살 동시 투간을 조회합니다. 출처 등급과 판본 차이는 `killingFormationSourceAudit`에 있습니다. 실제 성격·구응·취청은 유보합니다. [편관격 원전 대조](classical-judgment-quality-audit-v1.md#r3-01-식신제살살인재성-취용과-관살-혼잡)
 
+`killingFormation.transitClauseReviews`는 같은 칠살에 묶인 원국 식신제살·살인·재성의 거인존식·재자약살·관살 동시 투간 문맥과, 같은 시나리오에서 조건을 충족한 운 천간을 반환합니다. 영인본에 財가 빠진 재성 운 조건과 서락오가 의심한 `傷官為美`는 `killingFormationSourceAudit`의 판본·주석 근거와 유보 조건으로 표시합니다. `actualFavorability`는 유보 상태입니다. [편관격 취운 원전 대조](classical-judgment-quality-audit-v1.md#r3-02-편관격-취운의-문맥별-운-천간)
+
 아래 preview API는 `saju-kit/service`에서 가져옵니다. 함수마다 명시한 정책과 관례를 전달하며, 출처와 관찰 범위는 각 계약에서 확인할 수 있습니다.
 
 | 기능 | 조회할 수 있는 근거 | 계약 |
