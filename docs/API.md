@@ -496,6 +496,8 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 
 상관격 후보의 `hurtingFormation`에서는 상관생재와 재성·상관의 같은 월지 통근, 상관패인과 정인·편인 동시 투간, 원국 재성·인성 쌍의 사이 천간, 칠살이 생하는 인성과 재성 유무, 상관견관 경로의 금수 계절과 보좌 성분, 관살 동시 투간을 조회합니다. 출처 등급과 판본 차이는 `hurtingFormationSourceAudit`에 있습니다. 실제 성격과 취청은 유보합니다. [상관격 원전 대조](classical-judgment-quality-audit-v1.md#r4-01-상관생재상관패인재인-병용관살)
 
+`hurtingFormation.transitClauseReviews`는 같은 상관에 묶인 원국 상관생재·패인·재인 병용·용살인·대살·용관 문맥과 같은 시나리오의 운 천간을 반환합니다. `reading`은 `support`, `caution`, 원문이 무해하다고 한 `not-adverse` 중 하나입니다. 판본 구두와 글자 차이는 `hurtingFormationSourceAudit`의 B 근거와 유보 조건으로 표시하며 `actualFavorability`는 유보 상태입니다. [상관격 취운 원전 대조](classical-judgment-quality-audit-v1.md#r4-02-상관격-취운의-문맥별-운-천간)
+
 아래 preview API는 `saju-kit/service`에서 가져옵니다. 함수마다 명시한 정책과 관례를 전달하며, 출처와 관찰 범위는 각 계약에서 확인할 수 있습니다.
 
 | 기능 | 조회할 수 있는 근거 | 계약 |

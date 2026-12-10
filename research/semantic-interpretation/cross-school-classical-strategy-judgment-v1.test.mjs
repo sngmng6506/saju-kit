@@ -130,6 +130,13 @@ test('36 charts: shared source strategy rules and selected evidence preserve ori
  assert.ok([...h.wealthUse.flatMap(x=>[...x.claimIds,x.sharedMonthRoot.claimId]),...h.resourceUse.flatMap(x=>[...x.claimIds,x.bothResourceRolesExposed.claimId]),...h.wealthResourcePairs.flatMap(x=>x.claimIds),...h.killingResource.map(x=>x.claimId),...h.officerUse.map(x=>x.claimId)].every(id=>hc.has(id)));
  for(const x of h.wealthResourcePairs)assert.equal(x.adjacent,x.betweenActorIds.length===0);
  for(const x of h.killingResource)assert.equal(x.visibleWealthObserved,x.visibleWealthActorIds.length?true:s.completeScope?false:null);
+ if(!s.activeLayers.length)assert.deepEqual(h.transitClauseReviews,[]);
+ for(const review of h.transitClauseReviews){
+ assert.ok(review.claimIds.every(id=>hc.has(id)));
+ assert.ok(review.arrivalGroups.every(g=>g.length&&g.every(a=>s.activeLayers.includes(a.transitLayer))));
+ assert.ok(review.conditions.every(x=>x.state==='unresolved'));
+ assert.equal(review.actualFavorability,null);
+ }
  assert.equal(h.actualFormation,null);
  hurtingReviews++;
  }else assert.equal(c.hurtingFormation,null);
@@ -285,4 +292,17 @@ test('hurting formation reproduces separated wealth and resource and keeps the r
  const shi=formation({y:2062,m:10,d:2,hh:16,mm:30},2070).strategyCandidates[0].hurtingFormation;
  assert.deepEqual(shi.wealthUse.map(x=>[x.hurting.tenGod,x.wealth.actorId]),[['상관','visible:year']]);
  assert.deepEqual(shi.wealthResourcePairs,[]);
+});
+test('hurting transit clauses return the separated wealth-resource reading beside the wearing-resource caution',()=>{
+ const r=analyzeClassicalStrategyJudgment({...opts,transitLayers:['seun','wolun'],targets:[{y:2026,m:4,d:10,hh:12,mm:0,timeBasis:'UTC+09:00'}],birth:{y:1982,m:10,d:2,hh:10,mm:30}});
+ const reviews=selectClassicalStrategyEvidence(r,{frameIndex:0,activeLayers:['wolun'],candidateId:'principal:신'}).strategyCandidates[0].hurtingFormation.transitClauseReviews;
+ const pair=reviews.find(x=>x.id==='wealth-resource-heavy-resource-with-wealth');
+ const worn=reviews.find(x=>x.id==='resource-use-with-wealth');
+ assert.deepEqual([pair.reading,worn.reading],['support','caution']);
+ assert.deepEqual(pair.arrivalGroups,worn.arrivalGroups);
+ assert.deepEqual(pair.natalEvidence[0].actorIds.sort(),['visible:hour','visible:year']);
+ assert.ok(pair.conditions.some(x=>x.id==='resource-heavy-with-wealth'));
+ const claims=new Map(r.hurtingFormationSourceAudit.claims.map(x=>[x.id,x]));
+ assert.deepEqual(claims.get('hurting-transit-killing-resource-wording').readings.map(x=>x.text),['逢財印危','逢財即危','逢財即危']);
+ assert.equal(claims.get('hurting-transit-wealth-heavy-light-day').editionStatus,'variant-unresolved');
 });

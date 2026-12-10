@@ -1115,7 +1115,14 @@ export interface HurtingFormationReview {
  killingResource:{claimId:'hurting-killing-resource-without-wealth';killing:ResourceConditionalAction['participants'][number];resource:ResourceConditionalAction['participants'][number];visibleWealthActorIds:string[];visibleWealthObserved:boolean|null;conditions:{id:string;state:'unresolved'}[];actualEffect:null}[];
  officerUse:{routeId:string;groundingBasis:CanonicalPatternRoute['groundingBasis'];officer:ResourceConditionalAction['participants'][number];hurting:ResourceConditionalAction['participants'][number];claimId:'hurting-officer-metal-water';metalDayWinterMonth:boolean;wealthAideActorIds:string[];resourceAideActorIds:string[];exposedHurtingActorIds:string[];conditions:{id:string;state:'unresolved'}[];actualEffect:null}[];
  officerKillingMix:{claimId:'hurting-officer-killing-clearing';officerActorIds:string[];killingActorIds:string[];actualClearing:null}|null;
+ transitClauseReviews:HurtingTransitClauseReview[];
  actualFormation:null;
+}
+export interface HurtingTransitClauseReview {
+ id:string;hurtingActorId:string;reading:'support'|'caution'|'not-adverse';claimIds:string[];
+ natalEvidence:{context:'wealthUse'|'resourceUse'|'wealthResource'|'killingResource'|'carriedKilling'|'officerUse';routeIds:string[];actorIds:string[]}[];
+ arrivalGroups:KillingTransitClauseReview['arrivalGroups'];
+ conditions:{id:string;state:'unresolved'}[];actualFavorability:null;
 }
 export interface ClassicalStrategyCandidate {foodFormation:FoodFormationReview|null;killingFormation:KillingFormationReview|null;hurtingFormation:HurtingFormationReview|null;candidateId:string;family:string;scope:'storage-anchor-not-covered'|'fixed-native-anchor';paths:ClassicalStrategyPath[];actualFormation:null;actualUsefulElement:null}
 export interface ClassicalStrategyJudgmentResult {version:typeof CLASSICAL_STRATEGY_JUDGMENT_VERSION;status:ResourceConditionalJudgmentResult['status'];completeHour:boolean;resource:ResourceConditionalJudgmentResult;foodFormationSourceAudit:FoodFormationSourceAudit;killingFormationSourceAudit:KillingFormationSourceAudit;hurtingFormationSourceAudit:HurtingFormationSourceAudit;frames:{index:number;target:TemporalInstant;status:DynamicContactFrame['status'];scenarios:{activeLayers:string[];completeScope:boolean;candidates:ClassicalStrategyCandidate[];actualOutcome:null}[];actualOutcome:null}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}

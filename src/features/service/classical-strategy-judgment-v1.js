@@ -55,7 +55,7 @@ export function analyzeClassicalStrategyJudgment(input){
  const natalRouteIds=new Set((f.scenarios.find(x=>x.activeLayers.length===0)?.candidates.find(n=>n.candidateId===c.candidateId)?.routes??[]).map(r=>r.id));
  const foodFormation=c.family==='food'?reviewFoodFormation(c,paths,actors,profiles,read,s.completeScope,native.anchorIds,natalRouteIds):null;
  const killingFormation=c.family==='killing'?reviewKillingFormation(c,paths,actors,profiles,read,native.anchorIds,natalRouteIds):null;
- const hurtingFormation=c.family==='hurting-officer'?reviewHurtingFormation(c,actors,profiles,read,s.completeScope,cap.month.branch):null;
+ const hurtingFormation=c.family==='hurting-officer'?reviewHurtingFormation(c,actors,profiles,read,s.completeScope,cap.month.branch,native.anchorIds,natalRouteIds):null;
  return {candidateId:c.candidateId,family:c.family,foodFormation,killingFormation,hurtingFormation,scope:storage?'storage-anchor-not-covered':'fixed-native-anchor',paths,actualFormation:null,actualUsefulElement:null};
  });
  return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
@@ -227,6 +227,10 @@ export function selectClassicalStrategyEvidence(result,query){
  }
  for(const p of [...h.wealthUse.flatMap(x=>[x.hurting,x.wealth]),...h.resourceUse.flatMap(x=>[x.hurting,x.resource]),...h.wealthResourcePairs.flatMap(x=>[x.wealth,x.resource]),...h.killingResource.flatMap(x=>[x.killing,x.resource]),...h.officerUse.flatMap(x=>[x.hurting,x.officer])])check(p);
  if([...h.wealthResourcePairs.flatMap(x=>x.betweenActorIds),...h.officerUse.flatMap(x=>[...x.wealthAideActorIds,...x.resourceAideActorIds,...x.exposedHurtingActorIds]),...h.officerKillingMix?.officerActorIds??[],...h.officerKillingMix?.killingActorIds??[]].some(id=>!profiles.has(id)))throw Error('classical strategy hurting context missing');
+ for(const review of h.transitClauseReviews??[]){
+ if(review.natalEvidence.some(e=>e.routeIds.some(id=>routes.get(id)?.roles.target!==review.hurtingActorId)||e.actorIds.some(id=>profiles.get(id)?.scope!=='natal'))||
+ review.arrivalGroups.flat().some(a=>!legacy.activeLayers.includes(a.transitLayer)||!profiles.has(a.actorId)))throw Error('classical strategy hurting transit context missing');
+ }
  }
  for(const a of c.paths){
  for(const p of a.participants)check(p);

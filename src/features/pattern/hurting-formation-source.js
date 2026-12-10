@@ -1,4 +1,5 @@
 import {elementRelation} from '../../core/elements.js';
+import {groupHurtingTransitActors, hurtingTransitClaims, reviewHurtingTransitClauses} from './hurting-transit-clauses.js';
 
 const facsimile = 'https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf';
 const fullerFacsimile = 'https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf';
@@ -46,10 +47,39 @@ export const hurtingFormationSourceAudit = {
         {source: b48, text: '金水得之亦貴'},
         {source: commentary, text: '金水得之亦清'},
       ]},
+    ...hurtingTransitClaims,
   ],
 };
 
-export function reviewHurtingFormation(candidate, actors, profiles, read, completeScope, monthBranch) {
+const generates = (from, to) => {
+  const rel = elementRelation(from.element, to.element);
+  return rel.type === 'generate' && rel.direction === 'left-to-right';
+};
+
+// Natal contexts must persist from the scenario without active transit layers.
+function reviewTransitClauses(candidate, visible, anchorIds, natalRouteIds) {
+  const arrivals = groupHurtingTransitActors(visible);
+  if (!arrivals.length) return [];
+  const natal = visible.filter(a => a.scope === 'natal');
+  const ids = gods => natal.filter(a => gods.includes(a.tenGod)).map(a => a.id);
+  const wealth = ids(['정재', '편재']), resource = ids(['정인', '편인']), killing = ids(['편관']);
+  const byId = new Map(natal.map(a => [a.id, a]));
+  const killingResource = [...new Set(killing.flatMap(k => resource.filter(i => generates(byId.get(k), byId.get(i))).flatMap(i => [k, i])))];
+  return anchorIds.flatMap(hurtingActorId => {
+    const routeIds = ruleId => candidate.routes.filter(r => natalRouteIds.has(r.id) && r.ruleId === ruleId && r.roles.target === hurtingActorId).map(r => r.id);
+    const evidence = (context, routes, actors = []) => ({context, routeIds: routes, actorIds: actors});
+    return reviewHurtingTransitClauses(hurtingActorId, {
+      wealthUse: evidence('wealthUse', routeIds('hurting-wealth')),
+      resourceUse: evidence('resourceUse', routeIds('hurting-resource')),
+      wealthResource: evidence('wealthResource', [], wealth.length && resource.length ? [...wealth, ...resource] : []),
+      killingResource: evidence('killingResource', [], killingResource),
+      carriedKilling: evidence('carriedKilling', [], killing),
+      officerUse: evidence('officerUse', routeIds('hurting-officer-conflict')),
+    }, arrivals);
+  });
+}
+
+export function reviewHurtingFormation(candidate, actors, profiles, read, completeScope, monthBranch, anchorIds = [], natalRouteIds = new Set()) {
   const visible = actors.filter(a => a.layer === 'visible' && profiles.has(a.id));
   const natal = visible.filter(a => a.scope === 'natal');
   const byGod = (pool, gods) => pool.filter(a => gods.includes(a.tenGod));
@@ -90,10 +120,7 @@ export function reviewHurtingFormation(candidate, actors, profiles, read, comple
     };
   }));
   const visibleWealth = byGod(natal, ['정재', '편재']);
-  const killingResource = byGod(visible, ['편관']).flatMap(k => byGod(visible, ['정인', '편인']).filter(i => {
-    const rel = elementRelation(k.element, i.element);
-    return rel.type === 'generate' && rel.direction === 'left-to-right';
-  }).map(i => ({
+  const killingResource = byGod(visible, ['편관']).flatMap(k => byGod(visible, ['정인', '편인']).filter(i => generates(k, i)).map(i => ({
     claimId: 'hurting-killing-resource-without-wealth', killing: read(k.id), resource: read(i.id),
     visibleWealthActorIds: visibleWealth.map(a => a.id), visibleWealthObserved: observed(visibleWealth),
     conditions: unresolved(['hurting-heavy', 'day-weak', 'wealth-absent']), actualEffect: null,
@@ -110,5 +137,6 @@ export function reviewHurtingFormation(candidate, actors, profiles, read, comple
   const officerKillingMix = officers.length && killings.length ? {
     claimId: 'hurting-officer-killing-clearing', officerActorIds: officers.map(a => a.id), killingActorIds: killings.map(a => a.id), actualClearing: null,
   } : null;
-  return {wealthUse, resourceUse, wealthResourcePairs, killingResource, officerUse, officerKillingMix, actualFormation: null};
+  const transitClauseReviews = reviewTransitClauses(candidate, visible, anchorIds.filter(id => actors.some(a => a.id === id)), natalRouteIds);
+  return {wealthUse, resourceUse, wealthResourcePairs, killingResource, officerUse, officerKillingMix, transitClauseReviews, actualFormation: null};
 }
