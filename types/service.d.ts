@@ -978,7 +978,13 @@ export interface ResourceKillingSourceAudit {
 export interface ResourceKillingSupplyReview {
  routeId:string;groundingBasis:CanonicalPatternRoute['groundingBasis'];roles:{killing:string;resource:string;day:'visible:day'};
  participants:ResourceConditionalAction['participants'];supplyEdges:ResourceConditionalAction['edges'];dayPressure:ResourceConditionalAction['edges'][number];
- outputActionIds:string[];contexts:{
+ outputActionIds:string[];wealthInterference:{
+  wealthActionId:string;threatRouteId:string;claimIds:string[];wealthToKilling:ResourceConditionalAction['edges'][number];
+  peerRescues:{
+   routeId:string;groundingBasis:CanonicalPatternRoute['groundingBasis'];peer:ResourceConditionalAction['participants'][number];
+   peerToWealth:ResourceConditionalAction['edges'][number];peerKillingCombinationContactIds:string[];actualRescue:null;
+  }[];actualPreservation:null;
+ }[];contexts:{
   id:'killing-supplies-light-resource'|'weak-day-heavy-resource-original-reading'|'both-heavy-killing-caution'|'killing-with-regulated-output';
   assumedDirection:'strong'|'weak'|null;dayPremise:ResourceInterpretationBranch['dayPremise']|'not-specified';
   claimIds:string[];conditions:{id:string;state:'unresolved'}[];

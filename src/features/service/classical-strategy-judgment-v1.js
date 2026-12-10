@@ -74,6 +74,7 @@ export function selectClassicalStrategyEvidence(result,query){
  };
  for(const c of resourceCandidates){
  const routes=new Map((legacy.canonicalCandidates.find(x=>x.candidateId===c.candidateId)?.routes??[]).map(r=>[r.id,r]));
+ const resourceActions=new Map(c.actions.map(a=>[a.id,a]));
  for(const a of c.actions){
  for(const p of a.participants)check(p);
  if(a.originalRouteId!==null&&routes.get(a.originalRouteId)?.ruleId!=='resource-wealth')throw Error('classical strategy resource route missing');
@@ -85,6 +86,15 @@ export function selectClassicalStrategyEvidence(result,query){
  if(route?.ruleId!==ruleId||route.kind!=='support'||route.groundingBasis!==review.groundingBasis)throw Error('classical strategy resource support route missing');
  for(const p of review.participants)check(p);
  for(const protection of review.outputProtection??[])check(protection.output);
+ for(const interference of review.wealthInterference??[]){
+ const action=resourceActions.get(interference.wealthActionId);
+ if(action?.kind!=='wealth'||action.originalRouteId!==interference.threatRouteId||action.roles.resource!==review.roles.resource)throw Error('classical strategy resource killing wealth reference missing');
+ for(const rescue of interference.peerRescues){
+ const route=routes.get(rescue.routeId);
+ if(route?.ruleId!=='resource-peer-rescue'||!route.threatRouteIds.includes(interference.threatRouteId)||rescue.peerKillingCombinationContactIds.some(id=>!contacts.has(id)))throw Error('classical strategy resource killing peer rescue missing');
+ check(rescue.peer);
+ }
+ }
  if(review.independentUse?.visibleKillingActorIds.some(id=>!profiles.has(id)))throw Error('classical strategy resource officer composition missing');
  for(const regulation of review.killingRegulation??[]){
  if(!profiles.has(regulation.killingActorId)||regulation.combinations.some(c=>!profiles.has(c.partnerActorId)||c.contactIds.some(id=>!contacts.has(id)))||

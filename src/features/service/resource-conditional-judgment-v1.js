@@ -60,9 +60,11 @@ export function analyzeResourceConditionalJudgment(input){
  const candidates=s.candidates.filter(c=>c.family==='resource').map(c=>{
  const native=raw.candidates.find(n=>n.candidateId===c.candidateId);
  if(!native)throw Error('resource conditional native candidate missing');
+ const routes=new Map(c.routes.map(r=>[r.id,r]));
+ const threats=new Map(c.threats.map(t=>[t.threatRouteId,t]));
  const actions=c.routes.filter(r=>r.ruleId==='resource-wealth').map(r=>{
  const wealthId=r.roles.obstacle,resourceId=r.roles.target;
- const threat=c.threats.find(t=>t.threatRouteId===r.id);
+ const threat=threats.get(r.id);
  if(!threat)throw Error('resource conditional exact threat missing');
  const participants=unique([wealthId,resourceId,'visible:day']).map(read);
  const [wealth,resource]=participants;
@@ -109,10 +111,26 @@ export function analyzeResourceConditionalJudgment(input){
  const killingSupplyReviews=c.routes.filter(r=>r.kind==='support'&&r.ruleId==='resource-killing').map(r=>{
   const killing=r.roles.helper,resource=r.roles.target,day='visible:day';
   const participants=[killing,resource,day].map(read);
+  const wealthInterference=participants[0].layer==='visible'?actions.filter(a=>a.kind==='wealth'&&a.roles.resource===resource).map(a=>{
+   const wealth=a.roles.wealth,threat=threats.get(a.originalRouteId);
+   const peerRescues=threat.rescueRouteIds.map(id=>routes.get(id)).filter(r=>r.ruleId==='resource-peer-rescue').map(r=>{
+    const peer=read(r.roles.helper);
+    return {
+     routeId:r.id,groundingBasis:r.groundingBasis,peer,peerToWealth:edge(peer.actorId,wealth,'control'),
+     peerKillingCombinationContactIds:peer.combinationContactIds.filter(id=>participants[0].combinationContactIds.includes(id)),
+     actualRescue:null,
+    };
+   });
+   return {
+    wealthActionId:a.id,threatRouteId:a.originalRouteId,
+    claimIds:['R03-killing-resource-preserved-by-peer','R03-peer-controls-damaging-wealth-commentary','R03-wealth-feeds-killing-and-damages-resource-commentary'],
+    wealthToKilling:edge(wealth,killing,'generate'),peerRescues,actualPreservation:null,
+   };
+  }):[];
   return {
    routeId:r.id,groundingBasis:r.groundingBasis,roles:{killing,resource,day},participants,
    supplyEdges:[edge(killing,resource,'generate'),edge(resource,day,'generate')],
-   dayPressure:edge(killing,day,'control'),
+   dayPressure:edge(killing,day,'control'),wealthInterference,
    outputActionIds:actions.filter(a=>a.kind==='output'&&a.roles.resource===resource).map(a=>a.id),
    contexts:resourceKillingContexts.map(({id,assumedDirection,claimIds,conditions})=>({
     id,assumedDirection,dayPremise:assumedDirection===null?'not-specified':dayPremise(assumedDirection,direction,s.completeScope),
