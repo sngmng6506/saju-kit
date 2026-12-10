@@ -78,3 +78,6 @@ console.log('V57_CONDITIONAL_FORMATION '+JSON.stringify(formation));
 
 for(const b of [formation.all,formation.current]){assert.equal(b.certificates.baseline.rows,b.covered);assert.equal(b.certificates.target.rows,b.covered);assert.equal(b.certificates.command.rows,b.commandVariants);for(const x of Object.values(b.certificates)){assert.ok(x.bothPossible<=x.satisfyPossible&&x.bothPossible<=x.blockPossible);assert.equal(Object.values(x.minSatisfy).reduce((a,n)=>a+n,0),x.satisfyPossible);assert.equal(Object.values(x.minBlock).reduce((a,n)=>a+n,0),x.blockPossible);}}
 console.log('V57_MINIMAL_FORMATION '+JSON.stringify({all:formation.all.certificates,current:formation.current.certificates}));
+
+assert.equal(formation.frontier.charts,240);for(const scope of ['all','current'])for(const kind of ['baseline','target','command']){const x=formation.frontier[scope][kind];assert.equal(x.rows,formation[scope].certificates[kind].rows);assert.equal(x.literals,x.positiveLiterals+x.negativeLiterals);assert.equal(x.literals,x.literalWithObservation+x.unobservedOnly);assert.equal(Object.values(x.byEvidence).reduce((a,n)=>a+n,0),x.literals);for(const p of Object.values(x.byCondition))assert.equal(p.rows,p.observedTrue+p.observedFalse+p.unresolved);}
+console.log('V57_DECISION_FRONTIER '+JSON.stringify(formation.frontier));

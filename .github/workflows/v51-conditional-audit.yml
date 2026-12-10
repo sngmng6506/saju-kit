@@ -32,6 +32,8 @@ on:
       - 'research/semantic-interpretation/v57-conditional-formation.test.mjs'
       - 'research/semantic-interpretation/v57-minimal-formation-conditions.mjs'
       - 'research/semantic-interpretation/v57-minimal-formation-conditions.test.mjs'
+      - 'research/semantic-interpretation/v57-decision-frontier.mjs'
+      - 'research/semantic-interpretation/v57-decision-frontier.test.mjs'
       - '.github/workflows/v51-conditional-audit.yml'
   workflow_dispatch:
 permissions:

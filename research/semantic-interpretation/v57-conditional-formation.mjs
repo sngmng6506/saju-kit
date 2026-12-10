@@ -1,3 +1,4 @@
+import {createDecisionFrontierAudit} from './v57-decision-frontier.mjs';
 import {minimalFormationConditions,reviewCertificateInteractions} from './v57-minimal-formation-conditions.mjs';
 // Research-only conditional logic over the existing canonical rule graph.
 // Variables mean ASSUMED effective route, not observed structure or truth.
@@ -98,7 +99,7 @@ function add(b,c,r){
  }
 }
 export function createConditionalFormationAudit(){
- const all=bucket(),current=bucket(),chartPresence={targetChanged:0,commandChanged:0,conditionalRescueCoverage:0};let charts=0;
+ const frontier=createDecisionFrontierAudit(),all=bucket(),current=bucket(),chartPresence={targetChanged:0,commandChanged:0,conditionalRescueCoverage:0};let charts=0;
  return {observeChart(rows){
  let target=false,command=false,rescue=false;
  for(const {packet,hidden,current:isCurrent} of rows){
@@ -110,10 +111,10 @@ export function createConditionalFormationAudit(){
  if(c&&!h)throw Error('conditional formation hidden candidate missing');
  const inter=packet.interactionCandidates.find(x=>x.candidateId===review.candidateId);
  const r=c?compareEvidenceAssumptions(c,h,complete,inter):null;
- add(all,c,r);if(isCurrent)add(current,c,r);
+ add(all,c,r);if(isCurrent)add(current,c,r);if(r)frontier.observeCandidate(packet,c,h,r,isCurrent);
  if(r){if(r.baseline.state!==r.targetReview.state)target=true;if(r.commandReviews.some(v=>v.result.state!==r.targetReview.state))command=true;if(r.threatCoverage.some(t=>t.groundedThreat&&!t.groundedRescueIds.length&&t.conditionalTargetRescueIds.length))rescue=true;}
  }
  }
- if(target)chartPresence.targetChanged++;if(command)chartPresence.commandChanged++;if(rescue)chartPresence.conditionalRescueCoverage++;charts++;
- },summary(){return {charts,all,current,chartPresence,scope:'hypothetical-effect-assumptions-on-enumerated-rule-graph-not-actual-formation',actualSelection:null};}};
+ if(target)chartPresence.targetChanged++;if(command)chartPresence.commandChanged++;if(rescue)chartPresence.conditionalRescueCoverage++;frontier.finishChart();charts++;
+ },summary(){return {charts,all,current,chartPresence,frontier:frontier.summary(),scope:'hypothetical-effect-assumptions-on-enumerated-rule-graph-not-actual-formation',actualSelection:null};}};
 }
