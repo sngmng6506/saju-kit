@@ -1,3 +1,4 @@
+import {reviewClimateBranch} from '../pattern/formation-climate-compatibility.js';
 import {reviewBalanceBranch} from '../pattern/formation-balance-compatibility.js';
 import {reviewRootDependencies,analyzeSupplyPressureChain,reviewOpposingSupplyContacts,reviewSelectiveAvailability,reviewRootExclusionScenario,compareSupplyFormationHypotheses} from '../pattern/formation-supply-scenarios.js';
 import {buildConditionalFormation,evaluateConditionalFormation} from '../pattern/conditional-formation.js';
@@ -207,4 +208,17 @@ export function projectFormationBalanceReview(packet,query){
  if(new Set(directions).size!==directions.length)throw Error('duplicate balance hypothesis');
  const agreement=branches.length<2?'not-comparable':JSON.stringify(branches[0].partition.positiveIds.slice().sort())===JSON.stringify(branches[1].partition.positiveIds.slice().sort())&&JSON.stringify(branches[0].partition.damageIds.slice().sort())===JSON.stringify(branches[1].partition.damageIds.slice().sort())?'same-covered-role-sets':'different-covered-role-sets';
  return structuredClone({...base,review:{strength,branches,agreement,actualConflict:null}});
+}
+
+export const FORMATION_CLIMATE_REVIEW_VERSION='formation-climate-review-v1-preview';
+export function projectFormationClimateReview(packet,query){
+ if(!query||typeof query!=='object'||Array.isArray(query)||query.policy!==FORMATION_CLIMATE_REVIEW_VERSION||Object.keys(query).some(k=>!['policy','candidateId','assumptions'].includes(k)))throw bad();
+ const decision=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
+ const base={version:FORMATION_CLIMATE_REVIEW_VERSION,status:decision.status,state:decision.state,candidateId:decision.candidateId,target:decision.target,activeLayers:decision.activeLayers,missingLayers:decision.missingLayers,completeHour:decision.completeHour,assumptions:decision.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualUsefulElement:null,actualAdequacy:null,limitations:['exact-stem-and-source-group-preserved','ungrouped-members-reviewed-separately','conditional-source-not-activated','contact-screen-hypothesis-not-effective-restriction','balance-membership-not-balance-adequacy','counts-not-probabilities','no-method-precedence']};
+ if(!decision.formula||!decision.certificate.scopeComplete)return structuredClone({...base,review:null});
+ const c=packet.canonicalCandidates.find(x=>x.candidateId===decision.candidateId),m=packet.methodCandidates.find(x=>x.candidateId===decision.candidateId),climate=packet.legacy.legacy.objectives?.climate;
+ if(!c||!m||!Array.isArray(climate))throw Error('climate review candidate missing');
+ const grounded=c.routes.filter(r=>r.grounded).map(r=>r.id),a=new Map(decision.assumptions.map(r=>[r.routeId,r.effective]));
+ const branches=m.branches.map(b=>reviewClimateBranch(decision.formula,b,climate,grounded,a));
+ return structuredClone({...base,review:{branches,actualConflict:null}});
 }

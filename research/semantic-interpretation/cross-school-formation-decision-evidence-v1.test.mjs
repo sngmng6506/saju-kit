@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,compactFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION,FORMATION_EXPLANATION_CONTRACT_VERSION,FORMATION_SUPPLY_REVIEW_VERSION,projectFormationSupplyReview,FORMATION_BALANCE_REVIEW_VERSION,projectFormationBalanceReview,createFormationExplanationContract,validateFormationExplanationResponse,routeExplanationQuestion,QUESTION_ROUTING_VERSION} from 'saju-kit/service';
+import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,compactFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION,FORMATION_EXPLANATION_CONTRACT_VERSION,FORMATION_SUPPLY_REVIEW_VERSION,projectFormationSupplyReview,FORMATION_BALANCE_REVIEW_VERSION,projectFormationBalanceReview,FORMATION_CLIMATE_REVIEW_VERSION,projectFormationClimateReview,createFormationExplanationContract,validateFormationExplanationResponse,routeExplanationQuestion,QUESTION_ROUTING_VERSION} from 'saju-kit/service';
 import {minimalFormationConditions} from '../../src/features/pattern/minimal-formation-conditions.js';
 import {evaluateConditionalFormation} from '../../src/features/pattern/conditional-formation.js';
 function checkCompact(q){
@@ -99,6 +99,29 @@ test('confirmed question topics preserve candidate decision and separate method 
  assert.equal(supply.state,dec.state);assert.equal(supply.actualFormation,null);
  const bq={policy:FORMATION_BALANCE_REVIEW_VERSION,candidateId:id},balance=projectFormationBalanceReview(p,bq);
  assert.equal(balance.state,dec.state);assert.equal(balance.actualUsefulElement,null);
+ const cq={policy:FORMATION_CLIMATE_REVIEW_VERSION,candidateId:id},climate=projectFormationClimateReview(p,cq);
+ assert.equal(climate.state,dec.state);assert.equal(climate.actualAdequacy,null);
+ if(!dec.formula||!dec.certificate.scopeComplete)assert.equal(climate.review,null);
+ else {
+ const cs=p.legacy.legacy.objectives.climate;
+ for(const b of climate.review.branches){
+ assert.deepEqual(b.sources.map(s=>s.sourceId),cs.map(s=>s.sourceId));
+ const bb=balance.review.branches.find(x=>x.assumedDirection===b.assumedDirection);
+ if(bb){assert.deepEqual(b.positiveIds,bb.partition.positiveIds);assert.deepEqual(b.damageIds,bb.partition.damageIds);}
+ for(const src of b.sources){
+ const native=cs.find(x=>x.sourceId===src.sourceId);
+ assert.equal(src.conditionResolved,false);assert.equal(src.kind,native.kind);assert.equal(src.when,native.when);
+ for(const g of src.groups){
+ const ng=g.groupIndex===null?native.ungrouped:native.groups[g.groupIndex];
+ assert.deepEqual(g.members.map(m=>m.stem),ng.members.filter((m,i)=>g.memberIndex===null||g.memberIndex===i).map(m=>m.stem));
+ for(const m of g.members){const nm=ng.members[m.memberIndex];assert.deepEqual(m.options.map(o=>[o.actorId,o.screenMet]),nm.options.map(o=>[o.actorId,o.screenMet]));}
+ assert.equal(g.partition.counts.total,supply.review.comparison.scenarios[0].counts.total);
+ if(bb)for(const cell of bb.partition.cells){const sum=g.partition.cells.filter(x=>x.positiveEffective===cell.positiveEffective&&x.damageEffective===cell.damageEffective).reduce((a,x)=>a+BigInt(x.counts.total),0n);assert.equal(sum,BigInt(cell.counts.total));}
+ assert.equal(g.partition.actualAdequacy,null);
+ }
+ }
+ }
+ }
  if(!dec.formula||!dec.certificate.scopeComplete)assert.equal(balance.review,null);
  else{
  const method=p.methodCandidates.find(x=>x.candidateId===id);

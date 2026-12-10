@@ -376,6 +376,7 @@
         "FLOW_TRANSIT_VERSION",
         "FOCUSED_EXPLANATION_VERSION",
         "FORMATION_BALANCE_REVIEW_VERSION",
+        "FORMATION_CLIMATE_REVIEW_VERSION",
         "FORMATION_DECISION_COMPACT_VERSION",
         "FORMATION_DECISION_EVIDENCE_VERSION",
         "FORMATION_EXPLANATION_CONTRACT_VERSION",
@@ -639,6 +640,7 @@
         "projectBodyUse",
         "projectBodyUseReview",
         "projectFormationBalanceReview",
+        "projectFormationClimateReview",
         "projectFormationDecisionEvidence",
         "projectFormationSupplyReview",
         "projectGeunmyohwasil",
@@ -1598,7 +1600,8 @@
         "createFormationExplanationContract",
         "validateFormationExplanationResponse",
         "projectFormationSupplyReview",
-        "projectFormationBalanceReview"
+        "projectFormationBalanceReview",
+        "projectFormationClimateReview"
       ],
       "inputScope": "selected-v4-evidence-packet-and-candidate",
       "integration": "separate",
@@ -1774,7 +1777,8 @@
       "compactFormationDecisionEvidence",
       "selectFormationExplanationEvidence",
       "projectFormationSupplyReview",
-      "projectFormationBalanceReview"
+      "projectFormationBalanceReview",
+      "projectFormationClimateReview"
     ],
     "orchestration": [
       "routeExplanationQuestion",
