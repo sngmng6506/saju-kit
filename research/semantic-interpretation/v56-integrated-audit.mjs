@@ -75,3 +75,6 @@ assert.equal(sourceNovel,305);assert.equal(sourceCurrentNovel,17);assert.equal(s
 
 const formation=formationAudit.summary();assert.equal(formation.charts,240);assert.equal(formation.all.candidates,7728);assert.equal(formation.all.covered,6080);assert.equal(formation.all.groundedThreats,3122);assert.equal(formation.all.groundedThreatsWithoutGroundedRescue,2316);for(const b of [formation.all,formation.current]){assert.equal(Object.values(b.baseline).reduce((a,n)=>a+n,0),b.covered);assert.equal(Object.values(b.targetTransitions).reduce((a,n)=>a+n,0),b.covered);assert.equal(Object.values(b.commandTransitions).reduce((a,n)=>a+n,0),b.commandVariants);}
 console.log('V57_CONDITIONAL_FORMATION '+JSON.stringify(formation));
+
+for(const b of [formation.all,formation.current]){assert.equal(b.certificates.baseline.rows,b.covered);assert.equal(b.certificates.target.rows,b.covered);assert.equal(b.certificates.command.rows,b.commandVariants);for(const x of Object.values(b.certificates)){assert.ok(x.bothPossible<=x.satisfyPossible&&x.bothPossible<=x.blockPossible);assert.equal(Object.values(x.minSatisfy).reduce((a,n)=>a+n,0),x.satisfyPossible);assert.equal(Object.values(x.minBlock).reduce((a,n)=>a+n,0),x.blockPossible);}}
+console.log('V57_MINIMAL_FORMATION '+JSON.stringify({all:formation.all.certificates,current:formation.current.certificates}));

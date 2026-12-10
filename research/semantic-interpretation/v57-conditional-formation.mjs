@@ -1,3 +1,4 @@
+import {minimalFormationConditions,reviewCertificateInteractions} from './v57-minimal-formation-conditions.mjs';
 // Research-only conditional logic over the existing canonical rule graph.
 // Variables mean ASSUMED effective route, not observed structure or truth.
 const key=JSON.stringify,unique=xs=>[...new Set(xs)],inc=(o,k)=>o[k]=(o[k]??0)+1;
@@ -42,20 +43,22 @@ export function evaluateConditionalFormation(formula,assumptions,complete=true){
 // Deliberately optimistic hypothetical stress input: assume each
 // covered route effective, leave all others unknown. Not a prediction,
 // and not a claim that the assumptions can be jointly realized.
-export function compareEvidenceAssumptions(c,hidden,complete){
+export function compareEvidenceAssumptions(c,hidden,complete,interaction){
  const formula=buildConditionalFormation(c),grounded=c.routes.filter(r=>r.grounded).map(r=>r.id),routeIds=new Set(formula.variables);
  const target=unique((hidden?.contexts??[]).map(r=>r.canonicalRouteId));
  const sources=hidden?.sourceCommand?.contexts??[];
  const validate=xs=>{if(xs.some(id=>!routeIds.has(id)))throw Error('conditional assumption route missing');};
  validate(target);validate(sources.map(r=>r.canonicalRouteId));
- const assume=ids=>evaluateConditionalFormation(formula,new Map(unique(ids).map(id=>[id,true])),complete);
+ const assumed=ids=>new Map(unique(ids).map(id=>[id,true]));
+ const assume=ids=>evaluateConditionalFormation(formula,assumed(ids),complete);
+ const certificate=ids=>{const a=assumed(ids),conditions=minimalFormationConditions(formula,a,complete);return {conditions,interaction:reviewCertificateInteractions(interaction,a,conditions)};};
  const baseline=assume(grounded),targetReview=assume([...grounded,...target]);
  // Do not combine mutually inconsistent command hypotheses, even when
  // they originate in the same textual source.
  const variants=unique(sources.flatMap(r=>r.variants.filter(v=>v.exact).map(v=>v.id)));
  const commandReviews=variants.map(variantId=>{
  const ids=unique(sources.filter(r=>r.variants.some(v=>v.id===variantId&&v.exact)).map(r=>r.canonicalRouteId));
- return {variantId,assumedSourceRouteIds:ids,result:assume([...grounded,...target,...ids])};
+ return {variantId,assumedSourceRouteIds:ids,result:assume([...grounded,...target,...ids]),certificate:certificate([...grounded,...target,...ids])};
  });
  // These are exact graph coverage changes, not actual rescue or efficacy.
  const threatCoverage=formula.threats.map(t=>({
@@ -64,11 +67,23 @@ export function compareEvidenceAssumptions(c,hidden,complete){
  conditionalTargetRescueIds:t.rescueIds.filter(id=>target.includes(id)&&!grounded.includes(id)),
  conditionalTargetThreat:target.includes(t.threatId)&&!grounded.includes(t.threatId)
  }));
- return {formula,baseline,targetReview,commandReviews,threatCoverage,actualFormation:null};
+ return {formula,baseline,targetReview,commandReviews,threatCoverage,baselineCertificate:certificate(grounded),targetCertificate:certificate([...grounded,...target]),actualFormation:null};
 }
-function bucket(){return {candidates:0,covered:0,baseline:{},target:{},targetTransitions:{},commandVariants:0,commandTransitions:{},targetChangedCandidates:0,commandChangedCandidates:0,groundedThreats:0,groundedThreatsWithoutGroundedRescue:0,newConditionalRescueCoverage:0,newConditionalThreats:0,groundedSupportAndDamage:0,modeledBaselineUnresolved:0,unresolvedClauseCounts:{},noEnumeratedSupport:0};}
+function bucket(){return {candidates:0,covered:0,baseline:{},target:{},targetTransitions:{},commandVariants:0,commandTransitions:{},targetChangedCandidates:0,commandChangedCandidates:0,groundedThreats:0,groundedThreatsWithoutGroundedRescue:0,newConditionalRescueCoverage:0,newConditionalThreats:0,groundedSupportAndDamage:0,modeledBaselineUnresolved:0,unresolvedClauseCounts:{},noEnumeratedSupport:0,certificates:{baseline:certificateBucket(),target:certificateBucket(),command:certificateBucket()}};}
+function certificateBucket(){return {rows:0,satisfyPossible:0,blockPossible:0,bothPossible:0,minSatisfy:{},minBlock:{},maxCertificateCount:'0',alreadyAssumedContactRows:0,sharedRootRows:0,missingFootprintRows:0};}
+function addCertificate(b,r){
+ b.rows++;const s=r.conditions.satisfaction,d=r.conditions.blocking;
+ if(s.possible){b.satisfyPossible++;inc(b.minSatisfy,String(s.minAdditionalAssignments));}
+ if(d.possible){b.blockPossible++;inc(b.minBlock,String(d.minAdditionalAssignments));}
+ if(s.possible&&d.possible)b.bothPossible++;
+ if(BigInt(s.certificateCount)>BigInt(b.maxCertificateCount))b.maxCertificateCount=s.certificateCount;
+ if(r.interaction.pairs.some(x=>x.bothAssumed&&x.restrictionContactObserved))b.alreadyAssumedContactRows++;
+ if(r.interaction.pairs.some(x=>x.sharedPhysicalRootIds.length))b.sharedRootRows++;
+ if(r.interaction.missingFootprintRouteIds.length)b.missingFootprintRows++;
+}
 function add(b,c,r){
  b.candidates++;if(!r)return;b.covered++;
+ addCertificate(b.certificates.baseline,r.baselineCertificate);addCertificate(b.certificates.target,r.targetCertificate);for(const v of r.commandReviews)addCertificate(b.certificates.command,v.certificate);
  inc(b.baseline,r.baseline.state);inc(b.target,r.targetReview.state);
  inc(b.targetTransitions,key([r.baseline.state,r.targetReview.state]));
  if(r.baseline.state!==r.targetReview.state)b.targetChangedCandidates++;
@@ -93,7 +108,8 @@ export function createConditionalFormationAudit(){
  if(Boolean(c)!==review.graphCovered)throw Error('conditional formation candidate coverage mismatch');
  const h=hidden.candidates.find(x=>x.candidateId===review.candidateId);
  if(c&&!h)throw Error('conditional formation hidden candidate missing');
- const r=c?compareEvidenceAssumptions(c,h,complete):null;
+ const inter=packet.interactionCandidates.find(x=>x.candidateId===review.candidateId);
+ const r=c?compareEvidenceAssumptions(c,h,complete,inter):null;
  add(all,c,r);if(isCurrent)add(current,c,r);
  if(r){if(r.baseline.state!==r.targetReview.state)target=true;if(r.commandReviews.some(v=>v.result.state!==r.targetReview.state))command=true;if(r.threatCoverage.some(t=>t.groundedThreat&&!t.groundedRescueIds.length&&t.conditionalTargetRescueIds.length))rescue=true;}
  }
