@@ -1,3 +1,4 @@
+import {buildFormationExplanationBrief} from '../pattern/formation-explanation-brief.js';
 import {reviewFormationPriorities} from '../pattern/formation-priorities.js';
 import {indexCrossMethodIdentities,encodeCrossMethodEvidence,decodeCrossMethodEvidence} from '../pattern/formation-cross-method-evidence.js';
 import {reviewFormationDecisionFrontier} from '../pattern/formation-decision-frontier.js';
@@ -346,4 +347,23 @@ export function projectFormationPriorityReview(packet,contexts,query){
  if(!candidate||!interaction)throw Error('priority candidate missing');
  const joint=j?.review??null,ir=reviewFormationInvariants(d.formula,a,joint?[{id:'scenario-1',objectives:joint.objectives,roleConflicts:joint.roleConflicts}]:[]),nf=reviewFormationDecisionFrontier(d.formula,[],a),sf=joint?reviewFormationDecisionFrontier(d.formula,joint.objectives,a):null;
  return structuredClone({...base,selection:query.selection??null,review:reviewFormationPriorities(d,candidate,interaction,ir,nf,sf,joint)});
+}
+
+export const FORMATION_EXPLANATION_BRIEF_VERSION='formation-explanation-brief-v1-preview';
+export function projectFormationExplanationBrief(packet,contexts,query){
+ const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ if(!object(contexts)||Object.keys(contexts).some(k=>!['bodyReview','work'].includes(k))||!object(query)||query.policy!==FORMATION_EXPLANATION_BRIEF_VERSION||Object.keys(query).some(k=>!['policy','candidateId','assumptions','selection','maxDetailRoutes','language'].includes(k))||query.selection!==undefined&&!object(query.selection)||query.maxDetailRoutes!==undefined&&(!Number.isInteger(query.maxDetailRoutes)||query.maxDetailRoutes<0||query.maxDetailRoutes>32)||!['ko','ja','en'].includes(query.language??'ko'))throw bad();
+ const d=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions}),j=query.selection===undefined?null:projectFormationJointReview(packet,contexts,{policy:FORMATION_JOINT_REVIEW_VERSION,candidateId:d.candidateId,assumptions:d.assumptions,selection:query.selection});
+ const base={version:FORMATION_EXPLANATION_BRIEF_VERSION,language:query.language??'ko',status:d.status,instructions:['Explain the engine result, do not recompute or choose a candidate.','Treat all route effects and joint selections as hypothetical.','Distinguish native formation from selected objectives and structural evidence.','Acknowledge limitations and cite required reference IDs with matching claim kind.','Do not infer an adverse outcome from missing or omitted detail.','Return summary verbatim, claims with kind/text/evidenceIds, and limitationsAcknowledged:true.']};
+ const opts={maxDetailRoutes:query.maxDetailRoutes??8};
+ if(!d.formula||!d.certificate.scopeComplete)return structuredClone({...base,...buildFormationExplanationBrief(d,null,{selection:null},opts)});
+ const candidate=packet.canonicalCandidates.find(x=>x.candidateId===d.candidateId),interaction=packet.interactionCandidates.find(x=>x.candidateId===d.candidateId),a=new Map(d.assumptions.map(x=>[x.routeId,x.effective]));
+ if(!candidate||!interaction)throw Error('brief candidate missing');
+ const joint=j?.review??null,ir=reviewFormationInvariants(d.formula,a,joint?[{id:'scenario-1',objectives:joint.objectives,roleConflicts:joint.roleConflicts}]:[]),nf=reviewFormationDecisionFrontier(d.formula,[],a),sf=joint?reviewFormationDecisionFrontier(d.formula,joint.objectives,a):null;
+ const priority=reviewFormationPriorities(d,candidate,interaction,ir,nf,sf,joint),supply=projectFormationSupplyReview(packet,{candidateId:d.candidateId,policy:FORMATION_SUPPLY_REVIEW_VERSION}).review;
+ return structuredClone({...base,...buildFormationExplanationBrief(d,priority,{candidate,actors:packet.legacy.legacy.legacy.evidence.actors,supply,joint,nativeFrontier:nf,selectedFrontier:sf,selection:query.selection??null},opts)});
+}
+export function validateFormationExplanationBriefResponse(brief,response){
+ if(brief?.version!==FORMATION_EXPLANATION_BRIEF_VERSION||!Array.isArray(brief.references)||!brief.summary)throw bad();
+ return validateFormationExplanationResponse({version:FORMATION_EXPLANATION_CONTRACT_VERSION,references:brief.references,summary:brief.summary},response);
 }

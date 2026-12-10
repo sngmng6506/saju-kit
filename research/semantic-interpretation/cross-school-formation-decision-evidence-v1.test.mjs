@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,compactFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION,FORMATION_EXPLANATION_CONTRACT_VERSION,FORMATION_SUPPLY_REVIEW_VERSION,projectFormationSupplyReview,FORMATION_BALANCE_REVIEW_VERSION,projectFormationBalanceReview,FORMATION_CLIMATE_REVIEW_VERSION,projectFormationClimateReview,FORMATION_BODY_USE_REVIEW_VERSION,projectFormationBodyUseReview,analyzeBodyUseReview,BODY_USE_REVIEW_VERSION,BODY_USE_CONVENTION,projectFormationMangpaiReview,FORMATION_MANGPAI_REVIEW_VERSION,analyzeMangpaiWork,MANGPAI_WORK_VERSION,MANGPAI_CONVENTION,FORMATION_JOINT_REVIEW_VERSION,projectFormationJointReview,FORMATION_INVARIANT_REVIEW_VERSION,projectFormationInvariantReview,FORMATION_FRONTIER_REVIEW_VERSION,projectFormationFrontierReview,FORMATION_CROSS_METHOD_EVIDENCE_VERSION,projectFormationCrossMethodEvidence,restoreFormationCrossMethodEvidence,FORMATION_PRIORITY_REVIEW_VERSION,projectFormationPriorityReview,createFormationExplanationContract,validateFormationExplanationResponse,routeExplanationQuestion,QUESTION_ROUTING_VERSION} from 'saju-kit/service';
+import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,compactFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION,FORMATION_EXPLANATION_CONTRACT_VERSION,FORMATION_SUPPLY_REVIEW_VERSION,projectFormationSupplyReview,FORMATION_BALANCE_REVIEW_VERSION,projectFormationBalanceReview,FORMATION_CLIMATE_REVIEW_VERSION,projectFormationClimateReview,FORMATION_BODY_USE_REVIEW_VERSION,projectFormationBodyUseReview,analyzeBodyUseReview,BODY_USE_REVIEW_VERSION,BODY_USE_CONVENTION,projectFormationMangpaiReview,FORMATION_MANGPAI_REVIEW_VERSION,analyzeMangpaiWork,MANGPAI_WORK_VERSION,MANGPAI_CONVENTION,FORMATION_JOINT_REVIEW_VERSION,projectFormationJointReview,FORMATION_INVARIANT_REVIEW_VERSION,projectFormationInvariantReview,FORMATION_FRONTIER_REVIEW_VERSION,projectFormationFrontierReview,FORMATION_CROSS_METHOD_EVIDENCE_VERSION,projectFormationCrossMethodEvidence,restoreFormationCrossMethodEvidence,FORMATION_PRIORITY_REVIEW_VERSION,projectFormationPriorityReview,FORMATION_EXPLANATION_BRIEF_VERSION,projectFormationExplanationBrief,validateFormationExplanationBriefResponse,createFormationExplanationContract,validateFormationExplanationResponse,routeExplanationQuestion,QUESTION_ROUTING_VERSION} from 'saju-kit/service';
 import {minimalFormationConditions} from '../../src/features/pattern/minimal-formation-conditions.js';
 import {evaluateConditionalFormation} from '../../src/features/pattern/conditional-formation.js';
 function checkCompact(q){
@@ -123,6 +123,18 @@ test('confirmed question topics preserve candidate decision and separate method 
  assert.equal(fr.state,dec.state);assert.equal(fr.actualFormation,null);
  const pr=projectFormationPriorityReview(p,{bodyReview:body,work},{policy:FORMATION_PRIORITY_REVIEW_VERSION,candidateId:id,...(Object.keys(selection).length?{selection}:{})});
  assert.equal(pr.state,dec.state);assert.equal(pr.actualPriority,null);
+ const brief=projectFormationExplanationBrief(p,{bodyReview:body,work},{policy:FORMATION_EXPLANATION_BRIEF_VERSION,candidateId:id,...(Object.keys(selection).length?{selection}:{}),maxDetailRoutes:2});
+ assert.equal(brief.summary.state,dec.state);assert.equal(brief.actualFormation,null);
+ const response={summary:brief.summary,limitationsAcknowledged:true,claims:brief.references.filter(x=>x.required).map(x=>({kind:x.kind,text:'조건부 근거 확인',evidenceIds:[x.id]}))};
+ assert.equal(validateFormationExplanationBriefResponse(brief,response).valid,true);assert.equal(validateFormationExplanationBriefResponse(brief,{...response,summary:{...response.summary,actualFormation:true}}).valid,false);
+ if(!dec.formula||!dec.certificate.scopeComplete)assert.equal(brief.analysis,null);else{
+ assert.deepEqual(brief.analysis.routes.map(r=>r.routeId),pr.review.groups.flatMap(g=>g.routeIds));assert.ok(brief.coverage.detailedRoutes<=2);
+ assert.equal(brief.coverage.detailedRoutes+brief.coverage.omittedDetailRoutes+brief.coverage.unavailableDetailRoutes,brief.coverage.totalRoutes);
+ const refs=new Map(brief.analysis.routes.map(r=>[r.ref,r.routeId]));
+ assert.deepEqual(brief.analysis.native.supportRefs.map(x=>refs.get(x)),dec.formula.supports);
+ assert.deepEqual(brief.analysis.native.threats.map(t=>({threatId:refs.get(t.threatRef),rescueIds:t.rescueRefs.map(x=>refs.get(x))})),dec.formula.threats);
+ for(const row of brief.analysis.routes){const x=pr.review.rows.find(r=>r.routeId===row.routeId);assert.equal(row.priority,x.priority);assert.equal(row.nativeRequirement,x.nativeRequirement);assert.equal(row.actualEffect,null);}
+ }
  if(!dec.formula||!dec.certificate.scopeComplete)assert.equal(pr.review,null);else{
  assert.deepEqual(pr.review.rows.map(r=>r.routeId),dec.formula.variables);
  assert.deepEqual(pr.review.groups.flatMap(g=>g.routeIds).sort(),dec.formula.variables.slice().sort());

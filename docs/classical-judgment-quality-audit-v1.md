@@ -389,3 +389,11 @@ V58 정확 카운트로 기본 극성 분할, V59-5 정확 카운트로 대안�
 ### V60-3 JSON 왕복 결함 수정
 
 초기 V60-3 합성 테스트 58/58 PASS 후 실제 명식 정량 감사 및 V48 교차 분석에서 compact decision의 `edgeId:undefined`, `state:undefined` 등 원본 속성이 JSON 직렬화에서 사라져 엄밀한 복원 비교가 실패했습니다. 원본 판단을 수정하거나 비교를 약화하지 않고 두 wire 형식 모두 null placeholder 및 정확 `undefinedPaths`를 보존하도록 수정했습니다. 복원은 own-property 경로 및 null placeholder를 검증하고 undefined 속성을 정확히 복구합니다. 명시 null은 별도로 유지하며 중복/잘못된 경로는 거부합니다. rawBytes/encodedBytes는 이 sidecar 비용도 포함합니다. plain/사전 형식의 합성 undefined 복원 검증 추가, 전체 CI 재검증 전 복원율/압축률은 미확정입니다.
+
+## V60-5 LLM 해설용 선택 후보 종합 판단 패킷
+
+`projectFormationExplanationBrief(packet,{bodyReview?,work?},{policy:FORMATION_EXPLANATION_BRIEF_VERSION,candidateId,selection?,assumptions?,maxDetailRoutes?,language?})`는 기존 V57/V58/V59/V60 판단 계산을 재사용하는 해설 전용 projection입니다. 호출자가 후보와 선택 가설을 명시합니다. 자동 후보 선호 또는 학파 선택 없음. 선택 없음은 기존 기본 성패 및 공급 가설만 검토하며 조후/체용/맹파 공동 목적을 자동 선택하지 않습니다. 제한/미완전 범위에서는 analysis:null과 원본 상태/명시 가정/범위 한계를 유지합니다. 전체 원국 및 다른 후보의 해설 패킷은 아닙니다.
+
+완전 범위에서 전체 정규 경로의 정확 ID를 한 번씩 route catalog에 유지하고 R1... 단축 참조로 기본 논리식/구응/효력 리터럴/공동 목적의 AND-OR-AND 절 및 상충 경로를 연결합니다. 우선순위, 기본·선택 필요성, 추가 질의 분기, 관측 상태 및 통근 제한 문맥을 반환합니다. 성패 조건과 공동 목적 충족 실패는 분리합니다. 기존 관측 상세가 있는 경로 중 우선순위 상위 maxDetailRoutes(기본 8, 0~32)만 출처/조건/간선 상세를 포함하고 나머지는 omitted 또는 unavailable로 구분합니다. 상세 수 제한은 전체 패킷의 바이트 또는 토큰 상한이 아닙니다. 누락된 상세는 기존 V57/V60-3 조회로 추가 확인할 수 있고 부정 근거가 아닙니다. 공급 가설 비교는 명시 가정과 별도의 기존 화면입니다. 정확한 단일/두 단계 결정 증인을 참조로 포함합니다. 이 projection은 무손실 codec이 아니며 실제 효력, 통근 충분성, 조후 적정성, 신강/신약 선택, 실제 길흉을 확정하지 않습니다.
+
+LLM은 summary를 변경하지 않고 claims:{kind,text,evidenceIds} 및 limitationsAcknowledged:true를 반환합니다. `validateFormationExplanationBriefResponse`는 V57 기존 validator를 재사용하여 summary 일치, 허용 claim kind, 실제 존재하는 참조, 필수 참조 및 한계 인정 여부를 검사합니다. 기본/선택 필요 조건 및 명시 가정은 필수 conditional 참조입니다. 제한 상태에서 구조적 주장 금지. 자연어 의미/진위 검사나 실제 LLM 실행은 하지 않습니다. 240개 기존 대표 시나리오의 완전 범위에서 전체 route 및 논리식 보존, 상세 cap, 참조 경로, 전체 집계 대비 JSON 바이트를 감사합니다. 측정은 UTF-8 JSON 크기이며 모델 토큰/가격 아님. 기존 정책과 문헌 수정 없음. CI 전 신규 실측 미확정입니다.

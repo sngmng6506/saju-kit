@@ -1,3 +1,4 @@
+import {buildFormationExplanationBrief} from '../../src/features/pattern/formation-explanation-brief.js';
 import {reviewFormationPriorities} from '../../src/features/pattern/formation-priorities.js';
 import {indexCrossMethodIdentities,encodeCrossMethodEvidence,decodeCrossMethodEvidence} from '../../src/features/pattern/formation-cross-method-evidence.js';
 import {reviewFormationDecisionFrontier} from '../../src/features/pattern/formation-decision-frontier.js';
@@ -36,6 +37,7 @@ function representativeJointSelection(balance,climate,bodyUse,mangpai){
  const w=mangpai.review?.rows.find(w=>w.coverageState==='all-edges-linked')??mangpai.review?.rows[0];if(w)s.mangpai={workIds:[w.workId]};
  return s;
 }
+const briefIntegration={rows:0,complete:0,routes:0,detailed:0,omitted:0,unavailable:0,requiredReferences:0,briefBytes:0,aggregateBytes:0,smaller:0};
 const priorityIntegration={rows:0,complete:0,routes:0,groups:{},reasons:{},oppositeObjectiveLiteral:0,contactRoutes:0,conflictSets:0};
 const sharedEvidenceIntegration={rows:0,complete:0,lossless:0,compressed:0,rawBytes:0,encodedBytes:0,sharedIds:0,sharedRouteIds:0,sharedPhysicalRootIds:0,exactDirectedLinks:0,aliasedIds:0};
 const frontierIntegration={rows:0,complete:0,baseline:{states:{},oneSided:0,queries:0,statesEvaluated:0,visits:0},selected:{states:{},oneSided:0,queries:0,statesEvaluated:0,visits:0}};
@@ -74,7 +76,7 @@ for(let i=0;i<240;i++){
  assert.deepEqual(restored,{...views,directedLinks:index.directedLinks});assert.ok(m.encodedBytes<=m.rawBytes);b.rows++;b.complete+=Number(Boolean(complete));b.lossless++;b.compressed+=Number(w.encoding==='id-dictionary');
  for(const k of ['rawBytes','encodedBytes','sharedIds','sharedRouteIds','sharedPhysicalRootIds','exactDirectedLinks','aliasedIds'])b[k]+=m[k];
  }
- invariantIntegration.rows++;frontierIntegration.rows++;priorityIntegration.rows++;
+ invariantIntegration.rows++;frontierIntegration.rows++;priorityIntegration.rows++;briefIntegration.rows++;
  if(q.formula&&q.certificate.scopeComplete){
  const b=Object.keys(selection).length?buildJointObjectives({balance,climate,bodyUse:bu,mangpai:mp},selection):null;
  const ir=reviewFormationInvariants(q.formula,new Map(),b?[{id:'scenario-1',objectives:b.objectives,roleConflicts:b.roleConflicts}]:[]);
@@ -86,6 +88,12 @@ for(let i=0;i<240;i++){
  }
 
  const packet=p.legacy.legacy,candidate=packet.canonicalCandidates.find(x=>x.candidateId===c.candidateId),interaction=packet.interactionCandidates.find(x=>x.candidateId===c.candidateId),joint=b?compareJointObjectives(q.formula,b.objectives,new Map(),b.roleConflicts):null,pr=reviewFormationPriorities(q,candidate,interaction,ir,frontiers.baseline,b?frontiers.selected:null,joint);
+ const brief=buildFormationExplanationBrief(q,pr,{candidate,actors:packet.legacy.legacy.legacy.evidence.actors,supply:supply.review,joint,nativeFrontier:frontiers.baseline,selectedFrontier:b?frontiers.selected:null,selection:b?selection:null});
+ const bi=briefIntegration;bi.complete++;bi.routes+=brief.coverage.totalRoutes;bi.detailed+=brief.coverage.detailedRoutes;bi.omitted+=brief.coverage.omittedDetailRoutes;bi.unavailable+=brief.coverage.unavailableDetailRoutes;bi.requiredReferences+=brief.references.filter(x=>x.required).length;
+ const briefBytes=Buffer.byteLength(JSON.stringify(brief)),aggregateBytes=Buffer.byteLength(JSON.stringify({decision:q,supply,balance,climate,bodyUse:bu,mangpai:mp,joint,invariants:ir,frontiers,priority:pr}));bi.briefBytes+=briefBytes;bi.aggregateBytes+=aggregateBytes;bi.smaller+=Number(briefBytes<aggregateBytes);
+ assert.equal(brief.summary.state,q.state);assert.equal(brief.analysis.routes.length,q.formula.variables.length);assert.ok(brief.coverage.detailedRoutes<=8);
+ const refs=new Map(brief.analysis.routes.map(r=>[r.ref,r.routeId]));assert.deepEqual(brief.analysis.native.supportRefs.map(x=>refs.get(x)),q.formula.supports);assert.deepEqual(brief.analysis.native.threats.map(t=>({threatId:refs.get(t.threatRef),rescueIds:t.rescueRefs.map(x=>refs.get(x))})),q.formula.threats);
+ for(const x of brief.references)assert.notEqual(x.path.reduce((v,k)=>v[k],brief),undefined);
  priorityIntegration.complete++;priorityIntegration.routes+=pr.rows.length;priorityIntegration.conflictSets+=pr.minimalObjectiveConflicts.length;
  assert.deepEqual(pr.groups.flatMap(g=>g.routeIds).sort(),q.formula.variables.slice().sort());
  for(const rr of pr.rows){priorityIntegration.groups[rr.priority]=(priorityIntegration.groups[rr.priority]??0)+1;for(const reason of rr.reasons)priorityIntegration.reasons[reason]=(priorityIntegration.reasons[reason]??0)+1;priorityIntegration.oppositeObjectiveLiteral+=Number(rr.oppositeObjectiveLiteralObserved);priorityIntegration.contactRoutes+=Number(rr.restrictionContacts.length>0);assert.equal(rr.actualEffect,null);}
@@ -199,3 +207,5 @@ assert.equal(frontierIntegration.rows,518);assert.equal(frontierIntegration.comp
 assert.equal(sharedEvidenceIntegration.rows,518);assert.equal(sharedEvidenceIntegration.lossless,518);assert.equal(sharedEvidenceIntegration.complete,rd.coveredComplete);assert.ok(sharedEvidenceIntegration.encodedBytes<=sharedEvidenceIntegration.rawBytes);console.log('V60_CROSS_METHOD_EVIDENCE '+JSON.stringify(sharedEvidenceIntegration));
 
 assert.equal(priorityIntegration.rows,518);assert.equal(priorityIntegration.complete,rd.coveredComplete);assert.equal(priorityIntegration.routes,invariantIntegration.routeRows);assert.equal(Object.values(priorityIntegration.groups).reduce((a,b)=>a+b,0),priorityIntegration.routes);assert.equal(priorityIntegration.conflictSets,jointIntegration.minimalConflicts);console.log('V60_FORMATION_PRIORITIES '+JSON.stringify(priorityIntegration));
+
+assert.equal(briefIntegration.rows,518);assert.equal(briefIntegration.complete,rd.coveredComplete);assert.equal(briefIntegration.routes,priorityIntegration.routes);assert.equal(briefIntegration.routes,briefIntegration.detailed+briefIntegration.omitted+briefIntegration.unavailable);console.log('V60_EXPLANATION_BRIEF '+JSON.stringify(briefIntegration));

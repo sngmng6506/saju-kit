@@ -381,6 +381,7 @@
         "FORMATION_CROSS_METHOD_EVIDENCE_VERSION",
         "FORMATION_DECISION_COMPACT_VERSION",
         "FORMATION_DECISION_EVIDENCE_VERSION",
+        "FORMATION_EXPLANATION_BRIEF_VERSION",
         "FORMATION_EXPLANATION_CONTRACT_VERSION",
         "FORMATION_EXPLANATION_VERSION",
         "FORMATION_FRONTIER_REVIEW_VERSION",
@@ -651,6 +652,7 @@
         "projectFormationClimateReview",
         "projectFormationCrossMethodEvidence",
         "projectFormationDecisionEvidence",
+        "projectFormationExplanationBrief",
         "projectFormationFrontierReview",
         "projectFormationInvariantReview",
         "projectFormationJointReview",
@@ -712,6 +714,7 @@
         "summarizeStemPerspectives",
         "unifiedExplanationTopics",
         "validateExplanationResponse",
+        "validateFormationExplanationBriefResponse",
         "validateFormationExplanationResponse"
       ]
     }
@@ -1624,7 +1627,9 @@
         "projectFormationFrontierReview",
         "projectFormationCrossMethodEvidence",
         "restoreFormationCrossMethodEvidence",
-        "projectFormationPriorityReview"
+        "projectFormationPriorityReview",
+        "projectFormationExplanationBrief",
+        "validateFormationExplanationBriefResponse"
       ],
       "inputScope": "selected-v4-evidence-packet-and-candidate",
       "integration": "separate",
@@ -1809,7 +1814,9 @@
       "projectFormationFrontierReview",
       "projectFormationCrossMethodEvidence",
       "restoreFormationCrossMethodEvidence",
-      "projectFormationPriorityReview"
+      "projectFormationPriorityReview",
+      "projectFormationExplanationBrief",
+      "validateFormationExplanationBriefResponse"
     ],
     "orchestration": [
       "routeExplanationQuestion",
