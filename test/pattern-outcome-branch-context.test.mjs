@@ -55,3 +55,38 @@ test('native month group and projected change preserve literal anchors and autho
   assert.ok(m.candidates.every(c=>c.branchAccess.status!=='invalid-evidence'));
  }
 });
+
+test('resource change keeps native full and cardinal pair evidence distinct across elements',()=>{
+ const analyze=ps=>{
+  const pillars=Object.fromEntries(['year','month','day','hour'].map((position,i)=>[position,ps[i]?{stem:ps[i][0],branch:ps[i][1],text:ps[i]}:null]));
+  const r=analyzePatternOutcomeV10({saju:{pillars},birthBasis:'verified-chart',policy:PATTERN_OUTCOME_V10_VERSION});
+  assert.equal(r.selectedPattern,null);
+  return r.efficacyReview.mechanismReview.monthChange;
+ };
+ const pair=analyze(['병오','경인','병오','계사']);
+ assert.ok(pair.resourcePeerChange);
+ assert.equal(pair.resourcePeerChange.originalCandidateId,pair.original.candidateId);
+ assert.equal(pair.resourcePeerChange.originalProjectionObserved,false);
+ assert.ok(pair.resourcePeerChange.groups.length>0);
+ assert.ok(pair.resourcePeerChange.groups.every(g=>g.classification==='cardinal-three-pair'&&g.candidateId===null&&!g.sourceClauseIds.length));
+ assert.deepEqual(pair.resourcePeerChange.wealthOfficerPairs,[{wealthActorId:'visible:month',officerActorId:'visible:hour',actualGeneration:null}]);
+ assert.equal(pair.resourcePeerChange.transformationConfirmed,null);
+ assert.equal(pair.resourcePeerChange.wealthOfficerUseConfirmed,null);
+ assert.deepEqual(pair.resourcePeerChange.sourceAudit.claims.map(x=>x.evidenceGrade),['A','A','C']);
+ const partial=analyze(['병오','경인','병오']);
+ assert.equal(partial.resourcePeerChange.originalProjectionObserved,null);
+ assert.deepEqual(partial.resourcePeerChange.wealthOfficerPairs,[]);
+ const fire=analyze(['갑오','병인','병술','임진']);
+ assert.equal(fire.resourcePeerChange.originalProjectionObserved,true);
+ const completeFire=fire.resourcePeerChange.groups.find(g=>g.classification==='complete-three');
+ assert.ok(completeFire.candidateId);
+ assert.deepEqual(completeFire.sourceClauseIds,['bing-yin-resource-to-peer','bing-yin-resource-preservation']);
+ const water=analyze(['병자','병신','임진','기유']);
+ const completeWater=water.resourcePeerChange.groups.find(g=>g.classification==='complete-three');
+ assert.ok(completeWater.candidateId);
+ assert.deepEqual(completeWater.sourceClauseIds,[]);
+ assert.equal(water.resourcePeerChange.wealthOfficerPairs.length,2);
+ assert.ok(water.resourcePeerChange.wealthOfficerPairs.every(x=>x.officerActorId==='visible:hour'));
+ const differentElement=analyze(['병오','경인','무술','계사']);
+ assert.equal(differentElement.resourcePeerChange,null);
+});

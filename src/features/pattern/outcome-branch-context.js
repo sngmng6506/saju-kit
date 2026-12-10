@@ -1,5 +1,19 @@
 import {patternFamily} from './candidate-source.js';
 const source='https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yong-shen-bian-hua';
+const resourcePeerChangeSourceAudit={
+ schoolAgreement:'not-audited',
+ claims:[
+  {id:'resource-change-to-wealth-officer',evidenceGrade:'A',editionStatus:'concordant',
+   claim:'The original describes changing resource into peer and turning to wealth and officer.',
+   sources:['https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=75','https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=55','https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yin-shou']},
+  {id:'resource-change-complete-three-harmony',evidenceGrade:'A',editionStatus:'concordant',
+   claim:'The chapter on changes gives a complete fire three-harmony and an unexposed primary resource stem in the Bing-Yin example.',
+   sources:['https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=32','https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=27',source]},
+  {id:'resource-change-cardinal-pair-commentary',evidenceGrade:'C',editionStatus:'not-applicable',
+   claim:'Xu Lewu reads the cited resource change involving a cardinal pair and notes the separate weakness of wealth and officer.',
+   sources:['https://dao.time.actor/ziping-zhenquan-pingzhu/juan-4']},
+ ],
+};
 const full=new Set(['complete-three','complete-seasonal']);
 const sorted=xs=>[...new Set(xs)].sort();
 const observed=(n,complete)=>n>0?true:complete?false:null;
@@ -58,7 +72,7 @@ export function observeBranchAccessContext(prior,access,formation){
 export function observeMonthChange(prior,branchContext,monthBranch){
  const complete=prior.completeHour;
  const base={version:'outcome-month-change-context-v1',source,selectionAuthority:false,selectedPattern:null,transformationConfirmed:null,originalPreserved:null};
- const invalid=()=>({...base,status:'invalid-evidence',original:null,projectionAlternatives:[],formationAlternatives:[],sourceClauses:[]});
+ const invalid=()=>({...base,status:'invalid-evidence',original:null,projectionAlternatives:[],formationAlternatives:[],sourceClauses:[],resourcePeerChange:null});
  if(branchContext.status==='invalid-evidence')return invalid();
  const month=branchContext.hidden.filter(h=>h.position==='month'),principal=month.find(h=>h.hiddenRole==='principal');
  const day=prior.stemForce.occurrences.find(o=>o.dayReference);
@@ -100,8 +114,23 @@ export function observeMonthChange(prior,branchContext,monthBranch){
   add('bing-shen-wealth-to-killing',[group('water'),absent('경'),present('임')],'killing-change-review',groupIds('water'));
   add('bing-shen-wealth-preservation',[present('임'),present('무')],'original-wealth-preservation-review');
  }
+ const ownElementMonthGroups=original.family==='resource'?formationAlternatives.filter(f=>f.element===day.element&&
+  (f.classification==='cardinal-three-pair'||f.classification==='complete-three'&&f.groupId!==null)):[];
+ const resourcePeerChange=ownElementMonthGroups.length?{
+  originalCandidateId:original.candidateId,originalProjectionIds:[...original.exactProjectionIds],
+  originalProjectionObserved:observed(original.exactProjectionIds.length,complete),
+  sourceAudit:structuredClone(resourcePeerChangeSourceAudit),
+  groups:ownElementMonthGroups.map(f=>({
+   formationId:f.formationId,candidateId:f.candidateId,classification:f.classification,
+   sourceClauseIds:sourceClauses.filter(c=>c.formationIds.includes(f.formationId)).map(c=>c.id),
+  })),
+  wealthOfficerPairs:visible.filter(w=>['정재','편재'].includes(w.tenGod)).flatMap(w=>visible.filter(o=>o.tenGod==='정관').map(o=>({
+   wealthActorId:w.id,officerActorId:o.id,actualGeneration:null,
+  }))),
+  transformationConfirmed:null,wealthOfficerUseConfirmed:null,
+ }:null;
  // Contradictory textual clauses are retained. Never choose on count.
- return {...base,status:complete?'diagnostic':'partial',original,projectionAlternatives,formationAlternatives,sourceClauses,
+ return {...base,status:complete?'diagnostic':'partial',original,projectionAlternatives,formationAlternatives,sourceClauses,resourcePeerChange,
   limitations:['source-clauses-not-sufficient-conditions','original-and-change-coexist','no-special-pattern-selection','no-literal-element-rewrite']};
 }
 export function observeBranchRouteAccess(review,context){

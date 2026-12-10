@@ -84,6 +84,8 @@ console.log(result.modules.strength.status, result.modules.strength.result);
 
 원국에 이미 관찰된 합·충 등에 운이 어떻게 접촉하는지 보려면 `saju-kit/service`의 `analyzeDynamicContacts`를 사용합니다. 원국에서 관계에 참여한 각 글자의 위치와 요청 시점 사이의 접촉 변화를 조회할 수 있습니다. [동적 접촉 API 계약](dynamic-contact-v1.md)
 
+`analyzePatternOutcomeV10` 결과의 `efficacyReview.mechanismReview.monthChange.resourcePeerChange`는 월지 본기가 인성인 원국에서 월지를 포함하고 일간 오행과 같은 완전 삼합·반합을 조회합니다. 본기 투간, 기존 문헌 조건 참조와 원국 재성·정관의 조합이 담깁니다. 반합의 후보 ID는 `null`이며 실제 월령 변화와 재관 채택은 유보합니다. [화인위겁 원전 대조](classical-judgment-quality-audit-v1.md#r1-09-화인위겁과-재관-문맥)
+
 ## 용신 방법별 비교
 
 `analyzeStrengthUsefulEvidence` (`saju-kit/service`)는 원국 강약 가설별 억부 후보 및 실제 관측과 조후 원문 그룹, 격국 상신, 통관·병약 근거를 연결합니다. 정책과 제한은 [용신 방법별 비교 계약](useful-element-five-method-v4.md#v50-4-강약-가설과-용신-방법의-조건별-증거-연결)을 참고하세요.
