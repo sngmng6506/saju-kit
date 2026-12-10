@@ -1,3 +1,4 @@
+import {createSelectiveAvailabilityAudit} from './v58-selective-availability.mjs';
 import {createPressureChainAudit} from './v58-pressure-chain.mjs';
 import {createRootDependencyAudit} from './v58-root-dependency.mjs';
 import {createFormationAmbiguityAudit} from './v58-formation-ambiguity.mjs';
@@ -10,7 +11,7 @@ import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {getSaju} from '../../src/core/calendar.js';
 import {analyzeSelectiveRoleJudgment,selectSelectiveRoleEvidence,SELECTIVE_ROLE_JUDGMENT_VERSION,projectHiddenEndpointEvidence,projectFormationDecisionEvidence,compactFormationDecisionEvidence,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION} from 'saju-kit/service';
-const ambiguityAudit=createFormationAmbiguityAudit(),rootDependencyAudit=createRootDependencyAudit(),pressureChainAudit=createPressureChainAudit();
+const ambiguityAudit=createFormationAmbiguityAudit(),rootDependencyAudit=createRootDependencyAudit(),pressureChainAudit=createPressureChainAudit(),selectiveAvailabilityAudit=createSelectiveAvailabilityAudit();
 const abstention=createAbstentionAudit(),conditionAudit=createClassicalConditionAudit(),hiddenEndpointAudit=createHiddenEndpointAudit(),hiddenSourceCommandAudit=createHiddenSourceCommandAudit(),formationAudit=createConditionalFormationAudit();
 let decisionCurrentRows=0,decisionCritical=0,decisionAlternative=0,decisionBytes=0,compactDecisionBytes=0,compactSmallerRows=0,explanationRows=0,topicBytes={pattern:0,useful:0,temporal:0};
 let viewNovel=0,viewCurrentNovel=0,viewEndpoint=0,viewBytes=0,viewCurrentBytes=0,sourceNovel=0,sourceCurrentNovel=0,sourceRows=0,combinedBytes=0,combinedCurrentBytes=0,sourceAllExact=0,sourceDisagreement=0;
@@ -50,7 +51,7 @@ for(let i=0;i<240;i++){
  for(const x of p.links){if(x.candidates.length)c.linkedContexts++;for(const l of x.candidates){c.candidateLinks++;if(l.nativeMembership)c.nativeMembership++;c.routeRefs+=l.routes.length;c.purposeRefs+=l.purposeRefs.length;for(const rr of l.routes){c.operationEdgeRefs+=rr.operationEdgeIds.length;c.sharedRootRefs+=rr.sharedExposedRootIds.length;}assert.equal(l.actualFormation,null);}}
  assert.equal(p.actualOutcome,null);
  }
- formationAudit.observeChart(formationRows);ambiguityAudit.observeChart(formationRows);rootDependencyAudit.observeChart(formationRows);pressureChainAudit.observeChart(formationRows);
+ formationAudit.observeChart(formationRows);ambiguityAudit.observeChart(formationRows);rootDependencyAudit.observeChart(formationRows);pressureChainAudit.observeChart(formationRows);selectiveAvailabilityAudit.observeChart(formationRows);
  c.charts++;
 }
 assert.equal(c.charts,240);assert.equal(c.scenarios,3528);assert.equal(c.originalWitnesses,23654);assert.equal(c.originalGrounded,8508);assert.equal(c.projectionAlternatives,10181);assert.ok(c.contexts>0);
@@ -111,3 +112,5 @@ const pressureChain=pressureChainAudit.summary();assert.equal(pressureChain.char
 for(const b of Object.values(pressureChain.current)){assert.equal(b.candidates,rd.coveredComplete);assert.equal(b.routes,rd.groundedRoutes);assert.equal(b.pressureFree+b.chainOnly+b.unresolved,b.routes);assert.ok(b.reachablePressures<=b.pressureRows);assert.ok(b.chainDecidedFromUnresolved<=b.chainStateChanges);}
 assert.ok(pressureChain.current.allVisible.chainOnly+pressureChain.current.allVisible.pressureFree<=pressureChain.current.rooted.chainOnly+pressureChain.current.rooted.pressureFree);
 console.log('V58_PRESSURE_CHAIN '+JSON.stringify(pressureChain));
+
+const selectiveAvailability=selectiveAvailabilityAudit.summary(),sa=selectiveAvailability.current;assert.equal(selectiveAvailability.charts,240);assert.equal(sa.candidates,rd.coveredComplete);assert.equal(sa.groundedRoutes,rd.groundedRoutes);assert.equal(Object.values(sa.pairOutcomes).reduce((a,n)=>a+n,0),sa.pairScenarios);assert.equal(Object.values(sa.actorCategories).reduce((a,n)=>a+n,0),sa.actorScenarios);assert.equal(sa.gateBlockedFromAmbiguous+sa.gateSatisfiedFromAmbiguous,sa.gateDecisiveFromAmbiguous);assert.ok(sa.retractionChanges<=sa.actorScenarios);console.log('V58_SELECTIVE_AVAILABILITY '+JSON.stringify(selectiveAvailability));
