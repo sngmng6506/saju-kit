@@ -80,6 +80,11 @@ export function selectClassicalStrategyEvidence(result,query){
  if(a.originalRouteId!==null&&routes.get(a.originalRouteId)?.ruleId!=='resource-wealth')throw Error('classical strategy resource route missing');
  if(a.groundedRescueRouteIds.some(id=>!routes.get(id)?.grounded))throw Error('classical strategy resource rescue missing');
  }
+ for(const review of c.wealthOutputReviews??[]){
+ const wealth=resourceActions.get(review.wealthActionId),output=resourceActions.get(review.outputActionId);
+ if(wealth?.kind!=='wealth'||output?.kind!=='output'||wealth.roles.resource!==output.roles.resource||
+ review.foodPreservation.some(x=>!profiles.has(x.resourceActorId)||x.contactIds.some(id=>!contacts.has(id))))throw Error('classical strategy resource output wealth evidence missing');
+ }
  for(const [ruleId,reviews] of [['resource-killing',c.killingSupplyReviews],['resource-officer',c.officerUseReviews]]){
  for(const review of reviews??[]){
  const route=routes.get(review.routeId);

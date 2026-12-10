@@ -48,6 +48,7 @@ export function analyzeResourceConditionalJudgment(input){
  };
  const visibleActors=[...actors.values()].filter(a=>a.layer==='visible'&&profiles.has(a.id));
  const output=visibleActors.filter(a=>outputGods.includes(a.tenGod));
+ const visibleResources=visibleActors.filter(a=>['정인','편인'].includes(a.tenGod));
  const visibleKilling=visibleActors.filter(a=>a.tenGod==='편관');
  const killingCombinations=new Map(visibleKilling.map(killing=>{
   const contacts=profiles.get(killing.id).combinationContactIds;
@@ -108,6 +109,29 @@ export function analyzeResourceConditionalJudgment(input){
   natal:outputActorIds.filter(id=>actors.get(id).scope==='natal'),
   transit:outputActorIds.filter(id=>actors.get(id).scope==='transit'),
  };
+ const wealthOutputReviews=actions.filter(a=>a.kind==='wealth'&&a.sourceObservations.exposedWealth.observed).flatMap(wealthAction=>{
+  const {wealth,resource}=wealthAction.roles;
+  const matchingOutput=actions.filter(a=>a.kind==='output'&&a.roles.resource===resource);
+  return matchingOutput.map(outputAction=>{
+   const outputId=outputAction.roles.output;
+   const wealthContacts=profiles.get(wealth).combinationContactIds;
+   const foodPreservation=actors.get(outputId).tenGod==='식신'?visibleResources.flatMap(partner=>{
+    const contactIds=profiles.get(partner.id).combinationContactIds.filter(id=>wealthContacts.includes(id));
+    return contactIds.length?[{
+     claimIds:['R02-wealth-combination-preserves-food','R02-resource-restriction-preserves-food-commentary'],
+     resourceActorId:partner.id,matchedWealthTarget:partner.id===resource,contactIds,
+     resourceToFood:edge(partner.id,outputId,'control'),actualFoodPreserved:null,
+    }]:[];
+   }):[];
+   return {
+    claimId:'R02-output-generates-light-wealth',wealthActionId:wealthAction.id,outputActionId:outputAction.id,
+    roles:{resource,output:outputId,wealth},
+    outputToWealth:edge(outputId,wealth,'generate'),resourceToOutput:edge(resource,outputId,'control'),
+    conditions:['resource-heavy','wealth-light','output-generation-effective'].map(id=>({id,state:'unresolved'})),
+    foodPreservation,actualEffect:null,
+   };
+  });
+ });
  const killingSupplyReviews=c.routes.filter(r=>r.kind==='support'&&r.ruleId==='resource-killing').map(r=>{
   const killing=r.roles.helper,resource=r.roles.target,day='visible:day';
   const participants=[killing,resource,day].map(read);
@@ -166,7 +190,7 @@ export function analyzeResourceConditionalJudgment(input){
    actualEffect:null,
   };
  });
- return {candidateId:c.candidateId,actions,outputPathActorIds,killingSupplyReviews,officerUseReviews,actualFormation:null,actualDamage:null,actualUsefulElement:null};
+ return {candidateId:c.candidateId,actions,outputPathActorIds,wealthOutputReviews,killingSupplyReviews,officerUseReviews,actualFormation:null,actualDamage:null,actualUsefulElement:null};
  });
  return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
  }),actualOutcome:null}));

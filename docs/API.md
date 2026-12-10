@@ -466,6 +466,8 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 
 `resourceOutputSourceAudit`는 식상 설기와 부담의 두 원전 조건을 기존 분기의 `objective`와 연결합니다. 인수격 후보의 `outputPathActorIds`는 해당 시나리오의 설기 경로에 들어간 천간 식상 ID를 원국과 활성 운으로 반환합니다. 각 목록은 실제 식상 작용을 확정하지 않으며, 빈 목록은 그 범위의 경로에 해당 성분이 없음을 뜻합니다. [식상 설기 원전 대조](classical-judgment-quality-audit-v1.md#r1-03-인수격의-식상-설기와-부담)
 
+후보의 `wealthOutputReviews`는 천간 재극인 작용과 같은 인성을 공유하는 식상 경로를 연결합니다. 식상이 같은 재성을 생하고 인성이 그 식상을 극하는 방향과 유보 조건을 조회합니다. `foodPreservation`에는 식신 경로에서 같은 재성과 직접 합하는 인성의 접촉 및 그 인성이 재극인 대상과 동일한지 여부가 담깁니다. 실제 식상생재와 식신 보존은 유보합니다. [식상생재·합재존식 원전 대조](classical-judgment-quality-audit-v1.md#r1-08-인수격의-식상생재와-합재존식)
+
 `resourceKillingSourceAudit`는 인수격의 칠살생인과 식상 조절에 관한 원전·주석 근거를 제공합니다. 후보의 `killingSupplyReviews`는 기존 칠살생인 경로 ID, 같은 칠살·인성·일간의 생극 방향, 같은 인성 성분을 공유하는 식상 경로 ID, 조건을 반환합니다. `dayPremise`가 `not-specified`이면 해당 문헌 조건을 특정 강약 가설로 제한하지 않습니다. 실제 생조, 압박, 제어, 설기 및 성패는 유보합니다. [칠살생인 원전 대조](classical-judgment-quality-audit-v1.md#r1-04-인수격의-칠살생인과-식상-조절)
 
 `killingSupplyReviews[].wealthInterference`에서 천간 칠살생인과 같은 인성을 공유하는 재극인 작용, 재성이 같은 칠살을 생하는 방향, 동일 위협에 배정된 겁재제재 구응을 조회합니다. `peerRescues`에는 기존 근거 상태와 해당 겁재·칠살의 직접 천간합 참조가 포함됩니다. 빈 목록은 해당 경로의 관찰 범위에서 연결된 겁재제재 구응이 없음을 뜻합니다. 실제 구응 및 살인 보존은 유보합니다. [겁재제재 원전 대조](classical-judgment-quality-audit-v1.md#r1-07-겁재제재와-살인-보존)

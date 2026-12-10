@@ -1007,7 +1007,16 @@ export interface ResourceOfficerUseReview {
   actualKillingRestriction:null;actualOfficerPreserved:null;
  }[];actualEffect:null;
 }
-export interface ResourceConditionalJudgmentResult {version:typeof RESOURCE_CONDITIONAL_JUDGMENT_VERSION;status:ConditionalJudgmentV4Result['status'];completeHour:boolean;base:ConditionalJudgmentV4Result;source:string;resourceWealthSourceAudit:ResourceWealthSourceAudit;resourceKillingSourceAudit:ResourceKillingSourceAudit;resourceOfficerSourceAudit:ResourceOfficerSourceAudit;resourceOutputCombinationSourceAudit:ResourceOutputCombinationSourceAudit;resourceOutputSourceAudit:ResourceOutputSourceAudit;natalDirection:'strong'|'weak'|null;frames:{index:number;target:TemporalInstant;status:DynamicContactFrame['status'];scenarios:{activeLayers:string[];completeScope:boolean;candidates:{candidateId:string;actions:ResourceConditionalAction[];outputPathActorIds:{natal:string[];transit:string[]};killingSupplyReviews:ResourceKillingSupplyReview[];officerUseReviews:ResourceOfficerUseReview[];actualFormation:null;actualDamage:null;actualUsefulElement:null}[];actualOutcome:null}[];actualOutcome:null}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
+export interface ResourceWealthOutputReview {
+ claimId:'R02-output-generates-light-wealth';wealthActionId:string;outputActionId:string;roles:{resource:string;output:string;wealth:string};
+ outputToWealth:ResourceConditionalAction['edges'][number];resourceToOutput:ResourceConditionalAction['edges'][number];
+ conditions:{id:'resource-heavy'|'wealth-light'|'output-generation-effective';state:'unresolved'}[];
+ foodPreservation:{
+  claimIds:string[];resourceActorId:string;matchedWealthTarget:boolean;contactIds:string[];
+  resourceToFood:ResourceConditionalAction['edges'][number];actualFoodPreserved:null;
+ }[];actualEffect:null;
+}
+export interface ResourceConditionalJudgmentResult {version:typeof RESOURCE_CONDITIONAL_JUDGMENT_VERSION;status:ConditionalJudgmentV4Result['status'];completeHour:boolean;base:ConditionalJudgmentV4Result;source:string;resourceWealthSourceAudit:ResourceWealthSourceAudit;resourceKillingSourceAudit:ResourceKillingSourceAudit;resourceOfficerSourceAudit:ResourceOfficerSourceAudit;resourceOutputCombinationSourceAudit:ResourceOutputCombinationSourceAudit;resourceOutputSourceAudit:ResourceOutputSourceAudit;natalDirection:'strong'|'weak'|null;frames:{index:number;target:TemporalInstant;status:DynamicContactFrame['status'];scenarios:{activeLayers:string[];completeScope:boolean;candidates:{candidateId:string;actions:ResourceConditionalAction[];outputPathActorIds:{natal:string[];transit:string[]};wealthOutputReviews:ResourceWealthOutputReview[];killingSupplyReviews:ResourceKillingSupplyReview[];officerUseReviews:ResourceOfficerUseReview[];actualFormation:null;actualDamage:null;actualUsefulElement:null}[];actualOutcome:null}[];actualOutcome:null}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
 export function analyzeResourceConditionalJudgment(input:ResourceConditionalJudgmentInput):ResourceConditionalJudgmentResult;
 
 export const CLASSICAL_STRATEGY_JUDGMENT_VERSION:'classical-strategy-judgment-v1-preview';

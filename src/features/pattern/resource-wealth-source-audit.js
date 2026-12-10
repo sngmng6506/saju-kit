@@ -99,6 +99,15 @@ export const resourceKillingContexts = [
 export const resourceWealthSourceAudit = {
   schoolAgreement: 'not-audited',
   claims: [
+    {id: 'R02-output-generates-light-wealth', evidenceGrade: 'A', editionStatus: 'concordant',
+      claim: 'The original describes exposed output generating wealth in the context of heavy resource and light wealth.',
+      sources: [facsimile + '#page=74', secondFacsimile + '#page=54', printedCommentary]},
+    {id: 'R02-wealth-combination-preserves-food', evidenceGrade: 'A', editionStatus: 'concordant',
+      claim: 'The original separately describes a wealth combination in a case of preserving food.',
+      sources: [facsimile + '#page=74', secondFacsimile + '#page=54', printedCommentary]},
+    {id: 'R02-resource-restriction-preserves-food-commentary', evidenceGrade: 'C', editionStatus: 'not-applicable',
+      claim: 'Xu Lewu reads the wealth-resource combination in the example as restricting resource to preserve food.',
+      sources: [xuPrintedCommentary]},
     {id: 'R02-wealth-exposed', evidenceGrade: 'A', editionStatus: 'concordant',
       claim: 'Wealth is exposed in the resource-excess moderation context.',
       sources: [facsimile + '#page=28', facsimile + '#page=74', printedCommentary]},
