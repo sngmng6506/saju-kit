@@ -1,3 +1,4 @@
+import {compareFormationLayerCandidates} from '../pattern/formation-layer-comparison.js';
 import {SajuError} from '../../core/error.js';
 import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION} from './conditional-judgment-v4.js';
 import {analyzeBodyUseReview,BODY_USE_REVIEW_VERSION} from './body-use-review-v1.js';
@@ -50,6 +51,13 @@ export function createFormationExplanationSession(input){
  const mangpai=mp?.review?.rows.map(w=>({workId:w.workId,templateId:w.templateId,coverageState:w.coverageState,screen:w.screen}))??null;
  return structuredClone({...base,options:{balance,climate,bodyUse,mangpai,routeIds:d.formula.variables}});
  }
+ function compareLayers(query){
+ if(!shape(query,['frameIndex','candidateId','fromLayers','toLayers'])||!Array.isArray(query.fromLayers)||!Array.isArray(query.toLayers)||query.fromLayers.some(l=>!query.toLayers.includes(l)))throw bad();
+ const from=selectCandidate({frameIndex:query.frameIndex,candidateId:query.candidateId,activeLayers:query.fromLayers}),to=selectCandidate({frameIndex:query.frameIndex,candidateId:query.candidateId,activeLayers:query.toLayers});
+ const a=from.canonicalCandidates.find(c=>c.candidateId===query.candidateId),b=to.canonicalCandidates.find(c=>c.candidateId===query.candidateId);
+ const complete=from.completeHour&&to.completeHour&&!from.missingLayers.length&&!to.missingLayers.length;
+ return structuredClone({candidateId:query.candidateId,target:to.target,fromLayers:from.activeLayers,toLayers:to.activeLayers,missingLayers:to.missingLayers,completeScope:complete&&Boolean(a&&b),review:a&&b?compareFormationLayerCandidates(a,b,{complete}):null,limitations:['same-frame-layer-addition-not-cross-date-identity','shared-route-assignments-are-hypothetical','logical-counts-not-probabilities','grounding-change-not-effect-change','missing-support-not-failure','no-actual-formation-transition'],actualFormation:null,actualFavorability:null});
+ }
  function prepare(query){
  if(!shape(query,[...candidateKeys,'selection','assumptions','maxDetailRoutes','language']))throw bad();
  const p=selectCandidate(query),{frameIndex,activeLayers,...q}=query;
@@ -58,5 +66,5 @@ export function createFormationExplanationSession(input){
  // Keep the trusted validation inputs separate from mutable return data.
  return {bundle,validateClaims:response=>validateFormationExplanationBriefResponse(brief,response),validateStatements:response=>validateFormationStatementResponse(contract,response),renderKo:response=>renderFormationStatementResponseKo(contract,response)};
  }
- return Object.freeze({version:FORMATION_EXPLANATION_SESSION_VERSION,status:result.status,completeHour:result.completeHour,frameCount,contextCoverage:structuredClone(contextCoverage),selectionAuthority:false,actualOutcome:null,listCandidates,listObjectives,prepare});
+ return Object.freeze({version:FORMATION_EXPLANATION_SESSION_VERSION,status:result.status,completeHour:result.completeHour,frameCount,contextCoverage:structuredClone(contextCoverage),selectionAuthority:false,actualOutcome:null,listCandidates,listObjectives,compareLayers,prepare});
 }

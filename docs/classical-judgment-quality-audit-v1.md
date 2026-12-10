@@ -479,3 +479,13 @@ V62-1은 생산 API를 추가하거나 기존 판단 정책을 수정하지 않�
 V62-1 353 완전 후보 중 일간 생략 278, 월 위치/원국 일부 생략 353, 앵커 생략 298, 역할 ID 미해결 288개(경로 내 고유 ID 합), 긍정 관측 상세 생략 18경로, 구조적 근거 없는 필수 유효 20경로, grounded support 없음 194후보. 기존 brief가 경로 참여 actor만 보존하고 V1 action actor 목록에 없는 원국 hidden occurrence를 참조 해소하지 않은 것이 확인되었습니다.
 
 완전 범위 brief에서 정확 native occurrence 전체와 경로 참여 actor를 ID로 연결하고, natal-occurrence/action-actor 출처, routeParticipant, candidateAnchor를 구분합니다. hidden occurrence는 free action actor로 승격하지 않습니다. natalContext는 일간/월 위치/앵커/월 지장간 발생과 기존 후보 비교를 제공하며 scoped/unscoped의 peers를 동일하게 정렬합니다. 기존 native preference/비교 축은 선택 근거가 아닌 기존 가설이며 actualPreference:null. 제한/미완전 범위는 기존 analysis:null 유지. 양 극성 관측은 상세 cap과 독립적으로 원래 source와 observation을 보존하며 긍정 참조는 선택적, 반대 참조는 필수로 유지합니다. grounded 지지 부재, ungrounded required-effective, 미해결 role ID는 별도 필수 한계 명제로 반환합니다. 관측 술어 참/거짓, 논리 필요성, 실제 효력은 서로 다릅니다. V62 감사에서 알려진 원국/역할 참조 보존 및 긍정 관측 보존을 강제 검사합니다. 새로운 판단이나 문헌 규칙 변경 없음. 신규 CI 전 실제 개선 수치 미확정.
+
+## V62-3 동일 시점 행운 층 비교
+
+V62-2 V48 110/110, V51 70/70 PASS. 353 완전 후보에서 일간/월/원국/앵커/역할/긍정 관측 누락 0. 기존 경로 2,810, 필수 389, 구조적 근거 없는 필수 유효 20 유지.
+
+세션의 compareLayers({frameIndex,candidateId,fromLayers,toLayers})는 동일 frame/후보의 기존 V4 부분집합 시나리오를 조회합니다. fromLayers는 toLayers의 부분집합이어야 합니다. 정확 rule/role ID 기준 신규·소실 경로, 공유 경로 grounding 변화, 구응 coverage 변화를 반환합니다. scope 불완전/미지원은 paired:null이며 구조적 근거와 실제 효력을 동일시하지 않습니다. 다른 날짜의 행운 슬롯 ID를 동일 발생으로 간주하지 않습니다.
+
+두 모델을 공통 route 변수 합집합으로 확장하고 동일 공유 변수의 가상 효력을 고정합니다. 각 모델의 nonblocked CNF는 지지 OR(지지 없음은 미모델링), 각 손상 무효 OR 정확 구응 유효입니다. 변수의 고정 극성을 활용하여 두 CNF 교집합 카운트를 단위절/중복·포함절 축약, 분리 절의 해석적 곱, 제한 재귀로 계산합니다. 예산 4096 노드 초과는 cells:null. 별도 정확 카운트에 미사용 변수의 조합을 곱해 동일 전체 공간에 맞춘 뒤 교집합으로 3×3 satisfied/blocked/unresolved 표를 구성하고 주변합을 검증합니다. 지지 미열거로 인한 unresolved를 blocked로 변환하지 않습니다. 논리 조합 수이지 발생 확률, 물리적 효력 공유 보장, 실제 운의 변화를 의미하지 않습니다. 명시적 가정 없는 비교로 제한합니다.
+
+기존 240개 명식에서 원국→대운/세운, 대운→대운+세운, 세운→대운+세운을 비교합니다. 층 추가에 따른 비대각 상태 유형의 집합 차이는 문맥 의존의 관측 지표이며 정량 인과 상호작용 계수가 아닙니다. 기존 V61 세션 replay와 합성 완전열거 검증을 추가합니다. 실제 행운성격/변격 확정 및 새로운 문헌 규칙 구현은 하지 않습니다. 신규 CI 전 실측 미확정.

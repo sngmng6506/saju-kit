@@ -11,6 +11,7 @@ const births=[
 const targets=[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'},{y:2027,m:7,d:18,hh:10,mm:0,timeBasis:'UTC+09:00'}];
 const stats={charts:0,frames:0,candidates:0,complete:0,limited:0,explicitAssumptionCases:0,selectedCases:0,opposingObservations:0,opposingRoutes:0,requiredReferences:0,routeRows:0,capComparisons:0,scopedParity:0,validatorAccepted:0,validatorRejected:0,bytesByCap:{0:0,2:0,8:0},maxBytesByCap:{0:0,2:0,8:0},ms:[],states:{},samples:[]};
 const policy=FORMATION_EXPLANATION_BRIEF_VERSION;
+const temporalStats={comparisons:0,exact:0,limited:0,budget:0};
 const sessionStats={sessions:0,frames:0,candidates:0,bundleParity:0,limited:0,bodyUseOptions:0,mangpaiOptions:0,climateOptions:0,selectionParity:0,rejected:0,validated:0,mutationIsolation:0};
 const bundleStats={cases:0,parity:0,withSelection:0,withAssumptions:0,limited:0,independentMs:[],bundleMs:[]};
 const statementStats={cases:0,required:0,optional:0,accepted:0,rejected:0,byMutation:{},rendered:0};
@@ -101,6 +102,7 @@ for(let i=0;i<births.length;i++){
  const listing=session.listCandidates({frameIndex});sessionStats.frames++;assert.deepEqual(listing.candidates.map(x=>x.candidateId),p.candidateReviews.map(x=>x.candidateId));assert.deepEqual(listing.activeLayers,p.activeLayers);assert.equal(listing.limitationOnlyAvailable,p.status==='restricted'&&!p.candidateReviews.length);
  assert.throws(()=>session.prepare({frameIndex,candidateId:'invalid'}));sessionStats.rejected++;
  for(const id of ids){
+ const temporal=session.compareLayers({frameIndex,candidateId:id,fromLayers:[],toLayers:p.activeLayers});temporalStats.comparisons++;assert.equal(temporal.actualFormation,null);if(!temporal.review?.paired)temporalStats.limited++;else if(temporal.review.paired.status==='exact')temporalStats.exact++;else temporalStats.budget++;
  const selectionQuery={frameIndex,candidateId:id},choices=session.listObjectives(selectionQuery),prepared=session.prepare({...selectionQuery,maxDetailRoutes:2}),expected=projectFormationExplanationBundle(p,contexts,{policy:FORMATION_EXPLANATION_BUNDLE_VERSION,candidateId:id,maxDetailRoutes:2});
  assert.deepEqual(prepared.bundle,expected);sessionStats.candidates++;sessionStats.bundleParity++;
  const contract=prepared.bundle.statementContract,response={summary:structuredClone(contract.summary),limitationsAcknowledged:true,statements:contract.facts.filter(f=>f.required).map(f=>({id:f.id,assertion:structuredClone(f.assertion)}))};
@@ -140,3 +142,5 @@ const summarize=xs=>{const s=xs.slice().sort((a,b)=>a-b);return {total:s.reduce(
 console.log('V61_SHARED_COMPUTATION '+JSON.stringify({...bundleStats,independentMs:summarize(bundleStats.independentMs),bundleMs:summarize(bundleStats.bundleMs)}));
 
 assert.equal(sessionStats.sessions,stats.charts);assert.equal(sessionStats.frames,stats.frames);assert.equal(sessionStats.bundleParity,stats.candidates);assert.equal(sessionStats.mutationIsolation,stats.candidates);assert.equal(sessionStats.limited,stats.limited);assert.ok(sessionStats.bodyUseOptions>0&&sessionStats.mangpaiOptions>0&&sessionStats.climateOptions>0&&sessionStats.selectionParity>0);console.log('V61_CONSUMER_SESSION '+JSON.stringify(sessionStats));
+
+assert.equal(temporalStats.comparisons,sessionStats.candidates);assert.equal(temporalStats.comparisons,temporalStats.exact+temporalStats.limited+temporalStats.budget);console.log('V62_SESSION_LAYER_COMPARISON '+JSON.stringify(temporalStats));

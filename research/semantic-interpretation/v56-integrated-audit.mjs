@@ -1,3 +1,4 @@
+import {createLayerComparisonAudit} from './v62-layer-comparison-audit.mjs';
 import {createRepresentativeCaseAudit} from './v62-representative-case-audit.mjs';
 import {buildFormationExplanationBrief} from '../../src/features/pattern/formation-explanation-brief.js';
 import {reviewFormationPriorities} from '../../src/features/pattern/formation-priorities.js';
@@ -38,7 +39,7 @@ function representativeJointSelection(balance,climate,bodyUse,mangpai){
  const w=mangpai.review?.rows.find(w=>w.coverageState==='all-edges-linked')??mangpai.review?.rows[0];if(w)s.mangpai={workIds:[w.workId]};
  return s;
 }
-const representativeCaseAudit=createRepresentativeCaseAudit();
+const representativeCaseAudit=createRepresentativeCaseAudit(),layerAudit=createLayerComparisonAudit();
 const briefIntegration={rows:0,complete:0,routes:0,detailed:0,omitted:0,unavailable:0,requiredReferences:0,briefBytes:0,aggregateBytes:0,smaller:0};
 const priorityIntegration={rows:0,complete:0,routes:0,groups:{},reasons:{},oppositeObjectiveLiteral:0,contactRoutes:0,conflictSets:0};
 const sharedEvidenceIntegration={rows:0,complete:0,lossless:0,compressed:0,rawBytes:0,encodedBytes:0,sharedIds:0,sharedRouteIds:0,sharedPhysicalRootIds:0,exactDirectedLinks:0,aliasedIds:0};
@@ -61,6 +62,7 @@ for(let i=0;i<240;i++){
  const view=projectHiddenEndpointEvidence(p.legacy.legacy);const novel=view.candidates.reduce((n,c)=>n+c.contexts.length,0);viewNovel+=novel;viewEndpoint+=view.candidates.reduce((n,c)=>n+c.hiddenEndpointWitnesses,0);viewBytes+=Buffer.byteLength(JSON.stringify(view));if(j===f.scenarios.length-1){viewCurrentNovel+=novel;viewCurrentBytes+=Buffer.byteLength(JSON.stringify(view));}
  const combined=projectHiddenEndpointEvidence(p.legacy.legacy,{includeSourceCommand:true});
  formationRows.push({packet:p.legacy.legacy,hidden:combined,current:j===f.scenarios.length-1});
+ if(j===f.scenarios.length-1)layerAudit.observe(i,formationRows.map(x=>x.packet));
  if(j===f.scenarios.length-1)for(const c of p.legacy.legacy.candidateReviews){
  const q=projectFormationDecisionEvidence(p.legacy.legacy,{candidateId:c.candidateId});
  if(!q.formula||!q.certificate.scopeComplete)representativeCaseAudit.observe({chartIndex:i,packet:p.legacy.legacy,review:c,decision:q,pillars:getSaju(birth).pillars});
@@ -219,3 +221,5 @@ console.log('V62_CASE_COVERAGE '+JSON.stringify({...caseAudit,examples:undefined
 for(const e of caseAudit.examples)console.log('V62_CASE_EXAMPLE '+JSON.stringify(e));
 
 assert.equal(caseAudit.summary.knownDayAbsent,0);assert.equal(caseAudit.summary.knownMonthActorsOmitted,0);assert.equal(caseAudit.summary.knownNatalActorsOmitted,0);assert.equal(caseAudit.summary.anchorActorsOmitted,0);assert.equal(caseAudit.summary.positiveObservationDetailOmitted,0);
+
+console.log('V62_LAYER_COMPARISON '+JSON.stringify(layerAudit.finish()));
