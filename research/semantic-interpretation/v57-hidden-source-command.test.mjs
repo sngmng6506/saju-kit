@@ -22,3 +22,10 @@ test('actual access remains unresolved with clash, combination, incomplete scope
  assert.equal(reviewHiddenSourceCommand(w,null,{...scope,complete:false},{variants:exact}).state,'scope-incomplete');
  assert.equal(reviewHiddenSourceCommand(w,{alternatives:[{state:'projected-route-grounded'}]},scope,{variants:exact}).novelContext,false);
 });
+
+test('one missing registered mode is not source-mode stable and source disagreement is retained',()=>{
+ const single=reviewHiddenSourceCommand(w,null,scope,{variants:[exact[0]]});
+ assert.equal(single.novelContext,false);assert.equal(single.bySource[0].state,'available-modes-exact-incomplete');
+ const r=reviewHiddenSourceCommand(w,null,scope,{variants:[...exact,variant('b','literal-days','same-command-element'),variant('b','normalized-30','command-unavailable',false)]});
+ assert.equal(r.novelContext,true);assert.deepEqual(r.sourceAgreement.exactSourceIds,['a']);assert.deepEqual(r.sourceAgreement.opposedSourceIds,['b']);assert.deepEqual(r.sourceAgreement.incompleteSourceIds,['b']);assert.equal(r.sourceAgreement.allListedSourcesExact,false);
+});

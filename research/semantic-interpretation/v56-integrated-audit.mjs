@@ -7,7 +7,7 @@ import {performance} from 'node:perf_hooks';
 import {getSaju} from '../../src/core/calendar.js';
 import {analyzeSelectiveRoleJudgment,selectSelectiveRoleEvidence,SELECTIVE_ROLE_JUDGMENT_VERSION,projectHiddenEndpointEvidence} from 'saju-kit/service';
 const abstention=createAbstentionAudit(),conditionAudit=createClassicalConditionAudit(),hiddenEndpointAudit=createHiddenEndpointAudit(),hiddenSourceCommandAudit=createHiddenSourceCommandAudit();
-let viewNovel=0,viewCurrentNovel=0,viewEndpoint=0,viewBytes=0,viewCurrentBytes=0;
+let viewNovel=0,viewCurrentNovel=0,viewEndpoint=0,viewBytes=0,viewCurrentBytes=0,sourceNovel=0,sourceCurrentNovel=0,sourceRows=0,combinedBytes=0,combinedCurrentBytes=0,sourceAllExact=0,sourceDisagreement=0;
 const c={charts:0,scenarios:0,originalWitnesses:0,originalGrounded:0,projectionAlternatives:0,contexts:0,chartsWithContexts:0,byMotif:{},uniqueContexts:0,linkedContexts:0,candidateLinks:0,nativeMembership:0,routeRefs:0,operationEdgeRefs:0,sharedRootRefs:0,purposeRefs:0,sharedSupplyContexts:0,nonmonotoneConditions:0,matchedChanges:0,newContexts:0,fullBytes:0,currentPacketBytes:0,analysisTimes:[],packetTimes:[]};
 for(let i=0;i<240;i++){
  const missing=i%8===0;let birth={y:1960+(i*17)%61,m:1+(i*7)%12,d:2+(i*11)%25,hh:missing?null:(i*5+3)%23,mm:missing?null:(i*13+7)%60};
@@ -21,6 +21,13 @@ for(let i=0;i<240;i++){
  const t=performance.now(),p=selectSelectiveRoleEvidence(r,{frameIndex:0,activeLayers:s.activeLayers});c.packetTimes.push(performance.now()-t);
  if(j===f.scenarios.length-1)c.currentPacketBytes+=Buffer.byteLength(JSON.stringify(p));
  const view=projectHiddenEndpointEvidence(p.legacy.legacy);const novel=view.candidates.reduce((n,c)=>n+c.contexts.length,0);viewNovel+=novel;viewEndpoint+=view.candidates.reduce((n,c)=>n+c.hiddenEndpointWitnesses,0);viewBytes+=Buffer.byteLength(JSON.stringify(view));if(j===f.scenarios.length-1){viewCurrentNovel+=novel;viewCurrentBytes+=Buffer.byteLength(JSON.stringify(view));}
+ const combined=projectHiddenEndpointEvidence(p.legacy.legacy,{includeSourceCommand:true});
+ const n=combined.candidates.reduce((a,c)=>a+c.sourceCommand.contexts.length,0);
+ sourceNovel+=n;sourceRows+=combined.candidates.reduce((a,c)=>a+c.sourceCommand.hiddenSourceWitnesses,0);
+ combinedBytes+=Buffer.byteLength(JSON.stringify(combined));
+ if(j===f.scenarios.length-1){sourceCurrentNovel+=n;combinedCurrentBytes+=Buffer.byteLength(JSON.stringify(combined));}
+ for(const c of combined.candidates)for(const x of c.sourceCommand.contexts){if(x.sourceAgreement.allListedSourcesExact)sourceAllExact++;if(x.sourceAgreement.opposedSourceIds.length)sourceDisagreement++;}
+ assert.deepEqual(combined.candidates.map(({sourceCommand,...c})=>c),view.candidates);
  assert.deepEqual(p.links,s.links);assert.equal(p.contexts.length,p.residualReviews.length);c.scenarios++;
  for(const x of p.legacy.legacy.legacy.legacy.candidates)for(const w of x.witnesses){c.originalWitnesses++;if(['direct-root-route','route-with-indirect-supply'].includes(w.state))c.originalGrounded++;}
  for(const x of p.legacy.legacy.legacy.projectedCandidates)for(const w of x.witnesses)c.projectionAlternatives+=w.alternatives.length;
@@ -59,3 +66,5 @@ assert.equal(viewNovel,hiddenEndpointSummary.all.novelContexts);assert.equal(vie
 const hiddenSourceSummary=hiddenSourceCommandAudit.summary();
 assert.equal(hiddenSourceSummary.charts,240);assert.equal(hiddenSourceSummary.all.rows,3922);assert.equal(hiddenSourceSummary.current.rows,373);for(const b of [hiddenSourceSummary.all,hiddenSourceSummary.current]){assert.equal(Object.values(b.states).reduce((a,n)=>a+n,0),b.rows);assert.ok(b.novel<=b.modeStableContexts&&b.modeStableContexts<=b.exactContexts&&b.exactContexts<=b.rows);}
 console.log('V57_HIDDEN_SOURCE_COMMAND '+JSON.stringify(hiddenSourceSummary));
+
+assert.equal(sourceNovel,305);assert.equal(sourceCurrentNovel,17);assert.equal(sourceRows,3922);assert.equal(sourceNovel,hiddenSourceSummary.all.novel);assert.equal(sourceCurrentNovel,hiddenSourceSummary.current.novel);console.log('V57_COMBINED_HIDDEN_VIEW '+JSON.stringify({sourceNovel,sourceCurrentNovel,sourceRows,combinedBytes,combinedCurrentBytes,sourceAllExact,sourceDisagreement,combinedNovel:sourceNovel+viewNovel}));
