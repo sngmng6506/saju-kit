@@ -1,3 +1,6 @@
+import {reviewBodyUseScenario} from '../pattern/formation-body-use-compatibility.js';
+import {BODY_USE_REVIEW_VERSION} from './body-use-review-v1.js';
+import {BODY_USE_CONVENTION} from './body-use-v1.js';
 import {reviewClimateBranch} from '../pattern/formation-climate-compatibility.js';
 import {reviewBalanceBranch} from '../pattern/formation-balance-compatibility.js';
 import {reviewRootDependencies,analyzeSupplyPressureChain,reviewOpposingSupplyContacts,reviewSelectiveAvailability,reviewRootExclusionScenario,compareSupplyFormationHypotheses} from '../pattern/formation-supply-scenarios.js';
@@ -221,4 +224,29 @@ export function projectFormationClimateReview(packet,query){
  const grounded=c.routes.filter(r=>r.grounded).map(r=>r.id),a=new Map(decision.assumptions.map(r=>[r.routeId,r.effective]));
  const branches=m.branches.map(b=>reviewClimateBranch(decision.formula,b,climate,grounded,a));
  return structuredClone({...base,review:{branches,actualConflict:null}});
+}
+
+export const FORMATION_BODY_USE_REVIEW_VERSION='formation-body-use-review-v1-preview';
+export function projectFormationBodyUseReview(packet,bodyReview,query){
+ if(!query||typeof query!=='object'||Array.isArray(query)||query.policy!==FORMATION_BODY_USE_REVIEW_VERSION||Object.keys(query).some(k=>!['policy','candidateId','assumptions'].includes(k))||bodyReview?.version!==BODY_USE_REVIEW_VERSION||bodyReview.convention!==BODY_USE_CONVENTION||bodyReview.completeHour!==packet?.completeHour)throw bad();
+ const decision=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
+ const base={version:FORMATION_BODY_USE_REVIEW_VERSION,status:decision.status,state:decision.state,candidateId:decision.candidateId,target:decision.target,activeLayers:decision.activeLayers,missingLayers:decision.missingLayers,completeHour:decision.completeHour,assumptions:decision.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualUse:null,limitations:['natal-body-use-scenarios-not-selected','exact-occurrence-alignment-not-birth-identity-proof','grounded-footprint-union-not-effect','body-pressure-not-actual-injury','designated-use-not-effective-use','no-virtual-role-or-transit-use-inference','logical-compatibility-not-joint-physical-feasibility']};
+ if((decision.state==='restricted')!==(bodyReview.status==='restricted'))throw bad();
+ if(!decision.formula||!decision.certificate.scopeComplete)return structuredClone({...base,review:null});
+ const native=packet.legacy.legacy.legacy.evidence.natalActors,actors=bodyReview.body.actors;
+ const identity=a=>JSON.stringify([a.id,a.stem,a.position,a.layer,a.tenGod]);
+ const n=new Set(native.map(identity)),b=new Set(actors.map(identity));
+ if(n.size!==native.length||b.size!==actors.length||n.size!==b.size||[...n].some(x=>!b.has(x)))throw bad();
+ const ids=new Set(actors.map(a=>a.id)),c=packet.canonicalCandidates.find(x=>x.candidateId===decision.candidateId),i=packet.interactionCandidates.find(x=>x.candidateId===decision.candidateId);
+ if(!c||!i)throw Error('formation body-use candidate missing');
+ const a=new Map(decision.assumptions.map(r=>[r.routeId,r.effective]));
+ const contexts=bodyReview.contexts.map(ctx=>{
+ const omittedScenarioIds=ctx.id==='pattern-day'?ctx.scenarios.filter(s=>s.id!==c.candidateId).map(s=>s.id):[];
+ const scenarios=ctx.scenarios.filter(s=>!omittedScenarioIds.includes(s.id)).map(s=>{
+ if([...s.bodyActorIds,...s.useActorIds].some(id=>!ids.has(id)))throw bad();
+ return reviewBodyUseScenario(decision.formula,c,i,ctx.id,s,a);
+ });
+ return {contextId:ctx.id,status:ctx.status,scenarios,omittedScenarioIds,virtualCandidateCount:ctx.virtualCandidates.length,actualApplicability:null};
+ });
+ return structuredClone({...base,review:{contexts,actualUse:null}});
 }

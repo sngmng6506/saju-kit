@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,compactFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION,FORMATION_EXPLANATION_CONTRACT_VERSION,FORMATION_SUPPLY_REVIEW_VERSION,projectFormationSupplyReview,FORMATION_BALANCE_REVIEW_VERSION,projectFormationBalanceReview,FORMATION_CLIMATE_REVIEW_VERSION,projectFormationClimateReview,createFormationExplanationContract,validateFormationExplanationResponse,routeExplanationQuestion,QUESTION_ROUTING_VERSION} from 'saju-kit/service';
+import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,compactFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION,FORMATION_EXPLANATION_CONTRACT_VERSION,FORMATION_SUPPLY_REVIEW_VERSION,projectFormationSupplyReview,FORMATION_BALANCE_REVIEW_VERSION,projectFormationBalanceReview,FORMATION_CLIMATE_REVIEW_VERSION,projectFormationClimateReview,FORMATION_BODY_USE_REVIEW_VERSION,projectFormationBodyUseReview,analyzeBodyUseReview,BODY_USE_REVIEW_VERSION,BODY_USE_CONVENTION,createFormationExplanationContract,validateFormationExplanationResponse,routeExplanationQuestion,QUESTION_ROUTING_VERSION} from 'saju-kit/service';
 import {minimalFormationConditions} from '../../src/features/pattern/minimal-formation-conditions.js';
 import {evaluateConditionalFormation} from '../../src/features/pattern/conditional-formation.js';
 function checkCompact(q){
@@ -93,6 +93,7 @@ test('confirmed question topics preserve candidate decision and separate method 
  for(let i=0;i<12;i++){
  const r=analyzeConditionalJudgmentV4({birth:{y:1990+i%10,m:i+1,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0},birthBasis:'verified-chart',targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun','wolun','ilun'],policy:CONDITIONAL_JUDGMENT_V4_VERSION});
  const p=selectConditionalJudgmentEvidenceV4(r,{frameIndex:0});
+ const body=analyzeBodyUseReview({birth:{y:1990+i%10,m:i+1,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0},birthBasis:'verified-chart',policy:BODY_USE_REVIEW_VERSION,convention:BODY_USE_CONVENTION});
  for(const row of p.candidateReviews){
  const id=row.candidateId,query={policy:FORMATION_EXPLANATION_VERSION,candidateId:id},dec=compactFormationDecisionEvidence(projectFormationDecisionEvidence(p,{candidateId:id}));
  const sq={policy:FORMATION_SUPPLY_REVIEW_VERSION,candidateId:id},supply=projectFormationSupplyReview(p,sq);
@@ -101,6 +102,22 @@ test('confirmed question topics preserve candidate decision and separate method 
  assert.equal(balance.state,dec.state);assert.equal(balance.actualUsefulElement,null);
  const cq={policy:FORMATION_CLIMATE_REVIEW_VERSION,candidateId:id},climate=projectFormationClimateReview(p,cq);
  assert.equal(climate.state,dec.state);assert.equal(climate.actualAdequacy,null);
+ const uq={policy:FORMATION_BODY_USE_REVIEW_VERSION,candidateId:id},bu=projectFormationBodyUseReview(p,body,uq);
+ assert.equal(bu.state,dec.state);assert.equal(bu.actualUse,null);
+ if(!dec.formula||!dec.certificate.scopeComplete)assert.equal(bu.review,null);
+ else{
+ for(const ctx of bu.review.contexts){
+ const orig=body.contexts.find(x=>x.id===ctx.contextId);
+ assert.deepEqual(ctx.scenarios.map(s=>s.scenarioId),orig.scenarios.filter(s=>ctx.contextId!=='pattern-day'||s.id===id).map(s=>s.id));
+ for(const sc of ctx.scenarios){
+ const source=orig.scenarios.find(s=>s.id===sc.scenarioId);assert.deepEqual(sc.bodyActorIds,source.bodyActorIds);assert.deepEqual(sc.useActorIds,source.useActorIds);
+ for(const ref of sc.refs){const f=p.interactionCandidates.find(c=>c.candidateId===id).footprints.find(f=>f.routeId===ref.routeId);assert.ok(f);for(const e of ref.edges)assert.ok(f.edges.some(x=>x.id===e.edgeId&&x.fromActorId===e.fromActorId&&x.toActorId===e.toActorId));}
+ for(const link of sc.rescueLinks)assert.ok(dec.formula.threats.some(t=>t.threatId===link.threatRouteId&&t.rescueIds.includes(link.rescueRouteId)));
+ if(sc.partition)assert.equal(sc.partition.counts.total,supply.review.comparison.scenarios[0].counts.total);
+ }
+ }
+ const wrong=structuredClone(body);wrong.body.actors[0].stem='invalid';assert.throws(()=>projectFormationBodyUseReview(p,wrong,uq));
+ }
  if(!dec.formula||!dec.certificate.scopeComplete)assert.equal(climate.review,null);
  else {
  const cs=p.legacy.legacy.objectives.climate;
