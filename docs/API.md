@@ -466,6 +466,8 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 
 `resourceOutputSourceAudit`는 식상 설기와 부담의 두 원전 조건을 기존 분기의 `objective`와 연결합니다. 인수격 후보의 `outputPathActorIds`는 해당 시나리오의 설기 경로에 들어간 천간 식상 ID를 원국과 활성 운으로 반환합니다. 각 목록은 실제 식상 작용을 확정하지 않으며, 빈 목록은 그 범위의 경로에 해당 성분이 없음을 뜻합니다. [식상 설기 원전 대조](classical-judgment-quality-audit-v1.md#r1-03-인수격의-식상-설기와-부담)
 
+`resourceKillingSourceAudit`는 인수격의 칠살생인과 식상 조절에 관한 원전·주석 근거를 제공합니다. 후보의 `killingSupplyReviews`는 기존 칠살생인 경로 ID, 같은 칠살·인성·일간의 생극 방향, 같은 인성 성분을 공유하는 식상 경로 ID, 조건을 반환합니다. `dayPremise`가 `not-specified`이면 해당 문헌 조건을 특정 강약 가설로 제한하지 않습니다. 실제 생조, 압박, 제어, 설기 및 성패는 유보합니다. [칠살생인 원전 대조](classical-judgment-quality-audit-v1.md#r1-04-인수격의-칠살생인과-식상-조절)
+
 아래 preview API는 `saju-kit/service`에서 가져옵니다. 함수마다 명시한 정책과 관례를 전달하며, 출처와 관찰 범위는 각 계약에서 확인할 수 있습니다.
 
 | 기능 | 조회할 수 있는 근거 | 계약 |

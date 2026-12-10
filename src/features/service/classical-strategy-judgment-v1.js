@@ -58,7 +58,7 @@ export function analyzeClassicalStrategyJudgment(input){
 export function selectClassicalStrategyEvidence(result,query){
  if(result?.version!==CLASSICAL_STRATEGY_JUDGMENT_VERSION)throw bad();
  const legacy=selectConditionalJudgmentEvidenceV4(result.resource.base,query);
- const base={version:CLASSICAL_STRATEGY_JUDGMENT_VERSION,status:legacy.status,analysisStatus:result.status,completeHour:result.completeHour,target:legacy.target,activeLayers:legacy.activeLayers,legacy,natalDirection:result.resource.natalDirection,resourceWealthSourceAudit:structuredClone(result.resource.resourceWealthSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(result.resource.resourceOutputCombinationSourceAudit),resourceOutputSourceAudit:structuredClone(result.resource.resourceOutputSourceAudit),selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:result.limitations};
+ const base={version:CLASSICAL_STRATEGY_JUDGMENT_VERSION,status:legacy.status,analysisStatus:result.status,completeHour:result.completeHour,target:legacy.target,activeLayers:legacy.activeLayers,legacy,natalDirection:result.resource.natalDirection,resourceWealthSourceAudit:structuredClone(result.resource.resourceWealthSourceAudit),resourceKillingSourceAudit:structuredClone(result.resource.resourceKillingSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(result.resource.resourceOutputCombinationSourceAudit),resourceOutputSourceAudit:structuredClone(result.resource.resourceOutputSourceAudit),selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:result.limitations};
  const ev=legacy.legacy.legacy.legacy.evidence;
  if(!ev)return {...base,resourceCandidates:[],strategyCandidates:[]};
  const selected=setKey(legacy.activeLayers),lookup=frames=>frames[query.frameIndex].scenarios.find(s=>setKey(s.activeLayers)===selected);
@@ -78,6 +78,11 @@ export function selectClassicalStrategyEvidence(result,query){
  for(const p of a.participants)check(p);
  if(a.originalRouteId!==null&&routes.get(a.originalRouteId)?.ruleId!=='resource-wealth')throw Error('classical strategy resource route missing');
  if(a.groundedRescueRouteIds.some(id=>!routes.get(id)?.grounded))throw Error('classical strategy resource rescue missing');
+ }
+ for(const review of c.killingSupplyReviews??[]){
+ const route=routes.get(review.routeId);
+ if(route?.ruleId!=='resource-killing'||route.kind!=='support'||route.groundingBasis!==review.groundingBasis)throw Error('classical strategy resource killing route missing');
+ for(const p of review.participants)check(p);
  }
  }
  for(const c of strategyCandidates){

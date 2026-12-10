@@ -10,6 +10,8 @@ test('36 charts: shared source strategy rules and selected evidence preserve ori
  for(const [j,s] of r.frames[0].scenarios.entries()){
  const query={frameIndex:0,activeLayers:s.activeLayers},p=selectClassicalStrategyEvidence(r,query);
  assert.deepEqual(p.resourceWealthSourceAudit,r.resource.resourceWealthSourceAudit);
+ assert.deepEqual(p.resourceKillingSourceAudit,r.resource.resourceKillingSourceAudit);
+ assert.notEqual(p.resourceKillingSourceAudit,r.resource.resourceKillingSourceAudit);
  assert.deepEqual(p.resourceOutputCombinationSourceAudit,r.resource.resourceOutputCombinationSourceAudit);
  assert.notEqual(p.resourceOutputCombinationSourceAudit,r.resource.resourceOutputCombinationSourceAudit);
  assert.deepEqual(p.resourceOutputSourceAudit,r.resource.resourceOutputSourceAudit);

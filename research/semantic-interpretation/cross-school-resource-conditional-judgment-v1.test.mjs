@@ -11,7 +11,7 @@ test('opposite resource objectives preserve unresolved magnitude and actual role
 });
 const opts={birthBasis:'verified-chart',targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun','wolun','ilun'],policy:RESOURCE_CONDITIONAL_JUDGMENT_VERSION};
 test('36 charts: one wealth action with exact original threat and two conditional readings',()=>{
- let wealth=0,output=0,hidden=0,arrival=0,matched=0,combined=0,otherPartner=0,mergedOutputPaths=0;
+ let wealth=0,output=0,hidden=0,arrival=0,matched=0,combined=0,otherPartner=0,mergedOutputPaths=0,killingReviews=0,killingWithOutput=0,killingWithoutOutput=0;
  for(let i=0;i<36;i++){
  const r=analyzeResourceConditionalJudgment({...opts,birth:{y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0}});
  const claims=new Map(r.resourceWealthSourceAudit.claims.map(row=>[row.id,row]));
@@ -28,6 +28,10 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  const combinationAudit=r.resourceOutputCombinationSourceAudit;
  assert.equal(combinationAudit.editionStatus,'variant-unresolved');
  assert.deepEqual(combinationAudit.readings.map(x=>[x.targetStem,x.targetRole]),[['병','wealth'],['계','day']]);
+ const killingClaims=new Map(r.resourceKillingSourceAudit.claims.map(x=>[x.id,x]));
+ assert.equal(r.resourceKillingSourceAudit.schoolAgreement,'not-audited');
+ assert.equal(killingClaims.get('R03-weak-day-heavy-resource').evidenceGrade,'A');
+ assert.equal(killingClaims.get('R03-weak-day-scope-commentary').evidenceGrade,'C');
  const can=r.base.synthesis.comparison.interaction.synthesis;
  for(const [j,s] of r.frames[0].scenarios.entries()){
  const old=can.frames[0].scenarios[j];
@@ -37,6 +41,35 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  assert.deepEqual(c.actions.filter(a=>a.kind==='wealth').map(a=>a.originalRouteId),before.routes.filter(x=>x.ruleId==='resource-wealth').map(x=>x.id));
  assert.equal(new Set(c.actions.map(a=>a.id)).size,c.actions.length);
  const outputPaths=c.actions.filter(a=>a.kind==='output');
+ const killingRoutes=before.routes.filter(x=>x.ruleId==='resource-killing'&&x.kind==='support');
+ assert.deepEqual(c.killingSupplyReviews.map(x=>x.routeId),killingRoutes.map(x=>x.id));
+ for(const [index,review] of c.killingSupplyReviews.entries()){
+ const route=killingRoutes[index];
+ const {killing,resource,day}=review.roles;
+ assert.deepEqual(review.roles,{killing:route.roles.helper,resource:route.roles.target,day:'visible:day'});
+ assert.equal(review.groundingBasis,route.groundingBasis);
+ assert.deepEqual(review.participants.map(p=>p.actorId),[killing,resource,day]);
+ assert.equal(review.participants[0].tenGod,'편관');
+ const expectedEdges=[[killing,resource,'generate'],[resource,day,'generate'],[killing,day,'control']];
+ assert.deepEqual([...review.supplyEdges,review.dayPressure].map(e=>[e.fromActorId,e.toActorId,e.kind]),expectedEdges);
+ assert.ok([...review.supplyEdges,review.dayPressure].every(e=>e.actualEffect===null));
+ assert.deepEqual(review.outputActionIds,outputPaths.filter(a=>a.roles.resource===resource).map(a=>a.id));
+ assert.deepEqual(review.contexts.map(x=>[x.id,x.assumedDirection]),[
+  ['killing-supplies-light-resource','strong'],['weak-day-heavy-resource-original-reading','weak'],
+  ['both-heavy-killing-caution','strong'],['killing-with-regulated-output',null],
+ ]);
+ for(const x of review.contexts){
+  const direction=x.assumedDirection;
+  const expectedPremise=direction===null?'not-specified':!s.completeScope||r.natalDirection===null?'unresolved':direction===r.natalDirection?'matches-native-hypothesis':'opposed-to-native-hypothesis';
+  assert.equal(x.dayPremise,expectedPremise);
+  assert.ok(x.claimIds.length>0&&x.claimIds.every(id=>killingClaims.has(id)));
+  assert.ok(x.conditions.length>0&&x.conditions.every(condition=>condition.state==='unresolved'));
+ }
+ assert.deepEqual(review.contexts[3].conditions.map(x=>x.id),['killing-regulated','resource-delivery-effective','output-release-effective','output-role-resolved']);
+ assert.equal(review.actualEffect,null);
+ killingReviews++;
+ if(review.outputActionIds.length)killingWithOutput++;else killingWithoutOutput++;
+ }
  const outputByScope={natal:new Set(),transit:new Set()};
  for(const a of outputPaths){
   const actor=a.participants.find(p=>p.actorId===a.roles.output);
@@ -86,8 +119,8 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  }
  }
  }
- assert.ok(wealth>0&&output>0&&hidden>0&&arrival>0&&combined>0&&otherPartner>0&&mergedOutputPaths>0);
- console.log('V55_RESOURCE_CONDITIONAL '+JSON.stringify({wealth,output,hidden,arrival,matched,combined,otherPartner,mergedOutputPaths}));
+ assert.ok(wealth>0&&output>0&&hidden>0&&arrival>0&&combined>0&&otherPartner>0&&mergedOutputPaths>0&&killingReviews>0&&killingWithOutput>0&&killingWithoutOutput>0);
+ console.log('V55_RESOURCE_CONDITIONAL '+JSON.stringify({wealth,output,hidden,arrival,matched,combined,otherPartner,mergedOutputPaths,killingReviews,killingWithOutput,killingWithoutOutput}));
 });
 test('restricted chart does not generate resource readings',()=>{
  const r=analyzeResourceConditionalJudgment({...opts,birthBasis:'provisional-chart',birth:{y:1990,m:3,d:15,hh:12,mm:0}});

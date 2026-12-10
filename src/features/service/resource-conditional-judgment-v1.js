@@ -1,7 +1,7 @@
 import {analyzeConditionalJudgmentV4,CONDITIONAL_JUDGMENT_V4_VERSION} from './conditional-judgment-v4.js';
 import {elementRelation} from '../../core/elements.js';
 import {SajuError} from '../../core/error.js';
-import {resourceOutputCombinationSourceAudit,resourceOutputSourceAudit,resourceWealthSourceAudit} from '../pattern/resource-wealth-source-audit.js';
+import {resourceKillingContexts,resourceKillingSourceAudit,resourceOutputCombinationSourceAudit,resourceOutputSourceAudit,resourceWealthSourceAudit} from '../pattern/resource-wealth-source-audit.js';
 export const RESOURCE_CONDITIONAL_JUDGMENT_VERSION='resource-conditional-judgment-v1-preview';
 const key=JSON.stringify,unique=xs=>[...new Set(xs)];
 const source='https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yin-shou';
@@ -12,10 +12,11 @@ const requirements={
 };
 // Keep both counterfactual direction contexts. A native direction is a
 // hypothesis, not proof of resource magnitude or an effective role.
+const dayPremise=(assumed,direction,complete)=>!complete||direction===null?'unresolved':direction===assumed?'matches-native-hypothesis':'opposed-to-native-hypothesis';
 export function resourceInterpretationBranches(kind,direction,complete){
  if(!Object.hasOwn(requirements,kind))throw Error('unknown resource action');
  return ['strong','weak'].map(assumedDirection=>({
- assumedDirection,dayPremise:!complete||direction===null?'unresolved':direction===assumedDirection?'matches-native-hypothesis':'opposed-to-native-hypothesis',
+ assumedDirection,dayPremise:dayPremise(assumedDirection,direction,complete),
  objective:kind==='wealth'?(assumedDirection==='strong'?'excess-resource-moderation':'required-resource-injury'):(assumedDirection==='strong'?'drain-resource-supported-strong-day':'drain-burdens-weak-day'),
  interpretation:assumedDirection==='strong'?'conditional-support':'conditional-burden',
  conditions:requirements[kind][assumedDirection].map(id=>({id,state:'unresolved'})),
@@ -95,9 +96,24 @@ export function analyzeResourceConditionalJudgment(input){
   natal:outputActorIds.filter(id=>actors.get(id).scope==='natal'),
   transit:outputActorIds.filter(id=>actors.get(id).scope==='transit'),
  };
- return {candidateId:c.candidateId,actions,outputPathActorIds,actualFormation:null,actualDamage:null,actualUsefulElement:null};
+ const killingSupplyReviews=c.routes.filter(r=>r.kind==='support'&&r.ruleId==='resource-killing').map(r=>{
+  const killing=r.roles.helper,resource=r.roles.target,day='visible:day';
+  const participants=[killing,resource,day].map(read);
+  return {
+   routeId:r.id,groundingBasis:r.groundingBasis,roles:{killing,resource,day},participants,
+   supplyEdges:[edge(killing,resource,'generate'),edge(resource,day,'generate')],
+   dayPressure:edge(killing,day,'control'),
+   outputActionIds:actions.filter(a=>a.kind==='output'&&a.roles.resource===resource).map(a=>a.id),
+   contexts:resourceKillingContexts.map(({id,assumedDirection,claimIds,conditions})=>({
+    id,assumedDirection,dayPremise:assumedDirection===null?'not-specified':dayPremise(assumedDirection,direction,s.completeScope),
+    claimIds:[...claimIds],conditions:conditions.map(id=>({id,state:'unresolved'})),
+   })),
+   actualEffect:null,
+  };
+ });
+ return {candidateId:c.candidateId,actions,outputPathActorIds,killingSupplyReviews,actualFormation:null,actualDamage:null,actualUsefulElement:null};
  });
  return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
  }),actualOutcome:null}));
- return {version:RESOURCE_CONDITIONAL_JUDGMENT_VERSION,status:base.status,completeHour:base.completeHour,base,source,resourceWealthSourceAudit:structuredClone(resourceWealthSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(resourceOutputCombinationSourceAudit),resourceOutputSourceAudit:structuredClone(resourceOutputSourceAudit),natalDirection:direction,frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['ordinary-chart-natal-direction-hypothesis-not-transit-strength','same-action-two-conditional-readings-not-two-votes','resource-magnitude-unresolved','literal-output-path-not-grounded-efficacy','original-threat-and-rescue-preserved','fixed-natal-anchors','no-final-useful-element']};
+ return {version:RESOURCE_CONDITIONAL_JUDGMENT_VERSION,status:base.status,completeHour:base.completeHour,base,source,resourceWealthSourceAudit:structuredClone(resourceWealthSourceAudit),resourceKillingSourceAudit:structuredClone(resourceKillingSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(resourceOutputCombinationSourceAudit),resourceOutputSourceAudit:structuredClone(resourceOutputSourceAudit),natalDirection:direction,frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['ordinary-chart-natal-direction-hypothesis-not-transit-strength','same-action-two-conditional-readings-not-two-votes','resource-magnitude-unresolved','literal-output-path-not-grounded-efficacy','original-threat-and-rescue-preserved','fixed-natal-anchors','no-final-useful-element']};
 }

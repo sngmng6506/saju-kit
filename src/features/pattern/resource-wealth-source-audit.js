@@ -19,6 +19,42 @@ export const resourceOutputSourceAudit = {
   ],
 };
 
+export const resourceKillingSourceAudit = {
+  schoolAgreement: 'not-audited',
+  claims: [
+    {id: 'R03-strong-day-light-resource', evidenceGrade: 'A', editionStatus: 'concordant',
+      claim: 'The original describes using killing to generate resource when day is heavy and resource light.',
+      sources: [...outputSources, facsimile + '#page=28']},
+    {id: 'R03-weak-day-heavy-resource', evidenceGrade: 'A', editionStatus: 'concordant',
+      claim: 'The original also names the light-day and heavy-resource context.', sources: outputSources},
+    {id: 'R03-weak-day-scope-commentary', evidenceGrade: 'C', editionStatus: 'not-applicable',
+      claim: 'Xu Lewu reads the cited light-day and heavy-resource example as following overwhelming resource.',
+      sources: [xuPrintedCommentary]},
+    {id: 'R03-both-heavy-killing-caution', evidenceGrade: 'A', editionStatus: 'concordant',
+      claim: 'The original cautions against using killing when day and resource are both heavy.',
+      sources: [...outputSources, facsimile + '#page=29']},
+    {id: 'R03-killing-with-regulated-output', evidenceGrade: 'A', editionStatus: 'concordant',
+      claim: 'The original separately describes regulated killing with resource support and output release.',
+      sources: [facsimile + '#page=74', printedCommentary]},
+    {id: 'R03-output-role-commentary', evidenceGrade: 'C', editionStatus: 'not-applicable',
+      claim: 'Xu Lewu distinguishes using output for release from assigning it to control killing.',
+      sources: [xuPrintedCommentary]},
+  ],
+};
+
+export const resourceKillingContexts = [
+  {id: 'killing-supplies-light-resource', assumedDirection: 'strong',
+    claimIds: ['R03-strong-day-light-resource'], conditions: ['resource-light', 'killing-supply-effective', 'resource-preserved']},
+  {id: 'weak-day-heavy-resource-original-reading', assumedDirection: 'weak',
+    claimIds: ['R03-weak-day-heavy-resource', 'R03-weak-day-scope-commentary'],
+    conditions: ['resource-heavy', 'ordinary-scope-established', 'killing-supply-useful']},
+  {id: 'both-heavy-killing-caution', assumedDirection: 'strong',
+    claimIds: ['R03-both-heavy-killing-caution'], conditions: ['resource-heavy', 'killing-in-use']},
+  {id: 'killing-with-regulated-output', assumedDirection: null,
+    claimIds: ['R03-killing-with-regulated-output', 'R03-output-role-commentary'],
+    conditions: ['killing-regulated', 'resource-delivery-effective', 'output-release-effective', 'output-role-resolved']},
+];
+
 export const resourceWealthSourceAudit = {
   schoolAgreement: 'not-audited',
   claims: [
