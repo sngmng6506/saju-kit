@@ -11,7 +11,7 @@ test('opposite resource objectives preserve unresolved magnitude and actual role
 });
 const opts={birthBasis:'verified-chart',targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun','wolun','ilun'],policy:RESOURCE_CONDITIONAL_JUDGMENT_VERSION};
 test('36 charts: one wealth action with exact original threat and two conditional readings',()=>{
- let wealth=0,output=0,hidden=0,arrival=0,matched=0;
+ let wealth=0,output=0,hidden=0,arrival=0,matched=0,combined=0,otherPartner=0;
  for(let i=0;i<36;i++){
  const r=analyzeResourceConditionalJudgment({...opts,birth:{y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0}});
  const claims=new Map(r.resourceWealthSourceAudit.claims.map(row=>[row.id,row]));
@@ -19,6 +19,10 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  assert.equal(claims.get('R02-wealth-exposed').evidenceGrade,'A');
  assert.equal(claims.get('R02-wealth-root-depth').editionStatus,'variant-unresolved');
  assert.equal(claims.get('R02-weak-day-premise').evidenceGrade,'D');
+ assert.deepEqual(claims.get('R02-wealth-root-depth').readings.map(x=>x.text),['不要根深','只要根深','財透根輕']);
+ const combinationAudit=r.resourceOutputCombinationSourceAudit;
+ assert.equal(combinationAudit.editionStatus,'variant-unresolved');
+ assert.deepEqual(combinationAudit.readings.map(x=>[x.targetStem,x.targetRole]),[['병','wealth'],['계','day']]);
  const can=r.base.synthesis.comparison.interaction.synthesis;
  for(const [j,s] of r.frames[0].scenarios.entries()){
  const old=can.frames[0].scenarios[j];
@@ -34,11 +38,26 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  const actor=a.participants.find(row=>row.actorId===a.roles.wealth);
  const {exposedWealth,wealthRootDepth}=a.sourceObservations;
  assert.deepEqual(exposedWealth,{claimId:'R02-wealth-exposed',actorId:actor.actorId,observed:actor.layer==='visible'});
+ assert.equal(wealthRootDepth.actorId,actor.actorId);
  assert.equal(wealthRootDepth.state,'unresolved');
+ assert.equal(wealthRootDepth.unclashedSubstantialRootObserved,actor.rootIds.length?true:actor.layer==='visible'&&s.completeScope?false:null);
+ assert.deepEqual(wealthRootDepth.unclashedSubstantialRootIds,actor.rootIds);
  assert.equal(wealthRootDepth.editionStatus,claims.get(wealthRootDepth.claimId).editionStatus);
  wealth++;
  }
- else{assert.deepEqual(a.edges.map(e=>[e.fromActorId,e.toActorId,e.kind]),[[a.roles.resource,'visible:day','generate'],['visible:day',a.roles.output,'generate']]);assert.ok(a.participants.some(p=>p.actorId===a.roles.output&&['식신','상관'].includes(p.tenGod)&&p.layer==='visible'));assert.equal(a.originalGrounded,null);output++;}
+ else{assert.deepEqual(a.edges.map(e=>[e.fromActorId,e.toActorId,e.kind]),[[a.roles.resource,'visible:day','generate'],['visible:day',a.roles.output,'generate']]);assert.ok(a.participants.some(p=>p.actorId===a.roles.output&&['식신','상관'].includes(p.tenGod)&&p.layer==='visible'));assert.equal(a.originalGrounded,null);
+ const resource=a.participants.find(p=>p.actorId===a.roles.resource);
+ const outputActor=a.participants.find(p=>p.actorId===a.roles.output);
+ const contactIds=resource.combinationContactIds.filter(id=>outputActor.combinationContactIds.includes(id));
+ if(contactIds.length){
+  assert.deepEqual(a.outputCombinationSourceObservation,{claimId:combinationAudit.id,matchScope:'structural-analogy',contactIds,resourceActorId:resource.actorId,outputActorId:outputActor.actorId,actualRestriction:null});
+  combined++;
+ }else{
+  assert.equal(a.outputCombinationSourceObservation,null);
+  if(resource.combinationContactIds.length||outputActor.combinationContactIds.length)otherPartner++;
+ }
+ output++;
+ }
  if(a.participants.some(p=>p.hiddenId))hidden++;
  if(a.participants.some(p=>p.scope==='transit'))arrival++;
  matched+=a.branches.filter(b=>b.dayPremise==='matches-native-hypothesis').length;
@@ -47,8 +66,8 @@ test('36 charts: one wealth action with exact original threat and two conditiona
  }
  }
  }
- assert.ok(wealth>0&&output>0&&hidden>0&&arrival>0);
- console.log('V55_RESOURCE_CONDITIONAL '+JSON.stringify({wealth,output,hidden,arrival,matched}));
+ assert.ok(wealth>0&&output>0&&hidden>0&&arrival>0&&combined>0&&otherPartner>0);
+ console.log('V55_RESOURCE_CONDITIONAL '+JSON.stringify({wealth,output,hidden,arrival,matched,combined,otherPartner}));
 });
 test('restricted chart does not generate resource readings',()=>{
  const r=analyzeResourceConditionalJudgment({...opts,birthBasis:'provisional-chart',birth:{y:1990,m:3,d:15,hh:12,mm:0}});

@@ -28,7 +28,10 @@
 
 `analyzeResourceConditionalJudgment`와 `selectClassicalStrategyEvidence`는 `resourceWealthSourceAudit`을 반환합니다. 기존 재극인 간선, 파격·구응 참조, 두 해석 분기는 그대로 유지합니다. 새 투간 관찰은 선택된 재성 성분을 가리키며, 같은 글자의 다른 투간이나 지장간 접근은 기존 참조에서 확인합니다.
 
-이번 감사 범위는 R02의 두 분기와 인접 이문입니다. C03의 통근 깊이와 C04의 합에 따른 작용 제한은 판본과 해석에 따라 엔진 결정이 달라지는 쟁점으로 남깁니다.
+### R1-02 재성 통근과 인성·식상 합의 판본 차이
+
+- **C03 · 재성 통근.** 「논인수」의 두 읽기와 「논용신성패구응」의 재성 투간·근경 문맥을 함께 반환합니다. 현행 통근 검토에서 배정된 재성의 비충 실질근 관찰과 근 ID를 연결합니다. 통근의 깊이와 작용 효과는 유보합니다. 지장간 재성은 이 천간 통근 관찰에 해당하지 않으며 관찰값은 null입니다. [논인수 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=74) · [성패구응 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=28) · [교감본](https://www.donglishuzhai.net/chapter/3748.html)
+- **C04 · 식신이 인성과 합하는 명조.** 우감부 명조(庚寅·乙酉·癸亥·丙辰)에서 두 판본이 가리키는 대상은 丙 재성과 癸 일간입니다. 서락오는 癸가 생을 받지 않아 귀하다는 설명에 이의를 제기하고 식신생재로 읽습니다. API는 같은 시나리오에서 인성·식상으로 배정된 천간 두 개의 직접 합 접촉만 명조의 구조적 유사성으로 연결합니다. 인성의 일간 생조와 일간의 식상 생조는 기존 경로에 남으며, 어느 작용이 제한되는지는 유보합니다. [논인수 영인본](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=74) · [평주본 전사](https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yin-shou) · [서락오 주석](https://nangwol.com/post/2673)
 
 ## V55-1 기준선과 기존 실험
 

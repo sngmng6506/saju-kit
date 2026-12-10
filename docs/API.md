@@ -462,7 +462,7 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 
 ## 학파별 관찰 API
 
-`analyzeResourceConditionalJudgment`와 `selectClassicalStrategyEvidence`의 `resourceWealthSourceAudit`에서 인수격 재극인 주장의 문헌 등급과 판본 상태를 조회합니다. 재극인 작용의 `sourceObservations`에는 해당 재성의 투간 관찰과 통근 깊이의 유보 상태가 담깁니다. [인수격 원전 대조](classical-judgment-quality-audit-v1.md#r1-01-인수격의-재성-조절과-파격)
+`analyzeResourceConditionalJudgment`와 `selectClassicalStrategyEvidence`의 `resourceWealthSourceAudit`에서 인수격 재극인 주장의 문헌 등급과 판본 상태를 조회합니다. 재극인 작용의 `sourceObservations`에는 해당 재성의 투간 관찰, 비충 실질근 관찰 및 참조 ID, 통근 깊이의 유보 상태가 담깁니다. 비충 실질근 관찰의 `null`은 관찰 범위가 불완전하거나 해당 성분에 천간 통근 검토가 적용되지 않는 경우입니다. 식상 경로의 `outputCombinationSourceObservation`은 배정된 인성과 식상의 직접 천간합 참조를 반환합니다. 직접 접촉이 관찰되지 않으면 `null`입니다. `resourceOutputCombinationSourceAudit`에서 고전 명조의 판본별 작용 대상과 출처를 조회할 수 있습니다. 두 판본의 천간은 해당 고전 명조의 기록이며, 조회한 명조의 차단 대상을 확정하지 않습니다. [인수격 원전 대조](classical-judgment-quality-audit-v1.md#r1-01-인수격의-재성-조절과-파격)
 
 아래 preview API는 `saju-kit/service`에서 가져옵니다. 함수마다 명시한 정책과 관례를 전달하며, 출처와 관찰 범위는 각 계약에서 확인할 수 있습니다.
 

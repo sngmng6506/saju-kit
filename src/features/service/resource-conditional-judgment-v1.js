@@ -1,7 +1,7 @@
 import {analyzeConditionalJudgmentV4,CONDITIONAL_JUDGMENT_V4_VERSION} from './conditional-judgment-v4.js';
 import {elementRelation} from '../../core/elements.js';
 import {SajuError} from '../../core/error.js';
-import {resourceWealthSourceAudit} from '../pattern/resource-wealth-source-audit.js';
+import {resourceOutputCombinationSourceAudit,resourceWealthSourceAudit} from '../pattern/resource-wealth-source-audit.js';
 export const RESOURCE_CONDITIONAL_JUDGMENT_VERSION='resource-conditional-judgment-v1-preview';
 const key=JSON.stringify,unique=xs=>[...new Set(xs)];
 const source='https://www.kaucim.ai/bazi/ziping-zhenquan/lun-yin-shou';
@@ -56,7 +56,11 @@ export function analyzeResourceConditionalJudgment(input){
  const wealth=participants[0];
  const sourceObservations={
   exposedWealth:{claimId:'R02-wealth-exposed',actorId:wealthId,observed:wealth.layer==='visible'},
-  wealthRootDepth:{claimId:'R02-wealth-root-depth',state:'unresolved',editionStatus:'variant-unresolved'},
+  wealthRootDepth:{
+   claimId:'R02-wealth-root-depth',actorId:wealthId,state:'unresolved',editionStatus:'variant-unresolved',
+   unclashedSubstantialRootObserved:profiles.get(wealthId)?.axes.anySubstantial??null,
+   unclashedSubstantialRootIds:wealth.rootIds,
+  },
  };
  return {id:key(['wealth',wealthId,resourceId]),kind:'wealth',roles:{wealth:wealthId,resource:resourceId,day:'visible:day'},edges:[edge(wealthId,resourceId,'control')],participants,originalRouteId:r.id,originalGrounded:r.grounded,groundedRescueRouteIds:threat.groundedRescueRouteIds,branches:resourceInterpretationBranches('wealth',direction,s.completeScope),sourceObservations,actualEffect:null};
  });
@@ -70,12 +74,20 @@ export function analyzeResourceConditionalJudgment(input){
  // Same slot/layer is forbidden as in the native rule graph.
  const slot=x=>x.scope==='transit'?'transit:'+x.transitLayer+':stem':x.position+':'+x.layer;
  if(slot(resource)===slot(a)||slot(resource)===slot(actors.get('visible:day')))continue;
- actions.push({id:key(['output',resourceId,'visible:day',a.id]),kind:'output',roles:{resource:resourceId,day:'visible:day',output:a.id},edges:[edge(resourceId,'visible:day','generate'),edge('visible:day',a.id,'generate')],participants:[resourceId,'visible:day',a.id].map(read),originalRouteId:null,originalGrounded:null,groundedRescueRouteIds:[],branches:resourceInterpretationBranches('output',direction,s.completeScope),actualEffect:null});
+ const participants=[resourceId,'visible:day',a.id].map(read);
+ // Capacity contacts are filtered to the active scenario. A shared ID
+ // identifies the pair, including when either participant has other partners.
+ const contactIds=participants[0].combinationContactIds.filter(id=>participants[2].combinationContactIds.includes(id));
+ const outputCombinationSourceObservation=contactIds.length?{
+  claimId:resourceOutputCombinationSourceAudit.id,matchScope:'structural-analogy',contactIds,
+  resourceActorId:resourceId,outputActorId:a.id,actualRestriction:null,
+ }:null;
+ actions.push({id:key(['output',resourceId,'visible:day',a.id]),kind:'output',roles:{resource:resourceId,day:'visible:day',output:a.id},edges:[edge(resourceId,'visible:day','generate'),edge('visible:day',a.id,'generate')],participants,outputCombinationSourceObservation,originalRouteId:null,originalGrounded:null,groundedRescueRouteIds:[],branches:resourceInterpretationBranches('output',direction,s.completeScope),actualEffect:null});
  }
  if(new Set(actions.map(a=>a.id)).size!==actions.length)throw Error('resource conditional duplicate action');
  return {candidateId:c.candidateId,actions,actualFormation:null,actualDamage:null,actualUsefulElement:null};
  });
  return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
  }),actualOutcome:null}));
- return {version:RESOURCE_CONDITIONAL_JUDGMENT_VERSION,status:base.status,completeHour:base.completeHour,base,source,resourceWealthSourceAudit:structuredClone(resourceWealthSourceAudit),natalDirection:direction,frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['ordinary-chart-natal-direction-hypothesis-not-transit-strength','same-action-two-conditional-readings-not-two-votes','resource-magnitude-unresolved','literal-output-path-not-grounded-efficacy','original-threat-and-rescue-preserved','fixed-natal-anchors','no-final-useful-element']};
+ return {version:RESOURCE_CONDITIONAL_JUDGMENT_VERSION,status:base.status,completeHour:base.completeHour,base,source,resourceWealthSourceAudit:structuredClone(resourceWealthSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(resourceOutputCombinationSourceAudit),natalDirection:direction,frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['ordinary-chart-natal-direction-hypothesis-not-transit-strength','same-action-two-conditional-readings-not-two-votes','resource-magnitude-unresolved','literal-output-path-not-grounded-efficacy','original-threat-and-rescue-preserved','fixed-natal-anchors','no-final-useful-element']};
 }
