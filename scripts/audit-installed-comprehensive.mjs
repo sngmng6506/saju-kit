@@ -28,7 +28,27 @@ const focused=service.selectIntegratedActorEvidence(integrated,{policy:service.I
 assert.equal(focused.actor.position,'month');assert.equal(focused.selectionAuthority,false);
 const timeline=service.analyzeBodyUseTimeline({birth:{y:2000,m:1,d:2,hh:12,mm:0},birthBasis:'verified-chart',policy:service.BODY_USE_TIMELINE_VERSION,convention:service.BODY_USE_CONVENTION,targets:[{y:2026,m:1,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun']});
 assert.equal(timeline.frames.length,1);assert.equal(timeline.selectedUse,null);assert.deepEqual(timeline.frames[0].availableLayers,['seun']);
-console.log(JSON.stringify({entrypoints:Object.keys(entries).length,refs:p.references.length,integratedActors:integrated.actorIndex.length,bodyUseFrames:timeline.frames.length}));`);
+const target={y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'};
+const session=service.createFormationExplanationSession({policy:service.FORMATION_EXPLANATION_SESSION_VERSION,analysis:{birth:{y:1990,m:9,d:20,hh:6,mm:10},birthBasis:'verified-chart',gender:'남',targets:[target],transitLayers:['seun']},includeBodyUse:true,mangpaiPartition:'day-only'});
+const listing=session.listCandidates({frameIndex:0});assert.equal(session.selectionAuthority,false);assert.ok(listing.candidates.length);
+let preparedCount=0,completeCount=0,statementCount=0;
+for(const item of listing.candidates){
+ const candidateId=item.candidateId,q={frameIndex:0,candidateId},options=session.listObjectives(q),prepared=session.prepare({...q,maxDetailRoutes:0});
+ const b=prepared.bundle,contract=b.statementContract,response={summary:structuredClone(contract.summary),limitationsAcknowledged:true,statements:contract.facts.filter(f=>f.required).map(f=>({id:f.id,assertion:structuredClone(f.assertion)}))};
+ assert.deepEqual(service.restoreFormationExplanationPrompt(JSON.parse(JSON.stringify(b.prompt))),JSON.parse(JSON.stringify(b.brief)));
+ assert.equal(prepared.validateStatements(response).valid,true);assert.equal(prepared.renderKo(response).sentences.length,response.statements.length);
+ assert.equal(prepared.validateStatements({...response,summary:{...response.summary,actualFormation:true}}).valid,false);
+ const delta=session.compareLayers({...q,fromLayers:[],toLayers:['seun']});assert.equal(delta.actualFormation,null);
+ assert.equal(b.brief.actualFormation,null);assert.equal(b.selectionAuthority,false);
+ if(b.brief.analysis){completeCount++;assert.ok(options.options);assert.ok(b.brief.analysis.natalContext.dayActorId);assert.equal(b.brief.analysis.missingActorIds.length,0);assert.ok(delta.completeScope);assert.ok(delta.review.paired);}
+ preparedCount++;statementCount+=response.statements.length;
+}
+assert.ok(completeCount>0);
+assert.throws(()=>session.prepare({frameIndex:0,candidateId:'not-a-candidate'}));
+const limited=service.createFormationExplanationSession({policy:service.FORMATION_EXPLANATION_SESSION_VERSION,analysis:{birth:{y:1990,m:9,d:20,hh:6,mm:10},birthBasis:'provisional-chart',gender:'남',targets:[target],transitLayers:['seun']}});
+const limitedListing=limited.listCandidates({frameIndex:0});assert.equal(limitedListing.limitationOnlyAvailable,true);
+const restricted=limited.prepare({frameIndex:0,candidateId:'unavailable'});assert.equal(restricted.bundle.brief.analysis,null);
+console.log(JSON.stringify({entrypoints:Object.keys(entries).length,refs:p.references.length,integratedActors:integrated.actorIndex.length,bodyUseFrames:timeline.frames.length,formationSession:{preparedCount,completeCount,statementCount,restricted:true}}));`);
  const smoke=JSON.parse(execFileSync(process.execPath,['smoke.mjs'],{cwd:tmp,encoding:'utf8'}));
  copyFileSync(join(root,'scripts/type-contract/comprehensive-consumer.mts'),join(tmp,'consumer.mts'));
  npm(tmp,'exec','--yes','--package=typescript@5.9.3','--','tsc','--noEmit','--strict','--target','ES2022','--module','NodeNext','--moduleResolution','NodeNext','--skipLibCheck','false','consumer.mts');

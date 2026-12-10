@@ -32,3 +32,25 @@ void [focused,noSelectedUse];
 projectIntegratedPerspectives(r,{policy:INTEGRATED_PERSPECTIVES_VERSION});
 // @ts-expect-error unsupported transit layer
 analyzeBodyUseTimeline({birth,birthBasis:'verified-chart',policy:BODY_USE_TIMELINE_VERSION,convention:BODY_USE_CONVENTION,targets:[],transitLayers:['hour']});
+
+import {createFormationExplanationSession,FORMATION_EXPLANATION_SESSION_VERSION,restoreFormationExplanationPrompt,type FormationExplanationSession,type FormationExplanationBundleView,type FormationLayerComparisonView,type FormationStatementResponse} from 'saju-kit/service';
+const session:FormationExplanationSession=createFormationExplanationSession({policy:FORMATION_EXPLANATION_SESSION_VERSION,analysis:{birth,birthBasis:'verified-chart',gender:'남',targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun']},includeBodyUse:true,mangpaiPartition:'day-only'});
+const listed=session.listCandidates({frameIndex:0});
+for(const candidate of listed.candidates){
+ const q={frameIndex:0,candidateId:candidate.candidateId};
+ session.listObjectives(q);
+ const prepared=session.prepare({...q,maxDetailRoutes:0});
+ const bundle:FormationExplanationBundleView=prepared.bundle;
+ restoreFormationExplanationPrompt(bundle.prompt);
+ const delta:FormationLayerComparisonView=session.compareLayers({...q,fromLayers:[],toLayers:['seun']});
+ const response:FormationStatementResponse={summary:bundle.statementContract.summary,limitationsAcknowledged:true,statements:bundle.statementContract.facts.filter(f=>f.required).map(f=>({id:f.id,assertion:f.assertion}))};
+ const valid:boolean=prepared.validateStatements(response).valid;
+ const formation:null=delta.actualFormation;
+ void [valid,formation,prepared.renderKo(response)];
+ // @ts-expect-error explicit candidate required
+ session.prepare({frameIndex:0});
+ // @ts-expect-error effect assumption must be boolean
+ session.prepare({...q,assumptions:[{routeId:'R1',effective:'true'}]});
+}
+// @ts-expect-error policy opt-in required
+createFormationExplanationSession({analysis:{birth,birthBasis:'verified-chart',gender:'남',targets:[],transitLayers:['seun']}});
