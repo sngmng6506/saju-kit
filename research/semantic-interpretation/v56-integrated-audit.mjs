@@ -1,3 +1,4 @@
+import {buildJointObjectives,compareJointObjectives} from '../../src/features/pattern/formation-joint-compatibility.js';
 import {createSelectiveAvailabilityAudit} from './v58-selective-availability.mjs';
 import {createPressureChainAudit} from './v58-pressure-chain.mjs';
 import {createRootDependencyAudit} from './v58-root-dependency.mjs';
@@ -21,6 +22,17 @@ const mangpaiIntegration={rows:0,complete:0,workRows:0,allEdges:0,partialEdges:0
 let decisionCurrentRows=0,decisionCritical=0,decisionAlternative=0,decisionBytes=0,compactDecisionBytes=0,compactSmallerRows=0,explanationRows=0,topicBytes={pattern:0,useful:0,temporal:0};
 let viewNovel=0,viewCurrentNovel=0,viewEndpoint=0,viewBytes=0,viewCurrentBytes=0,sourceNovel=0,sourceCurrentNovel=0,sourceRows=0,combinedBytes=0,combinedCurrentBytes=0,sourceAllExact=0,sourceDisagreement=0;
 const c={charts:0,scenarios:0,originalWitnesses:0,originalGrounded:0,projectionAlternatives:0,contexts:0,chartsWithContexts:0,byMotif:{},uniqueContexts:0,linkedContexts:0,candidateLinks:0,nativeMembership:0,routeRefs:0,operationEdgeRefs:0,sharedRootRefs:0,purposeRefs:0,sharedSupplyContexts:0,nonmonotoneConditions:0,matchedChanges:0,newContexts:0,fullBytes:0,currentPacketBytes:0,analysisTimes:[],packetTimes:[]};
+// Audit-only deterministic representative, not a production selector.
+function representativeJointSelection(balance,climate,bodyUse,mangpai){
+ const s={},b=balance.review?.branches.find(b=>b.partition.positiveIds.length)??balance.review?.branches[0];
+ if(b)s.balance={direction:b.assumedDirection,avoidDamage:true};
+ const cb=climate.review?.branches.find(b=>b.assumedDirection===(s.balance?.direction??null))??(!b?climate.review?.branches[0]:null);
+ if(cb){const groups=cb.sources.flatMap(src=>src.groups.map(g=>({src,g}))),g=groups.find(x=>x.g.partition.initialScreenReady)??groups[0];if(g)s.climate={direction:cb.assumedDirection,sourceId:g.src.sourceId,groupIndex:g.g.groupIndex,memberIndex:g.g.memberIndex};}
+ const scenarios=bodyUse.review?.contexts.flatMap(ctx=>ctx.scenarios.filter(sc=>sc.partition).map(sc=>({ctx,sc})))??[],u=scenarios.find(x=>x.sc.partition.positiveIds.length)??scenarios[0];if(u)s.bodyUse={contextId:u.ctx.contextId,scenarioId:u.sc.scenarioId,avoidBodyDamage:true};
+ const w=mangpai.review?.rows.find(w=>w.coverageState==='all-edges-linked')??mangpai.review?.rows[0];if(w)s.mangpai={workIds:[w.workId]};
+ return s;
+}
+const jointIntegration={rows:0,selected:0,withAllFour:0,states:{},objectiveCounts:{},jointOnlyConflicts:0,minimalConflicts:0,exactAllSubsets:0,budgetLimited:0};
 for(let i=0;i<240;i++){
  const missing=i%8===0;let birth={y:1960+(i*17)%61,m:1+(i*7)%12,d:2+(i*11)%25,hh:missing?null:(i*5+3)%23,mm:missing?null:(i*13+7)%60};
  for(let shift=0;;shift++){try{getSaju(birth);break;}catch(e){if(!['time-required','clock-policy-open'].includes(e.code)||shift>=2)throw e;birth={...birth,d:birth.d+1};}}
@@ -47,6 +59,9 @@ for(let i=0;i<240;i++){
  const climate=projectFormationClimateReview(p.legacy.legacy,{policy:FORMATION_CLIMATE_REVIEW_VERSION,candidateId:c.candidateId});climateIntegration.rows++;assert.equal(climate.state,q.state);assert.equal(climate.actualAdequacy,null);
  const bu=projectFormationBodyUseReview(p.legacy.legacy,bodyReview,{policy:FORMATION_BODY_USE_REVIEW_VERSION,candidateId:c.candidateId});bodyUseIntegration.rows++;assert.equal(bu.state,q.state);assert.equal(bu.actualUse,null);
  const mp=projectFormationMangpaiReview(p.legacy.legacy,work,{policy:FORMATION_MANGPAI_REVIEW_VERSION,candidateId:c.candidateId});mangpaiIntegration.rows++;assert.equal(mp.state,q.state);assert.equal(mp.actualWork,null);
+ jointIntegration.rows++;const selection=representativeJointSelection(balance,climate,bu,mp);
+ if(Object.keys(selection).length){const b=buildJointObjectives({balance,climate,bodyUse:bu,mangpai:mp},selection),j=compareJointObjectives(q.formula,b.objectives,new Map(),b.roleConflicts);jointIntegration.selected++;jointIntegration.withAllFour+=Number(b.objectives.length===4);jointIntegration.states[j.state]=(jointIntegration.states[j.state]??0)+1;jointIntegration.objectiveCounts[b.objectives.length]=(jointIntegration.objectiveCounts[b.objectives.length]??0)+1;jointIntegration.jointOnlyConflicts+=Number(j.state==='joint-only-obstruction');jointIntegration.minimalConflicts+=j.minimalConflicts.length;jointIntegration.exactAllSubsets+=Number(j.conflictSearchComplete);jointIntegration.budgetLimited+=Number(!j.conflictSearchComplete);assert.equal(j.baseline.total,supply.review.comparison.scenarios[0].counts.total);}
+
  if(mp.review){mangpaiIntegration.complete++;const m=mp.review;mangpaiIntegration.omittedContactOnly+=m.omitted.contactOnly;mangpaiIntegration.omittedNoExactEdge+=m.omitted.noExactEdge;for(const row of m.rows){const k=mangpaiIntegration.byTemplate[row.templateId]??={rows:0,allEdges:0,formationCompatible:0};mangpaiIntegration.workRows++;k.rows++;const all=row.coverageState==='all-edges-linked';mangpaiIntegration.allEdges+=Number(all);k.allEdges+=Number(all);mangpaiIntegration.partialEdges+=Number(!all);mangpaiIntegration.formationCompatible+=Number(row.coverage.formationAndCoveragePossible);k.formationCompatible+=Number(row.coverage.formationAndCoveragePossible);assert.equal(row.coverage.baseline.total,supply.review.comparison.scenarios[0].counts.total);}
  mangpaiIntegration.roleConflicts+=m.conflicts.length;mangpaiIntegration.roleConflictWithCompatibleEdges+=m.conflicts.filter(x=>x.edgeCoverageAndFormationPossible).length;}
  if(bu.review){bodyUseIntegration.complete++;for(const ctx of bu.review.contexts){bodyUseIntegration.contexts++;const k=bodyUseIntegration.byContext[ctx.contextId]??={scenarios:0,partitions:0,linkedRoutes:0,exactRescues:0};for(const sc of ctx.scenarios){bodyUseIntegration.scenarios++;k.scenarios++;bodyUseIntegration.linkedRoutes+=sc.refs.length;k.linkedRoutes+=sc.refs.length;bodyUseIntegration.exactRescues+=sc.rescueLinks.length;k.exactRescues+=sc.rescueLinks.length;if(sc.partition){bodyUseIntegration.partitions++;k.partitions++;bodyUseIntegration.positiveRequired+=Number(sc.partition.positiveRequiredForModeledFormation===true);bodyUseIntegration.bodyPressureAbsenceRequired+=Number(sc.partition.damageAbsenceRequiredForModeledFormation===true);bodyUseIntegration.bothCompatible+=Number(sc.partition.bothEffectiveCompatibleWithModeledFormation);assert.equal(sc.partition.counts.total,supply.review.comparison.scenarios[0].counts.total);}}}}
@@ -141,3 +156,5 @@ assert.equal(climateIntegration.rows,518);assert.equal(climateIntegration.comple
 assert.equal(bodyUseIntegration.rows,518);assert.equal(bodyUseIntegration.complete,rd.coveredComplete);assert.equal(Object.values(bodyUseIntegration.byContext).reduce((a,b)=>a+b.scenarios,0),bodyUseIntegration.scenarios);assert.ok(bodyUseIntegration.partitions<=bodyUseIntegration.scenarios);console.log('V59_BODY_USE_COMPATIBILITY '+JSON.stringify(bodyUseIntegration));
 
 assert.equal(mangpaiIntegration.rows,518);assert.equal(mangpaiIntegration.complete,rd.coveredComplete);assert.equal(mangpaiIntegration.workRows,mangpaiIntegration.allEdges+mangpaiIntegration.partialEdges);assert.ok(mangpaiIntegration.formationCompatible<=mangpaiIntegration.allEdges);assert.ok(mangpaiIntegration.roleConflictWithCompatibleEdges<=mangpaiIntegration.roleConflicts);console.log('V59_MANGPAI_COMPATIBILITY '+JSON.stringify(mangpaiIntegration));
+
+assert.equal(jointIntegration.rows,518);assert.ok(jointIntegration.selected<=rd.coveredComplete);assert.equal(Object.values(jointIntegration.states).reduce((a,b)=>a+b,0),jointIntegration.selected);assert.equal(jointIntegration.exactAllSubsets+jointIntegration.budgetLimited,jointIntegration.selected);console.log('V59_JOINT_COMPATIBILITY '+JSON.stringify(jointIntegration));

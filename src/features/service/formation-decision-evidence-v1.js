@@ -1,3 +1,4 @@
+import {buildJointObjectives,compareJointObjectives} from '../pattern/formation-joint-compatibility.js';
 import {reviewMangpaiFormation} from '../pattern/formation-mangpai-compatibility.js';
 import {MANGPAI_WORK_VERSION} from './mangpai-work-v1.js';
 import {MANGPAI_CONVENTION} from './mangpai-foundation-v1.js';
@@ -267,4 +268,23 @@ export function projectFormationMangpaiReview(packet,work,query){
  const candidate=packet.canonicalCandidates.find(x=>x.candidateId===d.candidateId),interaction=packet.interactionCandidates.find(x=>x.candidateId===d.candidateId);
  if(!candidate||!interaction)throw Error('formation mangpai candidate missing');
  return structuredClone({...base,review:reviewMangpaiFormation(d.formula,candidate,interaction,work,new Map(d.assumptions.map(x=>[x.routeId,x.effective])))});
+}
+
+export const FORMATION_JOINT_REVIEW_VERSION='formation-joint-review-v1-preview';
+export function projectFormationJointReview(packet,contexts,query){
+ const object=x=>x&&typeof x==='object'&&!Array.isArray(x),shape=(x,keys)=>object(x)&&Object.keys(x).every(k=>keys.includes(k)),str=x=>typeof x==='string'&&x.length>0,idx=x=>x===null||Number.isInteger(x)&&x>=0,flag=x=>x===undefined||typeof x==='boolean';
+ if(!shape(contexts,['bodyReview','work'])||!shape(query,['policy','candidateId','assumptions','selection'])||query.policy!==FORMATION_JOINT_REVIEW_VERSION||!shape(query.selection,['balance','climate','bodyUse','mangpai'])||!Object.keys(query.selection).length)throw bad();
+ const s=query.selection;
+ if(Object.values(s).some(x=>!object(x))||s.balance&&(!shape(s.balance,['direction','avoidDamage'])||!str(s.balance.direction)||!flag(s.balance.avoidDamage))||s.climate&&(!shape(s.climate,['direction','sourceId','groupIndex','memberIndex'])||!(s.climate.direction===null||str(s.climate.direction))||!str(s.climate.sourceId)||!idx(s.climate.groupIndex)||!idx(s.climate.memberIndex))||s.bodyUse&&(!shape(s.bodyUse,['contextId','scenarioId','avoidBodyDamage'])||!str(s.bodyUse.contextId)||!str(s.bodyUse.scenarioId)||!flag(s.bodyUse.avoidBodyDamage)||!contexts.bodyReview)||s.mangpai&&(!shape(s.mangpai,['workIds'])||!Array.isArray(s.mangpai.workIds)||!s.mangpai.workIds.length||s.mangpai.workIds.length>2||s.mangpai.workIds.some(x=>!str(x))||new Set(s.mangpai.workIds).size!==s.mangpai.workIds.length||!contexts.work))throw bad();
+ if(s.balance&&s.climate&&s.balance.direction!==s.climate.direction)throw bad();
+ const d=projectFormationDecisionEvidence(packet,{candidateId:query.candidateId,assumptions:query.assumptions});
+ const base={version:FORMATION_JOINT_REVIEW_VERSION,status:d.status,state:d.state,candidateId:d.candidateId,target:d.target,activeLayers:d.activeLayers,missingLayers:d.missingLayers,completeHour:d.completeHour,assumptions:d.assumptions,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualUsefulElement:null,limitations:['explicit-selected-objectives-only','same-route-logical-world-not-physical-realization','conditional-climate-source-not-activated','role-conflict-within-mangpai-only','missing-screen-not-adverse-actual-effect','bounded-exact-count-no-partial-count-on-budget','no-cross-method-priority']};
+ if(!d.formula||!d.certificate.scopeComplete)return structuredClone({...base,selection:null,review:null});
+ const q={candidateId:d.candidateId,assumptions:d.assumptions},views={};
+ if(s.balance)views.balance=projectFormationBalanceReview(packet,{...q,policy:FORMATION_BALANCE_REVIEW_VERSION});
+ if(s.climate)views.climate=projectFormationClimateReview(packet,{...q,policy:FORMATION_CLIMATE_REVIEW_VERSION});
+ if(s.bodyUse)views.bodyUse=projectFormationBodyUseReview(packet,contexts.bodyReview,{...q,policy:FORMATION_BODY_USE_REVIEW_VERSION});
+ if(s.mangpai)views.mangpai=projectFormationMangpaiReview(packet,contexts.work,{...q,policy:FORMATION_MANGPAI_REVIEW_VERSION});
+ let built;try{built=buildJointObjectives(views,s);}catch(e){if(e.message==='joint selection unavailable in selected review')throw bad();throw e;}
+ return structuredClone({...base,selection:s,review:compareJointObjectives(d.formula,built.objectives,new Map(d.assumptions.map(x=>[x.routeId,x.effective])),built.roleConflicts)});
 }

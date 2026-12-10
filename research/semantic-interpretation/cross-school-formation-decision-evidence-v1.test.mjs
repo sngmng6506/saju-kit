@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,compactFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION,FORMATION_EXPLANATION_CONTRACT_VERSION,FORMATION_SUPPLY_REVIEW_VERSION,projectFormationSupplyReview,FORMATION_BALANCE_REVIEW_VERSION,projectFormationBalanceReview,FORMATION_CLIMATE_REVIEW_VERSION,projectFormationClimateReview,FORMATION_BODY_USE_REVIEW_VERSION,projectFormationBodyUseReview,analyzeBodyUseReview,BODY_USE_REVIEW_VERSION,BODY_USE_CONVENTION,projectFormationMangpaiReview,FORMATION_MANGPAI_REVIEW_VERSION,analyzeMangpaiWork,MANGPAI_WORK_VERSION,MANGPAI_CONVENTION,createFormationExplanationContract,validateFormationExplanationResponse,routeExplanationQuestion,QUESTION_ROUTING_VERSION} from 'saju-kit/service';
+import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION,projectFormationDecisionEvidence,compactFormationDecisionEvidence,FORMATION_DECISION_COMPACT_VERSION,selectFormationExplanationEvidence,FORMATION_EXPLANATION_VERSION,FORMATION_EXPLANATION_CONTRACT_VERSION,FORMATION_SUPPLY_REVIEW_VERSION,projectFormationSupplyReview,FORMATION_BALANCE_REVIEW_VERSION,projectFormationBalanceReview,FORMATION_CLIMATE_REVIEW_VERSION,projectFormationClimateReview,FORMATION_BODY_USE_REVIEW_VERSION,projectFormationBodyUseReview,analyzeBodyUseReview,BODY_USE_REVIEW_VERSION,BODY_USE_CONVENTION,projectFormationMangpaiReview,FORMATION_MANGPAI_REVIEW_VERSION,analyzeMangpaiWork,MANGPAI_WORK_VERSION,MANGPAI_CONVENTION,FORMATION_JOINT_REVIEW_VERSION,projectFormationJointReview,createFormationExplanationContract,validateFormationExplanationResponse,routeExplanationQuestion,QUESTION_ROUTING_VERSION} from 'saju-kit/service';
 import {minimalFormationConditions} from '../../src/features/pattern/minimal-formation-conditions.js';
 import {evaluateConditionalFormation} from '../../src/features/pattern/conditional-formation.js';
 function checkCompact(q){
@@ -84,6 +84,16 @@ function reviewContract(p){
  const arbitrary=structuredClone(response);arbitrary.claims[0].text='unsupported free text';assert.equal(validateFormationExplanationResponse(c,arbitrary).valid,true);
  return c.references.length;
 }
+// Audit-only deterministic representative, not a production selector.
+function representativeJointSelection(balance,climate,bodyUse,mangpai){
+ const s={},b=balance.review?.branches.find(b=>b.partition.positiveIds.length)??balance.review?.branches[0];
+ if(b)s.balance={direction:b.assumedDirection,avoidDamage:true};
+ const cb=climate.review?.branches.find(b=>b.assumedDirection===(s.balance?.direction??null))??(!b?climate.review?.branches[0]:null);
+ if(cb){const groups=cb.sources.flatMap(src=>src.groups.map(g=>({src,g}))),g=groups.find(x=>x.g.partition.initialScreenReady)??groups[0];if(g)s.climate={direction:cb.assumedDirection,sourceId:g.src.sourceId,groupIndex:g.g.groupIndex,memberIndex:g.g.memberIndex};}
+ const scenarios=bodyUse.review?.contexts.flatMap(ctx=>ctx.scenarios.filter(sc=>sc.partition).map(sc=>({ctx,sc})))??[],u=scenarios.find(x=>x.sc.partition.positiveIds.length)??scenarios[0];if(u)s.bodyUse={contextId:u.ctx.contextId,scenarioId:u.sc.scenarioId,avoidBodyDamage:true};
+ const w=mangpai.review?.rows.find(w=>w.coverageState==='all-edges-linked')??mangpai.review?.rows[0];if(w)s.mangpai={workIds:[w.workId]};
+ return s;
+}
 test('confirmed question topics preserve candidate decision and separate method and temporal scope',()=>{
  const hints=routeExplanationQuestion({policy:QUESTION_ROUTING_VERSION,question:'격국과 용신',language:'ko'});
  assert.equal(hints.status,'suggested');assert.deepEqual(hints.topics,['pattern','useful']);
@@ -106,6 +116,10 @@ test('confirmed question topics preserve candidate decision and separate method 
  const uq={policy:FORMATION_BODY_USE_REVIEW_VERSION,candidateId:id},bu=projectFormationBodyUseReview(p,body,uq);
  assert.equal(bu.state,dec.state);assert.equal(bu.actualUse,null);
  const mq={policy:FORMATION_MANGPAI_REVIEW_VERSION,candidateId:id},mp=projectFormationMangpaiReview(p,work,mq);assert.equal(mp.state,dec.state);assert.equal(mp.actualWork,null);assert.equal(mp.partition,work.partition);
+ const selection=representativeJointSelection(balance,climate,bu,mp);
+ if(Object.keys(selection).length){const joint=projectFormationJointReview(p,{bodyReview:body,work},{policy:FORMATION_JOINT_REVIEW_VERSION,candidateId:id,selection});assert.equal(joint.state,dec.state);assert.equal(joint.actualFormation,null);assert.deepEqual(joint.selection,selection);assert.equal(joint.review.subsets.length,2**Object.keys(selection).length-1);assert.equal(joint.review.baseline.total,supply.review.comparison.scenarios[0].counts.total);}
+ else if(!dec.formula||!dec.certificate.scopeComplete){const joint=projectFormationJointReview(p,{},{policy:FORMATION_JOINT_REVIEW_VERSION,candidateId:id,selection:{balance:{direction:'strong'}}});assert.equal(joint.review,null);assert.equal(joint.selection,null);}
+ assert.throws(()=>projectFormationJointReview(p,{},{policy:FORMATION_JOINT_REVIEW_VERSION,candidateId:id,selection:{balance:{direction:'strong'},climate:{direction:'weak',sourceId:'x',groupIndex:0,memberIndex:null}}}));
  if(!dec.formula||!dec.certificate.scopeComplete)assert.equal(mp.review,null);
  else {
  const m=mp.review,fp=p.interactionCandidates.find(x=>x.candidateId===id).footprints;
