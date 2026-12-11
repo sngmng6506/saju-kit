@@ -230,6 +230,29 @@
 
 `hurtingFormation.transitClauseReviews`는 운이 없는 시나리오에도 존재하는 경로와 원국 투간 성분만 원국 문맥으로 사용합니다. 丞相 명조(壬戌 己酉 戊午 丁巳)의 재성 운에서는 인다대재의 재성 보완과 상관패인의 재성 경계가 같은 운 천간에 함께 반환됩니다. 서락오는 이 명조를 인다용재로 보고 재성 운을 가장 좋다고 풀이합니다. 경중·신강·근중 등 문맥을 가르는 조건과 운의 실제 길흉은 유보합니다.
 
+## R5 양인격 문헌 근거 감사
+
+### R5-01 관살 제인·양인합살·인호·재성 취용
+
+「논양인」을 두 영인본과 서락오 평주본으로 대조했습니다. [영인본 77쪽](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=86) · [영인본 78쪽](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=87) · [영인본 79쪽](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=88) · [별본 49쪽](https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=62) · [별본 50쪽](https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=63) · [서락오 평주](https://dao.time.actor/ziping-zhenquan-pingzhu/juan-5)
+
+| 판본 차이 | 영인본 | 별본 | 평주본 | 처리 |
+| --- | --- | --- | --- | --- |
+| 辛丑 甲午 丙申 壬辰 명조의 칠살 뿌리 | 透煞根深 | 透煞根深 | 透煞根淺 | 평주본만 근천, 예시의 근 깊이 유보(B) |
+| 양인용재의 식상 | 任專刃生財 | 以轉刃生財 | 以轉刃生財 | 식상으로 양인을 재성으로 전환하는 의미는 공통(A) |
+| 양인의 수 | 惟六陽有之 | 惟六陽有之 | 惟五陽 | 판정에 영향 없음 |
+
+| 원문 조건 | API 연결 |
+| --- | --- |
+| 刃宜伏制·官煞皆宜·財印相隨 | `bladeFormation.controllerUse`는 `blade-controller` 경로마다 관살의 투간 여부, 통근 ID, 원국 투간 재성·인성을 반환합니다. 露而根深은 `controller-root-depth` 조건으로 유보합니다. |
+| 陽刃露煞·透刃無成 | `bladeKillingCombinations`는 투간 겁재와 칠살의 실제 천간합 접촉을 반환합니다. |
+| 官煞制刃帶傷食·印護 | `controllerDamage`는 `blade-controller-damage` 위협과 이에 연결된 `blade-resource-rescue` 인성을 반환합니다. |
+| 官煞競出·壬合丁 | `officerKillingMix`는 투간 정관·칠살과 정관의 천간합 상대를 반환합니다. 丙戌 丁酉 庚申 壬午 명조에서 丁(정관)과 壬의 합 접촉이 관찰됩니다. |
+| 戊生午月·化刃為印·財煞並透 | `wuMonthResource`는 무일간 오월에서 투간 병·정, 재성·칠살 동시 투간을 반환합니다. |
+| 陽刃用財·財根深而用傷食 | `wealthUse`는 원국 투간 재성과 식상의 관찰 여부를 반환합니다. |
+
+穆同知 명조(甲午 癸酉 庚寅 戊寅)처럼 관성이 지지에만 있는 경우 현재 `blade-controller` 경로가 생성되지 않아 `controllerUse`가 비어 있습니다. 관살의 실제 제인, 근 깊이, 합살·취청·화인의 성립과 최종 성격은 유보합니다.
+
 ## V55-1 기준선과 기존 실험
 
 기존 `test/fixtures/pattern-classical-v2.json` 81개 명조를 사용합니다. 67개 chapter-family 참고, 14개 제외, 13개 명시 sourceSelectedFamily, 23개 지원 성분 역할 관측입니다. 기존 개발에 사용된 자료이며 독립 평가셋이나 역사적 사건 예측 정답이 아닙니다. 문헌 출생일을 알 수 없으므로 사주팔자만 사용하는 원국 V10 정책과 성패 그래프를 재생하고, 사령·대운·세운을 임의로 구성하지 않습니다.

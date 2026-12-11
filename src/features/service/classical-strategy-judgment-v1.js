@@ -4,6 +4,7 @@ import {CLASSICAL_STRATEGY_SOURCES,classicalStrategyRules,enumerateClassicalStra
 import {foodFormationSourceAudit,reviewFoodFormation} from '../pattern/food-formation-source.js';
 import {killingFormationSourceAudit,reviewKillingFormation} from '../pattern/killing-formation-source.js';
 import {hurtingFormationSourceAudit,reviewHurtingFormation} from '../pattern/hurting-formation-source.js';
+import {bladeFormationSourceAudit,reviewBladeFormation} from '../pattern/blade-formation-source.js';
 import {SajuError} from '../../core/error.js';
 export const CLASSICAL_STRATEGY_JUDGMENT_VERSION='classical-strategy-judgment-v1-preview';
 const key=JSON.stringify,wk=w=>key([w.ruleId,w.witnessId]),setKey=xs=>key([...xs].sort()),unique=xs=>[...new Set(xs)];
@@ -56,16 +57,17 @@ export function analyzeClassicalStrategyJudgment(input){
  const foodFormation=c.family==='food'?reviewFoodFormation(c,paths,actors,profiles,read,s.completeScope,native.anchorIds,natalRouteIds):null;
  const killingFormation=c.family==='killing'?reviewKillingFormation(c,paths,actors,profiles,read,native.anchorIds,natalRouteIds):null;
  const hurtingFormation=c.family==='hurting-officer'?reviewHurtingFormation(c,actors,profiles,read,s.completeScope,cap.month.branch,native.anchorIds,natalRouteIds):null;
- return {candidateId:c.candidateId,family:c.family,foodFormation,killingFormation,hurtingFormation,scope:storage?'storage-anchor-not-covered':'fixed-native-anchor',paths,actualFormation:null,actualUsefulElement:null};
+ const bladeFormation=c.family==='blade'?reviewBladeFormation(c,actors,profiles,read,s.completeScope,cap.month.branch):null;
+ return {candidateId:c.candidateId,family:c.family,foodFormation,killingFormation,hurtingFormation,bladeFormation,scope:storage?'storage-anchor-not-covered':'fixed-native-anchor',paths,actualFormation:null,actualUsefulElement:null};
  });
  return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
  }),actualOutcome:null}));
- return {version:CLASSICAL_STRATEGY_JUDGMENT_VERSION,status:resource.status,completeHour:resource.completeHour,resource,foodFormationSourceAudit:structuredClone(foodFormationSourceAudit),killingFormationSourceAudit:structuredClone(killingFormationSourceAudit),hurtingFormationSourceAudit:structuredClone(hurtingFormationSourceAudit),frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['shared-source-replay-registry','fixed-natal-anchors','literal-structure-not-grounded-efficacy','shared-damage-edge-not-independent-positive-evidence','storage-anchor-extension-not-covered','no-final-selection']};
+ return {version:CLASSICAL_STRATEGY_JUDGMENT_VERSION,status:resource.status,completeHour:resource.completeHour,resource,foodFormationSourceAudit:structuredClone(foodFormationSourceAudit),killingFormationSourceAudit:structuredClone(killingFormationSourceAudit),hurtingFormationSourceAudit:structuredClone(hurtingFormationSourceAudit),bladeFormationSourceAudit:structuredClone(bladeFormationSourceAudit),frames,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['shared-source-replay-registry','fixed-natal-anchors','literal-structure-not-grounded-efficacy','shared-damage-edge-not-independent-positive-evidence','storage-anchor-extension-not-covered','no-final-selection']};
 }
 export function selectClassicalStrategyEvidence(result,query){
  if(result?.version!==CLASSICAL_STRATEGY_JUDGMENT_VERSION)throw bad();
  const legacy=selectConditionalJudgmentEvidenceV4(result.resource.base,query);
- const base={version:CLASSICAL_STRATEGY_JUDGMENT_VERSION,status:legacy.status,analysisStatus:result.status,completeHour:result.completeHour,target:legacy.target,activeLayers:legacy.activeLayers,legacy,natalDirection:result.resource.natalDirection,resourceWealthSourceAudit:structuredClone(result.resource.resourceWealthSourceAudit),resourceTransitSourceAudit:structuredClone(result.resource.resourceTransitSourceAudit),foodFormationSourceAudit:structuredClone(result.foodFormationSourceAudit),killingFormationSourceAudit:structuredClone(result.killingFormationSourceAudit),hurtingFormationSourceAudit:structuredClone(result.hurtingFormationSourceAudit),resourceKillingSourceAudit:structuredClone(result.resource.resourceKillingSourceAudit),resourceOfficerSourceAudit:structuredClone(result.resource.resourceOfficerSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(result.resource.resourceOutputCombinationSourceAudit),resourceOutputSourceAudit:structuredClone(result.resource.resourceOutputSourceAudit),selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:result.limitations};
+ const base={version:CLASSICAL_STRATEGY_JUDGMENT_VERSION,status:legacy.status,analysisStatus:result.status,completeHour:result.completeHour,target:legacy.target,activeLayers:legacy.activeLayers,legacy,natalDirection:result.resource.natalDirection,resourceWealthSourceAudit:structuredClone(result.resource.resourceWealthSourceAudit),resourceTransitSourceAudit:structuredClone(result.resource.resourceTransitSourceAudit),foodFormationSourceAudit:structuredClone(result.foodFormationSourceAudit),killingFormationSourceAudit:structuredClone(result.killingFormationSourceAudit),hurtingFormationSourceAudit:structuredClone(result.hurtingFormationSourceAudit),bladeFormationSourceAudit:structuredClone(result.bladeFormationSourceAudit),resourceKillingSourceAudit:structuredClone(result.resource.resourceKillingSourceAudit),resourceOfficerSourceAudit:structuredClone(result.resource.resourceOfficerSourceAudit),resourceOutputCombinationSourceAudit:structuredClone(result.resource.resourceOutputCombinationSourceAudit),resourceOutputSourceAudit:structuredClone(result.resource.resourceOutputSourceAudit),selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:result.limitations};
  const ev=legacy.legacy.legacy.legacy.evidence;
  if(!ev)return {...base,resourceCandidates:[],strategyCandidates:[]};
  const selected=setKey(legacy.activeLayers),lookup=frames=>frames[query.frameIndex].scenarios.find(s=>setKey(s.activeLayers)===selected);
@@ -231,6 +233,22 @@ export function selectClassicalStrategyEvidence(result,query){
  if(review.natalEvidence.some(e=>e.routeIds.some(id=>routes.get(id)?.roles.target!==review.hurtingActorId)||e.actorIds.some(id=>profiles.get(id)?.scope!=='natal'))||
  review.arrivalGroups.flat().some(a=>!legacy.activeLayers.includes(a.transitLayer)||!profiles.has(a.actorId)))throw Error('classical strategy hurting transit context missing');
  }
+ }
+ if(c.bladeFormation){
+ const b=c.bladeFormation;
+ for(const row of b.controllerUse){
+ const route=routes.get(row.routeId);
+ if(route?.ruleId!=='blade-controller'||route.roles.controller!==row.controller.actorId)throw Error('classical strategy blade route missing');
+ check(row.controller);
+ }
+ for(const row of b.controllerDamage){
+ const route=routes.get(row.routeId);
+ if(route?.ruleId!=='blade-controller-damage'||route.roles.obstacle!==row.output.actorId||route.roles.controller!==row.controller.actorId)throw Error('classical strategy blade damage route missing');
+ for(const x of row.resourceProtections){const r=routes.get(x.routeId);if(r?.ruleId!=='blade-resource-rescue'||r.roles.helper!==x.resource.actorId||!r.threatRouteIds.includes(row.routeId))throw Error('classical strategy blade rescue route missing');check(x.resource);}
+ }
+ for(const x of b.bladeKillingCombinations){check(x.blade);check(x.killing);if(x.contactIds.some(id=>!contacts.has(id)))throw Error('classical strategy blade combination missing');}
+ const actorIds=[...b.controllerUse.flatMap(x=>[...x.wealthActorIds,...x.resourceActorIds]),...b.officerKillingMix?.officerActorIds??[],...b.officerKillingMix?.killingActorIds??[],...(b.officerKillingMix?.officerCombinations??[]).map(x=>x.partnerActorId),...b.wuMonthResource?.exposedFireActorIds??[],...b.wuMonthResource?.exposedWealthActorIds??[],...b.wuMonthResource?.exposedKillingActorIds??[],...b.wealthUse?.wealthActorIds??[],...b.wealthUse?.outputActorIds??[]];
+ if(actorIds.some(id=>!profiles.has(id))||(b.officerKillingMix?.officerCombinations??[]).some(x=>x.contactIds.some(id=>!contacts.has(id))))throw Error('classical strategy blade context missing');
  }
  for(const a of c.paths){
  for(const p of a.participants)check(p);

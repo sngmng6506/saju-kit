@@ -6,7 +6,7 @@ import {tenGodForStem} from '../../src/core/natal.js';
 import {stemCombination} from '../../src/core/relations.js';
 const opts={birthBasis:'verified-chart',targets:[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun','wolun','ilun'],policy:CLASSICAL_STRATEGY_JUDGMENT_VERSION};
 test('36 charts: shared source strategy rules and selected evidence preserve original judgments',()=>{
- let count=0,arrivals=0,shared=0,selected=0,resource=0,foodWealth=0,foodOwl=0,foodRescues=0,foodKillingPressure=0,foodAlternatives=0,foodTransit=0,killingReviews=0,hurtingReviews=0;
+ let count=0,arrivals=0,shared=0,selected=0,resource=0,foodWealth=0,foodOwl=0,foodRescues=0,foodKillingPressure=0,foodAlternatives=0,foodTransit=0,killingReviews=0,hurtingReviews=0,bladeReviews=0;
  const byRule={};
  for(let i=0;i<36;i++){
  const r=analyzeClassicalStrategyJudgment({...opts,birth:{y:1990+i%10,m:1+i%12,d:15+i%10,hh:i%5===0?null:i%23,mm:i%5===0?null:0}});
@@ -17,6 +17,7 @@ test('36 charts: shared source strategy rules and selected evidence preserve ori
  assert.deepEqual(p.foodFormationSourceAudit,r.foodFormationSourceAudit);
  assert.deepEqual(p.killingFormationSourceAudit,r.killingFormationSourceAudit);
  assert.deepEqual(p.hurtingFormationSourceAudit,r.hurtingFormationSourceAudit);
+ assert.deepEqual(p.bladeFormationSourceAudit,r.bladeFormationSourceAudit);
  assert.notEqual(p.foodFormationSourceAudit,r.foodFormationSourceAudit);
  assert.deepEqual(p.resourceKillingSourceAudit,r.resource.resourceKillingSourceAudit);
  assert.notEqual(p.resourceKillingSourceAudit,r.resource.resourceKillingSourceAudit);
@@ -140,6 +141,16 @@ test('36 charts: shared source strategy rules and selected evidence preserve ori
  assert.equal(h.actualFormation,null);
  hurtingReviews++;
  }else assert.equal(c.hurtingFormation,null);
+ if(c.family==='blade'){
+ const b=c.bladeFormation,bc=new Map(r.bladeFormationSourceAudit.claims.map(x=>[x.id,x]));
+ const broutes=p.legacy.canonicalCandidates.find(x=>x.candidateId===c.candidateId).routes;
+ assert.deepEqual(b.controllerUse.map(x=>x.routeId),broutes.filter(x=>x.ruleId==='blade-controller').map(x=>x.id));
+ for(const x of b.controllerUse){assert.ok(['정관','편관'].includes(x.controller.tenGod));assert.ok(x.claimIds.every(id=>bc.has(id)));}
+ for(const x of b.bladeKillingCombinations)assert.deepEqual([x.blade.tenGod,x.killing.tenGod],['겁재','편관']);
+ if(b.wealthUse)assert.equal(b.wealthUse.outputObserved,b.wealthUse.outputActorIds.length?true:s.completeScope?false:null);
+ assert.equal(b.actualFormation,null);
+ bladeReviews++;
+ }else assert.equal(c.bladeFormation,null);
  const native=r.resource.base.synthesis.comparison.interaction.synthesis.base.hidden.transit.access.capacity.v2.review.pattern.candidates.find(x=>x.candidateId===c.candidateId);
  assert.equal(new Set(c.paths.map(x=>x.id)).size,c.paths.length);
  if(c.scope==='storage-anchor-not-covered')assert.deepEqual(c.paths,[]);
@@ -160,8 +171,8 @@ test('36 charts: shared source strategy rules and selected evidence preserve ori
  assert.equal(p.actualOutcome,null);
  }
  }
- assert.ok(count>0&&arrivals>0&&selected>0&&resource>0&&foodWealth>0&&foodOwl>0&&foodRescues>0&& foodKillingPressure>0&& foodAlternatives>0&& foodTransit>0&&killingReviews>0&&hurtingReviews>0);
-  console.log('V55_CLASSICAL_STRATEGY '+JSON.stringify({count,arrivals,shared,selected,resource,foodWealth,foodOwl,foodRescues,foodKillingPressure,foodAlternatives,foodTransit,killingReviews,hurtingReviews,byRule}));
+ assert.ok(count>0&&arrivals>0&&selected>0&&resource>0&&foodWealth>0&&foodOwl>0&&foodRescues>0&& foodKillingPressure>0&& foodAlternatives>0&& foodTransit>0&& killingReviews>0&&hurtingReviews>0&&bladeReviews>0);
+  console.log('V55_CLASSICAL_STRATEGY '+JSON.stringify({count,arrivals,shared,selected,resource,foodWealth,foodOwl,foodRescues,foodKillingPressure,foodAlternatives,foodTransit,killingReviews,hurtingReviews,bladeReviews,byRule}));
 });
 test('restricted scope',()=>{
  const r=analyzeClassicalStrategyJudgment({...opts,birthBasis:'provisional-chart',birth:{y:1990,m:3,d:15,hh:12,mm:0}});
@@ -305,4 +316,22 @@ test('hurting transit clauses return the separated wealth-resource reading besid
  const claims=new Map(r.hurtingFormationSourceAudit.claims.map(x=>[x.id,x]));
  assert.deepEqual(claims.get('hurting-transit-killing-resource-wording').readings.map(x=>x.text),['逢財印危','逢財即危','逢財即危']);
  assert.equal(claims.get('hurting-transit-wealth-heavy-light-day').editionStatus,'variant-unresolved');
+});
+test('blade formation reproduces officer combination clearing and keeps the killing root variant',()=>{
+ const blade=(birth,y)=>{
+  const p=selectClassicalStrategyEvidence(analyzeClassicalStrategyJudgment({...opts,targets:[{y,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],transitLayers:['seun'],birth}),{frameIndex:0,activeLayers:[],candidateId:'peer:yang-blade'});
+  return [p,p.strategyCandidates[0].bladeFormation];
+ };
+ // 丙戌 丁酉 庚申 壬午: 壬 combines 丁 officer, leaving 丙 killing pure.
+ const [, mixed]=blade({y:2006,m:9,d:28,hh:12,mm:30},2030);
+ assert.deepEqual(mixed.officerKillingMix.officerCombinations.map(x=>[x.officerActorId,x.partnerActorId]),[['visible:month','visible:hour']]);
+ assert.equal(mixed.officerKillingMix.actualClearing,null);
+ // 辛丑 甲午 丙申 壬辰: exposed 壬 killing with wealth support.
+ const [packet,exposed]=blade({y:2021,m:6,d:17,hh:8,mm:30},2040);
+ const killing=exposed.controllerUse.find(x=>x.controller.stem==='임');
+ assert.equal(killing.controllerExposed,true);
+ assert.ok(killing.controllerRootIds.length>0);
+ assert.deepEqual(killing.wealthActorIds,['visible:year']);
+ const claims=new Map(packet.bladeFormationSourceAudit.claims.map(x=>[x.id,x]));
+ assert.deepEqual(claims.get('blade-killing-root-example-wording').readings.map(x=>x.text.slice(0,4)),['透煞根深','透煞根深','透煞根淺']);
 });
