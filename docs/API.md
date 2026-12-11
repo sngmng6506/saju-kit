@@ -500,6 +500,8 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 
 양인격 후보의 `bladeFormation`에서는 관살 제인 경로와 관살의 투간·통근, 투간 겁재와 칠살의 합, 식상이 관살을 상하게 하는 위협과 인성 보호, 관살 병투와 정관의 합, 무일간 오월의 화인 문맥, 재성과 식상의 관찰을 조회합니다. 출처와 판본 차이는 `bladeFormationSourceAudit`에 있습니다. [양인격 원전 대조](classical-judgment-quality-audit-v1.md#r5-01-관살-제인양인합살인호재성-취용)
 
+`bladeFormation.transitClauseReviews`는 양인용관·용살·관살 병출·용재 문맥과 같은 시나리오의 운 천간을 반환합니다. 별본의 `身旺亦刑`과 살중 문맥의 인성 구두 차이는 `bladeFormationSourceAudit`의 B 근거와 유보 조건으로 표시하며 `actualFavorability`는 유보 상태입니다. [양인격 취운 원전 대조](classical-judgment-quality-audit-v1.md#r5-02-양인격-취운의-문맥별-운-천간)
+
 아래 preview API는 `saju-kit/service`에서 가져옵니다. 함수마다 명시한 정책과 관례를 전달하며, 출처와 관찰 범위는 각 계약에서 확인할 수 있습니다.
 
 | 기능 | 조회할 수 있는 근거 | 계약 |

@@ -1132,7 +1132,14 @@ export interface BladeFormationReview {
  officerKillingMix:{claimId:'blade-officer-killing-clearing';officerActorIds:string[];killingActorIds:string[];officerCombinations:{officerActorId:string;partnerActorId:string;contactIds:string[]}[];actualClearing:null}|null;
  wuMonthResource:{claimId:'blade-wu-month-resource';exposedFireActorIds:string[];exposedWealthActorIds:string[];exposedKillingActorIds:string[];wealthAndKillingExposed:boolean|null;actualTransformation:null}|null;
  wealthUse:{claimId:'blade-wealth-through-output';wealthActorIds:string[];outputActorIds:string[];outputObserved:boolean|null;conditions:{id:string;state:'unresolved'}[];actualEffect:null}|null;
+ transitClauseReviews:BladeTransitClauseReview[];
  actualFormation:null;
+}
+export interface BladeTransitClauseReview {
+ id:string;dayActorId:'visible:day';reading:'support'|'caution'|'not-adverse';claimIds:string[];
+ natalEvidence:{context:'officerUse'|'killingUse'|'officerKillingMix'|'wealthUse';routeIds:string[];actorIds:string[]}[];
+ arrivalGroups:KillingTransitClauseReview['arrivalGroups'];
+ conditions:{id:string;state:'unresolved'}[];actualFavorability:null;
 }
 export interface ClassicalStrategyCandidate {foodFormation:FoodFormationReview|null;killingFormation:KillingFormationReview|null;hurtingFormation:HurtingFormationReview|null;bladeFormation:BladeFormationReview|null;candidateId:string;family:string;scope:'storage-anchor-not-covered'|'fixed-native-anchor';paths:ClassicalStrategyPath[];actualFormation:null;actualUsefulElement:null}
 export interface ClassicalStrategyJudgmentResult {version:typeof CLASSICAL_STRATEGY_JUDGMENT_VERSION;status:ResourceConditionalJudgmentResult['status'];completeHour:boolean;resource:ResourceConditionalJudgmentResult;foodFormationSourceAudit:FoodFormationSourceAudit;killingFormationSourceAudit:KillingFormationSourceAudit;hurtingFormationSourceAudit:HurtingFormationSourceAudit;bladeFormationSourceAudit:BladeFormationSourceAudit;frames:{index:number;target:TemporalInstant;status:DynamicContactFrame['status'];scenarios:{activeLayers:string[];completeScope:boolean;candidates:ClassicalStrategyCandidate[];actualOutcome:null}[];actualOutcome:null}[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}

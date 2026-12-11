@@ -1,3 +1,5 @@
+import {bladeTransitClaims, groupBladeTransitActors, reviewBladeTransitClauses} from './blade-transit-clauses.js';
+
 const facsimile = 'https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf';
 const [a77, a78, a79] = [86, 87, 88].map(page => facsimile + '#page=' + page);
 const fuller = 'https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf';
@@ -33,10 +35,30 @@ export const bladeFormationSourceAudit = {
         {source: b50, text: '以轉刃生財'},
         {source: commentary, text: '以轉刃生財'},
       ]},
+    ...bladeTransitClaims,
   ],
 };
 
-export function reviewBladeFormation(candidate, actors, profiles, read, completeScope, monthBranch) {
+// Natal contexts must persist from the scenario without active transit layers.
+function reviewTransitClauses(candidate, actors, visible, natalRouteIds) {
+  const arrivals = groupBladeTransitActors(visible);
+  if (!arrivals.length) return [];
+  const byId = new Map(actors.map(a => [a.id, a]));
+  const natal = visible.filter(a => a.scope === 'natal');
+  const ids = gods => natal.filter(a => gods.includes(a.tenGod)).map(a => a.id);
+  const controllerRoutes = god => candidate.routes.filter(r => natalRouteIds.has(r.id) && r.ruleId === 'blade-controller' &&
+    byId.get(r.roles.controller)?.scope === 'natal' && byId.get(r.roles.controller)?.tenGod === god).map(r => r.id);
+  const officers = ids(['정관']), killings = ids(['편관']), wealth = ids(['정재', '편재']), output = ids(['식신', '상관']);
+  const evidence = (context, routes, actorIds = []) => ({context, routeIds: routes, actorIds});
+  return reviewBladeTransitClauses('visible:day', {
+    officerUse: evidence('officerUse', controllerRoutes('정관')),
+    killingUse: evidence('killingUse', controllerRoutes('편관')),
+    officerKillingMix: evidence('officerKillingMix', [], officers.length && killings.length ? [...officers, ...killings] : []),
+    wealthUse: evidence('wealthUse', [], wealth.length && output.length ? [...wealth, ...output] : []),
+  }, arrivals);
+}
+
+export function reviewBladeFormation(candidate, actors, profiles, read, completeScope, monthBranch, natalRouteIds = new Set()) {
   const routes = new Map(candidate.routes.map(r => [r.id, r]));
   const visible = actors.filter(a => a.layer === 'visible' && profiles.has(a.id));
   const natal = visible.filter(a => a.scope === 'natal');
@@ -93,5 +115,6 @@ export function reviewBladeFormation(candidate, actors, profiles, read, complete
     claimId: 'blade-wealth-through-output', wealthActorIds: ids(wealth), outputActorIds: ids(output),
     outputObserved: observed(output), conditions: [{id: 'wealth-root-deep', state: 'unresolved'}], actualEffect: null,
   } : null;
-  return {controllerUse, bladeKillingCombinations, controllerDamage, officerKillingMix, wuMonthResource, wealthUse, actualFormation: null};
+  const transitClauseReviews = reviewTransitClauses(candidate, actors, visible, natalRouteIds);
+  return {controllerUse, bladeKillingCombinations, controllerDamage, officerKillingMix, wuMonthResource, wealthUse, transitClauseReviews, actualFormation: null};
 }

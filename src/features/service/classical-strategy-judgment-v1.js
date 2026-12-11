@@ -57,7 +57,7 @@ export function analyzeClassicalStrategyJudgment(input){
  const foodFormation=c.family==='food'?reviewFoodFormation(c,paths,actors,profiles,read,s.completeScope,native.anchorIds,natalRouteIds):null;
  const killingFormation=c.family==='killing'?reviewKillingFormation(c,paths,actors,profiles,read,native.anchorIds,natalRouteIds):null;
  const hurtingFormation=c.family==='hurting-officer'?reviewHurtingFormation(c,actors,profiles,read,s.completeScope,cap.month.branch,native.anchorIds,natalRouteIds):null;
- const bladeFormation=c.family==='blade'?reviewBladeFormation(c,actors,profiles,read,s.completeScope,cap.month.branch):null;
+ const bladeFormation=c.family==='blade'?reviewBladeFormation(c,actors,profiles,read,s.completeScope,cap.month.branch,natalRouteIds):null;
  return {candidateId:c.candidateId,family:c.family,foodFormation,killingFormation,hurtingFormation,bladeFormation,scope:storage?'storage-anchor-not-covered':'fixed-native-anchor',paths,actualFormation:null,actualUsefulElement:null};
  });
  return {activeLayers:s.activeLayers,completeScope:s.completeScope,candidates,actualOutcome:null};
@@ -249,6 +249,10 @@ export function selectClassicalStrategyEvidence(result,query){
  for(const x of b.bladeKillingCombinations){check(x.blade);check(x.killing);if(x.contactIds.some(id=>!contacts.has(id)))throw Error('classical strategy blade combination missing');}
  const actorIds=[...b.controllerUse.flatMap(x=>[...x.wealthActorIds,...x.resourceActorIds]),...b.officerKillingMix?.officerActorIds??[],...b.officerKillingMix?.killingActorIds??[],...(b.officerKillingMix?.officerCombinations??[]).map(x=>x.partnerActorId),...b.wuMonthResource?.exposedFireActorIds??[],...b.wuMonthResource?.exposedWealthActorIds??[],...b.wuMonthResource?.exposedKillingActorIds??[],...b.wealthUse?.wealthActorIds??[],...b.wealthUse?.outputActorIds??[]];
  if(actorIds.some(id=>!profiles.has(id))||(b.officerKillingMix?.officerCombinations??[]).some(x=>x.contactIds.some(id=>!contacts.has(id))))throw Error('classical strategy blade context missing');
+ for(const review of b.transitClauseReviews??[]){
+ if(review.natalEvidence.some(e=>e.routeIds.some(id=>routes.get(id)?.ruleId!=='blade-controller')||e.actorIds.some(id=>profiles.get(id)?.scope!=='natal'))||
+ review.arrivalGroups.flat().some(a=>!legacy.activeLayers.includes(a.transitLayer)||!profiles.has(a.actorId)))throw Error('classical strategy blade transit context missing');
+ }
  }
  for(const a of c.paths){
  for(const p of a.participants)check(p);

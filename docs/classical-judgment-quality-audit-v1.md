@@ -253,6 +253,24 @@
 
 穆同知 명조(甲午 癸酉 庚寅 戊寅)처럼 관성이 지지에만 있는 경우 현재 `blade-controller` 경로가 생성되지 않아 `controllerUse`가 비어 있습니다. 관살의 실제 제인, 근 깊이, 합살·취청·화인의 성립과 최종 성격은 유보합니다.
 
+### R5-02 양인격 취운의 문맥별 운 천간
+
+「논양인취운」을 두 영인본과 서락오 평주본으로 대조했습니다. [영인본 79쪽](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=88) · [영인본 80쪽](https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=89) · [별본 51쪽](https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=64) · [서락오 평주](https://dao.time.actor/ziping-zhenquan-pingzhu/juan-5)
+
+| 판본 차이 | 영인본 | 별본 | 평주본 | 처리 |
+| --- | --- | --- | --- | --- |
+| 살중 문맥의 인성 | 運喜身旺。印綬傷食亦不為忌 | 같은 구두 | 運喜身旺印綬，傷食亦不為忌 | 두 영인본 기준 인성은 `not-adverse`, 평주본 구두는 보완(B) |
+| 관살 병출의 신왕 | 身旺亦利 | 身旺亦刑 | 身旺亦利 | 별본만 刑, 비겁 운 조건 유보(B) |
+
+| 원국 문맥 | 운 천간 |
+| --- | --- |
+| 양인용관(`blade-controller`의 정관) | 관근이 얕으면 재·관 보완, 관근이 깊으면 인성·비겁 보완, 식상 경계(A) |
+| 양인용살(`blade-controller`의 칠살) | 살이 왕하지 않으면 재·살 보완, 살이 매우 무거우면 비겁 보완과 식상 무해(A), 인성은 판본 구두에 따라 무해 또는 보완(B) |
+| 관살 병출(원국 투간 정관·칠살) | 식상 보완, 재·관 경계(A), 비겁 보완(B) |
+| 양인용재(원국 투간 재성·식상) | 서락오의 재성 운 보완(C) |
+
+`bladeFormation.transitClauseReviews`는 운이 없는 시나리오에도 존재하는 `blade-controller` 경로와 원국 투간 성분만 원국 문맥으로 사용합니다. 丙戌 丁酉 庚申 壬午 명조에서는 수(식상) 운이 보완, 목(재성) 운이 경계로 반환됩니다. 관근·살왕의 정도와 운의 실제 길흉은 유보합니다.
+
 ## V55-1 기준선과 기존 실험
 
 기존 `test/fixtures/pattern-classical-v2.json` 81개 명조를 사용합니다. 67개 chapter-family 참고, 14개 제외, 13개 명시 sourceSelectedFamily, 23개 지원 성분 역할 관측입니다. 기존 개발에 사용된 자료이며 독립 평가셋이나 역사적 사건 예측 정답이 아닙니다. 문헌 출생일을 알 수 없으므로 사주팔자만 사용하는 원국 V10 정책과 성패 그래프를 재생하고, 사령·대운·세운을 임의로 구성하지 않습니다.

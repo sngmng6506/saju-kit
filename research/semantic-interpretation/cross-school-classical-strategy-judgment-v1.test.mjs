@@ -148,6 +148,13 @@ test('36 charts: shared source strategy rules and selected evidence preserve ori
  for(const x of b.controllerUse){assert.ok(['정관','편관'].includes(x.controller.tenGod));assert.ok(x.claimIds.every(id=>bc.has(id)));}
  for(const x of b.bladeKillingCombinations)assert.deepEqual([x.blade.tenGod,x.killing.tenGod],['겁재','편관']);
  if(b.wealthUse)assert.equal(b.wealthUse.outputObserved,b.wealthUse.outputActorIds.length?true:s.completeScope?false:null);
+ if(!s.activeLayers.length)assert.deepEqual(b.transitClauseReviews,[]);
+ for(const review of b.transitClauseReviews){
+ assert.ok(review.claimIds.every(id=>bc.has(id)));
+ assert.ok(review.arrivalGroups.every(g=>g.length&&g.every(a=>s.activeLayers.includes(a.transitLayer))));
+ assert.ok(review.conditions.every(x=>x.state==='unresolved'));
+ assert.equal(review.actualFavorability,null);
+ }
  assert.equal(b.actualFormation,null);
  bladeReviews++;
  }else assert.equal(c.bladeFormation,null);
@@ -334,4 +341,16 @@ test('blade formation reproduces officer combination clearing and keeps the kill
  assert.deepEqual(killing.wealthActorIds,['visible:year']);
  const claims=new Map(packet.bladeFormationSourceAudit.claims.map(x=>[x.id,x]));
  assert.deepEqual(claims.get('blade-killing-root-example-wording').readings.map(x=>x.text.slice(0,4)),['透煞根深','透煞根深','透煞根淺']);
+});
+test('blade transit clauses separate the mixed officer-killing context and keep edition variants',()=>{
+ const reviews=(y,m,activeLayers)=>selectClassicalStrategyEvidence(analyzeClassicalStrategyJudgment({...opts,transitLayers:['seun','wolun'],targets:[{y,m,d:10,hh:12,mm:0,timeBasis:'UTC+09:00'}],birth:{y:2006,m:9,d:28,hh:12,mm:30}}),{frameIndex:0,activeLayers,candidateId:'peer:yang-blade'}).strategyCandidates[0].bladeFormation.transitClauseReviews;
+ const output=reviews(2012,2,['seun']).find(x=>x.id==='mix-with-output');
+ assert.equal(output.reading,'support');
+ assert.deepEqual(output.natalEvidence[0].actorIds.sort(),['visible:month','visible:year']);
+ const wealth=reviews(2012,5,['wolun']).find(x=>x.id==='mix-with-wealth-or-officer');
+ assert.equal(wealth.reading,'caution');
+ assert.deepEqual(wealth.arrivalGroups[0].map(a=>a.role),['wealth']);
+ const claims=new Map(analyzeClassicalStrategyJudgment({...opts,birth:{y:1990,m:3,d:15,hh:12,mm:0}}).bladeFormationSourceAudit.claims.map(x=>[x.id,x]));
+ assert.deepEqual(claims.get('blade-transit-mix-day-wording').readings.map(x=>x.text),['身旺亦利','身旺亦刑','身旺亦利']);
+ assert.equal(claims.get('blade-transit-heavy-killing-resource-wording').editionStatus,'variant-unresolved');
 });
