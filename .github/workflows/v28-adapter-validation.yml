@@ -1,7 +1,7 @@
 name: V28 research adapter validation
 on:
   push:
-    branches: [main]
+    branches: [main, research/evidence-presentation-index]
     paths:
       - 'research/semantic-interpretation/v28-*'
       - 'research/semantic-interpretation/temporal-knowledge-adapter.mjs'

@@ -120,3 +120,21 @@ test('unified supplement conserves separate occurrences and deduplicates only ca
  }
  console.log('UNIFIED_KNOWLEDGE_AUDIT '+JSON.stringify(counts));
 });
+
+test('presentation evidence index conserves every reference and native coverage group',async()=>{
+ const {indexExplanationEvidence}=await import('../research/semantic-interpretation/v28-evidence-index.mjs');
+ const {buildExplanationCoverage}=await import('saju-kit/service');
+ const counts={cases:0,references:0,reviewReferences:0,requiredMemberships:0};
+ for(const [birth,birthBasis] of [[{y:2000,m:2,d:9,hh:12,mm:0},'verified-chart'],[{y:1990,m:7,d:15,hh:6,mm:0},'verified-chart'],[{y:2000,m:2,d:9},'provisional-chart']])for(const topics of [['overview'],['pattern','useful'],['methods'],['career'],['temporal']]){
+  const c=createExplanationContract({policy:EXPLANATION_CONTRACT_VERSION,packet:analyzeFocusedExplanation({birth,birthBasis,topics,target:{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'},gender:'남',policy:FOCUSED_EXPLANATION_VERSION})});
+  const before=structuredClone(c),v=indexExplanationEvidence(c),rows=v.sections.flatMap(s=>s.rows),coverage=buildExplanationCoverage(c);
+  assert.deepEqual(c,before);assert.deepEqual(v,indexExplanationEvidence(c));
+  assert.deepEqual(rows.map(r=>r.evidenceId).sort(),c.references.map(r=>r.id).sort());
+  for(const g of coverage.groups)assert.deepEqual(rows.filter(r=>r.groups.some(x=>x.id===g.id&&x.level===g.level)).map(r=>r.evidenceId).sort(),[...g.evidenceIds].sort());
+  for(const r of c.references.filter(r=>r.path[0]==='core'&&['conflictReview','conditions','alternatives','recoveryLinks'].includes(r.path[1])))assert.ok(v.sections.find(s=>s.id==='review-conditions').rows.some(x=>x.evidenceId===r.id&&x.labels.includes(r.path[1])));
+  if(c.status==='restricted')assert.deepEqual(v.sections.map(s=>s.id),['scope']);
+  assert.equal(v.selectionAuthority,false);counts.cases++;counts.references+=rows.length;counts.reviewReferences+=v.sections.find(s=>s.id==='review-conditions')?.rows.length??0;counts.requiredMemberships+=rows.reduce((n,r)=>n+r.groups.filter(g=>g.level==='required').length,0);
+ }
+ assert.equal(counts.cases,15);assert.ok(counts.reviewReferences>0);
+ console.log('EVIDENCE_INDEX_AUDIT '+JSON.stringify(counts));
+});
