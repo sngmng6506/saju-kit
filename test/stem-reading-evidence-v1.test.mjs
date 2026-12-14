@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {analyzeStemReadingEvidence,STEM_READING_EVIDENCE_VERSION,analyzeStemPerspectives,STEM_PERSPECTIVES_VERSION} from '../../src/entrypoints/service.js';
+import {analyzeStemReadingEvidence,STEM_READING_EVIDENCE_VERSION,analyzeStemPerspectives,STEM_PERSPECTIVES_VERSION} from '../src/entrypoints/service.js';
 const input={policy:STEM_READING_EVIDENCE_VERSION,birth:{y:1990,m:8,d:15,hh:10,mm:0,calendar:'solar'},birthBasis:'verified-chart',gender:'남',targets:[{y:2027,m:6,d:15,hh:12,mm:0}]};
 test('default direct evidence contains only exposed stems; structural roots retained',()=>{
  const r=analyzeStemReadingEvidence(input);
