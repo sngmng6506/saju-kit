@@ -1,7 +1,7 @@
 name: V28 research adapter validation
 on:
   push:
-    branches: [main, research/unified-knowledge-binding]
+    branches: [main]
     paths:
       - 'research/semantic-interpretation/v28-*'
       - 'research/semantic-interpretation/temporal-knowledge-adapter.mjs'
