@@ -30,3 +30,9 @@ LLM 소비자는 기본 패킷을 먼저 사용한다. 조건부/잠재 정보�
 `createIntegratedExplanation(input).selectStemReading(options)` 은 기존 고정 출생/시점 세션에서 별도 명시 선택을 제공한다. 일반 `ask` / `select` 계약은 그대로 유지한다. 천간 모드에서는 기존 전체 core 및 편집 지식 보충을 보내지 않는다. 동일 세션의 새 질문은 기존 턴을 무효화하며 검증 및 1회 보완 절차를 재사용한다. 직접 구조·시간축 주장에 조건부/잠재 참조를 섞으면 구조 검증에서 거부한다. 이것은 문장 의미의 참·거짓이나 실제 작용력 검증이 아니다.
 
 행운 투간의 통근 후보는 선택된 운과 원국 지지에서 정확 천간 및 동오행을 구분하여 structuralEvidence.arrivalRootContext에 제공한다. 충 노출은 접촉 관측이며 실제 통근 상실/세력은 미확정이다.
+
+## 격국·성패구응과 선택 용신 목적의 해설 연결
+
+`createFormationExplanationSession(input).prepareReading(query)`는 후보·운 범위·가정·목적을 기존 방식대로 명시한 후 새 `projectFormationReadingEvidence` 정책으로 투영한다. 기본 상세 경로 한도는 0이며 성립 공식, 모든 경로 ID, 필수 조건, 반대 관측, 정확 구응 대응은 제거하지 않는다. 숨은 격국 앵커와 경로 참여 성분은 구조적 문맥으로 유지하고, 비참여 미투간 인벤토리만 선택적으로 제공한다. 월령 지장간은 독립적인 작용 주체로 승격하지 않는다.
+
+`primaryEvidence`에는 기존 조건부 모델과 후보·범위, `structuralEvidence`에는 성분 및 관측 술어, `conditionalEvidence`에는 전체 경로·선택 용신 목적(억부/조후 등)·공급 가설, `latentEvidence`에는 선택적 비참여 인벤토리를 제공한다. 각 경로의 visible-only / hidden-or-nonvisible-dependent / unresolved 표기는 성분 근거의 성격이지 효력 판정이 아니다. 원본 필수 참조 ID와 타입 계약을 유지하며 새 경로를 정확히 검증한다. 새 해설 모드는 자유 문장 검증 대신 기존 엔진 소유 typed statement 선택·검증·한국어 렌더링을 재사용한다. `prepare`는 변경하지 않는다. 용신 목적의 실제 충분성 또는 체용의 실제 효력 판단은 추가하지 않는다.

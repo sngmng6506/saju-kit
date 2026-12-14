@@ -1,3 +1,4 @@
+import {projectFormationReadingEvidence,FORMATION_READING_EVIDENCE_VERSION} from './formation-reading-evidence-v1.js';
 import {compareFormationLayerCandidates} from '../pattern/formation-layer-comparison.js';
 import {SajuError} from '../../core/error.js';
 import {analyzeConditionalJudgmentV4,selectConditionalJudgmentEvidenceV4,CONDITIONAL_JUDGMENT_V4_VERSION} from './conditional-judgment-v4.js';
@@ -5,7 +6,7 @@ import {analyzeBodyUseReview,BODY_USE_REVIEW_VERSION} from './body-use-review-v1
 import {BODY_USE_CONVENTION} from './body-use-v1.js';
 import {analyzeMangpaiWork,MANGPAI_WORK_VERSION} from './mangpai-work-v1.js';
 import {MANGPAI_CONVENTION} from './mangpai-foundation-v1.js';
-import {projectFormationDecisionEvidence,projectFormationBalanceReview,FORMATION_BALANCE_REVIEW_VERSION,projectFormationClimateReview,FORMATION_CLIMATE_REVIEW_VERSION,projectFormationBodyUseReview,FORMATION_BODY_USE_REVIEW_VERSION,projectFormationMangpaiReview,FORMATION_MANGPAI_REVIEW_VERSION,projectFormationExplanationBundle,FORMATION_EXPLANATION_BUNDLE_VERSION,validateFormationExplanationBriefResponse,validateFormationStatementResponse,renderFormationStatementResponseKo} from './formation-decision-evidence-v1.js';
+import {projectFormationDecisionEvidence,projectFormationBalanceReview,FORMATION_BALANCE_REVIEW_VERSION,projectFormationClimateReview,FORMATION_CLIMATE_REVIEW_VERSION,projectFormationBodyUseReview,FORMATION_BODY_USE_REVIEW_VERSION,projectFormationMangpaiReview,FORMATION_MANGPAI_REVIEW_VERSION,projectFormationExplanationBundle,FORMATION_EXPLANATION_BUNDLE_VERSION,projectFormationExplanationBrief,FORMATION_EXPLANATION_BRIEF_VERSION,validateFormationExplanationBriefResponse,validateFormationStatementResponse,renderFormationStatementResponseKo} from './formation-decision-evidence-v1.js';
 export const FORMATION_EXPLANATION_SESSION_VERSION='formation-explanation-session-v1-preview';
 const bad=()=>new SajuError('formation-explanation-session-input','해설 세션의 명식, 시점, 후보 및 명시 선택을 확인해 주세요.');
 const shape=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>keys.includes(k));
@@ -66,5 +67,13 @@ export function createFormationExplanationSession(input){
  // Keep the trusted validation inputs separate from mutable return data.
  return {bundle,validateClaims:response=>validateFormationExplanationBriefResponse(brief,response),validateStatements:response=>validateFormationStatementResponse(contract,response),renderKo:response=>renderFormationStatementResponseKo(contract,response)};
  }
- return Object.freeze({version:FORMATION_EXPLANATION_SESSION_VERSION,status:result.status,completeHour:result.completeHour,frameCount,contextCoverage:structuredClone(contextCoverage),selectionAuthority:false,actualOutcome:null,listCandidates,listObjectives,compareLayers,prepare});
+ function prepareReading(query){
+ if(!shape(query,[...candidateKeys,'selection','assumptions','maxDetailRoutes','language','includeLatent'])||query.includeLatent!==undefined&&typeof query.includeLatent!=='boolean')throw bad();
+ const p=selectCandidate(query),{frameIndex,activeLayers,includeLatent,...q}=query;
+ const brief=projectFormationExplanationBrief(p,contexts,{...q,maxDetailRoutes:q.maxDetailRoutes??0,policy:FORMATION_EXPLANATION_BRIEF_VERSION});
+ const evidence=projectFormationReadingEvidence(brief,{policy:FORMATION_READING_EVIDENCE_VERSION,includeLatent:includeLatent??false});
+ const contract=structuredClone(evidence.statementContract);
+ return {evidence,validateStatements:response=>validateFormationStatementResponse(contract,response),renderKo:response=>renderFormationStatementResponseKo(contract,response)};
+ }
+ return Object.freeze({version:FORMATION_EXPLANATION_SESSION_VERSION,status:result.status,completeHour:result.completeHour,frameCount,contextCoverage:structuredClone(contextCoverage),selectionAuthority:false,actualOutcome:null,listCandidates,listObjectives,compareLayers,prepare,prepareReading});
 }

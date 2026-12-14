@@ -244,3 +244,5 @@ export {FORMATION_EXPLANATION_SESSION_VERSION,createFormationExplanationSession}
 export {createIntegratedExplanation,INTEGRATED_EXPLANATION_VERSION} from '../features/service/integrated-explanation-v1.js';
 
 export {STEM_READING_EVIDENCE_VERSION,analyzeStemReadingEvidence} from '../features/service/stem-reading-evidence-v1.js';
+
+export {FORMATION_READING_EVIDENCE_VERSION,projectFormationReadingEvidence} from '../features/service/formation-reading-evidence-v1.js';
