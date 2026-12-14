@@ -94,3 +94,29 @@ test('temporal supplement native calendar panel conserves every occurrence',asyn
  assert.equal(counts.mapped+counts.unmapped,counts.arrival+counts.existing+counts.single+counts.joint);
  console.log('TEMPORAL_BINDING_AUDIT '+JSON.stringify(counts));
 });
+
+test('unified supplement conserves separate occurrences and deduplicates only catalog nodes',async()=>{
+ const {supplementUnifiedKnowledge}=await import('../research/semantic-interpretation/v28-unified-knowledge-adapter.mjs');
+ const {supplementTemporalKnowledge}=await import('../research/semantic-interpretation/temporal-knowledge-adapter.mjs');
+ const counts={cases:0,separateNodes:0,unionNodes:0,links:0,unmapped:0,separateBytes:0,unionBytes:0};
+ for(const y of [1980,1990,2000])for(const m of [1,4,7,10])for(const gender of ['남','여'])for(const targetYear of [2026,2036]){
+  const birth={y,m,d:15,hh:12,mm:0},target={y:targetYear,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'};
+  const c=createExplanationContract({policy:EXPLANATION_CONTRACT_VERSION,packet:analyzeFocusedExplanation({birth,target,gender,birthBasis:'verified-chart',topics:['temporal'],policy:FOCUSED_EXPLANATION_VERSION})});
+  const before=structuredClone(c),n=supplementExplanation(c),t=supplementTemporalKnowledge(c),u=supplementUnifiedKnowledge(c);
+  assert.deepEqual(c,before);assert.deepEqual(u,supplementUnifiedKnowledge(c));
+  assert.equal(u.nodes.length,new Set([...n.nodes,...t.nodes].map(x=>x.node.key)).size);
+  assert.equal(u.links.length,n.links.length+t.links.length);assert.equal(u.unmapped.length,n.unmapped.length+t.unmapped.length);
+  for(const [scope,s] of [['natal',n],['temporal',t]]){
+   const normalize=(links,nodes)=>links.map(({knowledgeId,...l})=>({...l,node:nodes.find(x=>x.id===knowledgeId).node}));
+   assert.deepEqual(normalize(u.links.filter(l=>l.scope===scope).map(({scope,...l})=>l),u.nodes),normalize(s.links,s.nodes));
+   assert.deepEqual(u.unmapped.filter(l=>l.scope===scope).map(({scope,...l})=>l),s.unmapped);
+  }
+  counts.cases++;counts.separateNodes+=n.nodes.length+t.nodes.length;counts.unionNodes+=u.nodes.length;counts.links+=u.links.length;counts.unmapped+=u.unmapped.length;
+  counts.separateBytes+=Buffer.byteLength(JSON.stringify({natal:n,temporal:t}));counts.unionBytes+=Buffer.byteLength(JSON.stringify(u));
+ }
+ assert.equal(counts.cases,48);assert.ok(counts.unionNodes<counts.separateNodes);
+ for(const [birth,basis] of [[{y:2000,m:2,d:9},'provisional-chart'],[{y:2000,m:2,d:9,hh:12,mm:0},'verified-chart']]){
+  const c=make(birth,basis),u=supplementUnifiedKnowledge(c);assert.equal(u.temporalStatus,'out-of-scope');assert.ok(u.links.every(l=>l.scope==='natal'));if(basis==='provisional-chart')assert.deepEqual([u.nodes,u.links,u.unmapped],[[],[],[]]);
+ }
+ console.log('UNIFIED_KNOWLEDGE_AUDIT '+JSON.stringify(counts));
+});
