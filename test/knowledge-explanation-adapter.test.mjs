@@ -183,3 +183,10 @@ test('integrated explanation preserves same-turn authority and bounded repair',a
  const a=r.select(['pattern']);assert.equal(a.payload.contract.status,'restricted');assert.deepEqual(a.payload.knowledge.links,[]);r.dispose();
  assert.throws(()=>createIntegratedExplanation({...input,transport:'unknown'}));
 });
+
+test('public integrated preview is the same implementation as the research bridge',async()=>{
+ const pub=await import('saju-kit/service'),bridge=await import('../research/semantic-interpretation/v28-integrated-explanation.mjs');
+ assert.equal(pub.createIntegratedExplanation,bridge.createIntegratedExplanation);
+ const s=pub.createIntegratedExplanation({policy:pub.INTEGRATED_EXPLANATION_VERSION,birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart'});
+ const a=s.select(['pattern']);assert.equal(a.status,'ready');assert.ok(a.payload.knowledge.nodes.length);s.dispose();
+});

@@ -164,6 +164,9 @@ console.log(result.natal?.renPositions, result.reviews?.change.status);
 
 ## 종합 해설과 주제별 근거
 
+`createIntegratedExplanation(input)` (`saju-kit/service`, `INTEGRATED_EXPLANATION_VERSION`)는 원래 설명 세션, 원국·행운 교육 지식, 근거 분류와 1회 보완 검증을 결합한 preview입니다. 행운 시점 및 주제는 호출자가 확인하며, 기본 객체 전송과 선택적 배열 전송을 지원합니다. [통합 해설 계약](knowledge-explanation-v28.md#public-integrated-explanation-preview)
+
+
 `analyzeComprehensiveChart`는 원국 해설, 보조 주기, 고전 격국 관찰을 함께 조회하는 **preview** API입니다. 화면이나 모델에 한 주제만 전달할 때는 같은 결과에서 근거 패킷을 만들 수 있습니다.
 
 ```js

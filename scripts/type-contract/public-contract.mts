@@ -187,3 +187,10 @@ const bindingPacket=analyzeInterpretationSynthesisService({birth,birthBasis:'ver
 const bindingResult=bindChartKnowledge(bindingPacket);
 const bindingAuthority:false=bindingResult.selectionAuthority;
 void bindingAuthority;
+
+import {createIntegratedExplanation,INTEGRATED_EXPLANATION_VERSION} from 'saju-kit/service';
+const integratedPreview=createIntegratedExplanation({policy:INTEGRATED_EXPLANATION_VERSION,birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart'});
+const integratedTurn=integratedPreview.select(['pattern']);
+const integratedReview=integratedPreview.review(integratedTurn.turn,{});
+void integratedReview;
+integratedPreview.dispose();
