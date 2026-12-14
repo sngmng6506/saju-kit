@@ -408,6 +408,7 @@
         "IMAGERY_RELATIONS_V2_VERSION",
         "IMAGERY_RELATIONS_VERSION",
         "IMAGERY_SYNTHESIS_VERSION",
+        "INTEGRATED_EXPLANATION_VERSION",
         "INTEGRATED_JUDGMENT_VERSION",
         "INTEGRATED_PERSPECTIVES_VERSION",
         "INTERPRETATION_CONFLICT_VERSION",
@@ -610,6 +611,7 @@
         "createFormationExplanationContract",
         "createFormationExplanationSession",
         "createFormationStatementContract",
+        "createIntegratedExplanation",
         "createUnifiedEvidenceIndex",
         "expandClassicalPatterns",
         "expandIntegratedPerspectives",
@@ -1863,7 +1865,8 @@
       "expandIntegratedPerspectives",
       "selectIntegratedActorEvidence",
       "createFormationExplanationContract",
-      "validateFormationExplanationResponse"
+      "validateFormationExplanationResponse",
+      "createIntegratedExplanation"
     ],
     "classical": [
       "listNamedPatterns",

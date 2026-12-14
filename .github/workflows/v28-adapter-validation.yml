@@ -4,6 +4,7 @@ on:
     branches: [main, research/integrated-public-api]
     paths:
       - 'research/semantic-interpretation/v28-*'
+      - 'research/semantic-interpretation/v41-capability-inventory.json'
       - 'src/features/service/explanation-*-v1.js'
       - 'src/features/service/integrated-explanation-v1.js'
       - 'src/entrypoints/service.js'
@@ -25,7 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test test/knowledge-explanation-adapter.test.mjs test/ten-god-navigation.test.mjs
+      - run: node --test test/knowledge-explanation-adapter.test.mjs test/ten-god-navigation.test.mjs research/semantic-interpretation/v41-capability-inventory.test.mjs
       - run: npm run audit:layout
       - run: npm run audit:architecture
       - run: node scripts/audit-knowledge-binding-v27.mjs
@@ -53,7 +54,6 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
-      - run: npm test
       - run: npm exec --yes --package=typescript@5.8.3 -- tsc -p tsconfig.types.json
       - name: Installed package smoke
         run: |
@@ -63,3 +63,4 @@ jobs:
           npm init -y
           npm install "$RUNNER_TEMP/$tarball" --ignore-scripts
           node --input-type=module -e "import {createIntegratedExplanation,INTEGRATED_EXPLANATION_VERSION} from 'saju-kit/service'; const s=createIntegratedExplanation({policy:INTEGRATED_EXPLANATION_VERSION,birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart'}); const a=s.select(['pattern']); if(a.status!=='ready'||!a.payload.knowledge.links.length)throw Error('missing output');s.dispose();"
+      - run: npm test
