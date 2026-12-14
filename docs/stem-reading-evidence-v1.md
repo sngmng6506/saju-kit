@@ -1,0 +1,26 @@
+# 천간 해설 근거의 계층화 v1
+
+`analyzeStemReadingEvidence` (service entrypoint, preview)는 다중 천간 및 궁성의 해설용 투영이다. 핵심 격국·성패구응·세력 계산과 기존 연구 API를 변경하지 않는다.
+
+| 계층 | 기본 | 내용 |
+| --- | --- | --- |
+| primaryEvidence | 제공 | 표면 천간의 상대 십성 및 생극, 천간합, 지지 자체의 접촉, 팔궁의 위치·명칭 |
+| structuralEvidence | 제공 | 원국 통근·월령·지지 그룹, 선택 운의 지지 그룹 |
+| conditionalEvidence | 명시 옵션 | 표면 천간으로만 구성한 정확한 복합 구조 참여 튜플. 작용 및 성격은 미확정 |
+| latentEvidence | 명시 옵션 | 지장간별 상대 십성 및 궁성 점유 정보. 독립 작용이나 성격을 뜻하지 않음 |
+
+기본 운 범위는 대운·세운이다. 월운·일운은 transitLayers로 명시한다. 운 결측은 missingLayers, 생시 미상은 partial, 잠정 명식은 restricted로 구분한다. 지장간은 통근 근거로 계속 보존한다. 운 지장간의 독립 작용은 기본 패킷에서 제외하며, 실제 작용이 없다는 뜻이 아니다. 같은 물리적 근거의 중복을 별도 확인이나 세력으로 계산하지 않는다.
+
+```js
+import {analyzeStemReadingEvidence, STEM_READING_EVIDENCE_VERSION} from 'saju-kit/service';
+const evidence = analyzeStemReadingEvidence({
+  policy: STEM_READING_EVIDENCE_VERSION,
+  birth: {y:1990,m:8,d:15,hh:10,mm:0,calendar:'solar'},
+  birthBasis:'verified-chart',gender:'남',
+  targets:[{y:2027,m:6,d:15,hh:12,mm:0}],
+  transitLayers:['daeun','seun'],
+  includeConditional:false,includeLatent:false
+});
+```
+
+LLM 소비자는 기본 패킷을 먼저 사용한다. 조건부/잠재 정보를 요청해도 직접 근거로 승격하지 않는다. 반환 guidance는 해설 정책이며 실제 LLM 준수율은 별도 검증 대상이다. 기존 `analyzeStemPerspectives`, `analyzeStemPerspectiveTimeline`, `analyzePalaceStars`의 전체 데이터는 연구 및 정밀 검토에 그대로 사용한다. 격국 성패와 실제 용신 판단은 기존 별도 API의 근거를 사용한다. 이번 API는 자동 길흉·사건·성격 판정이나 기존 LLM 서비스의 자동 교체를 제공하지 않는다.

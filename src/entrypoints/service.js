@@ -242,3 +242,5 @@ export {FORMATION_DECISION_EVIDENCE_VERSION,projectFormationDecisionEvidence,FOR
 export {FORMATION_EXPLANATION_SESSION_VERSION,createFormationExplanationSession} from '../features/service/formation-explanation-session-v1.js';
 
 export {createIntegratedExplanation,INTEGRATED_EXPLANATION_VERSION} from '../features/service/integrated-explanation-v1.js';
+
+export {STEM_READING_EVIDENCE_VERSION,analyzeStemReadingEvidence} from '../features/service/stem-reading-evidence-v1.js';
