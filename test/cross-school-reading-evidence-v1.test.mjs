@@ -56,3 +56,26 @@ test('opposite direction and physical branch remain distinct exact observations'
  const r=projectCrossSchoolReadingEvidence(x,opts);assert.equal(r.natal.primaryEvidence.relations.length,3);
  assert.equal(new Set(r.natal.primaryEvidence.relations.map(e=>e.id)).size,3);
 });
+
+test('native synthesis integration: scoped references and no hidden promotion',async()=>{
+ const {analyzeCrossSchoolSynthesis,selectCrossSchoolEvidence,MANGPAI_CONVENTION,BODY_USE_CONVENTION,FLOW_ORIENTATION_CONVENTION,MANGPAI_IMAGERY_CONVENTION,VIRTUAL_BRANCHES_CONVENTION,PALACE_STARS_CONVENTION}=await import('../src/entrypoints/service.js');
+ const native=analyzeCrossSchoolSynthesis({policy:CROSS_SCHOOL_SYNTHESIS_VERSION,birthBasis:'verified-chart',
+ birth:{y:1990,m:3,d:10,hh:12,mm:0},mangpaiConvention:MANGPAI_CONVENTION,bodyUseConvention:BODY_USE_CONVENTION,flowConvention:FLOW_ORIENTATION_CONVENTION,partition:'day-hour',imageryConvention:MANGPAI_IMAGERY_CONVENTION,virtualConvention:VIRTUAL_BRANCHES_CONVENTION,palaceConvention:PALACE_STARS_CONVENTION,
+ transitLayers:['seun'],targets:[{y:2027,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}]});
+ const projected=projectCrossSchoolReadingEvidence(native,opts),n=projected.natal;
+ const ids=new Set([...n.primaryEvidence.actors,...n.primaryEvidence.branches].map(a=>a.id));
+ const relations=new Set(n.primaryEvidence.relations.map(r=>r.id));
+ assert.equal(relations.size,n.primaryEvidence.relations.length);
+ assert.ok(n.primaryEvidence.relations.every(r=>r.participantIds.every(id=>ids.has(id))&&r.actualEffect===null&&r.independentEvidence===false));
+ for(const r of n.conditionalEvidence.records)assert.ok(r.relationIds.every(id=>relations.has(id)));
+ for(const r of [...n.conditionalEvidence.records,...n.conditionalEvidence.bodyUseScenarios,...n.structuralEvidence.symbolic]){
+  const q=selectCrossSchoolEvidence(native,{recordId:r.source.recordId});assert.equal(q.records.length,1);
+ }
+ const f=projected.frames[0],edges=new Set(f.primaryEvidence.edges.map(e=>e.id));
+ for(const r of f.conditionalEvidence.records){
+  const q=selectCrossSchoolEvidence(native,{frameIndex:0,recordId:r.source.recordId});assert.equal(q.records.length,1);
+  assert.ok((r.edgeRefs??[]).every(x=>x.scope==='natal'?relations.has(x.id):edges.has(x.id)));
+ }
+ assert.equal(n.latentEvidence,null);assert.equal(f.latentEvidence,null);
+ assert.ok(!JSON.stringify(projected.modules).includes('mangpai'));
+});
