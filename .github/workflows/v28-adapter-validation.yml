@@ -1,9 +1,10 @@
 name: V28 research adapter validation
 on:
   push:
-    branches: [main]
+    branches: [main, research/temporal-knowledge-binding]
     paths:
       - 'research/semantic-interpretation/v28-*'
+      - 'research/semantic-interpretation/temporal-knowledge-adapter.mjs'
       - 'src/features/interpretation/mechanism-knowledge-v1.js'
       - 'src/features/education/ten-god-navigation-v1.js'
       - 'test/ten-god-navigation.test.mjs'

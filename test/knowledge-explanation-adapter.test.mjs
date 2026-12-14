@@ -55,3 +55,42 @@ test('temporal supplement preserves exact nested paths and native reference auth
  c.packet.temporal.knowledge.layers[0].arrivals.push({tenGod:'unknown'});assert.equal(supplementTemporalKnowledge(c).unmapped.length,1);
  const restricted=make({y:2000,m:2,d:9},'provisional-chart');assert.deepEqual(supplementTemporalKnowledge(restricted).links,[]);
 });
+
+test('temporal supplement native calendar panel conserves every occurrence',async()=>{
+ const {supplementTemporalKnowledge}=await import('../research/semantic-interpretation/temporal-knowledge-adapter.mjs');
+ const {getKnowledgeGraph}=await import('saju-kit/knowledge');
+ const keys=new Set(getKnowledgeGraph().nodes.map(n=>n.key));
+ const counts={cases:0,diagnostic:0,restricted:0,outOfScope:0,arrival:0,existing:0,single:0,joint:0,mapped:0,unmapped:0};
+ for(const y of [1980,1990,2000])for(const m of [1,4,7,10])for(const gender of ['남','여'])for(const targetYear of [2026,2036]){
+  const birth={y,m,d:15,hh:12,mm:0},target={y:targetYear,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'};
+  const c=createExplanationContract({policy:EXPLANATION_CONTRACT_VERSION,packet:analyzeFocusedExplanation({birth,target,gender,birthBasis:'verified-chart',topics:['temporal'],policy:FOCUSED_EXPLANATION_VERSION})});
+  const before=structuredClone(c),s=supplementTemporalKnowledge(c),t=c.packet.temporal?.knowledge;
+  counts.cases++;assert.deepEqual(c,before);
+  if(t?.temporalStatus!=='diagnostic'||t.scope!=='conditional-temporal-knowledge'||c.status==='restricted'){
+   counts.outOfScope++;assert.deepEqual([s.nodes,s.links,s.unmapped],[[],[],[]]);continue;
+  }
+  counts.diagnostic++;
+  const expected=[];
+  const add=(row,kind,path,layers,context)=>expected.push({id:kind==='ten-god'?row.tenGod:row.ruleId,kind,path,layers,context});
+  for(const [i,l] of t.layers.entries()){
+   const p=['temporal','knowledge','layers',i];
+   l.arrivals.forEach((a,j)=>add(a,'ten-god',[...p,'arrivals',j],[l.layer],'arrival'));
+   l.existingChanges.forEach((r,j)=>add(r,'mechanism',[...p,'existingChanges',j],[l.layer],'existing'));
+   l.newRoutes.forEach((r,j)=>add(r,'mechanism',[...p,'newRoutes',j],r.requiredTransitLayers,'single'));
+  }
+  t.jointRoutes.forEach((r,j)=>add(r,'mechanism',['temporal','knowledge','jointRoutes',j],r.requiredTransitLayers,'joint'));
+  const observed=[...s.links.map(l=>({...l,kind:s.nodes.find(n=>n.id===l.knowledgeId).node.kind,id:s.nodes.find(n=>n.id===l.knowledgeId).node.id})),...s.unmapped];
+  assert.equal(observed.length,expected.length);assert.equal(new Set(observed.map(l=>JSON.stringify(l.path))).size,expected.length);
+  const index=new Map(observed.map(l=>[JSON.stringify(l.path),l]));
+  for(const e of expected){const l=index.get(JSON.stringify(e.path));assert.ok(l);assert.equal(l.kind,e.kind);assert.equal(l.id,e.id);assert.deepEqual(l.layers,e.layers);assert.equal(l.context,e.context);assert.equal(l.actualImpact,null);assert.deepEqual(c.references.find(r=>r.id===l.evidenceId).path,['temporal','knowledge']);assert.equal(Boolean(l.knowledgeId),keys.has(JSON.stringify([e.kind,e.id])));counts[e.context]++;}
+  counts.mapped+=s.links.length;counts.unmapped+=s.unmapped.length;
+  assert.equal(new Set(s.nodes.map(n=>n.node.key)).size,s.nodes.length);
+ }
+ for(const birth of [{y:2000,m:2,d:9},{y:2000,m:2,d:9,hh:12,mm:0}]){
+  const c=createExplanationContract({policy:EXPLANATION_CONTRACT_VERSION,packet:analyzeFocusedExplanation({birth,birthBasis:'provisional-chart',policy:FOCUSED_EXPLANATION_VERSION})});
+  assert.deepEqual(supplementTemporalKnowledge(c).links,[]);counts.restricted++;
+ }
+ assert.equal(counts.cases,48);assert.ok(counts.diagnostic>0&&counts.arrival>0&&counts.mapped>0);
+ assert.equal(counts.mapped+counts.unmapped,counts.arrival+counts.existing+counts.single+counts.joint);
+ console.log('TEMPORAL_BINDING_AUDIT '+JSON.stringify(counts));
+});
