@@ -138,3 +138,24 @@ test('presentation evidence index conserves every reference and native coverage 
  assert.equal(counts.cases,15);assert.ok(counts.reviewReferences>0);
  console.log('EVIDENCE_INDEX_AUDIT '+JSON.stringify(counts));
 });
+
+test('question payload tuple transport preserves native contract and editorial occurrences',async()=>{
+ const {buildQuestionPayload,reviewQuestionPayloadResponse}=await import('../research/semantic-interpretation/v28-question-payload.mjs');
+ const {supplementUnifiedKnowledge}=await import('../research/semantic-interpretation/v28-unified-knowledge-adapter.mjs');
+ const {buildExplanationCoverage}=await import('saju-kit/service');
+ const counts={cases:0,refs:0,links:0,originalBytes:0,compactBytes:0};
+ for(const [birth,birthBasis] of [[{y:2000,m:2,d:9,hh:12,mm:0},'verified-chart'],[{y:1990,m:7,d:15,hh:6,mm:0},'verified-chart'],[{y:2000,m:2,d:9},'provisional-chart']])for(const topics of [['overview'],['pattern','useful'],['methods'],['career'],['temporal']]){
+  const c=createExplanationContract({policy:EXPLANATION_CONTRACT_VERSION,packet:analyzeFocusedExplanation({birth,birthBasis,topics,target:{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'},gender:'남',policy:FOCUSED_EXPLANATION_VERSION})});
+  const before=structuredClone(c),u=supplementUnifiedKnowledge(c),q=buildQuestionPayload(c),k=q.payload.knowledge;
+  assert.deepEqual(c,before);assert.deepEqual(q.payload.contract,c);assert.deepEqual(q,buildQuestionPayload(c));assert.deepEqual(q.omittedEvidenceIds,[]);
+  assert.deepEqual(k.nodes.map(([id,node])=>({id,node})),u.nodes);
+  assert.deepEqual(k.links.map(([scope,knowledgeId,evidenceId,path,layers,context])=>({scope,knowledgeId,evidenceId,...(scope==='temporal'?{path,layers,context,actualImpact:null}:{actualEffect:null})})),u.links);
+  assert.deepEqual(k.unmapped.map(([scope,evidenceId,kind,id,path,layers,context])=>({scope,evidenceId,kind,id,...(scope==='temporal'?{path,layers,context,actualImpact:null}:{})})),u.unmapped);
+  const required=new Set(buildExplanationCoverage(c).groups.filter(g=>g.level==='required').flatMap(g=>g.evidenceIds));
+  assert.deepEqual([...q.requiredEvidenceIds].sort(),[...required].sort());
+  const response={claims:[{kind:'limitation',text:'example',evidenceIds:['E1']}],limitationsAcknowledged:true};
+  assert.deepEqual(reviewQuestionPayloadResponse(c,response).structural,validateExplanationResponse(c,response));
+  counts.cases++;counts.refs+=c.references.length;counts.links+=u.links.length;counts.originalBytes+=Buffer.byteLength(JSON.stringify({contract:c,knowledge:u}));counts.compactBytes+=Buffer.byteLength(JSON.stringify(q.payload));
+ }
+ assert.equal(counts.cases,15);console.log('QUESTION_PAYLOAD_AUDIT '+JSON.stringify(counts));
+});
