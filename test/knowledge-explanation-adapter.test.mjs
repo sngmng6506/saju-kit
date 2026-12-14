@@ -159,3 +159,27 @@ test('question payload tuple transport preserves native contract and editorial o
  }
  assert.equal(counts.cases,15);console.log('QUESTION_PAYLOAD_AUDIT '+JSON.stringify(counts));
 });
+
+test('integrated explanation preserves same-turn authority and bounded repair',async()=>{
+ const {createIntegratedExplanation,INTEGRATED_EXPLANATION_VERSION}=await import('../research/semantic-interpretation/v28-integrated-explanation.mjs');
+ const input={policy:INTEGRATED_EXPLANATION_VERSION,birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart',gender:'남',target:{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}};
+ const good=c=>({claims:c.references.map(r=>({kind:r.kind,text:'structural test only',evidenceIds:[r.id]})).slice(0,100),limitationsAcknowledged:true});
+ for(const transport of ['objects','tuples']){
+  const s=createIntegratedExplanation({...input,transport});
+  assert.throws(()=>JSON.stringify(s));
+  const need=s.ask('올해 운세');assert.equal(need.status,'needs-review');assert.equal(need.route.status,'target-confirmation-required');assert.equal(need.payload,null);
+  const a=s.select(['temporal']);assert.equal(a.status,'ready');assert.ok(a.payload.knowledge.links.length);
+  const b=s.ask('격국');assert.equal(b.status,'ready');assert.equal(s.review(a.turn,{}).status,'superseded');
+  const original=structuredClone(b.payload.contract);
+  b.payload.contract.references.length=0;
+  assert.equal(s.review(b.turn,{}).status,'repair-requested');
+  assert.equal(s.review(b.turn,good(original)).status,'ready-for-semantic-review');
+  assert.equal(s.review(b.turn,{}).status,'superseded');
+  const d=s.select(['pattern']);assert.equal(s.review(d.turn,{}).status,'repair-requested');assert.equal(s.review(d.turn,{}).status,'incomplete');assert.equal(s.finish(d.turn),false);
+  const e=s.select(['pattern']);assert.equal(s.finish(e.turn),true);assert.equal(s.review(e.turn,{}).status,'superseded');
+  s.dispose();assert.equal(s.disposed,true);assert.throws(()=>s.ask('격국'));
+ }
+ const r=createIntegratedExplanation({...input,birth:{y:2000,m:2,d:9},birthBasis:'provisional-chart'});
+ const a=r.select(['pattern']);assert.equal(a.payload.contract.status,'restricted');assert.deepEqual(a.payload.knowledge.links,[]);r.dispose();
+ assert.throws(()=>createIntegratedExplanation({...input,transport:'unknown'}));
+});
