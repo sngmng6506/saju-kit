@@ -246,3 +246,5 @@ export {createIntegratedExplanation,INTEGRATED_EXPLANATION_VERSION} from '../fea
 export {STEM_READING_EVIDENCE_VERSION,analyzeStemReadingEvidence} from '../features/service/stem-reading-evidence-v1.js';
 
 export {FORMATION_READING_EVIDENCE_VERSION,projectFormationReadingEvidence} from '../features/service/formation-reading-evidence-v1.js';
+
+export {CROSS_SCHOOL_READING_EVIDENCE_VERSION,projectCrossSchoolReadingEvidence} from '../features/service/cross-school-reading-evidence-v1.js';
