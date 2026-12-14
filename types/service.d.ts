@@ -91,26 +91,26 @@ export interface ExplanationClaim {kind:ExplanationClaimKind;text:string;evidenc
 export interface ExplanationResponse {claims:ExplanationClaim[];limitationsAcknowledged:true}
 export interface ExplanationResponseValidation {valid:boolean;issues:{code:string;index:number|null}[];semanticValidation:false;requiresSemanticReview:true}
 export function createExplanationContract(input:{policy:typeof EXPLANATION_CONTRACT_VERSION;packet:FocusedExplanationResult;language?:'ko'|'ja'|'en'}):ExplanationContract;
-export function validateExplanationResponse(contract:ExplanationContract,response:unknown):ExplanationResponseValidation;
+export function validateExplanationResponse(contract:ExplanationContract|StemReadingExplanationContract,response:unknown):ExplanationResponseValidation;
 
 export const EXPLANATION_SESSION_VERSION:'explanation-session-v1-preview';
 export interface ExplanationSessionInput extends Omit<PreparedInterpretationInput,'policy'> {policy:typeof EXPLANATION_SESSION_VERSION;language?:'ko'|'ja'|'en'}
 export interface ExplanationTurn {readonly sequence:number}
 export type ExplanationSessionQuestionResult={status:'ready';turn:ExplanationTurn;contract:ExplanationContract;route:QuestionRoutingResult|null}|{status:'needs-review';turn:null;contract:null;route:QuestionRoutingResult};
-export interface ExplanationSession {readonly version:typeof EXPLANATION_SESSION_VERSION;readonly disposed:boolean;readonly hasTarget:boolean;ask(question:string):ExplanationSessionQuestionResult;select(topics:FocusedExplanationTopic[]):Extract<ExplanationSessionQuestionResult,{status:'ready'}>;validate(turn:ExplanationTurn,response:unknown):ExplanationResponseValidation;finish(turn:ExplanationTurn):boolean;dispose():void}
+export interface ExplanationSession {readonly version:typeof EXPLANATION_SESSION_VERSION;readonly disposed:boolean;readonly hasTarget:boolean;ask(question:string):ExplanationSessionQuestionResult;select(topics:FocusedExplanationTopic[]):Extract<ExplanationSessionQuestionResult,{status:'ready'}>;selectStemReading(options?:StemReadingSelection):StemReadingSessionReady;validate(turn:ExplanationTurn,response:unknown):ExplanationResponseValidation;finish(turn:ExplanationTurn):boolean;dispose():void}
 export function createExplanationSession(input:ExplanationSessionInput):ExplanationSession;
 
 export const EXPLANATION_COVERAGE_VERSION:'explanation-coverage-v1-preview';
 export interface ExplanationCoverageGroup {id:string;level:'required'|'conditional'|'optional';evidenceIds:string[]}
 export interface ExplanationCoverage {version:typeof EXPLANATION_COVERAGE_VERSION;groups:ExplanationCoverageGroup[];selectionAuthority:false;semanticValidation:false}
 export interface ExplanationCoverageReview extends Omit<ExplanationCoverage,'groups'> {groups:(ExplanationCoverageGroup&{citedIds:string[];missingIds:string[]})[];structural:ExplanationResponseValidation;missingRequired:string[];requiredGroupsReferenced:boolean;requiresSemanticReview:true}
-export function buildExplanationCoverage(contract:ExplanationContract):ExplanationCoverage;
-export function reviewExplanationCoverage(contract:ExplanationContract,response:unknown):ExplanationCoverageReview;
+export function buildExplanationCoverage(contract:ExplanationContract|StemReadingExplanationContract):ExplanationCoverage;
+export function reviewExplanationCoverage(contract:ExplanationContract|StemReadingExplanationContract,response:unknown):ExplanationCoverageReview;
 
 export const EXPLANATION_REPAIR_VERSION:'explanation-repair-v1-preview';
 export interface ExplanationRepairRequest {mode:'complete-missing-groups'|'regenerate';nextAttempt:1;missingGroups:{id:string;evidenceIds:string[]}[];structuralIssues:{code:string;index:number|null}[];instructions:string[]}
 export type ExplanationRepairPlan={version:typeof EXPLANATION_REPAIR_VERSION;attempt:0|1;maxRepairs:1;review:ExplanationCoverageReview;semanticValidation:false;requiresSemanticReview:true}&({status:'repair-requested';request:ExplanationRepairRequest}|{status:'ready-for-semantic-review'|'incomplete';request:null});
-export function planExplanationRepair(contract:ExplanationContract,response:unknown,options?:{attempt?:0|1}):ExplanationRepairPlan;
+export function planExplanationRepair(contract:ExplanationContract|StemReadingExplanationContract,response:unknown,options?:{attempt?:0|1}):ExplanationRepairPlan;
 
 export const COMPOUND_EXPLANATION_VERSION:'compound-explanation-v1-preview';
 export interface CompoundExplanationInput extends Omit<InterpretationSynthesisServiceInput,'policy'> {policy:typeof COMPOUND_EXPLANATION_VERSION}
@@ -1325,13 +1325,18 @@ export type IntegratedExplanationPayload={contract:ExplanationContract;knowledge
 export interface IntegratedEvidenceIndex {version:'explanation-evidence-index-v1-preview';status:ExplanationContract['status'];sections:{id:string;rows:{evidenceId:string;kind:ExplanationClaimKind;groups:Pick<ExplanationCoverageGroup,'id'|'level'>[];labels:string[]}[]}[];selectionAuthority:false;semanticValidation:false;withinSectionOrder:null;limitations:string[]}
 export type IntegratedExplanationReady={status:'ready';turn:ExplanationTurn;route:QuestionRoutingResult|null;payload:IntegratedExplanationPayload;coverage:ExplanationCoverage;evidenceIndex:IntegratedEvidenceIndex};
 export type IntegratedExplanationResult=IntegratedExplanationReady|{status:'needs-review';route:QuestionRoutingResult;turn:null;payload:null};
-export interface IntegratedExplanationSession {readonly version:typeof INTEGRATED_EXPLANATION_VERSION;readonly disposed:boolean;ask(question:string):IntegratedExplanationResult;select(topics:FocusedExplanationTopic[]):IntegratedExplanationReady;review(turn:ExplanationTurn,response:unknown):ExplanationRepairPlan|{status:'superseded';semanticValidation:false};finish(turn:ExplanationTurn):boolean;dispose():void}
+export interface IntegratedExplanationSession {readonly version:typeof INTEGRATED_EXPLANATION_VERSION;readonly disposed:boolean;ask(question:string):IntegratedExplanationResult;select(topics:FocusedExplanationTopic[]):IntegratedExplanationReady;selectStemReading(options?:StemReadingSelection):IntegratedStemReadingReady;review(turn:ExplanationTurn,response:unknown):ExplanationRepairPlan|{status:'superseded';semanticValidation:false};finish(turn:ExplanationTurn):boolean;dispose():void}
 export function createIntegratedExplanation(input:IntegratedExplanationInput):IntegratedExplanationSession;
 
 export const STEM_READING_EVIDENCE_VERSION:'stem-reading-evidence-v1-preview';
 export interface StemReadingEvidenceInput {policy:typeof STEM_READING_EVIDENCE_VERSION;birth:BirthInput;birthBasis:BirthBasis;gender?:Gender|null;targets?:TemporalInstant[];referencePositions?:ReferencePosition[];transitLayers?:StemTransitLayer[];includeConditional?:boolean;includeLatent?:boolean}
 export interface StemReadingMotif {position:ReferencePosition;anchorId:string;patternId:string;label:string;scope:'visible-relative-role-analogue';unresolved:string[];witnesses:{participantIds:string[];requiredTransitLayers:StemTransitLayer[];actualEffect:null}[];actualFormation:null}
 export interface StemReadingConditional {motifs:StemReadingMotif[];actualFormation:null}
-export interface StemReadingFrame {target:TemporalInstant;status:'diagnostic'|'partial'|'unavailable';availableLayers:StemTransitLayer[];missingLayers:StemTransitLayer[];primaryEvidence:{pillars:{id:StemTransitLayer;pillar:Pillar}[];arrivals:Record<string,unknown>[];views:Record<string,unknown>[];pairs:Record<string,unknown>[]} | null;structuralEvidence:{branchGroups:Record<string,unknown>[];effectsConfirmed:false}|null;conditionalEvidence:StemReadingConditional|null;latentEvidence:{arrivals:Record<string,unknown>[];views:Record<string,unknown>[];actualEffect:null}|null;actualImpact:null}
+export interface StemReadingFrame {target:TemporalInstant;status:'diagnostic'|'partial'|'unavailable';availableLayers:StemTransitLayer[];missingLayers:StemTransitLayer[];primaryEvidence:{pillars:{id:StemTransitLayer;pillar:Pillar}[];arrivals:Record<string,unknown>[];views:Record<string,unknown>[];pairs:Record<string,unknown>[]} | null;structuralEvidence:{branchGroups:Record<string,unknown>[];arrivalRootContext:Record<string,unknown>[];effectsConfirmed:false}|null;conditionalEvidence:StemReadingConditional|null;latentEvidence:{arrivals:Record<string,unknown>[];views:Record<string,unknown>[];actualEffect:null}|null;actualImpact:null}
 export interface StemReadingEvidenceResult {version:typeof STEM_READING_EVIDENCE_VERSION;status:'diagnostic'|'partial'|'restricted';canonicalReference:'day';completeHour:boolean;referencePositions:ReferencePosition[];transitLayers:StemTransitLayer[];guidance:Record<'primary'|'structural'|'conditional'|'latent',string>;primaryEvidence:{pillars:Record<ReferencePosition,Pillar|null>;actors:StemPerspectiveActor[];views:Record<string,unknown>[];pairs:Record<string,unknown>[];palacePositions:Record<string,unknown>[]} | null;structuralEvidence:{season:Record<string,unknown>;roots:Record<string,unknown>[];vertical:Record<string,unknown>[];branchGroups:Record<string,unknown>[];effectsConfirmed:false}|null;conditionalEvidence:StemReadingConditional|null;latentEvidence:{actors:StemPerspectiveActor[];views:Record<string,unknown>[];palaceHiddenOccupants:Record<string,unknown>[];actualEffect:null}|null;frames:StemReadingFrame[];selectionAuthority:false;empiricallyValidated:false;actualOutcome:null;limitations:string[]}
 export function analyzeStemReadingEvidence(input:StemReadingEvidenceInput):StemReadingEvidenceResult;
+
+export type StemReadingSelection=Pick<StemReadingEvidenceInput,'referencePositions'|'transitLayers'|'includeConditional'|'includeLatent'>;
+export interface StemReadingExplanationContract extends Omit<ExplanationContract,'status'|'packet'> {status:StemReadingEvidenceResult['status'];packet:{profile:'tiered-stem-reading';status:StemReadingEvidenceResult['status'];topics:['stem-reading'];limitations:string[];readingEvidence:StemReadingEvidenceResult}}
+export interface StemReadingSessionReady {status:'ready';turn:ExplanationTurn;contract:StemReadingExplanationContract;route:null}
+export interface IntegratedStemReadingReady {status:'ready';turn:ExplanationTurn;route:null;payload:{contract:StemReadingExplanationContract;knowledge:null;editorialInstruction:string};coverage:ExplanationCoverage;evidenceIndex:IntegratedEvidenceIndex}

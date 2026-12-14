@@ -5,14 +5,16 @@ export function indexExplanationEvidence(contract){
  if(contract?.version!==EXPLANATION_CONTRACT_VERSION||contract.status!==contract.packet?.status||!Array.isArray(contract.references))throw new TypeError('Trusted contract required');
  const coverage=buildExplanationCoverage(contract),ids=new Set(),sections=new Map();
  const coreGroups={judgment:'native-judgment',special:'native-judgment',alternatives:'review-conditions',objectives:'functional-objectives',units:'structural-evidence',routes:'structural-evidence',conflictReview:'review-conditions',conditions:'review-conditions',recoveryLinks:'review-conditions',priority:'review-conditions',actors:'occurrence-context'};
- const order=['scope','native-judgment','functional-objectives','structural-evidence','review-conditions','occurrence-context','temporal','auxiliary-context','other'];
+ const order=['scope','native-judgment','functional-objectives','structural-evidence','review-conditions','occurrence-context','temporal','auxiliary-context','reading-primary','reading-structural','reading-conditional','reading-latent','other'];
  for(const r of contract.references){
   if(typeof r.id!=='string'||ids.has(r.id)||!Array.isArray(r.path)||!r.path.length)throw new TypeError('Invalid native reference');
   ids.add(r.id);
   const [root,field,index]=r.path;
   const value=r.path.reduce((o,k)=>o!=null&&Object.hasOwn(o,k)?o[k]:undefined,contract.packet);
   if(value===undefined||value===null)throw new TypeError('Missing native reference value');
-  const section=root==='core'?(coreGroups[field]??'other'):root==='methods'?'review-conditions':root==='temporal'?'temporal':root==='auxiliary'||root==='domains'?'auxiliary-context':['status','judgmentStatus','limitations','coverage','pillars'].includes(root)?'scope':'other';
+  const readingTier=r.path.find(k=>['primaryEvidence','structuralEvidence','conditionalEvidence','latentEvidence'].includes(k));
+  const readingSections={primaryEvidence:'reading-primary',structuralEvidence:'reading-structural',conditionalEvidence:'reading-conditional',latentEvidence:'reading-latent'};
+  const section=root==='readingEvidence'?(readingSections[readingTier]??'scope'):root==='core'?(coreGroups[field]??'other'):root==='methods'?'review-conditions':root==='temporal'?'temporal':root==='auxiliary'||root==='domains'?'auxiliary-context':['status','judgmentStatus','limitations','coverage','pillars'].includes(root)?'scope':'other';
   const groups=coverage.groups.filter(g=>g.evidenceIds.includes(r.id)).map(g=>({id:g.id,level:g.level}));
   const labels=[];
   if(root==='core'&&field==='objectives'&&typeof value.priority==='string')labels.push(value.priority);

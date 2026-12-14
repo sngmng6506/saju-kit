@@ -1,7 +1,8 @@
 import {getSaju,instantKey} from '../../core/calendar.js';
 import {getTemporalPillars} from '../../core/temporal-calendar.js';
 import {SajuError} from '../../core/error.js';
-import {elementRelation} from '../../core/elements.js';
+import {elementRelation,branchElement} from '../../core/elements.js';
+import {getHiddenStems} from '../../core/hidden-stems.js';
 import {stemCombination} from '../../core/relations.js';
 import {branchRelationsV2} from '../../core/extended-relations.js';
 import {tenGodForStem} from '../../core/natal.js';
@@ -62,8 +63,18 @@ function visibleMotifs(actors,views,catalog){
 function natalPairs(pillars,actors){
  return actors.flatMap((a,i)=>actors.slice(i+1).map(b=>({
   left:a.position,right:b.position,stemRelation:elementRelation(a.element,b.element),
-  stemCombination:stemCombination(a.stem,b.stem),branchSignals:branchRelationsV2(pillars[a.position].branch,pillars[b.position].branch),effectsConfirmed:false
+  stemCombination:stemCombination(a.stem,b.stem),branchRelation:elementRelation(branchElement(pillars[a.position].branch),branchElement(pillars[b.position].branch)),branchSignals:branchRelationsV2(pillars[a.position].branch,pillars[b.position].branch),effectsConfirmed:false
  })));
+}
+// Local branch inventory for arriving visible stems; not recalculated strength.
+function arrivalRootContext(pillars,selectedPillars,arrivals,pairs,natalContacts){
+ const slots=[...positions.filter(id=>pillars[id]).map(id=>({id,scope:'natal',pillar:pillars[id]})),
+  ...selectedPillars.map(p=>({...p,scope:'transit'}))];
+ const exposed=new Set([...natalContacts,...pairs].filter(p=>p.branchSignals.some(s=>s.type==='branch.clash')).flatMap(p=>[p.left,p.right]));
+ return arrivals.map(a=>({actorId:a.id,stem:a.stem,roots:slots.flatMap(s=>{
+  const matches=getHiddenStems(s.pillar.branch).filter(h=>h.element===a.element).map(h=>({stem:h.stem,role:h.role,match:h.stem===a.stem?'exact-stem':'same-element'}));
+  return matches.length?[{slotId:s.id,scope:s.scope,branch:s.pillar.branch,matches,clashExposed:exposed.has(s.id),actualRootEffect:null}]:[];
+ }),actualStrength:null}));
 }
 export function analyzeStemReadingEvidence(input){
  if(!input||input.policy!==STEM_READING_EVIDENCE_VERSION||!input.birth||
@@ -109,7 +120,7 @@ export function analyzeStemReadingEvidence(input){
   }));};
   const directViews=scopedViews(direct);
   return {...f,primaryEvidence:{pillars:selectedPillars.map(x=>({id:x.id,pillar:x.pillar})),arrivals:direct,views:directViews,pairs:native.pairs},
-   structuralEvidence:{branchGroups:native.groups.combined,effectsConfirmed:false},
+   structuralEvidence:{branchGroups:native.groups.combined,arrivalRootContext:arrivalRootContext(chart.pillars,selectedPillars,direct,native.pairs,primaryEvidence.pairs),effectsConfirmed:false},
    conditionalEvidence:input.includeConditional?{motifs:visibleMotifs([...actors,...direct],directViews,catalog).map(m=>({...m,witnesses:m.witnesses.filter(w=>w.requiredTransitLayers.length)})).filter(m=>m.witnesses.length),actualFormation:null}:null,
    latentEvidence:input.includeLatent?{arrivals:latent,views:scopedViews(latent),actualEffect:null}:null};
  });

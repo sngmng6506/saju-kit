@@ -53,6 +53,10 @@ export function validateExplanationResponse(contract,response){
   const rs=c.evidenceIds.map(id=>typeof id==='string'?refs.get(id):undefined);
   if(rs.some(r=>!r)){fail('unknown-reference');continue;}
   if(!rs.some(r=>r.kind===c.kind))fail('missing-kind-reference');
+  if(contract.packet?.profile==='tiered-stem-reading'){
+   if(!contract.allowedKinds.includes(c.kind))fail('stem-reading-claim-kind');
+   if(['structural','temporal'].includes(c.kind)&&rs.some(r=>r.path.includes('conditionalEvidence')||r.path.includes('latentEvidence')))fail('non-direct-reading-reference');
+  }
   if(contract.status==='restricted'&&!['limitation','structural'].includes(c.kind))fail('restricted-claim-kind');
  }
  if(!response.claims.some(c=>c?.kind==='limitation'))issues.push({code:'missing-limitation-claim',index:null});

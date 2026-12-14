@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {analyzeStemReadingEvidence,STEM_READING_EVIDENCE_VERSION,analyzeStemPerspectives,STEM_PERSPECTIVES_VERSION} from '../src/entrypoints/service.js';
-const input={policy:STEM_READING_EVIDENCE_VERSION,birth:{y:1990,m:8,d:15,hh:10,mm:0,calendar:'solar'},birthBasis:'verified-chart',gender:'남',targets:[{y:2027,m:6,d:15,hh:12,mm:0}]};
+import {analyzeStemReadingEvidence,STEM_READING_EVIDENCE_VERSION,analyzeStemPerspectives,STEM_PERSPECTIVES_VERSION,createIntegratedExplanation,INTEGRATED_EXPLANATION_VERSION,validateExplanationResponse} from '../src/entrypoints/service.js';
+const input={policy:STEM_READING_EVIDENCE_VERSION,birth:{y:1990,m:8,d:15,hh:10,mm:0,calendar:'solar'},birthBasis:'verified-chart',gender:'남',targets:[{y:2027,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}]};
 test('default direct evidence contains only exposed stems; structural roots retained',()=>{
  const r=analyzeStemReadingEvidence(input);
  assert.equal(r.status,'diagnostic');
@@ -47,4 +47,47 @@ test('explicit temporal scope does not leak unselected layers',()=>{
  const f=r.frames[0];assert.deepEqual(f.availableLayers,['seun']);
  assert.ok(f.latentEvidence.arrivals.every(a=>a.transitLayer==='seun'));
  assert.ok(f.conditionalEvidence.motifs.every(m=>m.witnesses.every(w=>w.requiredTransitLayers.every(l=>l==='seun'))));
+});
+
+test('arriving roots remain structural observations, not direct actors',()=>{
+ const r=analyzeStemReadingEvidence(input),f=r.frames[0];
+ assert.deepEqual(f.structuralEvidence.arrivalRootContext.map(x=>x.actorId),f.primaryEvidence.arrivals.map(x=>x.id));
+ for(const a of f.structuralEvidence.arrivalRootContext){
+  assert.equal(a.actualStrength,null);
+  for(const root of a.roots){
+   assert.ok(!['wolun','ilun'].includes(root.slotId));
+   assert.equal(root.actualRootEffect,null);
+   assert.ok(root.matches.every(m=>['exact-stem','same-element'].includes(m.match)));
+  }
+ }
+});
+test('integrated explicit reading mode sends tiered contract only and validates reference tiers',()=>{
+ const {targets,policy,...base}=input;
+ const session=createIntegratedExplanation({...base,policy:INTEGRATED_EXPLANATION_VERSION,target:targets[0],transport:'tuples'});
+ try{
+  const a=session.selectStemReading({referencePositions:['month']});
+  assert.equal(a.payload.knowledge,null);
+  const c=a.payload.contract;
+  assert.equal(c.packet.profile,'tiered-stem-reading');
+  assert.equal(c.packet.core,undefined);
+  assert.equal(c.packet.readingEvidence.latentEvidence,null);
+  assert.ok(a.coverage.groups.some(g=>g.id==='stem-reading-primary'));
+  assert.ok(a.evidenceIndex.sections.some(s=>s.id==='reading-primary'));
+  const b=session.selectStemReading({referencePositions:['month'],includeLatent:true});
+  assert.equal(session.review(a.turn,{}).status,'superseded');
+  const d=b.payload.contract;
+  const response={claims:b.coverage.groups.filter(g=>g.level==='required').map(g=>{
+   const r=d.references.find(r=>r.id===g.evidenceIds[0]);
+   return {kind:r.kind,text:'Scope-limited example claim',evidenceIds:[r.id]};
+  }),limitationsAcknowledged:true};
+  assert.equal(validateExplanationResponse(d,response).valid,true);
+  const direct=d.references.find(r=>r.path.includes('primaryEvidence')&&r.kind==='structural');
+  const latent=d.references.find(r=>r.path.includes('latentEvidence'));
+  assert.ok(latent);
+  const bad={...response,claims:[...response.claims,{kind:'structural',text:'Improper direct claim',evidenceIds:[direct.id,latent.id]}]};
+  assert.ok(validateExplanationResponse(d,bad).issues.some(x=>x.code==='non-direct-reading-reference'));
+  assert.equal(session.review(b.turn,response).status,'ready-for-semantic-review');
+  assert.throws(()=>session.selectStemReading({target:targets[0]}));
+  const old=session.select(['overview']);assert.ok(old.payload.contract.packet.core);assert.notEqual(old.payload.knowledge,null);
+ }finally{session.dispose();}
 });

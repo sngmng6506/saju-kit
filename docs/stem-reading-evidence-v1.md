@@ -17,10 +17,16 @@ const evidence = analyzeStemReadingEvidence({
   policy: STEM_READING_EVIDENCE_VERSION,
   birth: {y:1990,m:8,d:15,hh:10,mm:0,calendar:'solar'},
   birthBasis:'verified-chart',gender:'남',
-  targets:[{y:2027,m:6,d:15,hh:12,mm:0}],
+  targets:[{y:2027,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}],
   transitLayers:['daeun','seun'],
   includeConditional:false,includeLatent:false
 });
 ```
 
 LLM 소비자는 기본 패킷을 먼저 사용한다. 조건부/잠재 정보를 요청해도 직접 근거로 승격하지 않는다. 반환 guidance는 해설 정책이며 실제 LLM 준수율은 별도 검증 대상이다. 기존 `analyzeStemPerspectives`, `analyzeStemPerspectiveTimeline`, `analyzePalaceStars`의 전체 데이터는 연구 및 정밀 검토에 그대로 사용한다. 격국 성패와 실제 용신 판단은 기존 별도 API의 근거를 사용한다. 이번 API는 자동 길흉·사건·성격 판정이나 기존 LLM 서비스의 자동 교체를 제공하지 않는다.
+
+## 해설 세션 연결
+
+`createIntegratedExplanation(input).selectStemReading(options)` 은 기존 고정 출생/시점 세션에서 별도 명시 선택을 제공한다. 일반 `ask` / `select` 계약은 그대로 유지한다. 천간 모드에서는 기존 전체 core 및 편집 지식 보충을 보내지 않는다. 동일 세션의 새 질문은 기존 턴을 무효화하며 검증 및 1회 보완 절차를 재사용한다. 직접 구조·시간축 주장에 조건부/잠재 참조를 섞으면 구조 검증에서 거부한다. 이것은 문장 의미의 참·거짓이나 실제 작용력 검증이 아니다.
+
+행운 투간의 통근 후보는 선택된 운과 원국 지지에서 정확 천간 및 동오행을 구분하여 structuralEvidence.arrivalRootContext에 제공한다. 충 노출은 접촉 관측이며 실제 통근 상실/세력은 미확정이다.
