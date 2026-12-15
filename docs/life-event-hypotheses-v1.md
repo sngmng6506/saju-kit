@@ -44,3 +44,13 @@ Existing changes distinguish support/recovery candidates, pressure/injury candid
 Natal route linkage requires exact candidate/rule/witness/threat identity. Recovery references link only to damage with the exact candidate and threat rule/witness identity. Every row retains its own layer scope; a reference to another row does not elevate its temporal scope or confirm joint operation. No label-based joins, majority votes, or inference from an absent path. All actual effect and selection fields remain null.
 
 Validation: the existing five isolated projector cases plus source-catalog closure, mixed-direction and cross-candidate threat isolation, unmapped and unavailable cases. Real-chart integration, broad regression and empirical event validation are separate tasks.
+
+## V4: movement purpose review
+
+Classical contextual source: [三命通會・卷三・論驛馬](https://zh.wikisource.org/zh-hant/三命通會/卷三). The text discusses official appointment and relocation in relation to fortune periods and the horse, subject to other conditions. The modern year/day-basis horse assignment is inherited from the existing shinsal rules; it is not attributed wholesale to that passage. No destination, country, travel distance, transport mode, probability, or actual event is inferred.
+
+The response adds `movementVersion: movement-purpose-v4-preview` and frame-level `movementReview`. A sampled transit branch matching a native horse target is distinct from a clash or six-harmony contact to an actual observed natal horse palace. Year/day bases remain separate witnesses under one physical hit, not votes. Missing rule or layer data is unavailable/partial, not a negative finding. The exact source pointers are retained.
+
+Modern purpose screens require a major contact to a relevant palace and a relevant ten-god arrival in the same transit layer as the horse hit. A natal-horse contact requires the same palace. Career uses month + officer; economic uses month/hour + wealth; learning uses month/hour + resource; residence uses year/day + resource. These are contextual hypotheses, not classical necessary/sufficient rules. Horse alone yields only a generic movement alternative. Relevant native mechanism rows are linked as same-layer context; they do not prove causation or select an outcome. All actual movement, purpose, destination and effect fields remain null. Finer layer evidence cannot become a coarser claim.
+
+Three additional isolated test cases cover basis deduplication, exact observed palace binding, scope separation, unavailable inputs and no destination inference. The test fixture is a synthetic projection contract, not empirical prediction evidence.
