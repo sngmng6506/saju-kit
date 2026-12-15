@@ -17,7 +17,9 @@ export function createIntegratedExplanation(input){
   if(start.status!=='ready')return {status:start.status,route:start.route,turn:null,payload:null};
   const {turn,contract}=start;
   try{
-   const payload=transport==='tuples'?buildQuestionPayload(contract).payload:{contract,knowledge:supplementUnifiedKnowledge(contract)};
+   const tiered=contract.packet.profile==='tiered-stem-reading';
+   const payload=tiered?{contract,knowledge:null,editorialInstruction:'Use tiered reading references only; do not supplement with the legacy judgment inventory.'}:
+    transport==='tuples'?buildQuestionPayload(contract).payload:{contract,knowledge:supplementUnifiedKnowledge(contract)};
    const result=structuredClone({payload,coverage:buildExplanationCoverage(contract),evidenceIndex:indexExplanationEvidence(contract)});
    pending={turn,contract,attempt:0};
    return {status:'ready',turn,route:start.route,...result};
@@ -29,6 +31,7 @@ export function createIntegratedExplanation(input){
   ask(question){pending=null;return prepare(session.ask(question));},
   // Caller must confirm scope and fixed target; never auto-resolve dates.
   select(topics){pending=null;return prepare(session.select(topics));},
+  selectStemReading(options={}){pending=null;return prepare(session.selectStemReading(options));},
   review(turn,response){
    if(session.disposed||!pending||pending.turn!==turn)return {status:'superseded',semanticValidation:false};
    const plan=planExplanationRepair(pending.contract,response,{attempt:pending.attempt});

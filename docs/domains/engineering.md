@@ -88,3 +88,5 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 - [flow-orientation-v1.md](../flow-orientation-v1.md)
 
 - [cross-school-evidence-v1.md](../cross-school-evidence-v1.md)
+
+- [stem-reading-evidence-v1.md](../stem-reading-evidence-v1.md)

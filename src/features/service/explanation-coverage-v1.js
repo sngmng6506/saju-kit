@@ -16,6 +16,19 @@ export function buildExplanationCoverage(contract){
  const path=(...parts)=>r=>parts.every((p,i)=>r.path[i]===p);
  add('scope','required',path('status'));
  add('limitations','required',path('limitations'));
+ if(contract.packet.profile==='tiered-stem-reading'){
+  if(contract.status!=='restricted'){
+   add('stem-reading-primary','required',path('readingEvidence','primaryEvidence'));
+   add('stem-reading-structure','conditional',path('readingEvidence','structuralEvidence'));
+   add('stem-reading-conditional','optional',path('readingEvidence','conditionalEvidence'));
+   add('stem-reading-latent','optional',path('readingEvidence','latentEvidence'));
+   for(const [i,f] of contract.packet.readingEvidence.frames.entries()){
+    if(f.primaryEvidence)add('stem-reading-frame:'+i,'required',path('readingEvidence','frames',i,'primaryEvidence'));
+    if(f.missingLayers.length)add('stem-reading-missing-layers:'+i,'required',path('readingEvidence','frames',i,'missingLayers'));
+   }
+  }
+  return {version:EXPLANATION_COVERAGE_VERSION,groups,selectionAuthority:false,semanticValidation:false};
+ }
  if(contract.status==='restricted'){
   add('available-pillars','required',path('pillars'));
  }else{

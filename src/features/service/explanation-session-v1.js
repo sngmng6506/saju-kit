@@ -1,4 +1,6 @@
 import {SajuError} from '../../core/error.js';
+import {analyzeStemReadingEvidence,STEM_READING_EVIDENCE_VERSION} from './stem-reading-evidence-v1.js';
+import {createStemReadingContract} from './stem-reading-contract-v1.js';
 import {prepareInterpretation,PREPARED_INTERPRETATION_VERSION} from './prepared-interpretation-v1.js';
 import {routeExplanationQuestion,QUESTION_ROUTING_VERSION} from './question-routing-v1.js';
 import {createExplanationContract,validateExplanationResponse,EXPLANATION_CONTRACT_VERSION} from './explanation-contract-v1.js';
@@ -14,17 +16,18 @@ export function createExplanationSession(input){
  const language=input.language??'ko';
  if(!['ko','ja','en'].includes(language))throw bad();
  const prepared=prepareInterpretation({...input,policy:PREPARED_INTERPRETATION_VERSION});
+ const readingInput=structuredClone({birth:input.birth,birthBasis:input.birthBasis,gender:input.gender,
+  ...(input.target===undefined?{}:{targets:[input.target]})});
  let disposed=false,pending=null,sequence=0;
  const live=()=>{if(disposed)throw new SajuError('explanation-session-disposed','종료된 해설 세션입니다.');};
- const start=topics=>{
-  const packet=prepared.explain(topics);
-  const contract=createExplanationContract({policy:EXPLANATION_CONTRACT_VERSION,packet,language});
+ const startContract=contract=>{
   // This is an in-memory capability, not a remote authentication token.
   // The caller must bind its model request to this turn object.
   const turn=Object.freeze({sequence:++sequence});
   pending={turn,contract};
   return {status:'ready',turn,contract:structuredClone(contract)};
  };
+ const start=topics=>startContract(createExplanationContract({policy:EXPLANATION_CONTRACT_VERSION,packet:prepared.explain(topics),language}));
  const session={
   version:EXPLANATION_SESSION_VERSION,
   get disposed(){return disposed;},
@@ -39,6 +42,14 @@ export function createExplanationSession(input){
   // For temporal topics the caller must verify that the fixed snapshot
   // actually matches the intended date before requesting a contract.
   select(topics){live();pending=null;return {...start(topics),route:null};},
+  // Explicit mode, fixed birth/target. Never auto-switch a judgment request
+  // to this narrower reading profile or expose the legacy packet.
+  selectStemReading(options={}){
+   live();pending=null;
+   if(!options||typeof options!=='object'||Array.isArray(options)||Object.keys(options).some(k=>!['referencePositions','transitLayers','includeConditional','includeLatent'].includes(k)))throw bad();
+   const evidence=analyzeStemReadingEvidence({...readingInput,...structuredClone(options),policy:STEM_READING_EVIDENCE_VERSION});
+   return {...startContract(createStemReadingContract(evidence,language)),route:null};
+  },
   validate(turn,response){
    live();
    if(!pending||turn!==pending.turn)return {valid:false,issues:[{code:'stale-or-foreign-turn',index:null}],semanticValidation:false,requiresSemanticReview:true};

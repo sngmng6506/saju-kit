@@ -1,0 +1,73 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildUnifiedReadingPacket,validateUnifiedReadingResponse} from '../src/features/service/unified-reading-packet-v1.js';
+const target={y:2027,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'};
+const p=(stem,branch)=>({stem,branch,text:stem+branch});
+const day='visible:day',month='visible:month';
+function fixture(){
+ const summary={candidateId:'c',target,activeLayers:['seun'],missingLayers:['daeun'],completeHour:true,state:'modeled-conditions-unresolved'};
+ const formation={status:'diagnostic',primaryEvidence:{summary},structuralEvidence:{actors:{visible:[{id:day,stem:'신'}]}},statementContract:{facts:[{id:'native',required:true}]}};
+ const index={target,activeLayers:['seun'],missingLayers:['daeun'],completeHour:true,candidates:[{candidateId:'c'},{candidateId:'other'}]};
+ const pair={left:'day',right:'month',stemRelation:{type:'generate',direction:'left-to-right'},branchRelation:{type:'same',direction:'none'},branchSignals:[]};
+ const transitPair={left:'seun',right:'day',stemRelation:{type:'control',direction:'left-to-right'},branchSignals:[{type:'branch.clash'}]};
+ const stem={status:'diagnostic',completeHour:true,primaryEvidence:{pillars:{day:p('신','축'),month:p('임','진')},pairs:[pair],views:[],palacePositions:[]},structuralEvidence:{roots:[]},conditionalEvidence:null,latentEvidence:null,
+ frames:[{target,availableLayers:['seun'],primaryEvidence:{pillars:[{id:'seun',pillar:p('정','미')}],pairs:[transitPair],views:[]},structuralEvidence:{arrivalRootContext:[]},conditionalEvidence:null,latentEvidence:null}]};
+ const cross={status:'diagnostic',completeHour:true,natal:{primaryEvidence:{actors:[{id:day,stem:'신'},{id:month,stem:'임'}],branches:[{id:'branch:day',branch:'축'},{id:'branch:month',branch:'진'}],relations:[{id:'n',kind:'generate',participantIds:[day,month],sourceRefs:[{module:'bodyUse'},{module:'imagery'}]}]},structuralEvidence:{symbolic:[{relationId:'n'}],imageryVocabulary:[]},conditionalEvidence:{records:[{relationIds:['n']}],bodyUseScenarios:[]},latentEvidence:null,coverage:{}},
+ frames:[{target,layers:[{id:'seun',pillar:p('정','미')}],primaryEvidence:{edges:[{id:'e',from:'transit:seun:stem',to:'day:stem',kind:'control',refs:[]}],contacts:[{id:'c',kind:'branch.clash',slots:['day','seun'],refs:[]}]},structuralEvidence:{branchGroups:[]},conditionalEvidence:{records:[{edgeRefs:[{scope:'natal',id:'n'},{scope:'temporal',id:'e'}]},{contactId:'c'}]},latentEvidence:null,coverage:{}}]};
+ return {formation,index,stem,cross};
+}
+const build=x=>buildUnifiedReadingPacket(x.formation,x.index,x.stem,x.cross);
+test('same occurrence and direction deduplicate across projections; native contract preserved',()=>{
+ const x=fixture(),r=build(x);
+ assert.equal(r.observations.length,4);
+ assert.equal(r.observations.filter(o=>o.kind==='generate').length,1);
+ assert.equal(r.observations.find(o=>o.kind==='generate').sourceRefs.length,2);
+ assert.equal(r.observations.find(o=>o.kind==='branch.clash').sourceRefs.length,2);
+ assert.deepEqual(r.formation,x.formation);assert.deepEqual(r.candidateInventory,x.index.candidates);
+ assert.equal(r.supplement.conditional.records[0].observationIds[0],r.supplement.symbolic[0].observationId);
+ assert.equal(r.supplement.conditional.temporalRecords[0].observationIds.length,2);
+ assert.ok(r.references.every(x=>x.path.reduce((v,k)=>v[k],r)!=null));
+ assert.equal(r.actualOutcome,null);assert.equal(r.latentEvidence,null);
+});
+test('mismatched time, scope, chart and unresolved relations fail closed',()=>{
+ for(const modify of [x=>x.cross.frames[0].target={...target,d:16},x=>x.stem.frames[0].availableLayers=['daeun'],x=>x.cross.natal.primaryEvidence.actors[0].stem='갑',x=>x.cross.natal.conditionalEvidence.records[0].relationIds=['missing']]){
+  const x=fixture();modify(x);assert.throws(()=>build(x));
+ }
+});
+test('typed formation validation required and supplemental categories cannot cross-promote',()=>{
+ const r=build(fixture()),native=x=>({valid:x==='correct'}),s=r.references.find(x=>x.kind==='structural'),c=r.references.find(x=>x.kind==='conditional');
+ const good={formation:'correct',supplementalClaims:[{kind:'structural',text:'observation',evidenceIds:[s.id]}],limitationsAcknowledged:true};
+ assert.equal(validateUnifiedReadingResponse(r,good,native).valid,true);
+ assert.equal(validateUnifiedReadingResponse(r,{...good,formation:'wrong'},native).valid,false);
+ assert.equal(validateUnifiedReadingResponse(r,{...good,supplementalClaims:[{...good.supplementalClaims[0],evidenceIds:[s.id,c.id]}]},native).valid,false);
+ assert.equal(validateUnifiedReadingResponse(r,{...good,supplementalClaims:[{...good.supplementalClaims[0],evidenceIds:['R1']}]},native).valid,false);
+});
+test('restricted and natal-only scope do not emit unselected time layers',()=>{
+ const x=fixture();x.formation.status='restricted';x.formation.primaryEvidence.summary.state='restricted';x.stem=null;x.cross=null;
+ const r=build(x);assert.equal(r.supplement,null);assert.deepEqual(r.references,[]);
+ const y=fixture();y.index.activeLayers=[];y.formation.primaryEvidence.summary.activeLayers=[];y.stem.frames=[];y.cross.frames=[];
+ const n=build(y);assert.ok(n.observations.every(o=>o.scope==='natal'));
+});
+
+test('native engine session: selected candidate, fixed target, reference closure and validation',async()=>{
+ const {createUnifiedReadingSession,UNIFIED_READING_SESSION_VERSION}=await import('../src/entrypoints/service.js');
+ const session=createUnifiedReadingSession({policy:UNIFIED_READING_SESSION_VERSION,analysis:{birth:{y:1986,m:5,d:24,hh:11,mm:20},birthBasis:'verified-chart',gender:'남',targets:[target],transitLayers:['seun']}});
+ const scope={frameIndex:0,activeLayers:['seun']},index=session.listCandidates(scope);
+ const c=index.candidates.find(x=>x.graphCovered)??index.candidates[0];assert.ok(c);
+ const r=session.prepare({...scope,candidateId:c.candidateId}),packet=r.packet;
+ assert.equal(packet.scope.candidateId,c.candidateId);assert.deepEqual(packet.scope.activeLayers,['seun']);
+ assert.deepEqual(packet.candidateInventory,index.candidates);
+ assert.equal(packet.latentEvidence,null);assert.equal(packet.actualFormation,null);
+ const obs=new Set(packet.observations.map(o=>o.id));
+ assert.equal(obs.size,packet.observations.length);
+ assert.ok(packet.observations.every(o=>o.id.startsWith('OBS')&&o.actualEffect===null));
+ for(const x of packet.supplement.conditional.records)assert.ok(x.observationIds.every(id=>obs.has(id)));
+ for(const x of packet.supplement.conditional.temporalRecords)assert.ok((x.observationIds??[]).every(id=>obs.has(id)));
+ const contract=packet.formation.statementContract;
+ const answer={formation:{summary:contract.summary,limitationsAcknowledged:true,statements:contract.facts.filter(f=>f.required).map(f=>({id:f.id,assertion:f.assertion}))},supplementalClaims:[],limitationsAcknowledged:true};
+ assert.equal(r.validate(answer).valid,true);
+ assert.equal(r.validate({...answer,formation:{...answer.formation,statements:[]}}).valid,false);
+ packet.references.length=0;
+ assert.equal(r.validate(answer).valid,true);
+ assert.throws(()=>session.prepare({...scope,candidateId:c.candidateId,selection:{mangpai:{workIds:['x']}}}));
+});
