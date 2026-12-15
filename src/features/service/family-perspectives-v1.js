@@ -1,4 +1,4 @@
-import {elementRelation,stemInfo} from '../../core/elements.js';
+import {elementRelation,stemInfo,branchElement} from '../../core/elements.js';
 import {tenGodForStem} from '../../core/natal.js';
 import {getHiddenStems} from '../../core/hidden-stems.js';
 import {lifeStage} from '../../core/root-dynamics.js';
@@ -101,6 +101,64 @@ function frameProjection(frame,shared,bodies,natalActors,pillars,rolePalaces){
  const newGroups=analyzeBranchGroupsV2(slots.map(s=>s.branch)).filter(g=>!existing.some(x=>x.type===g.type&&JSON.stringify(x.members)===JSON.stringify(g.members))).map(g=>({...g,participants:slots.filter(s=>(g.members??[]).includes(s.branch)),actualImpact:null}));
  return {...base,layers,missingLayers:['daeun','seun','wolun','ilun'].filter(l=>!layers.some(x=>x.id===l)),arrivals,views,palaceContacts,newGroups};
 }
+// Explicit relative-ten-god review is a separate convention, not an
+// override of the source-specific absolute-polarity mapping.
+function rolePalaceReferences(pillars,actors,sources,convention,judgment,completeHour){
+ const female=convention==='classical-female-chart',day=pillars.day.stem;
+ const defs=[
+  ['father','month','편재','primary'],['mother','month','정인','primary'],
+  ['siblings','month','비견','primary'],['siblings','month','겁재','parallel'],
+  ['spouse','day',female?'정관':'정재','primary'],
+  ['spouse','day',female?'편관':'편재','alternative'],
+  ['children','hour',female?'식신':'정관','parallel'],
+  ['children','hour',female?'상관':'편관','parallel']
+ ];
+ const rows=defs.map(([role,palacePosition,tenGod,priority])=>({
+  role,palacePosition,tenGod,priority,stem:stems.find(x=>tenGodForStem(day,x)===tenGod)
+ }));
+ const canonical=judgment??{};
+ const refs=rows.map(row=>{
+  const {stem,palacePosition}=row,element=stemInfo(stem).element;
+  const found=actors.filter(a=>a.id!=='visible:day'&&a.stem===stem);
+  const actorIds=found.map(a=>a.id);
+  const positionsView=positions.map(position=>{
+   const p=pillars[position];
+   if(!p)return {position,available:false,branch:null,stage:null,occupants:[],roots:[],principalRelation:null,branchRelation:null,stageOfSelf:null,actualEffect:null};
+   const occupants=getHiddenStems(p.branch).map(h=>({actorId:'hidden:'+position+':'+h.stem,stem:h.stem,hiddenRole:h.role,
+    canonicalTenGod:tenGodForStem(day,h.stem),relativeTenGod:tenGodForStem(stem,h.stem),relation:elementRelation(element,h.element),role:category(elementRelation(element,h.element))}));
+   const principal=occupants.find(h=>h.hiddenRole==='principal');
+   return {position,available:true,branch:p.branch,stage:lifeStage(stem,p.branch),stageOfSelf:lifeStage(day,p.branch),
+    branchRelation:elementRelation(element,branchElement(p.branch)),principalRelation:principal?.relation??null,occupants,
+    roots:occupants.filter(h=>stemInfo(h.stem).element===element).map(h=>({actorId:h.actorId,stem:h.stem,hiddenRole:h.hiddenRole,match:h.stem===stem?'exact-stem':'same-element',actualRootEffect:null})),
+    actualEffect:null};
+  });
+  const ownPalace=positionsView.find(p=>p.position===palacePosition);
+  return {...row,id:JSON.stringify(['relative-kinship-palace',row.role,row.tenGod]),scope:'editorial-relative-ten-god-convention',
+   actorIds,presence:actorIds.length?'observed':completeHour?'not-observed':'undetermined',
+   symbolicReferenceOnly:!actorIds.length,
+   palace:ownPalace,positions:positionsView,
+   inOwnPalaceActorIds:found.filter(a=>a.position===palacePosition&&a.layer==='hidden').map(a=>a.id),
+   atOwnPillarActorIds:found.filter(a=>a.position===palacePosition).map(a=>a.id),
+   sourceBindings:sources.flatMap(s=>[...s.primary,...s.alternatives].filter(a=>a.role===row.role).map(a=>({sourceId:s.sourceId,roleId:a.id,scope:a.scope,sharedActorIds:(a.actorIds??[]).filter(id=>actorIds.includes(id)),targetStemMatch:a.targetStems?.includes(stem)??null,condition:a.condition??null}))),
+   nativeContext:{canonicalUsefulStatus:canonical.useful?.status??null,canonicalUsefulElement:canonical.useful?.element??null,
+    canonicalFavorableElementMatch:(canonical.favorableElements??[]).includes(element),canonicalUnfavorableElementMatch:(canonical.unfavorableElements??[]).includes(element),
+    scope:'day-reference-only-not-family-use-selection'},
+   actualPerson:null,actualStrength:null,selectedUse:null,actualOutcome:null};
+ });
+ return refs;
+}
+function projectRolePalaceTransit(refs,frame){
+ return refs.map(ref=>{
+  const element=stemInfo(ref.stem).element;
+  return {referenceId:ref.id,palacePosition:ref.palacePosition,actorIds:ref.actorIds,
+   arrivals:frame.arrivals.map(a=>({actorId:a.id,layer:a.transitLayer,relativeTenGod:tenGodForStem(ref.stem,a.stem),
+    role:category(elementRelation(element,a.element)),relation:elementRelation(element,a.element),exactSymbolMatch:a.stem===ref.stem,actualEffect:null})),
+   stages:frame.layers.map(l=>({layer:l.id,stage:lifeStage(ref.stem,l.pillar.branch),actualEffect:null})),
+   palaceContacts:frame.palaceContacts.filter(p=>p.position===ref.palacePosition),
+   actualImpact:null};
+ });
+}
+
 // Only trusted same-request comprehensive output. No caller-authored evidence.
 export function projectFamilyPerspectives(unified,{birthBasis,convention}={}){
  const completeHour=unified.chart.completeHour,pillars=unified.chart.pillars;
@@ -109,7 +167,7 @@ export function projectFamilyPerspectives(unified,{birthBasis,convention}={}){
   scope:'family-symbol-relative-body-use-and-palace-evidence',
   selectionAuthority:false,empiricallyValidated:false,actualFamily:null,actualOutcome:null,
   limitations:['one-chart-not-family-members-birth-charts','source-policies-kept-separate','no-alternative-activation','hidden-actor-access-unresolved','shared-slot-not-independent-person-or-supply','relative-role-not-rebased-classical-pattern','symbolic-in-law-extension-not-source-verified','absence-not-person-absence','no-health-death-divorce-or-event-prediction','sampled-transit-not-effective-change']};
- if(base.status==='restricted'||!convention)return {...base,actors:[],bodyViews:[],edges:[],sources:[],palaces:[],frames:[]};
+ if(base.status==='restricted'||!convention)return {...base,actors:[],bodyViews:[],edges:[],sources:[],palaces:[],rolePalaceReferences:[],frames:[]};
  const k=unified.natal.reference.kinship;
  if(!k||k.convention!==convention)throw Error('family reference convention mismatch');
  const force=analyzeStemForceEvidence({saju:{pillars}}),r=observeRelativeForce(force);
@@ -133,12 +191,14 @@ export function projectFamilyPerspectives(unified,{birthBasis,convention}={}){
    spouseAndNatalFamily:spouse?[father,mother].filter(Boolean).map(a=>pair(a,spouse,byId,edgeBy,pillars)):[],
    spouseFamilies,actualFamily:null};
  });
+ const rolePalaces=rolePalaceReferences(pillars,actors,sources,convention,unified.natal.packet.judgment,completeHour);
  const bodyIds=new Set(sources.flatMap(s=>[...s.primary,...s.alternatives.filter(a=>a.condition===true),...s.spouseFamilies.flatMap(f=>f.roles)].flatMap(a=>a.actorIds??[])));
+ for(const ref of rolePalaces)for(const id of ref.actorIds)bodyIds.add(id);
  const bodies=actors.filter(a=>bodyIds.has(a.id));
  const palaces=positions.map(position=>({position,available:!!pillars[position],pillar:pillars[position],roles:palaceRoles[position],
   actorIds:actors.filter(a=>a.position===position).map(a=>a.id),
   contacts:pillars[position]?positions.filter(p=>p!==position&&pillars[p]).map(p=>({position:p,stemRelation:elementRelation(stemInfo(pillars[position].stem).element,stemInfo(pillars[p].stem).element),branchSignals:branchRelationsV2(pillars[position].branch,pillars[p].branch),actualImpact:null})):[],actualImpact:null}));
  const shared={...unified.temporal?.shared?.packet};for(const key of unified.natalReferences?.packet??[])shared[key]=unified.natal.packet[key];
  return {...base,actors,bodyViews:bodies.map(a=>bodyView(a,actors,forceBy,r.profiles,edgeBy)),edges:r.edges,
-  sources,palaces,frames:(unified.temporal?.frames??[]).map(f=>frameProjection(f,shared,bodies,actors,pillars,palaceRoles))};
+  sources,palaces,rolePalaceReferences:rolePalaces,frames:(unified.temporal?.frames??[]).map(f=>{const frame=frameProjection(f,shared,bodies,actors,pillars,palaceRoles);return {...frame,rolePalaceTransits:projectRolePalaceTransit(rolePalaces,frame)};})};
 }
