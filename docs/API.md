@@ -510,6 +510,7 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 | 기능 | 조회할 수 있는 근거 | 계약 |
 | --- | --- | --- |
 | 궁성 지식 | `projectPalaceStarKnowledge`로 기존 종합 명식의 궁과 십성을 실제 천간·지장간의 위치에 연결 | [궁성·십성 지식](palace-star-knowledge-v1.md) |
+| 체용 전환 (다중 천간) | `analyzeBodyUseTransition`으로 천간별 체의 월령·통근, 상대 역할, 조건부 용 후보 및 보호·통관의 공통 관계 조회 | [체용 전환 계약](stem-reading-evidence-v1.md#체용-전환-body-use-transition-v1) |
 | 체용론 | `projectBodyUse`로 『적천수』의 체용 맥락, `projectBodyUseReview`로 후보별 보호·제어 경로, `analyzeBodyUseTimeline`으로 지정 시점의 운 관계 조회 | [체용 맥락](body-use-v1.md) · [조건부 검토](body-use-review-v1.md) · [타임라인](body-use-timeline-v1.md) |
 | 관점 통합 | `projectIntegratedPerspectives`로 궁성·체용의 근거를 같은 천간·지장간 위치에 연결하고, `selectIntegratedActorEvidence`로 해당 글자의 근거 조회 | [통합 관점](integrated-perspectives-v1.md) |
 | 맹파 | `analyzeMangpaiFoundation`의 주객·체용 구분, `analyzeMangpaiWork`의 작용 후보, `analyzeMangpaiGrounding`의 허실·녹·입묘 근거, `analyzeMangpaiControl`의 제어 후보, `analyzeMangpaiTimeline`의 시점별 비교 | [기초](mangpai-foundation-v1.md) · [작용](mangpai-work-v1.md) · [허실](mangpai-grounding-v1.md) · [제어](mangpai-control-v1.md) · [타임라인](mangpai-timeline-v1.md) |
