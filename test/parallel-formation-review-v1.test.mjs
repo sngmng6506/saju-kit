@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {analyzeComprehensiveChart,COMPREHENSIVE_CHART_VERSION} from '../src/features/service/comprehensive-chart-v1.js';
-const input={policy:COMPREHENSIVE_CHART_VERSION,birth:{y:1997,m:6,d:28,hh:8,mm:30,calendar:'solar',timezone:'Asia/Seoul'},birthBasis:'verified-chart',gender:'남',targets:[{y:2027,m:6,d:28,hh:12,mm:0}]};
+const input={policy:COMPREHENSIVE_CHART_VERSION,birth:{y:2007,m:7,d:6,hh:8,mm:30,calendar:'solar',timezone:'Asia/Seoul'},birthBasis:'verified-chart',gender:'남',targets:[{y:2027,m:6,d:28,hh:12,mm:0}]};
 test('ordinary and huaqi candidates retain independent readings without global selection',()=>{
  const result=analyzeComprehensiveChart({...input,includeParallelFormationReview:true});
  const r=result.modules.parallelFormationReview;
