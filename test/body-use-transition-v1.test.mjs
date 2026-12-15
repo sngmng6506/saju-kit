@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {analyzeBodyUseTransition,BODY_USE_TRANSITION_VERSION} from '../src/entrypoints/service.js';
 import {projectBodyUseTransition} from '../src/features/service/body-use-transition-v1.js';
 import {attachBodyUseForceReview} from '../src/features/service/body-use-force-review-v1.js';
+import {attachBodyUseOutcomeReview} from '../src/features/service/body-use-outcome-review-v1.js';
 import {analyzeStemForceEvidence} from '../src/core/stem-force.js';
 import {observeRelativeForce} from '../src/core/relative-force.js';
 import {elementRelation,stemInfo} from '../src/core/elements.js';
@@ -58,7 +59,7 @@ test('restricted, unavailable and omitted references remain explicit',()=>{
 test('native API integration and scope: real chart, missing hour and explicit layer',()=>{
  const input={policy:BODY_USE_TRANSITION_VERSION,birth:{y:1997,m:6,d:28,hh:8,mm:0,calendar:'solar'},birthBasis:'verified-chart',gender:'남',targets:[target]};
  const r=analyzeBodyUseTransition(input);
- assert.equal(r.natal.views.length,4);assert.ok(r.forceReview.natal.evidence.profiles['visible:day']);assert.equal(r.forceReview.frames[0].evidence.scope,'sampled-frame-not-native-locality-screen');
+ assert.equal(r.natal.views.length,4);assert.ok(r.forceReview.natal.evidence.profiles['visible:day']);assert.ok(r.outcomeReview.natal.views.length===4);assert.equal(r.forceReview.frames[0].evidence.scope,'sampled-frame-not-native-locality-screen');
  assert.deepEqual(find(r.frames[0].views,'day').arrivalRoles.map(x=>x.relativeTenGod),['식신','편관']);
  const single=analyzeBodyUseTransition({...input,transitLayers:['seun'],referencePositions:['month']});
  assert.deepEqual(single.frames[0].availableLayers,['seun']);assert.deepEqual(single.natal.views.map(v=>v.position),['month']);
@@ -85,4 +86,36 @@ test('actual native force evidence is retained and frame capacity is separately 
  assert.ok(n.views.every(v=>v.actualSuccess===null));
  const limited=fixture();limited.frames[0].status='partial';limited.frames[0].missingLayers=['wolun'];const q=attachBodyUseForceReview(projectBodyUseTransition(limited),limited,force,relative).forceReview.frames[0];
  assert.equal(q.evidence.completeScope,false);assert.ok(q.evidence.relations.every(e=>e.screen==='unresolved'&&e.relative.relation==='unresolved'));
+});
+
+test('body-use outcome preserves opposing clues and both body/use pressure with exact recovery refs',()=>{
+ const reading=fixture(),force=analyzeStemForceEvidence({saju:{pillars}}),rel=observeRelativeForce(force);
+ const r=attachBodyUseOutcomeReview(attachBodyUseForceReview(projectBodyUseTransition(reading),reading,force,rel)),n=r.outcomeReview.natal,f=r.outcomeReview.frames[0].review;
+ const day=find(f.views,'day'),food=day.candidates.find(c=>c.useActorId==='transit:daeun:visible'),kill=day.candidates.find(c=>c.useActorId==='transit:seun:visible');
+ assert.equal(food.clues.find(c=>c.id==='use-exceeds-body-clue').state,'supported');
+ assert.equal(food.clues.find(c=>c.id==='body-use-opposition-clue').state,'opposed');
+ const p=f.pressures.find(q=>q.sourceActorId==='transit:seun:visible'&&q.targetActorId==='visible:day');
+ assert.ok(p&&kill.pressureIds.includes(p.id));
+ assert.ok(kill.pressureIds.some(id=>f.pressures.some(q=>q.id===id&&q.targetActorId==='transit:seun:visible')));
+ const rescue=food.recoveryCandidates.find(q=>q.pressureId===p.id&&q.helperIsUse);
+ assert.ok(rescue);assert.equal(rescue.actualRecovery,null);assert.ok(rescue.requirements.some(q=>q.id==='body-capacity-sufficient'));
+ for(const scope of [n,f]){
+  const pressureIds=new Set(scope.pressures.map(p=>p.id));assert.equal(pressureIds.size,scope.pressures.length);
+  for(const v of scope.views)for(const c of v.candidates){
+   assert.ok(c.pressureIds.every(id=>pressureIds.has(id)));
+   for(const q of c.recoveryCandidates){const pressure=scope.pressures.find(p=>p.id===q.pressureId);assert.ok(pressure.paths.some(p=>p.id===q.pathId));assert.ok(q.collateralPressureIds.every(id=>pressureIds.has(id)));}
+   assert.equal(c.conditionalOutcome.actualState,null);assert.ok(c.conditionalOutcome.success.requirements.every(q=>q.satisfied===null));
+   assert.ok(c.conditionalOutcome.failure.every(x=>x.actualFailure===null&&x.requirements.every(q=>q.satisfied===null)));
+  }
+ }
+ assert.equal(r.outcomeReview.actualSuccess,null);assert.equal(r.outcomeReview.actualFailure,null);
+});
+test('partial scope does not turn missing roots or missing helper into negative proof',()=>{
+ const reading=fixture();reading.frames[0].status='partial';reading.frames[0].missingLayers=['wolun'];
+ const force=analyzeStemForceEvidence({saju:{pillars}}),r=attachBodyUseOutcomeReview(attachBodyUseForceReview(projectBodyUseTransition(reading),reading,force,observeRelativeForce(force)));
+ const f=r.outcomeReview.frames[0].review,food=find(f.views,'day').candidates.find(c=>c.useActorId==='transit:daeun:visible');
+ assert.equal(food.clues.find(c=>c.id==='use-exceeds-body-clue').state,'unresolved');
+ assert.ok(f.pressures.every(p=>p.paths.every(q=>q.screen==='unresolved')));
+ assert.ok(f.pressures.filter(p=>!p.paths.length).every(p=>p.pathState==='undetermined'));
+ assert.equal(attachBodyUseOutcomeReview({status:'restricted'}).outcomeReview,null);
 });

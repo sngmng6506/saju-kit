@@ -4,6 +4,7 @@ import {getHiddenStems} from '../../core/hidden-stems.js';
 import {analyzeStemForceEvidence} from '../../core/stem-force.js';
 import {observeRelativeForce} from '../../core/relative-force.js';
 import {attachBodyUseForceReview} from './body-use-force-review-v1.js';
+import {attachBodyUseOutcomeReview} from './body-use-outcome-review-v1.js';
 import {analyzeStemReadingEvidence,STEM_READING_EVIDENCE_VERSION} from './stem-reading-evidence-v1.js';
 
 export const BODY_USE_TRANSITION_VERSION='body-use-transition-v1-preview';
@@ -129,7 +130,7 @@ export function analyzeBodyUseTransition(input){
  if(!input||typeof input!=='object'||Array.isArray(input)||input.policy!==BODY_USE_TRANSITION_VERSION||Object.keys(input).some(k=>!keys.includes(k)))throw bad();
  const reading=analyzeStemReadingEvidence({...input,policy:STEM_READING_EVIDENCE_VERSION,includeConditional:false,includeLatent:false});
  const transition=projectBodyUseTransition(reading);
- if(transition.status==='restricted')return {...transition,forceReview:null};
+ if(transition.status==='restricted')return {...transition,forceReview:null,outcomeReview:null};
  const force=analyzeStemForceEvidence({saju:{pillars:reading.primaryEvidence.pillars}});
- return attachBodyUseForceReview(transition,reading,force,observeRelativeForce(force));
+ return attachBodyUseOutcomeReview(attachBodyUseForceReview(transition,reading,force,observeRelativeForce(force)));
 }
