@@ -2,6 +2,7 @@ import test from 'node:test';
 import {tenGodForStem} from '../src/core/natal.js';
 import {lifeStage} from '../src/core/root-dynamics.js';
 import {stemInfo,elementRelation} from '../src/core/elements.js';
+import {projectInterpretationContext} from '../src/features/service/interpretation-context-v1.js';
 import assert from 'node:assert/strict';
 import {analyzeComprehensiveChart,COMPREHENSIVE_CHART_VERSION} from '../src/features/service/comprehensive-chart-v1.js';
 const birth={y:2000,m:6,d:15,hh:8,mm:30,calendar:'solar',timezone:'Asia/Seoul'};
@@ -148,4 +149,57 @@ test('known mu-o chart retains differing spouse palace and month evidence withou
  assert.ok(r.bodyReviews.every(x=>x.actualStrength===null&&x.selectedUse===null));
  const restricted=analyzeComprehensiveChart({...base,birthBasis:'provisional-chart'}).modules.familyPerspectives;
  assert.equal(restricted.conditionalReview,null);
+});
+
+test('balanced context preserves native envelope and covers all domains using resolvable evidence',()=>{
+ const args={...base,includeBodyUseTransition:true,targets:[target]};
+ const legacy=analyzeComprehensiveChart(args);
+ const result=analyzeComprehensiveChart({...args,includeInterpretationContext:true});
+ const ctx=result.modules.interpretationContext;
+ assert.equal(ctx.version,'balanced-interpretation-context-v1-preview');
+ assert.equal(ctx.domainCoverage.length,12);
+ assert.equal(ctx.actualOutcome,null);
+ assert.equal(ctx.selectionAuthority,false);
+ const {interpretationContext:ignored,...modules}=result.modules;
+ assert.deepEqual(modules,legacy.modules);
+ const map=new Map(ctx.references.map(x=>[x.id,x]));
+ assert.equal(new Set(ctx.references.map(x=>x.pointer)).size,ctx.references.length);
+ for(const x of ctx.references){
+  const v=x.pointer.slice(1).split('/').map(k=>k.replaceAll('~1','/').replaceAll('~0','~')).reduce((o,k)=>o[k],result);
+  assert.notEqual(v,null);assert.notEqual(v,undefined);
+  assert.equal(x.independentEvidence,false);
+ }
+ for(const d of ctx.domainCoverage)for(const id of [...d.evidenceIds,...d.contextIds])assert.ok(map.has(id));
+ assert.deepEqual(new Set(ctx.interpretationPriority.sections.flatMap(s=>s.domainIds)),new Set(ctx.domainCoverage.map(d=>d.id)));
+ for(const x of ctx.sharedMethodContexts)assert.equal(x.kind,'shared-element-context-not-agreement');
+ for(const x of [...ctx.crossMethodAgreement,...ctx.crossMethodConflict,...ctx.sharedMethodContexts])for(const id of x.evidenceIds)assert.ok(map.has(id));
+ assert.ok(ctx.evidenceAggregation.methods.find(m=>m.id==='family').evidenceIds.length);
+ assert.ok(ctx.evidenceAggregation.methods.find(m=>m.id==='body-use').evidenceIds.length);
+ assert.throws(()=>analyzeComprehensiveChart({...base,includeInterpretationContext:'yes'}));
+});
+test('balanced context distinguishes missing, partial and restricted scope',()=>{
+ const partial=analyzeComprehensiveChart({...base,birth:{y:1983,m:11,d:26},gender:'남',kinshipConvention:'classical-male-chart',includeInterpretationContext:true}).modules.interpretationContext;
+ assert.equal(partial.status,'partial');
+ assert.equal(partial.domainCoverage.find(x=>x.id==='temporal').reason?.startsWith('no-requested-temporal-frames'),true);
+ assert.equal(partial.crossMethodAgreement.length,0);
+ const restricted=analyzeComprehensiveChart({...base,birthBasis:'provisional-chart',includeInterpretationContext:true}).modules.interpretationContext;
+ assert.equal(restricted.status,'restricted');
+ assert.ok(restricted.domainCoverage.every(d=>d.status==='restricted'&&!d.evidenceIds.length));
+ assert.ok(restricted.references.every(x=>['observation','limitation'].includes(x.kind)));
+});
+
+test('editorial priority is invariant to family volume and retains adverse route closure',()=>{
+ const envelope={status:'diagnostic',birthBasis:'verified-chart',completeHour:true,limitations:[],moduleStatuses:{unified:'diagnostic'},modules:{
+  unified:{chart:{pillars:{},structure:{}},natal:{packet:{judgment:{},routes:[{id:'a',candidateId:'c',kind:'support'},{id:'b',candidateId:'c',kind:'damage'}],conditions:[{routeId:'b'}],recoveryLinks:[{threatId:'b',recoveryId:'a'}],methodReview:{scope:'ordinary-context',strengthComparison:{balanceDirection:'weak',patternDirection:'strong',state:'conflicting'},scenarios:[{candidateId:'c',assumedDirection:'weak',elements:[{element:'wood',contexts:[{method:'balance'},{method:'climate'}],patternSupportRouteIds:['a'],patternAdverseRouteIds:['b'],reviewRequired:true}]}]}},domainContext:{candidates:[{candidateId:'c',routes:[{routeId:'a',domains:['wealth']}]}]}}},cycles:{modules:{}},classicalPatterns:{patterns:[]}}};
+ const original=structuredClone(envelope);
+ const a=projectInterpretationContext(envelope);
+ assert.deepEqual(envelope,original);
+ const b=projectInterpretationContext({...envelope,modules:{...envelope.modules,familyPerspectives:{rolePalaceReferences:Array.from({length:300},(_,i)=>({id:i})),conditionalReview:{roleReviews:[{}],pressures:[{}],bodyReviews:[{}]}}}});
+ assert.deepEqual(a.interpretationPriority.sections,b.interpretationPriority.sections);
+ assert.equal(a.crossMethodAgreement.length,0);
+ assert.equal(a.sharedMethodContexts.length,1);
+ assert.ok(a.crossMethodConflict.some(x=>x.kind==='different-reported-direction'));
+ const paths=a.domainCoverage.find(d=>d.id==='wealth').evidenceIds.map(id=>a.references.find(x=>x.id===id).pointer);
+ assert.ok(paths.includes('/modules/unified/natal/packet/routes/1'));
+ assert.ok(paths.includes('/modules/unified/natal/packet/recoveryLinks/0'));
 });

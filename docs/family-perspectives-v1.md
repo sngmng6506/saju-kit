@@ -64,3 +64,7 @@ analyzeComprehensiveChart({
 지장간의 개별 천간 오행과 기존 지지 전체 관계망의 오행을 구분한다. 육친 관계는 개별 천간으로 계산하며 지지 단위의 기존 작용력 근거는 참고 정보로만 남긴다. 불일치하는 기존 근거는 새 육친 관계의 유효한 근거로 사용하지 않는다. `nativeEdgeId`는 방향이 맞는 기존 간선의 참조이며 숨은 천간의 실제 작용을 확인하지 않는다.
 
 십이운성은 배경 관측이지 강약 판정의 독립 점수가 아니다. 장생·건록·제왕만으로 길함을, 사·묘·절만으로 흉함을 판정하지 않는다. 월지 본기 관계는 사령 확정과 구별한다. `structural-conditions-met`는 명시된 구조적 관측 조건의 충족이며 실제 성패나 회복을 뜻하지 않는다. 실제 효력·가족 상태·독립 용신은 미확정으로 둔다.
+
+## 종합 해설에서의 비중
+
+종합 API의 `includeInterpretationContext: true` 옵션은 육친 모듈뿐 아니라 전체 분석 체계의 근거를 요청 내 JSON Pointer로 연결한다. 기존 기본 반환 계약은 유지된다. 육친·체용 모듈도 함께 검토하려면 각각 `includeFamilyPerspectives: true`, `includeBodyUseTransition: true`를 명시한다. 문서: [종합 해설 근거 통합](comprehensive-chart-v1.md#균형-해설-근거-통합).
