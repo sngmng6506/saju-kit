@@ -1,9 +1,11 @@
 import test from 'node:test';
+import {tenGodForStem} from '../src/core/natal.js';
+import {lifeStage} from '../src/core/root-dynamics.js';
 import assert from 'node:assert/strict';
 import {analyzeComprehensiveChart,COMPREHENSIVE_CHART_VERSION} from '../src/features/service/comprehensive-chart-v1.js';
 const birth={y:2000,m:6,d:15,hh:8,mm:30,calendar:'solar',timezone:'Asia/Seoul'};
 const target={y:2027,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'};
-const base={birth,birthBasis:'verified-chart',policy:COMPREHENSIVE_CHART_VERSION,gender:'여',kinshipConvention:'classical-female-chart'};
+const base={birth,birthBasis:'verified-chart',policy:COMPREHENSIVE_CHART_VERSION,gender:'여',kinshipConvention:'classical-female-chart',includeFamilyPerspectives:true};
 test('family evidence uses native occurrences and explicit source policy',()=>{
  const result=analyzeComprehensiveChart({...base,targets:[target]});
  const f=result.modules.familyPerspectives;
@@ -36,11 +38,53 @@ test('missing hour and provisional birth do not create family facts',()=>{
  assert.equal(restricted.status,'restricted');assert.deepEqual(restricted.bodyViews,[]);assert.deepEqual(restricted.frames,[]);
 });
 test('body-use transition is an explicit additive option',()=>{
- const {kinshipConvention,...legacy}=base;
+ const {kinshipConvention,includeFamilyPerspectives,...legacy}=base;
  const ordinary=analyzeComprehensiveChart(legacy);
  assert.equal(ordinary.modules.familyPerspectives,undefined);
  assert.equal(ordinary.modules.bodyUseTransition,undefined);
+ assert.equal(analyzeComprehensiveChart({...legacy,kinshipConvention}).modules.familyPerspectives,undefined);
+ assert.throws(()=>analyzeComprehensiveChart({...legacy,includeFamilyPerspectives:'yes'}));
  const result=analyzeComprehensiveChart({...legacy,includeBodyUseTransition:true});
  assert.ok(result.modules.bodyUseTransition.natal.views.length);
  assert.equal(result.modules.bodyUseTransition.actualOutcome,null);
+});
+
+test('relative family star is assessed in its own palace without invented occurrences',()=>{
+ for(const convention of ['classical-female-chart','classical-male-chart']){
+  const result=analyzeComprehensiveChart({...base,kinshipConvention:convention,targets:[target]});
+  const f=result.modules.familyPerspectives,chart=result.modules.unified.chart.pillars;
+  const primary=f.rolePalaceReferences.find(x=>x.role==='spouse'&&x.priority==='primary');
+  const alternative=f.rolePalaceReferences.find(x=>x.role==='spouse'&&x.priority==='alternative');
+  assert.equal(primary.tenGod,convention==='classical-female-chart'?'정관':'정재');
+  assert.equal(alternative.tenGod,convention==='classical-female-chart'?'편관':'편재');
+  assert.equal(primary.palace.position,'day');
+  assert.equal(primary.palace.stage,lifeStage(primary.stem,chart.day.branch));
+  assert.equal(primary.palace.stageOfSelf,lifeStage(chart.day.stem,chart.day.branch));
+  const ids=new Set(f.actors.map(a=>a.id)),bodyIds=new Set(f.bodyViews.map(a=>a.actorId));
+  for(const ref of f.rolePalaceReferences){
+   assert.equal(tenGodForStem(chart.day.stem,ref.stem),ref.tenGod);
+   assert.equal(ref.positions.length,4);
+   assert.equal(ref.symbolicReferenceOnly,ref.actorIds.length===0);
+   assert.equal(ref.selectedUse,null);
+   assert.equal(ref.actualPerson,null);
+   for(const id of ref.actorIds){assert.ok(ids.has(id));assert.ok(bodyIds.has(id));}
+   for(const id of ref.inOwnPalaceActorIds)assert.ok(ref.palace.occupants.some(a=>a.actorId===id&&a.stem===ref.stem));
+   for(const cell of ref.positions)for(const a of cell.occupants){assert.ok(ids.has(a.actorId));assert.equal(a.relativeTenGod,tenGodForStem(ref.stem,a.stem));}
+  }
+  const frame=f.frames[0];
+  assert.equal(frame.rolePalaceTransits.length,f.rolePalaceReferences.length);
+  for(const tr of frame.rolePalaceTransits){
+   const ref=f.rolePalaceReferences.find(x=>x.id===tr.referenceId);
+   assert.ok(ref);assert.ok(tr.palaceContacts.every(c=>c.position===ref.palacePosition));assert.equal(tr.actualImpact,null);
+   for(const a of tr.arrivals)assert.equal(a.relativeTenGod,tenGodForStem(ref.stem,frame.arrivals.find(x=>x.id===a.actorId).stem));
+  }
+ }
+});
+test('unavailable hour does not manufacture child palace or unknown roots',()=>{
+ const {hh,mm,...dayOnly}=birth;
+ const result=analyzeComprehensiveChart({...base,birth:dayOnly});
+ for(const ref of result.modules.familyPerspectives.rolePalaceReferences.filter(x=>x.role==='children')){
+  assert.equal(ref.palace.available,false);assert.equal(ref.palace.stage,null);assert.deepEqual(ref.palace.occupants,[]);
+  if(!ref.actorIds.length)assert.equal(ref.presence,'undetermined');
+ }
 });
