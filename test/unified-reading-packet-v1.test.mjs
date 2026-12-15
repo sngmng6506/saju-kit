@@ -7,7 +7,7 @@ const day='visible:day',month='visible:month';
 function fixture(){
  const summary={candidateId:'c',target,activeLayers:['seun'],missingLayers:['daeun'],completeHour:true,state:'modeled-conditions-unresolved'};
  const formation={status:'diagnostic',primaryEvidence:{summary},structuralEvidence:{actors:{visible:[{id:day,stem:'신'}]}},statementContract:{facts:[{id:'native',required:true}]}};
- const index={target,activeLayers:['seun'],completeHour:true,candidates:[{candidateId:'c'},{candidateId:'other'}]};
+ const index={target,activeLayers:['seun'],missingLayers:['daeun'],completeHour:true,candidates:[{candidateId:'c'},{candidateId:'other'}]};
  const pair={left:'day',right:'month',stemRelation:{type:'generate',direction:'left-to-right'},branchRelation:{type:'same',direction:'none'},branchSignals:[]};
  const transitPair={left:'seun',right:'day',stemRelation:{type:'control',direction:'left-to-right'},branchSignals:[{type:'branch.clash'}]};
  const stem={status:'diagnostic',completeHour:true,primaryEvidence:{pillars:{day:p('신','축'),month:p('임','진')},pairs:[pair],views:[],palacePositions:[]},structuralEvidence:{roots:[]},conditionalEvidence:null,latentEvidence:null,
@@ -23,7 +23,7 @@ test('same occurrence and direction deduplicate across projections; native contr
  assert.equal(r.observations.filter(o=>o.kind==='generate').length,1);
  assert.equal(r.observations.find(o=>o.kind==='generate').sourceRefs.length,2);
  assert.equal(r.observations.find(o=>o.kind==='branch.clash').sourceRefs.length,2);
- assert.deepEqual(r.formation,x.formation);assert.deepEqual(r.alternativeCandidates,x.index.candidates);
+ assert.deepEqual(r.formation,x.formation);assert.deepEqual(r.candidateInventory,x.index.candidates);
  assert.equal(r.supplement.conditional.records[0].observationIds[0],r.supplement.symbolic[0].observationId);
  assert.equal(r.supplement.conditional.temporalRecords[0].observationIds.length,2);
  assert.ok(r.references.every(x=>x.path.reduce((v,k)=>v[k],r)!=null));
@@ -47,4 +47,27 @@ test('restricted and natal-only scope do not emit unselected time layers',()=>{
  const r=build(x);assert.equal(r.supplement,null);assert.deepEqual(r.references,[]);
  const y=fixture();y.index.activeLayers=[];y.formation.primaryEvidence.summary.activeLayers=[];y.stem.frames=[];y.cross.frames=[];
  const n=build(y);assert.ok(n.observations.every(o=>o.scope==='natal'));
+});
+
+test('native engine session: selected candidate, fixed target, reference closure and validation',async()=>{
+ const {createUnifiedReadingSession,UNIFIED_READING_SESSION_VERSION}=await import('../src/entrypoints/service.js');
+ const session=createUnifiedReadingSession({policy:UNIFIED_READING_SESSION_VERSION,analysis:{birth:{y:1986,m:5,d:24,hh:11,mm:20},birthBasis:'verified-chart',gender:'남',targets:[target],transitLayers:['seun']}});
+ const scope={frameIndex:0,activeLayers:['seun']},index=session.listCandidates(scope);
+ const c=index.candidates.find(x=>x.graphCovered)??index.candidates[0];assert.ok(c);
+ const r=session.prepare({...scope,candidateId:c.candidateId}),packet=r.packet;
+ assert.equal(packet.scope.candidateId,c.candidateId);assert.deepEqual(packet.scope.activeLayers,['seun']);
+ assert.deepEqual(packet.candidateInventory,index.candidates);
+ assert.equal(packet.latentEvidence,null);assert.equal(packet.actualFormation,null);
+ const obs=new Set(packet.observations.map(o=>o.id));
+ assert.equal(obs.size,packet.observations.length);
+ assert.ok(packet.observations.every(o=>o.id.startsWith('OBS')&&o.actualEffect===null));
+ for(const x of packet.supplement.conditional.records)assert.ok(x.observationIds.every(id=>obs.has(id)));
+ for(const x of packet.supplement.conditional.temporalRecords)assert.ok((x.observationIds??[]).every(id=>obs.has(id)));
+ const contract=packet.formation.statementContract;
+ const answer={formation:{summary:contract.summary,limitationsAcknowledged:true,statements:contract.facts.filter(f=>f.required).map(f=>({id:f.id,assertion:f.assertion}))},supplementalClaims:[],limitationsAcknowledged:true};
+ assert.equal(r.validate(answer).valid,true);
+ assert.equal(r.validate({...answer,formation:{...answer.formation,statements:[]}}).valid,false);
+ packet.references.length=0;
+ assert.equal(r.validate(answer).valid,true);
+ assert.throws(()=>session.prepare({...scope,candidateId:c.candidateId,selection:{mangpai:{workIds:['x']}}}));
 });

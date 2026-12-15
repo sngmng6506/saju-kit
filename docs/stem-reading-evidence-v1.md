@@ -49,7 +49,7 @@ LLM 소비자는 기본 패킷을 먼저 사용한다. 조건부/잠재 정보�
 
 `createUnifiedReadingSession({policy: UNIFIED_READING_SESSION_VERSION, analysis, includeBodyUse})`는 하나의 고정 출생/시점 집합을 사용한다. `listCandidates({frameIndex})`로 후보를 조회하고 명시적으로 선택하여 `prepare({frameIndex,candidateId,activeLayers,includeLatent:false})`를 호출한다. 선택 후보를 선호로 승격하지 않는다. 격국 성패 모델·구응·선택 용신 목적 및 필수 typed statement 참조는 원래 계약 그대로 유지한다. 다른 천간의 상대 해석·체용·유통·물상은 보완 근거이다.
 
-선택된 활성 운만 보완 분석한다. 원국 한정(activeLayers:[])은 시간축 보완 계산을 하지 않는다. 제한 명식은 격국 제한 계약만 제공한다. 결측 운은 명시하고 다른 운으로 대체하지 않는다. 원국/행운의 표면 발생 위치, 방향, 관계 유형을 기준으로 공통 관측 O ID를 생성한다. 모듈 출처는 투표가 아니다. 방향을 확인할 수 없는 접촉은 별도 보존한다. 격국의 경로 ID는 관측 ID와 동일시하지 않는다. 궁위는 천간 패킷의 대표 정의를 사용한다.
+선택된 활성 운만 보완 분석한다. 원국 한정(activeLayers:[])은 시간축 보완 계산을 하지 않는다. 제한 명식은 격국 제한 계약만 제공한다. 결측 운은 명시하고 다른 운으로 대체하지 않는다. 원국/행운의 표면 발생 위치, 방향, 관계 유형을 기준으로 공통 관측 OBS ID를 생성한다. 모듈 출처는 투표가 아니다. 방향을 확인할 수 없는 접촉은 별도 보존한다. 격국의 경로 ID는 관측 ID와 동일시하지 않는다. 궁위는 천간 패킷의 대표 정의를 사용한다.
 
 LLM 응답은 `{formation: <기존 typed statement 응답>, supplementalClaims: [{kind,text,evidenceIds:['S1']}], limitationsAcknowledged:true}` 구조이다. S 참조는 관측/구조/조건부/상징/제한의 동일 분류에서만 인용할 수 있으며 잠재 인벤토리는 별도 참조를 부여하지 않는다. 기본 격국 필수 사실을 생략하거나 수정하면 검증 실패한다. 보완 문장의 의미 검증은 제공하지 않는다. `renderFormationKo`에는 전체 응답의 formation 부분을 전달한다.
 

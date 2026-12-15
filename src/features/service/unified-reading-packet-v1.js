@@ -13,9 +13,9 @@ const instant=t=>t&&key([t.y,t.m,t.d,t.hh,t.mm,t.timeBasis]);
 export function buildUnifiedReadingPacket(formation,candidateIndex,stem,cross){
  const summary=formation.primaryEvidence.summary,active=summary.activeLayers;
  const restricted=formation.status==='restricted'||summary.state==='restricted';
- if(!Array.isArray(active)||!sameSet(active,candidateIndex.activeLayers)||instant(summary.target)!==instant(candidateIndex.target)||summary.completeHour!==candidateIndex.completeHour)throw bad();
+ if(!Array.isArray(active)||!sameSet(active,candidateIndex.activeLayers)||!sameSet(summary.missingLayers,candidateIndex.missingLayers)||instant(summary.target)!==instant(candidateIndex.target)||summary.completeHour!==candidateIndex.completeHour)throw bad();
  const base={version:UNIFIED_READING_PACKET_VERSION,status:formation.status,scope:{target:summary.target,activeLayers:active,missingLayers:summary.missingLayers,completeHour:summary.completeHour,candidateId:summary.candidateId},
-  formation,alternativeCandidates:candidateIndex.candidates,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualUsefulElement:null,actualOutcome:null,
+  formation,candidateInventory:candidateIndex.candidates,selectionAuthority:false,empiricallyValidated:false,actualFormation:null,actualUsefulElement:null,actualOutcome:null,
   instructions:['Start with the native conditional formation model and required typed statements. The selected candidate is not automatically preferred.',
    'Shared surface observations are listed once. Source references are provenance, not votes or strength.',
    'Use root, month and palace context separately. Hidden participants required by the native formation remain conditional; optional latent inventory is not direct evidence.',
@@ -47,7 +47,7 @@ export function buildUnifiedReadingPacket(formation,candidateIndex,stem,cross){
   if(ids.some(id=>!surface.has(id)))throw bad();
   const participants=directed(kind)?ids:sorted(ids),scope=participants.some(id=>id.startsWith('transit:'))?'temporal':'natal';
   const k=key([scope,kind,participants]);
-  if(!rows.has(k))rows.set(k,{id:'O'+(rows.size+1),scope,kind,participantIds:participants,sourceRefs:[],nativeObservation:null,independentEvidence:false,actualEffect:null});
+  if(!rows.has(k))rows.set(k,{id:'OBS'+(rows.size+1),scope,kind,participantIds:participants,sourceRefs:[],nativeObservation:null,independentEvidence:false,actualEffect:null});
   const row=rows.get(k);
   if(!row.sourceRefs.some(x=>key(x)===key(ref)))row.sourceRefs.push(ref);
   if(detail!==null&&row.nativeObservation===null)row.nativeObservation=detail;
@@ -55,12 +55,12 @@ export function buildUnifiedReadingPacket(formation,candidateIndex,stem,cross){
  }
  function pairs(list,scope){
   for(const [i,p] of list.entries()){
-   const ref={module:'stem',scope,pairIndex:i};
+   const ref={module:'stem',scope,pairIndex:i,left:p.left,right:p.right};
    for(const [kind,r] of [['stem',p.stemRelation],['branch',p.branchRelation]]){
     if(!r)continue;
     let ids=[surfaceId(p.left,kind),surfaceId(p.right,kind)];
     if(r.direction==='right-to-left')ids.reverse();
-    add(r.type,ids,ref,r);
+    add(r.type,ids,ref,{...r,direction:directed(r.type)?'left-to-right':r.direction});
    }
    if(p.stemCombination)add(p.stemCombination.type,[surfaceId(p.left,'stem'),surfaceId(p.right,'stem')],ref,p.stemCombination);
    for(const r of p.branchSignals??[])add(r.type,[surfaceId(p.left,'branch'),surfaceId(p.right,'branch')],ref,r);
