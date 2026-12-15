@@ -47,7 +47,7 @@ function spouseParents(spouse,actors,completeHour){
  });
 }
 function bodyView(body,actors,forceBy,profiles,edgeBy){
- const f=forceBy.get(body.id);
+ const f=forceBy.get(body.id);if(!f)throw Error('family body occurrence binding');
  const rows=actors.filter(a=>a.id!==body.id).map(a=>{
   const r=relative(body,a);
   const edges=r.sharedPhysicalSlot?[]:[edgeBy.get(body.id+'>'+a.id),edgeBy.get(a.id+'>'+body.id)].filter(Boolean);
@@ -61,7 +61,26 @@ function bodyView(body,actors,forceBy,profiles,edgeBy){
    {assumption:'body-has-capacity-and-needs-output-or-regulation',candidateActorIds:rows.filter(r=>['output','wealth','pressure'].includes(r.role)).map(r=>r.actorId),selectedUse:null}
   ],actualStrength:null,selectedUse:null,actualOutcome:null};
 }
-function frameProjection(frame,shared,actors,pillars,rolePalaces){
+// A transit must participate in each new path. Shared physical slots are
+// excluded; all hidden participants require access review.
+function temporalRescueCandidates(body,natal,arrivals){
+ const pool=[...natal,...arrivals].filter(a=>a.id!==body.id&&actorSlot(a)!==actorSlot(body));
+ const directed=(a,b,kind)=>{const r=elementRelation(a.element,b.element);return r.type===kind&&r.direction==='left-to-right';};
+ return pool.filter(threat=>directed(threat,body,'control')).flatMap(threat=>{
+  const paths=pool.filter(helper=>helper.id!==threat.id&&actorSlot(helper)!==actorSlot(threat)&&
+    (threat.transitLayer||helper.transitLayer)).flatMap(helper=>{
+   const kinds=[];
+   if(directed(helper,threat,'control'))kinds.push('protection');
+   if(directed(threat,helper,'generate')&&directed(helper,body,'generate'))kinds.push('mediation');
+   return kinds.map(kind=>({kind,helperActorId:helper.id,threatActorId:threat.id,bodyActorId:body.id,
+    requiredTransitLayers:uniq([threat.transitLayer,helper.transitLayer].filter(Boolean)),
+    conditions:['helper-access-and-capacity','threat-effective','body-preserved',...([body,threat,helper].some(a=>a.layer==='hidden')?['hidden-participant-access-unresolved']:[])],
+    actualRecovery:null}));
+  });
+  return paths.length?[{threatActorId:threat.id,paths,actualRecovery:null}]:[];
+ });
+}
+function frameProjection(frame,shared,bodies,natalActors,pillars,rolePalaces){
  const t=frame.packet?.temporal??shared?.temporal;
  const base={target:frame.target,status:frame.status,actualImpact:null};
  if(!t?.layers)return {...base,status:'unavailable',layers:[],arrivals:[],views:[],palaceContacts:[],newGroups:[]};
@@ -70,9 +89,10 @@ function frameProjection(frame,shared,actors,pillars,rolePalaces){
   {id:'transit:'+l.id+':visible',transitLayer:l.id,layer:'visible',stem:l.pillar.stem,...stemInfo(l.pillar.stem),hiddenRole:null},
   ...getHiddenStems(l.pillar.branch).map(h=>({id:'transit:'+l.id+':hidden:'+h.stem,transitLayer:l.id,layer:'hidden',stem:h.stem,...stemInfo(h.stem),hiddenRole:h.role}))
  ]);
- const views=actors.map(body=>({actorId:body.id,arrivalRoles:arrivals.map(a=>({...relative(body,a),requiredTransitLayers:[a.transitLayer]})),
+ const views=bodies.map(body=>({actorId:body.id,arrivalRoles:arrivals.map(a=>({...relative(body,a),requiredTransitLayers:[a.transitLayer]})),
   arrivingRoots:layers.flatMap(l=>getHiddenStems(l.pillar.branch).filter(h=>h.element===body.element).map(h=>({layer:l.id,branch:l.pillar.branch,stem:h.stem,hiddenRole:h.role,match:h.stem===body.stem?'exact-stem':'same-element',actualRootEffect:null}))),
-  stages:layers.map(l=>({layer:l.id,stage:lifeStage(body.stem,l.pillar.branch),actualEffect:null})),actualImpact:null}));
+  stages:layers.map(l=>({layer:l.id,stage:lifeStage(body.stem,l.pillar.branch),actualEffect:null})),
+  recoveryCandidates:temporalRescueCandidates(body,natalActors,arrivals),actualImpact:null}));
  const palaceContacts=positions.filter(p=>pillars[p]).flatMap(p=>layers.map(l=>({position:p,palaceRoles:rolePalaces[p],layer:l.id,
   stemCombination:stemCombination(pillars[p].stem,l.pillar.stem),branchSignals:branchRelationsV2(pillars[p].branch,l.pillar.branch),actualImpact:null})));
  const natalSlots=positions.filter(p=>pillars[p]).map(p=>({slot:p,branch:pillars[p].branch}));
@@ -120,5 +140,5 @@ export function projectFamilyPerspectives(unified,{birthBasis,convention}={}){
   contacts:pillars[position]?positions.filter(p=>p!==position&&pillars[p]).map(p=>({position:p,stemRelation:elementRelation(stemInfo(pillars[position].stem).element,stemInfo(pillars[p].stem).element),branchSignals:branchRelationsV2(pillars[position].branch,pillars[p].branch),actualImpact:null})):[],actualImpact:null}));
  const shared={...unified.temporal?.shared?.packet};for(const key of unified.natalReferences?.packet??[])shared[key]=unified.natal.packet[key];
  return {...base,actors,bodyViews:bodies.map(a=>bodyView(a,actors,forceBy,r.profiles,edgeBy)),edges:r.edges,
-  sources,palaces,frames:(unified.temporal?.frames??[]).map(f=>frameProjection(f,shared,bodies,pillars,palaceRoles))};
+  sources,palaces,frames:(unified.temporal?.frames??[]).map(f=>frameProjection(f,shared,bodies,actors,pillars,palaceRoles))};
 }
