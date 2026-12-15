@@ -34,7 +34,7 @@ export function analyzeComprehensiveChart(input){
  // Accept only supported options; callers cannot supply evidence or prepared charts.
  const {birth,birthBasis,targets,cycleTarget,age,gender,kinshipConvention,referencePositions,referenceDetail,classicalFormat,includeNonMatches,includeBodyUseTransition,includeFamilyPerspectives,includeInterpretationContext,includeLifeEventHypotheses,includeParallelFormationReview}=input;
  const options={birth,birthBasis,gender,kinshipConvention,convention:kinshipConvention,referencePositions,referenceDetail};
- const prepared=prepareChartKnowledge({...options,policy:CHART_KNOWLEDGE_VERSION},{captureMethods:true,captureCompound:true});
+ const prepared=prepareChartKnowledge({...options,policy:CHART_KNOWLEDGE_VERSION},{captureMethods:true,captureCompound:true,captureFormationScope:includeParallelFormationReview===true});
  const unified=buildUnifiedExplanation({...options,targets,policy:UNIFIED_EXPLANATION_VERSION},true,prepared);
  const cycles=projectAuxiliaryCycles(prepared.saju,{birth,birthBasis,age,gender,target:cycleTarget});
  const classicalPatterns=projectClassicalPatterns(prepared,{birthBasis,format:classicalFormat,includeNonMatches});
@@ -54,3 +54,4 @@ export function analyzeComprehensiveChart(input){
  if(includeInterpretationContext){const context=projectInterpretationContext(result);result.modules.interpretationContext=context;result.moduleStatuses.interpretationContext=context.status;}
  return result;
 }
+
