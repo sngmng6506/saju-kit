@@ -80,3 +80,16 @@ test('calendar boundary and error codes preserved, no guessed hour or temporal b
  assert.throws(()=>analyze(birth,{targets:[target,{...target,m:5}]}),e=>e.code==='temporal-explanation-timeline-order');
  console.log('V41_BOUNDARIES '+JSON.stringify({calendarCases:accepted.length,accepted:ok,nativeRejected:rejected,explicitInvalid:invalid.length,temporalInvalid:3}));
 });
+
+ test('Korean fixed 30 minute correction reaches comprehensive natal and temporal modules',()=>{
+ const birth={y:2000,m:1,d:1,hh:23,mm:0};
+ const target={y:2027,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'};
+ const r=analyze(birth,{gender:'남',age:28,targets:[target],cycleTarget:target});
+ assert.equal(r.completeHour,true);
+ assert.equal(r.modules.unified.chart.pillars.day.text,'무오');
+ assert.equal(r.modules.unified.chart.pillars.hour.text,'계해');
+ assert.deepEqual(r.modules.unified.chart.pillars,getSaju(birth).pillars);
+ assert.equal(r.modules.unified.temporal.frames.length,1);
+ assert.equal(r.modules.cycles.completeHour,true);
+ assert.deepEqual(expandClassicalPatterns(r.modules.classicalPatterns).chart.pillars,getSaju(birth).pillars);
+});
