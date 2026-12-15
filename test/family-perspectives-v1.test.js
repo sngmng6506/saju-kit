@@ -1,6 +1,7 @@
 import test from 'node:test';
 import {tenGodForStem} from '../src/core/natal.js';
 import {lifeStage} from '../src/core/root-dynamics.js';
+import {stemInfo,elementRelation} from '../src/core/elements.js';
 import assert from 'node:assert/strict';
 import {analyzeComprehensiveChart,COMPREHENSIVE_CHART_VERSION} from '../src/features/service/comprehensive-chart-v1.js';
 const birth={y:2000,m:6,d:15,hh:8,mm:30,calendar:'solar',timezone:'Asia/Seoul'};
@@ -87,4 +88,64 @@ test('unavailable hour does not manufacture child palace or unknown roots',()=>{
   assert.equal(ref.palace.available,false);assert.equal(ref.palace.stage,null);assert.deepEqual(ref.palace.occupants,[]);
   if(!ref.actorIds.length)assert.equal(ref.presence,'undetermined');
  }
+});
+
+test('family conditional review separates literal hidden stems, palace context and recovery hypotheses',()=>{
+ const f=analyzeComprehensiveChart({...base,targets:[target]}).modules.familyPerspectives;
+ const r=f.conditionalReview;
+ assert.equal(r.version,'family-conditional-review-v1-preview');
+ assert.equal(r.completeScope,true);
+ const ids=new Set(f.actors.map(a=>a.id)),edges=new Map(f.edges.map(e=>[e.id,e])),byActor=new Map(f.actors.map(a=>[a.id,a])),byPressure=new Map(r.pressures.map(p=>[p.id,p]));
+ for(const a of f.actors)assert.equal(a.element,stemInfo(a.stem).element);
+ for(const e of f.edges){
+  const a=byActor.get(e.from),b=byActor.get(e.to);
+  assert.equal(elementRelation(a.element,b.element).direction,'left-to-right');
+  assert.equal(e.kind,elementRelation(a.element,b.element).type);
+  assert.notEqual(a.position+':'+a.layer,b.position+':'+b.layer);
+  assert.equal(e.effective,null);
+ }
+ for(const row of r.roleReviews){
+  const ref=f.rolePalaceReferences.find(x=>x.id===row.referenceId);
+  assert.equal(row.context.palace.stage,ref.palace.stage);
+  assert.deepEqual(row.bodyReviewIds,ref.actorIds);
+  assert.equal(row.selectedUse,null);
+  for(const clue of row.clues)assert.equal(clue.actualState,null);
+ }
+ for(const p of r.pressures){
+  assert.equal(edges.get(p.id).kind,'control');
+  for(const path of p.paths){
+   const a=byActor.get(p.sourceActorId),b=byActor.get(p.targetActorId),h=byActor.get(path.helperActorId);
+   assert.equal(new Set([a,b,h].map(x=>x.position+':'+x.layer)).size,3);
+   assert.ok(path.actionEdgeIds.every(id=>edges.has(id)));
+   assert.equal(path.actualRecovery,null);
+   assert.ok(path.requirements.every(x=>x.satisfied===null));
+  }
+ }
+ for(const row of r.bodyReviews)for(const c of row.candidates){
+  assert.ok(ids.has(c.useActorId));assert.ok(c.pressureIds.every(id=>byPressure.has(id)));
+  for(const recovery of c.recoveryCandidates)assert.ok(byPressure.get(recovery.pressureId).paths.some(p=>p.id===recovery.pathId));
+  assert.equal(c.conditionalOutcome.selectedUse,null);
+ }
+ assert.equal(r.frames.length,1);assert.equal(r.actualOutcome,null);
+});
+test('known mu-o chart retains differing spouse palace and month evidence without inferring actual weakness',()=>{
+ const f=analyzeComprehensiveChart({...base,birth:{y:1983,m:11,d:26},gender:'남',kinshipConvention:'classical-male-chart'}).modules.familyPerspectives;
+ const r=f.conditionalReview,ref=r.roleReviews.find(x=>x.role==='spouse'&&x.priority==='primary');
+ assert.equal(r.completeScope,false);
+ assert.equal(ref.context.palace.stage,'절');
+ assert.equal(ref.context.positions.find(x=>x.position==='month').stage,'제왕');
+ assert.equal(ref.context.observations.monthPrincipalSupport,true);
+ assert.equal(ref.context.observations.otherPalaceSubstantialRoot,true);
+ assert.equal(ref.context.observations.ownPalaceSubstantialRoot,null);
+ assert.equal(ref.context.observations.ownPalaceLiteralSubstantialRoot,false);
+ assert.equal(ref.context.observations.seasonSupport,true);
+ const pressure=r.pressures.find(p=>p.id==='visible:year>hidden:day:정');
+ assert.ok(pressure.paths.some(p=>p.kind==='mediation'&&p.helperActorId==='hidden:month:갑'));
+ const parent=r.pressures.find(p=>p.id==='hidden:year:임>hidden:day:정');
+ assert.equal(parent.combinationCandidate.associatedElement,'wood');
+ assert.equal(parent.combinationCandidate.transformationConfirmed,null);
+ assert.equal(ref.actualState,null);
+ assert.ok(r.bodyReviews.every(x=>x.actualStrength===null&&x.selectedUse===null));
+ const restricted=analyzeComprehensiveChart({...base,birthBasis:'provisional-chart'}).modules.familyPerspectives;
+ assert.equal(restricted.conditionalReview,null);
 });
