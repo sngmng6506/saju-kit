@@ -334,6 +334,7 @@
         "BODY_USE_CONVENTION",
         "BODY_USE_REVIEW_VERSION",
         "BODY_USE_TIMELINE_VERSION",
+        "BODY_USE_TRANSITION_VERSION",
         "BODY_USE_VERSION",
         "CHART_PAIR_SERVICE_VERSION",
         "CHART_SERVICE_VERSION",
@@ -348,6 +349,7 @@
         "CONDITIONAL_JUDGMENT_VERSION",
         "CROSS_SCHOOL_ACTION_VERSION",
         "CROSS_SCHOOL_IDENTITY_VERSION",
+        "CROSS_SCHOOL_READING_EVIDENCE_VERSION",
         "CROSS_SCHOOL_REVIEW_VERSION",
         "CROSS_SCHOOL_SYMBOLIC_VERSION",
         "CROSS_SCHOOL_SYNTHESIS_VERSION",
@@ -392,6 +394,7 @@
         "FORMATION_JOINT_REVIEW_VERSION",
         "FORMATION_MANGPAI_REVIEW_VERSION",
         "FORMATION_PRIORITY_REVIEW_VERSION",
+        "FORMATION_READING_EVIDENCE_VERSION",
         "FORMATION_STATEMENT_CONTRACT_VERSION",
         "FORMATION_SUPPLY_REVIEW_VERSION",
         "FUNCTIONAL_PATTERNS_VERSION",
@@ -467,6 +470,7 @@
         "STEM_PERSPECTIVES_VERSION",
         "STEM_PERSPECTIVE_EVIDENCE_VERSION",
         "STEM_PERSPECTIVE_TIMELINE_VERSION",
+        "STEM_READING_EVIDENCE_VERSION",
         "STRENGTH_USEFUL_EVIDENCE_VERSION",
         "TEMPORAL_EXPLANATION_TIMELINE_VERSION",
         "TEMPORAL_EXPLANATION_VERSION",
@@ -474,6 +478,8 @@
         "TRANSIT_STRUCTURAL_DIRECTION_VERSION",
         "UNIFIED_EVIDENCE_VERSION",
         "UNIFIED_EXPLANATION_VERSION",
+        "UNIFIED_READING_PACKET_VERSION",
+        "UNIFIED_READING_SESSION_VERSION",
         "UNIFIED_TOPIC_VERSION",
         "USEFUL_ACTION_JUDGMENT_VERSION",
         "USEFUL_METHOD_SYNTHESIS_VERSION",
@@ -492,6 +498,7 @@
         "analyzeBodyUse",
         "analyzeBodyUseReview",
         "analyzeBodyUseTimeline",
+        "analyzeBodyUseTransition",
         "analyzeChartPairService",
         "analyzeChartService",
         "analyzeClassicalPatterns",
@@ -585,6 +592,7 @@
         "analyzeSourceExplanation",
         "analyzeStemPerspectiveTimeline",
         "analyzeStemPerspectives",
+        "analyzeStemReadingEvidence",
         "analyzeStrengthUsefulEvidence",
         "analyzeTemporalExplanation",
         "analyzeTemporalExplanationTimeline",
@@ -613,6 +621,7 @@
         "createFormationStatementContract",
         "createIntegratedExplanation",
         "createUnifiedEvidenceIndex",
+        "createUnifiedReadingSession",
         "expandClassicalPatterns",
         "expandIntegratedPerspectives",
         "expandPerspectiveSynthesis",
@@ -656,6 +665,7 @@
         "prepareInterpretation",
         "projectBodyUse",
         "projectBodyUseReview",
+        "projectCrossSchoolReadingEvidence",
         "projectFormationBalanceReview",
         "projectFormationBodyUseReview",
         "projectFormationClimateReview",
@@ -668,6 +678,7 @@
         "projectFormationJointReview",
         "projectFormationMangpaiReview",
         "projectFormationPriorityReview",
+        "projectFormationReadingEvidence",
         "projectFormationSupplyReview",
         "projectGeunmyohwasil",
         "projectHiddenEndpointEvidence",
@@ -1654,6 +1665,21 @@
       "inputScope": "selected-v4-evidence-packet-and-candidate",
       "integration": "separate",
       "limit": "hypothetical enumerated model, no effective selection or joint feasibility"
+    },
+    {
+      "id": "tiered-reading-and-relative-body-use",
+      "label": "투간 중심 계층화 해설 및 체용 전환",
+      "entrypoint": "./service",
+      "apis": [
+        "analyzeBodyUseTransition",
+        "analyzeStemReadingEvidence",
+        "createUnifiedReadingSession",
+        "projectCrossSchoolReadingEvidence",
+        "projectFormationReadingEvidence"
+      ],
+      "inputScope": "one-natal-chart-and-explicit-targets-or-selected-candidate",
+      "integration": "separate",
+      "limit": "relative observations and conditional clues only; no new canonical judgment or effective force"
     }
   ],
   "serviceFunctionGroups": {
@@ -1927,6 +1953,13 @@
     ],
     "zipingTransitPattern": [
       "analyzeZipingTransitPattern"
+    ],
+    "readingEvidence": [
+      "analyzeBodyUseTransition",
+      "analyzeStemReadingEvidence",
+      "createUnifiedReadingSession",
+      "projectCrossSchoolReadingEvidence",
+      "projectFormationReadingEvidence"
     ]
   },
   "gaps": [

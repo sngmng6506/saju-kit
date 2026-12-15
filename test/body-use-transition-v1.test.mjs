@@ -11,6 +11,7 @@ import {tenGodForStem} from '../src/core/natal.js';
 import {getHiddenStems} from '../src/core/hidden-stems.js';
 import {stemCombination} from '../src/core/relations.js';
 import {branchRelationsV2} from '../src/core/extended-relations.js';
+import {lifeStage} from '../src/core/root-dynamics.js';
 const pos=['year','month','day','hour'];
 const target={y:2027,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'};
 const pillars={year:{stem:'정',branch:'축',text:'정축'},month:{stem:'병',branch:'오',text:'병오'},day:{stem:'신',branch:'축',text:'신축'},hour:{stem:'임',branch:'진',text:'임진'}};
@@ -64,8 +65,12 @@ test('native API integration and scope: real chart, missing hour and explicit la
  const single=analyzeBodyUseTransition({...input,transitLayers:['seun'],referencePositions:['month']});
  assert.deepEqual(single.frames[0].availableLayers,['seun']);assert.deepEqual(single.natal.views.map(v=>v.position),['month']);
  assert.equal(single.frames[0].views[0].arrivalRoles.length,1);
+ assert.equal(single.frames[0].views[0].lifeStages.rows.length,5);
+ assert.equal(single.frames[0].views[0].lifeStages.rows.at(-1).slotId,'seun');
  const partial=analyzeBodyUseTransition({...input,birth:{...input.birth,hh:null,mm:null},targets:[]});
  assert.equal(find(partial.natal.views,'hour').available,false);
+ assert.equal(find(partial.natal.views,'hour').lifeStages,null);
+ assert.equal(find(partial.natal.views,'day').lifeStages.rows.length,3);
  assert.equal(analyzeBodyUseTransition({...input,birthBasis:'provisional-chart'}).natal,null);
  assert.throws(()=>analyzeBodyUseTransition({...input,includeLatent:true}));
 });
@@ -120,4 +125,22 @@ test('partial scope does not turn missing roots or missing helper into negative 
  assert.ok(f.pressures.every(p=>p.paths.every(q=>q.screen==='unresolved')));
  assert.ok(f.pressures.filter(p=>!p.paths.length).every(p=>p.pathState==='undetermined'));
  assert.equal(attachBodyUseOutcomeReview({status:'restricted'}).outcomeReview,null);
+});
+
+test('body-specific life stages cover every known branch independently of roots',()=>{
+ const reading=fixture(),r=projectBodyUseTransition(reading);
+ for(const v of r.natal.views){
+  assert.equal(v.lifeStages.rows.length,4);
+  assert.deepEqual(v.lifeStages.rows.map(x=>x.stage),pos.map(p=>lifeStage(v.body.stem,pillars[p].branch)));
+  assert.ok(v.lifeStages.rows.every(x=>x.actualEffect===null));
+  assert.equal(v.lifeStages.actualStrength,null);
+ }
+ for(const v of r.frames[0].views){
+  assert.equal(v.lifeStages.rows.length,6);
+  assert.deepEqual(v.lifeStages.rows.slice(4).map(x=>x.stage),['묘','미'].map(b=>lifeStage(v.body.stem,b)));
+  assert.ok(v.strengthContext.roots.filter(x=>x.scope==='transit').every(x=>x.stage===lifeStage(v.body.stem,x.branch)));
+ }
+ const day=r.frames[0].views.find(v=>v.position==='day');
+ assert.deepEqual(day.lifeStages.rows.map(x=>x.stage),['양','병','양','묘','절','쇠']);
+ assert.ok(day.lifeStages.rows.length>day.strengthContext.roots.length);
 });

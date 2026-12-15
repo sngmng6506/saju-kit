@@ -81,7 +81,7 @@ test('opt-in body-use projection uses common observation and conditional referen
  x.formation.primaryEvidence.summary.activeLayers=[];x.index.activeLayers=[];x.stem.frames=[];x.cross.frames=[];
  x.stem.referencePositions=['day'];x.stem.primaryEvidence.actors=[a,b];
  const rid=JSON.stringify([day,month].sort()),role={actorId:month,relationId:rid,role:'output',relativeTenGod:'상관'};
- const raw={position:'day',available:true,body:{actorId:day},roles:[role],arrivalRoles:[],useScenarios:[{id:'capacity',assumption:'capacity',candidates:[role]}]};
+ const raw={position:'day',available:true,body:{actorId:day},lifeStages:{basis:'life-stage-yang-forward-yin-reverse-earth-fire-v1',rows:[{slotId:'day',scope:'natal',branch:'축',stage:'양',actualEffect:null}],actualStrength:null},roles:[role],arrivalRoles:[],useScenarios:[{id:'capacity',assumption:'capacity',candidates:[role]}]};
  const cmp={relation:'mixed-evidence',leftOnly:[],rightOnly:[],unknown:[],sharedRootPositions:[],forceComparison:null};
  const c={id:'c',scenarioId:'capacity',useActorId:month,role:'output',relationId:rid,clues:[{id:'test',state:'supported',predicates:[{id:'pair',value:true,refs:[{owner:'physical-relation',id:rid,field:'relation'}]}],actualState:null}],pressureIds:[],recoveryCandidates:[],conditionalOutcome:{actualState:null}};
  x.transition={version:'body-use-transition-v1-preview',completeHour:true,referencePositions:['day'],natal:{actors:[a,b],relations:[{id:rid,participantIds:[day,month],relation:{kind:'generate',from:day,to:month}}],views:[raw]},frames:[],limitations:[],
@@ -91,6 +91,7 @@ test('opt-in body-use projection uses common observation and conditional referen
  assert.deepEqual(r.formation,original.formation);assert.deepEqual(r.observations,original.observations);
  assert.equal(v.observationId,r.observations.find(o=>o.kind==='generate').id);
  assert.equal(v.clues[0].predicates[0].refs[0].id,v.observationId);
+ assert.deepEqual(r.supplement.conditional.bodyUseTransition.natal.views[0].lifeStages,raw.lifeStages);
  assert.equal(v.relativeTenGod,'상관');assert.equal(r.supplement.conditional.relativeStemViews,undefined);
  const ref=r.references.find(q=>q.path.at(-1)==='bodyUseTransition');assert.equal(ref.kind,'conditional');
  const response={formation:'correct',supplementalClaims:[{kind:'structural',text:'test',evidenceIds:[ref.id]}],limitationsAcknowledged:true};

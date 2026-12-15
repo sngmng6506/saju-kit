@@ -1,6 +1,7 @@
 import {SajuError} from '../../core/error.js';
 import {elementRelation} from '../../core/elements.js';
 import {getHiddenStems} from '../../core/hidden-stems.js';
+import {lifeStage,LIFE_STAGE_VERSION} from '../../core/root-dynamics.js';
 import {analyzeStemForceEvidence} from '../../core/stem-force.js';
 import {observeRelativeForce} from '../../core/relative-force.js';
 import {attachBodyUseForceReview} from './body-use-force-review-v1.js';
@@ -57,7 +58,7 @@ function rootContext(actor,structural,pairs,arrivals=[]){
  const roots=natal.positions.filter(p=>p.matches.length).map(p=>({slotId:p.position,scope:'natal',branch:p.branch,matches:p.matches.map(m=>({stem:m.stem,role:m.role,match:m.match})),stage:p.stage,natalClashExposed:p.exposedToClash}));
  for(const a of arrivals){
   const matches=getHiddenStems(a.pillar.branch).filter(h=>h.element===actor.element).map(h=>({stem:h.stem,role:h.role,match:h.stem===actor.stem?'exact-stem':'same-element'}));
-  if(matches.length)roots.push({slotId:a.id,scope:'transit',branch:a.pillar.branch,matches,stage:null,natalClashExposed:false});
+  if(matches.length)roots.push({slotId:a.id,scope:'transit',branch:a.pillar.branch,matches,stage:lifeStage(actor.stem,a.pillar.branch),natalClashExposed:false});
  }
  return {seasonToBody:elementRelation(structural.season.seasonElement,actor.element),monthPrincipalToBody:elementRelation(structural.season.monthPrincipalElement,actor.element),
   roots:roots.map(p=>({...p,clashRelationIds:pairs.filter(r=>r.slots.includes(p.slotId)&&r.branchSignals.some(s=>s.type==='branch.clash')).map(r=>r.id),actualRootEffect:null})),
@@ -89,8 +90,18 @@ function scenarios(rows){
    actorId:r.actorId,relationId:r.relationId,role:r.role,question:guidance[r.role],requirements:obligations[r.role].map(id=>({id,satisfied:null})),actualUse:null
  })),assumptionSatisfied:null,selectedUse:null}));
 }
+// Stages describe each known branch relative to the selected body stem.
+ // A stage is neither a root nor an effective-strength observation.
+function stageContext(actor,structural,arrivals=[]){
+ const natal=structural.roots.find(r=>r.position===actor.position&&r.stem===actor.stem);
+ if(!natal)throw bad();
+ return {basis:LIFE_STAGE_VERSION,rows:[
+  ...natal.positions.map(p=>({slotId:p.position,scope:'natal',branch:p.branch,stage:lifeStage(actor.stem,p.branch),actualEffect:null})),
+  ...arrivals.map(p=>({slotId:p.id,scope:'transit',branch:p.pillar.branch,stage:lifeStage(actor.stem,p.pillar.branch),actualEffect:null}))
+ ],actualStrength:null};
+}
 function bodyView(v,actors,pairs,structural,frame=null,natal=null){
- if(!v.available)return {position:v.position,available:false,body:null,roles:[],arrivalRoles:[],strengthContext:null,pressureReviews:[],combinationRelationIds:[],useScenarios:[],actualStrength:null,selectedUse:null};
+ if(!v.available)return {position:v.position,available:false,body:null,roles:[],arrivalRoles:[],strengthContext:null,lifeStages:null,pressureReviews:[],combinationRelationIds:[],useScenarios:[],actualStrength:null,selectedUse:null};
  const body=actors.find(a=>a.id===v.anchorId);if(!body)throw bad();
  const other=actors.filter(a=>a.id!==body.id&&!a.transitLayer),all=natal??pairs;
  const roles=roleRows(v,body,other,all),arrivalView=frame?.primaryEvidence.views.find(x=>x.position===v.position);
@@ -99,6 +110,7 @@ function bodyView(v,actors,pairs,structural,frame=null,natal=null){
  return {position:v.position,available:true,body:{actorId:body.id,stem:body.stem,element:body.element},
   scope:v.position==='day'?'canonical-body-reference':'relative-body-reference',
   roles:frame?[]:roles,arrivalRoles, strengthContext:rootContext(body,structural,pairs,frame?.primaryEvidence.pillars??[]),
+  lifeStages:stageContext(body,structural,frame?.primaryEvidence.pillars??[]),
   pressureReviews:pressureReview(body,actors,pairs),combinationRelationIds:pairs.filter(p=>p.participantIds.includes(body.id)&&p.combination!==null).map(p=>p.id),
   useScenarios:scenarios([...roles,...arrivalRoles]),actualStrength:null,selectedUse:null};
 }
@@ -109,7 +121,7 @@ export function projectBodyUseTransition(reading){
  const base={version:BODY_USE_TRANSITION_VERSION,sourceVersion:reading.version,status:reading.status,completeHour:reading.completeHour,canonicalReference:'day',referencePositions:reading.referencePositions,transitLayers:reading.transitLayers,
  interpretationScope:'editorial-relative-body-use-hypotheses',sourcePolicy:{basis:'existing-relative-stem-and-body-use-contexts',classicalAttribution:false,editionCollationComplete:false},
  selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,
- limitations:['relative-body-not-new-day-master','no-rebased-classical-pattern-or-useful-element','body-capacity-and-use-requirements-unresolved','root-inventory-not-independent-actors','shared-relations-not-independent-evidence','observed-path-not-effective-protection','missing-layer-not-negative-evidence','no-count-as-strength-or-event-prediction']};
+ limitations:['relative-body-not-new-day-master','no-rebased-classical-pattern-or-useful-element','body-capacity-and-use-requirements-unresolved','root-inventory-not-independent-actors','shared-relations-not-independent-evidence','observed-path-not-effective-protection','missing-layer-not-negative-evidence','no-count-as-strength-or-event-prediction','life-stage-not-strength-or-root']};
  if(reading.status==='restricted')return structuredClone({...base,natal:null,frames:[]});
  const n=reading.primaryEvidence,s=reading.structuralEvidence;
  if(!n||!s||n.actors.some(a=>a.layer!=='visible'))throw bad();
