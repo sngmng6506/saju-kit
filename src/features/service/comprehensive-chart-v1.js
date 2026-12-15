@@ -8,6 +8,7 @@ import {projectLifeEventHypotheses} from './life-event-hypotheses-v1.js';
 import {projectInterpretationContext} from './interpretation-context-v1.js';
 import {analyzeBodyUseTransition,BODY_USE_TRANSITION_VERSION} from './body-use-transition-v1.js';
 
+import {projectParallelFormationReview} from './parallel-formation-review-v1.js';
 import {COMPREHENSIVE_CHART_VERSION} from './comprehensive-chart-policy-v1.js';
 export {COMPREHENSIVE_CHART_VERSION};
 const positions=['year','month','day','hour'];
@@ -27,12 +28,13 @@ export function analyzeComprehensiveChart(input){
  (input.includeBodyUseTransition!==undefined&&typeof input.includeBodyUseTransition!=='boolean')||
  (input.includeFamilyPerspectives!==undefined&&typeof input.includeFamilyPerspectives!=='boolean')||
  (input.includeInterpretationContext!==undefined&&typeof input.includeInterpretationContext!=='boolean')||
+ (input.includeParallelFormationReview!==undefined&&typeof input.includeParallelFormationReview!=='boolean')||
  (input.includeLifeEventHypotheses!==undefined&&typeof input.includeLifeEventHypotheses!=='boolean')||
  (input.includeLifeEventHypotheses===true&&input.includeBodyUseTransition===false))throw invalid();
  // Accept only supported options; callers cannot supply evidence or prepared charts.
- const {birth,birthBasis,targets,cycleTarget,age,gender,kinshipConvention,referencePositions,referenceDetail,classicalFormat,includeNonMatches,includeBodyUseTransition,includeFamilyPerspectives,includeInterpretationContext,includeLifeEventHypotheses}=input;
+ const {birth,birthBasis,targets,cycleTarget,age,gender,kinshipConvention,referencePositions,referenceDetail,classicalFormat,includeNonMatches,includeBodyUseTransition,includeFamilyPerspectives,includeInterpretationContext,includeLifeEventHypotheses,includeParallelFormationReview}=input;
  const options={birth,birthBasis,gender,kinshipConvention,convention:kinshipConvention,referencePositions,referenceDetail};
- const prepared=prepareChartKnowledge({...options,policy:CHART_KNOWLEDGE_VERSION},{captureMethods:true,captureCompound:true});
+ const prepared=prepareChartKnowledge({...options,policy:CHART_KNOWLEDGE_VERSION},{captureMethods:true,captureCompound:true,captureFormationScope:includeParallelFormationReview===true});
  const unified=buildUnifiedExplanation({...options,targets,policy:UNIFIED_EXPLANATION_VERSION},true,prepared);
  const cycles=projectAuxiliaryCycles(prepared.saju,{birth,birthBasis,age,gender,target:cycleTarget});
  const classicalPatterns=projectClassicalPatterns(prepared,{birthBasis,format:classicalFormat,includeNonMatches});
@@ -47,7 +49,9 @@ export function analyzeComprehensiveChart(input){
   requested:{temporalFrames:targets?.length??0,minorLuck:age!==undefined,cycleTarget:cycleTarget!==undefined},
   selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,
   limitations:['one-request-local-native-preparation','module-statuses-not-a-single-judgment','shared-observations-not-independent-confirmation','neutral-chart-retained-on-provisional-basis','no-implicit-age-gender-or-target','derived-pillar-not-natal-anchor','no-event-prediction']};
+ if(includeParallelFormationReview){const review=projectParallelFormationReview(prepared,unified,classicalPatterns,{birthBasis});result.modules.parallelFormationReview=review;result.moduleStatuses.parallelFormationReview=review.status;}
  if(includeLifeEventHypotheses){const events=projectLifeEventHypotheses(result);result.modules.lifeEventHypotheses=events;result.moduleStatuses.lifeEventHypotheses=events.status;}
  if(includeInterpretationContext){const context=projectInterpretationContext(result);result.modules.interpretationContext=context;result.moduleStatuses.interpretationContext=context.status;}
  return result;
 }
+
