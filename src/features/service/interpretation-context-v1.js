@@ -34,7 +34,7 @@ export function projectInterpretationContext(result){
  const empty=()=>({evidenceIds:[],contextIds:[],status:'unavailable',reason:'no-applicable-evidence'});
  if(restricted)return {version:INTERPRETATION_CONTEXT_VERSION,status:'restricted',references:refs,
   evidenceAggregation:{methods:[],sharedEvidencePolicy:'no-independent-vote',actualOutcome:null},
-  crossMethodAgreement:[],crossMethodConflict:[],domainCoverage:domains.map(([id,label])=>({id,label,...empty(),status:'restricted',reason:'provisional-chart',contextIds:common})),
+  crossMethodAgreement:[],crossMethodConflict:[],sharedMethodContexts:[],domainCoverage:domains.map(([id,label])=>({id,label,...empty(),status:'restricted',reason:'provisional-chart',contextIds:common})),
   interpretationPriority:{requiredDomainIds:domains.map(x=>x[0]),sections:[],policy:'restricted-scope-only',actualPriority:null},
   interpretationGuidance:['출생 근거가 잠정적이므로 원국과 제한만 설명한다.'],selectionAuthority:false,empiricallyValidated:false,actualOutcome:null};
  const j=read(result,[...packet,'judgment'])??{},m=read(result,[...packet,'methodReview']);
@@ -44,9 +44,13 @@ export function projectInterpretationContext(result){
  const methodRefs=Object.fromEntries(usefulMethods.map(k=>[k,add([...packet,'methodReview','methods',k],'method-context',k)]));
  const methodScope=addMany([...packet,'methodReview'],['scope','strengthComparison','inventory','scenarios','priorityClauses','nativePreference','selectionGate'],'method-review','cross-method');
  const perspectives=addMany(root,['reference','routeContext','functionalContext','synthesis'],'relative-context','perspectives');
- const body=add(['modules','bodyUseTransition'],'relative-context','body-use');
+ const body=add(['modules','bodyUseTransition','natal','views'],'relative-context','body-use');
+ const bodyOutcome=add(['modules','bodyUseTransition','outcomeReview','natal'],'conditional','body-use');
+ const bodyFrames=add(['modules','bodyUseTransition','frames'],'sampled-temporal','body-use','temporal');
  const family=add(['modules','familyPerspectives','rolePalaceReferences'],'relative-context','family');
- const familyReview=add(['modules','familyPerspectives','conditionalReview'],'conditional','family');
+ const familyReview=add(['modules','familyPerspectives','conditionalReview','roleReviews'],'conditional','family');
+ const familyPressure=add(['modules','familyPerspectives','conditionalReview','pressures'],'conditional','family');
+ const familyBody=add(['modules','familyPerspectives','conditionalReview','bodyReviews'],'conditional','family');
  const familySources=add(['modules','familyPerspectives','sources'],'relative-context','family');
  const cyclesRoot=['modules','cycles','modules'];
  const stages=add([...cyclesRoot,'lifeStages'],'symbolic','life-stages');
@@ -69,10 +73,10 @@ export function projectInterpretationContext(result){
   ['formation',[judgment.formation,judgment.followingQuality,judgment.huaqiAlternatives,judgment.pattern,methodRefs.pattern]],
   ['pattern-outcome',native],['balance',[methodRefs.balance]],['climate',[methodRefs.climate]],['mediation',[methodRefs.mediation]],['remedy',[methodRefs.remedy]],
   ['useful-selection',[judgment.useful,judgment.assistant,...methodScope]],['perspectives',perspectives],
-  ['body-use',[body]],['family',[family,familyReview,familySources]],['life-stages',[stages]],['classical',[patternSummary,...classical,classicalLinks]],
-  ['auxiliary',[...symbolic,auxiliary]],['temporal',[...timeRefs,...temporalShared,timeLinks,minor,familyFrames]]
+  ['body-use',[body,bodyOutcome,bodyFrames]],['family',[family,familyReview,familyPressure,familyBody,familySources]],['life-stages',[stages]],['classical',[patternSummary,...classical,classicalLinks]],
+  ['auxiliary',[...symbolic,auxiliary]],['temporal',[...timeRefs,...temporalShared,timeLinks,minor,familyFrames,bodyFrames]]
  ].map(([id,ids])=>({id,evidenceIds:uniq(ids.filter(Boolean)),status:ids.some(Boolean)?'returned':'unavailable',independentEvidence:false}));
- const crossMethodAgreement=[],crossMethodConflict=[];
+ const crossMethodAgreement=[],crossMethodConflict=[],sharedMethodContexts=[];
  const comparison=m?.strengthComparison;
  const comparisonId=add([...packet,'methodReview','strengthComparison'],'method-review','cross-method');
  if(comparison&&comparison.balanceDirection!=null&&comparison.patternDirection!=null){
@@ -86,7 +90,7 @@ export function projectInterpretationContext(result){
   const id=add([...packet,'methodReview','scenarios',i,'elements',k],'method-review','cross-method');
   const row={candidateId:s.candidateId,assumedDirection:s.assumedDirection,scope:m.scope,element:e.element,methods,
    patternSupportRouteIds:e.patternSupportRouteIds??[],patternAdverseRouteIds:e.patternAdverseRouteIds??[],evidenceIds:[id],actualAgreement:null,actualInterference:null};
-  if(methods.length>1)crossMethodAgreement.push({...row,kind:'shared-element-context-not-agreement',state:e.crossMethodContext??'unresolved'});
+  if(methods.length>1)sharedMethodContexts.push({...row,kind:'shared-element-context-not-agreement',state:e.crossMethodContext??'unresolved'});
   if(e.reviewRequired||(row.patternSupportRouteIds.length&&row.patternAdverseRouteIds.length))crossMethodConflict.push({...row,kind:'conditional-role-tension',state:'requires-review'});
  }
  const nativeConflicts=rows([...packet,'conflictReview'],'native-conditional','pattern');
@@ -120,7 +124,7 @@ export function projectInterpretationContext(result){
    case 'structure':ids=[structure,judgment.strength,judgment.formation,methodRefs.balance,...perspectives.slice(0,1),stages];break;
    case 'pattern':ids=[judgment.formation,judgment.pattern,judgment.followingQuality,judgment.huaqiAlternatives,methodRefs.pattern,...native];break;
    case 'useful':ids=[judgment.useful,judgment.assistant,...Object.values(methodRefs),...methodScope];break;
-   case 'family':ids=[family,familyReview,familySources];if(!family)reason='family-convention-or-module-unavailable';break;
+   case 'family':ids=[family,familyReview,familyPressure,familyBody,familySources];if(!family)reason='family-convention-or-module-unavailable';break;
    case 'temporal':ids=[...timeRefs,...temporalShared,timeLinks,minor,familyFrames];if(!timeRefs.length)reason='no-requested-temporal-frames';break;
    case 'symbolic':ids=[...classical,...symbolic,stages,auxiliary,classicalLinks,patternSummary];break;
    default:{
@@ -131,8 +135,10 @@ export function projectInterpretationContext(result){
    }
   }
   const local=uniq(ids.filter(Boolean));
-  const supplemental=id==='relationships'?[family,familyReview,stages]:['disposition','learning','career','wealth','social'].includes(id)?[...perspectives,body,stages]:[];
+  const supplemental=id==='relationships'?[family,familyReview,familyPressure,stages]:['disposition','learning','career','wealth','social'].includes(id)?[...perspectives,body,bodyOutcome,stages]:[];
   const status=local.length?(scope==='partial'?'partial':'evidence-returned'):supplemental.some(Boolean)?'context-only':'unavailable';
+  // Even a nonempty envelope can contain only unavailable auxiliary data.
+  if(id==='temporal'&&!timeRefs.length&&local.length)reason='no-requested-temporal-frames; auxiliary-only';
   return {id,label,status,reason,evidenceIds:local,contextIds:uniq([...contextIds,...supplemental.filter(Boolean)]),...extra,actualOutcome:null};
  });
  // Stable section order is an editorial coverage rule, not a strength
@@ -147,7 +153,7 @@ export function projectInterpretationContext(result){
  ];
  return {version:INTERPRETATION_CONTEXT_VERSION,status:scope,references:refs,
   evidenceAggregation:{methods:methodInventory,sharedEvidencePolicy:'same-request-derived-observations-not-independent-votes',actualOutcome:null},
-  crossMethodAgreement,crossMethodConflict,domainCoverage:coverage,
+  crossMethodAgreement,crossMethodConflict,sharedMethodContexts,domainCoverage:coverage,
   interpretationPriority:{policy:'balanced-domain-coverage-not-module-volume',requiredDomainIds:domains.map(x=>x[0]),sections,nativePriorityId:byPath.get(key([...packet,'priority']))??null,
    nativeSelectionGateId:byPath.get(key([...packet,'methodReview','selectionGate']))??null,actualPriority:null},
   interpretationGuidance:[
