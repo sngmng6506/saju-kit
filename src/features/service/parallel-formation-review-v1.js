@@ -1,4 +1,5 @@
 import {interpretSpecialUsefulRole} from '../interpretation/special-useful-role-v1.js';
+import {projectNativeFormationEvidence} from './parallel-formation-native-evidence-v1.js';
 import {solveDirectionalCoexistence} from './parallel-formation-direction-model-v1.js';
 import {stemInfo} from '../../core/elements.js';
 
@@ -25,7 +26,7 @@ function compare(a,b){
 export function projectParallelFormationReview(prepared,unified,classicalPatterns,{birthBasis}){
  const base={version:PARALLEL_FORMATION_REVIEW_VERSION,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,
   limitations:['parallel-hypotheses-not-final-adoption','native-readings-not-effective-formation','direction-comparison-not-joint-efficacy','transit-element-match-not-effective-transition']};
- if(birthBasis!=='verified-chart'||!unified.chart.completeHour)return {...base,status:birthBasis!=='verified-chart'?'restricted':'partial',candidates:[],pairs:[],classicalObservations:[],frames:[],commonDirections:null,directionalCoexistence:null,selectedCandidateId:null};
+ if(birthBasis!=='verified-chart'||!unified.chart.completeHour)return {...base,status:birthBasis!=='verified-chart'?'restricted':'partial',candidates:[],pairs:[],classicalObservations:[],frames:[],commonDirections:null,directionalCoexistence:null,nativeFormationEvidence:null,selectedCandidateId:null};
  const b=prepared.bundle,j=b.result.packet;
  const functional=new Map(b.functionalReadings.map(x=>[x.candidateId,x]));
  const candidates=b.routes.map(r=>{
@@ -60,6 +61,7 @@ export function projectParallelFormationReview(prepared,unified,classicalPattern
     conditionalDirection:c.directions.support.includes(a.element)?'support':c.directions.opposition.includes(a.element)?'opposition':c.directions.mixed.includes(a.element)?'mixed':'unassigned',effective:null})),
    actualTransition:null})),actualImpact:null};
  })??[];
- return {...base,status:'diagnostic',candidates,pairs,classicalObservations,frames,commonDirections,directionalCoexistence:solveDirectionalCoexistence(candidates),selectedCandidateId:null,
+ return {...base,status:'diagnostic',candidates,pairs,classicalObservations,frames,commonDirections,directionalCoexistence:solveDirectionalCoexistence(candidates),nativeFormationEvidence:projectNativeFormationEvidence(candidates,b),selectedCandidateId:null,
   ordinaryContext:{strength:j.strength,applicability:j.formation.ordinaryApplicability,methodReview:copy(unified.natal.packet.methodReview)}};
 }
+
