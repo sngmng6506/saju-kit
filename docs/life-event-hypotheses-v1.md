@@ -23,3 +23,24 @@ Each frame retains the sampled target, available layers, evidence JSON pointers 
 
 Synthetic property-style checks cover all four palaces and six supported contact types, missing data, scope boundaries, preserved input, reference closure and non-certification. Generality here means deterministic cross-chart applicability, not empirical predictive validity. Real event prediction would require prospectively collected consented outcomes, preregistered event taxonomy, temporal holdout and baseline comparisons.
 
+
+## V2/V3: source and outcome review (additive)
+
+The public V1 envelope version and existing event candidate IDs are retained. The additional `reviewVersion: source-outcome-review-v3-preview` identifies the new fields.
+
+Each candidate has `sourceReview` with IDs into the response-local `sources` catalog. The texts are contextual classical principles, not direct evidence of a specific modern event. All event examples, including employment, residence and contracts, remain modern editorial extensions. No exact classical event attribution is asserted.
+
+Primary text references (online editions, not a complete critical collation):
+
+- [子平真詮・論宮分用神配六親](https://www.donglishuzhai.net/chapter/3736.html): palace/kinship roles must be read with the chart's favorable and adverse context.
+- [子平真詮・論用神成敗救應](https://www.donglishuzhai.net/chapter/3722.html): distinguish formation, damage, conditions and recovery; a local relationship is insufficient.
+- [子平真詮・論行運](https://www.donglishuzhai.net/chapter/3738.html): read arrivals in the context of the original chart.
+- [子平真詮・論刑沖會合解法](https://www.donglishuzhai.net/chapter/3720.html): review conflicting and resolving contacts together.
+
+Each frame adds `mechanismReview` with original new route witnesses (single and joint) and existing route changes. The review preserves the native candidate ID, rule ID, witness ID, kind, status, source, conditions, signal directions and required transit layers. Only explicitly mapped native rule IDs generate new topical alternatives; unknown rules remain review-only. Legacy label-based V1 candidates are kept for compatibility without duplicating a mapped witness.
+
+Existing changes distinguish support/recovery candidates, pressure/injury candidates, mixed candidates and unresolved signals. New routes distinguish structural support/damage/recovery, not proven effective action. These are **mechanism directions**, not event predictions or generic luck scores. A damage route may be conditional on whether the target function is needed.
+
+Natal route linkage requires exact candidate/rule/witness/threat identity. Recovery references link only to damage with the exact candidate and threat rule/witness identity. Every row retains its own layer scope; a reference to another row does not elevate its temporal scope or confirm joint operation. No label-based joins, majority votes, or inference from an absent path. All actual effect and selection fields remain null.
+
+Validation: the existing five isolated projector cases plus source-catalog closure, mixed-direction and cross-candidate threat isolation, unmapped and unavailable cases. Real-chart integration, broad regression and empirical event validation are separate tasks.
