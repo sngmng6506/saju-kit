@@ -1,4 +1,5 @@
 import {interpretSpecialUsefulRole} from '../interpretation/special-useful-role-v1.js';
+import {solveDirectionalCoexistence} from './parallel-formation-direction-model-v1.js';
 import {stemInfo} from '../../core/elements.js';
 
 export const PARALLEL_FORMATION_REVIEW_VERSION='parallel-formation-review-v1-preview';
@@ -13,7 +14,7 @@ const directions=(positive=[],negative=[],mixed=[])=>({
 function compare(a,b){
  const conflicts=uniq([...a.directions.support.filter(e=>b.directions.opposition.includes(e)),...b.directions.support.filter(e=>a.directions.opposition.includes(e))]);
  const differentModel=a.kind!==b.kind;
- return {left:a.id,right:b.id,structuralCoexistence:'observed-candidates-can-coexist',
+ return {left:a.id,right:b.id,structuralCoexistence:'co-observed-candidates',
   jointAdoption:conflicts.length?'conditional-role-tension':'unresolved',
   conditionalConflicts:conflicts,modelReviewRequired:differentModel,
   confirmedIncompatible:false,actualCompatibility:null,
@@ -24,7 +25,7 @@ function compare(a,b){
 export function projectParallelFormationReview(prepared,unified,classicalPatterns,{birthBasis}){
  const base={version:PARALLEL_FORMATION_REVIEW_VERSION,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,
   limitations:['parallel-hypotheses-not-final-adoption','native-readings-not-effective-formation','direction-comparison-not-joint-efficacy','transit-element-match-not-effective-transition']};
- if(birthBasis!=='verified-chart'||!unified.chart.completeHour)return {...base,status:birthBasis!=='verified-chart'?'restricted':'partial',candidates:[],pairs:[],classicalObservations:[],frames:[],commonDirections:null,selectedCandidateId:null};
+ if(birthBasis!=='verified-chart'||!unified.chart.completeHour)return {...base,status:birthBasis!=='verified-chart'?'restricted':'partial',candidates:[],pairs:[],classicalObservations:[],frames:[],commonDirections:null,directionalCoexistence:null,selectedCandidateId:null};
  const b=prepared.bundle,j=b.result.packet;
  const functional=new Map(b.functionalReadings.map(x=>[x.candidateId,x]));
  const candidates=b.routes.map(r=>{
@@ -41,7 +42,7 @@ export function projectParallelFormationReview(prepared,unified,classicalPattern
   const role=interpretSpecialUsefulRole({family:c.family,dayElement:stemInfo(prepared.saju.pillars.day.stem).element,actors});
   candidates.push({id:'special:'+c.family,kind:'special',family:c.family,status:'conditional',assumptions:['special-formation-established'],
    nativeScreen:copy(c),followingQuality:copy(j.followingQuality.filter(q=>q.family===c.family)),usefulRoleCandidates:copy(role),
-   directions:directions(role?.favorableElements??[],role?.unfavorableElements??[]),actualFormation:null,selectedUse:null});
+   directions:directions([...(role?.useful.candidateElements??[]),...(role?.favorableElements??[])],role?.unfavorableElements??[]),actualFormation:null,selectedUse:null});
  }
  for(const h of j.huaqiAlternatives)candidates.push({id:'special:huaqi:'+h.formationId,kind:'special',family:'huaqi',status:'conditional',
   assumptions:copy(h.requirements),nativeScreen:copy(h),usefulRoleCandidates:copy(h.hypotheticalUseful),
@@ -59,6 +60,6 @@ export function projectParallelFormationReview(prepared,unified,classicalPattern
     conditionalDirection:c.directions.support.includes(a.element)?'support':c.directions.opposition.includes(a.element)?'opposition':c.directions.mixed.includes(a.element)?'mixed':'unassigned',effective:null})),
    actualTransition:null})),actualImpact:null};
  })??[];
- return {...base,status:'diagnostic',candidates,pairs,classicalObservations,frames,commonDirections,selectedCandidateId:null,
+ return {...base,status:'diagnostic',candidates,pairs,classicalObservations,frames,commonDirections,directionalCoexistence:solveDirectionalCoexistence(candidates),selectedCandidateId:null,
   ordinaryContext:{strength:j.strength,applicability:j.formation.ordinaryApplicability,methodReview:copy(unified.natal.packet.methodReview)}};
 }
