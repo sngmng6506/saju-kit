@@ -68,7 +68,7 @@ test('calendar boundary and error codes preserved, no guessed hour or temporal b
  }
  const invalid=[
   [{y:1899,m:12,d:31},'range'],[{y:2101,m:1,d:1},'range'],[{y:2000,m:2,d:30},'date'],
-  [{y:2000,m:2,d:4},'time-required'],[{y:2000,m:1,d:1,hh:23,mm:0},'day-boundary'],
+  [{y:2000,m:2,d:4},'time-required'],[{y:2000,m:1,d:1,hh:23,mm:30},'day-boundary'],
   [{y:2000,m:1,d:1,hh:12},'time'],[{y:2000,m:1,d:1,timezone:'UTC'},'timezone'],
   [{y:1969,m:6,d:1,timezone:'Asia/Tokyo'},'timezone-range'],[{y:2016,m:5,d:1,calendar:'lunar',leapMonth:true},'lunar-date'],
   [{y:2000,m:1,d:1,options:{trueSolarTime:true}},'option-open']
@@ -79,4 +79,17 @@ test('calendar boundary and error codes preserved, no guessed hour or temporal b
  assert.throws(()=>analyze(birth,{targets:[target,target]}),e=>e.code==='temporal-explanation-timeline-order');
  assert.throws(()=>analyze(birth,{targets:[target,{...target,m:5}]}),e=>e.code==='temporal-explanation-timeline-order');
  console.log('V41_BOUNDARIES '+JSON.stringify({calendarCases:accepted.length,accepted:ok,nativeRejected:rejected,explicitInvalid:invalid.length,temporalInvalid:3}));
+});
+
+ test('Korean fixed 30 minute correction reaches comprehensive natal and temporal modules',()=>{
+ const birth={y:2000,m:1,d:1,hh:23,mm:0};
+ const target={y:2027,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'};
+ const r=analyze(birth,{gender:'남',age:28,targets:[target],cycleTarget:target});
+ assert.equal(r.completeHour,true);
+ assert.equal(r.modules.unified.chart.pillars.day.text,'무오');
+ assert.equal(r.modules.unified.chart.pillars.hour.text,'계해');
+ assert.deepEqual(r.modules.unified.chart.pillars,getSaju(birth).pillars);
+ assert.equal(r.modules.unified.temporal.frames.length,1);
+ assert.equal(r.modules.cycles.completeHour,true);
+ assert.deepEqual(expandClassicalPatterns(r.modules.classicalPatterns).chart.pillars,getSaju(birth).pillars);
 });

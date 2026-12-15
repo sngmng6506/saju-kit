@@ -46,7 +46,7 @@ console.log(day.text, chart.pillars, natal);
 - **일주만 필요할 때**는 `getDayPillar({ y, m, d })`를 사용합니다. 양력 날짜와 자정 경계를 사용합니다.
 - **원국 전체**는 `getSaju(birth)`로 계산합니다. 결과에는 `pillars`, `solar`, `lunar`, `hourOmitted`가 있습니다. 양력이 기본값입니다. 한국 음력은 `calendar: 'lunar'`와 필요한 경우 `leapMonth: true`를 지정합니다.
 - **출생 범위**는 양력 환산 기준 1900~2100년입니다. 기본 시간대는 `Asia/Seoul`입니다. `Asia/Tokyo`는 1970~2100년의 양력 입력을 받으며, 반환되는 음력은 한국 달력 데이터 기준입니다.
-- **생시 미상**이면 `hh`와 `mm`를 함께 생략합니다. 계산 가능한 날짜에서는 `pillars.hour`가 `null`입니다. 시각이 필요한 절입일은 `time-required`, 23시대 입력은 `day-boundary` 오류가 발생합니다. 과거 한국 법정시 경계에서는 `clock-policy-open` 오류 또는 시주 생략이 발생할 수 있습니다.
+- **생시 미상**이면 `hh`와 `mm`를 함께 생략합니다. 계산 가능한 날짜에서는 `pillars.hour`가 `null`입니다. 시각이 필요한 절입일은 `time-required`, 한국 UTC+09:00 출생자의 23:30 이후 및 일본의 23시대 입력은 `day-boundary` 오류가 발생합니다. 한국 UTC+09:00 출생자의 시주에 고정 30분 차감 보정을 자동 적용합니다. 21:30~23:29는 해시, 00:00~01:29는 당일 일간 기준 자시입니다. 일주(양력 자정), 원래 출생시각, 연·월주 절입, 대운 경과시간은 변경하지 않습니다. 별도 설정은 없으며 경도·균시차 보정은 하지 않습니다. 과거 한국 법정시 경계에서는 `clock-policy-open` 오류 또는 시주 생략이 발생할 수 있습니다.
 - **원국 관찰**은 `analyzeNatalStructure`로 오행·십신 등 구조를 조회하고, `analyzeNatalRelations`로 관계를 조회합니다. 일주 두 개의 관계는 `analyzeCompatibility({ left, right, scope: 'day' })`로 조회합니다. 결과는 전통 관계 신호로 제공됩니다.
 
 달력 입력 오류는 `SajuError.code`로 구분할 수 있습니다. [달력 데이터와 정책](domains/calendar.md) · [원국 관계 계약](extended-natal.md)

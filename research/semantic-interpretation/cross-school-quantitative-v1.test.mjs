@@ -9,7 +9,7 @@ const median=xs=>{const s=[...xs].sort((a,b)=>a-b),i=Math.floor(s.length/2);retu
 const percentile=(xs,p)=>[...xs].sort((a,b)=>a-b)[Math.ceil(xs.length*p)-1];
 const ms=xs=>({median:median(xs),p95:percentile(xs,.95),max:Math.max(...xs)});
 // Unknown-hour fixtures avoid the solar-term boundary window. Known
-// hours exclude 23:00, which the calendar deliberately does not support.
+// hours exclude the unresolved late-rat boundary (23:30 in Korea).
 const birth=i=>({y:1970+i%45,m:1+Math.floor(i/5)%12,d:i%5===0?10+(i*7)%18:1+(i*7)%27,hh:i%5===0?null:i%23,mm:i%5===0?null:i%60});
 const targets=[{y:2026,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'},{y:2027,m:8,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}];
 test('quantitative fixture calendar preflight and explicit boundary rejection',()=>{
@@ -24,7 +24,7 @@ test('quantitative fixture calendar preflight and explicit boundary rejection',(
  });
  assert.ok(boundary);
  assert.throws(()=>analyzeCrossSchoolSynthesis({...opts,birth:boundary}),{code:'time-required'});
- assert.throws(()=>analyzeCrossSchoolSynthesis({...opts,birth:{y:2000,m:2,d:15,hh:23,mm:0}}),{code:'day-boundary'});
+ assert.throws(()=>analyzeCrossSchoolSynthesis({...opts,birth:{y:2000,m:2,d:15,hh:23,mm:30}}),{code:'day-boundary'});
 });
 test('V48 quantitative audit: 120 natal charts and 24 two-frame timelines',()=>{
  const measures={natalBuild:[],timelineBuild:[],fullSelect:[],focusedSelect:[],temporalSelect:[],fullBytes:[],focusedBytes:[],temporalBytes:[],focusedReduction:[],temporalReduction:[]};

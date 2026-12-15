@@ -6,9 +6,9 @@ const run=birth=>enumerateHourCandidates({birth,policy:HOUR_CANDIDATES_VERSION})
 test('ordinary date covers all supported minutes and 12 distinct branches',()=>{
  const birth={y:2000,m:2,d:9},a=run(birth);
  assert.equal(a.candidates.length,12);assert.equal(a.types.length,12);
- assert.equal(a.coveredMinutes,1380);assert.equal(a.excludedMinutes,60);
+ assert.equal(a.coveredMinutes,1410);assert.equal(a.excludedMinutes,30);
  assert.equal(a.excluded[0].reason,'day-boundary');
- assert.equal(a.candidates[0].coveredMinutes,60);
+ assert.equal(a.candidates[0].coveredMinutes,90);
  for(const c of a.candidates)assert.deepEqual(c.pillars,getSaju({...birth,...c.representative}).pillars);
 });
 test('solar term day splits candidates at actual minute boundaries',()=>{

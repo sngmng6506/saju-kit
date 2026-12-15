@@ -8,7 +8,7 @@ for(const ruleId of nativeIds)assert.ok(interpretDomainRoute({id:ruleId,candidat
 import {analyzeUnifiedExplanation,UNIFIED_EXPLANATION_VERSION,createUnifiedEvidenceIndex,selectUnifiedTopicEvidence,UNIFIED_TOPIC_VERSION,restoreUnifiedTemporal} from 'saju-kit/service';
 // Deterministic different-date panel, not an independent expert-labelled set.
 const counts={charts:0,statuses:{},routes:0,conditions:0,linkedRecoveries:0,compoundCandidates:0,temporalFrames:0,diagnosticFrames:0,temporalRows:0,topicPackets:0,topicClosureRoutes:0,topicClosureConditions:0,topicClosureRecoveries:0,missingTransitionFeatures:0,missingFrameCalendar:0,missingPerspectiveGraph:0};
-const boundaryBirth={y:1990,m:5,d:15,hh:23,mm:0};
+const boundaryBirth={y:1990,m:5,d:15,hh:23,mm:30};
 assert.throws(()=>analyzeUnifiedExplanation({birth:boundaryBirth,birthBasis:'verified-chart',policy:UNIFIED_EXPLANATION_VERSION}),e=>e.code==='day-boundary'||/23시/.test(e.message));
 const domains=['wealth','career','social','relationships','disposition','learning'];
 const target=(y,m,d)=>({y,m,d,hh:9,mm:17,timeBasis:'UTC+09:00'});
