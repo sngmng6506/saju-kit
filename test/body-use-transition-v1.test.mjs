@@ -99,6 +99,8 @@ test('body-use outcome preserves opposing clues and both body/use pressure with 
  assert.ok(kill.pressureIds.some(id=>f.pressures.some(q=>q.id===id&&q.targetActorId==='transit:seun:visible')));
  const rescue=food.recoveryCandidates.find(q=>q.pressureId===p.id&&q.helperIsUse);
  assert.ok(rescue);assert.equal(rescue.actualRecovery,null);assert.ok(rescue.requirements.some(q=>q.id==='body-capacity-sufficient'));
+ const alternative=kill.recoveryCandidates.find(q=>q.pressureId===p.id&&!q.helperIsUse&&q.helperRole==='output');
+ assert.ok(alternative);assert.ok(alternative.requirements.some(q=>q.id==='body-capacity-sufficient'));
  for(const scope of [n,f]){
   const pressureIds=new Set(scope.pressures.map(p=>p.id));assert.equal(pressureIds.size,scope.pressures.length);
   for(const v of scope.views)for(const c of v.candidates){

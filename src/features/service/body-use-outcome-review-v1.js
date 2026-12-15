@@ -93,11 +93,13 @@ function scopeReview(actors,pairs,views,force){
    const recovery=affected.flatMap(p=>p.paths.map(path=>{
     const targetRole=p.targetActorId===body.id?'body':'use';
     const helperIsUse=path.helperActorId===use.id,helperIsBody=path.helperActorId===body.id;
+    const helperRole=helperIsBody?null:v.useScenarios.flatMap(s=>s.candidates).find(c=>c.actorId===path.helperActorId)?.role;
+    if(!helperIsBody&&!helperRole)throw bad();
     const collateral=pressures.filter(q=>q.sourceActorId===path.helperActorId&&[body.id,use.id].includes(q.targetActorId)&&q.id!==p.id);
-    return {pressureId:p.id,pathId:path.id,targetRole,helperIsUse,helperIsBody,screen:path.screen,
+    return {pressureId:p.id,pathId:path.id,targetRole,helperIsUse,helperIsBody,helperRole,screen:path.screen,
      collateralPressureIds:collateral.map(q=>q.id),
      requirements:needs(['threat-effective','helper-action-sufficient','body-preserved','use-function-preserved','collateral-pressure-resolved',
-      ...(helperIsUse&&burden||helperIsBody?['body-capacity-sufficient']:[])]),actualRecovery:null};
+      ...(helperRole==='output'||helperRole==='wealth'||helperIsBody?['body-capacity-sufficient']:[])]),actualRecovery:null};
    }));
    const success=needs(['scenario-assumption-established',...native.requirements.map(q=>q.id),'body-preserved','use-purpose-achieved','no-decisive-unresolved-injury']);
    const failure=[
