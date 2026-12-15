@@ -42,3 +42,20 @@ test('generic permutation over palaces and contact types, no fixed birth or gend
  assert.ok(f.candidates.some(c=>c.ruleId==='palace-'+p+'-'+kind));assert.equal(f.cooccurrence.length,0);
  }
 });
+
+test('hoisted temporal packet retains hidden arrivals, joint routes and real pointers',()=>{
+ const a=fixture(),local=a.modules.unified.temporal.frames[0].packet.temporal;
+ local.knowledge.layers=[{layer:'daeun',arrivals:[{location:'hidden-stem',stem:'을',tenGod:'편재'}]}];
+ a.modules.bodyUseTransition.frames[0].arrivals=a.modules.bodyUseTransition.frames[0].arrivals.filter(x=>x.stem!=='을');
+ const baseline=projectLifeEventHypotheses(a).frames[0].candidates;
+ for(const destination of ['shared','natal']){
+  const b=JSON.parse(JSON.stringify(a)),u=b.modules.unified;
+  const value=u.temporal.frames[0].packet.temporal;delete u.temporal.frames[0].packet.temporal;
+  if(destination==='shared')u.temporal.shared={packet:{temporal:value}};
+  else{u.natal={packet:{temporal:value}};u.natalReferences={packet:['temporal']};}
+  const projected=projectLifeEventHypotheses(b).frames[0].candidates;
+  assert.deepEqual(projected.map(c=>c.id),baseline.map(c=>c.id));
+  assert.ok(projected.some(c=>c.ruleId==='relationship-role-contact'&&c.scope==='seun'));
+  for(const c of projected)assert.ok(c.evidencePointers.every(p=>resolve(b,p)!==undefined));
+ }
+});
