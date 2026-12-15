@@ -1,4 +1,5 @@
 import {SajuError} from '../../core/error.js';
+import {projectUnifiedBodyUseTransition} from './unified-body-use-transition-v1.js';
 export const UNIFIED_READING_PACKET_VERSION='unified-reading-packet-v1-preview';
 const bad=()=>new SajuError('unified-reading-packet-input','종합 해설의 명식·시점·근거 범위를 확인해 주세요.');
 const key=JSON.stringify,sorted=xs=>[...xs].sort(),sameSet=(a,b)=>key(sorted(a))===key(sorted(b));
@@ -10,7 +11,7 @@ const resolve=(o,path)=>path.reduce((v,k)=>v!=null&&Object.hasOwn(v,k)?v[k]:unde
 const instant=t=>t&&key([t.y,t.m,t.d,t.hh,t.mm,t.timeBasis]);
 // Only internal, same-request projections may be combined by the public session.
 // Exact physical occurrences, relation type and direction define a shared row.
-export function buildUnifiedReadingPacket(formation,candidateIndex,stem,cross){
+export function buildUnifiedReadingPacket(formation,candidateIndex,stem,cross,transition=null){
  const summary=formation.primaryEvidence.summary,active=summary.activeLayers;
  const restricted=formation.status==='restricted'||summary.state==='restricted';
  if(!Array.isArray(active)||!sameSet(active,candidateIndex.activeLayers)||!sameSet(summary.missingLayers,candidateIndex.missingLayers)||instant(summary.target)!==instant(candidateIndex.target)||summary.completeHour!==candidateIndex.completeHour)throw bad();
@@ -24,7 +25,7 @@ export function buildUnifiedReadingPacket(formation,candidateIndex,stem,cross){
    'Do not infer missing information, treat omission as absence, or infer causal effects from shared identity.'],
   limitations:['same-request-single-sampled-frame','exact-surface-relation-dedup-only','formation-route-identity-not-relation-identity','reference-validation-not-semantic-validation','no-automatic-useful-element-or-candidate-selection']};
  if(restricted){
-  if(stem||cross)throw bad();
+  if(stem||cross||transition)throw bad();
   return structuredClone({...base,observations:[],supplement:null,references:[],latentEvidence:null});
  }
  if(!stem?.primaryEvidence||!cross?.natal||stem.completeHour!==summary.completeHour||cross.completeHour!==summary.completeHour)throw bad();
@@ -100,6 +101,13 @@ export function buildUnifiedReadingPacket(formation,candidateIndex,stem,cross){
  const refs=[];
  const addRef=(kind,path,value)=>{if(value!==null&&value!==undefined&&(!Array.isArray(value)||value.length))refs.push({id:'S'+(refs.length+1),kind,path});};
  const observations=[...rows.values()];
+ if(transition){
+  supplement.conditional.bodyUseTransition=projectUnifiedBodyUseTransition(transition,stem,summary,observations);
+  // Candidate rows now retain the same relative labels plus their
+  // role and conditions. Do not repeat the legacy two relation lists.
+  delete supplement.conditional.relativeStemViews;delete supplement.conditional.arrivalViews;
+  base.instructions.push('Body-use transition views are conditional relative perspectives only. Their clues, screens and remedy paths do not establish strength, useful element, success, injury or effective recovery. Canonical formation judgments remain unchanged.');
+ }
  observations.forEach((r,i)=>addRef(r.scope==='natal'?'structural':'temporal',['observations',i],r));
  for(const [k,v] of Object.entries(supplement.structural))addRef('structural',['supplement','structural',k],v);
  for(const [k,v] of Object.entries(supplement.conditional))addRef('conditional',['supplement','conditional',k],v);

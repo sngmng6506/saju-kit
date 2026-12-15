@@ -251,3 +251,5 @@ export {CROSS_SCHOOL_READING_EVIDENCE_VERSION,projectCrossSchoolReadingEvidence}
 
 export {UNIFIED_READING_SESSION_VERSION,createUnifiedReadingSession} from '../features/service/unified-reading-session-v1.js';
 export {UNIFIED_READING_PACKET_VERSION} from '../features/service/unified-reading-packet-v1.js';
+
+export {BODY_USE_TRANSITION_VERSION,analyzeBodyUseTransition} from '../features/service/body-use-transition-v1.js';
