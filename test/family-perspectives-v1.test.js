@@ -149,3 +149,40 @@ test('known mu-o chart retains differing spouse palace and month evidence withou
  const restricted=analyzeComprehensiveChart({...base,birthBasis:'provisional-chart'}).modules.familyPerspectives;
  assert.equal(restricted.conditionalReview,null);
 });
+
+test('balanced context preserves native envelope and covers all domains using resolvable evidence',()=>{
+ const args={...base,includeBodyUseTransition:true,targets:[target]};
+ const legacy=analyzeComprehensiveChart(args);
+ const result=analyzeComprehensiveChart({...args,includeInterpretationContext:true});
+ const ctx=result.modules.interpretationContext;
+ assert.equal(ctx.version,'balanced-interpretation-context-v1-preview');
+ assert.equal(ctx.domainCoverage.length,12);
+ assert.equal(ctx.actualOutcome,null);
+ assert.equal(ctx.selectionAuthority,false);
+ const {interpretationContext:ignored,...modules}=result.modules;
+ assert.deepEqual(modules,legacy.modules);
+ const map=new Map(ctx.references.map(x=>[x.id,x]));
+ assert.equal(new Set(ctx.references.map(x=>x.pointer)).size,ctx.references.length);
+ for(const x of ctx.references){
+  const v=x.pointer.slice(1).split('/').map(k=>k.replaceAll('~1','/').replaceAll('~0','~')).reduce((o,k)=>o[k],result);
+  assert.notEqual(v,null);assert.notEqual(v,undefined);
+  assert.equal(x.independentEvidence,false);
+ }
+ for(const d of ctx.domainCoverage)for(const id of [...d.evidenceIds,...d.contextIds])assert.ok(map.has(id));
+ assert.deepEqual(new Set(ctx.interpretationPriority.sections.flatMap(s=>s.domainIds)),new Set(ctx.domainCoverage.map(d=>d.id)));
+ for(const x of ctx.sharedMethodContexts)assert.equal(x.kind,'shared-element-context-not-agreement');
+ for(const x of [...ctx.crossMethodAgreement,...ctx.crossMethodConflict,...ctx.sharedMethodContexts])for(const id of x.evidenceIds)assert.ok(map.has(id));
+ assert.ok(ctx.evidenceAggregation.methods.find(m=>m.id==='family').evidenceIds.length);
+ assert.ok(ctx.evidenceAggregation.methods.find(m=>m.id==='body-use').evidenceIds.length);
+ assert.throws(()=>analyzeComprehensiveChart({...base,includeInterpretationContext:'yes'}));
+});
+test('balanced context distinguishes missing, partial and restricted scope',()=>{
+ const partial=analyzeComprehensiveChart({...base,birth:{y:1983,m:11,d:26},gender:'남',kinshipConvention:'classical-male-chart',includeInterpretationContext:true}).modules.interpretationContext;
+ assert.equal(partial.status,'partial');
+ assert.equal(partial.domainCoverage.find(x=>x.id==='temporal').reason?.startsWith('no-requested-temporal-frames'),true);
+ assert.equal(partial.crossMethodAgreement.length,0);
+ const restricted=analyzeComprehensiveChart({...base,birthBasis:'provisional-chart',includeInterpretationContext:true}).modules.interpretationContext;
+ assert.equal(restricted.status,'restricted');
+ assert.ok(restricted.domainCoverage.every(d=>d.status==='restricted'&&!d.evidenceIds.length));
+ assert.ok(restricted.references.every(x=>['observation','limitation'].includes(x.kind)));
+});
