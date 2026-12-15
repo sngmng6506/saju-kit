@@ -137,6 +137,13 @@ test('known mu-o chart retains differing spouse palace and month evidence withou
  assert.equal(ref.context.observations.monthPrincipalSupport,true);
  assert.equal(ref.context.observations.otherPalaceSubstantialRoot,true);
  assert.equal(ref.context.observations.ownPalaceSubstantialRoot,null);
+ assert.equal(ref.context.observations.ownPalaceLiteralSubstantialRoot,false);
+ assert.equal(ref.context.observations.seasonSupport,true);
+ const pressure=r.pressures.find(p=>p.id==='visible:year>hidden:day:정');
+ assert.ok(pressure.paths.some(p=>p.kind==='mediation'&&p.helperActorId==='hidden:month:갑'));
+ const parent=r.pressures.find(p=>p.id==='hidden:year:임>hidden:day:정');
+ assert.equal(parent.combinationCandidate.associatedElement,'wood');
+ assert.equal(parent.combinationCandidate.transformationConfirmed,null);
  assert.equal(ref.actualState,null);
  assert.ok(r.bodyReviews.every(x=>x.actualStrength===null&&x.selectedUse===null));
  const restricted=analyzeComprehensiveChart({...base,birthBasis:'provisional-chart'}).modules.familyPerspectives;
