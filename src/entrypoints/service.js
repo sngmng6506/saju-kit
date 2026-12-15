@@ -248,3 +248,6 @@ export {STEM_READING_EVIDENCE_VERSION,analyzeStemReadingEvidence} from '../featu
 export {FORMATION_READING_EVIDENCE_VERSION,projectFormationReadingEvidence} from '../features/service/formation-reading-evidence-v1.js';
 
 export {CROSS_SCHOOL_READING_EVIDENCE_VERSION,projectCrossSchoolReadingEvidence} from '../features/service/cross-school-reading-evidence-v1.js';
+
+export {UNIFIED_READING_SESSION_VERSION,createUnifiedReadingSession} from '../features/service/unified-reading-session-v1.js';
+export {UNIFIED_READING_PACKET_VERSION} from '../features/service/unified-reading-packet-v1.js';
