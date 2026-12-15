@@ -60,8 +60,8 @@ test('2000-01-01 정오는 기묘년 병자월 무오일이다', () => {
 });
 
 test('현대 한국 표준시의 시주 경계와 일간별 시간 천간을 계산한다', () => {
-  // 2000-01-01은 무오일이다: 00시 임자, 01시 계축, 03시 갑인, 21시 계해.
-  const expected = [[0, '임자'], [1, '계축'], [2, '계축'], [3, '갑인'], [21, '계해'], [22, '계해']];
+  // 2000-01-01 무오일, 한국 고정 30분 보정 후 시주 경계.
+  const expected = [[0, '임자'], [1, '임자'], [2, '계축'], [3, '계축'], [21, '임술'], [22, '계해'], [23, '계해']];
   for (const [hh, text] of expected) {
     assert.equal(getSaju({ y: 2000, m: 1, d: 1, hh, mm: 0 }).pillars.hour.text, text, String(hh));
   }
@@ -89,8 +89,19 @@ test('시각이 없는 절입일은 연주를 추측하지 않는다', () => {
   assert.throws(() => getSaju({ y: 2000, m: 2, d: 4 }), (error) => error.code === 'time-required');
 });
 
-test('23시는 일주 경계를 정하기 전에 거부한다', () => {
-  assert.throws(() => getSaju({ y: 2000, m: 1, d: 2, hh: 23, mm: 0 }), (error) => error.code === 'day-boundary');
+test('한국 시주는 30분 보정하고 자시 귀속 및 절기 기준은 유지한다', () => {
+  const birth={y:2000,m:1,d:1};
+  for(const [hh,mm,text] of [[0,0,'임자'],[0,29,'임자'],[1,29,'임자'],[1,30,'계축'],[3,29,'계축'],[3,30,'갑인'],[21,29,'임술'],[21,30,'계해'],[23,0,'계해'],[23,29,'계해']]){
+    const result=getSaju({...birth,hh,mm});
+    assert.equal(result.pillars.day.text,'무오');
+    assert.equal(result.pillars.hour.text,text);
+    assert.deepEqual(result.solar,birth);
+  }
+  assert.throws(()=>getSaju({...birth,hh:23,mm:30}),{code:'day-boundary'});
+  assert.equal(getSaju({...birth,hh:1,mm:0,timezone:'Asia/Tokyo'}).pillars.hour.text,'계축');
+  assert.throws(()=>getSaju({...birth,hh:23,mm:0,timezone:'Asia/Tokyo'}),{code:'day-boundary'});
+  const late={...birth,hh:23,mm:0},saju=getSaju(late);
+  assert.equal(getDaeun({saju,birth:late,gender:'남'}).pillars.length,10);
 });
 
 test('서머타임 절입 시각은 법정시와 협정세계시+9가 갈리면 거부한다', () => {
