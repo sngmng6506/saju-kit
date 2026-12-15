@@ -16,7 +16,7 @@ test('invalid requests reject early and calendar errors remain explicit',()=>{
  for(const modules of [[],['natal','natal'],['unknown-module'],['__proto__'],Array(1),'natal'])assert.throws(()=>analyzeSaju({birth,modules}),{code:'analysis-modules'});
  assert.throws(()=>analyzeSaju({birth,modules:['strength']}),{code:'strength-birth-basis'});
  assert.throws(()=>analyzeSaju({birth,policy:'unknown'}),{code:'analysis-policy'});
- assert.throws(()=>analyzeSaju({birth:{...birth,hh:23}}),{code:'day-boundary'});
+ assert.throws(()=>analyzeSaju({birth:{...birth,hh:23,mm:30}}),{code:'day-boundary'});
  assert.throws(()=>analyzeSaju({birth,birthBasis:basis,modules:['transit'],gender:'남',transit:{fromYear:2026,toYear:2025}}),{code:'year-range'});
  assert.throws(()=>analyzeSaju({birth,birthBasis:basis,modules:['transit'],transit:{fromYear:2026,toYear:2026}}),{code:'gender'});
 });
