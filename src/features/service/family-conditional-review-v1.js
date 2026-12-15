@@ -42,21 +42,26 @@ function stageCells(stem,pillars,complete){
  const element=stemInfo(stem).element;
  return positions.map(position=>{
   const p=pillars[position];
-  if(!p)return {position,available:false,stage:null,principalRelation:null,roots:[],substantialRootObserved:null,clashSignals:[]};
+  if(!p)return {position,available:false,stage:null,principalRelation:null,roots:[],literalSubstantialRootObserved:null,substantialRootObserved:null,clashSignals:[]};
   const clashSignals=positions.filter(q=>q!==position&&pillars[q]).flatMap(q=>branchRelationsV2(p.branch,pillars[q].branch).filter(s=>s.type==='branch.clash').map(s=>({position:q,type:s.type,members:s.members})));
   const hidden=getHiddenStems(p.branch);
   const principal=hidden.find(h=>h.role==='principal');
   const roots=hidden.filter(h=>stemInfo(h.stem).element===element).map(h=>({actorId:'hidden:'+position+':'+h.stem,match:h.stem===stem?'exact-stem':'same-element',role:h.role,clashExposed:clashSignals.length>0,actualAccess:null}));
   return {position,available:true,stage:lifeStage(stem,p.branch),principalRelation:principal?elementRelation(stemInfo(principal.stem).element,element):null,
-   roots,substantialRootObserved:observed(roots.filter(h=>h.role!=='residual'&&!h.clashExposed),complete),clashSignals};
+   roots,literalSubstantialRootObserved:roots.some(h=>h.role!=='residual'),substantialRootObserved:observed(roots.filter(h=>h.role!=='residual'&&!h.clashExposed),complete),clashSignals};
  });
 }
 function context(stem,palacePosition,pillars,complete){
  const cells=stageCells(stem,pillars,complete),own=cells.find(c=>c.position===palacePosition)??null,month=cells.find(c=>c.position==='month');
+ const monthBranch=pillars.month?.branch;
+ const seasonElement=monthBranch?(['인','묘','진'].includes(monthBranch)?'wood':['사','오','미'].includes(monthBranch)?'fire':['신','유','술'].includes(monthBranch)?'metal':'water'):null;
+ const seasonRelation=seasonElement?elementRelation(seasonElement,stemInfo(stem).element):null;
  const other=cells.filter(c=>c!==own),substantial=cells.filter(c=>c.roots.some(h=>h.role!=='residual'&&!h.clashExposed));
- return {stem,palacePosition,palace:own,positions:cells,
+ return {stem,palacePosition,palace:own,positions:cells,seasonElement,seasonRelation,
   observations:{
    ownPalaceSubstantialRoot:own?.substantialRootObserved??null,
+   ownPalaceLiteralSubstantialRoot:own?.literalSubstantialRootObserved??null,
+   seasonSupport:seasonRelation?supporting(seasonRelation):null,
    otherPalaceSubstantialRoot:observed(other.filter(c=>c.substantialRootObserved===true),complete),
    anySubstantialRoot:observed(substantial,complete),
    monthPrincipalSupport:month?.principalRelation?supporting(month.principalRelation):null,
@@ -98,6 +103,8 @@ function pathRegistry(actors,edges,contexts,complete){
    const first=get(source,h,'generate'),second=get(h,target,'generate');if(first&&second)add('mediation',[first,second]);
   }
   return {id:t.id,sourceActorId:t.from,targetActorId:t.to,screen:t.screen,blockers:t.blockers,
+   combinationCandidate:stemCombination(source.stem,target.stem),
+   competingCombinationActorIds:actors.filter(a=>slot(a)!==slot(source)&&slot(a)!==slot(target)&&(stemCombination(a.stem,source.stem)||stemCombination(a.stem,target.stem))).map(a=>a.id),
    sourceRootObserved:contexts.get(t.from)?.observations.anySubstantialRoot??null,
    targetRootObserved:contexts.get(t.to)?.observations.anySubstantialRoot??null,
    paths,actualInjury:null,actualRecovery:null};
@@ -136,8 +143,9 @@ export function projectFamilyConditionalReview({actors,edges,refs,bodies,pillars
  const roleReviews=refs.map(ref=>{
   const c=context(ref.stem,ref.palacePosition,pillars,completeHour),o=c.observations;
   return {referenceId:ref.id,role:ref.role,priority:ref.priority,actorIds:ref.actorIds,context:c,
-   clues:[condition('rooted-outside-own-palace',[req('own-palace-root-not-observed',o.ownPalaceSubstantialRoot===null?null:!o.ownPalaceSubstantialRoot),req('other-palace-root-observed',o.otherPalaceSubstantialRoot)],completeHour),
-    condition('month-and-root-support',[req('month-principal-support',o.monthPrincipalSupport),req('root-observed',o.anySubstantialRoot)],completeHour)],
+   clues:[condition('rooted-outside-own-palace',[req('own-palace-literal-root-not-observed',o.ownPalaceLiteralSubstantialRoot===null?null:!o.ownPalaceLiteralSubstantialRoot),req('other-palace-root-observed',o.otherPalaceSubstantialRoot)],completeHour),
+    condition('month-and-root-support',[req('month-principal-support',o.monthPrincipalSupport),req('root-observed',o.anySubstantialRoot)],completeHour),
+    condition('season-and-root-support',[req('season-support',o.seasonSupport),req('root-observed',o.anySubstantialRoot)],completeHour)],
    bodyReviewIds:ref.actorIds.filter(id=>bodies.some(a=>a.id===id)),
    pressureIds:pressures.filter(p=>ref.actorIds.includes(p.targetActorId)).map(p=>p.id),actualState:null,selectedUse:null};
  });
