@@ -62,7 +62,7 @@ test('hoisted temporal packet retains hidden arrivals, joint routes and real poi
 
 test('classical principle provenance is separate from modern event claims',()=>{
  const a=projectLifeEventHypotheses(fixture()),ids=new Set(a.sources.map(s=>s.id));
- assert.equal(ids.size,4);
+ assert.equal(ids.size,5);
  for(const c of a.frames[0].candidates){
   assert.ok(c.sourceReview.sourceIds.length>0);
   assert.ok(c.sourceReview.sourceIds.every(x=>ids.has(x)));
@@ -96,4 +96,43 @@ test('unmapped native rules remain review-only and unavailable scope is not a ne
  assert.ok(!f.candidates.some(c=>c.ruleId.includes('unmapped')));
  delete a.modules.unified.temporal.frames[0].packet.temporal;
  assert.equal(projectLifeEventHypotheses(a).frames[0].mechanismReview.status,'unavailable');
+});
+
+const horseFixture=()=>{
+ const a=fixture(),k=a.modules.unified.temporal.frames[0].packet.temporal.knowledge;
+ const rule=(basis)=>({id:'yeokma',basisPosition:basis,basisField:'branch',basisValue:'축',matchField:'branch',targets:['해'],key:'horse-'+basis});
+ a.modules.cycles={modules:{shinsal:{rules:[rule('year'),rule('day')],observations:[]}}};
+ k.layers=[{layer:'daeun',pillar:'계묘'},{layer:'seun',pillar:'신해'},{layer:'wolun',pillar:'무오'}];
+ return a;
+};
+test('horse arrivals deduplicate basis hits; same-layer role and palace restrict purposes',()=>{
+ const a=horseFixture(),f=projectLifeEventHypotheses(a).frames[0],m=f.movementReview;
+ assert.equal(m.status,'diagnostic');assert.equal(m.hits.length,1);
+ assert.deepEqual(m.hits[0].bases,['year','day']);assert.equal(m.hits[0].witnesses.length,2);
+ assert.equal(m.hits[0].actualMovement,null);
+ assert.deepEqual(m.hits[0].purposeCandidates.map(x=>x.purpose),['career']);
+ assert.ok(f.candidates.some(c=>c.ruleId==='movement-purpose-career'&&c.scope==='seun'));
+ assert.ok(!f.candidates.some(c=>c.ruleId==='movement-purpose-residence'));
+ for(const h of m.hits){for(const p of h.evidencePointers)assert.ok(resolve(a,p)!==undefined);for(const c of h.purposeCandidates)for(const p of [...c.evidencePointers,...c.mechanismPointers])assert.ok(resolve(a,p)!==undefined);}
+});
+test('natal horse activation requires exact observed palace and matching rule',()=>{
+ const a=horseFixture(),k=a.modules.unified.temporal.frames[0].packet.temporal.knowledge;
+ k.layers[1].pillar='정사';
+ a.modules.cycles.modules.shinsal.observations=[{id:'yeokma',ruleKey:'horse-year',basis:{position:'year'},target:{position:'day',field:'branch',value:'해'}}];
+ const f=projectLifeEventHypotheses(a).frames[0];
+ assert.equal(f.movementReview.hits.length,1);assert.equal(f.movementReview.hits[0].mode,'natal-horse-clash');
+ assert.equal(f.movementReview.hits[0].palace,'day');
+ assert.equal(f.movementReview.hits[0].purposeCandidates.length,0);
+ a.modules.cycles.modules.shinsal.observations[0].ruleKey='wrong';
+ assert.equal(projectLifeEventHypotheses(a).frames[0].movementReview.hits.length,0);
+});
+test('horse arrival alone has no specific purpose; unavailable and finer scope are distinct',()=>{
+ const a=horseFixture(),frame=a.modules.bodyUseTransition.frames[0],k=a.modules.unified.temporal.frames[0].packet.temporal.knowledge;
+ frame.relations=[];k.layers[1].pillar='정미';k.layers[2].pillar='신해';
+ const f=projectLifeEventHypotheses(a).frames[0];assert.equal(f.movementReview.hits.length,1);
+ assert.equal(f.movementReview.hits[0].layer,'wolun');assert.equal(f.movementReview.hits[0].purposeCandidates.length,0);
+ assert.ok(f.candidates.filter(c=>c.ruleId.startsWith('movement-')).every(c=>c.scope==='wolun'));
+ assert.equal(f.movementReview.actualDestination,null);
+ delete a.modules.cycles;
+ assert.equal(projectLifeEventHypotheses(a).frames[0].movementReview.status,'unavailable');
 });
