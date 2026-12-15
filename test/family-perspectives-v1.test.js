@@ -2,6 +2,7 @@ import test from 'node:test';
 import {tenGodForStem} from '../src/core/natal.js';
 import {lifeStage} from '../src/core/root-dynamics.js';
 import {stemInfo,elementRelation} from '../src/core/elements.js';
+import {projectInterpretationContext} from '../src/features/service/interpretation-context-v1.js';
 import assert from 'node:assert/strict';
 import {analyzeComprehensiveChart,COMPREHENSIVE_CHART_VERSION} from '../src/features/service/comprehensive-chart-v1.js';
 const birth={y:2000,m:6,d:15,hh:8,mm:30,calendar:'solar',timezone:'Asia/Seoul'};
@@ -185,4 +186,20 @@ test('balanced context distinguishes missing, partial and restricted scope',()=>
  assert.equal(restricted.status,'restricted');
  assert.ok(restricted.domainCoverage.every(d=>d.status==='restricted'&&!d.evidenceIds.length));
  assert.ok(restricted.references.every(x=>['observation','limitation'].includes(x.kind)));
+});
+
+test('editorial priority is invariant to family volume and retains adverse route closure',()=>{
+ const envelope={status:'diagnostic',birthBasis:'verified-chart',completeHour:true,limitations:[],moduleStatuses:{unified:'diagnostic'},modules:{
+  unified:{chart:{pillars:{},structure:{}},natal:{packet:{judgment:{},routes:[{id:'a',candidateId:'c',kind:'support'},{id:'b',candidateId:'c',kind:'damage'}],conditions:[{routeId:'b'}],recoveryLinks:[{threatId:'b',recoveryId:'a'}],methodReview:{scope:'ordinary-context',strengthComparison:{balanceDirection:'weak',patternDirection:'strong',state:'conflicting'},scenarios:[{candidateId:'c',assumedDirection:'weak',elements:[{element:'wood',contexts:[{method:'balance'},{method:'climate'}],patternSupportRouteIds:['a'],patternAdverseRouteIds:['b'],reviewRequired:true}]}]}},domainContext:{candidates:[{candidateId:'c',routes:[{routeId:'a',domains:['wealth']}]}]}}},cycles:{modules:{}},classicalPatterns:{patterns:[]}}};
+ const original=structuredClone(envelope);
+ const a=projectInterpretationContext(envelope);
+ assert.deepEqual(envelope,original);
+ const b=projectInterpretationContext({...envelope,modules:{...envelope.modules,familyPerspectives:{rolePalaceReferences:Array.from({length:300},(_,i)=>({id:i})),conditionalReview:{roleReviews:[{}],pressures:[{}],bodyReviews:[{}]}}}});
+ assert.deepEqual(a.interpretationPriority.sections,b.interpretationPriority.sections);
+ assert.equal(a.crossMethodAgreement.length,0);
+ assert.equal(a.sharedMethodContexts.length,1);
+ assert.ok(a.crossMethodConflict.some(x=>x.kind==='different-reported-direction'));
+ const paths=a.domainCoverage.find(d=>d.id==='wealth').evidenceIds.map(id=>a.references.find(x=>x.id===id).pointer);
+ assert.ok(paths.includes('/modules/unified/natal/packet/routes/1'));
+ assert.ok(paths.includes('/modules/unified/natal/packet/recoveryLinks/0'));
 });
