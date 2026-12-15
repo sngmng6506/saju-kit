@@ -140,7 +140,7 @@ function pillarsAt(y, m, d, hh, mm) {
   return { year, month, day };
 }
 
-// 시주: 표준시 자정부터 2시간 단위, 23시 자시의 일주 귀속은 정책 미확정.
+// 시주 계산의 간지 함수: 보정된 시각의 시간대(0~22)를 받는다. 자시는 0으로 표현한다.
 export function hourPillar(dayStem, hour) {
   const dayStemIndex = STEMS.indexOf(dayStem);
   if (dayStemIndex < 0 || !Number.isInteger(hour) || hour < 0 || hour > 22) {
@@ -176,8 +176,11 @@ function resolveClock(y, m, d, hh, mm, timezone) {
     }
     return pillarsAt(y, m, d, 12, 0);
   }
-  if (hh === 23) {
-    throw new SajuError('day-boundary', '23시는 일주 경계를 정하기 전에 계산하지 않습니다.');
+  // Korean UTC+09:00 births use a fixed -30 minute hour-branch convention.
+  // Keep the existing unresolved late-rat day attribution, now from 23:30.
+  const correctedKorea = timezone === 'Asia/Seoul' && offsetAt(y, m, d, hh) === 540;
+  if (hh === 23 && (!correctedKorea || mm >= 30)) {
+    throw new SajuError('day-boundary', '자시의 일주 경계를 정하기 전에 계산하지 않습니다.');
   }
   const offset = offsetAt(y, m, d, hh);
   if (offset !== 540) {
@@ -237,7 +240,13 @@ export function getSaju({
   const pillars = resolveClock(solar.y, solar.m, solar.d, hh, mm, timezone);
   // 비표준 법정시에서는 시주를 임의로 보정하지 않는다.
   const supportedHour = hh != null && (timezone === 'Asia/Tokyo' || koreaOffsetMin(solar.y, solar.m, solar.d, hh) === 540);
-  const hour = supportedHour ? hourPillar(pillars.day.stem, hh) : null;
+  // Only the hour branch is corrected. Civil birth date, the actual solar-term
+  // instant and elapsed minutes for daeun are not shifted. 00:00–00:29 stays
+  // the civil date's early-rat hour; no new day-boundary policy is introduced.
+  const hourClock = supportedHour && timezone === 'Asia/Seoul'
+    ? mod(hh * 60 + mm - 30, 1440) : hh * 60 + mm;
+  const correctedHour = Math.floor(hourClock / 60);
+  const hour = supportedHour ? hourPillar(pillars.day.stem, correctedHour === 23 ? 0 : correctedHour) : null;
   return {
     pillars: { ...pillars, hour },
     solar,
