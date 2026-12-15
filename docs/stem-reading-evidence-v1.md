@@ -111,3 +111,9 @@ node research/semantic-interpretation/unified-reading-audit.mjs --deep=12
 `pressures`는 체뿐 아니라 용 후보를 향한 모든 직접 극 관계를 한 번씩 기록하며 구응 후보를 정확한 투간 발생 ID의 제어 또는 생→생 경로로 연결한다. 위협 edge는 구응의 action edge가 아니다. action screen은 원국 및 행운 정책을 구별하고 완전 범위가 아닐 때 unresolved로 유지한다. 경로가 없다는 것은 선택 투간 범위에서의 미관측이다. 구응 후보가 체/용을 추가로 극하는 관계도 참조하며 위협을 삭제하지 않는다.
 
 `conditionalOutcome`은 성공에 필요한 가정/용의 효과/체 보존/목적 달성 및 실패의 목적 불일치·감당 부족·결정적 손상(충분한 구응 없음)의 명시적 조건을 반환한다. 구응은 위협의 실효성, 충분한 도움, 체와 용의 보존 및 부수 손상 해소를 요구한다. 선택 용인지 제3의 보조 성분인지와 관계없이 보조 성분이 체의 발설/재 제어 역할이거나 체 자신이 구응을 담당하면 체의 감당 능력 조건을 추가한다. 성공/실패를 서로의 단순 부정으로 처리하지 않는다. 실제 용의 적절성·성패·구응은 null이다. 이는 격국 성패구응과 다른 편집상 체용 가설 계약이며 독립 문헌 등급 및 판본 대조가 추가되지 않았다.
+
+### 종합 해설 세션 연결
+
+`createUnifiedReadingSession(...).prepare({..., includeBodyUseTransition:true})`에서 명시적으로 활성화한다. 기본값 false 및 기존 응답 계약을 유지한다. 같은 요청의 이미 선택된 stem-reading 결과를 재사용하며, 출생·시점·운층·투간 발생 ID가 일치하지 않으면 실패한다. 원국/프레임의 체용 후보, 상대 십성, 세력 관측 축, 구조적 단서, 성패·구응 필요 조건을 `supplement.conditional.bodyUseTransition`에 제공한다. 모든 직접 관계 및 극제·구응의 action 참조는 기존 `OBS#`에 연결한다. 별도의 물리적 관측을 만들지 않으며 기존 relativeStemViews/arrivalViews 목록은 활성화할 때만 대체한다. 고전 체용 맥락과 원래 격국 typed statement 계약은 보존한다. 선택하지 않은 운, 미투간 후보, 실제 용 선정 또는 강약·격국의 재판정은 제공하지 않는다.
+
+이 필드는 오직 conditional S 참조를 받으며 structural/temporal claim에 승격할 수 없다. 기존 validator는 참조 종류/형식만 검사하므로 문장 자체의 의미 또는 사실성까지 검증하는 것은 아니다. 실제 성패와 구응, 충분성은 계속 미확정이다. 선택 운층만 계산하므로 전체 행운의 완전성은 packet.scope.missingLayers를 별도로 확인한다.

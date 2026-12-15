@@ -16,7 +16,7 @@ function fixture(){
  frames:[{target,layers:[{id:'seun',pillar:p('정','미')}],primaryEvidence:{edges:[{id:'e',from:'transit:seun:stem',to:'day:stem',kind:'control',refs:[]}],contacts:[{id:'c',kind:'branch.clash',slots:['day','seun'],refs:[]}]},structuralEvidence:{branchGroups:[]},conditionalEvidence:{records:[{edgeRefs:[{scope:'natal',id:'n'},{scope:'temporal',id:'e'}]},{contactId:'c'}]},latentEvidence:null,coverage:{}}]};
  return {formation,index,stem,cross};
 }
-const build=x=>buildUnifiedReadingPacket(x.formation,x.index,x.stem,x.cross);
+const build=x=>buildUnifiedReadingPacket(x.formation,x.index,x.stem,x.cross,x.transition??null);
 test('same occurrence and direction deduplicate across projections; native contract preserved',()=>{
  const x=fixture(),r=build(x);
  assert.equal(r.observations.length,4);
@@ -66,8 +66,35 @@ test('native engine session: selected candidate, fixed target, reference closure
  const contract=packet.formation.statementContract;
  const answer={formation:{summary:contract.summary,limitationsAcknowledged:true,statements:contract.facts.filter(f=>f.required).map(f=>({id:f.id,assertion:f.assertion}))},supplementalClaims:[],limitationsAcknowledged:true};
  assert.equal(r.validate(answer).valid,true);
+ const opt=session.prepare({...scope,candidateId:c.candidateId,includeBodyUseTransition:true});
+ assert.deepEqual(opt.packet.formation,packet.formation);assert.deepEqual(opt.packet.observations,packet.observations);
+ assert.ok(opt.packet.supplement.conditional.bodyUseTransition.frame.review.views.length===4);
+ assert.equal(opt.validate(answer).valid,true);
  assert.equal(r.validate({...answer,formation:{...answer.formation,statements:[]}}).valid,false);
  packet.references.length=0;
  assert.equal(r.validate(answer).valid,true);
  assert.throws(()=>session.prepare({...scope,candidateId:c.candidateId,selection:{mangpai:{workIds:['x']}}}));
+});
+
+test('opt-in body-use projection uses common observation and conditional reference without altering formation',()=>{
+ const x=fixture(),a={id:day,stem:'신',element:'metal'},b={id:month,stem:'임',element:'water'};
+ x.formation.primaryEvidence.summary.activeLayers=[];x.index.activeLayers=[];x.stem.frames=[];x.cross.frames=[];
+ x.stem.referencePositions=['day'];x.stem.primaryEvidence.actors=[a,b];
+ const rid=JSON.stringify([day,month].sort()),role={actorId:month,relationId:rid,role:'output',relativeTenGod:'상관'};
+ const raw={position:'day',available:true,body:{actorId:day},roles:[role],arrivalRoles:[],useScenarios:[{id:'capacity',assumption:'capacity',candidates:[role]}]};
+ const cmp={relation:'mixed-evidence',leftOnly:[],rightOnly:[],unknown:[],sharedRootPositions:[],forceComparison:null};
+ const c={id:'c',scenarioId:'capacity',useActorId:month,role:'output',relationId:rid,clues:[{id:'test',state:'supported',predicates:[{id:'pair',value:true,refs:[{owner:'physical-relation',id:rid,field:'relation'}]}],actualState:null}],pressureIds:[],recoveryCandidates:[],conditionalOutcome:{actualState:null}};
+ x.transition={version:'body-use-transition-v1-preview',completeHour:true,referencePositions:['day'],natal:{actors:[a,b],relations:[{id:rid,participantIds:[day,month],relation:{kind:'generate',from:day,to:month}}],views:[raw]},frames:[],limitations:[],
+ forceReview:{limitations:[],natal:{evidence:{completeScope:true,profilePolicy:'test',profiles:Object.fromEntries([a,b].map(v=>[v.id,{occurrenceId:v.id,axes:{},rootPositions:[],rootClashExposed:[]}])) ,relations:[{relationId:rid,screen:'requires-review',blockers:[],relative:cmp}]}},frames:[]},
+ outcomeReview:{limitations:[],sourcePolicy:{},natal:{pressures:[],metalEarthActorIds:[day],visibleMetalEarthAbsence:false,views:[{position:'day',available:true,bodyActorId:day,candidates:[c]}]},frames:[]}};
+ const original=buildUnifiedReadingPacket(x.formation,x.index,x.stem,x.cross),r=build(x),v=r.supplement.conditional.bodyUseTransition.natal.views[0].candidates[0];
+ assert.deepEqual(r.formation,original.formation);assert.deepEqual(r.observations,original.observations);
+ assert.equal(v.observationId,r.observations.find(o=>o.kind==='generate').id);
+ assert.equal(v.clues[0].predicates[0].refs[0].id,v.observationId);
+ assert.equal(v.relativeTenGod,'상관');assert.equal(r.supplement.conditional.relativeStemViews,undefined);
+ const ref=r.references.find(q=>q.path.at(-1)==='bodyUseTransition');assert.equal(ref.kind,'conditional');
+ const response={formation:'correct',supplementalClaims:[{kind:'structural',text:'test',evidenceIds:[ref.id]}],limitationsAcknowledged:true};
+ assert.equal(validateUnifiedReadingResponse(r,response,()=>({valid:true})).valid,false);
+ response.supplementalClaims[0].kind='conditional';assert.equal(validateUnifiedReadingResponse(r,response,()=>({valid:true})).valid,true);
+ x.transition.natal.relations[0].relation.from=month;x.transition.natal.relations[0].relation.to=day;assert.throws(()=>build(x));
 });

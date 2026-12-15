@@ -129,6 +129,10 @@ export function projectBodyUseTransition(reading){
 export function analyzeBodyUseTransition(input){
  if(!input||typeof input!=='object'||Array.isArray(input)||input.policy!==BODY_USE_TRANSITION_VERSION||Object.keys(input).some(k=>!keys.includes(k)))throw bad();
  const reading=analyzeStemReadingEvidence({...input,policy:STEM_READING_EVIDENCE_VERSION,includeConditional:false,includeLatent:false});
+ return reviewBodyUseTransition(reading);
+}
+// Internal: reuse the already scoped native reading in the unified session.
+export function reviewBodyUseTransition(reading){
  const transition=projectBodyUseTransition(reading);
  if(transition.status==='restricted')return {...transition,forceReview:null,outcomeReview:null};
  const force=analyzeStemForceEvidence({saju:{pillars:reading.primaryEvidence.pillars}});
