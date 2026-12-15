@@ -31,9 +31,9 @@ export function projectUnifiedBodyUseTransition(transition,stem,summary,observat
   const resultViews=outcome.views.map(v=>{
    const raw=views.find(x=>x.position===v.position);
    if(!raw||raw.available!==v.available)throw bad();
-   if(!v.available)return {position:v.position,available:false,bodyActorId:null,candidates:[],actualSuccess:null};
+   if(!v.available)return {position:v.position,available:false,bodyActorId:null,lifeStages:null,candidates:[],actualSuccess:null};
    if(!byId.has(v.bodyActorId)||raw.body.actorId!==v.bodyActorId)throw bad();
-   return {position:v.position,available:true,bodyActorId:v.bodyActorId,candidates:v.candidates.map(c=>{
+   return {position:v.position,available:true,bodyActorId:v.bodyActorId,lifeStages:raw.lifeStages,candidates:v.candidates.map(c=>{
     if(!byId.has(c.useActorId))throw bad();
     const scenario=raw.useScenarios.find(s=>s.id===c.scenarioId),source=scenario?.candidates.find(x=>x.actorId===c.useActorId);
     if(!source||source.relationId!==c.relationId||source.role!==c.role)throw bad();
