@@ -17,6 +17,7 @@ const group=t=>Object.keys(roleGroups).find(k=>roleGroups[k].includes(t));
 const layerOrder=x=>layers.indexOf(x);
 // Textual principles and modern event examples are deliberately separate.
 const sourceCatalog=[
+ {id:'sanming-horse',work:'三命通會',section:'卷三·論驛馬',url:'https://zh.wikisource.org/zh-hant/三命通會/卷三',principle:'역마에 행운이 이르거나 합할 때 관직과 이동의 변화를 검토하며 다른 조건도 함께 살핀다.',scope:'classical-principle'},
  {id:'ziping-palace',work:'子平真詮',section:'論宮分用神配六親',url:'https://www.donglishuzhai.net/chapter/3736.html',principle:'육친의 궁위와 명식 안의 희기를 함께 검토한다.',scope:'classical-principle'},
  {id:'ziping-outcome',work:'子平真詮',section:'論用神成敗救應',url:'https://www.donglishuzhai.net/chapter/3722.html',principle:'격국의 성립·손상·구응 및 그 조건을 구별한다.',scope:'classical-principle'},
  {id:'ziping-transit',work:'子平真詮',section:'論行運',url:'https://www.donglishuzhai.net/chapter/3738.html',principle:'행운은 원국과 배합하여 필요한 역할과 방해를 살핀다.',scope:'classical-principle'},
@@ -39,7 +40,8 @@ const routeMap={
 const positive=new Set(['maintenance-candidate','recovery-candidate','pressure-relief-candidate']);
 const adverse=new Set(['injury-candidate','pressure-increase-candidate','opposition-candidate']);
 const sourceReview=ruleId=>({
- sourceIds:ruleId.startsWith('native-route-')||ruleId.startsWith('existing-route-')?['ziping-outcome','ziping-transit']:
+ sourceIds:ruleId.startsWith('movement-')?['sanming-horse','ziping-transit','ziping-contact']:
+ ruleId.startsWith('native-route-')||ruleId.startsWith('existing-route-')?['ziping-outcome','ziping-transit']:
  ruleId==='relationship-role-contact'?['ziping-palace','ziping-transit','ziping-contact']:
  ruleId==='career-role-contact'?['ziping-outcome','ziping-transit','ziping-contact']:
  ruleId==='residence-resource-contact'?['ziping-transit','ziping-contact']:
@@ -50,7 +52,7 @@ const identity=r=>typeof r.candidateId==='string'&&typeof r.ruleId==='string'&&t
 const threatIdentity=r=>typeof r.candidateId==='string'&&typeof r.threat?.ruleId==='string'&&typeof r.threat?.witnessId==='string'?JSON.stringify([r.candidateId,r.threat.ruleId,r.threat.witnessId,null]):null;
 
 export function projectLifeEventHypotheses(result){
- const envelope={version:LIFE_EVENT_HYPOTHESES_VERSION,reviewVersion:'source-outcome-review-v3-preview',sources:sourceCatalog.map(s=>({...s})),interpretationScope:'editorial-event-alternatives-not-classical-complete-rules',selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['symbolic-association-not-event-evidence','no-event-probability-or-direction-certification','alternatives-nonexclusive-including-no-change','sampled-frames-not-continuous-periods','same-observation-not-independent-confirmation','no-specific-health-death-crime-or-financial-loss-prediction']};
+ const envelope={version:LIFE_EVENT_HYPOTHESES_VERSION,reviewVersion:'source-outcome-review-v3-preview',movementVersion:'movement-purpose-v4-preview',sources:sourceCatalog.map(s=>({...s})),interpretationScope:'editorial-event-alternatives-not-classical-complete-rules',selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,limitations:['symbolic-association-not-event-evidence','no-event-probability-or-direction-certification','alternatives-nonexclusive-including-no-change','sampled-frames-not-continuous-periods','same-observation-not-independent-confirmation','no-specific-health-death-crime-or-financial-loss-prediction']};
  if(result.status==='restricted')return {...envelope,status:'restricted',frames:[],reason:'provisional-chart'};
  const body=result.modules?.bodyUseTransition, temporal=result.modules?.unified?.temporal;
  const frames=array(body?.frames);
@@ -156,13 +158,73 @@ export function projectLifeEventHypotheses(result){
   }
   // Same candidate and exact witness only: preserve alternatives, never rank or vote.
   const mechanismReview={status:knowledge?.scope==='conditional-temporal-knowledge'||mechanismRows.length?'evidence-returned':'unavailable',rows:mechanismRows,actualSelection:null,actualEffect:null,policy:'exact-native-identity-no-role-equivalence'};
+  // Reuse native year/day horse assignments, not a new calendar or star rule.
+  // Match the actual sampled branch. A natal horse contact is a different witness.
+  const starRoot=['modules','cycles','modules','shinsal'];
+  const shinsal=result.modules?.cycles?.modules?.shinsal;
+  const branches=new Set([...'자축인묘진사오미신유술해']);
+  const stems=new Set([...'갑을병정무기경신임계']);
+  const branchOf=p=>typeof p==='string'&&p.length===2&&stems.has(p[0])&&branches.has(p[1])?p[1]:null;
+  const horseRules=array(shinsal?.rules).flatMap((r,k)=>r.id==='yeokma'&&['year','day'].includes(r.basisPosition)&&r.basisField==='branch'&&r.matchField==='branch'&&branches.has(r.basisValue)&&array(r.targets).length===1&&branches.has(r.targets[0])?
+   [{basis:r.basisPosition,branch:r.targets[0],pointer:ptr([...starRoot,'rules',k]),ruleKey:r.key??null}]:[]);
+  const horseHits=[];
+  const groups=new Map();
+  const addHorse=(mode,layer,branch,palace,refs,basis)=>{
+   if(!valid([layer]))return;
+   const id=JSON.stringify([mode,layer,branch,palace??null]);
+   let hit=groups.get(id);
+   if(!hit){hit={id,mode,layer,branch,palace:palace??null,bases:[],evidencePointers:[],witnesses:[],purposeCandidates:[],actualMovement:null};groups.set(id,hit);horseHits.push(hit);}
+   const ps=[...new Set(refs.map(r=>r.pointer))];
+   if(!hit.bases.includes(basis))hit.bases.push(basis);
+   hit.evidencePointers=[...new Set([...hit.evidencePointers,...ps])];
+   if(!hit.witnesses.some(w=>JSON.stringify(w)===JSON.stringify(ps)))hit.witnesses.push(ps);
+  };
+  const observedLayers=new Set();
+  for(const [j,l] of array(knowledge?.layers).entries()){
+   if(!valid([l.layer]))continue;
+   const branch=branchOf(l.pillar);if(!branch)continue;
+   observedLayers.add(l.layer);
+   for(const h of horseRules)if(h.branch===branch)addHorse('arrival',l.layer,branch,null,[h,{pointer:ptr([...knowledgePath,'layers',j,'pillar'])}],h.basis);
+  }
+  // Only exact observed horse palace contacts, not any same-element branch.
+  for(const [j,o] of array(shinsal?.observations).entries()){
+   if(o.id!=='yeokma'||o.target?.field!=='branch'||!Object.hasOwn(palaceRules,o.target.position)||!branches.has(o.target.value))continue;
+   if(o.target.position==='hour'&&!result.completeHour)continue;
+   const h=horseRules.find(h=>h.ruleKey===o.ruleKey&&h.basis===o.basis?.position&&h.branch===o.target.value);
+   if(!h)continue;
+   for(const c of contacts)if(c.major&&c.palace===o.target.position&&c.layers.length===1){
+    addHorse(c.kind==='branch.clash'?'natal-horse-clash':'natal-horse-harmony',c.layers[0],h.branch,c.palace,[h,{pointer:ptr([...starRoot,'observations',j])},c],h.basis);
+   }
+  }
+  const purposeDefs=[
+   {id:'career',palaces:['month'],role:'officer',domain:'career',label:'직업 관련 이동 검토',examples:['근무지 변경','직무 관련 출장','직업 환경 이동']},
+   {id:'economic',palaces:['month','hour'],role:'wealth',domain:'wealth',label:'경제활동 관련 이동 검토',examples:['거래·업무 장소 변경','경제활동을 위한 이동']},
+   {id:'learning',palaces:['month','hour'],role:'resource',domain:'learning',label:'학습·전문성 관련 이동 검토',examples:['교육·연수 장소 변경','학업 관련 이동']},
+   {id:'residence',palaces:['year','day'],role:'resource',domain:'residence',label:'생활 기반 관련 이동 검토',examples:['이사 검토','생활권 또는 주거 조건 조정']}
+  ];
+  for(const h of horseHits){
+   const baseRefs=h.evidencePointers.map(pointer=>({pointer,layers:[h.layer]}));
+   add('movement-'+h.mode,'movement','역마 관련 이동·변동 검토',['이동 일정 검토','활동 장소 변경'],baseRefs,['역마는 보조 상징이며 이동 발생과 길흉은 미확정','국내외·이동 거리·이동 수단 구분 불가']);
+   // Same transit layer and palace/role co-occurrence is only a contextual
+   // purpose screen; the contacts need not constitute one effective action.
+   const localContacts=contacts.filter(c=>c.major&&c.layers.length===1&&c.layers[0]===h.layer&&(h.palace===null||h.palace===c.palace));
+   const localStars=stars.filter(s=>s.layers.length===1&&s.layers[0]===h.layer);
+   for(const p of purposeDefs)for(const c of localContacts.filter(c=>p.palaces.includes(c.palace)))for(const s of localStars.filter(s=>s.group===p.role)){
+    const pointers=[...new Set([...h.evidencePointers,c.pointer,s.pointer])];
+    // Native mechanisms are context only; never elevate a joint or finer layer.
+    const mechanismPointers=mechanismRows.filter(r=>r.domain===p.domain&&r.requiredTransitLayers.every(l=>l===h.layer)).map(r=>r.pointer);
+    h.purposeCandidates.push({purpose:p.id,palace:c.palace,tenGod:s.tenGod,location:s.location,evidencePointers:pointers,mechanismPointers,scope:'same-layer-context-not-causal-binding',actualPurpose:null});
+    add('movement-purpose-'+p.id,p.domain,p.label,p.examples,pointers.map(pointer=>({pointer,layers:[h.layer]})),['같은 행운의 역마·궁위·십성 동시 관측에 의한 현대적 목적 후보','원본 성패구응은 별도 확인하며 실제 이동 목적 및 성패 미확정']);
+   }
+  }
+  const movementReview={status:!horseRules.length?'unavailable':observedLayers.size===available.size?'diagnostic':'partial',observedLayers:[...observedLayers],hits:horseHits,actualMovement:null,actualDestination:null,policy:'native-horse-assignment-same-layer-editorial-purpose'};
   // Do not infer joint causality from co-occurring palace signals.
   const cooccurrence=layers.flatMap(l=>{
    const cs=contacts.filter(c=>c.major&&c.layers.length===1&&c.layers[0]===l);
    const palaces=[...new Set(cs.map(c=>c.palace))];
    return palaces.length>=2?[{layer:l,palaces,evidencePointers:[...new Set(cs.map(c=>c.pointer))],actualLink:null}]:[];
   });
-  return {index:i,target:f.target,status:f.status==='partial'||result.status==='partial'?'partial':'diagnostic',availableLayers:[...available],candidates,cooccurrence,mechanismReview,actualOutcome:null};
+  return {index:i,target:f.target,status:f.status==='partial'||result.status==='partial'?'partial':'diagnostic',availableLayers:[...available],candidates,cooccurrence,mechanismReview,movementReview,actualOutcome:null};
  });
  return {...envelope,status:result.status==='partial'?'partial':'diagnostic',frames:output,reason:null};
 }
