@@ -45,28 +45,26 @@ export function projectLifeEventHypotheses(result){
    const ls=[a.transitLayer];if(!valid(ls)||!group(a.canonicalTenGod))continue;
    stars.push({stem:a.stem,tenGod:a.canonicalTenGod,group:group(a.canonicalTenGod),layers:ls,pointer:ptr([...B,i,'arrivals',j]),location:'visible'});
   }
-  if(aligned)for(const [j,l] of array(tf.packet?.temporal?.knowledge?.layers).entries()){
+  const knowledge=aligned?tf.packet?.temporal?.knowledge:null;
+  const routeLabels=['재생살','식신제살','상관패인','식신생재','식상통관','재극인','관제비겁호재'];
+  const recordRoute=(r,p)=>{const ls=array(r.requiredTransitLayers),label=r.knowledge?.label;if(valid(ls)&&r.status==='new-structural-witness'&&routeLabels.includes(label))routes.push({label,kind:r.kind,layers:ls,pointer:ptr(p)});};
+  for(const [j,l] of array(knowledge?.layers).entries()){
    if(!valid([l.layer]))continue;
    for(const [k,a] of array(l.arrivals).entries()){
     if(a.location!=='hidden-stem'||!group(a.tenGod))continue;
     stars.push({stem:a.stem,tenGod:a.tenGod,group:group(a.tenGod),layers:[l.layer],pointer:ptr([...U,i,'packet','temporal','knowledge','layers',j,'arrivals',k]),location:'hidden'});
    }
-   for(const [k,r] of array(l.newRoutes).entries()){
-    const ls=array(r.requiredTransitLayers);
-    if(!valid(ls)||!['damage','rescue','support'].includes(r.kind))continue;
-    const label=r.knowledge?.label;
-    if(!['재생살','식신제살','상관패인','식신생재','식상통관','재극인','관제비겁호재'].includes(label))continue;
-    routes.push({label,kind:r.kind,layers:ls,pointer:ptr([...U,i,'packet','temporal','knowledge','layers',j,'newRoutes',k])});
-   }
+   for(const [k,r] of array(l.newRoutes).entries())recordRoute(r,[...U,i,'packet','temporal','knowledge','layers',j,'newRoutes',k]);
   }
+  for(const [k,r] of array(knowledge?.jointRoutes).entries())recordRoute(r,[...U,i,'packet','temporal','knowledge','jointRoutes',k]);
   const add=(ruleId,domain,label,examples,refs,conditions)=>{
    const ls=[...new Set(refs.flatMap(r=>r.layers??[]))].sort((a,b)=>layerOrder(a)-layerOrder(b));
    if(!valid(ls))return;
    const id=ruleId+':'+ls.join('+');
    const existing=candidates.find(c=>c.id===id);
    const pointers=[...new Set(refs.map(r=>r.pointer))];
-   if(existing){existing.evidencePointers=[...new Set([...existing.evidencePointers,...pointers])];return;}
-   candidates.push({id,ruleId,domain,label,examples:[...examples,'실제 변화 없음'],requiredTransitLayers:ls,scope:ls.at(-1),evidencePointers:pointers,conditions,independentEvidence:false,actualOutcome:null,direction:null});
+   if(existing){existing.evidencePointers=[...new Set([...existing.evidencePointers,...pointers])];if(!existing.witnesses.some(w=>JSON.stringify(w)===JSON.stringify(pointers)))existing.witnesses.push(pointers);return;}
+   candidates.push({id,ruleId,domain,label,examples:[...examples,'실제 변화 없음'],requiredTransitLayers:ls,scope:ls.at(-1),evidencePointers:pointers,witnesses:[pointers],conditions,independentEvidence:false,actualOutcome:null,direction:null});
   };
   for(const c of contacts){
    const r=palaceRules[c.palace];
