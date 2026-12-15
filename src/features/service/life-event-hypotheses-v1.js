@@ -45,18 +45,23 @@ export function projectLifeEventHypotheses(result){
    const ls=[a.transitLayer];if(!valid(ls)||!group(a.canonicalTenGod))continue;
    stars.push({stem:a.stem,tenGod:a.canonicalTenGod,group:group(a.canonicalTenGod),layers:ls,pointer:ptr([...B,i,'arrivals',j]),location:'visible'});
   }
-  const knowledge=aligned?tf.packet?.temporal?.knowledge:null;
+  // Timeline deduplication hoists equal fields (all fields for one frame).
+  // Use the real owning path, not a synthetic frame-local pointer.
+  const temporalPath=aligned?(Object.hasOwn(tf.packet??{},'temporal')?[...U,i,'packet','temporal']:Object.hasOwn(temporal?.shared?.packet??{},'temporal')?['modules','unified','temporal','shared','packet','temporal']:array(result.modules?.unified?.natalReferences?.packet).includes('temporal')?['modules','unified','natal','packet','temporal']:null):null;
+  const temporalValue=temporalPath?.reduce((v,k)=>v?.[k],result);
+  const knowledge=temporalValue?.knowledge;
+  const knowledgePath=temporalPath?[...temporalPath,'knowledge']:[];
   const routeLabels=['재생살','식신제살','상관패인','식신생재','식상통관','재극인','관제비겁호재'];
   const recordRoute=(r,p)=>{const ls=array(r.requiredTransitLayers),label=r.knowledge?.label;if(valid(ls)&&r.status==='new-structural-witness'&&routeLabels.includes(label))routes.push({label,kind:r.kind,layers:ls,pointer:ptr(p)});};
   for(const [j,l] of array(knowledge?.layers).entries()){
    if(!valid([l.layer]))continue;
    for(const [k,a] of array(l.arrivals).entries()){
     if(a.location!=='hidden-stem'||!group(a.tenGod))continue;
-    stars.push({stem:a.stem,tenGod:a.tenGod,group:group(a.tenGod),layers:[l.layer],pointer:ptr([...U,i,'packet','temporal','knowledge','layers',j,'arrivals',k]),location:'hidden'});
+    stars.push({stem:a.stem,tenGod:a.tenGod,group:group(a.tenGod),layers:[l.layer],pointer:ptr([...knowledgePath,'layers',j,'arrivals',k]),location:'hidden'});
    }
-   for(const [k,r] of array(l.newRoutes).entries())recordRoute(r,[...U,i,'packet','temporal','knowledge','layers',j,'newRoutes',k]);
+   for(const [k,r] of array(l.newRoutes).entries())recordRoute(r,[...knowledgePath,'layers',j,'newRoutes',k]);
   }
-  for(const [k,r] of array(knowledge?.jointRoutes).entries())recordRoute(r,[...U,i,'packet','temporal','knowledge','jointRoutes',k]);
+  for(const [k,r] of array(knowledge?.jointRoutes).entries())recordRoute(r,[...knowledgePath,'jointRoutes',k]);
   const add=(ruleId,domain,label,examples,refs,conditions)=>{
    const ls=[...new Set(refs.flatMap(r=>r.layers??[]))].sort((a,b)=>layerOrder(a)-layerOrder(b));
    if(!valid(ls))return;
