@@ -149,11 +149,13 @@ export function projectLifeEventHypotheses(result){
    if(row.threatIdentity)row.threatPointers=[...new Set([...natalRows,...mechanismRows].filter(n=>n.identity===row.threatIdentity&&n.kind==='damage').map(n=>n.pointer))];
    // Only recognized exact rule IDs get a modern life-domain association.
    if(!row.domain)continue;
+   // Preserve V1 candidate IDs; do not generate a second event for an already mapped witness.
+   if(row.origin==='new-witness'&&routes.some(r=>r.pointer===row.pointer))continue;
    const exampleMap={career:['업무 책임·역할 및 평가 조건 검토','조직 내 문제 대응'],wealth:['성과·수입 및 자원 배분 검토','경제활동 조건 조정'],learning:['교육·전문성 활용 조건 검토','결과물 검증'],contracts:['지원 자원·계약 조건 검토','비용과 자원 배분 조정']};
    add((row.origin==='existing-change'?'existing-route-':'native-route-')+row.ruleId,row.domain,row.label+' 관련 생활 조건 검토',exampleMap[row.domain],[{pointer:row.pointer,layers:row.requiredTransitLayers}],['원본 성패구응의 참여자와 조건을 확인한다.','실제 효과와 생활 사건의 방향은 미확정']);
   }
   // Same candidate and exact witness only: preserve alternatives, never rank or vote.
-  const mechanismReview={status:knowledge?'evidence-returned':'unavailable',rows:mechanismRows,actualSelection:null,actualEffect:null,policy:'exact-native-identity-no-role-equivalence'};
+  const mechanismReview={status:knowledge?.scope==='conditional-temporal-knowledge'||mechanismRows.length?'evidence-returned':'unavailable',rows:mechanismRows,actualSelection:null,actualEffect:null,policy:'exact-native-identity-no-role-equivalence'};
   // Do not infer joint causality from co-occurring palace signals.
   const cooccurrence=layers.flatMap(l=>{
    const cs=contacts.filter(c=>c.major&&c.layers.length===1&&c.layers[0]===l);
