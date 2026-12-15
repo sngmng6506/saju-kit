@@ -6,6 +6,7 @@ import {analyzeStemForceEvidence} from '../../core/stem-force.js';
 import {observeRelativeForce} from '../../core/relative-force.js';
 import {branchRelationsV2,analyzeBranchGroupsV2} from '../../core/extended-relations.js';
 import {stemCombination} from '../../core/relations.js';
+import {projectFamilyOccurrenceEdges,projectFamilyConditionalReview} from './family-conditional-review-v1.js';
 
 export const FAMILY_PERSPECTIVES_VERSION='family-perspectives-v1-preview';
 const positions=['year','month','day','hour'];
@@ -54,8 +55,8 @@ function bodyView(body,actors,forceBy,profiles,edgeBy){
   return {...r,relativeEdgeIds:edges.map(e=>e.id),blockers:uniq(edges.flatMap(e=>e.blockers)),independentSupply:false};
  });
  return {actorId:body.id,bodyStem:body.stem,bodyElement:body.element,position:body.position,layer:body.layer,
-  forceProfile:profiles[body.id],roots:f.roots,rootBasis:f.rootBasis,seasonal:f.seasonal,
-  pressureAndProtection:f.protectionAndMediation,roles:rows,
+  forceProfile:f.element===body.element?profiles[body.id]:null,roots:f.element===body.element?f.roots:[],rootBasis:f.element===body.element?f.rootBasis:null,seasonal:f.element===body.element?f.seasonal:null,
+  pressureAndProtection:f.element===body.element?f.protectionAndMediation:[],nativeForceScope:body.layer==='hidden'?'branch-node-context-not-independent-hidden-action':'visible-stem-context',nativeElementMatches:f.element===body.element,roles:rows,
   useScenarios:[
    {assumption:'body-needs-support',candidateActorIds:rows.filter(r=>['support','peer'].includes(r.role)).map(r=>r.actorId),selectedUse:null},
    {assumption:'body-has-capacity-and-needs-output-or-regulation',candidateActorIds:rows.filter(r=>['output','wealth','pressure'].includes(r.role)).map(r=>r.actorId),selectedUse:null}
@@ -167,12 +168,14 @@ export function projectFamilyPerspectives(unified,{birthBasis,convention}={}){
   scope:'family-symbol-relative-body-use-and-palace-evidence',
   selectionAuthority:false,empiricallyValidated:false,actualFamily:null,actualOutcome:null,
   limitations:['one-chart-not-family-members-birth-charts','source-policies-kept-separate','no-alternative-activation','hidden-actor-access-unresolved','shared-slot-not-independent-person-or-supply','relative-role-not-rebased-classical-pattern','symbolic-in-law-extension-not-source-verified','absence-not-person-absence','no-health-death-divorce-or-event-prediction','sampled-transit-not-effective-change']};
- if(base.status==='restricted'||!convention)return {...base,actors:[],bodyViews:[],edges:[],sources:[],palaces:[],rolePalaceReferences:[],frames:[]};
+ if(base.status==='restricted'||!convention)return {...base,actors:[],bodyViews:[],edges:[],sources:[],palaces:[],rolePalaceReferences:[],frames:[],conditionalReview:null};
  const k=unified.natal.reference.kinship;
  if(!k||k.convention!==convention)throw Error('family reference convention mismatch');
  const force=analyzeStemForceEvidence({saju:{pillars}}),r=observeRelativeForce(force);
- const actors=force.occurrences.map(({id,position,layer,stem,element,tenGod,hiddenRole,graphNodeId})=>({id,position,layer,stem,element,tenGod,hiddenRole,graphNodeId}));
- const byId=new Map(actors.map(a=>[a.id,a])),forceBy=new Map(force.occurrences.map(a=>[a.id,a])),edgeBy=new Map(r.edges.map(e=>[e.id,e]));
+ const actors=force.occurrences.map(({id,position,layer,stem,element,tenGod,hiddenRole,graphNodeId})=>({id,position,layer,stem,element:stemInfo(stem).element,nativeGraphElement:element,tenGod,hiddenRole,graphNodeId}));
+ const byId=new Map(actors.map(a=>[a.id,a])),forceBy=new Map(force.occurrences.map(a=>[a.id,a]));
+ const nativeEdges=r.edges.filter(e=>[e.from,e.to].every(id=>byId.get(id).element===byId.get(id).nativeGraphElement));
+ const edges=projectFamilyOccurrenceEdges(actors,nativeEdges),edgeBy=new Map(edges.map(e=>[e.id,e]));
  const sources=k.views.map(v=>{
   const primary=familyRoles(v);
   const alternatives=v.alternatives.map(a=>({...a,selected:null}));
@@ -199,6 +202,8 @@ export function projectFamilyPerspectives(unified,{birthBasis,convention}={}){
   actorIds:actors.filter(a=>a.position===position).map(a=>a.id),
   contacts:pillars[position]?positions.filter(p=>p!==position&&pillars[p]).map(p=>({position:p,stemRelation:elementRelation(stemInfo(pillars[position].stem).element,stemInfo(pillars[p].stem).element),branchSignals:branchRelationsV2(pillars[position].branch,pillars[p].branch),actualImpact:null})):[],actualImpact:null}));
  const shared={...unified.temporal?.shared?.packet};for(const key of unified.natalReferences?.packet??[])shared[key]=unified.natal.packet[key];
- return {...base,actors,bodyViews:bodies.map(a=>bodyView(a,actors,forceBy,r.profiles,edgeBy)),edges:r.edges,
-  sources,palaces,rolePalaceReferences:rolePalaces,frames:(unified.temporal?.frames??[]).map(f=>{const frame=frameProjection(f,shared,bodies,actors,pillars,palaceRoles);return {...frame,rolePalaceTransits:projectRolePalaceTransit(rolePalaces,frame)};})};
+ const frames=(unified.temporal?.frames??[]).map(f=>{const frame=frameProjection(f,shared,bodies,actors,pillars,palaceRoles);return {...frame,rolePalaceTransits:projectRolePalaceTransit(rolePalaces,frame)};});
+ const conditionalReview=projectFamilyConditionalReview({actors,edges,refs:rolePalaces,bodies,pillars,frames,completeHour});
+ return {...base,actors,bodyViews:bodies.map(a=>bodyView(a,actors,forceBy,r.profiles,edgeBy)),edges,
+  sources,palaces,rolePalaceReferences:rolePalaces,frames,conditionalReview};
 }
