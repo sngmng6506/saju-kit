@@ -219,6 +219,7 @@ export const TEST_DOMAINS=Object.freeze(Object.fromEntries(Object.entries({
     "test/package-entries.test.mjs",
     "test/stem-reading-evidence-v1.test.mjs",
     "test/body-use-transition-v1.test.mjs",
+    "test/family-perspectives-v1.test.js",
     "test/formation-reading-evidence-v1.test.mjs",
     "test/cross-school-reading-evidence-v1.test.mjs",
     "test/unified-reading-packet-v1.test.mjs",
