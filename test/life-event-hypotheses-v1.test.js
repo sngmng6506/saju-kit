@@ -59,3 +59,41 @@ test('hoisted temporal packet retains hidden arrivals, joint routes and real poi
   for(const c of projected)assert.ok(c.evidencePointers.every(p=>resolve(b,p)!==undefined));
  }
 });
+
+test('classical principle provenance is separate from modern event claims',()=>{
+ const a=projectLifeEventHypotheses(fixture()),ids=new Set(a.sources.map(s=>s.id));
+ assert.equal(ids.size,4);
+ for(const c of a.frames[0].candidates){
+  assert.ok(c.sourceReview.sourceIds.length>0);
+  assert.ok(c.sourceReview.sourceIds.every(x=>ids.has(x)));
+  assert.equal(c.sourceReview.classicalEventClaim,false);
+  assert.equal(c.sourceReview.eventAttribution,'modern-editorial-extension');
+ }
+});
+test('native review keeps competing directions and exact threat identity without selecting outcomes',()=>{
+ const a=fixture(),u=a.modules.unified,k=u.temporal.frames[0].packet.temporal.knowledge;
+ const damage={candidateId:'c1',ruleId:'officer-hurting',witnessId:'w1',kind:'damage',threat:null};
+ const rescue={candidateId:'c1',ruleId:'officer-resource-rescue',witnessId:'w2',kind:'rescue',threat:{ruleId:'officer-hurting',witnessId:'w1'}};
+ u.natal={packet:{routes:[{...damage,state:'unresolved'},{...damage,candidateId:'c2',state:'unresolved'}]}};
+ k.layers=[{layer:'seun',existingChanges:[{...damage,status:'mixed-review',signals:[{direction:'injury-candidate'},{direction:'recovery-candidate'}]}],
+ newRoutes:[{...rescue,requiredTransitLayers:['seun'],status:'new-structural-witness',knowledge:{label:'인성제상호관'}}]}];
+ k.jointRoutes=[{...rescue,candidateId:'c3',requiredTransitLayers:['daeun','seun'],status:'new-structural-witness',knowledge:{label:'인성제상호관'}}];
+ const f=projectLifeEventHypotheses(a).frames[0],rows=f.mechanismReview.rows;
+ assert.equal(rows.length,3);assert.equal(rows[0].review,'mixed-candidates');
+ assert.equal(rows[0].natalRoutePointers.length,1);
+ assert.equal(rows[1].review,'recovery-structure');assert.equal(rows[1].threatPointers.length,2);
+ assert.equal(rows[2].threatPointers.length,0);
+ assert.equal(f.mechanismReview.actualSelection,null);
+ for(const row of rows){assert.equal(row.actualEffect,null);for(const p of [row.pointer,...row.natalRoutePointers,...row.threatPointers,...row.signals.map(s=>s.pointer)])assert.ok(resolve(a,p)!==undefined);}
+ assert.ok(f.candidates.some(c=>c.ruleId==='existing-route-officer-hurting'));
+ assert.ok(f.candidates.some(c=>c.ruleId==='native-route-officer-resource-rescue'&&c.scope==='seun'));
+});
+test('unmapped native rules remain review-only and unavailable scope is not a negative finding',()=>{
+ const a=fixture(),k=a.modules.unified.temporal.frames[0].packet.temporal.knowledge;
+ k.jointRoutes=[{candidateId:'c',ruleId:'unmapped',witnessId:'w',kind:'support',requiredTransitLayers:['daeun','seun'],status:'new-structural-witness'}];
+ const f=projectLifeEventHypotheses(a).frames[0];
+ assert.equal(f.mechanismReview.rows[0].domain,null);
+ assert.ok(!f.candidates.some(c=>c.ruleId.includes('unmapped')));
+ delete a.modules.unified.temporal.frames[0].packet.temporal;
+ assert.equal(projectLifeEventHypotheses(a).frames[0].mechanismReview.status,'unavailable');
+});
