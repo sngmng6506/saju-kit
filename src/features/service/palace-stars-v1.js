@@ -2,7 +2,7 @@ import {getSaju} from '../../core/calendar.js';
 import {validateNatalPillars,tenGodForStem} from '../../core/natal.js';
 import {getHiddenStems,HIDDEN_STEMS_VERSION} from '../../core/hidden-stems.js';
 import {SajuError} from '../../core/error.js';
-import {COMPREHENSIVE_CHART_VERSION} from './comprehensive-chart-v1.js';
+import {COMPREHENSIVE_CHART_VERSION} from './comprehensive-chart-policy-v1.js';
 
 export const PALACE_STARS_VERSION='palace-stars-v1-preview';
 export const PALACE_STARS_CONVENTION='nangwol-eight-palaces-v1';
