@@ -24,9 +24,31 @@ const reduction=(a,b)=>a?1-b/a:null;
 const deepCount=Number(process.argv.find(x=>x.startsWith('--deep='))?.split('=')[1]??12);
 if(!Number.isInteger(deepCount)||deepCount<0||deepCount>120)throw Error('--deep must be 0..120');
 const sample=i=>({y:1960+i%45,m:i%12+1,d:i%25+1,hh:i%10===0?null:(i*7)%23,mm:i%10===0?null:0});
+// Stratify by the *calculated* hour completeness, not supplied clock
+// fields. A historical offset may leave an entered hour unresolved.
+const samplePools={complete:[],partial:[]};
+for(let i=0;i<120;i++)samplePools[getSaju(sample(i)).pillars.hour!==null?'complete':'partial'].push(i);
+function selectDeepSamples(count){
+ const {complete,partial}=samplePools;
+ const low=Math.max(0,count-complete.length),high=Math.min(count,partial.length);
+ let partialCount=Math.max(low,Math.min(high,Math.round(count*partial.length/120)));
+ if(count>1&&complete.length&&partial.length)partialCount=Math.max(1,Math.min(count-1,partialCount));
+ if(count===1&&complete.length)partialCount=0;
+ const pick=(pool,n)=>Array.from({length:n},(_,i)=>pool[Math.floor((i+.5)*pool.length/n)]);
+ return [...pick(complete,count-partialCount),...pick(partial,partialCount)].sort((a,b)=>a-b);
+}
+const deepSamples=selectDeepSamples(deepCount);
+for(const count of [0,1,2,12,120]){
+ const chosen=selectDeepSamples(count);
+ assert.equal(chosen.length,count);assert.equal(new Set(chosen).size,count);
+ if(count>1&&samplePools.complete.length&&samplePools.partial.length){
+  assert.ok(chosen.some(i=>samplePools.complete.includes(i)));
+  assert.ok(chosen.some(i=>samplePools.partial.includes(i)));
+ }
+}
 const report={scope:'same-scope direct lists; full legacy research bundle vs reading packet is transport comparison, not equal information or token count',
- stem:{charts:0,visible:0,hidden:0,oldActorBytes:0,newActorBytes:0,oldRelativeRows:0,newRelativeRows:0,oldTransitRows:0,newTransitRows:0,oldHiddenArrivals:0,newHiddenArrivals:0,oldScopedBytes:0,newScopedBytes:0,latentParity:0},
- unified:{requested:deepCount,completed:0,noCandidate:0,limited:0,requiredFacts:0,retainedRequiredFacts:0,oldBytes:0,newBytes:0,oldMs:0,newMs:0,observations:0,sourceRows:0,mergedSourceRows:0,validated:0,negativeRejected:0,rows:[]},errors:[]};
+ stem:{charts:0,completeHour:0,partialHour:0,visible:0,hidden:0,oldActorBytes:0,newActorBytes:0,oldRelativeRows:0,newRelativeRows:0,oldTransitRows:0,newTransitRows:0,oldHiddenArrivals:0,newHiddenArrivals:0,oldScopedBytes:0,newScopedBytes:0,latentParity:0},
+ unified:{requested:deepCount,sampleIndices:deepSamples,plannedCompleteHour:deepSamples.filter(i=>samplePools.complete.includes(i)).length,plannedPartialHour:deepSamples.filter(i=>samplePools.partial.includes(i)).length,completed:0,noCandidate:0,limited:0,modeledScope:0,requiredFacts:0,retainedRequiredFacts:0,oldBytes:0,newBytes:0,oldMs:0,newMs:0,observations:0,sourceRows:0,mergedSourceRows:0,validated:0,negativeRejected:0,rows:[]},errors:[]};
 const failures=(stage,i,e)=>report.errors.push({stage,index:i,error:String(e),stack:e.stack?.split('\n').slice(0,4).join('\n')});
 function scopedOld(chart,input){
  const natal=analyzeReferenceMatrix({saju:chart,policy:REFERENCE_MATRIX_VERSION});
@@ -54,7 +76,7 @@ for(let i=0;i<120;i++)try{
  assert.deepEqual(g.latentEvidence.arrivals,ha);
  assert.deepEqual(f.primaryEvidence.views.map(v=>v.relations),old.arrivalViews.map(v=>v.relations.filter(r=>va.some(a=>a.id===r.arrivalId))));
  assert.equal(a.structuralEvidence.roots.length,visible.length);
- const s=report.stem;s.charts++;s.visible+=visible.length;s.hidden+=hidden.length;
+ const s=report.stem;s.charts++;s.completeHour+=Number(a.completeHour);s.partialHour+=Number(!a.completeHour);s.visible+=visible.length;s.hidden+=hidden.length;
  s.oldActorBytes+=bytes(old.actors);s.newActorBytes+=bytes(n.actors);
  s.oldRelativeRows+=rows(old.views);s.newRelativeRows+=rows(n.views);
  s.oldTransitRows+=rows(old.arrivalViews);s.newTransitRows+=rows(f.primaryEvidence.views);
@@ -64,8 +86,8 @@ for(let i=0;i<120;i++)try{
  s.newScopedBytes+=bytes({actors:n.actors,views:n.views,arrivals:f.primaryEvidence.arrivals,arrivalViews:f.primaryEvidence.views});
  s.latentParity++;
 }catch(e){failures('stem',i,e);}
-for(let j=0;j<deepCount;j++)try{
- const i=Math.floor(j*120/deepCount),birth=sample(i),analysis={birth,birthBasis:'verified-chart',gender:'남',targets:[target],transitLayers:layers};
+for(const i of deepSamples)try{
+ const birth=sample(i),analysis={birth,birthBasis:'verified-chart',gender:'남',targets:[target],transitLayers:layers};
  const start=performance.now(),old=createFormationExplanationSession({policy:FORMATION_EXPLANATION_SESSION_VERSION,analysis});
  const idx=old.listCandidates({frameIndex:0}),candidate=idx.candidates.find(c=>c.graphCovered)??idx.candidates[0];
  if(!candidate){report.unified.noCandidate++;continue;}
@@ -91,10 +113,10 @@ for(let j=0;j<deepCount;j++)try{
  for(const r of packet.references)assert.ok(r.path.reduce((v,k)=>v[k],packet)!=null);
  const sourceRows=packet.observations.reduce((n,o)=>n+o.sourceRefs.length,0);
  const u=report.unified,newBytes=bytes(packet);
- u.completed++;u.limited+=Number(packet.formation.conditionalEvidence===null);u.requiredFacts+=oldContract.facts.filter(x=>x.required).length;u.retainedRequiredFacts+=required.length;
+ u.completed++;u.limited+=Number(packet.formation.conditionalEvidence===null);u.modeledScope+=Number(packet.formation.conditionalEvidence!==null);u.requiredFacts+=oldContract.facts.filter(x=>x.required).length;u.retainedRequiredFacts+=required.length;
  u.oldBytes+=oldBytes;u.newBytes+=newBytes;u.oldMs+=oldMs;u.newMs+=newMs;u.observations+=packet.observations.length;u.sourceRows+=sourceRows;u.mergedSourceRows+=sourceRows-packet.observations.length;u.validated++;u.negativeRejected++;
  u.rows.push({sample:i,state:packet.formation.primaryEvidence.summary.state,candidateId:candidate.candidateId,activeLayers:idx.activeLayers,oldBytes,newBytes,requiredFacts:required.length,observations:packet.observations.length,sourceRows});
-}catch(e){failures('unified',j,e);}
+}catch(e){failures('unified',i,e);}
 report.metrics={actorBytesReduction:reduction(report.stem.oldActorBytes,report.stem.newActorBytes),relativeRowsReduction:reduction(report.stem.oldRelativeRows,report.stem.newRelativeRows),transitRowsReduction:reduction(report.stem.oldTransitRows,report.stem.newTransitRows),scopedInventoryBytesReduction:reduction(report.stem.oldScopedBytes,report.stem.newScopedBytes),unifiedTransportBytesReduction:reduction(report.unified.oldBytes,report.unified.newBytes),requiredFactRetention:report.unified.requiredFacts?report.unified.retainedRequiredFacts/report.unified.requiredFacts:null,sharedSourceRowReduction:reduction(report.unified.sourceRows,report.unified.observations)};
 console.log(JSON.stringify(report,null,2));
-if(report.errors.length||report.stem.charts!==120||report.unified.completed+report.unified.noCandidate!==deepCount||deepCount>0&&!report.unified.completed)process.exitCode=1;
+if(report.errors.length||report.stem.charts!==120||report.unified.completed+report.unified.noCandidate!==deepCount||deepCount>0&&!report.unified.completed||report.unified.plannedCompleteHour>0&&!report.unified.modeledScope)process.exitCode=1;
