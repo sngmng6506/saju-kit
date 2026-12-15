@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {analyzeBodyUseTransition,BODY_USE_TRANSITION_VERSION} from '../src/entrypoints/service.js';
 import {projectBodyUseTransition} from '../src/features/service/body-use-transition-v1.js';
+import {attachBodyUseForceReview} from '../src/features/service/body-use-force-review-v1.js';
+import {analyzeStemForceEvidence} from '../src/core/stem-force.js';
+import {observeRelativeForce} from '../src/core/relative-force.js';
 import {elementRelation,stemInfo} from '../src/core/elements.js';
 import {tenGodForStem} from '../src/core/natal.js';
 import {getHiddenStems} from '../src/core/hidden-stems.js';
@@ -9,7 +12,7 @@ import {stemCombination} from '../src/core/relations.js';
 import {branchRelationsV2} from '../src/core/extended-relations.js';
 const pos=['year','month','day','hour'];
 const target={y:2027,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'};
-const pillars={year:{stem:'정',branch:'축'},month:{stem:'병',branch:'오'},day:{stem:'신',branch:'축'},hour:{stem:'임',branch:'진'}};
+const pillars={year:{stem:'정',branch:'축',text:'정축'},month:{stem:'병',branch:'오',text:'병오'},day:{stem:'신',branch:'축',text:'신축'},hour:{stem:'임',branch:'진',text:'임진'}};
 const p=(id,stem,branch)=>({id,pillar:{stem,branch,text:stem+branch}});
 function fixture(){
  const actors=pos.map(position=>({id:'visible:'+position,position,layer:'visible',stem:pillars[position].stem,...stemInfo(pillars[position].stem)}));
@@ -18,8 +21,8 @@ function fixture(){
  const pair=(a,b)=>({left:slot(a),right:slot(b),stemRelation:elementRelation(a.element,b.element),stemCombination:stemCombination(a.stem,b.stem),branchSignals:branchRelationsV2(branch(a),branch(b))});
  const view=(a,rows,transit)=>({position:a.position,available:true,anchorId:a.id,relations:rows.map(b=>({...transit?{arrivalId:b.id,relativeTenGod:tenGodForStem(a.stem,b.stem)}:{targetId:b.id,tenGod:tenGodForStem(a.stem,b.stem)},elementRelation:elementRelation(a.element,b.element)}))});
  const roots=actors.map(a=>({position:a.position,stem:a.stem,positions:pos.map(position=>({position,branch:pillars[position].branch,stage:'관대',exposedToClash:false,matches:getHiddenStems(pillars[position].branch).filter(h=>h.element===a.element).map(h=>({stem:h.stem,role:h.role,match:h.stem===a.stem?'exact-stem':'same-element'}))}))}));
- return {version:'stem-reading-evidence-v1-preview',status:'diagnostic',completeHour:true,referencePositions:pos,transitLayers:['daeun','seun'],primaryEvidence:{actors,views:actors.map(a=>view(a,actors.filter(b=>b.id!==a.id),false)),pairs:actors.flatMap((a,i)=>actors.slice(i+1).map(b=>pair(a,b)))},
- structuralEvidence:{season:{seasonElement:'fire',monthPrincipalElement:'fire'},roots},frames:[{target,status:'diagnostic',availableLayers:['daeun','seun'],missingLayers:[],primaryEvidence:{arrivals,pillars:tp,views:actors.map(a=>view(a,arrivals,true)),pairs:[...arrivals.flatMap(a=>actors.map(b=>pair(a,b))),pair(arrivals[0],arrivals[1])]}}]};
+ return {version:'stem-reading-evidence-v1-preview',status:'diagnostic',completeHour:true,referencePositions:pos,transitLayers:['daeun','seun'],primaryEvidence:{pillars,actors,views:actors.map(a=>view(a,actors.filter(b=>b.id!==a.id),false)),pairs:actors.flatMap((a,i)=>actors.slice(i+1).map(b=>pair(a,b)))},
+ structuralEvidence:{season:{seasonElement:'fire',monthPrincipalElement:'fire'},roots},frames:[{target,status:'diagnostic',availableLayers:['daeun','seun'],missingLayers:[],structuralEvidence:{arrivalRootContext:arrivals.map(a=>({actorId:a.id,roots:pos.flatMap(position=>{const matches=getHiddenStems(pillars[position].branch).filter(h=>h.element===a.element).map(h=>({stem:h.stem,role:h.role,match:h.stem===a.stem?'exact-stem':'same-element'}));return matches.length?[{slotId:position,scope:'natal',branch:pillars[position].branch,matches}]:[];})}))},primaryEvidence:{arrivals,pillars:tp,views:actors.map(a=>view(a,arrivals,true)),pairs:[...arrivals.flatMap(a=>actors.map(b=>pair(a,b))),pair(arrivals[0],arrivals[1])]}}]};
 }
 const find=(views,position)=>views.find(v=>v.position===position);
 test('same physical relationship changes role with the body, not effect',()=>{
@@ -55,7 +58,7 @@ test('restricted, unavailable and omitted references remain explicit',()=>{
 test('native API integration and scope: real chart, missing hour and explicit layer',()=>{
  const input={policy:BODY_USE_TRANSITION_VERSION,birth:{y:1997,m:6,d:28,hh:8,mm:0,calendar:'solar'},birthBasis:'verified-chart',gender:'남',targets:[target]};
  const r=analyzeBodyUseTransition(input);
- assert.equal(r.natal.views.length,4);
+ assert.equal(r.natal.views.length,4);assert.ok(r.forceReview.natal.evidence.profiles['visible:day']);assert.equal(r.forceReview.frames[0].evidence.scope,'sampled-frame-not-native-locality-screen');
  assert.deepEqual(find(r.frames[0].views,'day').arrivalRoles.map(x=>x.relativeTenGod),['식신','편관']);
  const single=analyzeBodyUseTransition({...input,transitLayers:['seun'],referencePositions:['month']});
  assert.deepEqual(single.frames[0].availableLayers,['seun']);assert.deepEqual(single.natal.views.map(v=>v.position),['month']);
@@ -64,4 +67,22 @@ test('native API integration and scope: real chart, missing hour and explicit la
  assert.equal(find(partial.natal.views,'hour').available,false);
  assert.equal(analyzeBodyUseTransition({...input,birthBasis:'provisional-chart'}).natal,null);
  assert.throws(()=>analyzeBodyUseTransition({...input,includeLatent:true}));
+});
+
+test('actual native force evidence is retained and frame capacity is separately scoped',()=>{
+ const reading=fixture(),t=projectBodyUseTransition(reading),force=analyzeStemForceEvidence({saju:{pillars}}),relative=observeRelativeForce(force);
+ const r=attachBodyUseForceReview(t,reading,force,relative),n=r.forceReview.natal,f=r.forceReview.frames[0];
+ for(const a of t.natal.actors)assert.deepEqual(n.evidence.profiles[a.id].axes,relative.profiles[a.id].axes);
+ for(const e of n.evidence.relations){const old=relative.edges.find(x=>x.id===e.nativeEdgeId);assert.deepEqual(e.blockers,old.blockers);assert.equal(e.screen,old.screen);}
+ assert.equal(f.evidence.profiles['visible:day'].axes.anySubstantial,false);
+ assert.equal(f.evidence.profiles['visible:day'].effectiveForce,null);
+ assert.deepEqual(f.evidence.profiles['visible:day'].rootClashExposed,['day','year']);
+ assert.ok(f.evidence.profiles['transit:daeun:visible'].axes.anySubstantial);
+ const d=find(f.views,'day'),p=d.protectionReviews.find(q=>q.threatActorId==='transit:seun:visible').paths.find(q=>q.helperActorId==='transit:daeun:visible'&&q.kind==='protection');
+ assert.equal(p.helperRole,'output');assert.ok(p.requirements.some(x=>x.id==='body-can-sustain-helper-role'&&x.satisfied===null));
+ assert.equal(p.actionRelationIds.length,1);assert.equal(p.actualSufficiency,null);
+ assert.ok(f.evidence.relations.every(e=>e.nativeEdgeId===null&&e.actualEffect===null));
+ assert.ok(n.views.every(v=>v.actualSuccess===null));
+ const limited=fixture();limited.frames[0].status='partial';limited.frames[0].missingLayers=['wolun'];const q=attachBodyUseForceReview(projectBodyUseTransition(limited),limited,force,relative).forceReview.frames[0];
+ assert.equal(q.evidence.completeScope,false);assert.ok(q.evidence.relations.every(e=>e.screen==='unresolved'&&e.relative.relation==='unresolved'));
 });
