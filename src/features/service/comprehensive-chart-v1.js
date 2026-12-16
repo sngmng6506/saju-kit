@@ -53,7 +53,7 @@ export function analyzeComprehensiveChart(input){
   selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,
   limitations:['one-request-local-native-preparation','module-statuses-not-a-single-judgment','shared-observations-not-independent-confirmation','neutral-chart-retained-on-provisional-basis','no-implicit-age-gender-or-target','derived-pillar-not-natal-anchor','no-event-prediction']};
  if(includeParallelFormationReview||includeHypothesisSynthesis){const review=projectParallelFormationReview(prepared,unified,classicalPatterns,{birthBasis});result.modules.parallelFormationReview=review;result.moduleStatuses.parallelFormationReview=review.status;}
- if(includeHypothesisSynthesis){const hypotheses=projectHypothesisSynthesis(result);result.modules.hypothesisSynthesis=hypotheses;result.moduleStatuses.hypothesisSynthesis=hypotheses.status;}
+ if(includeHypothesisSynthesis){const hypotheses=projectHypothesisSynthesis(result,{formationScope:prepared.bundle.formationScope});result.modules.hypothesisSynthesis=hypotheses;result.moduleStatuses.hypothesisSynthesis=hypotheses.status;}
  if(includeLifeEventHypotheses){const events=projectLifeEventHypotheses(result);result.modules.lifeEventHypotheses=events;result.moduleStatuses.lifeEventHypotheses=events.status;}
  if(includeInterpretationContext){const context=projectInterpretationContext(result);result.modules.interpretationContext=context;result.moduleStatuses.interpretationContext=context.status;}
  return result;

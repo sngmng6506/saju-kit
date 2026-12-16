@@ -70,8 +70,9 @@ crossTensions, 같은 계열 내 변형 차이는 withinHypothesisTensions에서
 행운의 `candidateRoutes`는 요청 시점 원본 temporalContext의 정확한
 candidateId로만 그룹화한다. ruleId, kind, 층위, 필수 행운 층위 및 원본
 JSON Pointer를 보존한다. 날짜 표본의 구조적 경로는 성격·변격·사건 확정이
-아니다. 특수격별 행운의 독립 재계산은 현재 지원하지 않으며 별도 상태로
-반환한다. 원본 포인터를 해석하여 참여자·전제·반대 경로를 함께 검토해야 한다.
+아니다. 특수격은 후보별 조건부 행운 검토를 별도로 제공한다. 후속
+[외격 행운 조건 검토 V1](special-formation-temporal-v1.md)을 참조한다.
+원본 포인터를 해석하여 참여자·전제·반대 경로를 함께 검토해야 한다.
 
 ## LLM 사용 규칙
 
