@@ -67,3 +67,5 @@
 종합 API 해설의 structure 및 symbolic 도메인에서도 동일 결과를
 비독립 근거로 참조한다. full/compact 형식 간 결과는 동일하며,
 기존 스냅샷에는 이 필드가 없을 수 있다.
+
+표면 우선 해설 정책: [십성 구조 표면 우선 해설](surface-first-ten-god-narrative-v1.md).

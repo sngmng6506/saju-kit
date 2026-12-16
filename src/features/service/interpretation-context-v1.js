@@ -59,7 +59,14 @@ export function projectInterpretationContext(result){
  const auxiliary=add([...packet,'auxiliary'],'symbolic','auxiliary');
  const patternsRoot=['modules','classicalPatterns'];
  const patternSummary=add([...patternsRoot,'summary'],'limitation','classical');
- const classical=rows([...patternsRoot,'patterns'],'symbolic','classical','natal',p=>['structural-match','native-route-linked','review-candidate'].includes(p.status));
+ const tenGodNarrative=read(result,[...patternsRoot,'tenGodNarrative']);
+ const surfaceFunctionalIds=tenGodNarrative?new Set(tenGodNarrative.surfacePatterns.map(p=>p.patternId)):null;
+ const classical=rows([...patternsRoot,'patterns'],'symbolic','classical','natal',p=>['structural-match','native-route-linked','review-candidate'].includes(p.status)&&(!surfaceFunctionalIds||p.family!=='functional'||surfaceFunctionalIds.has(p.id)));
+ const hiddenFunctional=surfaceFunctionalIds?rows([...patternsRoot,'patterns'],'conditional','surface-hidden-structure','natal',p=>p.family==='functional'&&!surfaceFunctionalIds.has(p.id)&&['structural-match','native-route-linked','review-candidate'].includes(p.status)):[];
+ const surfaceNarrative=add([...patternsRoot,'tenGodNarrative','surfacePatterns'],'symbolic','ten-god-surface-first');
+ const latentNarrative=add([...patternsRoot,'tenGodNarrative','latentSupplements'],'conditional','ten-god-surface-first');
+ const unresolvedNarrative=add([...patternsRoot,'tenGodNarrative','unresolvedSurfacePatternIds'],'limitation','ten-god-surface-first');
+ const narrativeRules=add([...patternsRoot,'tenGodNarrative','guidance'],'limitation','ten-god-surface-first');
  const classicalLinks=add([...patternsRoot,'links'],'relative-context','classical');
  const structureContrast=add([...patternsRoot,'structureContrast'],'conditional','surface-hidden-structure');
  const positionPatterns=add([...patternsRoot,'positionPatterns'],'symbolic','position-patterns');
@@ -83,7 +90,7 @@ export function projectInterpretationContext(result){
   ['formation',[judgment.formation,judgment.followingQuality,judgment.huaqiAlternatives,judgment.pattern,methodRefs.pattern]],
   ['pattern-outcome',native],['balance',[methodRefs.balance]],['climate',[methodRefs.climate]],['mediation',[methodRefs.mediation]],['remedy',[methodRefs.remedy]],
   ['useful-selection',[judgment.useful,judgment.assistant,...methodScope]],['perspectives',perspectives],
-  ['body-use',[body,bodyOutcome,bodyFrames]],['family',[family,familyReview,familyPressure,familyBody,familySources]],['life-stages',[stages]],['classical',[patternSummary,...classical,classicalLinks,positionPatterns,hourLayers,positionLayers,structureContrast]],
+  ['body-use',[body,bodyOutcome,bodyFrames]],['family',[family,familyReview,familyPressure,familyBody,familySources]],['life-stages',[stages]],['classical',[patternSummary,...classical,classicalLinks,positionPatterns,hourLayers,positionLayers,structureContrast,surfaceNarrative,latentNarrative,unresolvedNarrative,narrativeRules,...hiddenFunctional]],
   ['auxiliary',[...symbolic,auxiliary]],['temporal',[...timeRefs,...temporalShared,timeLinks,minor,familyFrames,bodyFrames]]
  ].map(([id,ids])=>({id,evidenceIds:uniq(ids.filter(Boolean)),status:ids.some(Boolean)?'returned':'unavailable',independentEvidence:false}));
  const crossMethodAgreement=[],crossMethodConflict=[],sharedMethodContexts=[];
@@ -136,7 +143,7 @@ export function projectInterpretationContext(result){
    case 'useful':ids=[judgment.useful,judgment.assistant,hypothesisRefs.natalDirections,hypothesisRefs.sharedOrdinaryMethodMemberships,...Object.values(methodRefs),...methodScope];break;
    case 'family':ids=[family,familyReview,familyPressure,familyBody,familySources];if(!family)reason='family-convention-or-module-unavailable';break;
    case 'temporal':ids=[hypothesisRefs.frames,...timeRefs,...temporalShared,timeLinks,minor,familyFrames,lifeEvents];if(!timeRefs.length)reason='no-requested-temporal-frames';break;
-   case 'symbolic':ids=[...classical,...symbolic,stages,auxiliary,classicalLinks,patternSummary,positionPatterns,positionLayers,structureContrast];break;
+   case 'symbolic':ids=[surfaceNarrative,...classical,...symbolic,stages,auxiliary,...(tenGodNarrative?[]:[classicalLinks]),patternSummary,...(tenGodNarrative?[]:[positionPatterns,positionLayers,structureContrast])];break;
    default:{
     const t=topicRows(id);ids=t.local;extra={candidateIds:t.candidateIds,seedRouteIds:t.seedRouteIds};
     // Relative and symbolic context is not domain-specific native route
@@ -145,7 +152,7 @@ export function projectInterpretationContext(result){
    }
   }
   const local=uniq(ids.filter(Boolean));
-  const supplemental=id==='relationships'?[family,familyReview,familyPressure,stages]:['disposition','learning','career','wealth','social'].includes(id)?[...perspectives,body,bodyOutcome,stages]:[];
+  const supplemental=id==='symbolic'?[latentNarrative,unresolvedNarrative,narrativeRules,...hiddenFunctional,...(tenGodNarrative?[positionPatterns,positionLayers,structureContrast,classicalLinks]:[])]:id==='relationships'?[family,familyReview,familyPressure,stages]:['disposition','learning','career','wealth','social'].includes(id)?[...perspectives,body,bodyOutcome,stages]:[];
   const status=local.length?(scope==='partial'?'partial':'evidence-returned'):supplemental.some(Boolean)?'context-only':'unavailable';
   // Even a nonempty envelope can contain only unavailable auxiliary data.
   if(id==='temporal'&&!timeRefs.length&&local.length)reason='no-requested-temporal-frames; auxiliary-only';
@@ -172,6 +179,7 @@ export function projectInterpretationContext(result){
    '직업·재물·기질·가족·행운을 균형 있게 다루고 근거가 없는 영역은 짧게 제한을 밝힌다.',
    '동일 후보의 지지·손상·구응·반대·미확정 조건을 함께 확인한다. 공통 오행을 합의로 간주하지 않는다.',
    '신살·납음·십이운성·고전 조합은 보조적 상징이며 실제 길흉과 강약을 독립 확정하지 않는다.',
+   ...(tenGodNarrative?tenGodNarrative.guidance:[]),
    ...(structureContrast?['표면 본기 별칭은 지장간 본기와 동일 원본 성분이다. 표면 조합, 추가 지장간 조합, 정확한 투간, 원본 작용 문맥을 구분한다. 같은 지지 내부 성분은 독립 그래프 작용으로 해석하지 않고 개수는 세력 또는 확률이 아니다.']:[]),
    ...(positionPatterns?['시상일위의 팔자 표면 오행 유일성과 지장간 포함 결과를 구별한다. 같은 주의 십성 조합은 위치적 구조이며 실제 성패와 원본 경로를 별도로 확인한다.','지장간 출현은 투출 중복·지지 본기·중기·여기 층을 구분해 읽고, 같은 오행 개수를 동등한 세력으로 합산하지 않는다. layerSummary는 층별 분류일 뿐 투표나 강도가 아니다.']:[]),
    '조건부 전통 해석과 엔진 확정값을 구분한다. 실제 인물·사건·미래를 확정하지 않는다.',
