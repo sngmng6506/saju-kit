@@ -28,11 +28,12 @@ export function projectParallelFormationReview(prepared,unified,classicalPattern
   limitations:['parallel-hypotheses-not-final-adoption','native-readings-not-effective-formation','direction-comparison-not-joint-efficacy','transit-element-match-not-effective-transition']};
  if(birthBasis!=='verified-chart'||!unified.chart.completeHour)return {...base,status:birthBasis!=='verified-chart'?'restricted':'partial',candidates:[],pairs:[],classicalObservations:[],frames:[],commonDirections:null,directionalCoexistence:null,nativeFormationEvidence:null,selectedCandidateId:null};
  const b=prepared.bundle,j=b.result.packet;
+ const classification=j.ordinaryClassification,preferredIds=classification?.hypothesis?.candidateIds??[];
  const functional=new Map(b.functionalReadings.map(x=>[x.candidateId,x]));
  const candidates=b.routes.map(r=>{
   const f=functional.get(r.candidateId),e=r.elementReading;
   return {id:'ordinary:'+r.candidateId,kind:'ordinary',family:r.family,nativeCandidateId:r.candidateId,
-   status:'conditional',assumptions:['ordinary-model-applicable'],nativeReading:r.reading,nativeReadingBasis:r.readingBasis,
+   status:'conditional',ordinaryPriority:preferredIds.length?(preferredIds.includes(r.candidateId)?'preferred':'alternative'):'unresolved',assumptions:['ordinary-model-applicable'],nativeReading:r.reading,nativeReadingBasis:r.readingBasis,
    functionalReading:copy(f??null),anchors:copy(r.patternAnchors),formationRoutes:copy(r.support),damageRoutes:copy(r.damage),
    rescueRoutes:copy(r.rescue),regulationRoutes:copy(r.regulation),exceptionRoutes:copy(r.exceptions),jointPlan:r.jointPlan,
    usefulRoleCandidates:copy(e),directions:directions(e.favorableCandidates,e.unfavorableCandidates,e.mixedCandidates),
@@ -62,6 +63,6 @@ export function projectParallelFormationReview(prepared,unified,classicalPattern
    actualTransition:null})),actualImpact:null};
  })??[];
  return {...base,status:'diagnostic',candidates,pairs,classicalObservations,frames,commonDirections,directionalCoexistence:solveDirectionalCoexistence(candidates),nativeFormationEvidence:projectNativeFormationEvidence(candidates,b),selectedCandidateId:null,
-  ordinaryContext:{strength:j.strength,applicability:j.formation.ordinaryApplicability,methodReview:copy(unified.natal.packet.methodReview)}};
+  ordinaryContext:{strength:j.strength,applicability:j.formation.ordinaryApplicability,classificationPolicy:classification?.policy??null,classificationStatus:classification?.status??null,preferredCandidateIds:candidates.filter(c=>c.ordinaryPriority==='preferred').map(c=>c.id),methodReview:copy(unified.natal.packet.methodReview)}};
 }
 
