@@ -14,6 +14,7 @@ import {analyzeBodyUseTransition,BODY_USE_TRANSITION_VERSION} from './body-use-t
 
 import {projectParallelFormationReview} from './parallel-formation-review-v1.js';
 import {projectHypothesisSynthesis} from './hypothesis-synthesis-v1.js';
+import {analyzeBranchContactReview} from './branch-contact-review-v1.js';
 import {COMPREHENSIVE_CHART_VERSION} from './comprehensive-chart-policy-v1.js';
 export {COMPREHENSIVE_CHART_VERSION};
 const positions=['year','month','day','hour'];
@@ -41,9 +42,11 @@ export function analyzeComprehensiveChart(input){
  (input.includeHypothesisSynthesis!==undefined&&typeof input.includeHypothesisSynthesis!=='boolean')||
  (input.includeHypothesisSynthesis===true&&input.includeParallelFormationReview===false)||
  (input.includeLifeEventHypotheses!==undefined&&typeof input.includeLifeEventHypotheses!=='boolean')||
+ (input.includeBranchContactReview!==undefined&&typeof input.includeBranchContactReview!=='boolean')||
+ (input.includeBranchContactReview===true&&input.targets===undefined)||
  (input.includeLifeEventHypotheses===true&&input.includeBodyUseTransition===false))throw invalid();
  // Accept only supported options; callers cannot supply evidence or prepared charts.
- const {birth,birthBasis,targets,cycleTarget,age,gender,kinshipConvention,referencePositions,referenceDetail,classicalFormat,includeNonMatches,includeBodyUseTransition,includeFamilyPerspectives,includeInterpretationContext,includeLifeEventHypotheses,includeParallelFormationReview,includeHypothesisSynthesis,includeTemporalMethodSynthesis,includeInterpretationScenarios}=input;
+ const {birth,birthBasis,targets,cycleTarget,age,gender,kinshipConvention,referencePositions,referenceDetail,classicalFormat,includeNonMatches,includeBodyUseTransition,includeFamilyPerspectives,includeInterpretationContext,includeLifeEventHypotheses,includeParallelFormationReview,includeHypothesisSynthesis,includeTemporalMethodSynthesis,includeInterpretationScenarios,includeBranchContactReview}=input;
  const options={birth,birthBasis,gender,kinshipConvention,convention:kinshipConvention,referencePositions,referenceDetail};
  const prepared=prepareChartKnowledge({...options,policy:CHART_KNOWLEDGE_VERSION},{captureMethods:true,captureCompound:true,captureFormationScope:includeParallelFormationReview===true||includeHypothesisSynthesis===true||includeInterpretationScenarios===true});
  const unified=buildUnifiedExplanation({...options,targets,policy:UNIFIED_EXPLANATION_VERSION},true,prepared);
@@ -66,6 +69,7 @@ export function analyzeComprehensiveChart(input){
  if(targets!==undefined){const review=projectTouqingReview(result);result.modules.touqingReview=review;result.moduleStatuses.touqingReview=review.status;const formationReview=projectTouqingFormationReview(result);result.modules.touqingFormationReview=formationReview;result.moduleStatuses.touqingFormationReview=formationReview.status;}
  if(includeTemporalMethodSynthesis||(includeInterpretationScenarios&&targets!==undefined)){const review=projectTemporalMethodSynthesis(result);result.modules.temporalMethodSynthesis=review;result.moduleStatuses.temporalMethodSynthesis=review.status;}
  if(includeInterpretationScenarios){const review=projectInterpretationScenarios(result);result.modules.interpretationScenarios=review;result.moduleStatuses.interpretationScenarios=review.status;}
+ if(includeBranchContactReview){const contacts=analyzeBranchContactReview({birth,birthBasis,gender,kinshipConvention,targets});result.modules.branchContactReview=contacts;result.moduleStatuses.branchContactReview=contacts.status;}
  if(includeInterpretationContext){const context=projectInterpretationContext(result);result.modules.interpretationContext=context;result.moduleStatuses.interpretationContext=context.status;}
  return result;
 }
