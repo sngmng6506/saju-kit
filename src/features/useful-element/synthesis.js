@@ -19,13 +19,13 @@ export function buildSynthesis(input,options){
  return buildSynthesisBundle(input,options).result;
 }
 // Request composition only; preserve the old public synthesis payload.
-export function buildSynthesisBundle(input,{shared=true,provider:provided}={}){
+export function buildSynthesisBundle(input,{shared=true,provider:provided,ordinaryPriority=false}={}){
  if(!input||typeof input!=='object'||Array.isArray(input))throw new SajuError('useful-element-input','용신 종합 분석 입력 객체가 필요합니다.');
  if(input.policy!==USEFUL_ELEMENT_SYNTHESIS_VERSION)throw new SajuError('useful-element-policy','용신 종합 분석 정책을 명시해야 합니다.');
  const args={saju:input.saju,birthBasis:input.birthBasis};
  const provider=provided??createMethodEvidence();
  const next=()=>shared?provider:createMethodEvidence();
- const {result:pattern,climateResult}=buildOutcomeV10({...args,policy:PATTERN_OUTCOME_V10_VERSION},next(),input.birth);
+ const {result:pattern,climateResult}=buildOutcomeV10({...args,policy:PATTERN_OUTCOME_V10_VERSION},next(),input.birth,{ordinaryPriority});
  const balance=evaluateBalanceUsefulElement({...args,policy:BALANCE_USEFUL_ELEMENT_VERSION},next());
  const result=composeOutcomeSynthesis(input.saju,balance,pattern);
  const priorityReview=observeSynthesisPriority(input.saju,result,pattern);

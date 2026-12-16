@@ -16,7 +16,7 @@ export function analyzeFunctionalJudgment(input){
 export function buildFunctionalJudgment(input,{captureMethods=false,captureCompound=false}={}){
  if(!input||input.policy!==FUNCTIONAL_JUDGMENT_VERSION)throw new SajuError('pattern-policy','역할 해석 정책을 명시해야 합니다.');
  const {pattern,judgment:base,methodEvidence}=buildTraditionalJudgment({...input,policy:TRADITIONAL_JUDGMENT_VERSION},{captureMethods});
- const header={version:FUNCTIONAL_JUDGMENT_VERSION,status:base.status,judgmentType:base.judgmentType,completeHour:base.completeHour,empiricallyValidated:false,independentlyValidated:false,specialPatternsAssessed:false};
+ const header={version:FUNCTIONAL_JUDGMENT_VERSION,status:base.status,judgmentType:base.judgmentType,completeHour:base.completeHour,empiricallyValidated:false,independentlyValidated:false,specialPatternsAssessed:false,ordinaryClassification:base.ordinaryClassification};
  if(!base.methods)return {routes:[],...(captureCompound?{compoundEvidence:pattern}:{}),...(captureMethods?{methodEvidence}:{}),result:{...header,judgment:null,roles:[],tenGods:[],baseline:null}};
  const baseline=synthesize(base,stemInfo(input.saju.pillars.day.stem).element);
  const m=pattern.efficacyReview.mechanismReview,actors=new Map(m.roleCapacity.occurrences.map(a=>[a.id,a]));
