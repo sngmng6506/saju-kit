@@ -1,5 +1,6 @@
 import {describePatternFamily} from '../interpretation/pattern-knowledge-v1.js';
 import {groupFormationHypotheses,compareNatalDirections,compareHypothesisDirections,compareJointHypotheses} from './hypothesis-comparison-v1.js';
+import {projectSpecialTemporalObservations,projectSpecialCandidateTemporal} from './special-formation-temporal-v1.js';
 export const HYPOTHESIS_SYNTHESIS_VERSION='multi-hypothesis-synthesis-v1-preview';
 const copy=structuredClone,uniq=xs=>[...new Set(xs)],key=JSON.stringify;
 const root='/modules/parallelFormationReview',natal='/modules/unified/natal',packet=natal+'/packet';
@@ -57,7 +58,6 @@ function summarizeVariant(c,i,conditions,allocations,method,domainContext,review
   natalDomainContextPointers:d,actualOutcome:null};
 }
 function temporalRoutes(c,frame,frameIndex){
- if(c.kind!=='ordinary')return {status:'special-candidate-not-independently-replayed',groups:[],actualTransition:null};
  const source=frame?.temporalContext;
  if(!Array.isArray(source?.rows)||source.status==='out-of-scope'||source.status==='unavailable'||source.status==='restricted')return {status:'native-temporal-rows-unavailable',groups:[],actualTransition:null};
  const grouped=new Map();
@@ -72,7 +72,9 @@ function temporalRoutes(c,frame,frameIndex){
  }
  return {status:grouped.size?'candidate-local-temporal-witnesses':'no-candidate-local-temporal-witness-returned',groups:[...grouped.values()],actualTransition:null};
 }
-function framesFor(groups,parallel,unified){
+function framesFor(groups,parallel,unified,scope){
+ const special=groups.some(g=>g.kind==='special');
+ const candidateIndex=indexBy(parallel.candidates,'id'),conditionIndex=indexBy(parallel.nativeFormationEvidence?.conditions,'candidateId');
  return (parallel.frames??[]).map((f,i)=>{
   const variants=indexBy(f.candidates,'id'),arrivals=new Map();
   for(const {row} of variants.values())for(const a of row.arrivals){
@@ -80,15 +82,20 @@ function framesFor(groups,parallel,unified){
    if(existing&&(existing.element!==a.element||existing.transitLayer!==a.transitLayer))throw Error('temporal arrival identity mismatch');
    if(!existing)arrivals.set(a.id,{id:a.id,element:a.element,transitLayer:a.transitLayer});
   }
-  return {target:copy(f.target),status:f.status,sourcePointer:root+'/frames/'+i,
+  const specialTemporalObservations=special?projectSpecialTemporalObservations(unified,i):null;
+  return {target:copy(f.target),status:f.status,sourcePointer:root+'/frames/'+i,...(special?{specialTemporalObservations}:{}),
    arrivals:[...arrivals.values()].map(a=>({...a,...compareHypothesisDirections(groups,c=>variants.get(c.id)?.row.arrivals.find(x=>x.id===a.id)?.conditionalDirection??'unassigned')})),
-   candidateRoutes:groups.flatMap(g=>g.candidates.map(c=>({hypothesisId:g.id,candidateId:c.id,...temporalRoutes(c,unified.temporal?.frames[i],i)}))),
+   candidateRoutes:groups.flatMap(g=>g.candidates.map(c=>{
+    if(c.kind==='ordinary')return {hypothesisId:g.id,candidateId:c.id,...temporalRoutes(c,unified.temporal?.frames[i],i)};
+    const specialReview=projectSpecialCandidateTemporal(c,specialTemporalObservations,{scope,pillars:unified.chart.pillars,frameIndex:i,candidateIndex:candidateIndex.get(c.id).i,conditionIndex:conditionIndex.get(c.id)?.i});
+    return {hypothesisId:g.id,candidateId:c.id,status:specialReview.status==='conditional-review'?'special-candidate-conditional-review':specialReview.status==='policy-unavailable'?'special-candidate-policy-unavailable':'special-candidate-temporal-unavailable',groups:[],specialReview,actualTransition:null};
+   })),
    actualImpact:null,actualTransition:null};
  });
 }
 // Called only from the request-owned comprehensive projection. Native
 // formation/role/path evidence is passed by reference, not replaced by a vote.
-export function projectHypothesisSynthesis(result){
+export function projectHypothesisSynthesis(result,{formationScope}={}){
  const p=result.modules.parallelFormationReview,u=result.modules.unified;
  const body=result.modules.bodyUseTransition;
  const base={version:HYPOTHESIS_SYNTHESIS_VERSION,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,selectedHypothesisId:null,actualUsefulElement:null,
@@ -116,7 +123,7 @@ export function projectHypothesisSynthesis(result){
  });
  return {...base,status:'diagnostic',hypotheses,jointHypotheses:compareJointHypotheses(groups,p.directionalCoexistence,review?.allocationCoexistence),
   natalDirections:compareNatalDirections(groups),sharedOrdinaryMethodMemberships:sharedOrdinaryMethodMemberships(groups,method),
-  frames:framesFor(groups,p,u),
+  frames:framesFor(groups,p,u,formationScope),
   bodyUseContext:body?{status:body.status,scope:'shared-relative-context-not-candidate-specific',natalPointers:[...(body.natal?.views?['/modules/bodyUseTransition/natal/views']:[]),...(body.outcomeReview?.natal?['/modules/bodyUseTransition/outcomeReview/natal']:[])],temporalPointer:body.frames?.length?'/modules/bodyUseTransition/frames':null,actualUse:null}:null,
   coverage:{nativeCandidateCount:p.candidates.length,hypothesisCount:groups.length,ordinaryHypothesisCount:groups.filter(g=>g.kind==='ordinary').length,specialHypothesisCount:groups.filter(g=>g.kind==='special').length,frameCount:p.frames.length,unmodeledCandidateIds:review?.allocationCoexistence?.unmodeled?.map(x=>x.candidateId)??[],scope:'retained-native-candidates-only'},
   interpretationGuidance:[
@@ -125,6 +132,7 @@ export function projectHypothesisSynthesis(result){
    'crossTensions는 서로 다른 가설의 조건부 작용 방향 차이이며 실제 양립 불가능이나 길흉 확정이 아니다.',
    '공통 방법론 소속과 조건부 방향을 구분하고, 체용은 별도의 공통 상대 관점으로만 검토한다.',
    '행운의 후보별 실제 구조 근거는 sourcePointers를 따라 조건과 참여자를 확인한다. 오행 방향만으로 성격·변격을 단정하지 않는다.',
+   '외격 행운은 후보별 유지·반대 유입, 정확한 합 참여자 경쟁, 근 접근과 지지 조합의 최소 층위를 검토한다. 실제 합화·종격 변화 판단은 미확정이다.',
    '미모델링·미확정 및 모형 탐색 제한을 불성립 또는 확률로 변환하지 않는다.'
   ]};
 }
