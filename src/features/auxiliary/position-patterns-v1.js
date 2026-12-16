@@ -12,7 +12,7 @@ const isSame=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
 // Surface means exactly one glyph per stem and branch. The branch's
 // representative ten god uses the existing principal-qi convention, not
 // the union of residual/middle/principal hidden occurrences.
-function inventory(p){
+export function buildPositionInventory(p){
  const rows=[];
  for(const position of POS){
   const q=p[position];if(!q)continue;
@@ -142,7 +142,7 @@ export function projectPositionPatterns(chart,{birthBasis,functional}){
  const base={version:POSITION_PATTERNS_VERSION,completeHour,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,
   limitations:['eight-visible-glyphs-not-weighted-strength','branch-ten-god-is-principal-representative','expanded-occurrences-do-not-double-count-branch','generalized-hour-screen-not-classical-formation','same-pillar-role-pair-not-effective-action','native-witness-links-require-exact-actor-order','shared-evidence-not-independent-confirmation','no-personal-outcome','hidden-depth-is-ordinal-not-weighted','root-and-repetition-readings-unresolved']};
  if(birthBasis!=='verified-chart')return {...base,status:'restricted',surfaceInventory:[],hourSingleElement:null,pillarPatterns:[],layerSummary:null};
- const rows=inventory(p),surfaceInventory=rows.flatMap(r=>[copy(r.visible),{...copy(r.branch),nativeActorId:r.principalId}]);
+ const rows=buildPositionInventory(p),surfaceInventory=rows.flatMap(r=>[copy(r.visible),{...copy(r.branch),nativeActorId:r.principalId}]);
  const pillarPatterns=localPatterns(rows,functional);
  return {...base,status:completeHour?'diagnostic':'partial',surfaceInventory,hourSingleElement:hourSingle(rows,completeHour),pillarPatterns,layerSummary:layerSummary(pillarPatterns)};
 }
