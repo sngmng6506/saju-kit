@@ -75,6 +75,7 @@ export function projectInterpretationContext(result){
  // Layer readings keep 투출/표면 지지/지장간 separate for narration; they never vote.
  const hourLayers=read(result,[...patternsRoot,'positionPatterns','hourSingleElement','layerReading'])?add([...patternsRoot,'positionPatterns','hourSingleElement','layerReading'],'symbolic','position-patterns'):null;
  const positionLayers=read(result,[...patternsRoot,'positionPatterns','layerSummary'])?add([...patternsRoot,'positionPatterns','layerSummary'],'symbolic','position-patterns'):null;
+ const touqingFormation=add(['modules','touqingFormationReview'],'conditional','touqing-formation','temporal');
  const touqing=add(['modules','touqingReview'],'conditional','touqing','temporal');
  const timeRoot=['modules','unified','temporal'];
  const frames=read(result,[...timeRoot,'frames'])??[];
@@ -93,7 +94,7 @@ export function projectInterpretationContext(result){
   ['pattern-outcome',native],['balance',[methodRefs.balance]],['climate',[methodRefs.climate]],['mediation',[methodRefs.mediation]],['remedy',[methodRefs.remedy]],
   ['useful-selection',[judgment.useful,judgment.assistant,...methodScope]],['perspectives',perspectives],
   ['body-use',[body,bodyOutcome,bodyFrames]],['family',[family,familyReview,familyPressure,familyBody,familySources]],['life-stages',[stages]],['classical',[patternSummary,...classical,classicalLinks,positionPatterns,hourLayers,positionLayers,structureContrast,surfaceNarrative,latentNarrative,internalComposition,unresolvedNarrative,narrativeRules,...hiddenFunctional]],
-  ['auxiliary',[...symbolic,auxiliary]],['temporal',[touqing,...timeRefs,...temporalShared,timeLinks,minor,familyFrames,bodyFrames]]
+  ['auxiliary',[...symbolic,auxiliary]],['temporal',[touqing,touqingFormation,...timeRefs,...temporalShared,timeLinks,minor,familyFrames,bodyFrames]]
  ].map(([id,ids])=>({id,evidenceIds:uniq(ids.filter(Boolean)),status:ids.some(Boolean)?'returned':'unavailable',independentEvidence:false}));
  const crossMethodAgreement=[],crossMethodConflict=[],sharedMethodContexts=[];
  const comparison=m?.strengthComparison;
@@ -144,7 +145,7 @@ export function projectInterpretationContext(result){
    case 'pattern':ids=[judgment.formation,judgment.pattern,judgment.ordinaryClassification,hypothesisRefs.hypotheses,hypothesisRefs.jointHypotheses,judgment.followingQuality,judgment.huaqiAlternatives,methodRefs.pattern,hourSingle,hourLayers,...native];break;
    case 'useful':ids=[judgment.useful,judgment.assistant,hypothesisRefs.natalDirections,hypothesisRefs.sharedOrdinaryMethodMemberships,...Object.values(methodRefs),...methodScope];break;
    case 'family':ids=[family,familyReview,familyPressure,familyBody,familySources];if(!family)reason='family-convention-or-module-unavailable';break;
-   case 'temporal':ids=[touqing,hypothesisRefs.frames,...timeRefs,...temporalShared,timeLinks,minor,familyFrames,lifeEvents];if(!timeRefs.length)reason='no-requested-temporal-frames';break;
+   case 'temporal':ids=[touqing,touqingFormation,hypothesisRefs.frames,...timeRefs,...temporalShared,timeLinks,minor,familyFrames,lifeEvents];if(!timeRefs.length)reason='no-requested-temporal-frames';break;
    case 'symbolic':ids=[surfaceNarrative,...classical,...symbolic,stages,auxiliary,...(tenGodNarrative?[]:[classicalLinks]),patternSummary,...(tenGodNarrative?[]:[positionPatterns,positionLayers,structureContrast])];break;
    default:{
     const t=topicRows(id);ids=t.local;extra={candidateIds:t.candidateIds,seedRouteIds:t.seedRouteIds};
@@ -186,6 +187,7 @@ export function projectInterpretationContext(result){
    ...(positionPatterns?['시상일위의 팔자 표면 오행 유일성과 지장간 포함 결과를 구별한다. 같은 주의 십성 조합은 위치적 구조이며 실제 성패와 원본 경로를 별도로 확인한다.','지장간 출현은 투출 중복·지지 본기·중기·여기 층을 구분해 읽고, 같은 오행 개수를 동등한 세력으로 합산하지 않는다. layerSummary는 층별 분류일 뿐 투표나 강도가 아니다.']:[]),
    '조건부 전통 해석과 엔진 확정값을 구분한다. 실제 인물·사건·미래를 확정하지 않는다.',
    ...(hasHypotheses?['다중 가설의 원국 공통 방향·조건부 방향·상충·미확정을 분리한다. 격국 계열 우선순위, 모형의 양립 근거, 실제 성격 여부를 동일시하지 않는다. 행운은 후보별 원본 경로의 필수 층위와 조건을 확인한다. 외격은 specialReview에서 합 경쟁·근 접근·유지 및 반대 유입을 구별하며, 조건 관측을 실제 성립으로 해석하지 않는다.']:[]),
+   ...(touqingFormation?['투청 연계 성패구응은 후보별 원본 지지·손상·구응 및 기존 경로 접촉을 구별한다. 하나의 유입에 대응하는 여러 지장간을 중복 투표하지 않는다. 구응은 정확한 위협 경로 연결을 검토하고 취소·충족·격국 변화를 확정하지 않는다. 원본 미평가 후보는 미확정으로 유지한다. 전체 시점의 혼재를 세운만의 영향으로 설명하지 말고 정확한 필수 행운 층위 집합을 읽는다.']:[]),
    ...(touqing?['투청은 행운 천간과 원국 지장간의 정확한 동간 일치만을 말한다. 이미 투출된 성분의 반복 및 동오행 타간, 새 회국을 구별하고 월령 투청·회국도 실제 성격변격으로 확정하지 않는다.']:[]),
    ...(lifeEvents?['생활 사건 후보는 서로 배타적이지 않은 편집적 사례다. 원본 근거와 필수 행운 층위를 확인하고 사건 발생, 길흉, 확률을 단정하지 않는다.']:[]),
    'references의 JSON Pointer는 원래 종합 결과를 가리킨다. 포인터를 읽지 않았다면 해당 근거를 확인했다고 주장하지 않는다.'
