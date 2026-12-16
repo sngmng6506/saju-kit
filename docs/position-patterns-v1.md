@@ -105,3 +105,5 @@ independentEvidence false). layerReading은 격국(pattern) 주제, layerSummary
 개수를 동등한 세력으로 합산하지 않는다.
 기존 고전 기능 조합과 위치 기반 조합은 동일한 원국 관측을 공유하며 별도 투표나
 길흉 확률을 생성하지 않는다. actualFormation/actualOutcome은 항상 null이다.
+
+후속 비교 계층: [표면·지장간 구조 대비](surface-hidden-structure-contrast-v1.md).
