@@ -1,6 +1,6 @@
 # V10 — 투청 연계 성패구응 검토
 
-대상 시점이 지정된 종합 API에서 `modules.touqingFormationReview`를 추가한다.
+종합 API에서 `targets`와 `includeTouqingReview: true`를 함께 지정하면 `modules.touqingFormationReview`를 추가한다(V9 투청 검토와 같은 옵션).
 V9의 [투청 및 성격변격 검토](touqing-review-v1.md)를 기존 native temporal
 domain context와 연결하는 관찰 계층이며 새로운 격국 판단기가 아니다.
 

@@ -7,7 +7,7 @@ import {observeTransitLayers} from '../src/features/transit/evidence.js';
 const pillar=text=>({stem:text[0],branch:text[1],text});
 const birth={y:2057,m:6,d:13,hh:8,mm:30,calendar:'solar',timezone:'Asia/Seoul'},input={policy:COMPREHENSIVE_CHART_VERSION,birth,birthBasis:'verified-chart',gender:'남',includeInterpretationContext:true};
 const target={y:2087,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'};
-const r=analyzeComprehensiveChart({...input,targets:[target]}),review=r.modules.touqingReview;
+const r=analyzeComprehensiveChart({...input,targets:[target],includeTouqingReview:true}),review=r.modules.touqingReview;
 const read=(obj,p)=>p.split('/').slice(1).reduce((a,k)=>a[k],obj);
 function make(pillars,layers){
  const o=observeTransitLayers({pillars},layers,{crossLayerRepetitionOnly:true});
@@ -50,9 +50,11 @@ test('only newly completed full branch groups are reviewed; alternate minimum la
 });
 test('no target is no implicit forecast; restricted result retains no frame; no gender does not invent daeun',()=>{
  assert.equal(analyzeComprehensiveChart(input).modules.touqingReview,undefined);
- const restricted=analyzeComprehensiveChart({...input,birthBasis:'provisional-chart',targets:[target]}).modules.touqingReview;
+ assert.equal(analyzeComprehensiveChart({...input,targets:[target]}).modules.touqingReview,undefined);
+ assert.throws(()=>analyzeComprehensiveChart({...input,includeTouqingReview:true}));
+ const restricted=analyzeComprehensiveChart({...input,birthBasis:'provisional-chart',targets:[target],includeTouqingReview:true}).modules.touqingReview;
  assert.equal(restricted.status,'restricted');assert.deepEqual(restricted.frames,[]);
  const {gender,...without}=input;
- const f=analyzeComprehensiveChart({...without,targets:[target]}).modules.touqingReview.frames[0];
+ const f=analyzeComprehensiveChart({...without,targets:[target],includeTouqingReview:true}).modules.touqingReview.frames[0];
  assert.ok(f.missingLayers.includes('daeun'));assert.ok(f.projectionReviews.every(x=>x.transitLayer!=='daeun'));
 });

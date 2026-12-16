@@ -26,7 +26,7 @@
 
 ## 종합 API
 
-`targets`가 주어진 경우 `modules.touqingReview.frames`를 반환.
+`targets`와 `includeTouqingReview: true`를 함께 지정한 경우 `modules.touqingReview.frames`를 반환. `targets` 없이 옵션만 켜면 입력 오류다. V9~V13은 `targets`만 있어도 자동으로 붙었는데, 기존 응답 보존 원칙과 V41 parity 계약을 어겨 옵트인으로 바꿨다.
 원본 temporal arrival의 visible stem만 사용한다. 미상 대운을 생성하지 않는다.
 
 - 정확한 동간 일치: 이미 투간한 성분의 반복, 일간 기준 일치, 신규 외부

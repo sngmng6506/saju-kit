@@ -4,7 +4,7 @@ import {analyzeComprehensiveChart,COMPREHENSIVE_CHART_VERSION} from '../src/feat
 import {projectTouqingFormationReview as project} from '../src/features/service/touqing-formation-review-v1.js';
 const birth={y:2057,m:6,d:13,hh:8,mm:30,calendar:'solar',timezone:'Asia/Seoul'},input={policy:COMPREHENSIVE_CHART_VERSION,birth,birthBasis:'verified-chart',gender:'남',includeInterpretationContext:true};
 const targets=[{y:2085,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'},{y:2087,m:6,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'}];
-const r=analyzeComprehensiveChart({...input,targets,includeHypothesisSynthesis:true}),f=r.modules.touqingFormationReview.frames[0];
+const r=analyzeComprehensiveChart({...input,targets,includeHypothesisSynthesis:true,includeTouqingReview:true}),f=r.modules.touqingFormationReview.frames[0];
 const read=(x,p)=>p.split('/').slice(1).reduce((x,k)=>x[k],x);
 test('candidate-local support and damage remain mixed; matching three hidden slots never triple counts route',()=>{
  const c=f.candidateReviews.find(c=>c.candidateId==='principal:정');
@@ -56,6 +56,6 @@ test('same-element wrong stem, wrong-layer arrival, mismatched counterpart and u
 });
 test('no targets and provisional data do not generate route assessments',()=>{
  assert.equal(analyzeComprehensiveChart(input).modules.touqingFormationReview,undefined);
- const x=analyzeComprehensiveChart({...input,birthBasis:'provisional-chart',targets}).modules.touqingFormationReview;
+ const x=analyzeComprehensiveChart({...input,birthBasis:'provisional-chart',targets,includeTouqingReview:true}).modules.touqingFormationReview;
  assert.equal(x.status,'restricted');assert.deepEqual(x.frames,[]);
 });

@@ -43,10 +43,12 @@ export function analyzeComprehensiveChart(input){
  (input.includeHypothesisSynthesis===true&&input.includeParallelFormationReview===false)||
  (input.includeLifeEventHypotheses!==undefined&&typeof input.includeLifeEventHypotheses!=='boolean')||
  (input.includeBranchContactReview!==undefined&&typeof input.includeBranchContactReview!=='boolean')||
+ (input.includeTouqingReview!==undefined&&typeof input.includeTouqingReview!=='boolean')||
+ (input.includeTouqingReview===true&&input.targets===undefined)||
  (input.includeBranchContactReview===true&&input.targets===undefined)||
  (input.includeLifeEventHypotheses===true&&input.includeBodyUseTransition===false))throw invalid();
  // Accept only supported options; callers cannot supply evidence or prepared charts.
- const {birth,birthBasis,targets,cycleTarget,age,gender,kinshipConvention,referencePositions,referenceDetail,classicalFormat,includeNonMatches,includeBodyUseTransition,includeFamilyPerspectives,includeInterpretationContext,includeLifeEventHypotheses,includeParallelFormationReview,includeHypothesisSynthesis,includeTemporalMethodSynthesis,includeInterpretationScenarios,includeBranchContactReview}=input;
+ const {birth,birthBasis,targets,cycleTarget,age,gender,kinshipConvention,referencePositions,referenceDetail,classicalFormat,includeNonMatches,includeBodyUseTransition,includeFamilyPerspectives,includeInterpretationContext,includeLifeEventHypotheses,includeParallelFormationReview,includeHypothesisSynthesis,includeTemporalMethodSynthesis,includeInterpretationScenarios,includeBranchContactReview,includeTouqingReview}=input;
  const options={birth,birthBasis,gender,kinshipConvention,convention:kinshipConvention,referencePositions,referenceDetail};
  const prepared=prepareChartKnowledge({...options,policy:CHART_KNOWLEDGE_VERSION},{captureMethods:true,captureCompound:true,captureFormationScope:includeParallelFormationReview===true||includeHypothesisSynthesis===true||includeInterpretationScenarios===true});
  const unified=buildUnifiedExplanation({...options,targets,policy:UNIFIED_EXPLANATION_VERSION},true,prepared);
@@ -66,7 +68,8 @@ export function analyzeComprehensiveChart(input){
  if(includeParallelFormationReview||includeHypothesisSynthesis||includeInterpretationScenarios){const review=projectParallelFormationReview(prepared,unified,classicalPatterns,{birthBasis});result.modules.parallelFormationReview=review;result.moduleStatuses.parallelFormationReview=review.status;}
  if(includeHypothesisSynthesis||includeInterpretationScenarios){const hypotheses=projectHypothesisSynthesis(result,{formationScope:prepared.bundle.formationScope});result.modules.hypothesisSynthesis=hypotheses;result.moduleStatuses.hypothesisSynthesis=hypotheses.status;}
  if(includeLifeEventHypotheses){const events=projectLifeEventHypotheses(result);result.modules.lifeEventHypotheses=events;result.moduleStatuses.lifeEventHypotheses=events.status;}
- if(targets!==undefined){const review=projectTouqingReview(result);result.modules.touqingReview=review;result.moduleStatuses.touqingReview=review.status;const formationReview=projectTouqingFormationReview(result);result.modules.touqingFormationReview=formationReview;result.moduleStatuses.touqingFormationReview=formationReview.status;}
+ // Opt-in since V9 auto-attached it to every targeted request and broke the legacy envelope.
+ if(includeTouqingReview){const review=projectTouqingReview(result);result.modules.touqingReview=review;result.moduleStatuses.touqingReview=review.status;const formationReview=projectTouqingFormationReview(result);result.modules.touqingFormationReview=formationReview;result.moduleStatuses.touqingFormationReview=formationReview.status;}
  if(includeTemporalMethodSynthesis||(includeInterpretationScenarios&&targets!==undefined)){const review=projectTemporalMethodSynthesis(result);result.modules.temporalMethodSynthesis=review;result.moduleStatuses.temporalMethodSynthesis=review.status;}
  if(includeInterpretationScenarios){const review=projectInterpretationScenarios(result);result.modules.interpretationScenarios=review;result.moduleStatuses.interpretationScenarios=review.status;}
  if(includeBranchContactReview){const contacts=analyzeBranchContactReview({birth,birthBasis,gender,kinshipConvention,targets});result.modules.branchContactReview=contacts;result.moduleStatuses.branchContactReview=contacts.status;}
