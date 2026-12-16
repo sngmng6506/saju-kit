@@ -5,6 +5,7 @@ import {projectAuxiliaryCycles} from '../auxiliary/auxiliary-cycles-v1.js';
 import {projectClassicalPatterns} from '../auxiliary/classical-patterns-v1.js';
 import {projectFamilyPerspectives} from './family-perspectives-v1.js';
 import {projectLifeEventHypotheses} from './life-event-hypotheses-v1.js';
+import {projectTouqingFormationReview} from './touqing-formation-review-v1.js';
 import {projectTouqingReview} from './touqing-review-v1.js';
 import {projectInterpretationContext} from './interpretation-context-v1.js';
 import {analyzeBodyUseTransition,BODY_USE_TRANSITION_VERSION} from './body-use-transition-v1.js';
@@ -56,7 +57,7 @@ export function analyzeComprehensiveChart(input){
  if(includeParallelFormationReview||includeHypothesisSynthesis){const review=projectParallelFormationReview(prepared,unified,classicalPatterns,{birthBasis});result.modules.parallelFormationReview=review;result.moduleStatuses.parallelFormationReview=review.status;}
  if(includeHypothesisSynthesis){const hypotheses=projectHypothesisSynthesis(result,{formationScope:prepared.bundle.formationScope});result.modules.hypothesisSynthesis=hypotheses;result.moduleStatuses.hypothesisSynthesis=hypotheses.status;}
  if(includeLifeEventHypotheses){const events=projectLifeEventHypotheses(result);result.modules.lifeEventHypotheses=events;result.moduleStatuses.lifeEventHypotheses=events.status;}
- if(targets!==undefined){const review=projectTouqingReview(result);result.modules.touqingReview=review;result.moduleStatuses.touqingReview=review.status;}
+ if(targets!==undefined){const review=projectTouqingReview(result);result.modules.touqingReview=review;result.moduleStatuses.touqingReview=review.status;const formationReview=projectTouqingFormationReview(result);result.modules.touqingFormationReview=formationReview;result.moduleStatuses.touqingFormationReview=formationReview.status;}
  if(includeInterpretationContext){const context=projectInterpretationContext(result);result.modules.interpretationContext=context;result.moduleStatuses.interpretationContext=context.status;}
  return result;
 }
