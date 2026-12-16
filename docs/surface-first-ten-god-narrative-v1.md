@@ -40,3 +40,12 @@
 `actualFormation`, `actualEffect`, `actualActivation`은 null이다.
 출생 근거가 잠정적이면 두 목록을 비워 반환한다. 시각 미상에는
 미관측 구조를 불성립으로 분류하지 않는다. full/compact는 동일하다.
+
+## V9 정정
+
+지장간 조합의 존재만으로 잠재 성격을 부여할 문헌적 근거는 부족하다.
+따라서 `latentSupplements`는 실제 천간과 추가 지장간이 함께 참여하는
+조건부 작용 검토에 한정한다. 지장간끼리의 모든 추가 조합은
+`internalComposition`으로 옮기며 성격 해설을 부여하지 않는다.
+기존 구조·native 증거는 보존한다.
+[투청 및 행운 검토](touqing-review-v1.md)를 참조한다.
