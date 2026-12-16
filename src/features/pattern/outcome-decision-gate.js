@@ -103,7 +103,7 @@ export function observeOutcomeDecision(result){
   const joint=global.some(s=>['integrated-evidence-invalid','candidate-coverage-mismatch','witness-coverage-mismatch','chart-evidence-unavailable'].includes(s))||c.status!=='abstained'?null:mechanism.get(q.candidateId)?.joint??null;
   return {...c,jointHypothesis:joint,combinationRoles:joint?mechanism.get(q.candidateId)?.combinationRoles??null:null,branchAccess:joint?mechanism.get(q.candidateId)?.branchAccess??null:null};
  });
- const pref=result.preference,h=pref?.hypothesis;
+ const pref=result.ordinaryClassification??result.preference,h=pref?.hypothesis;
  const hypothesis=h&&pref.status==='hypothesis'?{family:h.family,candidateIds:[...h.candidateIds],anchorStems:[...h.anchorStems],grounds:[...h.grounds],confirmed:false}:null;
  const globalInvalid=global.some(s=>['integrated-evidence-invalid','candidate-coverage-mismatch','witness-coverage-mismatch','chart-evidence-unavailable'].includes(s))||candidates.some(q=>q.status==='invalid-evidence');
  const usableHypothesis=!globalInvalid&&result.completeHour&&hypothesis&&hypothesis.candidateIds.length&&hypothesis.candidateIds.every(id=>candidates.some(q=>q.candidateId===id&&q.status==='abstained'&&q.family===hypothesis.family));
