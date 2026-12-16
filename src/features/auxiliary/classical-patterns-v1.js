@@ -4,6 +4,7 @@ import {projectNamedPatterns} from './named-patterns-v1.js';
 import {projectSeasonalStemPatterns} from './seasonal-stem-patterns-v1.js';
 import {projectWholeChartPatterns} from './whole-chart-patterns-v1.js';
 import {projectFunctionalPatterns} from './functional-patterns-v1.js';
+import {projectPositionPatterns} from './position-patterns-v1.js';
 import {listPatternLiterature,PATTERN_LITERATURE_VERSION} from './pattern-literature-v1.js';
 
 export const CLASSICAL_PATTERNS_VERSION='classical-patterns-v1-preview';
@@ -52,7 +53,7 @@ export function projectClassicalPatterns(prepared,input){
  const full={version:CLASSICAL_PATTERNS_VERSION,literatureVersion:PATTERN_LITERATURE_VERSION,format:'full',status:modules[0].status,completeHour:modules[0].completeHour,
   chart:restricted?null:{pillars:structuredClone(chart.pillars)},catalogSize:literature.size,summary:{evaluated:patterns.length,returned:shown.length,counts},
   modules:Object.fromEntries(modules.map((m,i)=>[families[i],{version:m.version,status:m.status,catalogSize:m.catalogSize,limitations:m.limitations}])),
-  nativeScope:modules[3].nativeScope,actors:modules[3].actors,patterns:shown,links,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,
+  nativeScope:modules[3].nativeScope,actors:modules[3].actors,patterns:shown,links,positionPatterns:projectPositionPatterns(chart,{birthBasis:input.birthBasis,functional:modules[3]}),selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,
   limitations:['independent-source-scoped-screens','no-formation-or-personal-outcome-confirmation','shared-evidence-not-independent-confirmation','coexistence-not-effective-action','literature-review-not-full-rule-verification','related-names-not-equivalent']};
  return input.format==='full'?full:compact(full);
 }

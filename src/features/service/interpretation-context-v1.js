@@ -61,6 +61,8 @@ export function projectInterpretationContext(result){
  const patternSummary=add([...patternsRoot,'summary'],'limitation','classical');
  const classical=rows([...patternsRoot,'patterns'],'symbolic','classical','natal',p=>['structural-match','native-route-linked','review-candidate'].includes(p.status));
  const classicalLinks=add([...patternsRoot,'links'],'relative-context','classical');
+ const positionPatterns=add([...patternsRoot,'positionPatterns'],'symbolic','position-patterns');
+ const hourSingle=read(result,[...patternsRoot,'positionPatterns','hourSingleElement','status'])==='structural-match'?add([...patternsRoot,'positionPatterns','hourSingleElement'],'symbolic','position-patterns'):null;
  const timeRoot=['modules','unified','temporal'];
  const frames=read(result,[...timeRoot,'frames'])??[];
  const timeRefs=rows([...timeRoot,'frames'],'sampled-temporal','temporal','temporal');
@@ -77,7 +79,7 @@ export function projectInterpretationContext(result){
   ['formation',[judgment.formation,judgment.followingQuality,judgment.huaqiAlternatives,judgment.pattern,methodRefs.pattern]],
   ['pattern-outcome',native],['balance',[methodRefs.balance]],['climate',[methodRefs.climate]],['mediation',[methodRefs.mediation]],['remedy',[methodRefs.remedy]],
   ['useful-selection',[judgment.useful,judgment.assistant,...methodScope]],['perspectives',perspectives],
-  ['body-use',[body,bodyOutcome,bodyFrames]],['family',[family,familyReview,familyPressure,familyBody,familySources]],['life-stages',[stages]],['classical',[patternSummary,...classical,classicalLinks]],
+  ['body-use',[body,bodyOutcome,bodyFrames]],['family',[family,familyReview,familyPressure,familyBody,familySources]],['life-stages',[stages]],['classical',[patternSummary,...classical,classicalLinks,positionPatterns]],
   ['auxiliary',[...symbolic,auxiliary]],['temporal',[...timeRefs,...temporalShared,timeLinks,minor,familyFrames,bodyFrames]]
  ].map(([id,ids])=>({id,evidenceIds:uniq(ids.filter(Boolean)),status:ids.some(Boolean)?'returned':'unavailable',independentEvidence:false}));
  const crossMethodAgreement=[],crossMethodConflict=[],sharedMethodContexts=[];
@@ -126,11 +128,11 @@ export function projectInterpretationContext(result){
   let ids=[],reason=null,extra={};
   switch(id){
    case 'structure':ids=[structure,judgment.strength,judgment.formation,methodRefs.balance,...perspectives.slice(0,1),stages];break;
-   case 'pattern':ids=[judgment.formation,judgment.pattern,judgment.ordinaryClassification,hypothesisRefs.hypotheses,hypothesisRefs.jointHypotheses,judgment.followingQuality,judgment.huaqiAlternatives,methodRefs.pattern,...native];break;
+   case 'pattern':ids=[judgment.formation,judgment.pattern,judgment.ordinaryClassification,hypothesisRefs.hypotheses,hypothesisRefs.jointHypotheses,judgment.followingQuality,judgment.huaqiAlternatives,methodRefs.pattern,hourSingle,...native];break;
    case 'useful':ids=[judgment.useful,judgment.assistant,hypothesisRefs.natalDirections,hypothesisRefs.sharedOrdinaryMethodMemberships,...Object.values(methodRefs),...methodScope];break;
    case 'family':ids=[family,familyReview,familyPressure,familyBody,familySources];if(!family)reason='family-convention-or-module-unavailable';break;
    case 'temporal':ids=[hypothesisRefs.frames,...timeRefs,...temporalShared,timeLinks,minor,familyFrames,lifeEvents];if(!timeRefs.length)reason='no-requested-temporal-frames';break;
-   case 'symbolic':ids=[...classical,...symbolic,stages,auxiliary,classicalLinks,patternSummary];break;
+   case 'symbolic':ids=[...classical,...symbolic,stages,auxiliary,classicalLinks,patternSummary,positionPatterns];break;
    default:{
     const t=topicRows(id);ids=t.local;extra={candidateIds:t.candidateIds,seedRouteIds:t.seedRouteIds};
     // Relative and symbolic context is not domain-specific native route
@@ -166,6 +168,7 @@ export function projectInterpretationContext(result){
    '직업·재물·기질·가족·행운을 균형 있게 다루고 근거가 없는 영역은 짧게 제한을 밝힌다.',
    '동일 후보의 지지·손상·구응·반대·미확정 조건을 함께 확인한다. 공통 오행을 합의로 간주하지 않는다.',
    '신살·납음·십이운성·고전 조합은 보조적 상징이며 실제 길흉과 강약을 독립 확정하지 않는다.',
+   ...(positionPatterns?['시상일위의 팔자 표면 오행 유일성과 지장간 포함 결과를 구별한다. 같은 주의 십성 조합은 위치적 구조이며 실제 성패와 원본 경로를 별도로 확인한다.']:[]),
    '조건부 전통 해석과 엔진 확정값을 구분한다. 실제 인물·사건·미래를 확정하지 않는다.',
    ...(hasHypotheses?['다중 가설의 원국 공통 방향·조건부 방향·상충·미확정을 분리한다. 격국 계열 우선순위, 모형의 양립 근거, 실제 성격 여부를 동일시하지 않는다. 행운은 후보별 원본 경로의 필수 층위와 조건을 확인한다. 외격은 specialReview에서 합 경쟁·근 접근·유지 및 반대 유입을 구별하며, 조건 관측을 실제 성립으로 해석하지 않는다.']:[]),
    ...(lifeEvents?['생활 사건 후보는 서로 배타적이지 않은 편집적 사례다. 원본 근거와 필수 행운 층위를 확인하고 사건 발생, 길흉, 확률을 단정하지 않는다.']:[]),
