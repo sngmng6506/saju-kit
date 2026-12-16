@@ -136,3 +136,46 @@ test('60 varied synthetic charts: surface counts and same-pillar pairs agree wit
   checkNull(r);
  }
 });
+test('layer reading separates transparent stems, surface branch roots and hidden qi depth',()=>{
+ const l=position(chart).hourSingleElement.layerReading;
+ assert.equal(l.tier,'surface-unique-hidden-present');
+ assert.deepEqual(l.layers,{transparentStems:[],surfaceBranches:[],hiddenOnly:['hidden:year:계','hidden:day:계','hidden:hour:계']});
+ assert.deepEqual(l.occurrences.map(o=>[o.id,o.depth,o.ownPillar]),[['hidden:year:계','hidden-residual',false],['hidden:day:계','hidden-residual',false],['hidden:hour:계','hidden-middle',true]]);
+ assert.deepEqual(l.roots,{ownPillar:['hidden:hour:계'],monthBranch:[],strongestDepth:'hidden-middle'});
+ assert.equal(l.sameTenGodIds.length,0);
+ assert.equal(l.mixedPolarityIds.length,3);
+ assert.equal(l.effectiveForce,null);
+ assert.ok(l.occurrences.every(o=>o.readings.includes('anchor-root')&&o.readings.includes('repetition-candidate')));
+ // A same-element branch under the hour stem is a surface root, not a transparent stem repetition.
+ const rooted=position({pillars:{...chart.pillars,hour:pillar('임자')}}).hourSingleElement.layerReading;
+ assert.equal(rooted.tier,'stem-unique-branch-present');
+ assert.deepEqual(rooted.layers.transparentStems,[]);
+ assert.deepEqual(rooted.layers.surfaceBranches,['surface:branch:hour']);
+ assert.equal(rooted.roots.strongestDepth,'surface');
+ assert.equal(rooted.occurrences.find(o=>o.layer==='branch').nativeActorId,'hidden:hour:계');
+ assert.ok(rooted.occurrences.every(o=>o.id!=='hidden:hour:계'));
+ const repeated=position({pillars:{...chart.pillars,year:pillar('계축')}}).hourSingleElement.layerReading;
+ assert.equal(repeated.tier,'stem-repeated');
+ assert.deepEqual(repeated.layers.transparentStems,['visible:year']);
+ assert.equal(repeated.occurrences.find(o=>o.id==='visible:year').reading,'transparent-repetition');
+ const clear=position({pillars:{year:pillar('갑인'),month:pillar('병인'),day:pillar('갑인'),hour:pillar('경오')}}).hourSingleElement;
+ assert.equal(clear.status,'structural-match');
+ assert.equal(clear.layerReading.tier,'unique-all-layers');
+ assert.equal(clear.layerReading.roots.strongestDepth,null);
+ assert.equal(position({pillars:{...chart.pillars,hour:null}}).hourSingleElement.layerReading,null);
+});
+test('same-pillar patterns are ordered surface, middle, residual and summarized without independent votes',()=>{
+ const r=position(chart),p=r.pillarPatterns;
+ const order=['surface','hidden-middle','hidden-residual'];
+ assert.ok(p.every((x,i)=>!i||order.indexOf(p[i-1].strongestDepth)<=order.indexOf(x.strongestDepth)));
+ assert.ok(p.every(x=>x.witnesses.every(w=>(w.visibility==='surface')===(w.depth==='surface'))));
+ assert.equal(p.find(x=>x.id==='hour:hurting-wears-resource').strongestDepth,'surface');
+ assert.equal(p.find(x=>x.id==='hour:hurting-generates-wealth').strongestDepth,'hidden-residual');
+ assert.ok(r.layerSummary.surface.includes('hour:hurting-wears-resource'));
+ assert.ok(r.layerSummary.hiddenResidual.includes('hour:hurting-generates-wealth'));
+ assert.equal(r.layerSummary.independentEvidence,false);
+ const all=[...r.layerSummary.surface,...r.layerSummary.hiddenMiddle,...r.layerSummary.hiddenResidual];
+ assert.deepEqual(all.sort(),p.map(x=>x.id).sort());
+ for(const x of p)assert.equal(x.hiddenSupplement,x.visibility==='surface'&&x.witnesses.some(w=>w.visibility==='hidden-only'));
+ assert.equal(position(chart,{birthBasis:'provisional-chart'}).layerSummary,null);
+});

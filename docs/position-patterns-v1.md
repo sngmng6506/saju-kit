@@ -31,6 +31,36 @@ classicalNameContext는 참고 맥락일 뿐 기존 성격 판정이 아니다.
 일간과 같은 오행을 기준으로 한 시간은 일간 자체가 있으므로 표면 오행 유일성을
 만족하지 않는다. 시주가 없으면 미확정이다.
 
+### 층위 판독 (layerReading)
+
+같은 오행이 어느 층에 있느냐에 따라 의미가 다르므로, 시간 기준 동일 오행 출현을
+투출·표면 지지·지장간 세 층으로 나눠 돌려준다. `status`와 세 측정치는 바뀌지 않는다.
+
+| 층 | layer | reading | 의미 |
+|---|---|---|---|
+| 다른 천간 | visible | transparent-repetition | 투출 중복. 표면 판정을 깨는 가장 직접적인 중복 |
+| 지지 본기 | branch | surface-root | 표면에서 보이는 통근이자 중복 후보 |
+| 지지 중기·여기 | hidden | hidden-root | 잠장된 통근이자 중복 후보 |
+
+- 본기는 표면 지지 하나로만 기록하고(nativeActorId로 원본 지장간 연결), 지장간
+  층에는 중기·여기만 둔다. 같은 글자를 두 번 세지 않는다.
+- 지지·지장간 출현은 `readings: ['anchor-root','repetition-candidate']`로
+  통근 해석과 중복 해석을 함께 남긴다. 어느 쪽이 우세한지는 판정하지 않으며
+  `effectiveForce`는 항상 null이다.
+- `depth`: surface(본기) > hidden-middle > hidden-residual. 서열일 뿐 가중치가 아니다.
+- `ownPillar`(시지 자체), `monthBranch`(월지)를 표시해 통근 위치를 구분한다.
+- `relationToAnchor`: same-ten-god(같은 십성 반복)와
+  same-element-other-polarity(같은 오행 다른 음양, 예: 상관 기준 식신)를 구분한다.
+- `tier` 요약: stem-repeated → stem-unique-branch-present →
+  surface-unique-hidden-present → unique-all-layers.
+  시지가 같은 오행이면 surfaceEight 유일성은 깨지지만 tier는
+  stem-unique-branch-present로, 투출 중복과 구분해서 읽을 수 있다.
+
+예: 정축·병오·신축·임진에서 시간 임수(상관)는 표면 여덟 글자에서 유일하다.
+지장간의 계수 셋은 모두 식신(다른 음양)이며, 시지 진의 중기 하나(ownPillar)와
+년지·일지 축의 여기 둘로 나뉜다. 따라서 '수 4개'와 같은 동등 집계가 아니라
+`surface-unique-hidden-present`, 가장 깊은 통근 `hidden-middle`로 표시된다.
+
 ## 같은 주의 십성 조합
 
 `pillarPatterns`는 기존 기능 조합 카탈로그의 두 참여자 규칙을 재사용한다.
@@ -51,6 +81,12 @@ classicalNameContext는 참고 맥락일 뿐 기존 성격 판정이 아니다.
   analysis.witnesses에서 참여자 ID 및 순서가 정확히 동일한 경로 인덱스.
   동일 명칭의 원국 조합이 존재해도 참여자들이 다르면 경로를 공유하지 않는다.
 - surface 조합부터 먼저 반환하며 지장간 의존 조합은 후순위에 둔다.
+  지장간 조합 안에서는 중기 의존(hidden-middle)을 여기 의존(hidden-residual)보다
+  앞에 둔다. 증인 `depth`는 참여자 중 가장 깊은 지장간 역할을 따르며,
+  조합의 `strongestDepth`는 증인 중 가장 얕은 층이다.
+- hiddenSupplement: 표면 조합이면서 지장간에서 다른 참여자 쌍이 추가로 관측되는 경우.
+- layerSummary: 조합 ID를 surface / hiddenMiddle / hiddenResidual로 나눈 목록.
+  `independentEvidence: false` — 층별 개수를 투표나 강도로 쓰지 않는다.
 - structural-match는 위치 구조이며 실제 생극 작용·성격이 아니다.
   native-route-linked 역시 조건부 원본 경로의 연계이지 실제 유효성 확정이 아니다.
 
