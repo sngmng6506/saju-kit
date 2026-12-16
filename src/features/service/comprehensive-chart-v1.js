@@ -5,6 +5,7 @@ import {projectAuxiliaryCycles} from '../auxiliary/auxiliary-cycles-v1.js';
 import {projectClassicalPatterns} from '../auxiliary/classical-patterns-v1.js';
 import {projectFamilyPerspectives} from './family-perspectives-v1.js';
 import {projectLifeEventHypotheses} from './life-event-hypotheses-v1.js';
+import {projectInterpretationScenarios} from './interpretation-scenarios-v1.js';
 import {projectTemporalMethodSynthesis} from './temporal-method-synthesis-v1.js';
 import {projectTouqingFormationReview} from './touqing-formation-review-v1.js';
 import {projectTouqingReview} from './touqing-review-v1.js';
@@ -29,6 +30,8 @@ export function analyzeComprehensiveChart(input){
  (input.kinshipConvention!==undefined&&!['classical-male-chart','classical-female-chart'].includes(input.kinshipConvention))||
  (input.classicalFormat!==undefined&&!['compact','full'].includes(input.classicalFormat))||
  (input.includeNonMatches!==undefined&&typeof input.includeNonMatches!=='boolean')||
+ (input.includeInterpretationScenarios!==undefined&&typeof input.includeInterpretationScenarios!=='boolean')||
+ (input.includeInterpretationScenarios===true&&(input.includeHypothesisSynthesis===false||input.includeParallelFormationReview===false||input.includeTemporalMethodSynthesis===false||input.includeBodyUseTransition===false))||
  (input.includeTemporalMethodSynthesis!==undefined&&typeof input.includeTemporalMethodSynthesis!=='boolean')||
  (input.includeTemporalMethodSynthesis===true&&input.includeBodyUseTransition===false)||
  (input.includeBodyUseTransition!==undefined&&typeof input.includeBodyUseTransition!=='boolean')||
@@ -40,15 +43,15 @@ export function analyzeComprehensiveChart(input){
  (input.includeLifeEventHypotheses!==undefined&&typeof input.includeLifeEventHypotheses!=='boolean')||
  (input.includeLifeEventHypotheses===true&&input.includeBodyUseTransition===false))throw invalid();
  // Accept only supported options; callers cannot supply evidence or prepared charts.
- const {birth,birthBasis,targets,cycleTarget,age,gender,kinshipConvention,referencePositions,referenceDetail,classicalFormat,includeNonMatches,includeBodyUseTransition,includeFamilyPerspectives,includeInterpretationContext,includeLifeEventHypotheses,includeParallelFormationReview,includeHypothesisSynthesis,includeTemporalMethodSynthesis}=input;
+ const {birth,birthBasis,targets,cycleTarget,age,gender,kinshipConvention,referencePositions,referenceDetail,classicalFormat,includeNonMatches,includeBodyUseTransition,includeFamilyPerspectives,includeInterpretationContext,includeLifeEventHypotheses,includeParallelFormationReview,includeHypothesisSynthesis,includeTemporalMethodSynthesis,includeInterpretationScenarios}=input;
  const options={birth,birthBasis,gender,kinshipConvention,convention:kinshipConvention,referencePositions,referenceDetail};
- const prepared=prepareChartKnowledge({...options,policy:CHART_KNOWLEDGE_VERSION},{captureMethods:true,captureCompound:true,captureFormationScope:includeParallelFormationReview===true||includeHypothesisSynthesis===true});
+ const prepared=prepareChartKnowledge({...options,policy:CHART_KNOWLEDGE_VERSION},{captureMethods:true,captureCompound:true,captureFormationScope:includeParallelFormationReview===true||includeHypothesisSynthesis===true||includeInterpretationScenarios===true});
  const unified=buildUnifiedExplanation({...options,targets,policy:UNIFIED_EXPLANATION_VERSION},true,prepared);
  const cycles=projectAuxiliaryCycles(prepared.saju,{birth,birthBasis,age,gender,target:cycleTarget});
  const classicalPatterns=projectClassicalPatterns(prepared,{birthBasis,format:classicalFormat,includeNonMatches});
  // Additive modules: preserve legacy envelopes unless explicitly requested.
  const familyPerspectives=!(includeFamilyPerspectives||(includeLifeEventHypotheses&&kinshipConvention&&includeFamilyPerspectives!==false))?null:projectFamilyPerspectives(unified,{birthBasis,convention:kinshipConvention});
- const bodyUseTransition=(includeBodyUseTransition||includeLifeEventHypotheses||(includeTemporalMethodSynthesis&&targets!==undefined))?analyzeBodyUseTransition({policy:BODY_USE_TRANSITION_VERSION,birth,birthBasis,gender,targets,referencePositions,transitLayers:['daeun','seun','wolun','ilun']}):null;
+ const bodyUseTransition=(includeBodyUseTransition||includeLifeEventHypotheses||includeInterpretationScenarios||(includeTemporalMethodSynthesis&&targets!==undefined))?analyzeBodyUseTransition({policy:BODY_USE_TRANSITION_VERSION,birth,birthBasis,gender,targets,referencePositions,transitLayers:['daeun','seun','wolun','ilun']}):null;
  const status=birthBasis==='provisional-chart'?'restricted':!unified.chart.completeHour||cycles.status==='partial'||classicalPatterns.status==='partial'?'partial':'diagnostic';
  if(unified.chart.completeHour!==cycles.completeHour||cycles.completeHour!==classicalPatterns.completeHour)throw Error('comprehensive chart scope mismatch');
  const result={version:COMPREHENSIVE_CHART_VERSION,status,birthBasis,completeHour:unified.chart.completeHour,
@@ -57,11 +60,12 @@ export function analyzeComprehensiveChart(input){
   requested:{temporalFrames:targets?.length??0,minorLuck:age!==undefined,cycleTarget:cycleTarget!==undefined},
   selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,
   limitations:['one-request-local-native-preparation','module-statuses-not-a-single-judgment','shared-observations-not-independent-confirmation','neutral-chart-retained-on-provisional-basis','no-implicit-age-gender-or-target','derived-pillar-not-natal-anchor','no-event-prediction']};
- if(includeParallelFormationReview||includeHypothesisSynthesis){const review=projectParallelFormationReview(prepared,unified,classicalPatterns,{birthBasis});result.modules.parallelFormationReview=review;result.moduleStatuses.parallelFormationReview=review.status;}
- if(includeHypothesisSynthesis){const hypotheses=projectHypothesisSynthesis(result,{formationScope:prepared.bundle.formationScope});result.modules.hypothesisSynthesis=hypotheses;result.moduleStatuses.hypothesisSynthesis=hypotheses.status;}
+ if(includeParallelFormationReview||includeHypothesisSynthesis||includeInterpretationScenarios){const review=projectParallelFormationReview(prepared,unified,classicalPatterns,{birthBasis});result.modules.parallelFormationReview=review;result.moduleStatuses.parallelFormationReview=review.status;}
+ if(includeHypothesisSynthesis||includeInterpretationScenarios){const hypotheses=projectHypothesisSynthesis(result,{formationScope:prepared.bundle.formationScope});result.modules.hypothesisSynthesis=hypotheses;result.moduleStatuses.hypothesisSynthesis=hypotheses.status;}
  if(includeLifeEventHypotheses){const events=projectLifeEventHypotheses(result);result.modules.lifeEventHypotheses=events;result.moduleStatuses.lifeEventHypotheses=events.status;}
  if(targets!==undefined){const review=projectTouqingReview(result);result.modules.touqingReview=review;result.moduleStatuses.touqingReview=review.status;const formationReview=projectTouqingFormationReview(result);result.modules.touqingFormationReview=formationReview;result.moduleStatuses.touqingFormationReview=formationReview.status;}
- if(includeTemporalMethodSynthesis){const review=projectTemporalMethodSynthesis(result);result.modules.temporalMethodSynthesis=review;result.moduleStatuses.temporalMethodSynthesis=review.status;}
+ if(includeTemporalMethodSynthesis||(includeInterpretationScenarios&&targets!==undefined)){const review=projectTemporalMethodSynthesis(result);result.modules.temporalMethodSynthesis=review;result.moduleStatuses.temporalMethodSynthesis=review.status;}
+ if(includeInterpretationScenarios){const review=projectInterpretationScenarios(result);result.modules.interpretationScenarios=review;result.moduleStatuses.interpretationScenarios=review.status;}
  if(includeInterpretationContext){const context=projectInterpretationContext(result);result.modules.interpretationContext=context;result.moduleStatuses.interpretationContext=context.status;}
  return result;
 }
