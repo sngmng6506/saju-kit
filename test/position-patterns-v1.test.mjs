@@ -102,6 +102,9 @@ test('comprehensive and full/compact classical API retain source catalog and exa
  assert.equal(c.summary.evaluated,c.catalogSize);
  const context=r.modules.interpretationContext;
  assert.ok(context.references.some(x=>x.pointer.endsWith('/classicalPatterns/positionPatterns')&&x.independentEvidence===false));
+ assert.deepEqual(p.hourSingleElement.layerReading,project(chart,{birthBasis:'verified-chart'}).hourSingleElement.layerReading);
+ for(const tail of ['/positionPatterns/hourSingleElement/layerReading','/positionPatterns/layerSummary'])
+  assert.ok(context.references.some(x=>x.pointer.endsWith(tail)&&x.method==='position-patterns'&&x.independentEvidence===false),tail);
  const args={birth,birthBasis:'verified-chart',policy:CLASSICAL_PATTERNS_VERSION};
  const compact=analyzeClassicalPatterns({...args,format:'compact'});
  const full=analyzeClassicalPatterns({...args,format:'full'});

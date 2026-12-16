@@ -98,5 +98,10 @@ classicalNameContext는 참고 맥락일 뿐 기존 성격 판정이 아니다.
 ## 해설 사용
 
 interpretationContext의 궁위 조합 포인터에서 표면과 지장간을 분리해서 읽는다.
+`modules.classicalPatterns.positionPatterns/hourSingleElement/layerReading`과
+`.../positionPatterns/layerSummary`는 별도 참조로 노출된다(method `position-patterns`,
+independentEvidence false). layerReading은 격국(pattern) 주제, layerSummary는
+상징(symbolic) 주제와 classical 방법 목록에 연결된다. 해설은 지장간 같은 오행
+개수를 동등한 세력으로 합산하지 않는다.
 기존 고전 기능 조합과 위치 기반 조합은 동일한 원국 관측을 공유하며 별도 투표나
 길흉 확률을 생성하지 않는다. actualFormation/actualOutcome은 항상 null이다.
