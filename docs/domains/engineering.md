@@ -23,6 +23,9 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 - [refactor-validation.md](../refactor-validation.md)
 - [strength-refactor-validation.md](../strength-refactor-validation.md)
 - [transit-refactor-validation.md](../transit-refactor-validation.md)
+- [multi-hypothesis-synthesis-v1.md](../multi-hypothesis-synthesis-v1.md)
+- [interpretation-scenarios-v1.md](../interpretation-scenarios-v1.md)
+- [temporal-method-synthesis-v1.md](../temporal-method-synthesis-v1.md)
 
 ## Architecture decisions and history
 

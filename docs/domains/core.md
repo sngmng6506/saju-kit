@@ -19,6 +19,9 @@ Run the native domain tests: `npm run test:domain -- core`. This catalog is navi
 - [month-command.md](../month-command.md)
 - [root-dynamics-v1.md](../root-dynamics-v1.md)
 - [support-network-v1.md](../support-network-v1.md)
+- [position-patterns-v1.md](../position-patterns-v1.md)
+- [surface-first-ten-god-narrative-v1.md](../surface-first-ten-god-narrative-v1.md)
+- [surface-hidden-structure-contrast-v1.md](../surface-hidden-structure-contrast-v1.md)
 
 ## Frozen research results
 

@@ -46,7 +46,10 @@ export const TEST_DOMAINS=Object.freeze(Object.fromEntries(Object.entries({
     "test/month-command.test.mjs",
     "test/natal.test.mjs",
     "test/root-dynamics.test.mjs",
-    "test/support-network.test.mjs"
+    "test/support-network.test.mjs",
+    "test/position-patterns-v1.test.mjs",
+    "test/structure-contrast-v1.test.mjs",
+    "test/ten-god-narrative-v1.test.mjs"
   ],
   "movement": [
     "test/movement-presentation.test.mjs",
@@ -124,7 +127,14 @@ export const TEST_DOMAINS=Object.freeze(Object.fromEntries(Object.entries({
     "test/pattern-v6.test.mjs",
     "test/pattern-v7.test.mjs",
     "test/pattern-v8.test.mjs",
-    "test/pattern-v9.test.mjs"
+    "test/pattern-v9.test.mjs",
+    "test/ordinary-classification-v1.test.mjs",
+    "test/parallel-formation-allocation-v1.test.mjs",
+    "test/parallel-formation-direction-model-v1.test.mjs",
+    "test/parallel-formation-review-v1.test.mjs",
+    "test/special-formation-temporal-v1.test.mjs",
+    "test/touqing-review-v1.test.mjs",
+    "test/touqing-formation-review-v1.test.mjs"
   ],
   "strength": [
     "test/interaction-reference.test.mjs",
@@ -225,6 +235,9 @@ export const TEST_DOMAINS=Object.freeze(Object.fromEntries(Object.entries({
     "test/formation-reading-evidence-v1.test.mjs",
     "test/cross-school-reading-evidence-v1.test.mjs",
     "test/unified-reading-packet-v1.test.mjs",
-    "test/consumer-verifier.test.mjs"
+    "test/consumer-verifier.test.mjs",
+    "test/hypothesis-synthesis-v1.test.mjs",
+    "test/interpretation-scenarios-v1.test.mjs",
+    "test/temporal-method-synthesis-v1.test.mjs"
   ]
 }).map(([name,files])=>[name,Object.freeze(files)])));

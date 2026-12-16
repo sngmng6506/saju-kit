@@ -48,6 +48,11 @@ Run the native domain tests: `npm run test:domain -- pattern`. This catalog is n
 - [pattern-useful-element-v7.md](../pattern-useful-element-v7.md)
 - [pattern-useful-element-v8.md](../pattern-useful-element-v8.md)
 - [pattern-useful-element-v9.md](../pattern-useful-element-v9.md)
+- [ordinary-month-classification-v1.md](../ordinary-month-classification-v1.md)
+- [parallel-formation-review-v1.md](../parallel-formation-review-v1.md)
+- [special-formation-temporal-v1.md](../special-formation-temporal-v1.md)
+- [touqing-review-v1.md](../touqing-review-v1.md)
+- [touqing-formation-review-v1.md](../touqing-formation-review-v1.md)
 
 ## Frozen research results
 
