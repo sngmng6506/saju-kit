@@ -113,19 +113,23 @@ function functionalReview(rules,functional,surface,expanded,complete,reviewer,lo
   // sampling. Only the non-native hidden examples are capped, and counts
   // always report the complete enumerated evidence.
   const nativeHidden=h.filter(ids=>exactNative.has(key(ids)));
-  const sampleKeys=new Set([...nativeHidden,...h.filter(ids=>!exactNative.has(key(ids))).slice(0,SAMPLE_LIMIT)].map(key));
+  const participantKind=ids=>ids.every(x=>byId.get(x).layer==='hidden')?'hidden-only':'visible-and-hidden';
+  const nativeKinds=new Set(nativeHidden.map(participantKind)),nonNative=h.filter(ids=>!exactNative.has(key(ids)));
+  const coverageExamples=['visible-and-hidden','hidden-only'].filter(k=>!nativeKinds.has(k)).flatMap(k=>{const ex=nonNative.find(ids=>participantKind(ids)===k);return ex?[ex]:[];});
+  const coverageKeys=new Set(coverageExamples.map(key));
+  const sampleKeys=new Set([...nativeHidden,...coverageExamples,...nonNative.filter(ids=>!coverageKeys.has(key(ids))).slice(0,SAMPLE_LIMIT-coverageExamples.length)].map(key));
   const samples=h.filter(ids=>sampleKeys.has(key(ids)));
-  const byRole={principal:0,middle:0,residual:0},byDepth={'hidden-middle':0,'hidden-residual':0},byPlacement={};
+  const byRole={principal:0,middle:0,residual:0},byDepth={'hidden-middle':0,'hidden-residual':0},byPlacement={},byParticipants={'visible-and-hidden':0,'hidden-only':0},byParticipantDepth=Object.fromEntries(Object.keys(byParticipants).map(k=>[k,{'hidden-middle':0,'hidden-residual':0}]));
   for(const ids of h){
    const w=roleScope(ids,byId,principalIds);
    for(const role of uniq(w.roles))byRole[role]++;
-   byDepth[w.depth]++;
+   byDepth[w.depth]++;byParticipants[participantKind(ids)]++;byParticipantDepth[participantKind(ids)][w.depth]++;
    byPlacement[w.placement]=(byPlacement[w.placement]??0)+1;
   }
   functionalComparisons.push({patternId:rule.id,name:rule.name,sourcePatternStatus:sourceRow?.status??null,
    surfaceStatus:matchesStatus(s.length,complete),expandedStatus:matchesStatus(e.length,complete),
    contrast:s.length?h.length?'surface-with-hidden-additions':'surface-no-hidden-additions-observed':h.length?complete?'hidden-required-only':'hidden-observed-surface-unresolved':complete?'not-observed':'undetermined',
-   surfaceWitnessCount:s.length,expandedWitnessCount:e.length,additionalHiddenWitnessCount:h.length,hiddenRoleWitnessCounts:byRole,hiddenDepthCounts:byDepth,hiddenPlacementCounts:byPlacement,
+   surfaceWitnessCount:s.length,expandedWitnessCount:e.length,additionalHiddenWitnessCount:h.length,hiddenRoleWitnessCounts:byRole,hiddenDepthCounts:byDepth,hiddenParticipantCounts:byParticipants,hiddenParticipantDepthCounts:byParticipantDepth,hiddenPlacementCounts:byPlacement,
    surfaceWitnesses:s.map(ids=>witness(rule,ids,sourceRow)),
    hiddenWitnessExamples:samples.map(ids=>witness(rule,ids,sourceRow)),hiddenWitnessOmittedCount:h.length-samples.length,
    unmatchedNativeWitnessIndices:(sourceRow?.witnesses??[]).flatMap((w,i)=>eKeys.has(key(w.participantIds))?[]:[i]),
