@@ -62,7 +62,10 @@ test('60 varied charts: each observed pattern appears once per applicable narrat
   const saju=getSaju({y:1980+i,m:i*5%12+1,d:i*7%27+1,hh:i*3%24,mm:30,calendar:'solar',timezone:'Asia/Seoul'});
   const r=projectStructureContrast({saju},{birthBasis:'verified-chart'}),v=projectTenGodNarrative(r);
   assert.deepEqual(v.surfacePatterns.map(x=>x.patternId),r.functionalComparisons.filter(x=>x.surfaceWitnessCount>0).map(x=>x.patternId));
-  assert.deepEqual(v.latentSupplements.map(x=>x.patternId),r.functionalComparisons.filter(x=>x.additionalHiddenWitnessCount>0).map(x=>x.patternId));
+  assert.deepEqual(v.latentSupplements.map(x=>x.patternId),r.functionalComparisons.filter(x=>x.hiddenParticipantCounts['visible-and-hidden']>0).map(x=>x.patternId));
+  assert.deepEqual(v.internalComposition.map(x=>x.patternId),r.functionalComparisons.filter(x=>x.hiddenParticipantCounts['hidden-only']>0).map(x=>x.patternId));
+  assert.ok(v.internalComposition.every(x=>x.example.actorIds.every(id=>id.startsWith('hidden:'))&&!Object.hasOwn(x,'theme')));
+  assert.ok(v.latentSupplements.every(x=>x.example.actorIds.some(id=>id.startsWith('visible:'))));
   for(const x of v.latentSupplements)assert.equal(x.scope,v.surfacePatterns.some(s=>s.patternId===x.patternId)?'surface-pattern-supplement':'hidden-only-observed');
  }
 });
