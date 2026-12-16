@@ -15,7 +15,7 @@ test('the three explicit stem-combination rules add the cited star to the origin
   const fixtures = [
     [{y: 2000, m: 11, d: 3, hh: 0, mm: 0}, 'year-stem', '편재', '정재'],
     [{y: 2000, m: 1, d: 4, hh: 0, mm: 0}, 'month-stem', '식신', '상관'],
-    [{y: 2000, m: 1, d: 1, hh: 21, mm: 0}, 'hour-stem', '편인', '정인'],
+    [{y: 2000, m: 1, d: 1, hh: 21, mm: 30}, 'hour-stem', '편인', '정인'],
   ];
   for (const [birth, palaceId, baseStar, additionalStar] of fixtures) {
     const result = analyze(birth);

@@ -10,8 +10,9 @@ import {
 const options = {policy: PALACE_ENTRY_VERSION, convention: PALACE_STARS_CONVENTION};
 const birthBasis = 'verified-chart';
 // Matching civil inputs generated for the printed pillars, not the subjects' dates.
-const jumpBirth = {y: 2072, m: 1, d: 2, hh: 13, mm: 0};
-const approachBirth = {y: 1965, m: 8, d: 15, hh: 21, mm: 0};
+// Minutes are :30 so the fixed 30-minute Korean hour correction keeps the printed hour.
+const jumpBirth = {y: 2072, m: 1, d: 2, hh: 13, mm: 30};
+const approachBirth = {y: 1965, m: 8, d: 15, hh: 21, mm: 30};
 
 test('source example 3094 preserves the distinction between transfer and jump', () => {
   assert.deepEqual(Object.values(getSaju(jumpBirth).pillars).map(p => p.text), ['신묘', '경자', '정축', '정미']);

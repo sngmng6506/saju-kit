@@ -213,7 +213,7 @@ import {
 const path = analyzePalaceEntry({
   policy: PALACE_ENTRY_VERSION,
   convention: PALACE_STARS_CONVENTION,
-  birth: { y: 2072, m: 1, d: 2, hh: 13, mm: 0 },
+  birth: { y: 2072, m: 1, d: 2, hh: 13, mm: 30 },
   birthBasis: 'verified-chart',
   palaceId: 'month-stem',
 });
