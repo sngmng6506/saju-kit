@@ -196,6 +196,7 @@ if (first) console.log(resolveComprehensiveTopicEvidence(packet, first.id));
 - `result.modules`에서 `unified`, `cycles`, `classicalPatterns`를 읽습니다. `moduleStatuses`로 각 결과의 상태를 확인합니다.
 - 시기별 해설이 필요하면 `targets`에 시간순으로 정렬된 서로 다른 표본 시각을 1~120개 넣습니다. 각 시각에는 `timeBasis: 'UTC+09:00'`를 지정합니다. `cycleTarget`과 소운의 나이 순번 `age`는 개별 옵션입니다.
 - 행운 투청과 투청 연계 성패구응 검토는 `targets`와 함께 `includeTouqingReview: true`를 지정합니다. [투청 검토](touqing-review-v1.md) · [투청 연계 성패구응](touqing-formation-review-v1.md)
+- 조건부 통변은 `includeInterpretationScenarios: true`, 원본 조건과 가설 차이의 상세 검토는 `includeInterpretationConditionReview: true`로 요청합니다. [통변 시나리오](interpretation-scenarios-v1.md) · [조건 검토](interpretation-condition-review-v1.md) · [행운 방법론 종합](temporal-method-synthesis-v1.md)
 - 행운 지지와 원국 지지의 충·합 접촉을 지장간 대응, 창고 충, 배우자성 도달, 학설 변수로 열어 보려면 `targets`와 함께 `includeBranchContactReview: true`를 지정합니다. 효력은 판정하지 않습니다. [지지 접촉 검토 계약](branch-contact-review-v1.md)
 - `classical`, `cycles`, `shinsal`, `wealth` 등 지원 주제는 `comprehensiveTopics`로 확인할 수 있습니다. 근거 ID는 해당 패킷에서만 해석합니다. 주제별 결과에는 선택 범위와 제한이 있으므로 누락을 부재 판정으로 사용하지 마세요.
 - 다른 시점이나 사람의 명식을 추측해 채우기보다 해당 시각이나 두 번째 명식을 명시해 요청하세요. 두 명식 비교는 `analyzeChartPairService`, 생시 후보 탐색은 `analyzeHourExploration`을 사용합니다.
