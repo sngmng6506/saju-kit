@@ -75,6 +75,8 @@ export function projectInterpretationContext(result){
  // Layer readings keep 투출/표면 지지/지장간 separate for narration; they never vote.
  const hourLayers=read(result,[...patternsRoot,'positionPatterns','hourSingleElement','layerReading'])?add([...patternsRoot,'positionPatterns','hourSingleElement','layerReading'],'symbolic','position-patterns'):null;
  const positionLayers=read(result,[...patternsRoot,'positionPatterns','layerSummary'])?add([...patternsRoot,'positionPatterns','layerSummary'],'symbolic','position-patterns'):null;
+ const groundedConditions=add(['modules','interpretationConditionEvidence'],'conditional','interpretation-condition-evidence');
+ const groundedConditionFrames=add(['modules','interpretationConditionEvidence','frames'],'conditional','interpretation-condition-evidence','temporal');
  const conditionNatal=add(['modules','interpretationConditionReview'],'conditional','interpretation-condition-review');
  const conditionFrames=add(['modules','interpretationConditionReview','frames'],'conditional','interpretation-condition-review','temporal');
  const scenarioNatal=add(['modules','interpretationScenarios','hypotheses'],'conditional','interpretation-scenarios');
@@ -101,7 +103,7 @@ export function projectInterpretationContext(result){
   ['pattern-outcome',native],['balance',[methodRefs.balance]],['climate',[methodRefs.climate]],['mediation',[methodRefs.mediation]],['remedy',[methodRefs.remedy]],
   ['useful-selection',[judgment.useful,judgment.assistant,...methodScope]],['perspectives',perspectives],
   ['body-use',[body,bodyOutcome,bodyFrames]],['family',[family,familyReview,familyPressure,familyBody,familySources]],['life-stages',[stages]],['classical',[patternSummary,...classical,classicalLinks,positionPatterns,hourLayers,positionLayers,structureContrast,surfaceNarrative,latentNarrative,internalComposition,unresolvedNarrative,narrativeRules,...hiddenFunctional]],
-  ['auxiliary',[...symbolic,auxiliary]],['condition-review',[conditionNatal,conditionFrames]],['scenario-order',[scenarioNatal,scenarioJoint,scenarioAssumptions,scenarioFrames]],['temporal',[temporalMethods,touqing,touqingFormation,...timeRefs,...temporalShared,timeLinks,minor,familyFrames,bodyFrames]]
+  ['auxiliary',[...symbolic,auxiliary]],['condition-review',[groundedConditions,groundedConditionFrames,conditionNatal,conditionFrames]],['scenario-order',[scenarioNatal,scenarioJoint,scenarioAssumptions,scenarioFrames]],['temporal',[temporalMethods,touqing,touqingFormation,...timeRefs,...temporalShared,timeLinks,minor,familyFrames,bodyFrames]]
  ].map(([id,ids])=>({id,evidenceIds:uniq(ids.filter(Boolean)),status:ids.some(Boolean)?'returned':'unavailable',independentEvidence:false}));
  const crossMethodAgreement=[],crossMethodConflict=[],sharedMethodContexts=[];
  const comparison=m?.strengthComparison;
@@ -149,10 +151,10 @@ export function projectInterpretationContext(result){
   let ids=[],reason=null,extra={};
   switch(id){
    case 'structure':ids=[structure,structureContrast,judgment.strength,judgment.formation,methodRefs.balance,...perspectives.slice(0,1),stages];break;
-   case 'pattern':ids=[conditionNatal,scenarioNatal,scenarioJoint,judgment.formation,judgment.pattern,judgment.ordinaryClassification,hypothesisRefs.hypotheses,hypothesisRefs.jointHypotheses,judgment.followingQuality,judgment.huaqiAlternatives,methodRefs.pattern,hourSingle,hourLayers,...native];break;
-   case 'useful':ids=[conditionNatal,scenarioAssumptions,judgment.useful,judgment.assistant,hypothesisRefs.natalDirections,hypothesisRefs.sharedOrdinaryMethodMemberships,...Object.values(methodRefs),...methodScope];break;
+   case 'pattern':ids=[groundedConditions,conditionNatal,scenarioNatal,scenarioJoint,judgment.formation,judgment.pattern,judgment.ordinaryClassification,hypothesisRefs.hypotheses,hypothesisRefs.jointHypotheses,judgment.followingQuality,judgment.huaqiAlternatives,methodRefs.pattern,hourSingle,hourLayers,...native];break;
+   case 'useful':ids=[groundedConditions,conditionNatal,scenarioAssumptions,judgment.useful,judgment.assistant,hypothesisRefs.natalDirections,hypothesisRefs.sharedOrdinaryMethodMemberships,...Object.values(methodRefs),...methodScope];break;
    case 'family':ids=[family,familyReview,familyPressure,familyBody,familySources];if(!family)reason='family-convention-or-module-unavailable';break;
-   case 'temporal':ids=[conditionFrames,scenarioFrames,temporalMethods,touqing,touqingFormation,hypothesisRefs.frames,...timeRefs,...temporalShared,timeLinks,minor,familyFrames,lifeEvents];if(!timeRefs.length)reason='no-requested-temporal-frames';break;
+   case 'temporal':ids=[groundedConditionFrames,conditionFrames,scenarioFrames,temporalMethods,touqing,touqingFormation,hypothesisRefs.frames,...timeRefs,...temporalShared,timeLinks,minor,familyFrames,lifeEvents];if(!timeRefs.length)reason='no-requested-temporal-frames';break;
    case 'symbolic':ids=[surfaceNarrative,...classical,...symbolic,stages,auxiliary,...(tenGodNarrative?[]:[classicalLinks]),patternSummary,...(tenGodNarrative?[]:[positionPatterns,positionLayers,structureContrast])];break;
    default:{
     const t=topicRows(id);ids=t.local;extra={candidateIds:t.candidateIds,seedRouteIds:t.seedRouteIds};
@@ -194,6 +196,7 @@ export function projectInterpretationContext(result){
    ...(positionPatterns?['시상일위의 팔자 표면 오행 유일성과 지장간 포함 결과를 구별한다. 같은 주의 십성 조합은 위치적 구조이며 실제 성패와 원본 경로를 별도로 확인한다.','지장간 출현은 투출 중복·지지 본기·중기·여기 층을 구분해 읽고, 같은 오행 개수를 동등한 세력으로 합산하지 않는다. layerSummary는 층별 분류일 뿐 투표나 강도가 아니다.']:[]),
    '조건부 전통 해석과 엔진 확정값을 구분한다. 실제 인물·사건·미래를 확정하지 않는다.',
    ...(hasHypotheses?['다중 가설의 원국 공통 방향·조건부 방향·상충·미확정을 분리한다. 격국 계열 우선순위, 모형의 양립 근거, 실제 성격 여부를 동일시하지 않는다. 행운은 후보별 원본 경로의 필수 층위와 조건을 확인한다. 외격은 specialReview에서 합 경쟁·근 접근·유지 및 반대 유입을 구별하며, 조건 관측을 실제 성립으로 해석하지 않는다.']:[]),
+   ...(groundedConditions?['조건의 원본 진단·관측된 방해·관련 문맥·미평가를 구별한다. 진단의 supported/opposed는 실제 작용이나 조건 충족으로 승격하지 않는다. 신규 행운 참여자에 원국 세력을 대입하지 않는다.']:[]),
    ...(conditionNatal?['조건 검토는 정확한 후보와 원본 경로의 필수·미확정 조건을 보존한다. 같은 규칙의 신규 경로는 기존 경로의 성립을 증명하지 않는다. 공통 질문과 가설별 질문을 구분하고 미출현을 불충족으로 간주하지 않는다.']:[]),
    ...(scenarioNatal?['통변 순서는 원본 분류 우선순위이며 성격이나 확률 순위가 아니다. 양립 모형의 증거는 정확한 후보 변형에 한정하고 전체 후보의 실제 양립을 확정하지 않는다. 신강·신약 가정은 동등하게 유지하고 조건 미충족과 미평가를 혼동하지 않는다.']:[]),
    ...(temporalMethods?['행운 방법론 종합은 원국 후보와 정확한 유입 및 필수 층위 집합을 연결한다. 조후의 동일 오행은 동일 천간이 아니며, 억부 후보 밖은 기신이 아니다. 체용 역할과 격국 경로의 접촉은 실제 길흉이나 상충 확정이 아니다.']:[]),
