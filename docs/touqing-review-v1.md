@@ -43,3 +43,5 @@
 
 원국의 십성 구조나 native strength, formation, 용신을 재판정하지 않는다.
 시각 미상은 확인 범위를 제한하고 잠정 명식은 상세 결과를 반환하지 않는다.
+
+후속 성패구응 근거 연결: [투청 연계 성패구응 검토](touqing-formation-review-v1.md).
