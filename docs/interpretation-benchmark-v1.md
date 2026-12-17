@@ -55,3 +55,5 @@ Metrics: fully supported and partial fact rates, contradicted rate, conditional-
 ## Initial local preparation audit
 
 12 synthetic cases, 36 jobs, 176 native rubric items across six domains. Mean prompt-plus-payload UTF-8 JSON size (rounded bytes): full 695,150; brief 68,298; plan 78,270. These numbers measure data, not quality. External LLM runs and independent review were not performed in this initial implementation. No empirical validation of astrology is claimed.
+
+For an optional chat-completions adapter and a non-independent exploratory pilot, see [V19 execution](interpretation-benchmark-execution-v1.md).
