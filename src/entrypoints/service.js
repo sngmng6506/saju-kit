@@ -61,7 +61,7 @@ export {PATTERN_LITERATURE_VERSION,listPatternLiterature,getPatternLiterature} f
 
 export {CLASSICAL_PATTERNS_VERSION,analyzeClassicalPatterns,expandClassicalPatterns} from '../features/auxiliary/classical-patterns-v1.js';
 
-export {COMPREHENSIVE_CHART_VERSION,analyzeComprehensiveChart,INTERPRETATION_BRIEF_VERSION,analyzeInterpretationBrief} from '../features/service/comprehensive-chart-v1.js';
+export {COMPREHENSIVE_CHART_VERSION,analyzeComprehensiveChart,INTERPRETATION_BRIEF_VERSION,analyzeInterpretationBrief,INTERPRETATION_PLAN_VERSION,analyzeInterpretationPlan,validateInterpretationDraft} from '../features/service/comprehensive-chart-v1.js';
 export {BRANCH_CONTACT_REVIEW_VERSION,BRANCH_CONTACT_SOURCES,analyzeBranchContactReview} from '../features/service/branch-contact-review-v1.js';
 
 export {COMPREHENSIVE_TOPIC_VERSION,comprehensiveTopics,selectComprehensiveTopicEvidence,resolveComprehensiveTopicEvidence} from '../features/service/comprehensive-topic-v1.js';
