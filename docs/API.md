@@ -201,6 +201,7 @@ if (first) console.log(resolveComprehensiveTopicEvidence(packet, first.id));
 - 명시적 필요조건 가정에 따른 통변 민감도는 `includeInterpretationConditionSensitivity: true`로 요청합니다. [조건부 통변 민감도](interpretation-condition-sensitivity-v1.md)
 - 경량 통변 패킷은 `analyzeInterpretationBrief(input)` 또는 `includeInterpretationBrief: true`로 요청합니다. 전체 원본과 별개로 요약·생략 범위를 표시합니다. [경량 통변](interpretation-brief-v1.md)
 - 통변 우선순위 및 근거 선언 검토는 `analyzeInterpretationPlan(input)` 또는 `includeInterpretationPlan: true`로 요청합니다. `validateInterpretationDraft`는 구조화된 주장 선언을 검증하며 자유문장 해석까지 검증하지 않습니다. [통변 계획](interpretation-plan-v1.md)
+- 상세·경량·통변 계획 입력의 동일 명식 비교는 별도 평가 스크립트에서 수행합니다. [V18 통변 품질 벤치마크](interpretation-benchmark-v1.md)
 - 행운 지지와 원국 지지의 충·합 접촉을 지장간 대응, 창고 충, 배우자성 도달, 학설 변수로 열어 보려면 `targets`와 함께 `includeBranchContactReview: true`를 지정합니다. 효력은 판정하지 않습니다. [지지 접촉 검토 계약](branch-contact-review-v1.md)
 - `classical`, `cycles`, `shinsal`, `wealth` 등 지원 주제는 `comprehensiveTopics`로 확인할 수 있습니다. 근거 ID는 해당 패킷에서만 해석합니다. 주제별 결과에는 선택 범위와 제한이 있으므로 누락을 부재 판정으로 사용하지 마세요.
 - 다른 시점이나 사람의 명식을 추측해 채우기보다 해당 시각이나 두 번째 명식을 명시해 요청하세요. 두 명식 비교는 `analyzeChartPairService`, 생시 후보 탐색은 `analyzeHourExploration`을 사용합니다.
