@@ -9,6 +9,7 @@ on:
       - 'src/entrypoints/service.js'
       - 'types/service.d.ts'
       - 'research/semantic-interpretation/comprehensive-chart-v1.test.mjs'
+      - 'research/semantic-interpretation/reading-estimates-source-cases-v1.*'
       - 'docs/comprehensive-chart-v1.md'
       - 'docs/domains/engineering.md'
       - '.github/workflows/v41-comprehensive-chart.yml'
@@ -24,5 +25,6 @@ jobs:
         with:
           node-version: '22'
       - run: node --test research/semantic-interpretation/comprehensive-chart-v1.test.mjs research/semantic-interpretation/v41-capability-inventory.test.mjs
+      - run: node --test research/semantic-interpretation/reading-estimates-source-cases-v1.test.mjs
       - run: node --test test/architecture.test.mjs test/layout.test.mjs
       - run: npx --yes --package typescript@5.9.3 tsc -p tsconfig.types.json

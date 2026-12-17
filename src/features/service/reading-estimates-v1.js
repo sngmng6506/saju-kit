@@ -2,6 +2,7 @@ import {getSaju} from '../../core/calendar.js';
 import {stemInfo,elementRelation} from '../../core/elements.js';
 import {tenGodForStem} from '../../core/natal.js';
 import {branchRelationsV2} from '../../core/extended-relations.js';
+import {stemCombination} from '../../core/relations.js';
 import {analyzeDayMasterStrength,STRENGTH_POLICY_VERSION} from '../strength/hybrid.js';
 import {evaluateTemporalContext,TEMPORAL_CONTEXT_VERSION} from '../transit/temporal-context.js';
 
@@ -18,6 +19,12 @@ export const READING_ESTIMATE_SOURCES=Object.freeze([
  {id:'wealth-resource-supports-body',grade:'A',claim:'wealth-pattern-carries-resource-to-support-body',url:'https://www.donglishuzhai.net/chapter/3746.html',locator:'子平真詮 論財 · 孤財不貴，佩印幫身'},
  {id:'resource-strong-body',grade:'A',claim:'strong-body-heavy-resource-uses-output-or-wealth',url:'https://donglishuzhai.net/chapter/3748.html',locator:'子平真詮 論印 · 身强印旺 … 洩身 / 印重身强，透財以抑太過'},
  {id:'hurting-wealth-or-resource',grade:'A',claim:'hurting-officer-uses-wealth-when-strong-resource-when-weak',url:'https://donglishuzhai.net/chapter/3754.html',locator:'子平真詮 論傷官 · 身强而財有根 / 傷官佩印 … 身稍弱'},
+ {id:'killing-uses-wealth',grade:'A',claim:'killing-not-transparent-is-generated-by-wealth',url:'https://donglishuzhai.net/chapter/3752.html',locator:'子平真詮 論偏官 · 有煞而用財 (財以清食 生不足之煞)'},
+ {id:'killing-uses-blade',grade:'A',claim:'killing-without-food-uses-blade',url:'https://donglishuzhai.net/chapter/3752.html',locator:'子平真詮 論偏官 · 有煞無食制而用刃'},
+ {id:'hurting-wealth-to-officer',grade:'B',claim:'hurting-turned-to-wealth-generating-officer-uses-officer',url:'https://donglishuzhai.net/chapter/3754.html',locator:'子平真詮 論傷官 · 傷官用官 (化傷爲財 作財旺生官)'},
+ {id:'hurting-metal-water-officer',grade:'B',claim:'winter-metal-hurting-officer-uses-officer',url:'https://donglishuzhai.net/chapter/3754.html',locator:'子平真詮 論傷官 · 傷官用官 (冬金用官)'},
+ {id:'hurting-killing-resource',grade:'A',claim:'heavy-hurting-weak-body-uses-killing-generating-resource',url:'https://donglishuzhai.net/chapter/3754.html',locator:'子平真詮 論傷官 · 有傷官用煞印者，傷多身弱，賴煞生印以幫身而制傷'},
+ {id:'resource-uses-officer',grade:'A',claim:'resource-pattern-uses-transparent-officer-or-killing',url:'https://donglishuzhai.net/chapter/3748.html',locator:'子平真詮 論印 · 印透官 / 印用偏官 examples; 論用神 印喜官杀以相生'},
  {id:'blade-officer-killing',grade:'A',claim:'yang-blade-likes-officer-or-killing-to-restrain',url:'https://donglishuzhai.net/chapter/3756.html',locator:'子平真詮 論陽刃 · 刃宜伏制，官煞皆宜'},
  {id:'peer-officer-wealth-output',grade:'A',claim:'jianlu-yuejie-take-officer-then-wealth-with-output-then-output',url:'https://www.donglishuzhai.net/chapter/3758.html',locator:'子平真詮 論建祿月劫 · 祿格用官 / 祿劫用財，須帶傷食 / 無財官而用傷食'},
  {id:'transit-formation-change',grade:'B',claim:'transits-can-complete-break-or-change-a-pattern',url:'https://donglishuzhai.net/chapter/3739.html',locator:'子平真詮 論行運成格變格'},
@@ -49,7 +56,7 @@ function strengthEstimate(chart){
   rangeBands:[...new Set([bandOf(min),bandOf(max)])],masses:baseline.categories,nativeStatus:s.status,nativeCategory:s.category,
   qualitativeRule:s.evidence.qualitativeRule.id,reviewFlags:s.reviewFlags,confirmed:false,sourceIds:['strength-bands']};
 }
-function useful(day,strength,native,family){
+function useful(day,strength,native,family,ctx){
  const m=strength.masses,lean=strength.band,burden=['output','wealth','officer'].sort((a,b)=>m[b]-m[a]||groups.indexOf(a)-groups.indexOf(b))[0];
  const weakSide=lean==='weak'||lean==='weak-leaning',strongSide=lean==='strong'||lean==='strong-leaning';
  const balance=weakSide?pick(day,burden==='wealth'?'peer':'resource',burden==='wealth'?'weak-body-wealth-heavy-needs-peer':'weak-body-'+burden+'-heavy-needs-resource')
@@ -66,43 +73,75 @@ function useful(day,strength,native,family){
  const remedy={disease:{element:elementOfGroup(day,burden),group:burden,groupKo:groupKo[burden]},element:remedyElement,group:remedyElement?groupOfElement(day,remedyElement):null,
   reason:'most-observed-native-remedy-element',observedTotals:totals};
  if(remedy.group)remedy.groupKo=groupKo[remedy.group];
- const pattern=patternPick(day,family,weakSide,strongSide,m);
+ const pattern=patternPick(day,family,weakSide,strongSide,m,ctx);
  const methods={balance,climate,mediation,remedy,pattern},tally={};
  for(const [k,v] of Object.entries(methods))if(v.element)(tally[v.element]??=[]).push(k);
  const ranked=Object.entries(tally).sort((a,b)=>b[1].length-a[1].length);
  return {methods,tally:Object.fromEntries(ranked),leading:ranked.length?{element:ranked[0][0],group:groupOfElement(day,ranked[0][0]),methods:ranked[0][1],of:Object.keys(methods).length}:null,
   selection:'editorial-tally-not-a-vote',confirmed:false,sourceIds:['method-pick-rules']};
 }
-// One pick per ordinary family. The family's use follows 論用神; which side
-// of it applies by body strength follows each family chapter. Where a chapter
-// states no body condition the choice by side is editorial (bodyRule:'editorial').
-function patternPick(day,family,weak,strong,m){
- // Exported below as estimatePatternUse for rule tests; not a public entrypoint.
- const side=weak?'weak':strong?'strong':'balanced';
- const P=(g,reason,ids,bodyRule='source')=>pick(day,g,reason,{side,bodyRule,sourceIds:ids});
+// One pick per ordinary family. The family chapters name their uses by what is
+// transparent (透): 煞用食制, 七煞用印, 有煞而用財, 傷官生財, 傷官佩印, 印透官,
+// 祿格用官, 祿劫用財 … So visible stems (year, month, hour) decide first and
+// body strength only breaks ties. Where a chapter states no condition the choice
+// is editorial (bodyRule:'editorial').
+const groupOfTenGod={비견:'peer',겁재:'peer',식신:'output',상관:'output',정재:'wealth',편재:'wealth',정관:'officer',편관:'officer',정인:'resource',편인:'resource'};
+function patternPick(day,family,weak,strong,m,ctx={}){
+ const side=weak?'weak':strong?'strong':'balanced',v=new Set(ctx.visible??[]);
+ const P=(g,reason,ids,bodyRule='source')=>pick(day,g,reason,{side,bodyRule,visibleGroups:[...v],sourceIds:ids});
  switch(family){
-  case 'killing':return weak?P('resource','heavy-killing-light-body-uses-resource',['killing-heavy-body-light-resource']):P('output','killing-controlled-by-food',['killing-food-first']);
-  case 'officer':return weak?P('resource','officer-protected-by-resource',['officer-wealth-or-resource','use-by-family'],'editorial'):P('wealth','officer-generated-by-wealth',['officer-wealth-or-resource','use-by-family'],'editorial');
-  case 'wealth':return weak?P('resource','lone-wealth-carries-resource',['wealth-resource-supports-body']):P(m.officer>0?'officer':'output',m.officer>0?'strong-body-wealth-generates-officer':'strong-body-wealth-fed-by-food',['wealth-strong-body']);
-  case 'resource':return strong?P(m.resource>=m.peer?'wealth':'output',m.resource>=m.peer?'heavy-resource-strong-body-uses-wealth':'strong-body-resource-drains-to-output',['resource-strong-body']):P('officer','resource-generated-by-officer',['use-by-family'],'editorial');
+  case 'killing':
+   if(!v.has('officer')&&v.has('wealth'))return P('wealth','hidden-killing-generated-by-visible-wealth',['killing-uses-wealth']);
+   if(weak&&m.resource>0)return P('resource','heavy-killing-light-body-uses-resource',['killing-heavy-body-light-resource']);
+   if(v.has('output'))return P('output','killing-controlled-by-visible-food',['killing-food-first']);
+   if(v.has('resource'))return P('resource','killing-and-visible-resource',['killing-heavy-body-light-resource']);
+   if(v.has('peer'))return P('peer','killing-without-food-uses-blade',['killing-uses-blade']);
+   return weak?P('resource','heavy-killing-light-body-uses-resource',['killing-heavy-body-light-resource']):P('output','killing-controlled-by-food',['killing-food-first'],'editorial');
+  case 'officer':
+   if(v.has('resource')&&(v.has('output')||!strong))return P('resource','officer-protected-by-visible-resource',['officer-wealth-or-resource']);
+   if(v.has('wealth'))return P('wealth','officer-generated-by-visible-wealth',['officer-wealth-or-resource']);
+   if(v.has('resource'))return P('resource','officer-protected-by-visible-resource',['officer-wealth-or-resource']);
+   return weak?P('resource','officer-protected-by-resource',['officer-wealth-or-resource','use-by-family'],'editorial'):P('wealth','officer-generated-by-wealth',['officer-wealth-or-resource','use-by-family'],'editorial');
+  case 'wealth':
+   if(v.has('officer'))return P('officer','wealth-generates-visible-officer',['wealth-strong-body']);
+   if(v.has('resource')&&weak)return P('resource','lone-wealth-carries-visible-resource',['wealth-resource-supports-body']);
+   if(v.has('output'))return P('output','wealth-fed-by-visible-food',['wealth-strong-body']);
+   if(v.has('resource'))return P('resource','wealth-carries-visible-resource',['wealth-resource-supports-body']);
+   return weak?P('resource','lone-wealth-carries-resource',['wealth-resource-supports-body'],'editorial'):P(m.officer>0?'officer':'output',m.officer>0?'strong-body-wealth-generates-officer':'strong-body-wealth-fed-by-food',['wealth-strong-body'],'editorial');
+  case 'resource':
+   if(v.has('officer'))return P('officer','resource-uses-visible-officer',['resource-uses-officer']);
+   return strong||!weak?P(m.resource>=m.peer?'wealth':'output',m.resource>=m.peer?'heavy-resource-strong-body-uses-wealth':'strong-body-resource-drains-to-output',['resource-strong-body']):P('officer','resource-generated-by-officer',['use-by-family'],'editorial');
   case 'food':return weak?P('peer','food-needs-strong-body',['use-by-family'],'editorial'):P('wealth','food-generates-wealth',['use-by-family'],'editorial');
-  case 'hurting-officer':return weak?P('resource','hurting-officer-wears-resource',['hurting-wealth-or-resource']):P('wealth','hurting-officer-generates-wealth',['hurting-wealth-or-resource']);
+  case 'hurting-officer':{
+   const metalWater=day==='metal'&&['해','자'].includes(ctx.monthBranch);
+   if(v.has('wealth')&&v.has('officer'))return P('officer','hurting-to-wealth-to-officer',['hurting-wealth-to-officer']);
+   if(v.has('wealth'))return P('wealth','hurting-officer-generates-visible-wealth',['hurting-wealth-or-resource']);
+   if(v.has('officer'))return metalWater?P('officer','metal-water-hurting-sees-officer',['hurting-metal-water-officer']):P('resource','hurting-uses-killing-and-resource',['hurting-killing-resource']);
+   if(v.has('resource'))return P('resource','hurting-officer-wears-visible-resource',['hurting-wealth-or-resource']);
+   return weak?P('resource','hurting-officer-wears-resource',['hurting-wealth-or-resource']):P('wealth','hurting-officer-generates-wealth',['hurting-wealth-or-resource']);}
   case 'blade':return P(m.officer>0?'officer':'output',m.officer>0?'blade-restrained-by-officer-or-killing':'blade-without-officer-drains-to-output',['blade-officer-killing'],m.officer>0?'source':'editorial');
-  case 'peer':return P(m.officer>0?'officer':m.wealth>0?'wealth':'output',m.officer>0?'peer-month-takes-officer':m.wealth>0?'peer-month-takes-wealth-with-output':'peer-month-drains-to-output',['peer-officer-wealth-output']);
+  case 'peer':return P(v.has('officer')?'officer':v.has('wealth')?'wealth':'output',v.has('officer')?'peer-month-takes-visible-officer':v.has('wealth')?'peer-month-takes-visible-wealth':'peer-month-drains-to-output',['peer-officer-wealth-output']);
   default:return pick(day,null,'family-rule-not-implemented',{family,side});
  }
 }
-export function estimatePatternUse({dayElement,family,band,masses}){
- return patternPick(dayElement,family,band==='weak'||band==='weak-leaning',band==='strong'||band==='strong-leaning',masses);
+export function estimatePatternUse({dayElement,family,band,masses,visible=[],monthBranch=null}){
+ return patternPick(dayElement,family,band==='weak'||band==='weak-leaning',band==='strong'||band==='strong-leaning',masses,{visible,monthBranch});
 }
-function huaqiState(dayStem,monthStem,transit){
- const members=[monthStem,dayStem],target=transit.filter(t=>t.layer!=='ilun');
- const transformed='water'; // 丙辛 combine; the only special family this module reads.
+// Reads the combining pair from the candidate id (special:huaqi:stem.combine:<a>-<b>)
+// so every stem combination, not only 丙辛, gets the same maintenance reading.
+function huaqiState(chart,candidateId,transit){
+ const pos=String(candidateId).split(':').at(-1).split('-');
+ const members=pos.map(p=>chart.pillars[p]?.stem).filter(Boolean);
+ const combo=members.length===2?stemCombination(members[0],members[1]):null;
+ const transformed=combo?.associatedElement??null;
+ if(!transformed)return {state:'stable',stateKo:stateKo.stable,pair:members,transformedElement:null,supportLayers:[],contestLayers:[],disruptionLayers:[],reason:'pair-not-resolved',sourceIds:['huaqi-maintenance'],actualTransition:null};
+ const target=transit.filter(t=>t.layer!=='ilun');
  const support=target.filter(t=>stemInfo(t.stem).element===transformed).map(t=>t.layer);
  const contest=target.filter(t=>members.includes(t.stem)).map(t=>t.layer);
- const disrupt=target.filter(t=>stemInfo(t.stem).element!==transformed&&members.some(m=>{const r=elementRelation(stemInfo(t.stem).element,stemInfo(m).element);return r.type==='control'&&r.direction==='left-to-right';})).map(t=>t.layer);
+ // A stem equal to a pair member is a contest (爭合), not also a disruption.
+ const disrupt=target.filter(t=>!members.includes(t.stem)&&stemInfo(t.stem).element!==transformed&&members.some(m=>{const r=elementRelation(stemInfo(t.stem).element,stemInfo(m).element);return r.type==='control'&&r.direction==='left-to-right';})).map(t=>t.layer);
  const state=disrupt.length&&!support.length?'dissolution-review':support.length&&!disrupt.length&&!contest.length?'transformation-sustained':support.length||disrupt.length||contest.length?'contested':'stable';
- return {state,stateKo:stateKo[state],supportLayers:support,contestLayers:contest,disruptionLayers:disrupt,sourceIds:['huaqi-maintenance'],actualTransition:null};
+ return {state,stateKo:stateKo[state],pair:members,pairPositions:pos,transformedElement:transformed,supportLayers:support,contestLayers:contest,disruptionLayers:disrupt,sourceIds:['huaqi-maintenance'],actualTransition:null};
 }
 export function projectReadingEstimates(result,{birth,birthBasis,gender,targets}){
  const envelope={version:READING_ESTIMATES_VERSION,sources:READING_ESTIMATE_SOURCES,selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,
@@ -113,7 +152,8 @@ export function projectReadingEstimates(result,{birth,birthBasis,gender,targets}
  const hyps=result.modules.hypothesisSynthesis?.hypotheses??[];
  const preferred=hyps.find(h=>h.kind==='ordinary')?.family??null;
  const native=result.modules.unified.natal.packet.methodReview?.methods??null;
- const usefulEstimate=strength?useful(day,strength,native,preferred):null;
+ const ctx={visible:['year','month','hour'].map(k=>chart.pillars[k]?.stem).filter(Boolean).map(x=>groupOfTenGod[tenGodForStem(chart.pillars.day.stem,x)]),monthBranch:chart.pillars.month.branch};
+ const usefulEstimate=strength?useful(day,strength,native,preferred,ctx):null;
  const review=result.modules.interpretationConditionReview,synth=result.modules.hypothesisSynthesis,touqing=result.modules.touqingReview;
  const variantMeta=(review?.variants??[]).map((v,i)=>{const h=hyps.find(x=>x.id===v.hypothesisId);return {index:i,candidateId:v.candidateId,hypothesisId:v.hypothesisId,family:h?.family??null,kind:h?.kind??null};});
  const frames=(targets??[]).map((target,fi)=>{
@@ -124,7 +164,7 @@ export function projectReadingEstimates(result,{birth,birthBasis,gender,targets}
   const tq=touqing?.frames?.[fi];
   const changeTargets=tq?.monthReview?.status==='conditional-formation-change-review'?tq.monthReview.projectionIndices.map(i=>tq.projectionReviews[i]).filter(Boolean).map(p=>({stem:p.stem,tenGod:p.tenGod,family:familyOfTenGod[p.tenGod]??null,familyKo:familyKo[familyOfTenGod[p.tenGod]]??null,layer:p.transitLayer})):[];
   const candidates=variantMeta.map(meta=>{
-   if(meta.kind==='special')return {candidateId:meta.candidateId,family:meta.family,familyKo:familyKo[meta.family]??null,...huaqiState(chart.pillars.day.stem,chart.pillars.month.stem,transit)};
+   if(meta.kind==='special')return {candidateId:meta.candidateId,family:meta.family,familyKo:familyKo[meta.family]??null,...huaqiState(chart,meta.candidateId,transit)};
    const routes=review?.frames?.[fi]?.variants?.[meta.index]?.ordinaryRoutes??[];
    const split=k=>{const all=routes.filter(r=>r.kind===k||(k==='rescue'&&String(r.kind).includes('rescue')));
     // A route that needs the day layer at all belongs to the sampled day, not the month.

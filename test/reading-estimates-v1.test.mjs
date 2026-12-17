@@ -52,27 +52,53 @@ test('opt-in, dependencies and restricted basis',()=>{
  const p=run({birthBasis:'provisional-chart',targets:[at(3)]}).modules.readingEstimates;
  assert.equal(p.status,'restricted');assert.equal(p.strength,null);assert.deepEqual(p.frames,[]);
 });
-test('pattern use rules per family follow their chapter and mark editorial sides',()=>{
+test('pattern use rules read transparent stems first, then body strength',()=>{
  const m={peer:10,resource:30,output:10,wealth:10,officer:10};
- const g=(family,band,masses=m)=>{const p=estimatePatternUse({dayElement:'metal',family,band,masses});return [p.group,p.bodyRule,p.sourceIds?.[0]??null];};
- assert.deepEqual(g('killing','weak'),['resource','source','killing-heavy-body-light-resource']);
- assert.deepEqual(g('killing','strong'),['output','source','killing-food-first']);
- assert.deepEqual(g('officer','weak-leaning'),['resource','editorial','officer-wealth-or-resource']);
- assert.deepEqual(g('officer','strong'),['wealth','editorial','officer-wealth-or-resource']);
- assert.deepEqual(g('wealth','weak'),['resource','source','wealth-resource-supports-body']);
- assert.deepEqual(g('wealth','strong'),['officer','source','wealth-strong-body']);
- assert.deepEqual(g('wealth','strong',{...m,officer:0}),['output','source','wealth-strong-body']);
+ const g=(family,band,visible=[],extra={})=>{const p=estimatePatternUse({dayElement:'metal',family,band,masses:m,visible,...extra});return [p.group,p.bodyRule,p.sourceIds?.[0]??null];};
+ // 칠살격 (論偏官): wealth without visible killing, heavy-killing light body, food, blade.
+ assert.deepEqual(g('killing','weak',['wealth','resource']),['wealth','source','killing-uses-wealth']);
+ assert.deepEqual(g('killing','weak',['officer','output']),['resource','source','killing-heavy-body-light-resource']);
+ assert.deepEqual(g('killing','balanced',['officer','output']),['output','source','killing-food-first']);
+ assert.deepEqual(g('killing','balanced',['officer','peer']),['peer','source','killing-uses-blade']);
+ assert.deepEqual(g('killing','strong'),['output','editorial','killing-food-first']);
+ // 정관격 (論正官): visible resource unless strong, then visible wealth.
+ assert.deepEqual(g('officer','balanced',['resource','wealth']),['resource','source','officer-wealth-or-resource']);
+ assert.deepEqual(g('officer','strong',['resource','wealth']),['wealth','source','officer-wealth-or-resource']);
+ assert.deepEqual(g('officer','strong',['resource','wealth','output']),['resource','source','officer-wealth-or-resource']);
+ assert.deepEqual(g('officer','weak'),['resource','editorial','officer-wealth-or-resource']);
+ // 재격 (論財).
+ assert.deepEqual(g('wealth','weak',['officer']),['officer','source','wealth-strong-body']);
+ assert.deepEqual(g('wealth','weak',['resource','output']),['resource','source','wealth-resource-supports-body']);
+ assert.deepEqual(g('wealth','strong',['resource','output']),['output','source','wealth-strong-body']);
+ assert.deepEqual(g('wealth','weak'),['resource','editorial','wealth-resource-supports-body']);
+ // 인수격 (論印): visible officer, else strength.
+ assert.deepEqual(g('resource','strong',['officer']),['officer','source','resource-uses-officer']);
  assert.deepEqual(g('resource','strong'),['wealth','source','resource-strong-body']);
- assert.deepEqual(g('resource','strong',{...m,peer:40}),['output','source','resource-strong-body']);
  assert.deepEqual(g('resource','weak'),['officer','editorial','use-by-family']);
- assert.deepEqual(g('food','weak'),['peer','editorial','use-by-family']);
- assert.deepEqual(g('food','strong'),['wealth','editorial','use-by-family']);
- assert.deepEqual(g('hurting-officer','weak'),['resource','source','hurting-wealth-or-resource']);
- assert.deepEqual(g('hurting-officer','strong'),['wealth','source','hurting-wealth-or-resource']);
+ // 상관격 (論傷官).
+ assert.deepEqual(g('hurting-officer','weak',['wealth','officer']),['officer','source','hurting-wealth-to-officer']);
+ assert.deepEqual(g('hurting-officer','weak',['wealth']),['wealth','source','hurting-wealth-or-resource']);
+ assert.deepEqual(g('hurting-officer','weak',['officer'],{monthBranch:'자'}),['officer','source','hurting-metal-water-officer']);
+ assert.deepEqual(g('hurting-officer','weak',['officer'],{monthBranch:'오'}),['resource','source','hurting-killing-resource']);
+ assert.deepEqual(g('hurting-officer','strong',['resource']),['resource','source','hurting-wealth-or-resource']);
+ // 양인격 and 건록·월겁격.
  assert.deepEqual(g('blade','balanced'),['officer','source','blade-officer-killing']);
- assert.deepEqual(g('blade','balanced',{...m,officer:0}),['output','editorial','blade-officer-killing']);
- assert.deepEqual(g('peer','balanced',{...m,officer:0}),['wealth','source','peer-officer-wealth-output']);
- assert.deepEqual(g('peer','balanced',{...m,officer:0,wealth:0}),['output','source','peer-officer-wealth-output']);
+ assert.deepEqual(g('peer','balanced',['officer','wealth']),['officer','source','peer-officer-wealth-output']);
+ assert.deepEqual(g('peer','balanced',['wealth']),['wealth','source','peer-officer-wealth-output']);
+ assert.deepEqual(g('peer','balanced'),['output','source','peer-officer-wealth-output']);
+ assert.deepEqual(g('food','weak'),['peer','editorial','use-by-family']);
  assert.equal(estimatePatternUse({dayElement:'metal',family:'huaqi',band:'balanced',masses:m}).reason,'family-rule-not-implemented');
- assert.equal(estimatePatternUse({dayElement:'metal',family:'resource',band:'strong',masses:m}).element,'wood');
+ const ids=new Set(READING_ESTIMATE_SOURCES.map(x=>x.id));
+ for(const f of ['killing','officer','wealth','resource','hurting-officer','blade','peer','food'])for(const b of ['weak','balanced','strong'])for(const v of [[],['officer'],['wealth'],['resource'],['output'],['peer'],['wealth','officer']])
+  for(const id of estimatePatternUse({dayElement:'metal',family:f,band:b,masses:m,visible:v}).sourceIds)assert.ok(ids.has(id),id);
+});
+test('huaqi maintenance reads every stem combination from the candidate pair',()=>{
+ const hq=(y,m,d)=>analyzeComprehensiveChart({birth:{y,m,d,hh:12,mm:30,calendar:'solar',timezone:'Asia/Seoul'},birthBasis:'verified-chart',policy:COMPREHENSIVE_CHART_VERSION,gender:'남',targets:[at(6)],includeReadingEstimates:true})
+  .modules.readingEstimates.frames[0].candidates.find(c=>c.family==='huaqi');
+ const row=h=>[h.pair.join(''),h.transformedElement,h.state,h.supportLayers,h.contestLayers,h.disruptionLayers];
+ // 2027-06: daeun varies, seun 丁未, wolun 丙午.
+ assert.deepEqual(row(hq(1980,3,12)),['기갑','earth','contested',[],['daeun'],[]]);           // 甲己 earth, 甲 daeun contests
+ assert.deepEqual(row(hq(1980,4,12)),['경을','metal','dissolution-review',[],['daeun'],['seun','wolun']]); // 乙庚 metal, fire melts 庚
+ assert.deepEqual(row(hq(1980,12,5)),['정임','wood','contested',[],['daeun','seun'],[]]);     // 丁壬 wood
+ assert.deepEqual(row(hq(1980,12,26)),['무계','fire','contested',['seun','wolun'],['daeun'],[]]); // 戊癸 fire, fire arrives
 });
