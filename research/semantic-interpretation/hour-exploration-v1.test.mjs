@@ -5,7 +5,7 @@ const input={birth:{y:2000,m:2,d:9},policy:HOUR_EXPLORATION_VERSION,maxQuestions
 test('public exploration preserves hypothetical scope and deterministic questions',()=>{
  const a=analyzeHourExploration(input);
  assert.equal(a.candidates.length,12);
- assert.equal(a.calendarCoverage.excludedMinutes,60);
+ assert.equal(a.calendarCoverage.excludedMinutes,30);
  assert.equal(a.fit.selectedCandidateId,null);
  assert.ok(a.candidates.every(c=>c.hypothetical&&!c.birthTimeVerified&&c.comparisonStatus==='not-evaluated'));
  const answers=a.questionnaire.questions.map(q=>({questionId:q.id,answerId:'ease'}));

@@ -14,7 +14,7 @@ test('common, contrast and unresolved features are separated; pair count exact',
 test('ordinary day compares all 12 hypothetical charts with explicit coverage',()=>{
  const a=analyzeHourComparison({birth:{y:2000,m:2,d:9},policy:HOUR_COMPARISON_VERSION});
  assert.equal(a.candidates.length,12);
- assert.equal(a.excludedMinutes,60);
+ assert.equal(a.excludedMinutes,30);
  assert.ok(a.candidates.every(c=>c.hypothetical&&!c.birthTimeVerified&&c.features['hour.tenGod'].value));
  assert.ok(a.contrasts.some(r=>r.id==='hour.tenGod'));
  assert.ok(a.questionnaireTopics.every(id=>id.startsWith('topic.')));

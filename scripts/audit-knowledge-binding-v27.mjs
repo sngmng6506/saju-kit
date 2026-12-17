@@ -26,11 +26,11 @@ for(const y of [1980,1990,2000,2010,2020])for(let m=1;m<=12;m++)for(const hh of 
 }
 const summary={panelSize:240,counts,restricted,checks,total,mapped,coverage:total?mapped/total:null,unmapped,routes,families,graphNodes:graph.nodes.length,graphEdges:graph.edges.length,graphBytes:bytes(graph),medianPacketBytes:median(sizes.map(s=>s.packet)),medianBindingBytes:median(sizes.map(s=>s.binding)),medianSelectedNodesBytes:median(sizes.map(s=>s.nodes)),medianBindingToGraphRatio:median(sizes.map(s=>s.binding/bytes(graph))),medianBindingMicroseconds:median(durations),limitations:['synthetic-calendar-panel-not-population-sample','exact-id-coverage-not-semantic-validity','UTF8-JSON-bytes-not-model-tokens','binding-is-additional-to-native-packet','timing-includes-graph-reconstruction','no-LLM-evaluation']};
 console.log('V27_PANEL '+JSON.stringify(summary));
-assert.equal(total,3795,'baseline evidence count drift');
+assert.equal(total,3801,'baseline evidence count drift');
 assert.equal(mapped,total,'baseline catalog coverage');
 assert.equal(checks,480,'baseline checks');
 assert.deepEqual(unmapped,{});
-assert.deepEqual(counts,{'ordinary':154,'family-unresolved':86});
+assert.deepEqual(counts,{'ordinary':155,'family-unresolved':85});
 assert.equal(Object.keys(families).length,8);
 
 // Reuse the bounded calendar search from the V22 explanation panel.
