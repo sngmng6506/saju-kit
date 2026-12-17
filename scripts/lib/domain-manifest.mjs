@@ -244,6 +244,7 @@ export const TEST_DOMAINS=Object.freeze(Object.fromEntries(Object.entries({
     "test/interpretation-brief-v1.test.mjs",
     "test/interpretation-plan-v1.test.mjs",
     "test/interpretation-layers-v1.test.mjs",
+    "test/interpretation-interactions-v1.test.mjs",
     "test/interpretation-benchmark-v1.test.mjs",
     "test/interpretation-benchmark-chat-adapter.test.mjs",
     "test/reading-estimates-v1.test.mjs",

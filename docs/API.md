@@ -203,6 +203,7 @@ if (first) console.log(resolveComprehensiveTopicEvidence(packet, first.id));
 - 경량 통변 패킷은 `analyzeInterpretationBrief(input)` 또는 `includeInterpretationBrief: true`로 요청합니다. 전체 원본과 별개로 요약·생략 범위를 표시합니다. [경량 통변](interpretation-brief-v1.md)
 - 통변 우선순위 및 근거 선언 검토는 `analyzeInterpretationPlan(input)` 또는 `includeInterpretationPlan: true`로 요청합니다. `validateInterpretationDraft`는 구조화된 주장 선언을 검증하며 자유문장 해석까지 검증하지 않습니다. [통변 계획](interpretation-plan-v1.md)
 - 핵심 통변·구조적 특수성·확장 통변과 해설 프로필은 `analyzeInterpretationLayers(input)` 또는 `includeInterpretationLayers: true`로 요청합니다. [통변 계층 및 특수성](interpretation-layers-v1.md)
+- 표면 구조의 정확한 생극 연결·순환 및 후보별 행운 상충은 `analyzeInterpretationInteractions(input)` 또는 `includeInterpretationInteractions: true`로 요청합니다. [통변 상호작용](interpretation-interactions-v1.md)
 - 상세·경량·통변 계획 입력의 동일 명식 비교는 별도 평가 스크립트에서 수행합니다. [V18 통변 품질 벤치마크](interpretation-benchmark-v1.md) · [V19 모델 연결 및 예비 실험](interpretation-benchmark-execution-v1.md)
 - 행운 지지와 원국 지지의 충·합 접촉을 지장간 대응, 창고 충, 배우자성 도달, 학설 변수로 열어 보려면 `targets`와 함께 `includeBranchContactReview: true`를 지정합니다. 효력은 판정하지 않습니다. [지지 접촉 검토 계약](branch-contact-review-v1.md)
 - `classical`, `cycles`, `shinsal`, `wealth` 등 지원 주제는 `comprehensiveTopics`로 확인할 수 있습니다. 근거 ID는 해당 패킷에서만 해석합니다. 주제별 결과에는 선택 범위와 제한이 있으므로 누락을 부재 판정으로 사용하지 마세요.
