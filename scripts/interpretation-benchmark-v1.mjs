@@ -5,6 +5,7 @@ import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {prepare,reviewRows,score,VERSION,PROMPT} from './lib/interpretation-benchmark-v1.mjs';
 const [command,dir,arg,...rest]=process.argv.slice(2);
+const safeReasons=new Set(['adapter-settings-mismatch','context-limit','provider-payload-too-large','provider-auth','provider-rate-limit','provider-http-error','provider-timeout','provider-network-error','truncated-output','provider-refused','invalid-provider-response']);
 const usage='Usage: node scripts/interpretation-benchmark-v1.mjs prepare <new-dir> [seed] | run <dir> <adapter.mjs> <outputs.jsonl> <model> <settingsId> | review <dir> <outputs.jsonl> <review.jsonl> | score <dir> <outputs.jsonl> <annotations.jsonl> <report.json>';
 const readJSON=f=>JSON.parse(readFileSync(f,'utf8'));
 const readLines=f=>readFileSync(f,'utf8').split(/\r?\n/).filter(x=>x.trim()).map(x=>JSON.parse(x));
@@ -36,10 +37,13 @@ if(command==='prepare'){
    try{
     if(r.error||r.status!==0)throw Error('adapter execution failed');
     const x=JSON.parse(r.stdout);
-    if(typeof x.text!=='string'||!x.text.trim())throw Error('adapter returned empty text');
-    o={runId:job.runId,status:'ok',model,settingsId,text:x.text};
-    if(Number.isInteger(x.inputTokens)&&x.inputTokens>=0)o.inputTokens=x.inputTokens;
-    if(Number.isInteger(x.outputTokens)&&x.outputTokens>=0)o.outputTokens=x.outputTokens;
+    if(x.status==='failed'&&safeReasons.has(x.reason))o={runId:job.runId,status:'failed',model,settingsId,reason:x.reason};
+    else{
+     if(typeof x.text!=='string'||!x.text.trim())throw Error('adapter returned empty text');
+     o={runId:job.runId,status:'ok',model,settingsId,text:x.text};
+     if(Number.isInteger(x.inputTokens)&&x.inputTokens>=0)o.inputTokens=x.inputTokens;
+     if(Number.isInteger(x.outputTokens)&&x.outputTokens>=0)o.outputTokens=x.outputTokens;
+    }
    }catch{ o={runId:job.runId,status:'failed',model,settingsId,reason:'adapter failed, timed out, or returned invalid output'}; }
    writeFileSync(outputFile,JSON.stringify(o)+'\n',{flag:'a'});
   }
