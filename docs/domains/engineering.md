@@ -33,6 +33,7 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 - [interpretation-layers-v1.md](../interpretation-layers-v1.md)
 - [interpretation-benchmark-v1.md](../interpretation-benchmark-v1.md)
 - [interpretation-benchmark-execution-v1.md](../interpretation-benchmark-execution-v1.md)
+- [reading-estimates-v1.md](../reading-estimates-v1.md)
 - [temporal-method-synthesis-v1.md](../temporal-method-synthesis-v1.md)
 
 ## Architecture decisions and history

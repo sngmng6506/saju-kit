@@ -21,12 +21,18 @@ import {analyzeBodyUseTransition,BODY_USE_TRANSITION_VERSION} from './body-use-t
 import {projectParallelFormationReview} from './parallel-formation-review-v1.js';
 import {projectHypothesisSynthesis} from './hypothesis-synthesis-v1.js';
 import {analyzeBranchContactReview} from './branch-contact-review-v1.js';
+import {projectReadingEstimates} from './reading-estimates-v1.js';
 import {COMPREHENSIVE_CHART_VERSION} from './comprehensive-chart-policy-v1.js';
 export {COMPREHENSIVE_CHART_VERSION,INTERPRETATION_BRIEF_VERSION,INTERPRETATION_PLAN_VERSION,validateInterpretationDraft,INTERPRETATION_LAYERS_VERSION,validateLayeredInterpretationDraft};
 const positions=['year','month','day','hour'];
 const validTarget=t=>t!==null&&typeof t==='object'&&!Array.isArray(t);
 const invalid=()=>new SajuError('comprehensive-chart-input','종합 명식 정책, 출생 근거 및 선택 분석 조건을 확인해 주세요.');
 export function analyzeComprehensiveChart(input){
+ // Estimates read condition-review routes and, when targets exist, touqing month reviews.
+ if(input?.includeReadingEstimates===true){
+  if(input.includeInterpretationConditionReview===false||(input.targets!==undefined&&input.includeTouqingReview===false))throw invalid();
+  input={...input,includeInterpretationConditionReview:true,...(input.targets!==undefined?{includeTouqingReview:true}:{})};
+ }
  if(input?.includeInterpretationLayers===true){
   if(input.includeInterpretationPlan!==undefined&&input.includeInterpretationPlan!==true)throw invalid();
   input={...input,includeInterpretationPlan:true};
@@ -50,6 +56,7 @@ export function analyzeComprehensiveChart(input){
  (input.classicalFormat!==undefined&&!['compact','full'].includes(input.classicalFormat))||
  (input.includeInterpretationLayers!==undefined&&typeof input.includeInterpretationLayers!=='boolean')||
  (input.includeInterpretationPlan!==undefined&&typeof input.includeInterpretationPlan!=='boolean')||
+ (input.includeReadingEstimates!==undefined&&typeof input.includeReadingEstimates!=='boolean')||
  (input.includeInterpretationBrief!==undefined&&typeof input.includeInterpretationBrief!=='boolean')||
  (input.includeNonMatches!==undefined&&typeof input.includeNonMatches!=='boolean')||
  (input.includeInterpretationConditionSensitivity!==undefined&&typeof input.includeInterpretationConditionSensitivity!=='boolean')||
@@ -106,6 +113,7 @@ export function analyzeComprehensiveChart(input){
  if(includeInterpretationConditionReview){const review=projectInterpretationConditionReview(result);result.modules.interpretationConditionReview=review;result.moduleStatuses.interpretationConditionReview=review.status;}
  if(includeInterpretationConditionEvidence){const review=projectInterpretationConditionEvidence(result,prepared.bundle);result.modules.interpretationConditionEvidence=review;result.moduleStatuses.interpretationConditionEvidence=review.status;}
  if(includeInterpretationConditionSensitivity){const review=projectInterpretationConditionSensitivity(result);result.modules.interpretationConditionSensitivity=review;result.moduleStatuses.interpretationConditionSensitivity=review.status;}
+ if(input.includeReadingEstimates){const estimates=projectReadingEstimates(result,{birth,birthBasis,gender,targets});result.modules.readingEstimates=estimates;result.moduleStatuses.readingEstimates=estimates.status;}
  if(includeInterpretationContext){const context=projectInterpretationContext(result);result.modules.interpretationContext=context;result.moduleStatuses.interpretationContext=context.status;}
  if(input.includeInterpretationBrief){const brief=projectInterpretationBrief(result);result.modules.interpretationBrief=brief;result.moduleStatuses.interpretationBrief=brief.status;}
  if(input.includeInterpretationPlan){const plan=projectInterpretationPlan(result.modules.interpretationBrief);result.modules.interpretationPlan=plan;result.moduleStatuses.interpretationPlan=plan.status;}

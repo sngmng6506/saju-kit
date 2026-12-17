@@ -195,6 +195,7 @@ if (first) console.log(resolveComprehensiveTopicEvidence(packet, first.id));
 
 - `result.modules`에서 `unified`, `cycles`, `classicalPatterns`를 읽습니다. `moduleStatuses`로 각 결과의 상태를 확인합니다.
 - 시기별 해설이 필요하면 `targets`에 시간순으로 정렬된 서로 다른 표본 시각을 1~120개 넣습니다. 각 시각에는 `timeBasis: 'UTC+09:00'`를 지정합니다. `cycleTarget`과 소운의 나이 순번 `age`는 개별 옵션입니다.
+- 원국 판단이 보류돼도 해설에 쓸 강약 점수(0~100과 신약~신강 띠), 방법별 용신 잠정 선택(억부·조후·통관·병약·격국), 행운별 격의 변화 상태(성격 강화·파격 압력·성패 혼재·격 소멸 검토·변격 검토)를 받으려면 `includeReadingEstimates: true`를 지정합니다. 모두 추정치이며 원본 판단을 덮어쓰지 않습니다. [해설용 추정치 계약](reading-estimates-v1.md)
 - 행운 투청과 투청 연계 성패구응 검토는 `targets`와 함께 `includeTouqingReview: true`를 지정합니다. [투청 검토](touqing-review-v1.md) · [투청 연계 성패구응](touqing-formation-review-v1.md)
 - 조건부 통변은 `includeInterpretationScenarios: true`, 원본 조건과 가설 차이의 상세 검토는 `includeInterpretationConditionReview: true`로 요청합니다. [통변 시나리오](interpretation-scenarios-v1.md) · [조건 검토](interpretation-condition-review-v1.md) · [행운 방법론 종합](temporal-method-synthesis-v1.md)
 - 기존 원국 진단을 미확정 조건에 연결하려면 `includeInterpretationConditionEvidence: true`를 지정합니다. [통변 조건의 원본 진단 연계](interpretation-condition-evidence-v1.md)
