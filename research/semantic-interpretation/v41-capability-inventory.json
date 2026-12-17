@@ -418,6 +418,7 @@
         "INTEGRATED_PERSPECTIVES_VERSION",
         "INTERPRETATION_BRIEF_VERSION",
         "INTERPRETATION_CONFLICT_VERSION",
+        "INTERPRETATION_LAYERS_VERSION",
         "INTERPRETATION_PLAN_VERSION",
         "INTERPRETATION_SYNTHESIS_SERVICE_VERSION",
         "MANGPAI_CONTROL_VERSION",
@@ -550,6 +551,7 @@
         "analyzeIntegratedPerspectives",
         "analyzeInterpretationBrief",
         "analyzeInterpretationConflicts",
+        "analyzeInterpretationLayers",
         "analyzeInterpretationPlan",
         "analyzeInterpretationSynthesisService",
         "analyzeMangpaiControl",
@@ -747,7 +749,8 @@
         "validateFormationExplanationBriefResponse",
         "validateFormationExplanationResponse",
         "validateFormationStatementResponse",
-        "validateInterpretationDraft"
+        "validateInterpretationDraft",
+        "validateLayeredInterpretationDraft"
       ]
     }
   },
@@ -1743,6 +1746,8 @@
       "analyzeInterpretationBrief",
       "analyzeInterpretationPlan",
       "validateInterpretationDraft",
+      "analyzeInterpretationLayers",
+      "validateLayeredInterpretationDraft",
       "listBodyUseContexts",
       "getBodyUseContext",
       "analyzeBodyUse",
