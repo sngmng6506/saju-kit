@@ -1,3 +1,4 @@
+import {projectInterpretationPlan,INTERPRETATION_PLAN_VERSION,validateInterpretationDraft} from './interpretation-plan-v1.js';
 import {projectInterpretationBrief,INTERPRETATION_BRIEF_VERSION} from './interpretation-brief-v1.js';
 import {SajuError} from '../../core/error.js';
 import {prepareChartKnowledge,CHART_KNOWLEDGE_VERSION} from '../interpretation/chart-knowledge-v12.js';
@@ -20,11 +21,15 @@ import {projectParallelFormationReview} from './parallel-formation-review-v1.js'
 import {projectHypothesisSynthesis} from './hypothesis-synthesis-v1.js';
 import {analyzeBranchContactReview} from './branch-contact-review-v1.js';
 import {COMPREHENSIVE_CHART_VERSION} from './comprehensive-chart-policy-v1.js';
-export {COMPREHENSIVE_CHART_VERSION,INTERPRETATION_BRIEF_VERSION};
+export {COMPREHENSIVE_CHART_VERSION,INTERPRETATION_BRIEF_VERSION,INTERPRETATION_PLAN_VERSION,validateInterpretationDraft};
 const positions=['year','month','day','hour'];
 const validTarget=t=>t!==null&&typeof t==='object'&&!Array.isArray(t);
 const invalid=()=>new SajuError('comprehensive-chart-input','종합 명식 정책, 출생 근거 및 선택 분석 조건을 확인해 주세요.');
 export function analyzeComprehensiveChart(input){
+ if(input?.includeInterpretationPlan===true){
+  if(input.includeInterpretationBrief!==undefined&&input.includeInterpretationBrief!==true)throw invalid();
+  input={...input,includeInterpretationBrief:true};
+ }
  if(input?.includeInterpretationBrief===true){
   if(['includeInterpretationConditionSensitivity','includeInterpretationContext'].some(k=>input[k]===false))throw invalid();
   input={...input,includeInterpretationConditionSensitivity:input.includeInterpretationConditionSensitivity===undefined?true:input.includeInterpretationConditionSensitivity,includeInterpretationContext:input.includeInterpretationContext===undefined?true:input.includeInterpretationContext};
@@ -38,6 +43,7 @@ export function analyzeComprehensiveChart(input){
  (input.referenceDetail!==undefined&&!['summary','full'].includes(input.referenceDetail))||
  (input.kinshipConvention!==undefined&&!['classical-male-chart','classical-female-chart'].includes(input.kinshipConvention))||
  (input.classicalFormat!==undefined&&!['compact','full'].includes(input.classicalFormat))||
+ (input.includeInterpretationPlan!==undefined&&typeof input.includeInterpretationPlan!=='boolean')||
  (input.includeInterpretationBrief!==undefined&&typeof input.includeInterpretationBrief!=='boolean')||
  (input.includeNonMatches!==undefined&&typeof input.includeNonMatches!=='boolean')||
  (input.includeInterpretationConditionSensitivity!==undefined&&typeof input.includeInterpretationConditionSensitivity!=='boolean')||
@@ -96,6 +102,7 @@ export function analyzeComprehensiveChart(input){
  if(includeInterpretationConditionSensitivity){const review=projectInterpretationConditionSensitivity(result);result.modules.interpretationConditionSensitivity=review;result.moduleStatuses.interpretationConditionSensitivity=review.status;}
  if(includeInterpretationContext){const context=projectInterpretationContext(result);result.modules.interpretationContext=context;result.moduleStatuses.interpretationContext=context.status;}
  if(input.includeInterpretationBrief){const brief=projectInterpretationBrief(result);result.modules.interpretationBrief=brief;result.moduleStatuses.interpretationBrief=brief.status;}
+ if(input.includeInterpretationPlan){const plan=projectInterpretationPlan(result.modules.interpretationBrief);result.modules.interpretationPlan=plan;result.moduleStatuses.interpretationPlan=plan.status;}
  return result;
 }
 export function analyzeInterpretationBrief(input){
@@ -103,3 +110,9 @@ export function analyzeInterpretationBrief(input){
  return analyzeComprehensiveChart({...input,includeInterpretationBrief:true}).modules.interpretationBrief;
 }
 
+
+export function analyzeInterpretationPlan(input){
+ if(!input||(input.includeInterpretationPlan!==undefined&&input.includeInterpretationPlan!==true))throw invalid();
+ const r=analyzeComprehensiveChart({...input,includeInterpretationPlan:true});
+ return {brief:r.modules.interpretationBrief,plan:r.modules.interpretationPlan};
+}
