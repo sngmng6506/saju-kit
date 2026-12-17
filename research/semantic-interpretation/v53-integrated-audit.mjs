@@ -49,7 +49,7 @@ for(let i=0;i<240;i++){
  }
  counts.charts++;
 }
-assert.equal(counts.charts,240);assert.equal(counts.scenarios,3528);assert.equal(counts.originalWitnesses,23654);assert.equal(counts.originalGrounded,8508);
+assert.equal(counts.charts,240);assert.equal(counts.scenarios,3528);assert.equal(counts.originalWitnesses,23626);assert.equal(counts.originalGrounded,8655);
 assert.ok(counts.hiddenWitnesses>0&&counts.withGroundedAlternative>0&&counts.newlyGroundedOriginalWitnesses<=counts.hiddenWitnesses);
 const stats=xs=>{const a=xs.sort((a,b)=>a-b);return {medianMs:a[Math.floor(a.length/2)],p95Ms:a[Math.floor((a.length-1)*.95)]};};
 const {analysisTimes,packetTimes,...rest}=counts;

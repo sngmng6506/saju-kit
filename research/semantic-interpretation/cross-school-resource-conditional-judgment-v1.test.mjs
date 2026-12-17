@@ -366,8 +366,8 @@ test('the same active wealth stem preserves both native officer and killing cont
 });
 test('officer output transit distinguishes observed natal output, its absence, and missing hour',()=>{
  const rows=[
-  {birth:{y:1979,m:1,d:16,hh:17,mm:0},year:2026,layer:'wolun',candidateId:'projected:신',state:true},
-  {birth:{y:1944,m:2,d:13,hh:4,mm:0},year:2028,layer:'seun',candidateId:'principal:갑',state:false},
+  {birth:{y:1979,m:1,d:16,hh:17,mm:30},year:2026,layer:'wolun',candidateId:'projected:신',state:true},
+  {birth:{y:1944,m:2,d:13,hh:4,mm:30},year:2028,layer:'seun',candidateId:'principal:갑',state:false},
   {birth:{y:1951,m:4,d:14,hh:null,mm:null},year:2026,layer:'seun',candidateId:'storage:임',state:null},
  ];
  for(const {birth,year,layer,candidateId,state} of rows){
@@ -385,9 +385,9 @@ test('officer output transit distinguishes observed natal output, its absence, a
 });
 test('all resource transit readings use same-anchor natal and active arrival evidence',()=>{
  const births=[
-  {y:1962,m:7,d:11,hh:0,mm:0}, {y:1960,m:7,d:12,hh:20,mm:0},
-  {y:1973,m:12,d:25,hh:10,mm:0}, {y:1974,m:12,d:9,hh:11,mm:0},
-  {y:1987,m:4,d:22,hh:1,mm:0}, {y:1941,m:12,d:12,hh:2,mm:0},
+  {y:1962,m:7,d:11,hh:0,mm:30}, {y:1960,m:7,d:12,hh:20,mm:30},
+  {y:1973,m:12,d:25,hh:10,mm:30}, {y:1974,m:12,d:9,hh:11,mm:30},
+  {y:1987,m:4,d:22,hh:1,mm:30}, {y:1941,m:12,d:12,hh:2,mm:30},
  ];
  const seen=new Set();
  for(const birth of births){

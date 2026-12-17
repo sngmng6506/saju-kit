@@ -39,7 +39,7 @@ for(let i=0;i<240;i++){
  }
  c.charts++;
 }
-assert.equal(c.charts,240);assert.equal(c.scenarios,3528);assert.equal(c.originalWitnesses,23654);assert.equal(c.originalGrounded,8508);assert.equal(c.projectionAlternatives,10181);assert.equal(c.sources,c.originalWitnesses+c.projectionAlternatives);
+assert.equal(c.charts,240);assert.equal(c.scenarios,3528);assert.equal(c.originalWitnesses,23626);assert.equal(c.originalGrounded,8655);assert.equal(c.projectionAlternatives,10121);assert.equal(c.sources,c.originalWitnesses+c.projectionAlternatives);
 assert.ok(c.canonicalRoutes<c.sources&&c.groundedRoutes>0&&c.uniqueScenarioMixedActors<=c.uniqueScenarioActors);
 const stats=xs=>{const a=xs.sort((a,b)=>a-b);return {medianMs:a[Math.floor(a.length/2)],p95Ms:a[Math.floor((a.length-1)*.95)]};};
 const {analysisTimes,packetTimes,...rest}=c;

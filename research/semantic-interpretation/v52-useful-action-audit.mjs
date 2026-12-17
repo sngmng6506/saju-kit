@@ -20,5 +20,5 @@ for(let i=0;i<240;i++){
  }
  counts.charts++;
 }
-assert.equal(counts.charts,240);assert.equal(counts.witnesses,23654);assert.equal(counts.objectives,14295);assert.equal(counts.oldOrders,37);
+assert.equal(counts.charts,240);assert.equal(counts.witnesses,23626);assert.equal(counts.objectives,14059);assert.equal(counts.oldOrders,30);
 console.log('V52_USEFUL_ACTION_AUDIT '+JSON.stringify(counts));

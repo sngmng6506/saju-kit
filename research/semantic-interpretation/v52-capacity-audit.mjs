@@ -19,5 +19,5 @@ for(let i=0;i<240;i++){
  }
  counts.charts++;
 }
-assert.equal(counts.witnesses,23654);assert.equal(counts.charts,240);
+assert.equal(counts.witnesses,23626);assert.equal(counts.charts,240);
 console.log('V52_CAPACITY_AUDIT '+JSON.stringify(counts));

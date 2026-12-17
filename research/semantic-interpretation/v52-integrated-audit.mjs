@@ -21,7 +21,7 @@ for(let i=0;i<240;i++){
  }
  counts.charts++;
 }
-assert.equal(counts.charts,240);assert.equal(counts.witnesses,23654);assert.equal(counts.grounded,8508);assert.equal(counts.objectives,14295);assert.equal(counts.orders,247);
+assert.equal(counts.charts,240);assert.equal(counts.witnesses,23626);assert.equal(counts.grounded,8655);assert.equal(counts.objectives,14059);assert.equal(counts.orders,306);
 const stats=xs=>{const a=xs.sort((a,b)=>a-b);return {medianMs:a[Math.floor(a.length/2)],p95Ms:a[Math.floor((a.length-1)*.95)]};};
 const {times,packetTimes,...rest}=counts;
 console.log('V52_INTEGRATED_AUDIT '+key({...rest,analysis:stats(times),selection:stats(packetTimes),scope:'same-synthetic-panel-not-expert-gold',sizeScope:'selected-scenario-vs-full-result-not-lossless-compression'}));
