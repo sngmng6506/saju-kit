@@ -12,6 +12,18 @@ on:
       - 'package*.json'
       - 'tsconfig.types.json'
       - '.github/workflows/v27-navigation-validation.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'types/**'
+      - 'test/**'
+      - 'research/**'
+      - 'docs/**'
+      - 'scripts/**'
+      - 'package*.json'
+      - 'tsconfig.types.json'
+      - '.github/workflows/v27-navigation-validation.yml'
   workflow_dispatch:
 permissions:
   contents: read
