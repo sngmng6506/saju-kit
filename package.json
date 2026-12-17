@@ -18,6 +18,7 @@
     "audit:dead-code": "node scripts/audit-dead-code.mjs",
     "test:domain": "node scripts/run-domain.mjs",
     "audit:layout": "node scripts/audit-layout.mjs",
+    "check:registration": "node --test test/layout.test.mjs test/public-types.test.mjs research/semantic-interpretation/v41-capability-inventory.test.mjs",
     "benchmark:refactor": "node scripts/benchmark-refactor.mjs",
     "verify:consumers": "node scripts/verify-consumers.mjs",
     "audit:pattern-outcome": "node scripts/audit-pattern-outcome.mjs",
