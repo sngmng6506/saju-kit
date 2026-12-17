@@ -1,3 +1,4 @@
+import {projectInterpretationNarration,INTERPRETATION_NARRATION_VERSION,listInterpretationTerminology} from './interpretation-narration-v1.js';
 import {projectInterpretationInteractions,INTERPRETATION_INTERACTIONS_VERSION} from './interpretation-interactions-v1.js';
 import {projectInterpretationLayers,INTERPRETATION_LAYERS_VERSION,validateLayeredInterpretationDraft} from './interpretation-layers-v1.js';
 import {projectInterpretationPlan,INTERPRETATION_PLAN_VERSION,validateInterpretationDraft} from './interpretation-plan-v1.js';
@@ -24,7 +25,7 @@ import {projectHypothesisSynthesis} from './hypothesis-synthesis-v1.js';
 import {analyzeBranchContactReview} from './branch-contact-review-v1.js';
 import {projectReadingEstimates} from './reading-estimates-v1.js';
 import {COMPREHENSIVE_CHART_VERSION} from './comprehensive-chart-policy-v1.js';
-export {COMPREHENSIVE_CHART_VERSION,INTERPRETATION_BRIEF_VERSION,INTERPRETATION_PLAN_VERSION,validateInterpretationDraft,INTERPRETATION_LAYERS_VERSION,validateLayeredInterpretationDraft,INTERPRETATION_INTERACTIONS_VERSION};
+export {COMPREHENSIVE_CHART_VERSION,INTERPRETATION_BRIEF_VERSION,INTERPRETATION_PLAN_VERSION,validateInterpretationDraft,INTERPRETATION_LAYERS_VERSION,validateLayeredInterpretationDraft,INTERPRETATION_INTERACTIONS_VERSION,INTERPRETATION_NARRATION_VERSION,listInterpretationTerminology};
 const positions=['year','month','day','hour'];
 const validTarget=t=>t!==null&&typeof t==='object'&&!Array.isArray(t);
 const invalid=()=>new SajuError('comprehensive-chart-input','종합 명식 정책, 출생 근거 및 선택 분석 조건을 확인해 주세요.');
@@ -33,6 +34,10 @@ export function analyzeComprehensiveChart(input){
  if(input?.includeReadingEstimates===true){
   if(input.includeInterpretationConditionReview===false||(input.targets!==undefined&&input.includeTouqingReview===false))throw invalid();
   input={...input,includeInterpretationConditionReview:true,...(input.targets!==undefined?{includeTouqingReview:true}:{})};
+ }
+ if(input?.includeInterpretationNarration===true){
+  if(input.includeInterpretationInteractions!==undefined&&input.includeInterpretationInteractions!==true)throw invalid();
+  input={...input,includeInterpretationInteractions:true};
  }
  if(input?.includeInterpretationInteractions===true){
   if(input.includeInterpretationLayers!==undefined&&input.includeInterpretationLayers!==true)throw invalid();
@@ -59,6 +64,7 @@ export function analyzeComprehensiveChart(input){
  (input.referenceDetail!==undefined&&!['summary','full'].includes(input.referenceDetail))||
  (input.kinshipConvention!==undefined&&!['classical-male-chart','classical-female-chart'].includes(input.kinshipConvention))||
  (input.classicalFormat!==undefined&&!['compact','full'].includes(input.classicalFormat))||
+ (input.includeInterpretationNarration!==undefined&&typeof input.includeInterpretationNarration!=='boolean')||
  (input.includeInterpretationInteractions!==undefined&&typeof input.includeInterpretationInteractions!=='boolean')||
  (input.includeInterpretationLayers!==undefined&&typeof input.includeInterpretationLayers!=='boolean')||
  (input.includeInterpretationPlan!==undefined&&typeof input.includeInterpretationPlan!=='boolean')||
@@ -125,6 +131,7 @@ export function analyzeComprehensiveChart(input){
  if(input.includeInterpretationPlan){const plan=projectInterpretationPlan(result.modules.interpretationBrief);result.modules.interpretationPlan=plan;result.moduleStatuses.interpretationPlan=plan.status;}
  if(input.includeInterpretationLayers){const layers=projectInterpretationLayers(result.modules.interpretationBrief,result.modules.interpretationPlan,result.modules.classicalPatterns);result.modules.interpretationLayers=layers;result.moduleStatuses.interpretationLayers=layers.status;}
  if(input.includeInterpretationInteractions){const interactions=projectInterpretationInteractions(result);result.modules.interpretationInteractions=interactions;result.moduleStatuses.interpretationInteractions=interactions.status;}
+ if(input.includeInterpretationNarration){const narration=projectInterpretationNarration(result);result.modules.interpretationNarration=narration;result.moduleStatuses.interpretationNarration=narration.status;}
  return result;
 }
 export function analyzeInterpretationBrief(input){
@@ -149,4 +156,10 @@ export function analyzeInterpretationInteractions(input){
  if(!input||(input.includeInterpretationInteractions!==undefined&&input.includeInterpretationInteractions!==true))throw invalid();
  const r=analyzeComprehensiveChart({...input,includeInterpretationInteractions:true});
  return {brief:r.modules.interpretationBrief,plan:r.modules.interpretationPlan,layers:r.modules.interpretationLayers,interactions:r.modules.interpretationInteractions};
+}
+
+export function analyzeInterpretationNarration(input){
+ if(!input||(input.includeInterpretationNarration!==undefined&&input.includeInterpretationNarration!==true))throw invalid();
+ const r=analyzeComprehensiveChart({...input,includeInterpretationNarration:true});
+ return {brief:r.modules.interpretationBrief,plan:r.modules.interpretationPlan,layers:r.modules.interpretationLayers,interactions:r.modules.interpretationInteractions,narration:r.modules.interpretationNarration};
 }
