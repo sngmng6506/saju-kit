@@ -12,6 +12,14 @@ export const READING_ESTIMATES_VERSION='reading-estimates-v1-preview';
 export const READING_ESTIMATE_SOURCES=Object.freeze([
  {id:'killing-food-first',grade:'A',claim:'seven-killings-is-best-controlled-by-food',url:'https://donglishuzhai.net/chapter/3752.html',locator:'子平真詮 論偏官 · 煞用食制者，上也'},
  {id:'killing-heavy-body-light-resource',grade:'A',claim:'heavy-killing-light-body-turns-to-resource',url:'https://donglishuzhai.net/chapter/3752.html',locator:'子平真詮 論偏官 · 煞重身輕，用食則身不能當'},
+ {id:'use-by-family',grade:'A',claim:'each-family-has-its-generating-and-protecting-use',url:'https://donglishuzhai.net/chapter/3721.html',locator:'子平真詮 論用神 · 財喜食神以相生 … 月劫透官以制伏'},
+ {id:'officer-wealth-or-resource',grade:'A',claim:'officer-uses-wealth-to-generate-or-resource-to-protect',url:'https://donglishuzhai.net/chapter/3744.html',locator:'子平真詮 論正官 · 以印能護官 … 而財生官也',bodyCondition:'editorial'},
+ {id:'wealth-strong-body',grade:'A',claim:'strong-body-wealth-uses-officer-or-food',url:'https://www.donglishuzhai.net/chapter/3746.html',locator:'子平真詮 論財 · 財旺生官者，身强 … 財用食生者，身强'},
+ {id:'wealth-resource-supports-body',grade:'A',claim:'wealth-pattern-carries-resource-to-support-body',url:'https://www.donglishuzhai.net/chapter/3746.html',locator:'子平真詮 論財 · 孤財不貴，佩印幫身'},
+ {id:'resource-strong-body',grade:'A',claim:'strong-body-heavy-resource-uses-output-or-wealth',url:'https://donglishuzhai.net/chapter/3748.html',locator:'子平真詮 論印 · 身强印旺 … 洩身 / 印重身强，透財以抑太過'},
+ {id:'hurting-wealth-or-resource',grade:'A',claim:'hurting-officer-uses-wealth-when-strong-resource-when-weak',url:'https://donglishuzhai.net/chapter/3754.html',locator:'子平真詮 論傷官 · 身强而財有根 / 傷官佩印 … 身稍弱'},
+ {id:'blade-officer-killing',grade:'A',claim:'yang-blade-likes-officer-or-killing-to-restrain',url:'https://donglishuzhai.net/chapter/3756.html',locator:'子平真詮 論陽刃 · 刃宜伏制，官煞皆宜'},
+ {id:'peer-officer-wealth-output',grade:'A',claim:'jianlu-yuejie-take-officer-then-wealth-with-output-then-output',url:'https://www.donglishuzhai.net/chapter/3758.html',locator:'子平真詮 論建祿月劫 · 祿格用官 / 祿劫用財，須帶傷食 / 無財官而用傷食'},
  {id:'transit-formation-change',grade:'B',claim:'transits-can-complete-break-or-change-a-pattern',url:'https://donglishuzhai.net/chapter/3739.html',locator:'子平真詮 論行運成格變格'},
  {id:'mediation',grade:'C',claim:'mediating-element-between-conflicting-elements',url:'https://changxianyi.com/guji/ditian/chanwei-text-20260928/cw-020/',locator:'滴天髓闡微 通關'},
  {id:'strength-bands',grade:'D',claim:'support-share-bands-35-45-55-65',url:null,locator:'product editorial bands over strength-hybrid-v1 thresholds'},
@@ -22,9 +30,9 @@ export const READING_ESTIMATE_SOURCES=Object.freeze([
 const groups=['peer','resource','output','wealth','officer'];
 const bandOf=s=>s<35?'weak':s<45?'weak-leaning':s<55?'balanced':s<65?'strong-leaning':'strong';
 const bandKo={weak:'신약','weak-leaning':'약간 신약',balanced:'중화','strong-leaning':'약간 신강',strong:'신강'};
-const familyKo={killing:'칠살격',officer:'정관격',resource:'인수격',food:'식신격',hurting:'상관격',wealth:'재격',peer:'건록·양인격',huaqi:'화기격'};
+const familyKo={killing:'칠살격',officer:'정관격',resource:'인수격',food:'식신격','hurting-officer':'상관격',wealth:'재격',peer:'건록·월겁격',blade:'양인격',huaqi:'화기격'};
 const groupKo={peer:'비겁',resource:'인성',output:'식상',wealth:'재성',officer:'관살'};
-const familyOfTenGod={정관:'officer',편관:'killing',정인:'resource',편인:'resource',식신:'food',상관:'hurting',정재:'wealth',편재:'wealth',비견:'peer',겁재:'peer'};
+const familyOfTenGod={정관:'officer',편관:'killing',정인:'resource',편인:'resource',식신:'food',상관:'hurting-officer',정재:'wealth',편재:'wealth',비견:'peer',겁재:'peer'};
 const stateKo={reinforced:'성격 강화',breaking:'파격 압력',contested:'성패 혼재',stable:'변화 신호 없음','uprooting-review':'격 소멸 검토','transformation-sustained':'화격 유지','dissolution-review':'화격 해소 검토'};
 const elementOfGroup=(day,g)=>['wood','fire','earth','metal','water'].find(e=>{
  const r=elementRelation(day,e);
@@ -58,14 +66,34 @@ function useful(day,strength,native,family){
  const remedy={disease:{element:elementOfGroup(day,burden),group:burden,groupKo:groupKo[burden]},element:remedyElement,group:remedyElement?groupOfElement(day,remedyElement):null,
   reason:'most-observed-native-remedy-element',observedTotals:totals};
  if(remedy.group)remedy.groupKo=groupKo[remedy.group];
- const pattern=family==='killing'?(weakSide?pick(day,'resource','heavy-killing-light-body-uses-resource',{sourceIds:['killing-heavy-body-light-resource']}):pick(day,'output','killing-controlled-by-food',{sourceIds:['killing-food-first']}))
-  :family==='officer'?pick(day,weakSide?'resource':'wealth',weakSide?'officer-weak-body-uses-resource':'officer-strong-body-uses-wealth',{sourceIds:['method-pick-rules']})
-  :pick(day,null,'family-rule-not-implemented',{family});
+ const pattern=patternPick(day,family,weakSide,strongSide,m);
  const methods={balance,climate,mediation,remedy,pattern},tally={};
  for(const [k,v] of Object.entries(methods))if(v.element)(tally[v.element]??=[]).push(k);
  const ranked=Object.entries(tally).sort((a,b)=>b[1].length-a[1].length);
  return {methods,tally:Object.fromEntries(ranked),leading:ranked.length?{element:ranked[0][0],group:groupOfElement(day,ranked[0][0]),methods:ranked[0][1],of:Object.keys(methods).length}:null,
   selection:'editorial-tally-not-a-vote',confirmed:false,sourceIds:['method-pick-rules']};
+}
+// One pick per ordinary family. The family's use follows 論用神; which side
+// of it applies by body strength follows each family chapter. Where a chapter
+// states no body condition the choice by side is editorial (bodyRule:'editorial').
+function patternPick(day,family,weak,strong,m){
+ // Exported below as estimatePatternUse for rule tests; not a public entrypoint.
+ const side=weak?'weak':strong?'strong':'balanced';
+ const P=(g,reason,ids,bodyRule='source')=>pick(day,g,reason,{side,bodyRule,sourceIds:ids});
+ switch(family){
+  case 'killing':return weak?P('resource','heavy-killing-light-body-uses-resource',['killing-heavy-body-light-resource']):P('output','killing-controlled-by-food',['killing-food-first']);
+  case 'officer':return weak?P('resource','officer-protected-by-resource',['officer-wealth-or-resource','use-by-family'],'editorial'):P('wealth','officer-generated-by-wealth',['officer-wealth-or-resource','use-by-family'],'editorial');
+  case 'wealth':return weak?P('resource','lone-wealth-carries-resource',['wealth-resource-supports-body']):P(m.officer>0?'officer':'output',m.officer>0?'strong-body-wealth-generates-officer':'strong-body-wealth-fed-by-food',['wealth-strong-body']);
+  case 'resource':return strong?P(m.resource>=m.peer?'wealth':'output',m.resource>=m.peer?'heavy-resource-strong-body-uses-wealth':'strong-body-resource-drains-to-output',['resource-strong-body']):P('officer','resource-generated-by-officer',['use-by-family'],'editorial');
+  case 'food':return weak?P('peer','food-needs-strong-body',['use-by-family'],'editorial'):P('wealth','food-generates-wealth',['use-by-family'],'editorial');
+  case 'hurting-officer':return weak?P('resource','hurting-officer-wears-resource',['hurting-wealth-or-resource']):P('wealth','hurting-officer-generates-wealth',['hurting-wealth-or-resource']);
+  case 'blade':return P(m.officer>0?'officer':'output',m.officer>0?'blade-restrained-by-officer-or-killing':'blade-without-officer-drains-to-output',['blade-officer-killing'],m.officer>0?'source':'editorial');
+  case 'peer':return P(m.officer>0?'officer':m.wealth>0?'wealth':'output',m.officer>0?'peer-month-takes-officer':m.wealth>0?'peer-month-takes-wealth-with-output':'peer-month-drains-to-output',['peer-officer-wealth-output']);
+  default:return pick(day,null,'family-rule-not-implemented',{family,side});
+ }
+}
+export function estimatePatternUse({dayElement,family,band,masses}){
+ return patternPick(dayElement,family,band==='weak'||band==='weak-leaning',band==='strong'||band==='strong-leaning',masses);
 }
 function huaqiState(dayStem,monthStem,transit){
  const members=[monthStem,dayStem],target=transit.filter(t=>t.layer!=='ilun');

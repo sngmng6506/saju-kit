@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {analyzeComprehensiveChart,COMPREHENSIVE_CHART_VERSION} from '../src/features/service/comprehensive-chart-v1.js';
-import {READING_ESTIMATE_SOURCES} from '../src/features/service/reading-estimates-v1.js';
+import {READING_ESTIMATE_SOURCES,estimatePatternUse} from '../src/features/service/reading-estimates-v1.js';
 // 丁丑 丙午 辛丑 壬辰: native strength and useful element stay unresolved.
 const birth={y:1997,m:6,d:28,hh:8,mm:30,calendar:'solar',timezone:'Asia/Seoul'};
 const at=m=>({y:2027,m,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'});
@@ -51,4 +51,28 @@ test('opt-in, dependencies and restricted basis',()=>{
  assert.throws(()=>analyzeComprehensiveChart({...base,includeReadingEstimates:'yes'}));
  const p=run({birthBasis:'provisional-chart',targets:[at(3)]}).modules.readingEstimates;
  assert.equal(p.status,'restricted');assert.equal(p.strength,null);assert.deepEqual(p.frames,[]);
+});
+test('pattern use rules per family follow their chapter and mark editorial sides',()=>{
+ const m={peer:10,resource:30,output:10,wealth:10,officer:10};
+ const g=(family,band,masses=m)=>{const p=estimatePatternUse({dayElement:'metal',family,band,masses});return [p.group,p.bodyRule,p.sourceIds?.[0]??null];};
+ assert.deepEqual(g('killing','weak'),['resource','source','killing-heavy-body-light-resource']);
+ assert.deepEqual(g('killing','strong'),['output','source','killing-food-first']);
+ assert.deepEqual(g('officer','weak-leaning'),['resource','editorial','officer-wealth-or-resource']);
+ assert.deepEqual(g('officer','strong'),['wealth','editorial','officer-wealth-or-resource']);
+ assert.deepEqual(g('wealth','weak'),['resource','source','wealth-resource-supports-body']);
+ assert.deepEqual(g('wealth','strong'),['officer','source','wealth-strong-body']);
+ assert.deepEqual(g('wealth','strong',{...m,officer:0}),['output','source','wealth-strong-body']);
+ assert.deepEqual(g('resource','strong'),['wealth','source','resource-strong-body']);
+ assert.deepEqual(g('resource','strong',{...m,peer:40}),['output','source','resource-strong-body']);
+ assert.deepEqual(g('resource','weak'),['officer','editorial','use-by-family']);
+ assert.deepEqual(g('food','weak'),['peer','editorial','use-by-family']);
+ assert.deepEqual(g('food','strong'),['wealth','editorial','use-by-family']);
+ assert.deepEqual(g('hurting-officer','weak'),['resource','source','hurting-wealth-or-resource']);
+ assert.deepEqual(g('hurting-officer','strong'),['wealth','source','hurting-wealth-or-resource']);
+ assert.deepEqual(g('blade','balanced'),['officer','source','blade-officer-killing']);
+ assert.deepEqual(g('blade','balanced',{...m,officer:0}),['output','editorial','blade-officer-killing']);
+ assert.deepEqual(g('peer','balanced',{...m,officer:0}),['wealth','source','peer-officer-wealth-output']);
+ assert.deepEqual(g('peer','balanced',{...m,officer:0,wealth:0}),['output','source','peer-officer-wealth-output']);
+ assert.equal(estimatePatternUse({dayElement:'metal',family:'huaqi',band:'balanced',masses:m}).reason,'family-rule-not-implemented');
+ assert.equal(estimatePatternUse({dayElement:'metal',family:'resource',band:'strong',masses:m}).element,'wood');
 });
