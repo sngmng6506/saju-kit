@@ -5,6 +5,7 @@ import {projectAuxiliaryCycles} from '../auxiliary/auxiliary-cycles-v1.js';
 import {projectClassicalPatterns} from '../auxiliary/classical-patterns-v1.js';
 import {projectFamilyPerspectives} from './family-perspectives-v1.js';
 import {projectLifeEventHypotheses} from './life-event-hypotheses-v1.js';
+import {projectInterpretationConditionSensitivity} from './interpretation-condition-sensitivity-v1.js';
 import {projectInterpretationConditionEvidence} from './interpretation-condition-evidence-v1.js';
 import {projectInterpretationConditionReview} from './interpretation-condition-review-v1.js';
 import {projectInterpretationScenarios} from './interpretation-scenarios-v1.js';
@@ -33,6 +34,8 @@ export function analyzeComprehensiveChart(input){
  (input.kinshipConvention!==undefined&&!['classical-male-chart','classical-female-chart'].includes(input.kinshipConvention))||
  (input.classicalFormat!==undefined&&!['compact','full'].includes(input.classicalFormat))||
  (input.includeNonMatches!==undefined&&typeof input.includeNonMatches!=='boolean')||
+ (input.includeInterpretationConditionSensitivity!==undefined&&typeof input.includeInterpretationConditionSensitivity!=='boolean')||
+ (input.includeInterpretationConditionSensitivity===true&&(input.includeInterpretationConditionEvidence===false||input.includeInterpretationConditionReview===false||input.includeInterpretationScenarios===false||input.includeHypothesisSynthesis===false||input.includeParallelFormationReview===false||input.includeTemporalMethodSynthesis===false||input.includeBodyUseTransition===false))||
  (input.includeInterpretationConditionEvidence!==undefined&&typeof input.includeInterpretationConditionEvidence!=='boolean')||
  (input.includeInterpretationConditionEvidence===true&&(input.includeInterpretationConditionReview===false||input.includeInterpretationScenarios===false||input.includeHypothesisSynthesis===false||input.includeParallelFormationReview===false||input.includeTemporalMethodSynthesis===false||input.includeBodyUseTransition===false))||
  (input.includeInterpretationConditionReview!==undefined&&typeof input.includeInterpretationConditionReview!=='boolean')||
@@ -54,7 +57,8 @@ export function analyzeComprehensiveChart(input){
  (input.includeBranchContactReview===true&&input.targets===undefined)||
  (input.includeLifeEventHypotheses===true&&input.includeBodyUseTransition===false))throw invalid();
  // Accept only supported options; callers cannot supply evidence or prepared charts.
- const {birth,birthBasis,targets,cycleTarget,age,gender,kinshipConvention,referencePositions,referenceDetail,classicalFormat,includeNonMatches,includeBodyUseTransition,includeFamilyPerspectives,includeInterpretationContext,includeLifeEventHypotheses,includeParallelFormationReview,includeHypothesisSynthesis,includeTemporalMethodSynthesis,includeInterpretationScenarios:explicitScenarios,includeBranchContactReview,includeTouqingReview,includeInterpretationConditionReview:explicitConditionReview,includeInterpretationConditionEvidence}=input;
+ const {birth,birthBasis,targets,cycleTarget,age,gender,kinshipConvention,referencePositions,referenceDetail,classicalFormat,includeNonMatches,includeBodyUseTransition,includeFamilyPerspectives,includeInterpretationContext,includeLifeEventHypotheses,includeParallelFormationReview,includeHypothesisSynthesis,includeTemporalMethodSynthesis,includeInterpretationScenarios:explicitScenarios,includeBranchContactReview,includeTouqingReview,includeInterpretationConditionReview:explicitConditionReview,includeInterpretationConditionEvidence:explicitConditionEvidence,includeInterpretationConditionSensitivity}=input;
+ const includeInterpretationConditionEvidence=explicitConditionEvidence||includeInterpretationConditionSensitivity;
  const includeInterpretationConditionReview=explicitConditionReview||includeInterpretationConditionEvidence;
  const includeInterpretationScenarios=explicitScenarios||includeInterpretationConditionReview;
  const options={birth,birthBasis,gender,kinshipConvention,convention:kinshipConvention,referencePositions,referenceDetail};
@@ -83,6 +87,7 @@ export function analyzeComprehensiveChart(input){
  if(includeBranchContactReview){const contacts=analyzeBranchContactReview({birth,birthBasis,gender,kinshipConvention,targets});result.modules.branchContactReview=contacts;result.moduleStatuses.branchContactReview=contacts.status;}
  if(includeInterpretationConditionReview){const review=projectInterpretationConditionReview(result);result.modules.interpretationConditionReview=review;result.moduleStatuses.interpretationConditionReview=review.status;}
  if(includeInterpretationConditionEvidence){const review=projectInterpretationConditionEvidence(result,prepared.bundle);result.modules.interpretationConditionEvidence=review;result.moduleStatuses.interpretationConditionEvidence=review.status;}
+ if(includeInterpretationConditionSensitivity){const review=projectInterpretationConditionSensitivity(result);result.modules.interpretationConditionSensitivity=review;result.moduleStatuses.interpretationConditionSensitivity=review.status;}
  if(includeInterpretationContext){const context=projectInterpretationContext(result);result.modules.interpretationContext=context;result.moduleStatuses.interpretationContext=context.status;}
  return result;
 }
