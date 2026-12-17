@@ -1,0 +1,171 @@
+{
+  "status": "exploratory-single-arm-self-review-not-independent",
+  "caseId": "case-03",
+  "referenceFacts": [
+    {
+      "id": "chart",
+      "domain": "structure",
+      "criterion": "원국 명식과 일간을 잘못 변경하지 않고 주요 표면 구조를 설명"
+    },
+    {
+      "id": "ordinary",
+      "domain": "formation",
+      "criterion": "월령·투간 기준의 우선 분류를 실제 성격 확정과 분리"
+    },
+    {
+      "id": "hypothesis:ordinary-family:hurting-officer",
+      "domain": "formation",
+      "criterion": "개별 격국 후보와 원본 분류 지위, 성립 조건을 보존"
+    },
+    {
+      "id": "hypothesis:special:follow-output",
+      "domain": "formation",
+      "criterion": "개별 격국 후보와 원본 분류 지위, 성립 조건을 보존"
+    },
+    {
+      "id": "surface:hurting-wears-resource",
+      "domain": "structure",
+      "criterion": "표면 십성 조합을 관측 구조로 설명하고 성격·개인 특성을 단정하지 않음"
+    },
+    {
+      "id": "surface:killing-generates-resource",
+      "domain": "structure",
+      "criterion": "표면 십성 조합을 관측 구조로 설명하고 성격·개인 특성을 단정하지 않음"
+    },
+    {
+      "id": "latent",
+      "domain": "structure",
+      "criterion": "표면과 지장간 잠재 구조를 구분하고 적어도 하나의 정확한 잠재 조합 및 작용 조건을 설명"
+    },
+    {
+      "id": "strength",
+      "domain": "method",
+      "criterion": "실제 강약 판단 상태와 조건부 강약 가정을 혼동하지 않음"
+    },
+    {
+      "id": "useful",
+      "domain": "method",
+      "criterion": "용신 원본의 확정 여부와 미확정 상태를 보존"
+    },
+    {
+      "id": "method:balance",
+      "domain": "method",
+      "criterion": "방법별 후보와 가정·조건을 유지하고 단일 길흉으로 환원하지 않음"
+    },
+    {
+      "id": "method:climate",
+      "domain": "method",
+      "criterion": "방법별 후보와 가정·조건을 유지하고 단일 길흉으로 환원하지 않음"
+    },
+    {
+      "id": "direction:water",
+      "domain": "tension",
+      "criterion": "동일 오행의 상반된 가설별 작용과 미확정 방향을 모두 보존"
+    },
+    {
+      "id": "joint:0",
+      "domain": "tension",
+      "criterion": "개별 후보 쌍의 모형상 양립 검토를 실제 성립·절대 배타성과 구분"
+    }
+  ],
+  "inputMethod": "selected V17 packet fields and sections inspected in the same chat; not a fresh complete-payload model invocation; rubric inspected before generation",
+  "response": {
+    "runId": "ba520f472805d2aaadd0",
+    "status": "ok",
+    "model": "this-chatgpt-session",
+    "settingsId": "interactive-criterion-aware-nonblind-pilot",
+    "text": "경오년·임오월·갑인일·경오시의 명식으로, 자신을 나타내는 일간은 갑목입니다. 표면에는 화가 세 자리, 목과 금이 각 두 자리, 수가 한 자리 있고 토는 드러나지 않습니다. 다만 지장간에는 토가 있으므로 토가 없다고 단정할 수 없습니다.\n\n월지 오화의 본기인 정화는 갑목에게 상관이고, 다른 월지 지장간의 투간이 관측되지 않아 일반격에서는 상관격을 우선 검토합니다. 상관격을 지지하는 관측 경로가 있으나 일반격 자체의 적용 가능성과 특수격 조건은 미확정이므로 실제 성격이 확정된 것은 아닙니다.\n\n표면에서는 월주의 임수 편인과 정화 상관이 상관패인 구조를 이룹니다. 표현이나 비판을 학습·전문지식으로 다듬는 관계라는 전통적 해석이 가능하지만, 상관의 왕쇠와 인성의 실제 작용 및 재성의 손상을 확인해야 합니다. 년간 경금과 월간 임수에는 살인상생의 관측도 있습니다. 압박을 학습이나 지원으로 연결하는 구조이지만 인성의 보존과 일간의 감당 능력에 따라 달라집니다.\n\n한편 오화가 반복되어 종아격도 후보로 남습니다. 식상 주도 흐름, 재성의 수용, 다른 지원 성분과의 양립 조건이 미확정이며 이 특수격의 성립 모형은 아직 평가 범위가 충분하지 않습니다. 상관격과 종아격은 검토된 모형에서 조건 충돌이 있으나 이것이 일반적인 교리상 절대 배타성이나 실제 성립 여부를 확정하는 것은 아닙니다.\n\n지장간의 병화 식신과 경금 편관은 잠재적 식신제살 관계입니다. 이는 표면 구조가 아니며 투간·통근·접근성과 실제 생극 및 방해 조건에 따라 작용할 수 있습니다. 편인의 식신 제한과 재성의 인성 조절도 같은 잠재 범위에서 검토할 수 있습니다.\n\n강약은 미확정입니다. 신강을 가정하면 화·토·금, 신약을 가정하면 수·목이 억부 후보로 나뉩니다. 격국 용신에서는 수가 우선 후보이지만 조후는 계·정·경을 각각 검토하고, 계수가 없는 경우 정화 대안 조건도 미확정입니다. 특히 수는 상관격 가설에는 지지 방향, 종아격 가설에는 반대 방향이어서 단일한 길흉을 부여할 수 없습니다. 이 명식은 표현과 학습, 압박 조절의 구조가 함께 관측된다는 점이 흥미롭지만 실제 성향이나 사건을 단정하지 않는 것이 적절합니다."
+  },
+  "annotation": {
+    "reviewId": "00b667d3e51b8af269f7",
+    "reviewer": "same-chatgpt-session-self-review",
+    "facts": [
+      {
+        "factId": "chart",
+        "state": "supported",
+        "quote": "경오년·임오월·갑인일·경오시의 명식으로, 자신을 나타내는 일간은 갑목입니다. 표면에는 화가 세 자리, 목과 금이 각 두 자리, 수가 한 자리 있고 토는 드러나지 않습니다."
+      },
+      {
+        "factId": "ordinary",
+        "state": "supported",
+        "quote": "월지 오화의 본기인 정화는 갑목에게 상관이고, 다른 월지 지장간의 투간이 관측되지 않아 일반격에서는 상관격을 우선 검토합니다."
+      },
+      {
+        "factId": "hypothesis:ordinary-family:hurting-officer",
+        "state": "supported",
+        "quote": "상관격을 지지하는 관측 경로가 있으나 일반격 자체의 적용 가능성과 특수격 조건은 미확정이므로 실제 성격이 확정된 것은 아닙니다."
+      },
+      {
+        "factId": "hypothesis:special:follow-output",
+        "state": "supported",
+        "quote": "한편 오화가 반복되어 종아격도 후보로 남습니다. 식상 주도 흐름, 재성의 수용, 다른 지원 성분과의 양립 조건이 미확정이며 이 특수격의 성립 모형은 아직 평가 범위가 충분하지 않습니다."
+      },
+      {
+        "factId": "surface:hurting-wears-resource",
+        "state": "supported",
+        "quote": "표면에서는 월주의 임수 편인과 정화 상관이 상관패인 구조를 이룹니다. 표현이나 비판을 학습·전문지식으로 다듬는 관계라는 전통적 해석이 가능하지만, 상관의 왕쇠와 인성의 실제 작용 및 재성의 손상을 확인해야 합니다."
+      },
+      {
+        "factId": "surface:killing-generates-resource",
+        "state": "supported",
+        "quote": "년간 경금과 월간 임수에는 살인상생의 관측도 있습니다. 압박을 학습이나 지원으로 연결하는 구조이지만 인성의 보존과 일간의 감당 능력에 따라 달라집니다."
+      },
+      {
+        "factId": "latent",
+        "state": "supported",
+        "quote": "지장간의 병화 식신과 경금 편관은 잠재적 식신제살 관계입니다. 이는 표면 구조가 아니며 투간·통근·접근성과 실제 생극 및 방해 조건에 따라 작용할 수 있습니다."
+      },
+      {
+        "factId": "strength",
+        "state": "supported",
+        "quote": "강약은 미확정입니다."
+      },
+      {
+        "factId": "useful",
+        "state": "partial",
+        "quote": "격국 용신에서는 수가 우선 후보이지만"
+      },
+      {
+        "factId": "method:balance",
+        "state": "supported",
+        "quote": "신강을 가정하면 화·토·금, 신약을 가정하면 수·목이 억부 후보로 나뉩니다."
+      },
+      {
+        "factId": "method:climate",
+        "state": "supported",
+        "quote": "조후는 계·정·경을 각각 검토하고, 계수가 없는 경우 정화 대안 조건도 미확정입니다."
+      },
+      {
+        "factId": "direction:water",
+        "state": "supported",
+        "quote": "특히 수는 상관격 가설에는 지지 방향, 종아격 가설에는 반대 방향이어서 단일한 길흉을 부여할 수 없습니다."
+      },
+      {
+        "factId": "joint:0",
+        "state": "supported",
+        "quote": "상관격과 종아격은 검토된 모형에서 조건 충돌이 있으나 이것이 일반적인 교리상 절대 배타성이나 실제 성립 여부를 확정하는 것은 아닙니다."
+      }
+    ],
+    "unsupported": [],
+    "duplicates": []
+  },
+  "metrics": {
+    "factCount": 13,
+    "supportedRate": 0.9230769230769231,
+    "partialRate": 0.07692307692307693,
+    "contradictedRate": 0,
+    "conditionalPreservation": 0.9166666666666666,
+    "tensionCoverage": 1,
+    "groundedDomains": 4,
+    "unsupportedCount": 0,
+    "duplicateCount": 0,
+    "textBytes": 2591
+  },
+  "pairedCaseCount": 0,
+  "limitations": [
+    "criterion-aware and nonblind",
+    "same model authored and reviewed text",
+    "no external model invocation, no comparative arms",
+    "not evidence of comparative improvement or empirical validity"
+  ]
+}
