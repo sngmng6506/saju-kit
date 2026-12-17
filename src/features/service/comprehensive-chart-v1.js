@@ -1,3 +1,4 @@
+import {projectInterpretationBrief,INTERPRETATION_BRIEF_VERSION} from './interpretation-brief-v1.js';
 import {SajuError} from '../../core/error.js';
 import {prepareChartKnowledge,CHART_KNOWLEDGE_VERSION} from '../interpretation/chart-knowledge-v12.js';
 import {buildUnifiedExplanation,UNIFIED_EXPLANATION_VERSION} from './unified-explanation-v1.js';
@@ -19,11 +20,15 @@ import {projectParallelFormationReview} from './parallel-formation-review-v1.js'
 import {projectHypothesisSynthesis} from './hypothesis-synthesis-v1.js';
 import {analyzeBranchContactReview} from './branch-contact-review-v1.js';
 import {COMPREHENSIVE_CHART_VERSION} from './comprehensive-chart-policy-v1.js';
-export {COMPREHENSIVE_CHART_VERSION};
+export {COMPREHENSIVE_CHART_VERSION,INTERPRETATION_BRIEF_VERSION};
 const positions=['year','month','day','hour'];
 const validTarget=t=>t!==null&&typeof t==='object'&&!Array.isArray(t);
 const invalid=()=>new SajuError('comprehensive-chart-input','종합 명식 정책, 출생 근거 및 선택 분석 조건을 확인해 주세요.');
 export function analyzeComprehensiveChart(input){
+ if(input?.includeInterpretationBrief===true){
+  if(['includeInterpretationConditionSensitivity','includeInterpretationContext'].some(k=>input[k]===false))throw invalid();
+  input={...input,includeInterpretationConditionSensitivity:input.includeInterpretationConditionSensitivity===undefined?true:input.includeInterpretationConditionSensitivity,includeInterpretationContext:input.includeInterpretationContext===undefined?true:input.includeInterpretationContext};
+ }
  if(!input||input.policy!==COMPREHENSIVE_CHART_VERSION||!validTarget(input.birth)||!['verified-chart','provisional-chart'].includes(input.birthBasis)||
  input.target!==undefined||(input.targets!==undefined&&(!Array.isArray(input.targets)||input.targets.length<1||input.targets.length>120||input.targets.some(t=>!validTarget(t))))||
  (input.cycleTarget!==undefined&&!validTarget(input.cycleTarget))||
@@ -33,6 +38,7 @@ export function analyzeComprehensiveChart(input){
  (input.referenceDetail!==undefined&&!['summary','full'].includes(input.referenceDetail))||
  (input.kinshipConvention!==undefined&&!['classical-male-chart','classical-female-chart'].includes(input.kinshipConvention))||
  (input.classicalFormat!==undefined&&!['compact','full'].includes(input.classicalFormat))||
+ (input.includeInterpretationBrief!==undefined&&typeof input.includeInterpretationBrief!=='boolean')||
  (input.includeNonMatches!==undefined&&typeof input.includeNonMatches!=='boolean')||
  (input.includeInterpretationConditionSensitivity!==undefined&&typeof input.includeInterpretationConditionSensitivity!=='boolean')||
  (input.includeInterpretationConditionSensitivity===true&&(input.includeInterpretationConditionEvidence===false||input.includeInterpretationConditionReview===false||input.includeInterpretationScenarios===false||input.includeHypothesisSynthesis===false||input.includeParallelFormationReview===false||input.includeTemporalMethodSynthesis===false||input.includeBodyUseTransition===false))||
@@ -89,6 +95,11 @@ export function analyzeComprehensiveChart(input){
  if(includeInterpretationConditionEvidence){const review=projectInterpretationConditionEvidence(result,prepared.bundle);result.modules.interpretationConditionEvidence=review;result.moduleStatuses.interpretationConditionEvidence=review.status;}
  if(includeInterpretationConditionSensitivity){const review=projectInterpretationConditionSensitivity(result);result.modules.interpretationConditionSensitivity=review;result.moduleStatuses.interpretationConditionSensitivity=review.status;}
  if(includeInterpretationContext){const context=projectInterpretationContext(result);result.modules.interpretationContext=context;result.moduleStatuses.interpretationContext=context.status;}
+ if(input.includeInterpretationBrief){const brief=projectInterpretationBrief(result);result.modules.interpretationBrief=brief;result.moduleStatuses.interpretationBrief=brief.status;}
  return result;
+}
+export function analyzeInterpretationBrief(input){
+ if(!input||(input.includeInterpretationBrief!==undefined&&input.includeInterpretationBrief!==true))throw invalid();
+ return analyzeComprehensiveChart({...input,includeInterpretationBrief:true}).modules.interpretationBrief;
 }
 
