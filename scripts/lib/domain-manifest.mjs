@@ -240,6 +240,8 @@ export const TEST_DOMAINS=Object.freeze(Object.fromEntries(Object.entries({
     "test/interpretation-scenarios-v1.test.mjs",
     "test/interpretation-condition-review-v1.test.mjs",
     "test/interpretation-condition-evidence-v1.test.mjs",
+    "test/interpretation-condition-sensitivity-v1.test.mjs",
+    "test/interpretation-brief-v1.test.mjs",
     "test/temporal-method-synthesis-v1.test.mjs"
   ]
 }).map(([name,files])=>[name,Object.freeze(files)])));

@@ -27,6 +27,8 @@ Run the native domain tests: `npm run test:domain -- engineering`. This catalog 
 - [interpretation-scenarios-v1.md](../interpretation-scenarios-v1.md)
 - [interpretation-condition-review-v1.md](../interpretation-condition-review-v1.md)
 - [interpretation-condition-evidence-v1.md](../interpretation-condition-evidence-v1.md)
+- [interpretation-condition-sensitivity-v1.md](../interpretation-condition-sensitivity-v1.md)
+- [interpretation-brief-v1.md](../interpretation-brief-v1.md)
 - [temporal-method-synthesis-v1.md](../temporal-method-synthesis-v1.md)
 
 ## Architecture decisions and history
