@@ -42,3 +42,62 @@ test('partial, provisional and optional decade never fabricate a pillar',()=>{
  const noDecade=analyzeTemporalContext(input);assert.equal(noDecade.daeun.status,'not-requested');assert.equal(noDecade.observations.pairs.length,15);
  assert.throws(()=>analyzeTemporalContext({...input,target:{...target,y:1999}}),{code:'temporal-before-birth'});
 });
+
+test('precise policy uses actual minute boundaries and retains nominal metadata',()=>{
+ for(const gender of ['남','여']){
+  const args={...input,gender,policy:'temporal-context-v2'};
+  const x=analyzeTemporalContext(args),s=x.daeun.transition;
+  assert.equal(s.policy,'daeun-calendar-month-v1');
+  assert.deepEqual(x.daeun.calculation,analyzeTemporalContext({...args,policy:'temporal-context-v1'}).daeun.calculation);
+  assert.equal(s.bands.length,10);
+  const minutes=t=>Date.UTC(t.y,t.m-1,t.d,t.hh,t.mm)/60000;
+  assert.equal(Math.abs(minutes(s.referenceJeol)-minutes(birth)),x.daeun.calculation.minutes);
+  assert.equal(Math.sign(minutes(s.referenceJeol)-minutes(birth)),gender==='남'?1:-1);
+  assert.equal(s.elapsed.years*4320+s.elapsed.months*360+(s.elapsed.days*1440+s.elapsed.hours*60+s.elapsed.minutes)/120,x.daeun.calculation.minutes);
+  for(let i=0;i<s.bands.length;i++){
+   const b=s.bands[i];
+   if(b.startsAt.y>2100)break;
+   const old=analyzeTemporalContext({...args,target:before(b.startsAt)}),next=analyzeTemporalContext({...args,target:b.startsAt});
+   assert.equal(old.daeun.band?.text??null,i===0?null:s.bands[i-1].nominalBand.text);
+   assert.equal(next.daeun.band.text,b.nominalBand.text);
+   assert.equal(next.observations.layers.find(l=>l.id==='daeun').pillar.text,b.nominalBand.text);
+   assert.deepEqual(next.daeun.activeTransition,b);
+   if(i>0)assert.deepEqual(s.bands[i-1].endsBefore,b.startsAt);
+  }
+  assert.deepEqual(analyzeSaju({birth,birthBasis:'verified-chart',modules:['temporal'],gender,temporal:{target,policy:'temporal-context-v2'}}).modules.temporal.result,x);
+ }
+});
+test('precise policy withholds uncertain birth and rejects unknown policy',()=>{
+ const args={...input,gender:'남',policy:'temporal-context-v2'};
+ for(const b of [{...birth,hh:null,mm:null},{...birth,period:{start:[11,0],end:[12,59]}}]){
+  const x=analyzeTemporalContext({...args,birth:b});
+  assert.equal(x.daeun.transition,null);assert.equal(x.daeun.band,null);assert.equal(x.daeun.status,'unavailable');
+ }
+ assert.equal(analyzeTemporalContext({...args,birthBasis:'provisional-chart'}).observations,null);
+ assert.throws(()=>analyzeTemporalContext({...args,policy:'temporal-context-v3'}),{code:'temporal-policy'});
+});
+test('precise comprehensive module and MCP adapter preserve request policy isolation',async()=>{
+ const {analyzeComprehensiveChart,COMPREHENSIVE_CHART_VERSION}=await import('../src/features/service/comprehensive-chart-v1.js');
+ const {calculate,selectResult}=await import('../deploy/mcp/engine.mjs');
+ const args={birth,birthBasis:'verified-chart',gender:'남',policy:COMPREHENSIVE_CHART_VERSION,preciseTemporalTargets:[target]};
+ const x=analyzeComprehensiveChart(args),frame=x.modules.preciseTemporal.frames[0];
+ assert.deepEqual(frame,analyzeTemporalContext({...input,gender:'남',policy:'temporal-context-v2'}));
+ assert.equal(x.requested.temporalFrames,0);assert.equal(x.requested.preciseTemporalFrames,1);
+ assert.equal(x.modules.unified.temporal,null);
+ assert.throws(()=>analyzeComprehensiveChart({...args,targets:[target]}),{code:'comprehensive-chart-input'});
+ const {timeBasis,...t}=target;
+ const via=calculate({birth,birthBasis:'verified-chart',gender:'남',preciseTemporalTargets:[t]});
+ const pointer='/modules/preciseTemporal/frames/0/daeun/transition';
+ assert.deepEqual(selectResult(via,{pointer}).value,frame.daeun.transition);
+});
+
+test('calendar-month projection clamps day at month end without decade drift',async()=>{
+ const {projectPreciseDaeun}=await import('../src/features/movement-v6/precise-daeun.js');
+ const origin={y:2000,m:1,d:31,hh:12,mm:0,timezone:'Asia/Seoul'};
+ const p=projectPreciseDaeun(origin,{minutes:360,direction:'순행',pillars:[{text:'갑자'},{text:'을축'},{text:'병인'}]});
+ assert.deepEqual(p.firstStartsAt,{y:2000,m:2,d:29,hh:12,mm:0,timeBasis:basis});
+ assert.deepEqual(p.bands[1].startsAt,{y:2010,m:2,d:28,hh:12,mm:0,timeBasis:basis});
+ assert.deepEqual(p.bands[2].startsAt,{y:2020,m:2,d:29,hh:12,mm:0,timeBasis:basis});
+ const zero=projectPreciseDaeun(origin,{minutes:0,direction:'역행',pillars:[{text:'갑자'}]});
+ assert.deepEqual(zero.firstStartsAt,{y:2000,m:1,d:31,hh:12,mm:0,timeBasis:basis});
+});

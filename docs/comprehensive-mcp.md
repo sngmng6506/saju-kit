@@ -12,3 +12,9 @@
 - ChatGPT에서 Plugins → + → Add custom MCP server → HTTPS 서비스 주소의 `/mcp` 경로 → No authentication → Create as a plugin. 사용자 직접 설치 필요.
 - Docker 빌드 중 합성 명식으로 엔진 원본 반환값과 HTTP 및 MCP 도구 반환값의 동등성을 검증합니다. 개인 출생 정보를 테스트 코드에 기록하지 않습니다.
 - 명리학적 판단은 전통적 해석이며 경험적으로 검증된 미래 예측이 아닙니다.
+
+- `preciseTemporalTargets` (최대 4개, KST)은 새로운 교운 경계 관측을
+  요청한다. `targets` 및 `cycleTarget`과 동시에 지정할 수 없다.
+  `/modules/preciseTemporal/frames/0/daeun/transition`에서 전체 정밀 교운표,
+  `/modules/preciseTemporal/frames/0/daeun/activeTransition`에서 선택 구간을
+  확인한다. 통변 모듈 자체는 기존 정책을 유지한다.

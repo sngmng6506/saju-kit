@@ -130,3 +130,8 @@ The root export set and existing analyzeSaju behavior are unchanged.
 Validation and measurements are recorded in [integration research](../research/INTEGRATION.md)
 and PLAN. This is implementation parity, not classical or empirical
 validation.
+
+- 시간축 모듈은 `temporal.policy:'temporal-context-v2'`를 명시하면
+  [교운 시각 기준 관측](temporal-context-v1.md#v2--교운-경계-시각-opt-in)을
+  반환한다. 생략 시 v1. 연 단위 `transit` 모듈의 정책은 별도이며
+  정밀 교운 방식으로 변경되지 않는다.

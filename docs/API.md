@@ -564,7 +564,7 @@ console.log(natal.schoolPalace.starName, change.annual.contactStatus);
 - **천간별 시기 분석 preview** · `analyzeStemPerspectiveTimeline`은 시각 표본 1~120개에서 기준 천간별 도착 관계와 변화를 조회합니다. `STEM_PERSPECTIVE_TIMELINE_VERSION`을 지정하세요. [천간별 시기 분석 계약](stem-perspective-timeline-v1.md)
 - **팔궁 관찰 preview** · `analyzePalaceStars`로 명식에서 계산하거나 `projectPalaceStars`로 기존 종합 결과에서 조회합니다. `PALACE_STARS_VERSION`과 `PALACE_STARS_CONVENTION`을 명시하세요. [팔궁 관찰 계약](palace-stars-v1.md)
 
-- **시간축과 관계** · [시간축 관찰](temporal-context-v1.md) · [신살 관찰](shinsal-v1.md) · [이동수 V6](movement-v6.md)
+- **시간축과 관계** · [시간축 관찰 및 정밀 교운 v2](temporal-context-v1.md) · [신살 관찰](shinsal-v1.md) · [이동수 V6](movement-v6.md)
 - **명식 서비스** · [두 명식 비교와 기존 서비스](chart-service-v1.md) · [생시 탐색과 가정 명식](hour-exploration-v1.md) · [지식 탐색](knowledge-navigation-v27.md)
 - **해설 근거 확장** · [설명 세션](service-orchestration-v23.md) · [근거 커버리지와 보완](explanation-coverage-v25.md) · [천간별 근거](stem-perspective-evidence-v1.md)
 - **버전 고정과 검증** · [기존 소비 앱 계약](consumer-contract.md) · [현재 검증 계획](../PLAN.md) · [연구·설계 문서 목록](README.md)

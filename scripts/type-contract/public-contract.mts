@@ -69,6 +69,11 @@ void [overlapping,mediated,anchors,methodStatus,remedyObserved,withheld];
 
 const timed=analyzeSaju({birth,birthBasis:'verified-chart',modules:['temporal'],temporal:{target:{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}}});
 timed.modules.temporal.result.observations?.layers[0].stem.tenGod;
+const legacyTemporalVersion:'temporal-context-v1'=timed.modules.temporal.result.version;
+const precise=analyzeSaju({birth,birthBasis:'verified-chart',modules:['temporal'],temporal:{policy:'temporal-context-v2',target:{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}}});
+const preciseTemporalVersion:'temporal-context-v2'=precise.modules.temporal.result.version;
+precise.modules.temporal.result.daeun.activeTransition?.startsAt.y;
+void [legacyTemporalVersion,preciseTemporalVersion];
 // @ts-expect-error temporal requires target
 analyzeSaju({birth,birthBasis:'verified-chart',modules:['temporal']});
 

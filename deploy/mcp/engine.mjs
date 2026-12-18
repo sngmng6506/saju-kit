@@ -10,6 +10,7 @@ const baseProperties = {
  birthBasis:{enum:['verified-chart','provisional-chart'],description:'Use provisional-chart if the birth information is uncertain. This is not empirical verification.'},
  gender:{enum:['남','여'],description:'Explicit traditional daeun convention.'},
  targets:{type:'array',minItems:1,maxItems:4,items:exactTarget,description:'Ordered actual KST analysis instants. No implicit current-year targets.'},
+ preciseTemporalTargets:{type:'array',minItems:1,maxItems:4,items:exactTarget,description:'Calendar-minute decade transition observations; do not combine with targets or cycleTarget.'},
  cycleTarget:exactTarget,
  age:integer(1,120),
  kinshipConvention:{enum:['classical-male-chart','classical-female-chart']},
@@ -41,9 +42,9 @@ const target=t=>({...t,timeBasis:'UTC+09:00'});
 export function calculate(args,{raw=false}={}){
  check(args,raw?{...toolSchema,properties:baseProperties}:toolSchema,'input');
  if(own(args.birth,'hh')!==own(args.birth,'mm'))throw Error('Specify both hh and mm, or neither.');
- const {pointer,offset,limit,targets,cycleTarget,...rest}=args;
+ const {pointer,offset,limit,targets,preciseTemporalTargets,cycleTarget,...rest}=args;
  return analyzeComprehensiveChart({...rest,policy:COMPREHENSIVE_CHART_VERSION,
-  ...(targets?{targets:targets.map(target)}:{}),...(cycleTarget?{cycleTarget:target(cycleTarget)}:{})});
+  ...(targets?{targets:targets.map(target)}:{}),...(preciseTemporalTargets?{preciseTemporalTargets:preciseTemporalTargets.map(target)}:{}),...(cycleTarget?{cycleTarget:target(cycleTarget)}:{})});
 }
 export function engineInfo(){return {engine:'saju-kit',commit:process.env.RAILWAY_GIT_COMMIT_SHA??null,policy:COMPREHENSIVE_CHART_VERSION};}
 const esc=s=>String(s).replaceAll('~','~0').replaceAll('/','~1');

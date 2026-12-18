@@ -63,7 +63,11 @@ export function analyzeSaju(input){
    case 'pattern':modules.pattern=envelope(PATTERN_OUTCOME_V10_VERSION,bundle?.pattern??buildOutcomeV10({...args,policy:PATTERN_OUTCOME_V10_VERSION},provider,solarBirth).result);break;
    case 'usefulElement':modules.usefulElement=envelope(USEFUL_ELEMENT_SYNTHESIS_VERSION,bundle.result);break;
    case 'shinsal':modules.shinsal=envelope(SHINSAL_VERSION,analyzeShinsal({...args,policy:SHINSAL_VERSION}));break;
-   case 'temporal':modules.temporal=envelope(TEMPORAL_CONTEXT_VERSION,evaluateTemporalContext({chart,birth:solarBirth,birthBasis:basis,target:input.temporal.target,gender:input.gender,policy:TEMPORAL_CONTEXT_VERSION}));break;
+   case 'temporal': {
+    const policy=input.temporal.policy===undefined?TEMPORAL_CONTEXT_VERSION:input.temporal.policy;
+    const result=evaluateTemporalContext({chart,birth:policy==='temporal-context-v2'&&b.period!=null?{...solarBirth,period:b.period}:solarBirth,birthBasis:basis,target:input.temporal.target,gender:input.gender,policy});
+    modules.temporal=envelope(policy,result);break;
+   }
    case 'transit':modules.transit=envelope(USEFUL_ELEMENT_TRANSIT_V4_VERSION,analyzeUsefulElementTransitV4({...args,birth:solarBirth,gender:input.gender,fromYear:input.transit.fromYear,toYear:input.transit.toYear,policy:USEFUL_ELEMENT_TRANSIT_V4_VERSION,daeunPolicy:'movement-minute-v6'}));break;
   }
  }

@@ -1,3 +1,4 @@
+import {evaluateTemporalContext} from '../transit/temporal-context.js';
 import {projectInterpretationNarration,INTERPRETATION_NARRATION_VERSION,listInterpretationTerminology} from './interpretation-narration-v1.js';
 import {projectInterpretationInteractions,INTERPRETATION_INTERACTIONS_VERSION} from './interpretation-interactions-v1.js';
 import {projectInterpretationLayers,INTERPRETATION_LAYERS_VERSION,validateLayeredInterpretationDraft} from './interpretation-layers-v1.js';
@@ -57,6 +58,7 @@ export function analyzeComprehensiveChart(input){
  }
  if(!input||input.policy!==COMPREHENSIVE_CHART_VERSION||!validTarget(input.birth)||!['verified-chart','provisional-chart'].includes(input.birthBasis)||
  input.target!==undefined||(input.targets!==undefined&&(!Array.isArray(input.targets)||input.targets.length<1||input.targets.length>120||input.targets.some(t=>!validTarget(t))))||
+ (input.preciseTemporalTargets!==undefined&&(input.targets!==undefined||input.cycleTarget!==undefined||!Array.isArray(input.preciseTemporalTargets)||input.preciseTemporalTargets.length<1||input.preciseTemporalTargets.length>120||input.preciseTemporalTargets.some(t=>!validTarget(t))))||
  (input.cycleTarget!==undefined&&!validTarget(input.cycleTarget))||
  (input.age!==undefined&&(!Number.isInteger(input.age)||input.age<1||input.age>120))||
  (input.gender!==undefined&&!['남','여'].includes(input.gender))||
@@ -114,6 +116,13 @@ export function analyzeComprehensiveChart(input){
   requested:{temporalFrames:targets?.length??0,minorLuck:age!==undefined,cycleTarget:cycleTarget!==undefined},
   selectionAuthority:false,empiricallyValidated:false,actualOutcome:null,
   limitations:['one-request-local-native-preparation','module-statuses-not-a-single-judgment','shared-observations-not-independent-confirmation','neutral-chart-retained-on-provisional-basis','no-implicit-age-gender-or-target','derived-pillar-not-natal-anchor','no-event-prediction']};
+ if(input.preciseTemporalTargets!==undefined){
+  const frames=input.preciseTemporalTargets.map(target=>evaluateTemporalContext({chart:prepared.saju,birth:birth.period!=null?{...prepared.birth,period:birth.period}:prepared.birth,birthBasis,gender,target,policy:'temporal-context-v2'}));
+  const status=frames.every(f=>f.status==='unavailable')?'unavailable':frames.some(f=>f.status!=='diagnostic')?'partial':'diagnostic';
+  result.modules.preciseTemporal={policy:'temporal-context-v2',status,frames,limitations:['precise-observations-only','legacy-temporal-interpretation-not-recalculated']};
+  result.moduleStatuses.preciseTemporal=status;
+  result.requested.preciseTemporalFrames=frames.length;
+ }
  if(includeParallelFormationReview||includeHypothesisSynthesis||includeInterpretationScenarios){const review=projectParallelFormationReview(prepared,unified,classicalPatterns,{birthBasis});result.modules.parallelFormationReview=review;result.moduleStatuses.parallelFormationReview=review.status;}
  if(includeHypothesisSynthesis||includeInterpretationScenarios){const hypotheses=projectHypothesisSynthesis(result,{formationScope:prepared.bundle.formationScope});result.modules.hypothesisSynthesis=hypotheses;result.moduleStatuses.hypothesisSynthesis=hypotheses.status;}
  if(includeLifeEventHypotheses){const events=projectLifeEventHypotheses(result);result.modules.lifeEventHypotheses=events;result.moduleStatuses.lifeEventHypotheses=events.status;}

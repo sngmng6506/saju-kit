@@ -53,3 +53,12 @@ invalid input and no implicit target tests. [CI 47987161645](https://github.com/
 - `interpretationGuidance`: 해설 시 모든 영역을 검토하고 의미 있는 근거만 선택한다. 직접 근거 부재는 제한으로 설명하며, 미확정 엔진 결과를 확정적 사건 예측으로 바꾸지 않는다.
 
 이 계층은 LLM용 탐색·해설 계약이지 텍스트 생성기나 별도 판단 엔진이 아니다. 실제 해설 시 각 포인터를 조회해야 하며, 포인터를 조회한 것만으로 실증적 타당성이 확보되지 않는다. 생시 미상과 잠정 명식은 기존 제한을 유지한다.
+
+### Opt-in 정밀 교운 관측
+
+`preciseTemporalTargets: TemporalInstant[]` (1~120개)를 지정하면
+`modules.preciseTemporal.frames`에 [시간축 v2](temporal-context-v1.md#v2--교운-경계-시각-opt-in)
+관측과 선택된 대운·세운·월운·일운의 합충 근거를 반환한다.
+기존 `targets` 또는 `cycleTarget`과 동시 사용은 거절한다.
+기존 종합 통변과 정밀 관측을 혼합하지 않으며, 정밀 교운을 사용하는
+별도 격국·용신 성패구응 통변은 후속 작업이다.

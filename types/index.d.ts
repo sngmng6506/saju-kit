@@ -77,16 +77,20 @@ export interface AnalysisModules {natal:ModuleEnvelope<'natal-observations-v1',{
 export type AnalysisModule = keyof AnalysisModules;
 type HasModule<M extends readonly unknown[],K> = M extends readonly [infer H,...infer T] ? [H] extends [K] ? true : HasModule<T,K> : false;
 type Guaranteed<M extends readonly AnalysisModule[]> = {[K in M[number]]:[HasModule<M,K>] extends [true]?K:never}[M[number]];
-export type AnalysisResult<M extends readonly AnalysisModule[]> = {version:'saju-analysis-v1';metadata:{birthBasis:BirthBasis;completeHour:boolean;timezone:Timezone;requestedModules:M[number][];selectionAuthority:false};chart:SajuChart;modules:Partial<Pick<AnalysisModules,M[number]>> & Pick<AnalysisModules,Guaranteed<M>>;limitations:string[]};
+type TemporalPolicy = 'temporal-context-v1'|'temporal-context-v2';
+type AnalysisModulesFor<P extends TemporalPolicy> = Omit<AnalysisModules,'temporal'> & {temporal:P extends 'temporal-context-v2'?ModuleEnvelope<'temporal-context-v2',PreciseTemporalContext,PreciseTemporalContext['status']>:AnalysisModules['temporal']};
+export type AnalysisResult<M extends readonly AnalysisModule[],P extends TemporalPolicy='temporal-context-v1'> = {version:'saju-analysis-v1';metadata:{birthBasis:BirthBasis;completeHour:boolean;timezone:Timezone;requestedModules:M[number][];selectionAuthority:false};chart:SajuChart;modules:Partial<Pick<AnalysisModulesFor<P>,M[number]>> & Pick<AnalysisModulesFor<P>,Guaranteed<M>>;limitations:string[]};
 type AnalysisBase = {birth:BirthInput;policy?:'saju-analysis-v1'};
 type HasDuplicate<M extends readonly AnalysisModule[]> = M extends readonly [infer H extends AnalysisModule,...infer T extends readonly AnalysisModule[]] ? [H] extends [Guaranteed<T>] ? true : HasDuplicate<T> : false;
-type AnalysisRequest<M extends readonly AnalysisModule[]> = AnalysisBase & {modules:M} &
+type AnalysisRequest<M extends readonly AnalysisModule[],P extends TemporalPolicy='temporal-context-v1'> = AnalysisBase & {modules:M} &
  ([M] extends [readonly []] ? never : [HasDuplicate<M>] extends [true] ? never : unknown) &
  (Exclude<M[number],'natal'> extends never ? {birthBasis?:BirthBasis} : {birthBasis:BirthBasis}) &
  ('transit' extends M[number] ? {gender:Gender;transit:{fromYear:number;toYear:number}} : {gender?:Gender;transit?:{fromYear:number;toYear:number}}) &
- ('temporal' extends M[number] ? {temporal:{target:TemporalInstant}} : {temporal?:{target:TemporalInstant}});
+ ('temporal' extends M[number] ? {temporal:{target:TemporalInstant;policy?:P}} : {temporal?:{target:TemporalInstant;policy?:P}});
 export function analyzeSaju(input:AnalysisBase & {modules?:undefined;birthBasis?:BirthBasis;gender?:Gender;transit?:{fromYear:number;toYear:number}}):AnalysisResult<readonly ['natal']>;
+export function analyzeSaju<const M extends readonly AnalysisModule[]>(input:AnalysisRequest<M,'temporal-context-v2'> & {temporal:{target:TemporalInstant;policy:'temporal-context-v2'}}):AnalysisResult<M,'temporal-context-v2'>;
 export function analyzeSaju<const M extends readonly AnalysisModule[]>(input:AnalysisRequest<M>):AnalysisResult<M>;
+export function analyzeSaju<const M extends readonly AnalysisModule[]>(input:AnalysisRequest<M,TemporalPolicy>):AnalysisResult<M,TemporalPolicy>;
 export class SajuError extends Error {constructor(code:string,message:string);code:string}
 export function getSaju(input:BirthInput):SajuChart;
 export function getDayPillar(input:CivilDate):Pillar;
@@ -270,12 +274,16 @@ export interface TemporalCalendar {version:'temporal-calendar-v1';target:Tempora
 export type TransitLayerId = 'daeun'|'seun'|'wolun'|'ilun';
 export interface TemporalObservations {completeHour:boolean;effectsConfirmed:false;layers:{id:TransitLayerId;pillar:Pillar;stem:StemInfo & {stem:Stem;tenGod:TenGod};branch:{branch:Branch;element:Element;hiddenStems:(HiddenStem & {tenGod:TenGod})[]}}[];pairs:{left:TransitLayerId;right:TransitLayerId|Position;stemCombination:RelationSignal|null;stemRelation:ElementRelation;branchRelation:ElementRelation;branchSignals:RelationSignal[];repeatedBranch:boolean;effectsConfirmed:false}[];groups:{natal:(RelationSignal & {occurrences:{id:Position;branch:Branch}[]})[];combined:(RelationSignal & {occurrences:{id:Position|TransitLayerId;branch:Branch}[];newMembership:boolean;requiredTransitLayers:TransitLayerId[];effectsConfirmed:false})[]}}
 export interface TemporalContext {version:'temporal-context-v1';calendar:TemporalCalendar;completeHour:boolean;birthBasis:BirthBasis;status:'diagnostic'|'partial'|'unavailable';reason:string|null;effectsConfirmed:false;selectionAuthority:false;score:null;limitations:string[];daeun:{status:'not-requested'|'unavailable'|'outside-bands'|'observed';reason:string|null;band:DecadeBand|null;calculation:MinuteDaeun|null};observations:TemporalObservations|null}
+export interface PreciseDecadeInterval {nominalBand:DecadeBand;startsAt:TemporalInstant;endsBefore:TemporalInstant}
+export interface PreciseDaeunTransition {policy:'daeun-calendar-month-v1';timeBasis:'UTC+09:00';precision:'minute-input-estimate';elapsed:{years:number;months:number;days:number;hours:number;minutes:number};referenceJeol:TemporalInstant;firstStartsAt:TemporalInstant;bands:PreciseDecadeInterval[]}
+export interface PreciseTemporalContext extends Omit<TemporalContext,'version'|'daeun'> {version:'temporal-context-v2';daeun:TemporalContext['daeun'] & {transition:PreciseDaeunTransition|null;activeTransition:PreciseDecadeInterval|null}}
 export const TEMPORAL_CALENDAR_VERSION:'temporal-calendar-v1';
 export const TEMPORAL_CONTEXT_VERSION:'temporal-context-v1';
 export function getWolun(solarYear:number,month:number):Wolun;
 export function getIlun(date:CivilDate):Ilun;
 export function getTemporalPillars(target:TemporalInstant):TemporalCalendar;
 export function analyzeTemporalContext(input:{birth:BirthInput;birthBasis:BirthBasis;target:TemporalInstant;gender?:Gender|null;policy:'temporal-context-v1'}):TemporalContext;
+export function analyzeTemporalContext(input:{birth:BirthInput & {period?:{start:[number,number];end:[number,number]}};birthBasis:BirthBasis;target:TemporalInstant;gender?:Gender|null;policy:'temporal-context-v2'}):PreciseTemporalContext;
 
 export type ShinsalId = 'geopsal'|'jaesal'|'cheonsal'|'jisal'|'nyeonsal'|'wolsal'|'mangsin'|'jangseong'|'banan'|'yeokma'|'yukhae'|'hwagae'|'cheonEul'|'munchang'|'taegeuk'|'yangin'|'baekho'|'goegang'|'gongmang';
 export interface ShinsalRule {id:ShinsalId;ruleId:string;basisPosition:Position;basisField:'stem'|'branch'|'text';basisValue:string;targets:string[];matchField:'branch'|'text';positions:Position[];observedPositions:Position[];missingPositions:Position[];matches:Position[];status:'observed'|'partial'}
