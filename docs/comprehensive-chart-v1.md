@@ -60,5 +60,12 @@ invalid input and no implicit target tests. [CI 47987161645](https://github.com/
 `modules.preciseTemporal.frames`에 [시간축 v2](temporal-context-v1.md#v2--교운-경계-시각-opt-in)
 관측과 선택된 대운·세운·월운·일운의 합충 근거를 반환한다.
 기존 `targets` 또는 `cycleTarget`과 동시 사용은 거절한다.
-기존 종합 통변과 정밀 관측을 혼합하지 않으며, 정밀 교운을 사용하는
-별도 격국·용신 성패구응 통변은 후속 작업이다.
+기존 연 단위 종합 통변과 정밀 관측을 혼합하지 않는다.
+동일 요청의 정밀 관측을 그대로 소비하는 `modules.preciseTemporalJudgment.frames`는
+선택 교운 구간, `interpretation`의 운별 용신 후보 유입·성패구응 기존 경로
+접촉·신규 구조 및 복수 운 결합·특수격 유지/반대·영역별 조건 해설,
+`ziping`의 기존 자평진전 행운성격변격 출처 사례와 제한된 조건 검토를 반환한다.
+원국의 격국을 대운으로 재선정하거나 용신을 확정하지 않는다.
+원국 미확정·생시 미상 또는 대운 부재 시 신규 대운 근거를 생성하지 않는다.
+이 모듈은 별도 정밀 통변 근거이며 기존 narration/reading estimates 등
+연 단위 해설 모듈을 자동 전환하지 않는다.

@@ -25,6 +25,10 @@ export function analyzeTemporalJudgment(input){
 // Internal only: share a chart and its own natal bundle within a request.
 export function projectTemporalBundle({chart,birth,birthBasis,target,gender,domainBundle}){
  const temporal=evaluateTemporalContext({chart,birth,birthBasis,target,gender,policy:TEMPORAL_CONTEXT_VERSION});
+ return projectTemporalJudgmentFromContext({chart,temporal,domainBundle});
+}
+// Request-owned context only. All downstream observations share its selected band.
+export function projectTemporalJudgmentFromContext({chart,temporal,domainBundle}){
  const {result:natal,anchorBindings}=domainBundle;
  const arrivals=natal.status==='unavailable'||natal.status==='partial'?[]:projectTemporalRoleArrivals(natal.packet,temporal,chart.pillars.day.stem);
  const interactions=projectTemporalRoleInteractions(natal,temporal,arrivals);
@@ -36,5 +40,5 @@ export function projectTemporalBundle({chart,birth,birthBasis,target,gender,doma
  return {version:TEMPORAL_JUDGMENT_VERSION,status:temporal.status==='unavailable'||natal.status==='unavailable'?'unavailable':temporal.status==='partial'||natal.status==='partial'?'partial':'diagnostic',
   natal,temporal:{status:temporal.status,calendar:temporal.calendar,daeun:{status:temporal.daeun.status,reason:temporal.daeun.reason},arrivals,interactions,mechanismChanges,newRoutes,specialFormation,domains,
    pairs:o?structuredClone(o.pairs):[],groups:o?structuredClone(o.groups):null,actualImpact:null},
-  empiricallyValidated:false,independentlyValidated:false,limitations:['natal-role-match-not-effective-impact','mechanism-change-candidates-not-confirmed-formation-change','no-temporal-score-or-event-prediction','no-exact-daeun-transition']};
+  empiricallyValidated:false,independentlyValidated:false,limitations:['natal-role-match-not-effective-impact','mechanism-change-candidates-not-confirmed-formation-change','no-temporal-score-or-event-prediction',...(temporal.version==='temporal-context-v2'?['calendar-month-transition-convention-not-empirical']:['no-exact-daeun-transition'])]};
 }

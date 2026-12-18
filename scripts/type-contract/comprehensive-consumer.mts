@@ -54,3 +54,9 @@ for(const candidate of listed.candidates){
 }
 // @ts-expect-error policy opt-in required
 createFormationExplanationSession({analysis:{birth,birthBasis:'verified-chart',gender:'남',targets:[],transitLayers:['seun']}});
+
+const preciseResult=analyzeComprehensiveChart({birth,birthBasis:'verified-chart',policy:COMPREHENSIVE_CHART_VERSION,gender:'남',preciseTemporalTargets:[{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}]});
+const judgment=preciseResult.modules.preciseTemporalJudgment;
+const preciseAuthority:false|undefined=judgment?.selectionAuthority;
+const preciseImpact:null|undefined=judgment?.frames[0].interpretation.actualImpact;
+void [preciseAuthority,preciseImpact];

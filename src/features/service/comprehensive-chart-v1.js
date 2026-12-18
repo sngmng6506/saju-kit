@@ -1,3 +1,7 @@
+import {projectTemporalJudgmentFromContext} from '../interpretation/traditional-judgment-v11-6.js';
+import {projectDomainBundle} from '../interpretation/traditional-judgment-v11-5.js';
+import {projectTemporalKnowledge} from '../interpretation/temporal-knowledge-v1.js';
+import {projectZipingTransitPattern} from './ziping-transit-pattern-v1.js';
 import {evaluateTemporalContext} from '../transit/temporal-context.js';
 import {projectInterpretationNarration,INTERPRETATION_NARRATION_VERSION,listInterpretationTerminology} from './interpretation-narration-v1.js';
 import {projectInterpretationInteractions,INTERPRETATION_INTERACTIONS_VERSION} from './interpretation-interactions-v1.js';
@@ -121,6 +125,17 @@ export function analyzeComprehensiveChart(input){
   const status=frames.every(f=>f.status==='unavailable')?'unavailable':frames.some(f=>f.status!=='diagnostic')?'partial':'diagnostic';
   result.modules.preciseTemporal={policy:'temporal-context-v2',status,frames,limitations:['precise-observations-only','legacy-temporal-interpretation-not-recalculated']};
   result.moduleStatuses.preciseTemporal=status;
+  const domainBundle=projectDomainBundle(prepared.bundle);
+  const judgmentFrames=frames.map(frame=>{
+   const judgment=projectTemporalJudgmentFromContext({chart:prepared.saju,temporal:frame,domainBundle});
+   return {target:frame.calendar.target,status:judgment.status,
+    daeun:structuredClone(frame.daeun.activeTransition),
+    interpretation:projectTemporalKnowledge(judgment),
+    ziping:structuredClone(projectZipingTransitPattern(prepared.saju,frame,birthBasis))};
+  });
+  const judgmentStatus=judgmentFrames.every(f=>f.status==='unavailable')?'unavailable':judgmentFrames.some(f=>f.status!=='diagnostic')?'partial':'diagnostic';
+  result.modules.preciseTemporalJudgment={policy:'temporal-context-v2',status:judgmentStatus,frames:judgmentFrames,selectionAuthority:false,actualImpact:null,limitations:['conditional-formation-and-useful-role-review','no-confirmed-pattern-change','legacy-temporal-interpretation-not-recalculated']};
+  result.moduleStatuses.preciseTemporalJudgment=judgmentStatus;
   result.requested.preciseTemporalFrames=frames.length;
  }
  if(includeParallelFormationReview||includeHypothesisSynthesis||includeInterpretationScenarios){const review=projectParallelFormationReview(prepared,unified,classicalPatterns,{birthBasis});result.modules.parallelFormationReview=review;result.moduleStatuses.parallelFormationReview=review.status;}

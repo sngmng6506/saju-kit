@@ -48,12 +48,17 @@ export function analyzeZipingTransitPattern(input) {
     chart, birth: {...chart.solar, hh: birth.hh, mm: birth.mm, timezone: birth.timezone},
     birthBasis, target, gender, policy: TEMPORAL_CONTEXT_VERSION,
   });
+  return projectZipingTransitPattern(chart, temporal, birthBasis);
+}
+
+// Request-owned temporal context; do not recalculate the nominal year band.
+export function projectZipingTransitPattern(chart, temporal, birthBasis) {
   const {status, reason, band} = temporal.daeun;
   const base = {
     version: ZIPING_TRANSIT_PATTERN_VERSION, source: {...source}, target: temporal.calendar.target,
     completeHour: temporal.completeHour, daeun: {status, reason, band},
     selectionAuthority: false, selectedPattern: null, actualPatternChange: null, actualOutcome: null,
-    limitations: ['source-case-reviews-limited-to-ding-chen-ren-and-ren-hai-ji', 'daeun-only', 'civil-year-band',
+    limitations: ['source-case-reviews-limited-to-ding-chen-ren-and-ren-hai-ji', 'daeun-only', temporal.version==='temporal-context-v2'?'calendar-month-transition-convention-not-empirical':'civil-year-band',
       'visible-jia-is-an-observation-hidden-jia-remains-unresolved',
       'one-visible-metal-or-hidden-metal-keeps-jianlu-exception-unresolved',
       'group-membership-is-not-transformation', 'source-case-is-not-an-outcome'],

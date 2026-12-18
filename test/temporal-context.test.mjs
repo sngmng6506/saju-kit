@@ -101,3 +101,36 @@ test('calendar-month projection clamps day at month end without decade drift',as
  const zero=projectPreciseDaeun(origin,{minutes:0,direction:'역행',pillars:[{text:'갑자'}]});
  assert.deepEqual(zero.firstStartsAt,{y:2000,m:1,d:31,hh:12,mm:0,timeBasis:basis});
 });
+
+test('precise judgment uses the very same decade and arrival witnesses on both sides',async()=>{
+ const {analyzeComprehensiveChart,COMPREHENSIVE_CHART_VERSION}=await import('../src/features/service/comprehensive-chart-v1.js');
+ const x=analyzeTemporalContext({...input,gender:'남',policy:'temporal-context-v2'});
+ const b=x.daeun.transition.bands[2];
+ const args={birth,birthBasis:'verified-chart',gender:'남',policy:COMPREHENSIVE_CHART_VERSION,preciseTemporalTargets:[before(b.startsAt),b.startsAt]};
+ const r=analyzeComprehensiveChart(args),j=r.modules.preciseTemporalJudgment;
+ assert.equal(j.status,'diagnostic');assert.equal(j.selectionAuthority,false);assert.equal(j.actualImpact,null);
+ assert.equal(r.modules.unified.temporal,null);
+ for(const [i,f] of j.frames.entries()){
+  const raw=r.modules.preciseTemporal.frames[i],band=raw.daeun.band;
+  assert.deepEqual(f.daeun,raw.daeun.activeTransition);
+  assert.deepEqual(f.ziping.daeun.band,band);
+  assert.equal(f.ziping.actualPatternChange,null);
+  assert.equal(f.interpretation.actualImpact,null);
+  assert.ok(f.ziping.limitations.includes('calendar-month-transition-convention-not-empirical'));
+  const layer=f.interpretation.layers.find(l=>l.layer==='daeun');
+  assert.equal(layer.pillar,band.text);
+  assert.equal(layer.arrivals.find(a=>a.location==='stem').stem,band.stem);
+  for(const route of [...layer.newRoutes,...f.interpretation.jointRoutes]){
+   for(const p of route.participants.filter(a=>a.actorId==='transit:daeun:stem'))assert.equal(p.stem,band.stem);
+  }
+ }
+ assert.notEqual(j.frames[0].daeun.nominalBand.text,j.frames[1].daeun.nominalBand.text);
+ const legacy=analyzeComprehensiveChart({birth,birthBasis:'verified-chart',gender:'남',policy:COMPREHENSIVE_CHART_VERSION});
+ assert.equal(legacy.modules.preciseTemporalJudgment,undefined);
+ const provisional=analyzeComprehensiveChart({...args,birthBasis:'provisional-chart'});
+ assert.equal(provisional.modules.preciseTemporalJudgment.status,'unavailable');
+ assert.ok(provisional.modules.preciseTemporalJudgment.frames.every(f=>f.daeun===null&&f.interpretation.layers.length===0&&f.ziping.status==='restricted'));
+ const prior=analyzeComprehensiveChart({...args,preciseTemporalTargets:[before(x.daeun.transition.firstStartsAt)]});
+ assert.equal(prior.modules.preciseTemporalJudgment.frames[0].daeun,null);
+ assert.ok(prior.modules.preciseTemporalJudgment.frames[0].interpretation.layers.every(l=>l.layer!=='daeun'));
+});

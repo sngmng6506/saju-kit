@@ -17,4 +17,5 @@
   요청한다. `targets` 및 `cycleTarget`과 동시에 지정할 수 없다.
   `/modules/preciseTemporal/frames/0/daeun/transition`에서 전체 정밀 교운표,
   `/modules/preciseTemporal/frames/0/daeun/activeTransition`에서 선택 구간을
-  확인한다. 통변 모듈 자체는 기존 정책을 유지한다.
+  확인한다. 정밀 통변은 `/modules/preciseTemporalJudgment/frames/0/interpretation`,
+  자평진전 행운성격변격 검토는 `/modules/preciseTemporalJudgment/frames/0/ziping`에서 조회한다. 기존 연 단위 통변은 유지한다.
