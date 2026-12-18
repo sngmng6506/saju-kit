@@ -10,7 +10,7 @@ const baseProperties = {
  birthBasis:{enum:['verified-chart','provisional-chart'],description:'Use provisional-chart if the birth information is uncertain. This is not empirical verification.'},
  gender:{enum:['남','여'],description:'Explicit traditional daeun convention.'},
  targets:{type:'array',minItems:1,maxItems:4,items:exactTarget,description:'Ordered actual KST analysis instants. No implicit current-year targets.'},
- preciseTemporalTargets:{type:'array',minItems:1,maxItems:4,items:exactTarget,description:'Calendar-minute decade transition observations and conditional pattern/useful-role reviews; do not combine with targets or cycleTarget.'},
+ preciseTemporalTargets:{type:'array',minItems:1,maxItems:4,items:exactTarget,description:'Calendar-minute decade transition observations, conditional pattern/useful-role reviews and evidence-linked Korean narration; do not combine with targets or cycleTarget.'},
  cycleTarget:exactTarget,
  age:integer(1,120),
  kinshipConvention:{enum:['classical-male-chart','classical-female-chart']},

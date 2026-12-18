@@ -20,3 +20,12 @@ The packet contains instructions and evidence pointers, not generated natural-la
 - Other editorial names use direct Korean descriptions, including seasonal-stem conditions. Attested variants remain distinct from verbatim classical names.
 
 Source checks concern the electronic texts and the existing literature review, not complete edition collation or verification of Korean usage. No new doctrine or effective judgment is introduced. No consumer migration is automatic.
+
+## 정밀 행운 문장 (opt-in)
+
+종합 API의 `preciseTemporalTargets`를 사용하면 계산된 v2 행운의
+[정밀 통변 문장](comprehensive-chart-v1.md#정밀-행운-통변-문장)이 추가된다.
+`preciseTemporalFramePointers`는 종합 응답의 `/modules/preciseTemporalNarration/frames`를
+참조한다. 독립 `analyzeInterpretationNarration`도 이 경우 동일한 `modules` 근거를
+반환한다. 기존 원국 패킷의 claim / profile 계약은 변경하지 않는다.
+문장 생성은 규칙 기반 편집이며 LLM 통변이나 전문가 검증은 아니다.

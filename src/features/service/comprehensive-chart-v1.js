@@ -1,3 +1,4 @@
+import {projectPreciseTemporalNarration} from './precise-temporal-narration-v1.js';
 import {projectTemporalJudgmentFromContext} from '../interpretation/traditional-judgment-v11-6.js';
 import {projectDomainBundle} from '../interpretation/traditional-judgment-v11-5.js';
 import {projectTemporalKnowledge} from '../interpretation/temporal-knowledge-v1.js';
@@ -136,6 +137,8 @@ export function analyzeComprehensiveChart(input){
   const judgmentStatus=judgmentFrames.every(f=>f.status==='unavailable')?'unavailable':judgmentFrames.some(f=>f.status!=='diagnostic')?'partial':'diagnostic';
   result.modules.preciseTemporalJudgment={policy:'temporal-context-v2',status:judgmentStatus,frames:judgmentFrames,selectionAuthority:false,actualImpact:null,limitations:['conditional-formation-and-useful-role-review','no-confirmed-pattern-change','legacy-temporal-interpretation-not-recalculated']};
   result.moduleStatuses.preciseTemporalJudgment=judgmentStatus;
+  const preciseNarration=projectPreciseTemporalNarration(result);
+  result.modules.preciseTemporalNarration=preciseNarration;result.moduleStatuses.preciseTemporalNarration=preciseNarration.status;
   result.requested.preciseTemporalFrames=frames.length;
  }
  if(includeParallelFormationReview||includeHypothesisSynthesis||includeInterpretationScenarios){const review=projectParallelFormationReview(prepared,unified,classicalPatterns,{birthBasis});result.modules.parallelFormationReview=review;result.moduleStatuses.parallelFormationReview=review.status;}
@@ -185,5 +188,5 @@ export function analyzeInterpretationInteractions(input){
 export function analyzeInterpretationNarration(input){
  if(!input||(input.includeInterpretationNarration!==undefined&&input.includeInterpretationNarration!==true))throw invalid();
  const r=analyzeComprehensiveChart({...input,includeInterpretationNarration:true});
- return {brief:r.modules.interpretationBrief,plan:r.modules.interpretationPlan,layers:r.modules.interpretationLayers,interactions:r.modules.interpretationInteractions,narration:r.modules.interpretationNarration};
+ return {brief:r.modules.interpretationBrief,plan:r.modules.interpretationPlan,layers:r.modules.interpretationLayers,interactions:r.modules.interpretationInteractions,narration:r.modules.interpretationNarration,...(r.modules.preciseTemporalNarration?{modules:{preciseTemporal:r.modules.preciseTemporal,preciseTemporalJudgment:r.modules.preciseTemporalJudgment,preciseTemporalNarration:r.modules.preciseTemporalNarration}}:{})};
 }

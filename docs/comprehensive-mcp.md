@@ -19,3 +19,5 @@
   `/modules/preciseTemporal/frames/0/daeun/activeTransition`에서 선택 구간을
   확인한다. 정밀 통변은 `/modules/preciseTemporalJudgment/frames/0/interpretation`,
   자평진전 행운성격변격 검토는 `/modules/preciseTemporalJudgment/frames/0/ziping`에서 조회한다. 기존 연 단위 통변은 유지한다.
+
+- 정밀 통변 문장은 `/modules/preciseTemporalNarration/frames/0/sections/annual`과 `shortTerm`에서 조회한다. 각 문장의 근거 JSON Pointer는 종합 원본을 기준으로 한다.

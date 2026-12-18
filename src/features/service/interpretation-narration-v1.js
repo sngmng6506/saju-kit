@@ -107,5 +107,6 @@ export function projectInterpretationNarration(r){
   stages:[{id:'traditional',label:'명리학적 종합 통변',instructions:b.natal?rules.slice(0,-1):['출생 근거가 잠정적이므로 명식과 입력 제한만 설명한다.']},
    {id:'plain-korean',label:'일반인을 위한 풀이',instructions:[rules.at(-1)]}],avoid,profiles,features,terms,
   surfaceGroups:components(x.natal),temporalFramePointers:x.frames.map((_,i)=>'/frames/'+i),
+  ...(r.modules.preciseTemporalNarration?{preciseTemporalFramePointers:r.modules.preciseTemporalNarration.frames.map((_,i)=>'/modules/preciseTemporalNarration/frames/'+i)}:{}),
   limitations:['editorial-narration-not-doctrine','source-attestation-not-korean-frequency-verification','legacy-identifiers-unchanged','broad-context-not-distinctive-formation','interaction-pointers-address-interactions-packet','no-llm-call-or-free-text-validation'],selectionAuthority:false,empiricallyValidated:false,actualOutcome:null};
 }

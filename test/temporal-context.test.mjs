@@ -134,3 +134,29 @@ test('precise judgment uses the very same decade and arrival witnesses on both s
  assert.equal(prior.modules.preciseTemporalJudgment.frames[0].daeun,null);
  assert.ok(prior.modules.preciseTemporalJudgment.frames[0].interpretation.layers.every(l=>l.layer!=='daeun'));
 });
+
+test('precise narration has resolvable evidence and does not mix short-term layers into annual reading',async()=>{
+ const {analyzeComprehensiveChart,analyzeInterpretationNarration,COMPREHENSIVE_CHART_VERSION}=await import('../src/features/service/comprehensive-chart-v1.js');
+ const args={birth,birthBasis:'verified-chart',gender:'남',policy:COMPREHENSIVE_CHART_VERSION,preciseTemporalTargets:[target]};
+ const x=analyzeComprehensiveChart(args),n=x.modules.preciseTemporalNarration;
+ assert.equal(n.selectionAuthority,false);assert.equal(n.actualImpact,null);
+ const resolve=(r,path)=>path.slice(1).split('/').reduce((v,k)=>v[k],r);
+ for(const f of n.frames){
+  assert.ok(f.sections.annual.length);assert.ok(f.sections.shortTerm.length);
+  for(const p of f.sections.annual)assert.ok(p.layers.every(l=>['daeun','seun'].includes(l)));
+  for(const p of f.sections.shortTerm)assert.ok(p.layers.some(l=>['wolun','ilun'].includes(l)));
+  for(const p of [...f.sections.annual,...f.sections.shortTerm]){
+   assert.ok(p.text.length&&p.evidencePointers.length);
+   for(const ptr of p.evidencePointers)assert.ok(resolve(x,ptr)!=null,ptr);
+   if(p.kind==='latent-arrival')for(const ptr of p.evidencePointers)assert.equal(resolve(x,ptr).location,'hidden-stem');
+   if(p.kind==='formation-route')for(const ptr of p.evidencePointers)assert.deepEqual(new Set(resolve(x,ptr).requiredTransitLayers),new Set(p.layers));
+  }
+ }
+ const y=analyzeInterpretationNarration(args);
+ for(const ptr of y.narration.preciseTemporalFramePointers)assert.ok(resolve(y,ptr));
+ assert.deepEqual(y.modules.preciseTemporalNarration,n);
+ const legacy=analyzeComprehensiveChart({birth,birthBasis:'verified-chart',policy:COMPREHENSIVE_CHART_VERSION});
+ assert.equal(legacy.modules.preciseTemporalNarration,undefined);
+ const restricted=analyzeComprehensiveChart({...args,birthBasis:'provisional-chart'}).modules.preciseTemporalNarration;
+ assert.equal(restricted.status,'unavailable');assert.deepEqual(restricted.frames[0].sections,{annual:[],shortTerm:[]});
+});

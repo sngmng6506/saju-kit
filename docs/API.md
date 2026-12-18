@@ -210,7 +210,7 @@ if (first) console.log(resolveComprehensiveTopicEvidence(packet, first.id));
 - `classical`, `cycles`, `shinsal`, `wealth` 등 지원 주제는 `comprehensiveTopics`로 확인할 수 있습니다. 근거 ID는 해당 패킷에서만 해석합니다. 주제별 결과에는 선택 범위와 제한이 있으므로 누락을 부재 판정으로 사용하지 마세요.
 - 다른 시점이나 사람의 명식을 추측해 채우기보다 해당 시각이나 두 번째 명식을 명시해 요청하세요. 두 명식 비교는 `analyzeChartPairService`, 생시 후보 탐색은 `analyzeHourExploration`을 사용합니다.
 
-정밀 교운 기준 통변은 `preciseTemporalTargets`를 지정하고 `modules.preciseTemporalJudgment`에서 확인합니다. 기존 연 단위 통변과 별도입니다.
+정밀 교운 기준 통변은 `preciseTemporalTargets`를 지정하고 `modules.preciseTemporalJudgment` 및 `modules.preciseTemporalNarration`에서 확인합니다. 기존 연 단위 통변과 별도입니다.
 
 [종합 결과 계약](comprehensive-chart-v1.md) · [주제별 근거 계약](comprehensive-topic-v1.md) · [V41 검증 기록](v41-release-contract.md)
 

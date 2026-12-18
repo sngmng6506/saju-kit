@@ -69,3 +69,14 @@ invalid input and no implicit target tests. [CI 47987161645](https://github.com/
 원국 미확정·생시 미상 또는 대운 부재 시 신규 대운 근거를 생성하지 않는다.
 이 모듈은 별도 정밀 통변 근거이며 기존 narration/reading estimates 등
 연 단위 해설 모듈을 자동 전환하지 않는다.
+
+### 정밀 행운 통변 문장
+
+`preciseTemporalTargets` 요청은 `modules.preciseTemporalNarration.frames`도 반환한다.
+연간 `sections.annual`(대운·세운·원국)과 `sections.shortTerm`(월운·일운 또는
+그 층이 필요한 결합)을 분리한다. 문장은 천간 유입·지장간 잠재·기존 경로 접촉·
+신규 성패구응 경로·특수격 조건·합충·제한된 자평진전 조건을 각 관측 근거에 연결한다.
+같은 규칙/필요 층/신규성의 중복 witness는 묶되 대표 근거와 전체 JSON Pointer를
+보존한다. 연결은 관측일 기준이며 원국 또는 운에서 효력이나 실제 사건을 확정하지 않는다.
+`includeInterpretationNarration`을 사용하면 기존 원국 통변 패킷에 정밀 프레임
+포인터가 추가된다. 기존 `targets` 정책이나 연 단위 해설은 변경하지 않는다.
