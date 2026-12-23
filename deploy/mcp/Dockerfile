@@ -7,6 +7,6 @@ COPY src ./src
 COPY deploy/mcp/*.mjs ./deploy/mcp/
 ENV NODE_ENV=production
 USER node
-RUN node --test deploy/mcp/smoke.test.mjs
+RUN node --test deploy/mcp/smoke.mjs
 EXPOSE 8080
 CMD ["node","deploy/mcp/server.mjs"]
