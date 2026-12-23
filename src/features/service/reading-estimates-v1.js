@@ -6,10 +6,12 @@ import {stemCombination} from '../../core/relations.js';
 import {analyzeDayMasterStrength,STRENGTH_POLICY_VERSION} from '../strength/hybrid.js';
 import {evaluateTemporalContext,TEMPORAL_CONTEXT_VERSION} from '../transit/temporal-context.js';
 
-// Provisional reading estimates: a strength score with an editorial band, one
-// pick per useful-element method, and per-frame formation transitions. These
-// are estimates for narration. Native unresolved judgments are not overwritten.
-export const READING_ESTIMATES_VERSION='reading-estimates-v1-preview';
+// Provisional reading estimates: a strength band, one pick per useful-element
+// method, and per-frame formation transitions. These are estimates for narration.
+// The native strength direction decides the band whenever it exists; the share of
+// peer and resource weight only fills in when the native decision abstains, because
+// that share has no command or root credit and reads rooted charts as weak.
+export const READING_ESTIMATES_VERSION='reading-estimates-v2-preview';
 export const READING_ESTIMATE_SOURCES=Object.freeze([
  {id:'killing-food-first',grade:'A',claim:'seven-killings-is-best-controlled-by-food',url:'https://donglishuzhai.net/chapter/3752.html',locator:'子平真詮 論偏官 · 煞用食制者，上也'},
  {id:'killing-heavy-body-light-resource',grade:'A',claim:'heavy-killing-light-body-turns-to-resource',url:'https://donglishuzhai.net/chapter/3752.html',locator:'子平真詮 論偏官 · 煞重身輕，用食則身不能當'},
@@ -29,7 +31,8 @@ export const READING_ESTIMATE_SOURCES=Object.freeze([
  {id:'peer-officer-wealth-output',grade:'A',claim:'jianlu-yuejie-take-officer-then-wealth-with-output-then-output',url:'https://www.donglishuzhai.net/chapter/3758.html',locator:'子平真詮 論建祿月劫 · 祿格用官 / 祿劫用財，須帶傷食 / 無財官而用傷食'},
  {id:'transit-formation-change',grade:'B',claim:'transits-can-complete-break-or-change-a-pattern',url:'https://donglishuzhai.net/chapter/3739.html',locator:'子平真詮 論行運成格變格'},
  {id:'mediation',grade:'C',claim:'mediating-element-between-conflicting-elements',url:'https://changxianyi.com/guji/ditian/chanwei-text-20260928/cw-020/',locator:'滴天髓闡微 通關'},
- {id:'strength-bands',grade:'D',claim:'support-share-bands-35-45-55-65',url:null,locator:'product editorial bands over strength-hybrid-v1 thresholds'},
+ {id:'strength-bands',grade:'D',claim:'support-share-bands-35-45-55-65',url:null,locator:'product editorial bands over strength-hybrid-v1 thresholds; fallback only'},
+ {id:'native-strength-direction',grade:'D',claim:'native-strength-decision-sets-the-band',url:null,locator:'strength-decision-v1 hypothesis; project policy, not a classical text'},
  {id:'method-pick-rules',grade:'D',claim:'one-pick-per-method-rules',url:null,locator:'product editorial rules; not a classical algorithm'},
  {id:'month-command-clash',grade:'D',claim:'transit-clash-on-month-branch-shakes-the-pattern-root',url:null,locator:'common teaching; primary text not verified in this project'},
  {id:'huaqi-maintenance',grade:'D',claim:'transit-stems-sustain-contest-or-disrupt-a-stem-combination',url:null,locator:'common teaching; primary text not verified in this project'}
@@ -48,13 +51,14 @@ const elementOfGroup=(day,g)=>['wood','fire','earth','metal','water'].find(e=>{
 const groupOfElement=(day,e)=>groups.find(g=>elementOfGroup(day,g)===e);
 const pick=(day,group,reason,extra={})=>group?{element:elementOfGroup(day,group),group,groupKo:groupKo[group],reason,...extra}:{element:null,group:null,groupKo:null,reason,...extra};
 
-function strengthEstimate(chart){
+function strengthEstimate(chart,nativeDirection){
  const s=analyzeDayMasterStrength({saju:chart,policy:STRENGTH_POLICY_VERSION,birthBasis:'verified-chart'});
  if(!s.quantitative)return null;
- const {min,max,baseline}=s.quantitative,score=(min+max)/2,band=bandOf(score);
- return {policy:STRENGTH_POLICY_VERSION,score,range:{min,max},baselineScore:baseline.lower,band,bandKo:bandKo[band],
+ const {min,max,baseline}=s.quantitative,supportShare=(min+max)/2,shareBand=bandOf(supportShare);
+ const direction=['strong','weak'].includes(nativeDirection)?nativeDirection:null,band=direction??shareBand;
+ return {policy:STRENGTH_POLICY_VERSION,basis:direction?'native-decision':'support-share-estimate',nativeDirection:direction,supportShare,score:supportShare,range:{min,max},baselineScore:baseline.lower,band,bandKo:direction?bandKo[band]:bandKo[band]+'(추정)',shareBand,
   rangeBands:[...new Set([bandOf(min),bandOf(max)])],masses:baseline.categories,nativeStatus:s.status,nativeCategory:s.category,
-  qualitativeRule:s.evidence.qualitativeRule.id,reviewFlags:s.reviewFlags,confirmed:false,sourceIds:['strength-bands']};
+  qualitativeRule:s.evidence.qualitativeRule.id,reviewFlags:s.reviewFlags,confirmed:false,sourceIds:[direction?'native-strength-direction':'strength-bands']};
 }
 function useful(day,strength,native,family,ctx){
  const m=strength.masses,lean=strength.band,burden=['output','wealth','officer'].sort((a,b)=>m[b]-m[a]||groups.indexOf(a)-groups.indexOf(b))[0];
@@ -69,13 +73,16 @@ function useful(day,strength,native,family,ctx){
  const viaElement=via?elementOfGroup(day,via):null;
  const mediation=pick(day,via,via?'largest-burden-'+burden+'-mediated-by-'+via:'no-mediation-target',{routeCount:(native?.mediation?.pairs??[]).find(p=>p.via===viaElement)?.routeCount??null,sourceIds:['mediation']});
  const totals={};for(const x of native?.remedy?.motifs??[])totals[x.remedyElement]=(totals[x.remedyElement]??0)+(x.observedRemedyCount??0);
- const remedyElement=Object.keys(totals).sort((a,b)=>totals[b]-totals[a])[0]??null;
- const remedy={disease:{element:elementOfGroup(day,burden),group:burden,groupKo:groupKo[burden]},element:remedyElement,group:remedyElement?groupOfElement(day,remedyElement):null,
-  reason:'most-observed-native-remedy-element',observedTotals:totals};
+ // A strong body is ill from its own excess, so the remedy is what controls that
+ // excess. It then restates the balance rule and must not count as a second vote.
+ const excess=strongSide?(m.resource>=m.peer?'resource':'peer'):null,disease=excess??burden;
+ const remedyElement=excess?elementOfGroup(day,excess==='resource'?'wealth':'officer'):Object.keys(totals).sort((a,b)=>totals[b]-totals[a])[0]??null;
+ const remedy={disease:{element:elementOfGroup(day,disease),group:disease,groupKo:groupKo[disease]},element:remedyElement,group:remedyElement?groupOfElement(day,remedyElement):null,
+  reason:excess?'strong-body-'+excess+'-excess-controlled':'most-observed-native-remedy-element',observedTotals:totals,sharedRuleWith:excess?'balance':null};
  if(remedy.group)remedy.groupKo=groupKo[remedy.group];
  const pattern=patternPick(day,family,weakSide,strongSide,m,ctx);
  const methods={balance,climate,mediation,remedy,pattern},tally={};
- for(const [k,v] of Object.entries(methods))if(v.element)(tally[v.element]??=[]).push(k);
+ for(const [k,v] of Object.entries(methods))if(v.element&&!(v.sharedRuleWith&&methods[v.sharedRuleWith].element===v.element))(tally[v.element]??=[]).push(k);
  const ranked=Object.entries(tally).sort((a,b)=>b[1].length-a[1].length);
  return {methods,tally:Object.fromEntries(ranked),leading:ranked.length?{element:ranked[0][0],group:groupOfElement(day,ranked[0][0]),methods:ranked[0][1],of:Object.keys(methods).length}:null,
   selection:'editorial-tally-not-a-vote',confirmed:false,sourceIds:['method-pick-rules']};
@@ -148,7 +155,7 @@ export function projectReadingEstimates(result,{birth,birthBasis,gender,targets}
   limitations:['estimates-not-native-judgments','bands-and-pick-rules-editorial','tally-is-not-a-vote','transition-states-not-outcomes','day-layer-reported-separately','sampled-instant-only']};
  if(birthBasis==='provisional-chart')return {...envelope,status:'restricted',strength:null,useful:null,frames:[]};
  const chart=getSaju(birth),day=stemInfo(chart.pillars.day.stem).element;
- const strength=strengthEstimate(chart);
+ const strength=strengthEstimate(chart,result.modules.unified.natal.packet.judgment?.strength);
  const hyps=result.modules.hypothesisSynthesis?.hypotheses??[];
  const preferred=hyps.find(h=>h.kind==='ordinary')?.family??null;
  const native=result.modules.unified.natal.packet.methodReview?.methods??null;

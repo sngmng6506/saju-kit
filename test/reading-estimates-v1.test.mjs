@@ -7,13 +7,26 @@ const birth={y:1997,m:6,d:28,hh:8,mm:30,calendar:'solar',timezone:'Asia/Seoul'};
 const at=m=>({y:2027,m,d:15,hh:12,mm:0,timeBasis:'UTC+09:00'});
 const base={birth,birthBasis:'verified-chart',policy:COMPREHENSIVE_CHART_VERSION,gender:'남'};
 const run=(extra={})=>analyzeComprehensiveChart({...base,...extra,includeReadingEstimates:true});
-test('strength estimate exposes the hybrid score without overwriting the native verdict',()=>{
+test('without a native decision the support share fills in and is marked as an estimate',()=>{
  const r=run(),e=r.modules.readingEstimates;
- assert.equal(r.modules.unified.natal.packet.judgment.strength?.direction??null,null);
+ assert.equal(r.modules.unified.natal.packet.judgment.strength,null);
  assert.deepEqual(e.strength.range,{min:39,max:46});
- assert.equal(e.strength.score,42.5);assert.equal(e.strength.band,'weak-leaning');
+ assert.equal(e.strength.supportShare,42.5);assert.equal(e.strength.score,42.5);assert.equal(e.strength.basis,'support-share-estimate');assert.equal(e.strength.bandKo,'약간 신약(추정)');assert.equal(e.strength.band,'weak-leaning');
  assert.deepEqual(e.strength.rangeBands,['weak-leaning','balanced']);
  assert.equal(e.strength.confirmed,false);assert.equal(e.selectionAuthority,false);
+});
+// 己卯 甲戌 庚申 with hours 丙子 (resource excess) and 乙酉 (peer excess): both are natively
+// strong although the support share reads 약간 신약 and 약간 신강.
+test('a native strong decision overrides the share and drives balance, pattern and remedy',()=>{
+ const at=(hh,mm)=>analyzeComprehensiveChart({birth:{y:2059,m:10,d:20,hh,mm,calendar:'solar',timezone:'Asia/Seoul'},birthBasis:'verified-chart',policy:COMPREHENSIVE_CHART_VERSION,includeReadingEstimates:true});
+ const pick=e=>Object.fromEntries(Object.entries(e.useful.methods).map(([k,v])=>[k,v.group]));
+ const zi=at(1,0).modules.readingEstimates,you=at(18,30).modules.readingEstimates;
+ for(const e of [zi,you]){assert.equal(e.strength.basis,'native-decision');assert.equal(e.strength.band,'strong');assert.equal(e.strength.bandKo,'신강');assert.deepEqual(e.strength.sourceIds,['native-strength-direction']);assert.equal(e.strength.confirmed,false);}
+ assert.equal(zi.strength.shareBand,'weak-leaning');assert.equal(zi.strength.supportShare,44.05);
+ assert.equal(pick(zi).balance,'wealth');assert.equal(pick(zi).remedy,'wealth');assert.equal(zi.useful.methods.remedy.disease.group,'resource');
+ assert.equal(pick(you).balance,'officer');assert.equal(pick(you).remedy,'officer');assert.equal(you.useful.methods.remedy.disease.group,'peer');
+ // Balance and remedy share one rule here, so the tally counts it once.
+ for(const e of [zi,you])for(const methods of Object.values(e.useful.tally))assert.ok(!(methods.includes('balance')&&methods.includes('remedy')));
 });
 test('one pick per method with sources and an editorial tally',()=>{
  const u=run().modules.readingEstimates.useful;
