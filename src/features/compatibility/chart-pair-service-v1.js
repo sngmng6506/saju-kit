@@ -6,13 +6,15 @@ const sides=['left','right'],positions=['year','month','day','hour'];
 export function analyzeChartPairService(input){
  if(!input||input.policy!==CHART_PAIR_SERVICE_VERSION)throw new SajuError('chart-pair-service-policy','종합 관계 분석 정책을 확인해 주세요.');
  const detail=input.detail??'summary',selected=input.referencePositions??['day'];
- if(!['summary','full'].includes(detail)||!Array.isArray(selected)||!selected.length||new Set(selected).size!==selected.length||selected.some(p=>!positions.includes(p)))throw new SajuError('chart-pair-service-options','종합 관계 분석 범위를 확인해 주세요.');
+ if(!['summary','full'].includes(detail)||!Array.isArray(selected)||!selected.length||new Set(selected).size!==selected.length||[...selected].some(p=>!positions.includes(p)))throw new SajuError('chart-pair-service-options','종합 관계 분석 범위를 확인해 주세요.');
  const r=input.target===undefined?analyzeChartPairPaths({...input,policy:CHART_PAIR_PATHS_VERSION}):analyzeChartPairTemporal({...input,policy:CHART_PAIR_TEMPORAL_VERSION});
  const base={version:CHART_PAIR_SERVICE_VERSION,detail,status:r.status,completeHour:r.completeHour,referencePositions:[...selected],selectionAuthority:false,empiricallyValidated:false,relationshipQuality:null,compatibilityScore:null,limitations:[...r.limitations,'summary-selected-anchor-and-functional-evidence','summary-omits-unselected-native-graphs','functional-scope-may-be-unresolved']};
  if(!r.network)return {...base,actors:[],pairs:[],references:[],contacts:null,graph:null,functional:null,temporal:null,full:null};
  const g=r.network,references=r.references.filter(a=>selected.includes(a.position)),anchorIds=new Set(references.filter(a=>a.available).map(a=>a.anchorId));
  const anchors=g.anchors.filter(a=>anchorIds.has(a.anchorId)),targetIds=new Set(anchors.map(a=>a.nodeId));
- const targets=r.pathAnalysis.targets.filter(t=>targetIds.has(t.nodeId)||t.functionalRoles.length);
+ // A functional target may also be an unselected natal anchor. The
+ // projected graph must refer only to retained anchors; full retains native IDs.
+ const targets=r.pathAnalysis.targets.filter(t=>targetIds.has(t.nodeId)||t.functionalRoles.length).map(t=>({...t,anchorIds:t.anchorIds.filter(id=>anchorIds.has(id))}));
  const pathIds=new Set(targets.flatMap(t=>[...t.ownThreatPathIds,...t.crossThreatPathIds]));
  const paths=r.pathAnalysis.paths.filter(p=>pathIds.has(p.id));
  const edgeIds=new Set([...anchors.flatMap(a=>[...a.ownIncomingEdgeIds,...a.ownOutgoingEdgeIds,...a.crossIncomingEdgeIds,...a.crossOutgoingEdgeIds]),...targets.flatMap(t=>[...t.ownThreatEdgeIds,...t.crossThreatEdgeIds]),...paths.flatMap(p=>p.edgeIds)]);

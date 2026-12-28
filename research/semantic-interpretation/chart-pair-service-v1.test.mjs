@@ -21,3 +21,22 @@ test('temporal and restricted service gates',()=>{
  const b=analyzeChartPairService({...input,left:{...left,birthBasis:'provisional-chart'}});assert.equal(b.graph,null);assert.equal(b.functional,null);
  assert.throws(()=>analyzeChartPairService({...input,referencePositions:[]}));
 });
+
+test('functional targets never reference omitted anchors in projected graph',()=>{
+ const functionalLeft={...left,birth:{y:1980,m:1,d:1,hh:12,mm:0}};
+ const a=analyzeChartPairService({...input,left:functionalLeft,detail:'full'});
+ const anchors=new Set(a.graph.anchors.map(x=>x.anchorId));
+ const target=a.graph.targets.find(t=>t.nodeId==='left:year:stem');
+ assert.ok(target?.functionalRoles.length,'fixture requires a functional year target');
+ assert.deepEqual(target.anchorIds,[]);
+ assert.ok(a.graph.targets.every(t=>t.anchorIds.every(id=>anchors.has(id))));
+ const native=a.full.pathAnalysis.targets.find(t=>t.nodeId===target.nodeId);
+ assert.deepEqual(native.anchorIds,['left:visible:year']);
+ assert.deepEqual(native.functionalRoles,target.functionalRoles);
+ const b=analyzeChartPairService({...input,left:functionalLeft,referencePositions:['year','day']});
+ assert.deepEqual(b.graph.targets.find(t=>t.nodeId===target.nodeId).anchorIds,['left:visible:year']);
+});
+
+test('reference positions must contain actual supported values, not holes',()=>{
+ assert.throws(()=>analyzeChartPairService({...input,referencePositions:Array(1)}),{name:'SajuError',code:'chart-pair-service-options'});
+});
