@@ -25,8 +25,10 @@ enables movement-minute-v6 decade bands. Missing supported birth hour
 withholds decade; provisional birth withholds personal observations
 but retains calendar. Before/after decade bands explicitly reported.
 Decade band matches target Gregorian year, not solar year; no exact
-transition instant. Dates before solar birth date reject; same civil
-birth date accepted without asserting exact elapsed age or instant order.
+transition instant. Targets before the normalized UTC+09:00 birth lower
+bound reject (birth minute if supplied, otherwise the civil date lower
+bound). Same-date targets are accepted only at or after that bound; this
+does not assert exact elapsed age for unknown birth time.
 
 Observe each available transit-to-natal and transit-to-transit pair
 once, ten gods, branch group membership and necessary transit layers.
