@@ -1,5 +1,6 @@
 import {createServer} from 'node:http';
 import {pathToFileURL} from 'node:url';
+const MAX_REQUEST_BYTES=16384;
 import {Server} from '@modelcontextprotocol/sdk/server/index.js';
 import {StreamableHTTPServerTransport} from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import {ListToolsRequestSchema,CallToolRequestSchema} from '@modelcontextprotocol/sdk/types.js';
@@ -23,7 +24,7 @@ function send(res,status,value){
 async function body(req){
  if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))throw Error('content type');
  const chunks=[];let total=0;
- for await(const chunk of req){total+=chunk.length;if(total>16384)throw Error('body too large');chunks.push(chunk);}
+ for await(const chunk of req){total+=chunk.length;if(total>MAX_REQUEST_BYTES)throw Error('body too large');chunks.push(chunk);}
  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
 export function createApp(){
@@ -36,8 +37,11 @@ export function createApp(){
   if(req.url==='/healthz'&&req.method==='GET')return send(res,200,{status:'ok',...engineInfo()});
   if(req.url!=='/mcp'&&req.url!=='/api/comprehensive')return send(res,404,{error:'not-found'});
   // Server-to-server only. Refuse browser origins (DNS rebinding/CSRF).
-  if(req.headers.origin)return send(res,403,{error:'origin-not-allowed'});
+  if(req.headers.origin!==undefined)return send(res,403,{error:'origin-not-allowed'});
   if(req.method!=='POST'){res.setHeader('Allow','POST');return send(res,405,{error:'method-not-allowed'});}
+  // Reject a declared oversize request before a client can hold a concurrency slot
+  // with an incomplete body. The streaming limit below still covers chunked bodies.
+  if(Number(req.headers['content-length'])>MAX_REQUEST_BYTES){res.setHeader('Connection','close');return send(res,400,{error:'invalid-request'});}
   if(!admit()){res.setHeader('Retry-After','3');return send(res,429,{error:'rate-limit'});}
   let server,transport;
   try{
