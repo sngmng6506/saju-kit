@@ -80,7 +80,7 @@ type Guaranteed<M extends readonly AnalysisModule[]> = {[K in M[number]]:[HasMod
 type TemporalPolicy = 'temporal-context-v1'|'temporal-context-v2';
 type AnalysisModulesFor<P extends TemporalPolicy> = Omit<AnalysisModules,'temporal'> & {temporal:P extends 'temporal-context-v2'?ModuleEnvelope<'temporal-context-v2',PreciseTemporalContext,PreciseTemporalContext['status']>:AnalysisModules['temporal']};
 export type AnalysisResult<M extends readonly AnalysisModule[],P extends TemporalPolicy='temporal-context-v1'> = {version:'saju-analysis-v1';metadata:{birthBasis:BirthBasis;completeHour:boolean;timezone:Timezone;requestedModules:M[number][];selectionAuthority:false};chart:SajuChart;modules:Partial<Pick<AnalysisModulesFor<P>,M[number]>> & Pick<AnalysisModulesFor<P>,Guaranteed<M>>;limitations:string[]};
-type AnalysisBase = {birth:BirthInput;policy?:'saju-analysis-v1'};
+type AnalysisBase = {birth:BirthInput & {period?:{start:[number,number];end:[number,number]}};policy?:'saju-analysis-v1'};
 type HasDuplicate<M extends readonly AnalysisModule[]> = M extends readonly [infer H extends AnalysisModule,...infer T extends readonly AnalysisModule[]] ? [H] extends [Guaranteed<T>] ? true : HasDuplicate<T> : false;
 type AnalysisRequest<M extends readonly AnalysisModule[],P extends TemporalPolicy='temporal-context-v1'> = AnalysisBase & {modules:M} &
  ([M] extends [readonly []] ? never : [HasDuplicate<M>] extends [true] ? never : unknown) &

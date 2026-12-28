@@ -199,3 +199,30 @@ const integratedTurn=integratedPreview.select(['pattern']);
 const integratedReview=integratedPreview.review(integratedTurn.turn,{});
 void integratedReview;
 integratedPreview.dispose();
+
+const periodAnalysis=analyzeSaju({
+ birth:{...birth,period:{start:[12,0],end:[12,30]}},
+ birthBasis:'verified-chart',modules:['pattern','usefulElement','transit','temporal'],
+ gender:'남',transit:{fromYear:2026,toYear:2027},
+ temporal:{policy:'temporal-context-v2',target:{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}},
+});
+const periodVersion:'temporal-context-v2'=periodAnalysis.modules.temporal.result.version;
+void periodVersion;
+
+import {analyzeClassicalPatterns,CLASSICAL_PATTERNS_VERSION} from 'saju-kit/service';
+const rootContrast=analyzeClassicalPatterns({birth,birthBasis:'verified-chart',policy:CLASSICAL_PATTERNS_VERSION,format:'full'});
+for(const row of rootContrast.structureContrast?.inventory?.visibleRoots??[]){
+ if(row.rootObservation){
+  const axes=row.rootObservation.rootAxes;
+  const states:(boolean|null)[]=[axes.exactSubstantial,axes.anySubstantial,axes.ownPillarSubstantial,axes.monthSubstantial];
+  // @ts-expect-error contested or incomplete root evidence can be unresolved
+  const exact:boolean=axes.exactSubstantial;
+  // @ts-expect-error contested or incomplete root evidence can be unresolved
+  const any:boolean=axes.anySubstantial;
+  // @ts-expect-error contested or incomplete root evidence can be unresolved
+  const own:boolean=axes.ownPillarSubstantial;
+  // @ts-expect-error contested or incomplete root evidence can be unresolved
+  const month:boolean=axes.monthSubstantial;
+  void [states,exact,any,own,month];
+ }
+}

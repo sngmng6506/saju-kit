@@ -31,6 +31,9 @@
 `inventory.visibleRoots`는 기존 원본 rootContext의 동일 원본 ID
 통근 관측을 복사한다. 정확한 동간 실근과 동일 오행 실근,
 자주·월지 여부 및 경합 여부를 구별하며 실제 효력을 단정하지 않는다.
+`rootAxes`의 네 실근 관측값은 `true`(비경합 실근 관측), `false`(완전한
+확인 범위에서 해당 실근 미관측), `null`(경합 또는 부분 확인 범위에서
+미확정)로 반환한다. 미확정을 실근 부재로 해석해서는 안 된다.
 
 `edgeReviews`는 각 표면/지장간 조합의 방향성 있는 생극 간선을
 기존 groundedSupply·hiddenAccessContext에 정확한 원본 from/to/kind로

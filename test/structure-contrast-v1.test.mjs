@@ -50,6 +50,21 @@ test('exact stem projection, same element, branch principal and reference are di
  const root=c.inventory.visibleRoots.find(x=>x.actorId==='visible:hour').rootObservation;
  assert.equal(root.rootAxes.exactSubstantial,false);assert.equal(root.rootAxes.anySubstantial,true);
 });
+test('contested root axes retain null rather than false even for complete verified charts',()=>{
+ const args={birth:{y:1990,m:9,d:20,hh:6,mm:10},birthBasis:'verified-chart',policy:CLASSICAL_PATTERNS_VERSION};
+ const full=analyzeClassicalPatterns({...args,format:'full'});
+ const compact=analyzeClassicalPatterns({...args,format:'compact'});
+ assert.equal(full.structureContrast.completeHour,true);
+ assert.deepEqual(compact.structureContrast,full.structureContrast);
+ const roots=Object.fromEntries(full.structureContrast.inventory.visibleRoots.map(
+  row=>[row.actorId,row.rootObservation.rootAxes],
+ ));
+ assert.equal(roots['visible:year'].exactSubstantial,false);
+ assert.equal(roots['visible:month'].exactSubstantial,null);
+ assert.equal(roots['visible:year'].anySubstantial,null);
+ assert.equal(roots['visible:hour'].ownPillarSubstantial,null);
+ assert.equal(roots['visible:year'].monthSubstantial,null);
+});
 test('same-pillar surface action is not confirmed; within-branch relation is not a graph edge',()=>{
  const r=local('hour:hurting-wears-resource');
  assert.equal(r.visibility,'surface');assert.equal(r.depth,'surface');
