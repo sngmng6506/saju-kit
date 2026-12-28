@@ -31,11 +31,16 @@ export function daeunSuMinutes(minutes) {
   }
   return Math.max(1, Math.floor((minutes + MINUTES_PER_DAY) / (3 * MINUTES_PER_DAY)));
 }
-function countJeolMinutes(solar, clock, forward, timezone) {
+function countJeolMinutes(solar, clock, forward, timezone, terms) {
   const birth = koreaWallMinuteInstant({ ...solar, ...clock }, timezone);
-  const terms = jeolInstants(solar.y);
-  const boundary = forward ? terms.find(instant => instant > birth)
-    : [...terms].reverse().find(instant => instant <= birth);
+  let boundary;
+  for (const instant of terms) {
+    if (instant > birth) {
+      if (forward) boundary = instant;
+      break;
+    }
+    if (!forward) boundary = instant;
+  }
   if (boundary == null) throw new SajuError('range', '절입 시각을 찾지 못했습니다.');
   return Math.round(Math.abs(boundary - birth) / 60000);
 }
@@ -45,25 +50,47 @@ export function getDaeun(input = {}) {
   const { checked, forward } = prepareDaeun(input);
   const { birth } = input;
   const timezone = birth.timezone ?? 'Asia/Seoul';
-  if (birth.period) {
-    const { start, end } = birth.period;
-    const valid = value => Array.isArray(value) && value.length === 2 && Number.isInteger(value[0]) && value[0] >= 0 && value[0] <= 22 && Number.isInteger(value[1]) && value[1] >= 0 && value[1] <= 59;
-    if (!valid(start) || !valid(end) || start[0]*60+start[1] > end[0]*60+end[1] || birth.hh == null || birth.hh*60+birth.mm < start[0]*60+start[1] || birth.hh*60+birth.mm > end[0]*60+end[1]) throw new SajuError('daeun-period','출생 시간대가 올바르지 않습니다.');
+  const period = birth.period ?? null;
+  const {y,m,d} = checked.solar;
+  // Match the calendar's current 23h support: only 23:00–23:29 in
+  // Korea when the legal clock is UTC+09:00. No new late-Zi policy.
+  const lateClockSupported = timezone === 'Asia/Seoul' && koreaOffsetMin(y,m,d,23) === 540;
+  const valid = value => Array.isArray(value) && value.length === 2
+    && Number.isInteger(value[0]) && value[0] >= 0 && value[0] <= 23
+    && Number.isInteger(value[1]) && value[1] >= 0 && value[1] <= 59
+    && (value[0] < 23 || (lateClockSupported && value[1] < 30));
+  const minuteOf = ([hh, mm]) => hh * 60 + mm;
+  if (period !== null) {
+    if (typeof period !== 'object' || Array.isArray(period)) throw new SajuError('daeun-period','출생 시간대가 올바르지 않습니다.');
+    const { start, end } = period;
+    const representative = birth.hh * 60 + birth.mm;
+    if (!valid(start) || !valid(end) || minuteOf(start) > minuteOf(end)
+        || birth.hh == null || representative < minuteOf(start) || representative > minuteOf(end)) {
+      throw new SajuError('daeun-period','출생 시간대가 올바르지 않습니다.');
+    }
   }
   // For unknown / period-only birth time, preserve the midpoint estimate
   // but expose the possible range instead of silently asserting precision.
-  const hasExactTime = birth.hh != null && birth.mm != null && !birth.period;
-  const period = birth.period;
+  const hasExactTime = birth.hh != null && birth.mm != null && period === null;
   const sampleClock = birth.hh == null ? { hh: 12, mm: 0 } : { hh: birth.hh, mm: birth.mm };
-  const minutes = countJeolMinutes(checked.solar, sampleClock, forward, timezone);
-  const bounds = period ? [{ hh: period.start[0], mm: period.start[1] },
-    { hh: period.end[0], mm: period.end[1] }]
-    : hasExactTime ? [sampleClock]
-    : [{ hh: 0, mm: 0 }, { hh: 23, mm: 59 }];
-  const starts = bounds.map(clock => daeunSuMinutes(countJeolMinutes(checked.solar, clock, forward, timezone)));
-  const startAgeRange = [Math.min(...starts), Math.max(...starts)];
+  const terms = jeolInstants(y);
+  const minutes = countJeolMinutes(checked.solar, sampleClock, forward, timezone, terms);
   const days = minutes / MINUTES_PER_DAY;
   const startAge = daeunSuMinutes(minutes);
+  const startAgeRange = [startAge, startAge];
+  if (!hasExactTime) {
+    const first = period ? minuteOf(period.start) : 0;
+    const last = period ? minuteOf(period.end) : MINUTES_PER_DAY - 1;
+    // A jeol transition resets the elapsed-time function, so endpoints
+    // alone are insufficient. Enumerate at most one day's wall minutes
+    // under the representative chart's direction and existing offset policy.
+    for (let minute = first; minute <= last; minute++) {
+      const clock = {hh: Math.floor(minute / 60), mm: minute % 60};
+      const age = daeunSuMinutes(countJeolMinutes(checked.solar, clock, forward, timezone, terms));
+      startAgeRange[0] = Math.min(startAgeRange[0], age);
+      startAgeRange[1] = Math.max(startAgeRange[1], age);
+    }
+  }
   return {
     direction: forward ? '순행' : '역행',
     startAge,
