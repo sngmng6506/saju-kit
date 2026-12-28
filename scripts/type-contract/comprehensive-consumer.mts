@@ -60,3 +60,16 @@ const judgment=preciseResult.modules.preciseTemporalJudgment;
 const preciseAuthority:false|undefined=judgment?.selectionAuthority;
 const preciseImpact:null|undefined=judgment?.frames[0].interpretation.actualImpact;
 void [preciseAuthority,preciseImpact];
+
+// Precise comprehensive requests may carry an estimated birth clock range.
+const precisePeriodResult=analyzeComprehensiveChart({
+ birth:{...birth,period:{start:[12,0],end:[12,30]}},birthBasis:'verified-chart',
+ policy:COMPREHENSIVE_CHART_VERSION,gender:'남',
+ preciseTemporalTargets:[{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}],
+});
+const periodTransition=precisePeriodResult.modules.preciseTemporal?.frames[0].daeun.activeTransition;
+void periodTransition;
+// @ts-expect-error legacy-only comprehensive requests do not expose period input
+analyzeComprehensiveChart({birth:{...birth,period:{start:[12,0],end:[12,30]}},birthBasis:'verified-chart',policy:COMPREHENSIVE_CHART_VERSION});
+// @ts-expect-error precise and legacy targets cannot be combined for a period request
+analyzeComprehensiveChart({birth:{...birth,period:{start:[12,0],end:[12,30]}},birthBasis:'verified-chart',policy:COMPREHENSIVE_CHART_VERSION,preciseTemporalTargets:[{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}],targets:[{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}]});
