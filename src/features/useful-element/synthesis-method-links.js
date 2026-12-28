@@ -1,4 +1,5 @@
 import {stemInfo} from '../../core/elements.js';
+import {visiblePillarEntries} from './synthesis-actors.js';
 const uniq=xs=>[...new Set(xs)];
 const key=(a,b,k)=>JSON.stringify([a,b,k]);
 const refKey=(c,r,w)=>JSON.stringify([c,r,w]);
@@ -13,7 +14,7 @@ export function createSynthesisNodeIndex(saju,access){
   if(row.element!==element||row.layer!==layer||byOccurrence.has(occurrenceId))throw Error('synthesis node identity');
   row.occurrenceIds.push(occurrenceId);byOccurrence.set(occurrenceId,nodeId);
  };
- for(const [p,v] of Object.entries(saju.pillars))if(v)add(p+':stem',visibleId(p),stemInfo(v.stem).element,'stem');
+ for(const [p,v] of visiblePillarEntries(saju))add(p+':stem',visibleId(p),stemInfo(v.stem).element,'stem');
  for(const h of access.hidden)add(h.position+':branch:'+h.element,h.id,h.element,'branch');
  return {map,byOccurrence};
 }

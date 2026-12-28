@@ -13,3 +13,8 @@ Public API analyzeUsefulElementSynthesis with explicit useful-element-synthesis-
 No empirical evidence that a universal precedence exists. Mediation/remedy remain separate in Authority V4, not silently merged into this three-domain policy. Balance computation and pattern's strength computation are separate models, with separate request providers; optimization and shared core caching are deferred. Six tests, five isolated bodies exercised. Full native and composition audit pending; last user-confirmed native run predates combination/branch context changes. Expected test total 512 if prior count was correct.
 
 Run npm run audit:useful-element-synthesis and npm run validate:pattern-outcome. Diagnostic counts are not accuracy.
+
+Visible actor inventories and priority evidence use the canonical natal
+positions in year, month, day, hour order. Extra properties attached by
+structurally typed callers to the pillar record are not natal actors;
+they neither affect synthesis nor appear as occurrence identifiers.

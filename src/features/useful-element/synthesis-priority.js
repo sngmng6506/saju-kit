@@ -1,4 +1,5 @@
 import {stemInfo} from '../../core/elements.js';
+import {visiblePillarEntries} from './synthesis-actors.js';
 const SOURCE='https://www.diancangwang.cn/xuanxuewushu/03cf53eede8a/217806b65c4a.html';
 const COMMENTARY='https://taoly.app/library/bazi/zi-ping-zhen-quan/016/';
 const winter=['해','자','축'],summer=['사','오','미'];
@@ -18,7 +19,7 @@ const sorted=xs=>[...new Set(xs)].sort();
 const key=(r,w)=>JSON.stringify([r,w]);
 const relationKey=c=>JSON.stringify([c.ruleId,c.witnessId,c.from,c.to,c.edgeKind,c.scope,c.anchorId??null,c.climateOccurrenceId]);
 function readFocus(element,synthesis,pattern,saju){
- const visible=Object.entries(saju.pillars).filter(([p,v])=>v&&p!=='day'&&stemInfo(v.stem).element===element).map(([p,v])=>({occurrenceId:'visible:'+p,stem:v.stem}));
+ const visible=visiblePillarEntries(saju).filter(([p,v])=>p!=='day'&&stemInfo(v.stem).element===element).map(([p,v])=>({occurrenceId:'visible:'+p,stem:v.stem}));
  const hidden=pattern.access.hidden.filter(h=>h.element===element).map(h=>({occurrenceId:h.id,position:h.position,stem:h.stem,role:h.role}));
  const req=pattern.efficacyReview.mechanismReview.climate.requirements.filter(r=>r.element===element).map(r=>({stem:r.stem,exactVisibleIds:[...r.exactVisibleIds],status:r.status}));
  return {element,visible,hidden,requirements:req,baselineGroupIds:synthesis.climate.groups.filter(g=>g.elements.includes(element)).map(g=>g.id),

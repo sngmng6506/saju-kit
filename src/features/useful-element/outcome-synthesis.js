@@ -1,4 +1,5 @@
 import {stemInfo} from '../../core/elements.js';
+import {visiblePillarEntries} from './synthesis-actors.js';
 const ELEMENTS=['wood','fire','earth','metal','water'];
 const key=(r,w)=>JSON.stringify([r,w]);
 const unique=xs=>[...new Set(xs)].sort();
@@ -21,7 +22,7 @@ export function composeOutcomeSynthesis(saju,balance,pattern){
    new Set(xs.map(q=>q.candidateId)).size!==xs.length||reviews.some(q=>!xs.some(x=>x.candidateId===q.candidateId))))
   return withheld('invalid-evidence',['candidate-coverage-mismatch']);
  const [ms,assist,d]=collections.map(xs=>index(xs,'candidateId'));
- const actors=new Map(Object.entries(saju.pillars).filter(([,p])=>p).map(([position,p])=>['visible:'+position,{element:stemInfo(p.stem).element,stem:p.stem,layer:'visible'}]));
+ const actors=new Map(visiblePillarEntries(saju).map(([position,p])=>['visible:'+position,{element:stemInfo(p.stem).element,stem:p.stem,layer:'visible'}]));
  for(const h of pattern.access.hidden)actors.set(h.id,{element:h.element,stem:h.stem,layer:'hidden'});
  for(const g of pattern.access.groups)actors.set(g.id,{element:g.element,stem:null,layer:'group'});
  const branches=balance.branches.map(b=>({assumedDirection:b.assumedDirection,candidates:b.candidates.map(c=>({element:c.element,category:c.category,purpose:c.purpose,presence:c.presence}))}));

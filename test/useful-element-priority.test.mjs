@@ -45,3 +45,16 @@ test('native winter wood resource chart preserves warming review without final p
  assert.equal(r.status,'diagnostic');assert.ok(r.priorityReview.clauses.some(c=>c.clauseId==='winter-wood-resource-warming'));
  assert.equal(r.priorityReview.selectionAuthority,false);assert.equal(r.usefulElement,null);
 });
+
+test('native synthesis uses only the four canonical pillars, independent of caller metadata and key order',()=>{
+ const saju=chart(['병인','무자','갑인','정묘']);
+ const invoke=s=>analyzeUsefulElementSynthesis({saju:s,birthBasis:'verified-chart',policy:USEFUL_ELEMENT_SYNTHESIS_VERSION});
+ const expected=invoke(saju);
+ assert.ok(expected.priorityReview.clauses.some(c=>c.clauseId==='winter-wood-resource-warming'));
+ const reversed=Object.fromEntries(Object.entries(saju.pillars).reverse());
+ assert.deepEqual(invoke({pillars:reversed}),expected);
+ const decorated={pillars:{...reversed,display:{stem:'정',branch:'묘',text:'정묘'},note:'not a pillar'}};
+ const before=JSON.stringify(decorated);
+ assert.deepEqual(invoke(decorated),expected);
+ assert.equal(JSON.stringify(decorated),before);
+});
