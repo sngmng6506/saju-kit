@@ -36,8 +36,11 @@ function shiftWall(y, m, d, hh, mm, deltaMin) {
 }
 
 export function solarTermLabel(year, index) {
-  if (year < SOLAR_TERM_MIN_YEAR || year > SOLAR_TERM_MIN_YEAR + SOLAR_TERMS.length - 1) {
+  if (!Number.isInteger(year) || year < SOLAR_TERM_MIN_YEAR || year > SOLAR_TERM_MIN_YEAR + SOLAR_TERMS.length - 1) {
     throw new SajuError('range', '절기 표 범위 밖의 해입니다.');
+  }
+  if (!Number.isInteger(index) || index < 0 || index >= 24) {
+    throw new SajuError('solar-term-index', '절기 순번은 0부터 23까지의 정수입니다.');
   }
   return SOLAR_TERMS[year - SOLAR_TERM_MIN_YEAR][index];
 }
@@ -165,16 +168,21 @@ function resolveClock(y, m, d, hh, mm, timezone) {
     if (jeolOnDate(y, m, d)) {
       throw new SajuError('time-required', '절입일이라 태어난 시각이 있어야 연주와 월주를 정합니다.');
     }
-    const offset = offsetAt(y, m, d, 12);
-    if (offset !== 540) {
-      const legal = shiftWall(y, m, d, 12, 0, 540 - offset);
-      const asUtc9 = pillarsAt(y, m, d, 12, 0);
+    const asUtc9 = pillarsAt(y, m, d, 12, 0);
+    // A legal clock offset can move a near-midnight jeol onto an adjacent
+    // civil date, even when the UTC+09 table has no jeol on the input date.
+    // Check the legal day's endpoints rather than just the representative
+    // noon; existing legal standard/DST transitions lie within these bounds.
+    for (const [hour, minute] of [[0, 0], [23, 59]]) {
+      const offset = offsetAt(y, m, d, hour);
+      if (offset === 540) continue;
+      const legal = shiftWall(y, m, d, hour, minute, 540 - offset);
       const asLegal = pillarsAt(legal.y, legal.m, legal.d, legal.hh, legal.mm);
       if (!samePillars(asUtc9, asLegal)) {
         throw new SajuError('time-required', '이 날짜는 당시 표준시와 협정세계시+9의 연주·월주가 갈립니다. 태어난 시각이 필요합니다.');
       }
     }
-    return pillarsAt(y, m, d, 12, 0);
+    return asUtc9;
   }
   // Korean UTC+09:00 births use a fixed -30 minute hour-branch convention.
   // Keep the existing unresolved late-rat day attribution, now from 23:30.

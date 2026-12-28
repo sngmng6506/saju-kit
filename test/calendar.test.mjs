@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { daeunSu, getDaeun, getSaju, lunarToSolar, solarToLunar } from '../src/index.js';
+import { daeunSu, getDaeun, getSaju, lunarToSolar, solarToLunar, solarTermInstant, movementV6 } from '../src/index.js';
 import { solarTermLabel } from '../src/core/calendar.js';
 import { LUNAR_MONTHS } from '../src/data/lunar-months.js';
 import { SajuError } from '../src/core/error.js';
@@ -233,4 +233,45 @@ test('역행이 갑자 월주 앞이면 계해로 넘어간다', () => {
 test('성별이 없으면 대운 방향을 추측하지 않는다', () => {
   const saju = getSaju({ y: 2000, m: 1, d: 1, hh: 12, mm: 0 });
   assert.throws(() => getDaeun({ saju, gender: '모름', birth: { y: 2000, m: 1, d: 1, hh: 12, mm: 0 } }), (error) => error.code === 'gender');
+});
+
+test('공개 절기 조회의 연도·순번 검증은 SajuError를 반환한다', () => {
+  for (const year of [1898, 2102, 2000.5, '2000', NaN, undefined, null]) {
+    assert.throws(() => solarTermInstant(year, 2), (e) => e instanceof SajuError && e.code === 'range');
+  }
+  for (const index of [-1, 24, 2.5, '2', NaN, undefined, null]) {
+    assert.throws(() => solarTermInstant(2000, index), (e) => e instanceof SajuError && e.code === 'solar-term-index');
+  }
+  for (const year of [1899, 2101]) {
+    assert.equal(solarTermInstant(year, 0).y, year);
+    assert.equal(solarTermInstant(year, 23).y, year);
+  }
+});
+
+test('생시 미상인 날짜가 역사적 법정시에서 절입일이면 연월주를 추측하지 않는다', () => {
+  // UTC+09 table 1954-12-08 00:28, legal UTC+08:30 1954-12-07 23:58.
+  assert.equal(solarTermInstant(1954, 22).key, '1954-12-08T00:28');
+  const date = { y: 1954, m: 12, d: 7 };
+  assert.throws(() => getSaju(date), { code: 'time-required' });
+  assert.equal(getSaju({ ...date, hh: 12, mm: 0 }).pillars.month.text, '을해');
+  assert.equal(getSaju({ y: 1954, m: 12, d: 6 }).pillars.hour, null);
+});
+
+test('양 대운 정책에서 간지 text뿐 아니라 천간·지지를 생일과 대조한다', () => {
+  const birth = { y: 2000, m: 1, d: 1, hh: 12, mm: 0 };
+  const saju = getSaju(birth);
+  for (const get of [getDaeun, movementV6.getDaeun]) {
+    assert.equal(get({ saju, birth, gender: '남' }).direction, '역행');
+    for (const position of ['year', 'month', 'day', 'hour']) {
+      for (const [field, value] of [['stem', '갑'], ['branch', '자']]) {
+        const original = saju.pillars[position];
+        if (original[field] === value) continue;
+        const malformed = {
+          ...saju,
+          pillars: { ...saju.pillars, [position]: { ...original, [field]: value } },
+        };
+        assert.throws(() => get({ saju: malformed, gender: '남', birth }), { code: 'saju-mismatch' });
+      }
+    }
+  }
 });

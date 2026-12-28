@@ -107,15 +107,23 @@ export function prepareDaeun({ saju, gender, birth } = {}) {
     calendar: 'solar',
     timezone: birth.timezone ?? 'Asia/Seoul',
   });
+  const matchesPillar = key => {
+    const expected = checked.pillars[key];
+    const supplied = saju.pillars[key];
+    return expected != null && supplied != null
+      && expected.text === supplied.text
+      && expected.stem === supplied.stem
+      && expected.branch === supplied.branch;
+  };
   for (const key of ['year', 'month', 'day']) {
-    if (checked.pillars[key].text !== saju.pillars[key]?.text) {
+    if (!matchesPillar(key)) {
       throw new SajuError('saju-mismatch', '사주와 생일로 계산한 연월일주가 다릅니다.');
     }
   }
-  if (saju.pillars.hour != null && checked.pillars.hour?.text !== saju.pillars.hour.text) {
+  if (saju.pillars.hour != null && !matchesPillar('hour')) {
     throw new SajuError('saju-mismatch', '사주와 생일로 계산한 시주가 다릅니다.');
   }
-  const forward = daeunDirection({ yearStem: saju.pillars.year.stem, gender }) === '순행';
+  const forward = daeunDirection({ yearStem: checked.pillars.year.stem, gender }) === '순행';
   return { checked, forward };
 }
 

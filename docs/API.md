@@ -49,6 +49,10 @@ console.log(day.text, chart.pillars, natal);
 - **생시 미상**이면 `hh`와 `mm`를 함께 생략합니다. 계산 가능한 날짜에서는 `pillars.hour`가 `null`입니다. 시각이 필요한 절입일은 `time-required`, 한국 UTC+09:00 출생자의 23:30 이후 및 일본의 23시대 입력은 `day-boundary` 오류가 발생합니다. 한국 UTC+09:00 출생자의 시주에 고정 30분 차감 보정을 자동 적용합니다. 21:30~23:29는 해시, 00:00~01:29는 당일 일간 기준 자시입니다. 일주(양력 자정), 원래 출생시각, 연·월주 절입, 대운 경과시간은 변경하지 않습니다. 별도 설정은 없으며 경도·균시차 보정은 하지 않습니다. 과거 한국 법정시 경계에서는 `clock-policy-open` 오류 또는 시주 생략이 발생할 수 있습니다.
 - **원국 관찰**은 `analyzeNatalStructure`로 오행·십신 등 구조를 조회하고, `analyzeNatalRelations`로 관계를 조회합니다. 일주 두 개의 관계는 `analyzeCompatibility({ left, right, scope: 'day' })`로 조회합니다. 결과는 전통 관계 신호로 제공됩니다.
 
+- **절기 직접 조회**는 `solarTermInstant(year, index)`를 사용합니다. 절기 표 연도(1899~2101) 밖이거나 정수가 아닌 연도는 `range`, 정수 0~23이 아닌 순번은 `solar-term-index` 오류입니다.
+- 생시 미상일 때는 역사적 법정시로 환산한 절입 시각이 전후 날짜로 이동하는 경우도 `time-required`로 유보합니다. 예를 들어 UTC+09 기준 1954-12-08 00:28 절입은 당시 법정시(UTC+08:30)로 12월 7일 23:58입니다.
+- 기존 대운과 `movementV6.getDaeun` 모두 출생정보에서 다시 계산한 연월일주(시주가 제공된 경우 시주 포함)의 `text`, `stem`, `branch`가 일치하지 않으면 `saju-mismatch` 오류로 거부합니다.
+
 달력 입력 오류는 `SajuError.code`로 구분할 수 있습니다. [달력 데이터와 정책](domains/calendar.md) · [원국 관계 계약](extended-natal.md)
 
 ## 모듈별 분석
