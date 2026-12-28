@@ -18,7 +18,7 @@ export function prepareChartKnowledge(input,{captureMethods=false,captureCompoun
  if(!input||input.policy!==CHART_KNOWLEDGE_VERSION||!input.birth||!['verified-chart','provisional-chart'].includes(input.birthBasis))throw new SajuError('knowledge-input','해석 지식 정책과 출생 정보가 필요합니다.');
  const b=input.birth;
  const saju=getSaju({y:b.y,m:b.m,d:b.d,hh:b.hh,mm:b.mm,calendar:b.calendar,leapMonth:b.leapMonth,timezone:b.timezone,options:b.options});
- const birth={...saju.solar,hh:b.hh??null,mm:b.mm??null,calendar:'solar',timezone:b.timezone??'Asia/Seoul'};
+ const birth={...saju.solar,hh:b.hh??null,mm:b.mm??null,calendar:'solar',timezone:b.timezone??'Asia/Seoul',...(b.period!=null?{period:structuredClone(b.period)}:{})};
  const bundle=buildWholeChartJudgment({saju,birth,birthBasis:input.birthBasis,policy:WHOLE_CHART_VERSION},{captureMethods,captureCompound,captureFormationScope});
  const {result,routes,roles,functionalReadings}=bundle;
  const mechanismKnowledge=projectMechanismKnowledge(result.packet,routes,functionalReadings,roles,result.status);

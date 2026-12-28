@@ -89,6 +89,14 @@ test('precise comprehensive module and MCP adapter preserve request policy isola
  const via=calculate({birth,birthBasis:'verified-chart',gender:'남',preciseTemporalTargets:[t]});
  const pointer='/modules/preciseTemporal/frames/0/daeun/transition';
  assert.deepEqual(selectResult(via,{pointer}).value,frame.daeun.transition);
+ // The comprehensive precise branch already honors birth.period. Preserve
+ // that uncertainty in its shared natal month-command evidence as well.
+ const uncertain=analyzeComprehensiveChart({...args,birth:{...birth,period:{start:[11,30],end:[12,30]}}});
+ assert.equal(uncertain.modules.preciseTemporal.frames[0].daeun.reason,'uncertain-birth-clock');
+ const command=uncertain.modules.unified.natal.packet.judgment.ordinaryClassification.command;
+ assert.equal(command.availableVariantCount,0);
+ assert.deepEqual(command.availableExactStems,[]);
+ assert.ok(x.modules.unified.natal.packet.judgment.ordinaryClassification.command.availableVariantCount>0);
 });
 
 test('calendar-month projection clamps day at month end without decade drift',async()=>{
