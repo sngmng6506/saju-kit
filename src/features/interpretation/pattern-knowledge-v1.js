@@ -29,7 +29,7 @@ const subtypeProfiles={
  '양인격': ['강한 동류 세력과 관살의 제어 관계','관살 제어 및 제어 역할의 보호','제어 역할의 부재·손상 여부']
 };
 export function describeSubtype(label){
- if(!Object.hasOwn(subtypeProfiles,label))return null;
+ if(typeof label!=='string'||!Object.hasOwn(subtypeProfiles,label))return null;
  const [meaning,maintenance,pressure]=subtypeProfiles[label];
  return {label,meaning,maintenance,pressure,scope:'general-symbolic-context',independentlyValidated:false};
 }
@@ -38,7 +38,7 @@ export function listPatternFamilies(){return Object.keys(profiles).map(describeP
 export function listPatternSubtypes(){return Object.keys(subtypeProfiles).map(describeSubtype);}
 export const PATTERN_KNOWLEDGE_VERSION='pattern-knowledge-v1-preview';
 export function describePatternFamily(family){
- if(!Object.hasOwn(profiles,family))return null;
+ if(typeof family!=='string'||!Object.hasOwn(profiles,family))return null;
  const [label,structuralMeaning,maintenanceThemes,pressureThemes]=profiles[family];
  return {family,label,structuralMeaning,maintenanceThemes,pressureThemes,scope:'general-doctrinal-context',source:family.startsWith('follow-')||family==='huaqi'?null:family==='blade'?PATTERN_SOURCES.blade:family==='peer'?PATTERN_SOURCES.peer:PATTERN_SOURCES.outcome,independentlyValidated:false};
 }

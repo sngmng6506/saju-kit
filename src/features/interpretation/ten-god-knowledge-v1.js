@@ -35,7 +35,7 @@ const stanceText={
 const specialStances={useful:'preferred',favorable:'support',adverse:'adverse',conditional:'conditional'};
 export const TEN_GOD_KNOWLEDGE_VERSION='ten-god-knowledge-v1-preview';
 export function describeTenGod(god){
- if(!Object.hasOwn(profiles,god))return null;
+ if(typeof god!=='string'||!Object.hasOwn(profiles,god))return null;
  const [group,meaning,constructiveThemes,pressureThemes]=profiles[god];
  return {tenGod:god,group,meaning,constructiveThemes,pressureThemes,scope:'general-symbolic-context'};
 }

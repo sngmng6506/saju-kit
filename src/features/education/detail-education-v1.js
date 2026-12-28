@@ -6,7 +6,7 @@ export const DETAIL_EDUCATION_VERSION='detail-education-v1-preview';
 export function projectDetailEducation(saju,k,ids){
  const catalog=listDetailConcepts(),byId=new Map(catalog.map(c=>[c.id,c]));
  const selected=ids===undefined?catalog.map(c=>c.id):ids;
- if(!Array.isArray(selected)||new Set(selected).size!==selected.length||selected.some(id=>!byId.has(id)))throw new SajuError('detail-concept-id','세부 개념 목록을 확인해 주세요.');
+ if(!Array.isArray(selected)||new Set(selected).size!==selected.length||[...selected].some(id=>!byId.has(id)))throw new SajuError('detail-concept-id','세부 개념 목록을 확인해 주세요.');
  const examples=new Map();
  const add=(id,kind,data)=>{if(!examples.has(id))examples.set(id,[]);examples.get(id).push({kind,data:structuredClone(data)});};
  const s=analyzeNatalStructure({saju}),r=analyzeNatalRelations({saju});

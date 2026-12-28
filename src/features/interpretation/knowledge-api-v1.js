@@ -15,7 +15,7 @@ export function projectKnowledgeOutput(knowledge,input){
  const detail=input.detail===undefined?'summary':input.detail;
  if(!details.includes(detail))throw new SajuError('knowledge-detail','지원하지 않는 출력 수준입니다.');
  const ids=input.domains===undefined?domainIds:input.domains;
- if(!Array.isArray(ids)||ids.some(id=>!domainIds.includes(id))||new Set(ids).size!==ids.length)throw new SajuError('knowledge-domains','해석 영역을 확인해 주세요.');
+ if(!Array.isArray(ids)||[...ids].some(id=>!domainIds.includes(id))||new Set(ids).size!==ids.length)throw new SajuError('knowledge-domains','해석 영역을 확인해 주세요.');
  const k=clone(knowledge);
  k.profile.domains=k.profile.domains.filter(d=>ids.includes(d.id));
  k.domainKnowledge.domains=pick(k.domainKnowledge.domains,ids);

@@ -42,6 +42,7 @@ export function getKnowledgeGraph(){
 export function getKnowledgeNeighbors(query){
  if(!query||typeof query!=='object')return null;
  const {kind,id,family}=query;
+ if(typeof kind!=='string'||typeof id!=='string'||(kind==='motif'&&typeof family!=='string'))return null;
  const graph=getKnowledgeGraph(),k=kind==='motif'?key(kind,family,id):key(kind,id);
  const node=graph.nodes.find(n=>n.key===k);
  if(!node)return null;

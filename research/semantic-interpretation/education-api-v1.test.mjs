@@ -15,3 +15,12 @@ test('selected education concepts retain request order and actual examples',()=>
  assert.ok(a.concepts[0].examples.length);assert.equal(a.empiricallyValidated,false);
  assert.throws(()=>analyzeEducation({...input,conceptIds:['bad']}));
 });
+
+import {analyzeKnowledge,CHART_KNOWLEDGE_VERSION} from 'saju-kit/knowledge';
+import {analyzeChartService,CHART_SERVICE_VERSION} from 'saju-kit/service';
+test('sparse selection arrays are rejected rather than projecting null concepts or domains',()=>{
+ const input={birth:{y:2000,m:2,d:9,hh:12,mm:0},birthBasis:'verified-chart'};
+ assert.throws(()=>analyzeEducation({...input,policy:CHART_CONCEPTS_VERSION,conceptIds:Array(1)}),{name:'SajuError',code:'concept-id'});
+ assert.throws(()=>analyzeKnowledge({...input,policy:CHART_KNOWLEDGE_VERSION,domains:Array(1)}),{name:'SajuError',code:'knowledge-domains'});
+ assert.throws(()=>analyzeChartService({...input,policy:CHART_SERVICE_VERSION,include:['detailEducation'],detailConceptIds:Array(1)}),{name:'SajuError',code:'detail-concept-id'});
+});

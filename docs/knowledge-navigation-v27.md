@@ -16,7 +16,7 @@ V27 is an additive, read-only catalog and natal evidence binding layer, not a ne
 | `getKnowledgeNeighbors` | Kind, ID, and family for motifs; node, incoming/outgoing one-hop neighbors and edges, or null |
 | `bindChartKnowledge` | Native synthesis or focused explanation packet; natal bindings, selected nodes, unmapped evidence |
 
-Type declarations: [types/knowledge.d.ts](../types/knowledge.d.ts). Graph keys are JSON-encoded tuples: [kind,id] or [kind,family,id] for motifs. Use returned keys as opaque identities. An absent clause is a review condition, not an observed presence. Related motifs are not equivalent mechanisms, and isolated nodes do not prove absence of knowledge. Provenance supports ten-god, pattern, motif, mechanism and objective only; repository attribution is not independent primary-source verification or license clearance.
+Type declarations: [types/knowledge.d.ts](../types/knowledge.d.ts). Lookup IDs and query fields are strings; malformed or unsupported lookup IDs return null without coercion. Graph keys are JSON-encoded tuples: [kind,id] or [kind,family,id] for motifs. Use returned keys as opaque identities. An absent clause is a review condition, not an observed presence. Related motifs are not equivalent mechanisms, and isolated nodes do not prove absence of knowledge. Provenance supports ten-god, pattern, motif, mechanism and objective only; repository attribution is not independent primary-source verification or license clearance.
 
 ## Example
 

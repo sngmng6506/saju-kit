@@ -14,7 +14,7 @@ export function analyzeEducation(input){
 }
 export function projectEducationOutput(result,input){
  const ids=input.conceptIds===undefined?listConcepts().map(c=>c.id):input.conceptIds;
- if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.some(id=>!getConcept(id)))throw new SajuError('concept-id','개념 목록을 확인해 주세요.');
+ if(!Array.isArray(ids)||new Set(ids).size!==ids.length||[...ids].some(id=>!getConcept(id)))throw new SajuError('concept-id','개념 목록을 확인해 주세요.');
  const byId=new Map(result.concepts.map(c=>[c.id,c]));
  return {...result,concepts:ids.map(id=>byId.get(id)),selectedConceptIds:[...ids]};
 }

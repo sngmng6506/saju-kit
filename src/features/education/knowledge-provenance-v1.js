@@ -9,6 +9,7 @@ const origin=(path,field,source=null)=>({path,field,source,attribution:source?'r
 export function getKnowledgeProvenance(query){
  if(!query||typeof query!=='object')return null;
  const {kind,id,family}=query;
+ if(typeof kind!=='string'||typeof id!=='string'||(kind==='motif'&&typeof family!=='string'))return null;
  let direct=[],related=[];
  if(kind==='ten-god'&&describeTenGod(id)){
   direct=[origin('src/features/interpretation/ten-god-knowledge-v1.js','profiles')];

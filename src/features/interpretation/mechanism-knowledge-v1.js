@@ -61,7 +61,7 @@ const objectiveProfiles={
 };
 export const MECHANISM_KNOWLEDGE_VERSION='mechanism-knowledge-v1-preview';
 function describe(table,key){
- if(!Object.hasOwn(table,key))return null;
+ if(typeof key!=='string'||!Object.hasOwn(table,key))return null;
  const [label,meaning]=table[key];return {label,meaning,scope:'traditional-structural-description'};
 }
 export function listMechanismRules(){return Object.keys(profiles).map(ruleId=>({ruleId,...describeMechanismRule(ruleId)}));}

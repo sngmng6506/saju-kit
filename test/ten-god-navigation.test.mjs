@@ -195,3 +195,16 @@ test('winter officer exception is editorial context, not confirmed efficacy',()=
  assert.equal(get('상관').mechanisms.find(m=>m.ruleId===id).actualEffect,null);
  assert.ok(!get('식신').mechanisms.some(m=>m.ruleId===id));
 });
+
+test('catalog lookup does not coerce nonstring IDs or try to serialize invalid query values',()=>{
+ for(const bad of [['식신'],new String('식신'),{toString:()=> '식신'},1n,null]){
+  assert.equal(get(bad),null);
+  assert.equal(provenance({kind:'ten-god',id:bad}),null);
+  assert.equal(getKnowledgeNeighbors({kind:'ten-god',id:bad}),null);
+ }
+ assert.equal(pattern(['officer']),null);
+ assert.equal(pattern(new String('officer')),null);
+ assert.equal(provenance({kind:'pattern',id:['officer']}),null);
+ assert.equal(provenance({kind:'motif',family:['food'],id:'food-generates-wealth'}),null);
+ assert.equal(getKnowledgeNeighbors({kind:'motif',family:['food'],id:'food-generates-wealth'}),null);
+});
