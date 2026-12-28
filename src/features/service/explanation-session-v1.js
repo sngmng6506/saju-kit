@@ -16,7 +16,7 @@ export function createExplanationSession(input){
  const language=input.language??'ko';
  if(!['ko','ja','en'].includes(language))throw bad();
  const prepared=prepareInterpretation({...input,policy:PREPARED_INTERPRETATION_VERSION});
- const readingInput=structuredClone({birth:input.birth,birthBasis:input.birthBasis,gender:input.gender,
+ let readingInput=structuredClone({birth:input.birth,birthBasis:input.birthBasis,gender:input.gender,
   ...(input.target===undefined?{}:{targets:[input.target]})});
  let disposed=false,pending=null,sequence=0;
  const live=()=>{if(disposed)throw new SajuError('explanation-session-disposed','종료된 해설 세션입니다.');};
@@ -60,7 +60,7 @@ export function createExplanationSession(input){
    if(!pending||turn!==pending.turn)return false;
    pending=null;return true;
   },
-  dispose(){pending=null;prepared.dispose();disposed=true;}
+  dispose(){pending=null;readingInput=null;prepared.dispose();disposed=true;}
  };
  Object.defineProperty(session,'toJSON',{value(){throw bad();}});
  return Object.freeze(session);

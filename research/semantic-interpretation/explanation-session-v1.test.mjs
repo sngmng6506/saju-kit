@@ -26,5 +26,5 @@ test('ambiguous questions do not inherit topics; target must be explicitly selec
 test('fixed target and disposal boundaries',()=>{
  const s=createExplanationSession({...input,target:{y:2026,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'},gender:'남'});
  assert.equal(s.ask('올해 직업운').status,'needs-review');const a=s.select(['career','temporal']);assert.equal(a.status,'ready');assert.ok(a.contract.packet.temporal);
- assert.throws(()=>JSON.stringify(s));s.dispose();s.dispose();assert.equal(s.disposed,true);assert.throws(()=>s.ask('재물'));assert.throws(()=>s.validate(a.turn,response(a.contract)));
+ assert.throws(()=>JSON.stringify(s));s.dispose();s.dispose();assert.equal(s.disposed,true);assert.throws(()=>s.ask('재물'));assert.throws(()=>s.validate(a.turn,response(a.contract)));assert.throws(()=>s.selectStemReading(),{code:'explanation-session-disposed'});
 });
