@@ -88,3 +88,28 @@ test('missing hour or provisional birth never acquires decision authority in com
   }
  }
 });
+
+test('uncertain birth period remains visible to birth-aware modules in combined and separate requests',()=>{
+ const b={y:2041,m:6,d:21,hh:8,mm:35,period:{start:[8,0],end:[8,59]}};
+ const request={birth:b,birthBasis:basis,gender:'남',transit:{fromYear:2055,toYear:2055},
+  temporal:{policy:'temporal-context-v2',target:{y:2055,m:6,d:1,hh:12,mm:0,timeBasis:'UTC+09:00'}}};
+ const modules=['pattern','usefulElement','transit','temporal'];
+ const before=JSON.stringify(request),r=analyzeSaju({...request,modules});
+ const monthCommand=r.modules.pattern.result.efficacyReview.mechanismReview.monthCommandReview;
+ assert.equal(monthCommand.status,'unresolved');assert.equal(monthCommand.reason,'birth-period');
+ const timing=r.modules.usefulElement.result.climateTiming.calendar;
+ assert.equal(timing.status,'unresolved');assert.equal(timing.reason,'birth-period');
+ assert.ok(timing.conditions.every(c=>c.matched===null));
+ assert.equal(r.modules.transit.status,'unavailable');assert.equal(r.modules.transit.result.reason,'missing-exact-birth-time');
+ assert.equal(r.modules.temporal.result.daeun.reason,'uncertain-birth-clock');
+ const solarBirth={...b,calendar:'solar',timezone:'Asia/Seoul'},args={saju:r.chart,birthBasis:basis};
+ assert.deepEqual(r.modules.pattern.result,buildOutcomeV10({...args,policy:'pattern-outcome-decision-v10'},undefined,solarBirth).result);
+ assert.deepEqual(r.modules.usefulElement.result,analyzeUsefulElementSynthesis({...args,birth:solarBirth,policy:'useful-element-synthesis-v1'}));
+ assert.deepEqual(r.modules.transit.result,analyzeUsefulElementTransitV4({...args,birth:solarBirth,gender:request.gender,...request.transit,policy:'useful-element-transit-v4',daeunPolicy:'movement-minute-v6'}));
+ for(const name of modules)assert.deepEqual(r.modules[name],analyzeSaju({...request,modules:[name]}).modules[name]);
+ assert.equal(JSON.stringify(request),before);
+ // The legacy temporal v1 projection remains unchanged.
+ const legacy={...request,modules:['temporal'],temporal:{target:request.temporal.target}};
+ const {period,...exact}=b;
+ assert.deepEqual(analyzeSaju(legacy),analyzeSaju({...legacy,birth:exact}));
+});

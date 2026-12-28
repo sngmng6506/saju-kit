@@ -31,6 +31,12 @@ const result = analyzeSaju({
   with **birth-aware** internal context (same as synthesis); standalone
   public V10 remains birth-agnostic. Do not compare the two as if their
   month-command and temporal climate inputs were identical.
+- When a supplied birth period makes the clock uncertain, the facade
+  carries it through the birth-aware pattern, synthesis and transit
+  modules instead of treating its representative time as exact. The
+  opt-in temporal-context-v2 receives the same period. The legacy
+  temporal-context-v1 path retains its pre-existing exact/unknown-hour
+  contract; use V2 for period-aware temporal analysis.
 - A request-local provider shares neutral structure and season-specific
   strength observations. If synthesis and pattern are both requested,
   the exact same birth-aware pattern computation is reused. Legacy

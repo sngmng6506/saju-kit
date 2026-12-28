@@ -43,12 +43,15 @@ export function analyzeSaju(input){
  // Transit accepts solar birth only. The calendar has already converted
  // lunar input; never reinterpret its lunar month/day as Gregorian.
  const solarBirth={...chart.solar,hh:b.hh??null,mm:b.mm??null,timezone:b.timezone??'Asia/Seoul',calendar:'solar'};
+ // An uncertain birth period must not become an exact timestamp during
+ // calendar normalization. Keep legacy temporal V1 behavior separate.
+ const birthContext=b.period!=null?{...solarBirth,period:b.period}:solarBirth;
  if(selected.has('transit')&&input.transit.fromYear<solarBirth.y)fail('year-range','출생 연도 이전은 분석하지 않습니다.');
  const args={saju:chart,birthBasis:basis};
  const provider=requested.some(m=>m!=='transit'&&m!=='temporal'&&m!=='shinsal')?createMethodEvidence():null;
  // Same birth-aware V10 context whether pattern is requested on its own
  // or together with synthesis. Standalone legacy V10 remains birth-agnostic.
- const bundle=selected.has('usefulElement')?buildSynthesisBundle({...args,birth:solarBirth,policy:USEFUL_ELEMENT_SYNTHESIS_VERSION},{provider}):null;
+ const bundle=selected.has('usefulElement')?buildSynthesisBundle({...args,birth:birthContext,policy:USEFUL_ELEMENT_SYNTHESIS_VERSION},{provider}):null;
  const modules={};
  for(const name of names){
   if(!selected.has(name))continue;
@@ -60,15 +63,15 @@ export function analyzeSaju(input){
     break;
    }
    case 'strength':modules.strength=envelope(MULTIAXIS_V4_VERSION,evaluateSeasonRobustness({...args,policy:MULTIAXIS_V4_VERSION},provider.standard,provider.neutral));break;
-   case 'pattern':modules.pattern=envelope(PATTERN_OUTCOME_V10_VERSION,bundle?.pattern??buildOutcomeV10({...args,policy:PATTERN_OUTCOME_V10_VERSION},provider,solarBirth).result);break;
+   case 'pattern':modules.pattern=envelope(PATTERN_OUTCOME_V10_VERSION,bundle?.pattern??buildOutcomeV10({...args,policy:PATTERN_OUTCOME_V10_VERSION},provider,birthContext).result);break;
    case 'usefulElement':modules.usefulElement=envelope(USEFUL_ELEMENT_SYNTHESIS_VERSION,bundle.result);break;
    case 'shinsal':modules.shinsal=envelope(SHINSAL_VERSION,analyzeShinsal({...args,policy:SHINSAL_VERSION}));break;
    case 'temporal': {
     const policy=input.temporal.policy===undefined?TEMPORAL_CONTEXT_VERSION:input.temporal.policy;
-    const result=evaluateTemporalContext({chart,birth:policy==='temporal-context-v2'&&b.period!=null?{...solarBirth,period:b.period}:solarBirth,birthBasis:basis,target:input.temporal.target,gender:input.gender,policy});
+    const result=evaluateTemporalContext({chart,birth:policy==='temporal-context-v2'?birthContext:solarBirth,birthBasis:basis,target:input.temporal.target,gender:input.gender,policy});
     modules.temporal=envelope(policy,result);break;
    }
-   case 'transit':modules.transit=envelope(USEFUL_ELEMENT_TRANSIT_V4_VERSION,analyzeUsefulElementTransitV4({...args,birth:solarBirth,gender:input.gender,fromYear:input.transit.fromYear,toYear:input.transit.toYear,policy:USEFUL_ELEMENT_TRANSIT_V4_VERSION,daeunPolicy:'movement-minute-v6'}));break;
+   case 'transit':modules.transit=envelope(USEFUL_ELEMENT_TRANSIT_V4_VERSION,analyzeUsefulElementTransitV4({...args,birth:birthContext,gender:input.gender,fromYear:input.transit.fromYear,toYear:input.transit.toYear,policy:USEFUL_ELEMENT_TRANSIT_V4_VERSION,daeunPolicy:'movement-minute-v6'}));break;
   }
  }
  return {version:SAJU_ANALYSIS_VERSION,metadata:{birthBasis:basis,completeHour,timezone:solarBirth.timezone,requestedModules:names.filter(m=>selected.has(m)),selectionAuthority:false},
